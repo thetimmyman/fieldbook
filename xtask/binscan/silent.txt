@@ -6,6 +6,8 @@ CloseHandle
 CoTaskMemFree
 CreateDirectoryW
 CreateFileW
+# audit export no-replace publication through std::fs::hard_link (Windows)
+CreateHardLinkW
 CreateMutexA
 # pinned XLSX worksheet assembly through Rust std threads
 CreateThread
@@ -188,6 +190,8 @@ getrandom
 gettid
 # from the new-verbs terminal prompt (std::io::IsTerminal and console stdin reads)
 isatty
+# audit export no-replace publication through std::fs::hard_link (Unix)
+linkat
 log2
 lseek64
 lstat64
