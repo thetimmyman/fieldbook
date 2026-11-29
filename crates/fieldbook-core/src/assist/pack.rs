@@ -28,8 +28,8 @@ use crate::search::{Glossary, Index, Unit, query};
 use crate::strings;
 
 use super::context::{
-    Budget, ContextItem, Include, Origin, RequestBudget, Scope, Why, question_section_scalars,
-    rules_preamble_scalars, scalar_count,
+    Budget, ContextItem, Include, Origin, RequestBudget, Scope, Why, normalize_lf,
+    question_section_scalars, rules_preamble_scalars, scalar_count,
 };
 use super::view::{UnitRecord, ViewCatalog, view_fingerprint};
 
@@ -69,6 +69,10 @@ pub struct ContextPack {
     question_labels: Option<LabelSet>,
     #[serde(skip)]
     banners: BTreeMap<LabelId, String>,
+    #[serde(skip)]
+    dest: Dest,
+    #[serde(skip)]
+    conflict_anchors: BTreeMap<ConflictId, String>,
 }
 
 impl ContextPack {
@@ -146,6 +150,14 @@ impl ContextPack {
         &self.banners
     }
 
+    pub(crate) const fn dest(&self) -> &Dest {
+        &self.dest
+    }
+
+    pub(crate) const fn conflict_anchors_ref(&self) -> &BTreeMap<ConflictId, String> {
+        &self.conflict_anchors
+    }
+
     /// Serializes the context pack to plain text according to the frozen pack layout (`LF` only,
     /// one trailing newline, no timestamp).
     #[must_use]
@@ -189,8 +201,9 @@ fn render_pack_text(
     }
 
     if !question.is_empty() {
+        let normalized_q = normalize_lf(question);
         lines.push(String::new());
-        lines.push(format!("Question: {question}"));
+        lines.push(format!("Question: {normalized_q}"));
     }
 
     for block in blocks {
@@ -290,6 +303,8 @@ impl<'a> PackSource<'a> {
                 preamble,
                 question_labels: None,
                 banners: BTreeMap::new(),
+                dest: dest.clone(),
+                conflict_anchors: BTreeMap::new(),
             };
         };
 
@@ -321,6 +336,7 @@ impl<'a> PackSource<'a> {
 
         let mut seen_block_ids = BTreeSet::new();
         let mut selection_units: Vec<Vec<(PackBlock, Why, Option<String>)>> = Vec::new();
+        let mut page_conflict_anchors: BTreeMap<ConflictId, String> = BTreeMap::new();
 
         // 1. The page (own-page block)
         let page_block = format_page_block(page);
@@ -344,6 +360,13 @@ impl<'a> PackSource<'a> {
                 &conflicts_by_id,
                 &claims_by_id,
             ) {
+                if let Some(ref xid) = claim.conflict_id
+                    && conflicts_by_id.contains_key(xid.as_str())
+                {
+                    page_conflict_anchors
+                        .entry(xid.clone())
+                        .or_insert_with(|| claim.claim_id.as_str().to_owned());
+                }
                 let via = Some(page.id.as_str().to_owned());
                 let tagged = unit
                     .into_iter()
@@ -404,6 +427,13 @@ impl<'a> PackSource<'a> {
                     &conflicts_by_id,
                     &claims_by_id,
                 ) {
+                    if let Some(ref xid) = claim.conflict_id
+                        && conflicts_by_id.contains_key(xid.as_str())
+                    {
+                        page_conflict_anchors
+                            .entry(xid.clone())
+                            .or_insert_with(|| claim.claim_id.as_str().to_owned());
+                    }
                     let tagged = unit
                         .into_iter()
                         .enumerate()
@@ -565,6 +595,8 @@ impl<'a> PackSource<'a> {
             preamble,
             question_labels: None,
             banners: BTreeMap::new(),
+            dest: dest.clone(),
+            conflict_anchors: page_conflict_anchors,
         }
     }
 }
@@ -634,6 +666,7 @@ pub fn context_pack_for(
     let mut seen: BTreeSet<String> = BTreeSet::new();
     let mut non_budget_excluded: BTreeSet<String> = BTreeSet::new();
     let mut conflict_opponents: BTreeMap<String, ConflictId> = BTreeMap::new();
+    let mut conflict_anchors: BTreeMap<ConflictId, String> = BTreeMap::new();
 
     // Helper: add a claim's source version and linked terms as Closure items.
     let add_claim_closure =
@@ -690,7 +723,8 @@ pub fn context_pack_for(
          items: &mut Vec<ContextItem>,
          seen: &mut BTreeSet<String>,
          non_budget_excluded: &mut BTreeSet<String>,
-         conflict_opponents: &mut BTreeMap<String, ConflictId>| {
+         conflict_opponents: &mut BTreeMap<String, ConflictId>,
+         conflict_anchors: &mut BTreeMap<ConflictId, String>| {
             // A conflict dependency seen earlier as a default exclusion (contradicted,
             // superseded, Tier D) is kept with the claim that needs it: HG-02 keeps a claim and
             // its conflict together, whichever of them the walk reached first. A promoted claim
@@ -705,15 +739,21 @@ pub fn context_pack_for(
                 for (xid, opponents) in entries {
                     let xid_str = xid.as_str().to_owned();
                     if catalog.units.contains_key(&xid_str) {
+                        conflict_anchors
+                            .entry(xid.clone())
+                            .or_insert_with(|| current.clone());
                         needed.push(xid_str);
                     }
                     for opp in opponents {
                         let opp_str = opp.as_str().to_owned();
                         // A claim already in the pack is never relabelled as an opponent by a
                         // promoted claim's walk (that would mark the selected claim itself); a
-                        // newly reached opponent is labelled as an opponent of the claim that
-                        // needed it, as for a selected claim.
-                        if current == claim_id || !seen.contains(&opp_str) {
+                        // newly reached or promoted opponent is labelled as an opponent of the
+                        // claim that needed it, as for a selected claim.
+                        if current == claim_id
+                            || !seen.contains(&opp_str)
+                            || non_budget_excluded.contains(&opp_str)
+                        {
                             conflict_opponents
                                 .entry(opp_str.clone())
                                 .or_insert_with(|| xid.clone());
@@ -759,127 +799,129 @@ pub fn context_pack_for(
         };
 
     // Helper: expand a selected unit (hit or scope entry) with its AD-18 closure and conflicts.
-    let expand_unit =
-        |unit_id: &str,
-         why: Why,
-         via: Option<String>,
-         items: &mut Vec<ContextItem>,
-         seen: &mut BTreeSet<String>,
-         non_budget_excluded: &mut BTreeSet<String>,
-         conflict_opponents: &mut BTreeMap<String, ConflictId>| {
-            let Some(unit) = catalog.units.get(unit_id) else {
-                return;
-            };
-            if !seen.insert(unit_id.to_owned()) {
-                return;
-            }
-            let named = matches!(why, Why::Named) || question_names_id(question, unit_id);
-            let effective_why = if matches!(why, Why::Hit) && named {
-                Why::Named
-            } else {
-                why
-            };
+    let expand_unit = |unit_id: &str,
+                       why: Why,
+                       via: Option<String>,
+                       items: &mut Vec<ContextItem>,
+                       seen: &mut BTreeSet<String>,
+                       non_budget_excluded: &mut BTreeSet<String>,
+                       conflict_opponents: &mut BTreeMap<String, ConflictId>,
+                       conflict_anchors: &mut BTreeMap<ConflictId, String>| {
+        let Some(unit) = catalog.units.get(unit_id) else {
+            return;
+        };
+        if !seen.insert(unit_id.to_owned()) {
+            return;
+        }
+        let named = matches!(why, Why::Named | Why::Scope) || question_names_id(question, unit_id);
+        let effective_why = if matches!(why, Why::Hit) && named {
+            Why::Named
+        } else {
+            why
+        };
 
-            if is_default_excluded(unit, include, named) {
-                items.push(ContextItem {
-                    unit: unit_id.to_owned(),
-                    origin: Origin::Auto,
-                    why: effective_why,
-                    via,
-                    included: false,
-                    stale: false,
-                });
-                non_budget_excluded.insert(unit_id.to_owned());
-                return;
-            }
-
+        if is_default_excluded(unit, include, named) {
             items.push(ContextItem {
                 unit: unit_id.to_owned(),
                 origin: Origin::Auto,
                 why: effective_why,
                 via,
-                included: true,
+                included: false,
                 stale: false,
             });
+            non_budget_excluded.insert(unit_id.to_owned());
+            return;
+        }
 
-            match unit.kind.as_str() {
-                "claim" => {
-                    add_claim_conflicts(
-                        unit_id,
-                        items,
-                        seen,
-                        non_budget_excluded,
-                        conflict_opponents,
-                    );
-                    add_claim_closure(unit_id, items, seen, non_budget_excluded);
-                }
-                "page" | "clause" => {
-                    for dep_id in &unit.closure {
-                        let Some(dep_unit) = catalog.units.get(dep_id) else {
-                            continue;
-                        };
-                        if !seen.insert(dep_id.clone()) {
-                            continue;
-                        }
-                        let dep_named = question_names_id(question, dep_id);
-                        if is_default_excluded(dep_unit, include, dep_named) {
-                            items.push(ContextItem {
-                                unit: dep_id.clone(),
-                                origin: Origin::Auto,
-                                why: Why::Closure,
-                                via: Some(unit_id.to_owned()),
-                                included: false,
-                                stale: false,
-                            });
-                            non_budget_excluded.insert(dep_id.clone());
-                            continue;
-                        }
-                        items.push(ContextItem {
-                            unit: dep_id.clone(),
-                            origin: Origin::Auto,
-                            why: Why::Closure,
-                            via: Some(unit_id.to_owned()),
-                            included: true,
-                            stale: false,
-                        });
-                        if dep_unit.kind == "claim" {
-                            add_claim_conflicts(
-                                dep_id,
-                                items,
-                                seen,
-                                non_budget_excluded,
-                                conflict_opponents,
-                            );
-                            add_claim_closure(dep_id, items, seen, non_budget_excluded);
-                        }
-                    }
-                }
-                "source" => {
-                    for dep_id in &unit.closure {
-                        let Some(dep_unit) = catalog.units.get(dep_id) else {
-                            continue;
-                        };
-                        if !seen.insert(dep_id.clone()) {
-                            continue;
-                        }
-                        let dep_named = question_names_id(question, dep_id);
-                        let excluded = is_default_excluded(dep_unit, include, dep_named);
-                        items.push(ContextItem {
-                            unit: dep_id.clone(),
-                            origin: Origin::Auto,
-                            why: Why::Closure,
-                            via: Some(unit_id.to_owned()),
-                            included: !excluded,
-                            stale: false,
-                        });
-                        if excluded {
-                            non_budget_excluded.insert(dep_id.clone());
-                        }
-                    }
-                }
-                _ => {}
+        items.push(ContextItem {
+            unit: unit_id.to_owned(),
+            origin: Origin::Auto,
+            why: effective_why,
+            via,
+            included: true,
+            stale: false,
+        });
+
+        match unit.kind.as_str() {
+            "claim" => {
+                add_claim_conflicts(
+                    unit_id,
+                    items,
+                    seen,
+                    non_budget_excluded,
+                    conflict_opponents,
+                    conflict_anchors,
+                );
+                add_claim_closure(unit_id, items, seen, non_budget_excluded);
             }
-        };
+            "page" | "clause" => {
+                for dep_id in &unit.closure {
+                    let Some(dep_unit) = catalog.units.get(dep_id) else {
+                        continue;
+                    };
+                    if !seen.insert(dep_id.clone()) {
+                        continue;
+                    }
+                    let dep_named = question_names_id(question, dep_id);
+                    if is_default_excluded(dep_unit, include, dep_named) {
+                        items.push(ContextItem {
+                            unit: dep_id.clone(),
+                            origin: Origin::Auto,
+                            why: Why::Closure,
+                            via: Some(unit_id.to_owned()),
+                            included: false,
+                            stale: false,
+                        });
+                        non_budget_excluded.insert(dep_id.clone());
+                        continue;
+                    }
+                    items.push(ContextItem {
+                        unit: dep_id.clone(),
+                        origin: Origin::Auto,
+                        why: Why::Closure,
+                        via: Some(unit_id.to_owned()),
+                        included: true,
+                        stale: false,
+                    });
+                    if dep_unit.kind == "claim" {
+                        add_claim_conflicts(
+                            dep_id,
+                            items,
+                            seen,
+                            non_budget_excluded,
+                            conflict_opponents,
+                            conflict_anchors,
+                        );
+                        add_claim_closure(dep_id, items, seen, non_budget_excluded);
+                    }
+                }
+            }
+            "source" => {
+                for dep_id in &unit.closure {
+                    let Some(dep_unit) = catalog.units.get(dep_id) else {
+                        continue;
+                    };
+                    if !seen.insert(dep_id.clone()) {
+                        continue;
+                    }
+                    let dep_named = question_names_id(question, dep_id);
+                    let excluded = is_default_excluded(dep_unit, include, dep_named);
+                    items.push(ContextItem {
+                        unit: dep_id.clone(),
+                        origin: Origin::Auto,
+                        why: Why::Closure,
+                        via: Some(unit_id.to_owned()),
+                        included: !excluded,
+                        stale: false,
+                    });
+                    if excluded {
+                        non_budget_excluded.insert(dep_id.clone());
+                    }
+                }
+            }
+            _ => {}
+        }
+    };
 
     // (a) Scope::Page puts the page's own unit first (why = Scope) and its cited claims/closure next.
     if let Scope::Page(page_id) = scope {
@@ -891,6 +933,7 @@ pub fn context_pack_for(
             &mut seen,
             &mut non_budget_excluded,
             &mut conflict_opponents,
+            &mut conflict_anchors,
         );
     }
 
@@ -933,6 +976,7 @@ pub fn context_pack_for(
             &mut seen,
             &mut non_budget_excluded,
             &mut conflict_opponents,
+            &mut conflict_anchors,
         );
     }
 
@@ -946,6 +990,7 @@ pub fn context_pack_for(
     finalize_pack(
         view,
         &catalog,
+        dest.clone(),
         question.to_owned(),
         scope.clone(),
         q_labels,
@@ -955,6 +1000,7 @@ pub fn context_pack_for(
         &mandatory,
         &non_budget_excluded,
         &conflict_opponents,
+        conflict_anchors,
         budget,
         false,
     )
@@ -967,6 +1013,7 @@ pub fn context_pack_for(
 pub(crate) fn finalize_pack(
     view: &LabelledView,
     catalog: &ViewCatalog,
+    dest: Dest,
     question: String,
     scope: Scope,
     question_labels: Option<LabelSet>,
@@ -976,6 +1023,7 @@ pub(crate) fn finalize_pack(
     mandatory: &BTreeSet<String>,
     non_budget_excluded: &BTreeSet<String>,
     conflict_opponents: &BTreeMap<String, ConflictId>,
+    conflict_anchors: BTreeMap<ConflictId, String>,
     budget: Budget,
     has_unavailable_pin: bool,
 ) -> ContextPack {
@@ -1030,6 +1078,20 @@ pub(crate) fn finalize_pack(
             }
         }
 
+        // HG-02 invariant: no sendable pack may carry a claim without every eligible conflict row
+        // and opposing claim present in the current destination-filtered view.
+        let has_incomplete_conflict = included_ids.iter().any(|id| {
+            catalog.units.get(id).is_some_and(|u| u.kind == "claim")
+                && catalog.claim_conflicts.get(id).is_some_and(|entries| {
+                    entries.iter().any(|(xid, opponents)| {
+                        !included_ids.contains(xid.as_str())
+                            || opponents
+                                .iter()
+                                .any(|opp| !included_ids.contains(opp.as_str()))
+                    })
+                })
+        });
+
         let labels = compute_pack_labels(
             &preamble,
             question_labels.as_ref(),
@@ -1047,7 +1109,7 @@ pub(crate) fn finalize_pack(
         );
 
         let text_scalars = scalar_count(&text);
-        let q_scalars = question_section_scalars(&question);
+        let actual_q_scalars = question_section_scalars(&question);
         let context_scalars: usize = blocks
             .iter()
             .map(|b| scalar_count(&b.text) + 2)
@@ -1055,15 +1117,21 @@ pub(crate) fn finalize_pack(
             + left_out_section_scalars(&left_out_budget);
         // `rules` holds preamble + fixed pack framing (labels line, banners, footer) so that
         // `rules + question + history + context + repair == total` and equals exact scalars.
-        let rules_scalars = text_scalars
-            .saturating_sub(q_scalars)
+        let actual_rules_scalars = text_scalars
+            .saturating_sub(actual_q_scalars)
             .saturating_sub(context_scalars)
             .max(rules_preamble_scalars(&preamble));
+        let rules_scalars = actual_rules_scalars.max(budget.rules);
+        let q_scalars = actual_q_scalars.max(budget.question);
+        let extra_rules = rules_scalars.saturating_sub(actual_rules_scalars);
+        let extra_question = q_scalars.saturating_sub(actual_q_scalars);
         let total = text_scalars
+            .saturating_add(extra_rules)
+            .saturating_add(extra_question)
             .saturating_add(budget.history)
             .saturating_add(budget.repair);
         let over_by = total.saturating_sub(budget.limit);
-        let sendable = total <= budget.limit && !has_unavailable_pin;
+        let sendable = total <= budget.limit && !has_unavailable_pin && !has_incomplete_conflict;
 
         let request_budget = RequestBudget {
             limit: budget.limit,
@@ -1121,6 +1189,8 @@ pub(crate) fn finalize_pack(
         preamble,
         question_labels,
         banners,
+        dest,
+        conflict_anchors,
     }
 }
 
@@ -1244,7 +1314,7 @@ fn compute_pack_labels(
     acc.unwrap_or_else(LabelSet::unlabelled)
 }
 
-fn collect_banners(policy: Option<&EffectivePolicy>) -> BTreeMap<LabelId, String> {
+pub(crate) fn collect_banners(policy: Option<&EffectivePolicy>) -> BTreeMap<LabelId, String> {
     let mut banners = BTreeMap::new();
     if let Some(eff) = policy {
         let table = eff.label_table();

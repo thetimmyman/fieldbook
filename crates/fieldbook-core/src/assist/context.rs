@@ -365,14 +365,24 @@ pub(crate) fn rules_preamble_scalars(preamble: &str) -> usize {
     scalar_count(&normalized) + 2
 }
 
+/// Normalizes CRLF and lone CR line breaks to LF (`\n`).
+#[must_use]
+pub(crate) fn normalize_lf(text: &str) -> String {
+    if !text.contains('\r') {
+        return text.to_owned();
+    }
+    text.replace("\r\n", "\n").replace('\r', "\n")
+}
+
 /// Exact scalar reservation of the `Question: <question>` section plus its blank-line separators.
 #[must_use]
 pub(crate) fn question_section_scalars(question: &str) -> usize {
     if question.is_empty() {
         return 0;
     }
-    // "\nQuestion: " (11) + question + "\n" (1)
-    12 + scalar_count(question)
+    let normalized = normalize_lf(question);
+    // "\nQuestion: " (11) + normalized question + "\n" (1)
+    12 + scalar_count(&normalized)
 }
 
 /// Exact scalar reservation of an optional history or repair block plus its `\n\n` separator.
