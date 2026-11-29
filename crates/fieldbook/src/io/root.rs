@@ -573,20 +573,255 @@ mod tests {
         assert_eq!(d1, d2);
     }
 
+    fn has_git_ancestor(path: &Path) -> bool {
+        path.ancestors()
+            .any(|dir| dir.join(".git").symlink_metadata().is_ok())
+    }
+
+    fn resolve_temp_dir(path: &Path, working_dir: &Path) -> std::io::Result<PathBuf> {
+        let candidate = if path.as_os_str().is_empty() {
+            working_dir.to_path_buf()
+        } else if path.is_relative() {
+            working_dir.join(path)
+        } else {
+            path.to_path_buf()
+        };
+        candidate.canonicalize()
+    }
+
+    fn outside_git_tempdir_for(
+        temp_dir: &Path,
+        working_dir: &Path,
+        fallback_dir: Option<&Path>,
+    ) -> std::io::Result<tempfile::TempDir> {
+        let parent = resolve_temp_dir(temp_dir, working_dir)?;
+        if !has_git_ancestor(&parent) {
+            return tempfile::tempdir_in(parent);
+        }
+        let Some(fallback) = fallback_dir.filter(|dir| !dir.as_os_str().is_empty()) else {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                "fallback directory outside Git is unavailable",
+            ));
+        };
+        let fallback_parent = resolve_temp_dir(fallback, working_dir)?;
+        if has_git_ancestor(&fallback_parent) {
+            return Err(std::io::Error::other(
+                "fallback directory is also inside Git",
+            ));
+        }
+        tempfile::tempdir_in(fallback_parent)
+    }
+
+    fn outside_git_tempdir() -> std::io::Result<tempfile::TempDir> {
+        let temp_dir = std::env::temp_dir();
+        let home_dir = std::env::home_dir();
+        outside_git_tempdir_for(&temp_dir, Path::new("."), home_dir.as_deref())
+    }
+
+    fn write_git_marker(root: &Path, rel_path: &str, bytes: &[u8]) {
+        // Write fixture markers through the audited store writer so `io/`
+        // retains zero raw directory or file creation calls.
+        let world = TestDiskWorld::new(root);
+        let lease = world.write_lease().unwrap_or_else(|e| panic!("{e}"));
+        let mut journal = crate::io::state::open(&world, world.state_dir(), Via::Cli)
+            .unwrap_or_else(|e| panic!("{e}"));
+        let intent = OperationIntent {
+            schema: 1,
+            key: OperationKey::new(
+                Verb::parse("add").unwrap(),
+                Sha256::digest(b"fixture-git-mark"),
+            ),
+            request_sha256: request_sha256(&[("req", bytes)]).unwrap(),
+            allocated: vec![RecordRef::parse("corpus/S-0001").unwrap()],
+            allocated_store_uid: None,
+            planned_on: world.today(),
+        };
+        let ws = WriteSet {
+            labels: LabelSet::public(),
+            files: vec![WriteFile::new(
+                "corpus/sources/public/S-0001-v1.txt",
+                Sha256::digest(bytes).as_str().to_owned(),
+            )],
+            affected: vec![RecordRef::parse("corpus/S-0001").unwrap()],
+        };
+        let audited = journal
+            .begin(&lease, &intent, &ws)
+            .unwrap_or_else(|e| panic!("{e}"));
+        world
+            .write_file(&audited, &root.join(rel_path), bytes)
+            .unwrap_or_else(|e| panic!("{e}"));
+        drop(audited);
+    }
+
+    #[test]
+    fn outside_git_fixture_parent_handles_clean_empty_and_git_marked_temps() {
+        let base = outside_git_tempdir().expect("base fixture directory outside Git");
+        let clean_tmp = tempfile::tempdir_in(base.path()).expect("clean temp");
+        let working_outside = tempfile::tempdir_in(base.path()).expect("working outside");
+        let rel_tmp = tempfile::tempdir_in(working_outside.path()).expect("relative temp");
+        let rel_name = Path::new(rel_tmp.path().file_name().expect("relative temp name"));
+        let fallback_home = tempfile::tempdir_in(base.path()).expect("fallback home");
+        let git_checkout = tempfile::tempdir_in(base.path()).expect("git checkout");
+        let git_nested_tmp = tempfile::tempdir_in(git_checkout.path()).expect("nested git temp");
+        let git_worktree = tempfile::tempdir_in(base.path()).expect("git worktree");
+        let git_worktree_tmp =
+            tempfile::tempdir_in(git_worktree.path()).expect("nested git worktree temp");
+
+        write_git_marker(git_checkout.path(), ".git/HEAD", b"ref: refs/heads/main\n");
+        write_git_marker(git_worktree.path(), ".git", b"gitdir: /example/worktree\n");
+
+        let canon_clean = clean_tmp.path().canonicalize().expect("clean temp");
+        let canon_working = working_outside
+            .path()
+            .canonicalize()
+            .expect("working outside");
+        let canon_rel = rel_tmp.path().canonicalize().expect("relative temp");
+        let canon_fallback = fallback_home.path().canonicalize().expect("fallback home");
+
+        // Clean temporary parent outside Git stays in the temporary parent.
+        let from_clean = outside_git_tempdir_for(
+            clean_tmp.path(),
+            working_outside.path(),
+            Some(fallback_home.path()),
+        )
+        .expect("clean temp fixture");
+        assert!(
+            from_clean
+                .path()
+                .canonicalize()
+                .expect("clean fixture path")
+                .starts_with(&canon_clean)
+        );
+        let world_clean = TestDiskWorld::new(from_clean.path());
+        assert_eq!(
+            git_context(&world_clean, &from_clean.path().join(".fieldbook/state"))
+                .unwrap_or_else(|e| panic!("{e}")),
+            GitContext::outside()
+        );
+
+        // Empty TMPDIR resolves relative to the working directory when outside Git.
+        let from_empty_outside =
+            outside_git_tempdir_for(Path::new(""), working_outside.path(), None)
+                .expect("empty TMPDIR outside Git");
+        assert!(
+            from_empty_outside
+                .path()
+                .canonicalize()
+                .expect("empty TMPDIR fixture path")
+                .starts_with(&canon_working)
+        );
+        let world_empty = TestDiskWorld::new(from_empty_outside.path());
+        assert_eq!(
+            git_context(
+                &world_empty,
+                &from_empty_outside.path().join(".fieldbook/state")
+            )
+            .unwrap_or_else(|e| panic!("{e}")),
+            GitContext::outside()
+        );
+
+        // Relative TMPDIR resolves relative to the working directory.
+        let from_relative = outside_git_tempdir_for(rel_name, working_outside.path(), None)
+            .expect("relative TMPDIR outside Git");
+        assert!(
+            from_relative
+                .path()
+                .canonicalize()
+                .expect("relative fixture path")
+                .starts_with(&canon_rel)
+        );
+
+        // Empty TMPDIR inside a Git checkout falls back to the writable home outside Git.
+        let from_empty_in_git = outside_git_tempdir_for(
+            Path::new(""),
+            git_nested_tmp.path(),
+            Some(fallback_home.path()),
+        )
+        .expect("empty TMPDIR inside Git falls back");
+        assert!(
+            from_empty_in_git
+                .path()
+                .canonicalize()
+                .expect("empty-in-Git fallback path")
+                .starts_with(&canon_fallback)
+        );
+
+        // Git-marked temporary parents (directory and worktree file layouts, direct and nested)
+        // fall back to the home outside Git.
+        for marked in [
+            git_checkout.path(),
+            git_nested_tmp.path(),
+            git_worktree.path(),
+            git_worktree_tmp.path(),
+        ] {
+            let from_git =
+                outside_git_tempdir_for(marked, working_outside.path(), Some(fallback_home.path()))
+                    .expect("Git-marked temp falls back");
+            assert!(
+                from_git
+                    .path()
+                    .canonicalize()
+                    .expect("Git-marked fallback path")
+                    .starts_with(&canon_fallback)
+            );
+            let world_git = TestDiskWorld::new(from_git.path());
+            assert_eq!(
+                git_context(&world_git, &from_git.path().join(".fieldbook/state"))
+                    .unwrap_or_else(|e| panic!("{e}")),
+                GitContext::outside()
+            );
+        }
+
+        // Symlinked temporary parent targeting a Git checkout also falls back outside Git.
+        #[cfg(unix)]
+        {
+            let link_tmp = base.path().join("link-to-git-tmp");
+            std::os::unix::fs::symlink(git_nested_tmp.path(), &link_tmp)
+                .unwrap_or_else(|e| panic!("{e}"));
+            let from_link = outside_git_tempdir_for(
+                &link_tmp,
+                working_outside.path(),
+                Some(fallback_home.path()),
+            )
+            .expect("symlinked Git-marked temp falls back");
+            assert!(
+                from_link
+                    .path()
+                    .canonicalize()
+                    .expect("symlinked fallback path")
+                    .starts_with(&canon_fallback)
+            );
+        }
+
+        // Missing, empty, or Git-marked fallback fails explicitly rather than placing the fixture inside Git.
+        assert!(
+            outside_git_tempdir_for(git_nested_tmp.path(), working_outside.path(), None).is_err()
+        );
+        assert!(
+            outside_git_tempdir_for(
+                git_nested_tmp.path(),
+                working_outside.path(),
+                Some(Path::new(""))
+            )
+            .is_err()
+        );
+        assert!(
+            outside_git_tempdir_for(
+                git_nested_tmp.path(),
+                working_outside.path(),
+                Some(git_checkout.path())
+            )
+            .is_err()
+        );
+    }
+
     #[test]
     fn git_context_checks_containment_prefix_ignore_and_sibling() {
         // The first assertion needs a real path outside Git, even when the
-        // runner places its temporary directory inside a checkout.
-        let parent = std::env::temp_dir().canonicalize().expect("temp directory");
-        let tmp = if parent
-            .ancestors()
-            .any(|dir| dir.join(".git").symlink_metadata().is_ok())
-        {
-            tempfile::tempdir_in(std::env::home_dir().expect("home directory"))
-        } else {
-            tempfile::tempdir_in(parent)
-        }
-        .expect("private fixture directory");
+        // runner places its temporary directory inside a checkout or sets an
+        // empty TMPDIR while running from an unpacked source archive.
+        let tmp = outside_git_tempdir().expect("private fixture directory");
         let mut world = TestDiskWorld::new(tmp.path());
         let lease = world.write_lease().unwrap_or_else(|e| panic!("{e}"));
         let mut journal = crate::io::state::open(&world, world.state_dir(), Via::Cli)
