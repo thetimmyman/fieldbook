@@ -190,9 +190,16 @@ jobs:
           tool: cargo-nextest@0.9.148
       - name: Run shipped crate tests on Windows
         if: needs.changes.outputs.code == 'true'
+        env:
+          # Use the runner's local scratch volume instead of the slower OS disk temp folder.
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: cargo nextest run --workspace --exclude xtask --locked --no-fail-fast
       - name: Run feature-enabled policy tests on Windows
         if: needs.changes.outputs.code == 'true'
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: cargo xtask policy-tests
       - name: Build and scan the development binary on Windows
         if: needs.changes.outputs.code == 'true'

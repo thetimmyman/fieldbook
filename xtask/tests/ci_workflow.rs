@@ -279,3 +279,94 @@ fn changes_script_fails_open() {
         );
     }
 }
+
+fn check_nextest_timing_isolation(toml_text: &str) -> Result<(), String> {
+    let required_filters = [
+        "package(fieldbook) & binary(audit) & test(=append_p95)",
+        "package(fieldbook) & binary(audit) & test(=verify_100000_events)",
+    ];
+    let mut blocks: Vec<&str> = toml_text.split("[[profile.default.overrides]]").collect();
+    blocks.remove(0);
+
+    for filter in required_filters {
+        let matched = blocks.iter().find(|block| {
+            block.lines().any(|line| {
+                let t = line.trim();
+                t == format!("filter = '{filter}'") || t == format!("filter = \"{filter}\"")
+            })
+        });
+        let Some(block) = matched else {
+            return Err(format!("missing nextest override for `{filter}`"));
+        };
+        let has_exclusive = block
+            .lines()
+            .any(|line| line.trim() == "threads-required = \"num-test-threads\"");
+        if !has_exclusive {
+            return Err(format!(
+                "override `{filter}` must set threads-required = \"num-test-threads\""
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn check_windows_steps_use_runner_temp(yaml: &str) -> Result<(), String> {
+    let Some(windows_section) = yaml
+        .split("\n  windows:\n")
+        .nth(1)
+        .and_then(|s| s.split("\n  ci-ok:\n").next())
+    else {
+        return Err("missing windows job in ci.yml".to_owned());
+    };
+
+    for step_name in [
+        "Run shipped crate tests on Windows",
+        "Run feature-enabled policy tests on Windows",
+    ] {
+        let marker = format!("      - name: {step_name}\n");
+        let Some(after) = windows_section.split(&marker).nth(1) else {
+            return Err(format!("missing windows step `{step_name}`"));
+        };
+        let step_body = after.split("\n      - ").next().unwrap_or(after);
+        let has_temp = step_body
+            .lines()
+            .any(|l| l.trim() == "TEMP: ${{ runner.temp }}");
+        let has_tmp = step_body
+            .lines()
+            .any(|l| l.trim() == "TMP: ${{ runner.temp }}");
+        if !has_temp || !has_tmp {
+            return Err(format!(
+                "windows step `{step_name}` must set TEMP and TMP to runner.temp"
+            ));
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn timing_tests_are_isolated_and_windows_uses_runner_temp() {
+    let nextest_path = repo_root().join(".config/nextest.toml");
+    let nextest_toml = std::fs::read_to_string(&nextest_path)
+        .unwrap_or_else(|e| panic!("read {}: {e}", nextest_path.display()));
+    if let Err(msg) = check_nextest_timing_isolation(&nextest_toml) {
+        panic!("{msg}");
+    }
+    let without_isolation =
+        nextest_toml.replacen("threads-required = \"num-test-threads\"\n", "", 1);
+    assert!(
+        check_nextest_timing_isolation(&without_isolation).is_err(),
+        "removing threads-required must fail the isolation check"
+    );
+
+    let ci_path = repo_root().join(".github/workflows/ci.yml");
+    let ci_yaml = std::fs::read_to_string(&ci_path)
+        .unwrap_or_else(|e| panic!("read {}: {e}", ci_path.display()));
+    if let Err(msg) = check_windows_steps_use_runner_temp(&ci_yaml) {
+        panic!("{msg}");
+    }
+    let without_temp = ci_yaml.replacen("TEMP: ${{ runner.temp }}", "TEMP: C:\\Temp", 1);
+    assert!(
+        check_windows_steps_use_runner_temp(&without_temp).is_err(),
+        "dropping runner.temp from windows step must fail the temp-volume check"
+    );
+}
