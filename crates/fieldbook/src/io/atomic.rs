@@ -960,6 +960,43 @@ pub fn write_outside(
 /// The message of the [`Error`] for a name that exists when the token only creates files.
 pub const ALREADY_EXISTS: &str = "already exists";
 
+/// Returns `true` when a failed `hard_link` means the folder's file system has no hard links,
+/// as opposed to a name that exists or a file held open by another program.
+fn hard_link_unsupported(err: &std::io::Error) -> bool {
+    if err.kind() == std::io::ErrorKind::Unsupported {
+        return true;
+    }
+    #[cfg(unix)]
+    {
+        // EPERM (FAT and similar), ENOSYS, EOPNOTSUPP.
+        matches!(err.raw_os_error(), Some(1 | 38 | 95))
+    }
+    #[cfg(windows)]
+    {
+        // ERROR_INVALID_FUNCTION, ERROR_NOT_SUPPORTED.
+        matches!(err.raw_os_error(), Some(1 | 50))
+    }
+}
+
+/// Creates `name` exclusively (an empty reservation) so a file that exists, even a zero-byte
+/// one, is refused with [`ALREADY_EXISTS`] and never replaced.
+fn reserve_name_exclusively(dir: &BoundDir, name: &OsStr, path: &Path) -> Result<(), Error> {
+    match std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(dir.entry_path(name))
+    {
+        Ok(reservation) => {
+            drop(reservation);
+            Ok(())
+        }
+        Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
+            Err(Error::new(path, ALREADY_EXISTS))
+        }
+        Err(err) => Err(Error::new(path, err.to_string())),
+    }
+}
+
 fn write_outside_with(
     allowed: &Allowed,
     path: &Path,
@@ -1079,6 +1116,12 @@ fn write_atomic(path: &Path, bytes: &[u8], replace: bool) -> Result<Sha256, Erro
             }
             Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
                 return Err(Error::new(path, ALREADY_EXISTS));
+            }
+            // A sink on a share or medium without hard links (FAT, some network shares) still
+            // never replaces a file: reserve the name exclusively, then rename over the empty
+            // reservation below. Any existing file, including a zero-byte one, is refused.
+            Err(err) if hard_link_unsupported(&err) => {
+                reserve_name_exclusively(&bound_parent, file_name_os, path)?;
             }
             Err(first_err) => {
                 let target_is_dir = bound_parent.target_is_dir(file_name_os);
@@ -1214,6 +1257,52 @@ mod tests {
         assert!(
             std::fs::symlink_metadata(bound.entry_path(tmp_name)).is_ok(),
             "a replacement at the temporary name must survive cleanup"
+        );
+    }
+
+    #[test]
+    fn a_missing_hard_link_facility_is_told_apart_from_a_taken_name() {
+        assert!(hard_link_unsupported(&std::io::Error::from(
+            std::io::ErrorKind::Unsupported
+        )));
+        #[cfg(unix)]
+        {
+            assert!(hard_link_unsupported(&std::io::Error::from_raw_os_error(1)));
+            assert!(hard_link_unsupported(&std::io::Error::from_raw_os_error(
+                95
+            )));
+            assert!(!hard_link_unsupported(&std::io::Error::from_raw_os_error(
+                17
+            )));
+        }
+        #[cfg(windows)]
+        {
+            assert!(hard_link_unsupported(&std::io::Error::from_raw_os_error(
+                50
+            )));
+            assert!(!hard_link_unsupported(&std::io::Error::from_raw_os_error(
+                183
+            )));
+        }
+    }
+
+    #[test]
+    fn the_fallback_reservation_refuses_every_existing_file() {
+        let dir = tempfile::tempdir().unwrap_or_else(|e| panic!("{e}"));
+        let target = dir.path().join("sink.jsonl");
+        let bound = BoundDir::open_or_create(dir.path(), &target).unwrap_or_else(|e| panic!("{e}"));
+        reserve_name_exclusively(&bound, OsStr::new("sink.jsonl"), &target)
+            .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            std::fs::read(&target).unwrap_or_else(|e| panic!("{e}")),
+            b"",
+            "a fresh name is reserved empty"
+        );
+        let err = reserve_name_exclusively(&bound, OsStr::new("sink.jsonl"), &target)
+            .expect_err("a zero-byte file is not free");
+        assert!(
+            matches!(err, Error::Io { ref message, .. } if message == ALREADY_EXISTS),
+            "expected ALREADY_EXISTS, got {err:?}"
         );
     }
 
