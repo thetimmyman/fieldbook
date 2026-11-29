@@ -649,6 +649,38 @@ impl BoundDir {
         }
     }
 
+    fn same_linked_file(
+        &self,
+        child_name: &OsStr,
+        owned_file: &std::fs::File,
+        expected: &FileIdentity,
+    ) -> bool {
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt as _;
+            let entry = self.entry_path(child_name);
+            let Ok(fmeta) = owned_file.metadata() else {
+                return false;
+            };
+            if fmeta.nlink() == 0 || FileIdentity::from_metadata(&fmeta).as_ref() != Some(expected)
+            {
+                return false;
+            }
+            let Ok(lmeta) = std::fs::symlink_metadata(&entry) else {
+                return false;
+            };
+            FileIdentity::from_metadata(&lmeta).as_ref() == Some(expected)
+        }
+        #[cfg(windows)]
+        {
+            self.same_open_file(child_name, owned_file, expected)
+        }
+    }
+
+    fn link_entry(&self, from_name: &OsStr, to_name: &OsStr) -> Result<(), std::io::Error> {
+        std::fs::hard_link(self.entry_path(from_name), self.entry_path(to_name))
+    }
+
     fn rename_entry(&self, from_name: &OsStr, to_name: &OsStr) -> Result<(), std::io::Error> {
         std::fs::rename(self.entry_path(from_name), self.entry_path(to_name))
     }
@@ -807,6 +839,16 @@ impl<'a> TempFileGuard<'a> {
         Ok(())
     }
 
+    fn verify_after_link(&self, dest_name: &OsStr, target_path: &Path) -> Result<(), Error> {
+        if !self
+            .dir
+            .same_linked_file(dest_name, &self.file, &self.expected_identity)
+        {
+            return Err(Error::OutOfScope(target_path.to_path_buf()));
+        }
+        Ok(())
+    }
+
     const fn disarm(&mut self) {
         self.armed = false;
     }
@@ -907,9 +949,10 @@ pub fn write_outside(
     bytes: &[u8],
     audited: &Audited,
 ) -> Result<Sha256, Error> {
-    // An `audit export` token only creates files: the name is first reserved by an exclusive
-    // create, so a file another program created after the caller looked is never replaced. Every
-    // other token replaces atomically as before.
+    // An `audit export` token only creates files: the synced temporary file is linked to the
+    // final name without replacement, so any existing file (including a zero-byte file) is never
+    // overwritten and an empty final name is never exposed. Every other token replaces atomically
+    // as before.
     let replace = !audited.creates_only();
     write_outside_with(allowed, path, bytes, audited, replace)
 }
@@ -1023,24 +1066,54 @@ fn write_atomic(path: &Path, bytes: &[u8], replace: bool) -> Result<Sha256, Erro
     tmp_guard.verify_before_rename(path)?;
 
     if !replace {
-        // Reserve the name with an exclusive create, which fails when the name exists, so a file
-        // another program created after the caller looked is never replaced; the rename below
-        // then replaces only the empty reservation. A reservation left by a crash is an empty
-        // file, which a re-export treats as absent.
-        match std::fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(bound_parent.entry_path(file_name_os))
-        {
-            Ok(reservation) => drop(reservation),
-            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
-                let empty_file = std::fs::symlink_metadata(bound_parent.entry_path(file_name_os))
-                    .is_ok_and(|meta| meta.is_file() && meta.len() == 0);
-                if !empty_file {
-                    return Err(Error::new(path, ALREADY_EXISTS));
-                }
+        // Publish by hard-linking the synced temporary file to the final name, then unlinking the
+        // temporary alias. `hard_link` fails atomically with `AlreadyExists` when the final name
+        // already exists (including a zero-byte file), so existing sink files are never replaced
+        // and no empty reservation file is ever created at the final name.
+        match bound_parent.link_entry(&tmp_name, file_name_os) {
+            Ok(()) => {
+                tmp_guard.verify_after_link(file_name_os, path)?;
+                bound_parent.remove_owned_temp(&tmp_name, &tmp_guard.file);
+                tmp_guard.disarm();
+                return Ok(Sha256::digest(bytes));
             }
-            Err(err) => return Err(Error::new(path, err.to_string())),
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
+                return Err(Error::new(path, ALREADY_EXISTS));
+            }
+            Err(first_err) => {
+                let target_is_dir = bound_parent.target_is_dir(file_name_os);
+                let is_sharing_or_access = !target_is_dir
+                    && (first_err.kind() == std::io::ErrorKind::PermissionDenied
+                        || matches!(first_err.raw_os_error(), Some(5 | 32 | 33)));
+                if is_sharing_or_access {
+                    let mut last_err = first_err;
+                    for _ in 0..IN_USE_RETRIES {
+                        std::thread::sleep(IN_USE_RETRY_DELAY);
+                        bound_parent.verify_still_at_path(path)?;
+                        bound_parent.check_target_not_symlink(file_name_os, path)?;
+                        tmp_guard.verify_before_rename(path)?;
+                        match bound_parent.link_entry(&tmp_name, file_name_os) {
+                            Ok(()) => {
+                                tmp_guard.verify_after_link(file_name_os, path)?;
+                                bound_parent.remove_owned_temp(&tmp_name, &tmp_guard.file);
+                                tmp_guard.disarm();
+                                return Ok(Sha256::digest(bytes));
+                            }
+                            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
+                                return Err(Error::new(path, ALREADY_EXISTS));
+                            }
+                            Err(err) => last_err = err,
+                        }
+                    }
+                    let still_in_use = last_err.kind() == std::io::ErrorKind::PermissionDenied
+                        || matches!(last_err.raw_os_error(), Some(5 | 32 | 33));
+                    if still_in_use {
+                        return Err(Error::InUse(path.to_path_buf()));
+                    }
+                    return Err(Error::new(path, last_err.to_string()));
+                }
+                return Err(Error::new(path, first_err.to_string()));
+            }
         }
     }
 
@@ -1141,6 +1214,35 @@ mod tests {
         assert!(
             std::fs::symlink_metadata(bound.entry_path(tmp_name)).is_ok(),
             "a replacement at the temporary name must survive cleanup"
+        );
+    }
+
+    #[test]
+    fn create_only_refuses_an_existing_zero_byte_file_and_cleans_up_temp() {
+        let dir = tempfile::tempdir().unwrap_or_else(|e| panic!("{e}"));
+        let target = dir.path().join("existing.jsonl");
+        std::fs::write(&target, b"").unwrap_or_else(|e| panic!("{e}"));
+
+        let err = write_atomic(&target, b"line\n", false)
+            .expect_err("create-only publication must refuse an existing zero-byte file");
+        assert!(
+            matches!(err, Error::Io { ref message, .. } if message == ALREADY_EXISTS),
+            "expected ALREADY_EXISTS, got {err:?}"
+        );
+        assert_eq!(
+            std::fs::read(&target).unwrap_or_else(|e| panic!("{e}")),
+            b"",
+            "existing zero-byte file must remain untouched"
+        );
+        let entries: Vec<_> = std::fs::read_dir(dir.path())
+            .unwrap_or_else(|e| panic!("{e}"))
+            .filter_map(Result::ok)
+            .map(|e| e.file_name())
+            .collect();
+        assert_eq!(
+            entries,
+            vec![OsString::from("existing.jsonl")],
+            "no temporary file may remain after refusal"
         );
     }
 }

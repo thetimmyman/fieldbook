@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use fieldbook_core::audit::{
-    Count, EventPayload, Kind, LabelSet, Now, Principal, Sha256, Word, ZERO_HASH,
+    Count, EventPayload, LabelSet, Now, Principal, Sha256, Word, ZERO_HASH,
 };
 use fieldbook_core::check::Code;
 use fieldbook_core::egress::{self, Allowed, Decision, Delivery, Dest, Shipped};
@@ -504,12 +504,7 @@ impl PolicyProvider for WorldPolicyProvider<'_> {
             .map_err(|e| e.to_refusal())?;
         let owner = owner_settings(self.world);
         let now = self.world.now();
-        let events = read_valid_events_prefix(&self.state);
-        let last_audit_export = events
-            .iter()
-            .rev()
-            .find(|e| e.kind() == Kind::AuditExport)
-            .map(|e| e.time);
+        let last_audit_export = crate::io::journal::last_contiguous_export_time(&self.state);
         Ok(PolicySnapshot::from_parts(
             ctx,
             &owner,

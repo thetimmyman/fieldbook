@@ -3113,6 +3113,54 @@ fn run_desk_pages_surface() {
     assert!(!outside.exists());
 }
 
+fn verify_audit_export_completeness(
+    expected_lines: &[fieldbook_core::audit::export::ExportLine],
+    report: &fieldbook::io::audit_export::ExportReport,
+    exported_bytes: &[u8],
+) -> Result<(), String> {
+    let Some(first) = expected_lines.first() else {
+        return Err("expected journal lines must not be empty".to_owned());
+    };
+    let Some(last) = expected_lines.last() else {
+        return Err("expected journal lines must not be empty".to_owned());
+    };
+    let expected_bytes: Vec<u8> = expected_lines
+        .iter()
+        .flat_map(|line| line.raw.as_bytes().iter().copied())
+        .collect();
+    if !report.written {
+        return Err("expected report.written = true".to_owned());
+    }
+    if report.events != expected_lines.len() {
+        return Err(format!(
+            "report.events = {}, expected {}",
+            report.events,
+            expected_lines.len()
+        ));
+    }
+    if report.first_seq != first.seq || report.last_seq != last.seq {
+        return Err(format!(
+            "report range {}..={}, expected {}..={}",
+            report.first_seq, report.last_seq, first.seq, last.seq
+        ));
+    }
+    if report.head != last.hash {
+        return Err(format!(
+            "report.head = {}, expected {}",
+            report.head.as_str(),
+            last.hash.as_str()
+        ));
+    }
+    if exported_bytes != expected_bytes.as_slice() {
+        return Err(format!(
+            "exported byte length {} differs from expected length {}",
+            exported_bytes.len(),
+            expected_bytes.len()
+        ));
+    }
+    Ok(())
+}
+
 fn run_audit_export_surface() {
     let state_tmp = temp_copy(&repo_root_from_manifest().join("tests/fixtures/state-mini"));
     let state_dir = state_tmp.path().to_path_buf();
@@ -3131,31 +3179,40 @@ fn run_audit_export_surface() {
         audit_sink: Some(sink.clone()),
     });
     let mut journal = state::open(&world, &state_dir, Via::Cli).unwrap_or_else(|e| panic!("{e}"));
+    // Compute the expected event set and byte range independently BEFORE calling export so a
+    // dropped trailing event accompanied by a shorter report.events cannot satisfy the check.
+    let expected_lines = journal.lines().unwrap_or_else(|e| panic!("{e}"));
+    let expected_first = expected_lines
+        .first()
+        .unwrap_or_else(|| panic!("fixture journal must hold at least one line"))
+        .seq;
+    let expected_last = expected_lines
+        .last()
+        .unwrap_or_else(|| panic!("fixture journal must hold at least one line"))
+        .seq;
+    let expected_head = expected_lines
+        .last()
+        .unwrap_or_else(|| panic!("fixture journal must hold at least one line"))
+        .hash
+        .clone();
+
     let report = audit_export(&world, &Layout::of(&world), &ctx, &mut journal, None, None)
         .unwrap_or_else(|e| panic!("audit export: {e}"));
 
     // The surface preserves every selected journal line unchanged, including while Closed.
     let exported = std::fs::read(sink.join(&report.file)).unwrap_or_else(|e| panic!("{e}"));
-    let selected: String = journal
-        .lines()
-        .unwrap_or_else(|e| panic!("{e}"))
-        .iter()
-        .take(report.events)
-        .map(|line| line.raw.as_str())
-        .collect();
-    assert_eq!(
-        exported,
-        selected.as_bytes(),
-        "the audit export must copy the journal lines byte for byte"
-    );
+    verify_audit_export_completeness(&expected_lines, &report, &exported)
+        .unwrap_or_else(|err| panic!("audit export completeness failed: {err}"));
 
     // Both actual sink files match the manifest's approved path and hash bindings.
     let manifest_text =
         std::fs::read_to_string(sink.join(&report.manifest)).unwrap_or_else(|e| panic!("{e}"));
     let manifest = Manifest::parse(&manifest_text).unwrap_or_else(|e| panic!("{e:?}"));
     assert_eq!(manifest.file, report.file);
+    assert_eq!(manifest.first_seq, expected_first);
+    assert_eq!(manifest.last_seq, expected_last);
     assert_eq!(manifest.lines_sha256, Sha256::digest(&exported));
-    assert_eq!(manifest.head, report.head);
+    assert_eq!(manifest.head, expected_head);
     assert!(sink.join(&report.file).is_file());
     assert!(sink.join(&report.manifest).is_file());
 
@@ -3175,6 +3232,52 @@ fn run_audit_export_surface() {
     assert!(
         text.contains("corpus/S-0001"),
         "the export keeps the journal's typed record references"
+    );
+}
+
+#[test]
+fn dropped_trailing_event_fails_audit_export_completeness_control() {
+    let state_tmp = temp_copy(&repo_root_from_manifest().join("tests/fixtures/state-mini"));
+    let state_dir = state_tmp.path().to_path_buf();
+    let sink_tmp = tempfile::tempdir().unwrap_or_else(|e| panic!("{e}"));
+    let sink = sink_tmp.path().join("sink");
+    std::fs::create_dir_all(&sink).unwrap_or_else(|e| panic!("{e}"));
+
+    let world = TestWorld::with_state(
+        &repo_root_from_manifest().join("tests/fixtures/corpus-mini"),
+        &state_dir,
+    );
+    let mut ctx = PolicyCtx::closed(ClosedWhy::Invalid);
+    ctx.seen_to_record = Some(Seen {
+        revision: 1,
+        hash: Sha256::digest(b"synthetic-policy"),
+        audit_sink: Some(sink.clone()),
+    });
+    let mut journal = state::open(&world, &state_dir, Via::Cli).unwrap_or_else(|e| panic!("{e}"));
+    let expected_lines = journal.lines().unwrap_or_else(|e| panic!("{e}"));
+    assert!(expected_lines.len() >= 2);
+    let report = audit_export(&world, &Layout::of(&world), &ctx, &mut journal, None, None)
+        .unwrap_or_else(|e| panic!("audit export: {e}"));
+
+    // Negative control: dropping the trailing line and reporting the shorter count must fail.
+    let truncated_lines = &expected_lines[..expected_lines.len() - 1];
+    let truncated_bytes: Vec<u8> = truncated_lines
+        .iter()
+        .flat_map(|line| line.raw.as_bytes().iter().copied())
+        .collect();
+    let mut dropped_report = report.clone();
+    dropped_report.events = truncated_lines.len();
+    dropped_report.last_seq = truncated_lines.last().unwrap_or_else(|| unreachable!()).seq;
+    dropped_report.head = truncated_lines
+        .last()
+        .unwrap_or_else(|| unreachable!())
+        .hash
+        .clone();
+
+    assert!(
+        verify_audit_export_completeness(&expected_lines, &dropped_report, &truncated_bytes)
+            .is_err(),
+        "dropping a trailing event with a matching shortened report must fail completeness"
     );
 }
 
