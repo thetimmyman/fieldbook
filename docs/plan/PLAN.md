@@ -21,6 +21,8 @@ requests left no commit that deleted a card file (`hook-environment-isolation`,
 Its line stays for the record, and nothing waits on it. The list is closed: a card added later is
 proved merged by the commit that deleted its file, and is never added to it.
 
+**Recorded card split deviation (`audit-export`).** The `audit-export` card's split rule called for splitting after step 3 when the change passed the 600-line threshold. It merged in one pull request covering both export and offline verification; the follow-up correction hardens commit-time no-replace publication, deterministic partial-pair reconciliation, contiguous coverage for default cursor and freshness, manifest and range verification, sink and target data-root checks, stored line-boundary validation, and independent completeness and CLI no-op controls without adding a separate verifier card.
+
 **Readiness.** A green `just check` shows that the code works; it is not readiness. Authorisation is IT's ([intake artifact 17](../intake/README.md#the-17-artifacts)).
 
 **Merging (D-5).** Codex merges `auto` cards on a green `ci-ok`, including CI and test cards that touch no permissions or secrets. Commits carry the agent author "Codex (agent)". A card marked `Review: owner` waits for the owner. The owner reads the week's merged work in the weekly review; nothing waits for it.

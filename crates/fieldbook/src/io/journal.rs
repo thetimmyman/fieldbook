@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::ThreadId;
 use std::time::{Duration, Instant};
 
-use fieldbook_core::audit::export::ExportLine;
+use fieldbook_core::audit::export::{ExportLine, contiguous_export_coverage};
 use fieldbook_core::audit::vocab::{OK_FAILED_OUTCOMES, RESTORE_MODES};
 use fieldbook_core::audit::{
     Actor, BackupVerified, Count, DestKind, Event, EventEnvelope, EventPayload, Kind, LabelSet,
@@ -1415,8 +1415,14 @@ impl<'a> Journal<'a> {
 
     /// Return the event timestamp (`Now`) of the newest event of `kind` across all segments,
     /// or `None` when no event of `kind` has been recorded.
+    ///
+    /// For [`Kind::AuditExport`], only exports that extend contiguous coverage from sequence 1
+    /// advance the returned timestamp.
     #[must_use]
     pub fn last_time_of(&self, kind: Kind) -> Option<Now> {
+        if kind == Kind::AuditExport {
+            return last_contiguous_export_time(&self.state_dir);
+        }
         let audit_dir = self.state_dir.join("audit");
         let segments = list_segments(&audit_dir).ok()?;
         let mut prev_hex = ZERO_HASH.to_owned();
@@ -1453,48 +1459,11 @@ impl<'a> Journal<'a> {
     ///
     /// # Errors
     ///
-    /// Returns [`JournalError::BrokenChain`] when a line does not verify, parse, or follow the
-    /// previous sequence number, or [`JournalError::Io`] when a segment cannot be read.
+    /// Returns [`JournalError::BrokenChain`] when a segment has a malformed line boundary or a
+    /// line does not verify, parse, or follow the previous sequence number, or
+    /// [`JournalError::Io`] when a segment cannot be read.
     pub fn lines(&self) -> Result<Vec<ExportLine>, JournalError> {
-        let audit_dir = self.state_dir.join("audit");
-        let segments = list_segments(&audit_dir)?;
-        let mut out = Vec::new();
-        let mut prev_hex = ZERO_HASH.to_owned();
-        let mut expected_seq = 1u64;
-
-        for (_, seg_path) in segments {
-            let bytes = std::fs::read(&seg_path)
-                .map_err(|err| JournalError::io(&seg_path, err.to_string()))?;
-            let text = std::str::from_utf8(&bytes).map_err(|_| {
-                JournalError::BrokenChain("journal segment is not UTF-8".to_owned())
-            })?;
-            for chunk in text.split_inclusive('\n') {
-                if chunk.is_empty() || chunk == "\n" {
-                    continue;
-                }
-                let raw_line = chunk.strip_suffix('\n').unwrap_or(chunk);
-                let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
-                let verified = verify_line(&prev_hex, line)
-                    .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
-                let (event, _) = Event::parse_line(line)
-                    .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
-                if event.seq != expected_seq {
-                    return Err(JournalError::BrokenChain(format!(
-                        "sequence {} does not match expected {expected_seq}",
-                        event.seq
-                    )));
-                }
-                out.push(ExportLine {
-                    seq: event.seq,
-                    hash: verified.hash.clone(),
-                    raw: chunk.to_owned(),
-                });
-                prev_hex = verified.hash.as_str().to_owned();
-                expected_seq = expected_seq.saturating_add(1);
-            }
-        }
-
-        Ok(out)
+        read_export_lines(&self.state_dir)
     }
 
     /// Return the `stores` list that this run's `journal.open` event carries, or an empty list.
@@ -1521,16 +1490,11 @@ impl<'a> Journal<'a> {
         writer
     }
 
-    /// Return the `to_seq` of the newest `audit.export` event, or `None` when none exists.
+    /// Return the highest `to_seq` covered contiguously from sequence 1 by recorded
+    /// `audit.export` events, or `None` when no contiguous exported prefix exists.
     #[must_use]
     pub fn last_export_to_seq(&self) -> Option<u64> {
-        let mut newest = None;
-        for event in read_valid_events_prefix(&self.state_dir) {
-            if let EventPayload::AuditExport { to_seq, .. } = event.payload {
-                newest = Some(to_seq.value());
-            }
-        }
-        newest
+        last_contiguous_export_to_seq(&self.state_dir)
     }
 
     /// Begin a store write transaction: validate the exclusive [`StoreLease`], persist
@@ -3619,6 +3583,83 @@ fn read_verified_events(state_dir: &Path) -> Result<Vec<Event>, JournalError> {
         }
     }
     Ok(events)
+}
+
+/// Read every stored journal line in `seq` order across all segments without opening or
+/// mutating the journal (`audit-export`).
+///
+/// Enforces strict UTF-8 and clean `\n`-terminated line boundaries on every segment so no
+/// unterminated or blank line can be concatenated across segments into an unverifiable copy.
+///
+/// # Errors
+///
+/// Returns [`JournalError::BrokenChain`] when any segment lacks a trailing `\n`, contains a
+/// blank line or interior `\r`, or fails chain/sequence verification, or [`JournalError::Io`]
+/// when a segment cannot be read.
+pub fn read_export_lines(state_dir: &Path) -> Result<Vec<ExportLine>, JournalError> {
+    let audit_dir = state_dir.join("audit");
+    let segments = list_segments(&audit_dir)?;
+    let mut out = Vec::new();
+    let mut prev_hex = ZERO_HASH.to_owned();
+    let mut expected_seq = 1u64;
+
+    for (_, seg_path) in segments {
+        let bytes =
+            std::fs::read(&seg_path).map_err(|err| JournalError::io(&seg_path, err.to_string()))?;
+        let text = std::str::from_utf8(&bytes)
+            .map_err(|_| JournalError::BrokenChain("journal segment is not UTF-8".to_owned()))?;
+        if !text.is_empty() && !text.ends_with('\n') {
+            return Err(JournalError::BrokenChain(
+                "unterminated journal segment line".to_owned(),
+            ));
+        }
+        for chunk in text.split_inclusive('\n') {
+            let Some(raw_line) = chunk.strip_suffix('\n') else {
+                return Err(JournalError::BrokenChain(
+                    "unterminated journal segment line".to_owned(),
+                ));
+            };
+            let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
+            if line.is_empty() || line.contains('\r') {
+                return Err(JournalError::BrokenChain(
+                    "malformed journal line boundary".to_owned(),
+                ));
+            }
+            let verified = verify_line(&prev_hex, line)
+                .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
+            let (event, _) = Event::parse_line(line)
+                .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
+            if event.seq != expected_seq {
+                return Err(JournalError::BrokenChain(format!(
+                    "sequence {} does not match expected {expected_seq}",
+                    event.seq
+                )));
+            }
+            out.push(ExportLine {
+                seq: event.seq,
+                hash: verified.hash.clone(),
+                raw: chunk.to_owned(),
+            });
+            prev_hex = verified.hash.as_str().to_owned();
+            expected_seq = expected_seq.saturating_add(1);
+        }
+    }
+
+    Ok(out)
+}
+
+/// Return the highest sequence number covered contiguously from sequence 1 by recorded
+/// `audit.export` events in `state_dir`.
+#[must_use]
+pub fn last_contiguous_export_to_seq(state_dir: &Path) -> Option<u64> {
+    contiguous_export_coverage(&read_valid_events_prefix(state_dir)).map(|cov| cov.covered_to)
+}
+
+/// Return the newest timestamp of the receipts forming contiguous `audit.export` coverage
+/// from sequence 1 in `state_dir`.
+#[must_use]
+pub fn last_contiguous_export_time(state_dir: &Path) -> Option<Now> {
+    contiguous_export_coverage(&read_valid_events_prefix(state_dir)).map(|cov| cov.newest_time)
 }
 
 /// Read all valid events from the journal in segment order, stopping at the first
