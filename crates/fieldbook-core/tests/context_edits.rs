@@ -11,13 +11,14 @@ use std::path::Path;
 
 use fieldbook_core::assist::{
     Budget, ContextIds, ContextPack, Edits, Include, NamedPack, Origin, Scope, Why, apply_edits,
-    context_pack, resolve_pack, scalar_count, view_fingerprint,
+    apply_edits_for, context_pack, context_pack_for, resolve_pack, scalar_count, view_fingerprint,
 };
 use fieldbook_core::audit::Now;
 use fieldbook_core::authz::ReadableStores;
 use fieldbook_core::check::{Host, Model, Options, Tree, load};
 use fieldbook_core::date::CivilDate;
-use fieldbook_core::egress::{Decision, Dest, LabelledView, Shipped, check};
+use fieldbook_core::egress::{Decision, Delivery, Dest, LabelledView, Shipped, Transfer, check};
+use fieldbook_core::labels::{LabelId, LabelSet};
 use fieldbook_core::policy::{EffectivePolicy, OwnerSettings, Policy, PolicyState};
 
 const POLICY_CONTEXT: &str = include_str!("../../../tests/fixtures/policy/context.toml");
@@ -285,7 +286,8 @@ fn a_restored_opponent_still_carries_its_conflict_styling() {
         &Include::default(),
     );
 
-    // Remove the anchor; the remaining claim is the only one left.
+    // Removing the anchor drops the whole optional conflict group so no partial conflict group
+    // can be sent (HG-02).
     let removed = apply_edits(
         &view,
         &base,
@@ -295,11 +297,26 @@ fn a_restored_opponent_still_carries_its_conflict_styling() {
         },
         BUDGET,
     );
+    assert!(removed.request_budget().sendable);
+    for id in ["CL-CMP-0001", "XC-01", "CL-CMP-0002"] {
+        assert!(
+            !removed.blocks().iter().any(|b| b.id == id),
+            "removing CL-CMP-0001 must drop the whole conflict group ({id})"
+        );
+    }
 
-    // Empty edits re-include the removed claim through `CL-CMP-0002`'s conflict closure. The
-    // restored claim is absent from the snapshot, so an opponent map computed before inclusion
-    // stabilizes leaves both sides unstyled and a later pass relabels them.
-    let restored = apply_edits(&view, &removed, &Edits::default(), BUDGET);
+    // Explicitly re-adding `CL-CMP-0001` restores the complete conflict group with `CL-CMP-0001`
+    // keeping its own status and `CL-CMP-0002` styled as its contradicted opponent.
+    let restored = apply_edits(
+        &view,
+        &removed,
+        &Edits {
+            added: vec!["CL-CMP-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(restored.request_budget().sendable);
     assert_eq!(
         claim_status(&restored, "CL-CMP-0001"),
         "primary_source_supported",
@@ -728,4 +745,460 @@ fn budget_reservation_matches_final_serialization_and_json_escape_expansion() {
     // serialized payload prevents bypass.
     let cap = raw_scalars + 1;
     assert!(json_scalars > cap);
+}
+
+#[test]
+fn explicitly_pinned_related_claims_remain_pinned_across_rebuilds() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "escalation",
+        &Scope::Area("est".to_owned()),
+        BUDGET,
+        &Include::default(),
+    );
+
+    // Pin two conflicting claims together: the second is already reached through the first pin's
+    // conflict closure, yet must remain `Origin::Pinned`.
+    let pinned_pair = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["CL-CMP-0001".to_owned(), "CL-CMP-0002".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    for id in ["CL-CMP-0001", "CL-CMP-0002"] {
+        let item = pinned_pair
+            .items()
+            .iter()
+            .find(|i| i.unit == id)
+            .unwrap_or_else(|| panic!("{id} missing"));
+        assert_eq!(
+            item.origin,
+            Origin::Pinned,
+            "{id} must keep Origin::Pinned even when reached by another pin's closure"
+        );
+        assert!(item.included);
+    }
+
+    // A subsequent no-op rebuild preserves both explicit pins.
+    let rebuilt = apply_edits(&view, &pinned_pair, &Edits::default(), BUDGET);
+    for id in ["CL-CMP-0001", "CL-CMP-0002"] {
+        let item = rebuilt.items().iter().find(|i| i.unit == id).unwrap();
+        assert_eq!(
+            item.origin,
+            Origin::Pinned,
+            "{id} must stay pinned on rebuild"
+        );
+        assert!(item.included);
+    }
+
+    // Pinning a page and one of its cited claims also keeps both marked `Origin::Pinned`.
+    let pinned_page_and_claim = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["cmp-system-review".to_owned(), "CL-CMP-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    for id in ["cmp-system-review", "CL-CMP-0001"] {
+        let item = pinned_page_and_claim
+            .items()
+            .iter()
+            .find(|i| i.unit == id)
+            .unwrap();
+        assert_eq!(item.origin, Origin::Pinned);
+        assert!(item.included);
+    }
+}
+
+#[test]
+fn removed_unavailable_pin_stays_removed_across_rebuilds_until_repinned() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "withholding",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    let with_missing = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["MISSING-UNIT-01".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(!with_missing.request_budget().sendable);
+
+    let after_remove = apply_edits(
+        &view,
+        &with_missing,
+        &Edits {
+            removed: vec!["MISSING-UNIT-01".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(after_remove.request_budget().sendable);
+    let removed_item = after_remove
+        .items()
+        .iter()
+        .find(|i| i.unit == "MISSING-UNIT-01")
+        .unwrap();
+    assert!(!removed_item.included);
+    assert_ne!(removed_item.origin, Origin::Pinned);
+
+    // Subsequent default rebuild and unrelated edits must keep the removal effective.
+    let rebuilt_default = apply_edits(&view, &after_remove, &Edits::default(), BUDGET);
+    assert!(
+        rebuilt_default.request_budget().sendable,
+        "a removed unavailable pin must not disable send again on a later rebuild"
+    );
+    let rebuilt_with_add = apply_edits(
+        &view,
+        &rebuilt_default,
+        &Edits {
+            added: vec!["est-rate-reference".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(rebuilt_with_add.request_budget().sendable);
+
+    // Explicitly pinning it again blocks send again.
+    let repinned = apply_edits(
+        &view,
+        &rebuilt_with_add,
+        &Edits {
+            pinned: vec!["MISSING-UNIT-01".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(!repinned.request_budget().sendable);
+}
+
+#[test]
+fn removing_a_pin_does_not_introduce_or_leave_unneeded_dependencies() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "escalation",
+        &Scope::Area("est".to_owned()),
+        BUDGET,
+        &Include::default(),
+    );
+    for dep in [
+        "cmp-system-review",
+        "CL-CMP-0001",
+        "XC-01",
+        "CL-CMP-0002",
+        "S-0001-v1",
+    ] {
+        assert!(!base.items().iter().any(|i| i.unit == dep));
+    }
+
+    // Same-edit pin + remove must not expand closure.
+    let same_call = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["cmp-system-review".to_owned()],
+            removed: vec!["cmp-system-review".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(same_call.request_budget().sendable);
+    for dep in ["CL-CMP-0001", "XC-01", "CL-CMP-0002", "S-0001-v1"] {
+        assert!(
+            !same_call.items().iter().any(|i| i.unit == dep),
+            "removed pin must not introduce {dep}"
+        );
+    }
+
+    // Two-step pin followed by removal must not keep orphaned closure items included.
+    let pinned = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["cmp-system-review".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(pinned.blocks().iter().any(|b| b.id == "CL-CMP-0001"));
+
+    let unpinned = apply_edits(
+        &view,
+        &pinned,
+        &Edits {
+            removed: vec!["cmp-system-review".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(unpinned.request_budget().sendable);
+    for dep in [
+        "cmp-system-review",
+        "CL-CMP-0001",
+        "XC-01",
+        "CL-CMP-0002",
+        "S-0001-v1",
+    ] {
+        assert!(
+            !unpinned.blocks().iter().any(|b| b.id == dep),
+            "orphaned pin dependency {dep} must not stay included after removing the pin"
+        );
+    }
+
+    // If another remaining pin still requires `CL-CMP-0001`, removing `cmp-system-review` keeps
+    // `CL-CMP-0001` and its conflict closure included.
+    let both_pinned = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["cmp-system-review".to_owned(), "CL-CMP-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    let page_removed = apply_edits(
+        &view,
+        &both_pinned,
+        &Edits {
+            removed: vec!["cmp-system-review".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(page_removed.request_budget().sendable);
+    assert!(
+        !page_removed
+            .blocks()
+            .iter()
+            .any(|b| b.id == "cmp-system-review")
+    );
+    for needed in ["CL-CMP-0001", "XC-01", "CL-CMP-0002", "S-0001-v1"] {
+        assert!(
+            page_removed.blocks().iter().any(|b| b.id == needed),
+            "remaining pinned claim still requires {needed}"
+        );
+    }
+}
+
+// control: HG-02
+#[test]
+fn removing_a_conflict_row_or_opponent_never_sends_a_partial_conflict_group() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "CL-CMP-0001",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    // Optional conflict group: removing the conflict row or either claim drops the whole group so
+    // no partial conflict group is sent.
+    for target in ["XC-01", "CL-CMP-0002", "CL-CMP-0001"] {
+        let edited = apply_edits(
+            &view,
+            &base,
+            &Edits {
+                removed: vec![target.to_owned()],
+                ..Edits::default()
+            },
+            BUDGET,
+        );
+        assert!(
+            edited.request_budget().sendable,
+            "dropping the whole optional group for {target} leaves the remaining pack sendable"
+        );
+        for member in ["CL-CMP-0001", "XC-01", "CL-CMP-0002"] {
+            assert!(
+                !edited.blocks().iter().any(|b| b.id == member),
+                "removing {target} must not leave {member} in a partial conflict group"
+            );
+        }
+        assert!(!edited.to_text().contains("--- claim CL-CMP-0001 ---"));
+        assert!(!edited.to_text().contains("--- claim CL-CMP-0002 ---"));
+        assert!(!edited.to_text().contains("--- conflict XC-01 ---"));
+    }
+
+    // Pinned claim + explicitly removed conflict row or opponent: the explicit removal stays in
+    // effect and disables send rather than allowing a partial conflict group to be sent.
+    let pinned = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["CL-CMP-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    for removed_dep in ["XC-01", "CL-CMP-0002"] {
+        let broken = apply_edits(
+            &view,
+            &pinned,
+            &Edits {
+                removed: vec![removed_dep.to_owned()],
+                ..Edits::default()
+            },
+            BUDGET,
+        );
+        assert!(
+            !broken.request_budget().sendable,
+            "pinned CL-CMP-0001 with removed {removed_dep} must not be sendable"
+        );
+        assert!(
+            !broken
+                .items()
+                .iter()
+                .find(|i| i.unit == removed_dep)
+                .unwrap()
+                .included
+        );
+        // No-op rebuild keeps the broken pinned conflict unsendable until repaired.
+        let still_broken = apply_edits(&view, &broken, &Edits::default(), BUDGET);
+        assert!(!still_broken.request_budget().sendable);
+
+        // Removing the pin resolves the partial conflict cleanly.
+        let unpinned = apply_edits(
+            &view,
+            &still_broken,
+            &Edits {
+                removed: vec!["CL-CMP-0001".to_owned()],
+                ..Edits::default()
+            },
+            BUDGET,
+        );
+        assert!(unpinned.request_budget().sendable);
+        for member in ["CL-CMP-0001", "XC-01", "CL-CMP-0002"] {
+            assert!(!unpinned.blocks().iter().any(|b| b.id == member));
+        }
+    }
+}
+
+#[test]
+fn explicit_rules_and_question_reservations_over_limit_disable_send() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let budget = Budget {
+        limit: 500,
+        rules: 600,
+        question: 20,
+        history: 0,
+        repair: 0,
+    };
+    let pack = context_pack(
+        &view,
+        "rate window",
+        &Scope::All,
+        budget,
+        &Include::default(),
+    );
+    let rb = pack.request_budget();
+    assert!(
+        !rb.sendable,
+        "explicit rules reservation over limit must disable send"
+    );
+    assert!(rb.rules >= 600);
+    assert!(rb.total > rb.limit);
+    assert_eq!(rb.over_by, rb.total - rb.limit);
+}
+
+#[test]
+fn crlf_question_produces_lf_only_pack_output() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let question = "first line\r\nsecond line\rthird";
+    let pack = context_pack(&view, question, &Scope::All, BUDGET, &Include::default());
+    let text = pack.to_text();
+    assert!(!text.contains('\r'), "pack output must be LF-only");
+    assert!(text.contains("Question: first line\nsecond line\nthird"));
+    assert_eq!(pack.request_budget().total, scalar_count(&text));
+}
+
+#[test]
+fn apply_edits_for_recomputes_banners_and_enforces_exact_delivery() {
+    let model = load_tree(mini_tree());
+    let old_policy_text = POLICY_CONTEXT.replace(
+        "banner = \"NP-0007: restricted to the named counterparty\"",
+        "banner = \"OLD BANNER TEXT\"",
+    );
+    let old_policy = EffectivePolicy::new(
+        &PolicyState::Loaded(Policy::parse(&old_policy_text, None).unwrap()),
+        &OwnerSettings::unset(),
+    );
+    let new_policy_text = POLICY_CONTEXT.replace(
+        "banner = \"NP-0007: restricted to the named counterparty\"",
+        "banner = \"NEW BANNER TEXT\"",
+    );
+    let new_policy = EffectivePolicy::new(
+        &PolicyState::Loaded(Policy::parse(&new_policy_text, None).unwrap()),
+        &OwnerSettings::unset(),
+    );
+
+    let view_old = view_for(&model, &old_policy);
+    let view_new = view_for(&model, &new_policy);
+    let q_labels =
+        LabelSet::owner_supplied().union(&LabelSet::from_ids([LabelId::parse("np-0007").unwrap()]));
+    let pack_old = context_pack_for(
+        &view_old,
+        &Dest::Handoff,
+        Some(&old_policy),
+        "rate window",
+        &q_labels,
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+    assert!(pack_old.to_text().contains("OLD BANNER TEXT"));
+    assert!(!pack_old.to_text().contains("NEW BANNER TEXT"));
+
+    let rebuilt = apply_edits_for(
+        &view_new,
+        &Dest::Handoff,
+        Some(&new_policy),
+        &pack_old,
+        &Edits::default(),
+        BUDGET,
+    );
+    assert!(rebuilt.to_text().contains("NEW BANNER TEXT"));
+    assert!(!rebuilt.to_text().contains("OLD BANNER TEXT"));
+
+    // Exact delivery check under `new_policy` (which does not allow `np-0007`) must still deny
+    // delivery because the question carried `np-0007`.
+    let delivery = Delivery::new(
+        vec![Transfer::reply(
+            "handoff:stdout",
+            rebuilt.to_text().as_bytes(),
+        )],
+        None,
+    );
+    let decision = check(
+        &new_policy,
+        &Dest::Handoff,
+        Some(rebuilt.labels()),
+        Some(&delivery),
+        now(),
+        Shipped::Hours(1),
+    );
+    assert!(
+        matches!(decision, Decision::Denied(_)),
+        "exact delivery under a policy that disallows a retained question label must be denied"
+    );
 }
