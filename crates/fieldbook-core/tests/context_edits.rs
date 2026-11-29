@@ -729,3 +729,186 @@ fn budget_reservation_matches_final_serialization_and_json_escape_expansion() {
     let cap = raw_scalars + 1;
     assert!(json_scalars > cap);
 }
+
+// -----------------------------------------------------------------------------
+// Rebuild regressions: pins, removals, conflict groups, and notices (steps 3, 4, 10)
+// -----------------------------------------------------------------------------
+
+#[test]
+fn a_pin_reached_through_another_pins_closure_stays_a_pin() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "escalation",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    // `CL-CMP-0001` conflicts with `CL-CMP-0002`, so the first pin reaches the second through its
+    // closure. The second is still an explicit pin.
+    let edited = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["CL-CMP-0001".to_owned(), "CL-CMP-0002".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    let opponent = edited
+        .items()
+        .iter()
+        .find(|i| i.unit == "CL-CMP-0002")
+        .unwrap();
+    assert_eq!(opponent.origin, Origin::Pinned);
+    assert!(opponent.included);
+}
+
+#[test]
+fn a_removed_unavailable_pin_stays_removed_on_rebuild() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "withholding",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+    let pinned = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["MISSING-UNIT-01".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(!pinned.request_budget().sendable);
+
+    let removed = apply_edits(
+        &view,
+        &pinned,
+        &Edits {
+            removed: vec!["MISSING-UNIT-01".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(removed.request_budget().sendable);
+
+    let rebuilt = apply_edits(&view, &removed, &Edits::default(), BUDGET);
+    assert!(
+        rebuilt.request_budget().sendable,
+        "a removed unavailable pin must not disable send on a later rebuild"
+    );
+    let item = rebuilt
+        .items()
+        .iter()
+        .find(|i| i.unit == "MISSING-UNIT-01")
+        .unwrap();
+    assert!(!item.included);
+}
+
+#[test]
+fn removing_a_pin_brings_no_closure() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    // A query that matches nothing, so no item in the base pack reaches `CL-CMP-0001`.
+    let base = context_pack(
+        &view,
+        "zzqx-no-such-term",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    let edited = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            pinned: vec!["CL-CMP-0001".to_owned()],
+            removed: vec!["CL-CMP-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(
+        !edited
+            .items()
+            .iter()
+            .any(|i| i.included && i.via.as_deref() == Some("CL-CMP-0001")),
+        "a removed pin must not bring dependencies its remaining selection does not require"
+    );
+}
+
+#[test]
+fn a_no_op_rebuild_keeps_each_claim_status() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    for question in ["CL-CMP-0001", "CL-CMP-0002", "escalation"] {
+        let base = context_pack(&view, question, &Scope::All, BUDGET, &Include::default());
+        let again = apply_edits(&view, &base, &Edits::default(), BUDGET);
+        for block in base.blocks().iter().filter(|b| b.kind == "claim") {
+            assert_eq!(
+                claim_status(&again, &block.id),
+                claim_status(&base, &block.id),
+                "{question}: {} changed status on a no-op rebuild",
+                block.id
+            );
+        }
+    }
+}
+
+#[test]
+fn removing_a_conflict_opponent_does_not_send_a_partial_group() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "CL-CMP-0001",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    let edited = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            removed: vec!["CL-CMP-0002".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(
+        !edited.blocks().iter().any(|b| b.id == "XC-01"),
+        "a conflict row whose opponent is removed must not be sent"
+    );
+    assert!(!edited.blocks().iter().any(|b| b.id == "CL-CMP-0002"));
+    assert!(
+        edited.blocks().iter().any(|b| b.id == "CL-CMP-0001"),
+        "the selected claim stays in the pack"
+    );
+}
+
+#[test]
+fn a_rebuild_reports_the_current_policy_omission_count() {
+    let model = load_tree(mini_tree());
+    let base = context_pack(
+        &view_for(&model, &policy_default()),
+        "withholding",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    let current = view_for(&model, &policy_with_np());
+    let edited = apply_edits(&current, &base, &Edits::default(), BUDGET);
+    assert_eq!(
+        edited.left_out_line(),
+        current.left_out_line(&Dest::Handoff).as_str()
+    );
+}

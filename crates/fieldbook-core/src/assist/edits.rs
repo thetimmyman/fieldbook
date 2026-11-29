@@ -42,7 +42,7 @@ pub struct Edits {
 /// the current view no longer holds.
 fn claim_ids(
     items: &[ContextItem],
-    removed_set: &BTreeSet<&str>,
+    removed_set: &BTreeSet<String>,
     catalog: &ViewCatalog,
 ) -> Vec<String> {
     items
@@ -78,7 +78,7 @@ pub fn apply_edits(
 ) -> ContextPack {
     let catalog = ViewCatalog::from_view(view);
     let budget = budget.into();
-    let removed_set: BTreeSet<&str> = edits.removed.iter().map(String::as_str).collect();
+    let mut removed_set: BTreeSet<String> = edits.removed.iter().cloned().collect();
 
     // Index existing items from `pack` preserving their order.
     let mut existing: Vec<ContextItem> = pack.items().to_vec();
@@ -191,6 +191,8 @@ pub fn apply_edits(
         .map(|item| (item.unit.clone(), item))
         .collect();
 
+    // Every pin is listed as a pin before any pin's closure is walked, so a pin that another pin's
+    // closure reaches first stays `Pinned` rather than becoming an `Auto` dependency.
     for pin_id in &pin_ids {
         if !seen.insert(pin_id.clone()) {
             continue;
@@ -208,7 +210,11 @@ pub fn apply_edits(
             included: available,
             stale,
         });
-        if available {
+    }
+    // A pin removed in this edit brings no closure: removing a pin must not introduce dependencies
+    // that no remaining selection requires.
+    for pin_id in &pin_ids {
+        if catalog.units.contains_key(pin_id) && !removed_set.contains(pin_id.as_str()) {
             push_pin_closure(pin_id, &mut items, &mut seen);
         }
     }
@@ -265,6 +271,43 @@ pub fn apply_edits(
         }
     }
 
+    // A conflict is sent whole or not at all. An explicit removal of a conflict row, or of a claim
+    // that came in only as a conflict dependency, drops that row and the dependency claims it
+    // brought in, so no partial group is sent. A selected claim keeps its place and is left
+    // unstyled; the conflict dependencies a selected claim brings stay as before.
+    let mut dropped_conflicts: BTreeSet<String> = BTreeSet::new();
+    for item in &items {
+        if !removed_set.contains(item.unit.as_str()) {
+            continue;
+        }
+        if catalog.units.get(&item.unit).is_some_and(|u| u.kind == "conflict") {
+            dropped_conflicts.insert(item.unit.clone());
+        } else if item.origin == Origin::Auto
+            && item.why == Why::Closure
+            && let Some(entries) = catalog.claim_conflicts.get(&item.unit)
+        {
+            for (xid, _) in entries {
+                dropped_conflicts.insert(xid.as_str().to_owned());
+            }
+        }
+    }
+    if !dropped_conflicts.is_empty() {
+        let mut group_members: Vec<String> = Vec::new();
+        for item in &items {
+            let in_dropped_group = dropped_conflicts.contains(&item.unit)
+                || catalog.claim_conflicts.get(&item.unit).is_some_and(|entries| {
+                    entries
+                        .iter()
+                        .any(|(xid, _)| dropped_conflicts.contains(xid.as_str()))
+                });
+            if in_dropped_group && item.origin == Origin::Auto && item.why == Why::Closure {
+                group_members.push(item.unit.clone());
+            }
+        }
+        removed_set.extend(dropped_conflicts);
+        removed_set.extend(group_members);
+    }
+
     // Ensure any already-present conflict row/opponent for an included claim remains included
     // (unless explicitly removed). Inclusion is taken to a fixed point first: a claim restored
     // through another claim's conflict closure can bring further claims with it, and the
@@ -295,15 +338,17 @@ pub fn apply_edits(
         }
     }
 
-    // Style opponents by position once inclusion is stable. The earliest included claim of a
-    // conflict is its anchor; every later included claim of that conflict is styled as a
-    // contradicted opponent, so a claim that is re-added, pinned or restored by closure does not
-    // relabel the claim it was selected against.
-    let mut conflict_opponents: BTreeMap<String, ConflictId> = BTreeMap::new();
-    for (claim_idx, cid) in items
+    // Style conflict opponents once inclusion is stable. The anchor of a conflict is its earliest
+    // included claim that was selected (by the question, the pack, a pin, or an owner edit) rather
+    // than reached only as a conflict dependency; a conflict with no such claim is anchored at its
+    // earliest included claim. Every other included claim of that conflict is styled as its
+    // contradicted opponent. Styling follows selection rather than list position, so a rebuild
+    // keeps the status each claim was rendered with, even when an opponent was promoted ahead of
+    // the claim it opposes, and a claim that is re-added or restored does not relabel the claim it
+    // was selected against.
+    let included_claims: Vec<(String, bool)> = items
         .iter()
-        .enumerate()
-        .filter(|(_, it)| {
+        .filter(|it| {
             it.included
                 && !removed_set.contains(it.unit.as_str())
                 && catalog
@@ -311,21 +356,39 @@ pub fn apply_edits(
                     .get(&it.unit)
                     .is_some_and(|u| u.kind == "claim")
         })
-        .map(|(idx, it)| (idx, it.unit.clone()))
-        .collect::<Vec<_>>()
-    {
-        let Some(entries) = catalog.claim_conflicts.get(&cid) else {
+        .map(|it| {
+            let selected = it.origin != Origin::Auto || it.why != Why::Closure;
+            (it.unit.clone(), selected)
+        })
+        .collect();
+    let mut anchor_of: BTreeMap<String, String> = BTreeMap::new();
+    for selected_only in [true, false] {
+        for (cid, selected) in &included_claims {
+            if selected_only && !*selected {
+                continue;
+            }
+            if let Some(entries) = catalog.claim_conflicts.get(cid) {
+                for (xid, _) in entries {
+                    anchor_of
+                        .entry(xid.as_str().to_owned())
+                        .or_insert_with(|| cid.clone());
+                }
+            }
+        }
+    }
+    let mut conflict_opponents: BTreeMap<String, ConflictId> = BTreeMap::new();
+    for (cid, _) in &included_claims {
+        let Some(entries) = catalog.claim_conflicts.get(cid) else {
             continue;
         };
-        for (xid, opponents) in entries {
-            for opp in opponents {
-                if let Some(opp_idx) = items.iter().position(|it| it.unit == opp.as_str())
-                    && opp_idx > claim_idx
-                {
-                    conflict_opponents
-                        .entry(opp.as_str().to_owned())
-                        .or_insert_with(|| xid.clone());
-                }
+        for (xid, _) in entries {
+            if anchor_of
+                .get(xid.as_str())
+                .is_some_and(|anchor| anchor != cid)
+            {
+                conflict_opponents
+                    .entry(cid.clone())
+                    .or_insert_with(|| xid.clone());
             }
         }
     }
@@ -336,6 +399,11 @@ pub fn apply_edits(
     for item in &mut items {
         if removed_set.contains(item.unit.as_str()) {
             item.included = false;
+            // A removed unavailable pin stops being a pin, so a later rebuild cannot revive it as a
+            // send blocker.
+            if item.origin == Origin::Pinned && !catalog.units.contains_key(&item.unit) {
+                item.origin = Origin::Auto;
+            }
             non_budget_excluded.insert(item.unit.clone());
         } else if !item.included {
             non_budget_excluded.insert(item.unit.clone());
@@ -390,8 +458,8 @@ pub fn apply_edits(
         pack.question().to_owned(),
         pack.scope().clone(),
         pack.question_labels_ref().cloned(),
-        pack.banners_ref().clone(),
-        pack.left_out_line().to_owned(),
+        pack.dest_ref(),
+        pack.policy_ref(),
         items,
         &mandatory,
         &non_budget_excluded,

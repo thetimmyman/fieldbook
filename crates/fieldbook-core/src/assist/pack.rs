@@ -69,6 +69,12 @@ pub struct ContextPack {
     question_labels: Option<LabelSet>,
     #[serde(skip)]
     banners: BTreeMap<LabelId, String>,
+    /// Destination the pack was built for; its omission notice is re-derived from the view on rebuild.
+    #[serde(skip)]
+    dest: Dest,
+    /// Policy the pack was built under; its label banners are re-derived on rebuild.
+    #[serde(skip)]
+    policy: Option<EffectivePolicy>,
 }
 
 impl ContextPack {
@@ -142,8 +148,12 @@ impl ContextPack {
         self.question_labels.as_ref()
     }
 
-    pub(crate) const fn banners_ref(&self) -> &BTreeMap<LabelId, String> {
-        &self.banners
+    pub(crate) const fn dest_ref(&self) -> &Dest {
+        &self.dest
+    }
+
+    pub(crate) const fn policy_ref(&self) -> Option<&EffectivePolicy> {
+        self.policy.as_ref()
     }
 
     /// Serializes the context pack to plain text according to the frozen pack layout (`LF` only,
@@ -290,6 +300,8 @@ impl<'a> PackSource<'a> {
                 preamble,
                 question_labels: None,
                 banners: BTreeMap::new(),
+                dest: dest.clone(),
+                policy: None,
             };
         };
 
@@ -565,6 +577,8 @@ impl<'a> PackSource<'a> {
             preamble,
             question_labels: None,
             banners: BTreeMap::new(),
+            dest: dest.clone(),
+            policy: None,
         }
     }
 }
@@ -627,8 +641,6 @@ pub fn context_pack_for(
 ) -> ContextPack {
     let catalog = ViewCatalog::from_view(view);
     let budget = budget.into();
-    let left_out_line = view.left_out_line(dest);
-    let banners = collect_banners(policy);
 
     let mut items: Vec<ContextItem> = Vec::new();
     let mut seen: BTreeSet<String> = BTreeSet::new();
@@ -949,8 +961,8 @@ pub fn context_pack_for(
         question.to_owned(),
         scope.clone(),
         q_labels,
-        banners,
-        left_out_line,
+        dest,
+        policy,
         items,
         &mandatory,
         &non_budget_excluded,
@@ -970,8 +982,8 @@ pub(crate) fn finalize_pack(
     question: String,
     scope: Scope,
     question_labels: Option<LabelSet>,
-    banners: BTreeMap<LabelId, String>,
-    left_out_line: String,
+    dest: &Dest,
+    policy: Option<&EffectivePolicy>,
     mut items: Vec<ContextItem>,
     mandatory: &BTreeSet<String>,
     non_budget_excluded: &BTreeSet<String>,
@@ -981,6 +993,10 @@ pub(crate) fn finalize_pack(
 ) -> ContextPack {
     let preamble = read_preamble(view);
     let fp = catalog.fingerprint();
+    // The omission notice and label banners are derived from the destination, the policy and the
+    // view being packed, so a rebuild reports the current count rather than an earlier one.
+    let left_out_line = view.left_out_line(dest);
+    let banners = collect_banners(policy);
 
     // Build atomic dependency groups over currently included items so a claim and its conflict
     // dependencies are always kept or dropped together.
@@ -1121,6 +1137,8 @@ pub(crate) fn finalize_pack(
         preamble,
         question_labels,
         banners,
+        dest: dest.clone(),
+        policy: policy.cloned(),
     }
 }
 
