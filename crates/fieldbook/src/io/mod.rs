@@ -330,8 +330,10 @@ pub fn write_export(
     path: &Path,
     bytes: &[u8],
 ) -> Result<bool, WriteExportError> {
+    if std::fs::symlink_metadata(path).is_ok_and(|meta| meta.file_type().is_symlink()) {
+        return Err(WriteExportError::Io(Error::OutOfScope(path.to_path_buf())));
+    }
     match world.read_file(path) {
-        Ok(Some(existing)) if existing.is_empty() => {}
         Ok(Some(existing)) => {
             if existing == bytes {
                 return Ok(false);
@@ -345,7 +347,11 @@ pub fn write_export(
         Ok(_) => {}
         Err(Error::Io { message, .. }) if message == atomic::ALREADY_EXISTS => {
             // Another program created the name after the check above: the same bytes are
-            // fine, other bytes are a conflict, and nothing was replaced either way.
+            // fine (for a plain file), other bytes (including zero bytes) or a symlink are a
+            // conflict, and nothing was replaced either way.
+            if std::fs::symlink_metadata(path).is_ok_and(|meta| meta.file_type().is_symlink()) {
+                return Err(WriteExportError::Conflict);
+            }
             return match world.read_file(path) {
                 Ok(Some(existing)) if existing == bytes => Ok(false),
                 Ok(_) => Err(WriteExportError::Conflict),
@@ -355,6 +361,39 @@ pub fn write_export(
         Err(err) => return Err(WriteExportError::Io(err)),
     }
     Ok(true)
+}
+
+/// Return the sorted entry names inside `dir` without following symbolic links.
+pub(crate) fn list_dir_entry_names(dir: &Path) -> Result<Vec<String>, WorldError> {
+    let mut names = Vec::new();
+    let entries = std::fs::read_dir(dir).map_err(|err| WorldError::new(dir, err.to_string()))?;
+    for entry in entries {
+        let entry = entry.map_err(|err| WorldError::new(dir, err.to_string()))?;
+        if let Some(name) = entry.file_name().to_str() {
+            names.push(name.to_owned());
+        }
+    }
+    names.sort();
+    Ok(names)
+}
+
+/// Return `true` when `path` is a symbolic link (or Windows reparse point).
+pub(crate) fn is_symlink_entry(path: &Path) -> bool {
+    let Ok(meta) = std::fs::symlink_metadata(path) else {
+        return false;
+    };
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt as _;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+            return true;
+        }
+    }
+    false
 }
 
 /// Builds the state lines of `status` from `state_dir`: the backup line first, then the role

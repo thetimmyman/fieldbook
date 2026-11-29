@@ -12,9 +12,7 @@
 use std::collections::BTreeSet;
 
 use fieldbook_core::assist::{Budget, ContextPack, Include, Scope, context_pack_for, export_units};
-use fieldbook_core::audit::{
-    DestKind, EventPayload, Kind, RecordRef, RefuseAbout, Sha256, Via, Word,
-};
+use fieldbook_core::audit::{DestKind, EventPayload, RecordRef, RefuseAbout, Sha256, Via, Word};
 use fieldbook_core::authz::ReadableStores;
 use fieldbook_core::check::{Code, Host, Options, load};
 use fieldbook_core::egress::{
@@ -26,7 +24,6 @@ use fieldbook_core::report::ContextReport;
 use crate::asked::{Cited, Hits, TOP_IDS, Via as AskedVia};
 use crate::cli::{ContextArgs, EXIT_IO, EXIT_OK, EXIT_USAGE};
 use crate::ctx::Ctx;
-use crate::io::journal::read_valid_events_prefix;
 use crate::io::state::{self, read_asked_settings};
 use crate::policy::PolicyCtx;
 use crate::{Outcome, World};
@@ -205,11 +202,7 @@ pub fn run(args: &ContextArgs, policy_ctx: &PolicyCtx, world: &dyn World) -> Out
 
     let effective = world.effective_policy();
     let now = world.now();
-    let last_export = read_valid_events_prefix(world.state_dir())
-        .iter()
-        .rev()
-        .find(|ev| ev.kind() == Kind::AuditExport)
-        .map(|ev| ev.time);
+    let last_export = crate::io::journal::last_contiguous_export_time(world.state_dir());
     let shipped = egress::shipped(last_export, now);
 
     // 3. Step 6(a): Label the question with `labels::for_text` and inspect `labels::markings_in`.

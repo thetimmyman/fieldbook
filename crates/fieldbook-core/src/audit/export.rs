@@ -8,9 +8,9 @@ use std::fmt;
 
 use crate::check::Code;
 
-use super::Event;
 use super::chain::{compute_hash, split_hash_suffix};
 use super::vocab::{NIL_UUID, Sha256, ZERO_HASH};
+use super::{Event, EventPayload, Now};
 
 /// Manifest schema version written by [`ExportPlan::manifest_text`].
 pub const MANIFEST_VERSION: u32 = 1;
@@ -55,6 +55,11 @@ pub enum ExportError {
         /// The rejected `since` value.
         since: u64,
     },
+    /// A stored journal line does not end with a clean single line feed.
+    MalformedLine {
+        /// Sequence number of the malformed line.
+        seq: u64,
+    },
 }
 
 impl fmt::Display for ExportError {
@@ -64,8 +69,114 @@ impl fmt::Display for ExportError {
                 write!(f, "nothing new; the journal ends at {last_seq}")
             }
             Self::OutOfRange { since } => write!(f, "the export cannot start at {since}"),
+            Self::MalformedLine { seq } => {
+                write!(f, "journal line {seq} has a malformed line boundary")
+            }
         }
     }
+}
+
+/// Which artifact of an export pair a sink file name denotes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportArtifactKind {
+    /// The exported journal segment (`.jsonl`).
+    Segment,
+    /// The companion manifest (`.manifest.toml`).
+    Manifest,
+}
+
+/// Contiguous exported prefix starting at sequence 1, with the newest timestamp of the
+/// receipts that form or extend that contiguous coverage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ExportCoverage {
+    /// Highest sequence number covered contiguously from sequence 1.
+    pub covered_to: u64,
+    /// Timestamp of the newest receipt contributing to `1..=covered_to`.
+    pub newest_time: Now,
+}
+
+/// Compute the contiguous exported prefix starting from sequence 1 across `events`.
+///
+/// Only valid `audit.export` ranges (`1 <= from_seq <= to_seq`) that connect continuously from
+/// sequence 1 advance the covered end and freshness timestamp. Gapped exports (where
+/// `from_seq > covered_to + 1`) are ignored until the earlier gap is filled, so a failed or
+/// gapped attempt preserves the previous valid receipt.
+#[must_use]
+pub fn contiguous_export_coverage(events: &[Event]) -> Option<ExportCoverage> {
+    let mut ranges: Vec<(u64, u64, Now)> = events
+        .iter()
+        .filter_map(|event| match &event.payload {
+            EventPayload::AuditExport {
+                from_seq, to_seq, ..
+            } if from_seq.value() >= 1 && to_seq.value() >= from_seq.value() => {
+                Some((from_seq.value(), to_seq.value(), event.time))
+            }
+            _ => None,
+        })
+        .collect();
+    ranges.sort_by(|a, b| {
+        a.0.cmp(&b.0)
+            .then_with(|| b.1.cmp(&a.1))
+            .then_with(|| a.2.cmp(&b.2))
+    });
+
+    let mut covered_to = 0u64;
+    let mut newest_time: Option<Now> = None;
+    for (from, to, time) in ranges {
+        if from > covered_to.saturating_add(1) {
+            break;
+        }
+        if to > covered_to || (from == 1 && to == covered_to) {
+            covered_to = to;
+            newest_time = Some(match newest_time {
+                Some(prev) if prev >= time => prev,
+                _ => time,
+            });
+        }
+    }
+    newest_time.map(|newest_time| ExportCoverage {
+        covered_to,
+        newest_time,
+    })
+}
+
+/// Parse a canonical export segment or manifest file name belonging to `(writer, chain_id)`.
+///
+/// Returns `(first_seq, last_seq, kind)` when `name` matches
+/// `journal-w<writer>-<chain12>-<first_seq:06>-<last_seq>.{jsonl,manifest.toml}` with
+/// `1 <= first_seq <= last_seq`.
+#[must_use]
+pub fn parse_export_filename(
+    name: &str,
+    writer: u32,
+    chain_id: &Sha256,
+) -> Option<(u64, u64, ExportArtifactKind)> {
+    let (stem, kind) = if let Some(stem) = name.strip_suffix(".jsonl") {
+        (stem, ExportArtifactKind::Segment)
+    } else {
+        let stem = name.strip_suffix(".manifest.toml")?;
+        (stem, ExportArtifactKind::Manifest)
+    };
+    let chain_prefix = &chain_id.as_str()[..12.min(chain_id.as_str().len())];
+    let prefix = format!("journal-w{writer}-{chain_prefix}-");
+    let rest = stem.strip_prefix(&prefix)?;
+    let (first_str, last_str) = rest.split_once('-')?;
+    if first_str.is_empty()
+        || last_str.is_empty()
+        || !first_str.bytes().all(|b| b.is_ascii_digit())
+        || !last_str.bytes().all(|b| b.is_ascii_digit())
+    {
+        return None;
+    }
+    let first_seq: u64 = first_str.parse().ok()?;
+    let last_seq: u64 = last_str.parse().ok()?;
+    if first_seq == 0 || last_seq < first_seq {
+        return None;
+    }
+    if first_str != format!("{first_seq:06}") || last_str != last_seq.to_string() {
+        return None;
+    }
+    Some((first_seq, last_seq, kind))
 }
 
 impl std::error::Error for ExportError {}
@@ -124,6 +235,14 @@ impl ExportPlan {
     }
 }
 
+fn has_clean_line_boundary(raw: &str) -> bool {
+    let Some(without_lf) = raw.strip_suffix('\n') else {
+        return false;
+    };
+    let body = without_lf.strip_suffix('\r').unwrap_or(without_lf);
+    !body.is_empty() && !body.contains(['\n', '\r'])
+}
+
 /// Plan the segment of `lines` from `since` to the last line.
 ///
 /// `chain_id` is the hash of line 1, `store_uid` is the nil UUID when the machine has no
@@ -132,8 +251,9 @@ impl ExportPlan {
 ///
 /// # Errors
 ///
-/// Returns [`ExportError::OutOfRange`] when `since` is 0 and
-/// [`ExportError::NothingNew`] when `since` is after the last line, or when a missing
+/// Returns [`ExportError::OutOfRange`] when `since` is 0, [`ExportError::NothingNew`] when
+/// `since` is after the last line, [`ExportError::MalformedLine`] when a selected line does
+/// not end with a single clean line feed, or [`ExportError::OutOfRange`] when a missing
 /// previous line leaves the chain link unknown.
 pub fn plan_export(
     lines: &[ExportLine],
@@ -151,16 +271,82 @@ pub fn plan_export(
     if since > last_seq {
         return Err(ExportError::NothingNew { last_seq });
     }
+    plan_export_range(
+        lines,
+        chain_id,
+        writer,
+        store_uid,
+        since,
+        last_seq,
+        policy,
+        tool_version,
+    )
+}
 
-    let selected: Vec<&ExportLine> = lines.iter().filter(|line| line.seq >= since).collect();
+/// Plan the exact inclusive segment of `lines` from `since` through `until`.
+///
+/// Used both by [`plan_export`] (`until == last_seq`) and by deterministic partial-pair
+/// reconciliation when an earlier export wrote one half of a pair for `since..=until`.
+///
+/// # Errors
+///
+/// Returns [`ExportError::OutOfRange`] when `since == 0`, `until < since`, any line in
+/// `since..=until` is missing, or the preceding line `since - 1` is missing; returns
+/// [`ExportError::NothingNew`] when `since` exceeds the journal's last sequence number; and
+/// returns [`ExportError::MalformedLine`] when any selected line lacks a clean trailing `\n`.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "matches plan_export inputs plus explicit inclusive upper bound"
+)]
+pub fn plan_export_range(
+    lines: &[ExportLine],
+    chain_id: Sha256,
+    writer: u32,
+    store_uid: &str,
+    since: u64,
+    until: u64,
+    policy: Sha256,
+    tool_version: &str,
+) -> Result<ExportPlan, ExportError> {
+    if since == 0 {
+        return Err(ExportError::OutOfRange { since });
+    }
+    let journal_last = lines.last().map_or(0, |line| line.seq);
+    if since > journal_last {
+        return Err(ExportError::NothingNew {
+            last_seq: journal_last,
+        });
+    }
+    if until < since || until > journal_last {
+        return Err(ExportError::OutOfRange { since: until });
+    }
+
+    let selected: Vec<&ExportLine> = lines
+        .iter()
+        .filter(|line| line.seq >= since && line.seq <= until)
+        .collect();
     let Some(first_line) = selected.first() else {
-        return Err(ExportError::NothingNew { last_seq });
+        return Err(ExportError::NothingNew {
+            last_seq: journal_last,
+        });
     };
     let Some(last_line) = selected.last() else {
-        return Err(ExportError::NothingNew { last_seq });
+        return Err(ExportError::NothingNew {
+            last_seq: journal_last,
+        });
     };
     let first_seq = first_line.seq;
     let last = last_line.seq;
+    if first_seq != since || last != until {
+        return Err(ExportError::OutOfRange { since });
+    }
+    let expected_len = until
+        .checked_sub(since)
+        .and_then(|d| d.checked_add(1))
+        .ok_or(ExportError::OutOfRange { since })?;
+    if (selected.len() as u64) != expected_len {
+        return Err(ExportError::OutOfRange { since });
+    }
 
     let prev = if first_seq <= 1 {
         Sha256::zero()
@@ -172,8 +358,16 @@ pub fn plan_export(
     };
 
     let mut bytes = Vec::new();
+    let mut expected_seq = first_seq;
     for line in &selected {
+        if line.seq != expected_seq {
+            return Err(ExportError::OutOfRange { since: line.seq });
+        }
+        if !has_clean_line_boundary(&line.raw) {
+            return Err(ExportError::MalformedLine { seq: line.seq });
+        }
         bytes.extend_from_slice(line.raw.as_bytes());
+        expected_seq = expected_seq.saturating_add(1);
     }
     let lines_sha256 = Sha256::digest(&bytes);
     let head = last_line.hash.clone();
@@ -249,6 +443,19 @@ pub struct Manifest {
 }
 
 impl Manifest {
+    /// Decode UTF-8 bytes and validate the manifest's keys and fields.
+    ///
+    /// # Errors
+    ///
+    /// Returns an `FB0802` finding when `bytes` is not valid UTF-8, or every finding raised
+    /// by [`Manifest::parse`].
+    pub fn parse_bytes(bytes: &[u8]) -> Result<Self, Vec<Finding>> {
+        let Ok(text) = std::str::from_utf8(bytes) else {
+            return Err(vec![whole_finding("the manifest is not valid UTF-8")]);
+        };
+        Self::parse(text)
+    }
+
     /// Parse and validate the manifest's keys and fields.
     ///
     /// # Errors
@@ -315,10 +522,24 @@ impl Manifest {
         {
             findings.push(whole_finding("the manifest store_uid is not a UUID"));
         }
-        if let (Some(first), Some(_last)) = (first_seq, last_seq)
+        if let Some(first) = first_seq
             && first == 0
         {
             findings.push(whole_finding("the manifest first_seq is 0"));
+        }
+        if let Some(last) = last_seq
+            && last == 0
+        {
+            findings.push(whole_finding("the manifest last_seq is 0"));
+        }
+        if let (Some(first), Some(last)) = (first_seq, last_seq)
+            && first > 0
+            && last > 0
+            && last < first
+        {
+            findings.push(whole_finding(
+                "the manifest last_seq is less than first_seq",
+            ));
         }
 
         if !findings.is_empty() {
@@ -420,6 +641,23 @@ pub fn is_uuid(text: &str) -> bool {
         })
 }
 
+/// Verify an exported copy from raw manifest bytes without any state folder.
+///
+/// Rejects non-UTF-8 manifest bytes before running [`verify_export`]. Never panics on arbitrary
+/// input.
+#[must_use]
+pub fn verify_export_bytes(
+    manifest_bytes: &[u8],
+    lines_bytes: &[u8],
+    expect_head: Option<&str>,
+    expect_seq: Option<u64>,
+) -> Vec<Finding> {
+    let Ok(manifest_text) = std::str::from_utf8(manifest_bytes) else {
+        return vec![whole_finding("the manifest is not valid UTF-8")];
+    };
+    verify_export(manifest_text, lines_bytes, expect_head, expect_seq)
+}
+
 /// Verify an exported copy without any state folder.
 ///
 /// Checks every manifest key and field, the segment byte digest, the hash chain recomputed
@@ -437,22 +675,38 @@ pub fn verify_export(
         Err(findings) => return findings,
     };
 
+    let Some(expected) = manifest
+        .last_seq
+        .checked_sub(manifest.first_seq)
+        .and_then(|diff| diff.checked_add(1))
+    else {
+        return vec![whole_finding("the manifest sequence range is invalid")];
+    };
+
     let mut findings = Vec::new();
-    let text = String::from_utf8_lossy(lines_bytes);
+    let actual_digest = Sha256::digest(lines_bytes);
+
+    let Ok(text) = std::str::from_utf8(lines_bytes) else {
+        if actual_digest != manifest.lines_sha256 {
+            findings.push(whole_finding("the segment digest differs"));
+        }
+        findings.push(whole_finding("the exported segment is not valid UTF-8"));
+        check_expectations(&manifest, expect_head, expect_seq, &mut findings);
+        return findings;
+    };
+
+    if !text.is_empty() && !text.ends_with('\n') {
+        findings.push(whole_finding(
+            "the exported segment does not end with a line feed",
+        ));
+    }
+
     let mut lines: Vec<&str> = text.split('\n').collect();
     if lines.last() == Some(&"") {
         lines.pop();
     }
     let found = lines.len();
-    let expected = usize::try_from(
-        manifest
-            .last_seq
-            .saturating_sub(manifest.first_seq)
-            .saturating_add(1),
-    )
-    .unwrap_or(0);
 
-    let actual_digest = Sha256::digest(lines_bytes);
     if actual_digest != manifest.lines_sha256 {
         findings.push(Finding {
             code: Code::Fb0802,
@@ -461,7 +715,7 @@ pub fn verify_export(
         });
     }
 
-    if found != expected {
+    if (found as u64) != expected {
         findings.push(Finding {
             code: Code::Fb0802,
             seq: 0,
@@ -471,6 +725,7 @@ pub fn verify_export(
 
     let mut prev_hex = manifest.prev.as_str().to_owned();
     let mut first_failure: Option<Finding> = None;
+    let mut actual_last_seq: Option<u64> = None;
     for (idx, raw_line) in lines.iter().enumerate() {
         let seq = manifest.first_seq.saturating_add(idx as u64);
         let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
@@ -497,6 +752,7 @@ pub fn verify_export(
         }
         match Event::parse_line(line) {
             Ok((event, _)) => {
+                actual_last_seq = Some(event.seq);
                 if event.seq != seq && first_failure.is_none() {
                     first_failure = Some(Finding {
                         code: Code::Fb0802,
@@ -506,6 +762,7 @@ pub fn verify_export(
                 }
             }
             Err(err) => {
+                actual_last_seq = None;
                 findings.push(Finding {
                     code: Code::Fb0801,
                     seq,
@@ -529,8 +786,35 @@ pub fn verify_export(
                 message: "the manifest head is not the last line's hash".to_owned(),
             });
         }
+        if actual_last_seq != Some(manifest.last_seq) {
+            findings.push(Finding {
+                code: Code::Fb0802,
+                seq: manifest.last_seq,
+                message: match actual_last_seq {
+                    Some(actual) => format!(
+                        "the final event carries sequence number {actual}, not {}",
+                        manifest.last_seq
+                    ),
+                    None => format!(
+                        "the copy holds no verified final event matching sequence {}",
+                        manifest.last_seq
+                    ),
+                },
+            });
+        }
     }
 
+    check_expectations(&manifest, expect_head, expect_seq, &mut findings);
+
+    findings
+}
+
+fn check_expectations(
+    manifest: &Manifest,
+    expect_head: Option<&str>,
+    expect_seq: Option<u64>,
+    findings: &mut Vec<Finding>,
+) {
     if let Some(expected_head) = expect_head
         && expected_head != manifest.head.as_str()
     {
@@ -549,8 +833,6 @@ pub fn verify_export(
             message: "the segment length does not match --expect-seq".to_owned(),
         });
     }
-
-    findings
 }
 
 /// The 64-zero hash used before the first journal line.
