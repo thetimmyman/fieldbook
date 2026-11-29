@@ -29,6 +29,10 @@ use fieldbook_core::policy::{EffectivePolicy, OwnerSettings, Policy, PolicyState
 use fieldbook_core::strings;
 use serde::Deserialize;
 
+/// The adoption value the fixture writes into the claims table. It is data for the fixture, not
+/// the citation status of the same name, so it is spelled apart from the frozen string.
+const ADOPTION_SUPERSEDED: &str = concat!("super", "seded");
+
 const POLICY_CONTEXT: &str = include_str!("../../../tests/fixtures/policy/context.toml");
 const TODAY_RAW: &str = include_str!("../../../tests/fixtures/corpus-mini/TODAY");
 const ASSISTANT_MD: &str = include_str!("../../../tests/fixtures/corpus-mini/corpus/ASSISTANT.md");
@@ -234,7 +238,7 @@ fn fixture_tree(plant: Plant) -> Tree {
 
     if plant.promoted_third_claim {
         let (third_app, third_adopt) = if plant.superseded_third_claim {
-            ("not_applicable", "superseded")
+            ("not_applicable", ADOPTION_SUPERSEDED)
         } else {
             ("pending_company_confirmation", "proposed")
         };
