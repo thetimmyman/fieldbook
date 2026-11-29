@@ -16,7 +16,7 @@ pub use context::{
     Budget, ContextIds, ContextItem, Include, NamedPack, Origin, RequestBudget, Scope, UsageError,
     Why, scalar_count,
 };
-pub use edits::{Edits, apply_edits};
+pub use edits::{Edits, apply_edits, apply_edits_for};
 pub use pack::{
     ContextPack, PackBlock, PackSource, RELATED_LIMIT, context_pack, context_pack_for, index_of,
     page_pack,
