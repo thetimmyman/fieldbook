@@ -883,6 +883,30 @@ pub fn write_in_root(
     bytes: &[u8],
     audited: &Audited,
 ) -> Result<Sha256, Error> {
+    write_in_root_with(root, rel, bytes, audited, true)
+}
+
+/// Create `rel` inside `root` atomically under `audited` without replacing an existing file.
+///
+/// Enforces the exact same lease, store-scope, containment, and symlink checks as
+/// [`write_in_root`], then publishes create-only so an occupied filename is refused instead of
+/// overwritten.
+pub(crate) fn create_in_root(
+    root: &RootPath,
+    rel: &Path,
+    bytes: &[u8],
+    audited: &Audited,
+) -> Result<Sha256, Error> {
+    write_in_root_with(root, rel, bytes, audited, false)
+}
+
+fn write_in_root_with(
+    root: &RootPath,
+    rel: &Path,
+    bytes: &[u8],
+    audited: &Audited,
+    replace: bool,
+) -> Result<Sha256, Error> {
     let raw_path = if rel.is_absolute() {
         rel.to_path_buf()
     } else {
@@ -901,7 +925,7 @@ pub fn write_in_root(
     if rechecked != resolved {
         return Err(Error::OutOfScope(raw_path));
     }
-    write_atomic(&resolved, bytes, true)
+    write_atomic(&resolved, bytes, replace)
 }
 
 pub(crate) fn check_outside_write_binding(

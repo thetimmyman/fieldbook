@@ -686,11 +686,11 @@ pub trait CallStore: Send + Sync {
     /// Returns a warning line when the stored ticket cannot be read.
     fn get_ticket(&self, id: HandoffId) -> Result<Option<StoredTicket>, String>;
 
-    /// Marks a ticket used.
+    /// Claims an unused ticket by marking it used in one atomic transition.
     ///
     /// # Errors
     ///
-    /// Returns a warning line when the ticket cannot be updated.
+    /// Returns a warning line when the ticket is missing, already used, or cannot be updated.
     fn mark_used(&self, id: HandoffId) -> Result<(), String>;
 }
 

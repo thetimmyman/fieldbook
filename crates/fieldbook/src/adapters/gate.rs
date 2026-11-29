@@ -580,15 +580,18 @@ impl Guarded {
         {
             return Err(self.invalid_error(Code::Fb0909));
         }
+        if !self.deps.journal.audited() {
+            return Err(self.invalid_error(Code::Fb0904));
+        }
         let output = Sha256::digest(pasted.as_bytes());
-        self.deps
-            .journal
-            .paste(Some(stored.meta.pack_seq), output, &stored.meta.labels)
-            .map_err(|_| self.invalid_error(Code::Fb0904))?;
         self.deps
             .store
             .mark_used(id)
             .map_err(|_warning| ModelError::new(Code::Fb0916, ErrorKind::Invalid))?;
+        self.deps
+            .journal
+            .paste(Some(stored.meta.pack_seq), output, &stored.meta.labels)
+            .map_err(|_| self.invalid_error(Code::Fb0904))?;
         Ok(ModelAnswer {
             text: pasted.to_owned(),
             request_labels: stored.meta.labels,

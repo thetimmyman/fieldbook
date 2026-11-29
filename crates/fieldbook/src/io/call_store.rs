@@ -35,6 +35,10 @@ pub struct DiskCallStore {
     /// between an unlocked look and the lease does.
     #[cfg(any(test, feature = "test-hooks"))]
     before_write_lease: std::sync::Mutex<Option<fn(&Path)>>,
+    /// Runs once just before retention appends its `purge` audit event, after the journal has
+    /// opened and acquired its state scope.
+    #[cfg(any(test, feature = "test-hooks"))]
+    before_purge_append: std::sync::Mutex<Option<fn(&Path)>>,
 }
 
 impl Clone for DiskCallStore {
@@ -43,6 +47,8 @@ impl Clone for DiskCallStore {
             disk: self.disk.clone(),
             #[cfg(any(test, feature = "test-hooks"))]
             before_write_lease: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_append: std::sync::Mutex::new(None),
         }
     }
 }
@@ -55,6 +61,8 @@ impl DiskCallStore {
             disk,
             #[cfg(any(test, feature = "test-hooks"))]
             before_write_lease: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_append: std::sync::Mutex::new(None),
         }
     }
 
@@ -62,6 +70,14 @@ impl DiskCallStore {
     #[cfg(any(test, feature = "test-hooks"))]
     pub fn set_before_write_lease(&self, action: fn(&Path)) {
         if let Ok(mut guard) = self.before_write_lease.lock() {
+            *guard = Some(action);
+        }
+    }
+
+    /// Run `action` once, just before retention appends its `purge` event to the journal.
+    #[cfg(any(test, feature = "test-hooks"))]
+    pub fn set_before_purge_append(&self, action: fn(&Path)) {
+        if let Ok(mut guard) = self.before_purge_append.lock() {
             *guard = Some(action);
         }
     }
@@ -99,26 +115,61 @@ impl DiskCallStore {
             .map_err(|err| format!("warning: {err}"))
     }
 
-    fn call_records(&self) -> Vec<(PathBuf, CallRecordFile)> {
+    fn inspect_calls_dir(&self, record: &CallRecord) -> Result<CallsScan, String> {
         let dir = self.state_dir().join("ai/calls");
-        let Ok(entries) = std::fs::read_dir(&dir) else {
-            return Vec::new();
-        };
-        let mut records = Vec::new();
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if !path.is_file() {
-                continue;
+        let entries = match std::fs::read_dir(&dir) {
+            Ok(entries) => entries,
+            // No folder yet: the first call record. Any other failure must not reuse id 1.
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                return Ok(CallsScan {
+                    max_id: 0,
+                    expired: Vec::new(),
+                });
             }
-            let Ok(text) = std::fs::read_to_string(&path) else {
-                continue;
-            };
-            if let Ok(record) = serde_json::from_str::<CallRecordFile>(&text) {
-                records.push((path, record));
+            Err(err) => {
+                return Err(format!(
+                    "warning: the call-record folder could not be read ({err})"
+                ));
+            }
+        };
+        let today = days_from_civil(record.now.date);
+        let mut max_id = 0u64;
+        let mut expired = Vec::new();
+        for entry in entries {
+            let entry = entry.map_err(|err| {
+                format!("warning: the call-record folder could not be read ({err})")
+            })?;
+            if let Some(name) = entry.file_name().to_str()
+                && let Some(file_id) = parse_call_filename(name)
+            {
+                max_id = max_id.max(file_id);
+            }
+            let path = entry.path();
+            if std::fs::symlink_metadata(&path).is_ok_and(|meta| meta.file_type().is_file())
+                && let Ok(text) = std::fs::read_to_string(&path)
+                && let Ok(file) = serde_json::from_str::<CallRecordFile>(&text)
+            {
+                if let Some(seq) = file.seq {
+                    max_id = max_id.max(seq);
+                }
+                if let Some(written) = file.written_on.as_deref()
+                    && let Ok(date) = fieldbook_core::CivilDate::parse(written)
+                {
+                    let age = today.saturating_sub(days_from_civil(date));
+                    if age > u64::from(file.keep_days.unwrap_or(record.keep_days)) {
+                        expired.push(path);
+                    }
+                }
             }
         }
-        records
+        expired.sort();
+        Ok(CallsScan { max_id, expired })
     }
+}
+
+struct CallsScan {
+    max_id: u64,
+    expired: Vec<PathBuf>,
 }
 
 impl CallStore for DiskCallStore {
@@ -134,26 +185,34 @@ impl CallStore for DiskCallStore {
             return Err("warning: the call record was not written (retention is off)".to_owned());
         }
 
-        // One lease spans the purge, the id choice and the write, so no other writer can pick the
-        // same id or replace the record after this one looked.
+        // One lease spans folder inspection, audit readiness, retention purge, id choice and the
+        // create-only write, so no other writer can pick the same id or replace a record, and no
+        // expired record is removed unless the journal accepts the purge event first.
         let lease = self.lease()?;
-        self.purge(record);
-
-        let next = self
-            .call_records()
-            .iter()
-            .filter_map(|(_, file)| file.seq)
-            .max()
-            .unwrap_or(0)
-            + 1;
+        let scan = self.inspect_calls_dir(record)?;
+        let next = scan
+            .max_id
+            .checked_add(1)
+            .ok_or_else(|| "warning: no call-record sequence number left".to_owned())?;
         let file = CallRecordFile::from_record(next, record);
         let text = serde_json::to_string_pretty(&file)
             .map_err(|_| "warning: the call record could not be serialized".to_owned())?;
-        self.write_state_file(
-            &lease,
-            &format!("ai/calls/C-{next:04}.json"),
+
+        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+            .map_err(|err| format!("warning: {err}"))?;
+        let audited = journal
+            .state_scope(&lease)
+            .map_err(|err| format!("warning: {err}"))?;
+        self.purge(&journal, &scan.expired)?;
+
+        atomic::create_in_root(
+            &self.disk.roots().state,
+            Path::new(&format!("ai/calls/C-{next:04}.json")),
             text.as_bytes(),
+            &audited,
         )
+        .map(|_| ())
+        .map_err(|err| format!("warning: {err}"))
     }
 
     fn put_pack(&self, pack: &[u8], meta: &TicketMeta) -> Result<HandoffTicket, String> {
@@ -173,7 +232,6 @@ impl CallStore for DiskCallStore {
             .ok_or_else(|| "warning: the handoff folder could not be read".to_owned())?;
         let ticket = HandoffTicket::new(id, Sha256::digest(pack));
         let name = id.format();
-        self.write_state_file(&lease, &format!("handoff/{name}.txt"), pack)?;
         let file = TicketFile {
             ticket_version: 1,
             id: name.clone(),
@@ -200,7 +258,25 @@ impl CallStore for DiskCallStore {
         };
         let text = toml::to_string(&file)
             .map_err(|_| "warning: the ticket could not be serialized".to_owned())?;
-        self.write_state_file(&lease, &format!("handoff/{name}.toml"), text.as_bytes())?;
+        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+            .map_err(|err| format!("warning: {err}"))?;
+        let audited = journal
+            .state_scope(&lease)
+            .map_err(|err| format!("warning: {err}"))?;
+        atomic::create_in_root(
+            &self.disk.roots().state,
+            Path::new(&format!("handoff/{name}.txt")),
+            pack,
+            &audited,
+        )
+        .map_err(|err| format!("warning: {err}"))?;
+        atomic::create_in_root(
+            &self.disk.roots().state,
+            Path::new(&format!("handoff/{name}.toml")),
+            text.as_bytes(),
+            &audited,
+        )
+        .map_err(|err| format!("warning: {err}"))?;
         Ok(ticket)
     }
 
@@ -215,46 +291,12 @@ impl CallStore for DiskCallStore {
         };
         let file: TicketFile =
             toml::from_str(&text).map_err(|_| "warning: malformed ticket metadata".to_owned())?;
-        if file.ticket_version != 1
-            || file.id != id.format()
-            || file.pack_seq == 0
-            || Template::new(&file.template).is_err()
-            || file.context_ids.iter().any(String::is_empty)
-        {
-            return Err("warning: malformed ticket metadata".to_owned());
-        }
-        let response_schema = file.response_schema.map(|s| s.0);
-        let labels = parse_labels(&file.labels)
-            .ok_or_else(|| "warning: malformed ticket labels".to_owned())?;
-        let inputs = file
-            .inputs
-            .iter()
-            .map(|input| {
-                if input.id.is_empty() {
-                    return Err("warning: malformed ticket input".to_owned());
-                }
-                StoreId::from_root_name(&input.store)
-                    .map(|store| ItemRef::new(store, input.id.clone()))
-                    .ok_or_else(|| "warning: malformed ticket input".to_owned())
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(Some(StoredTicket {
-            id,
-            meta: TicketMeta {
-                response_schema,
-                pack_seq: file.pack_seq,
-                template: file.template,
-                labels,
-                context_ids: file.context_ids,
-                inputs,
-            },
-            used: file.used,
-        }))
+        validate_ticket_file(id, &file).map(Some)
     }
 
     fn mark_used(&self, id: HandoffId) -> Result<(), String> {
-        // The ticket is read and written back under one lease, so a concurrent `mark_used` or a
-        // concurrent pack cannot be lost to the read-modify-write.
+        // The ticket is read, verified unused, and written back under one lease, so two callers
+        // cannot both consume the same ticket and concurrent metadata updates are preserved.
         let lease = self.lease()?;
         let path = self
             .state_dir()
@@ -262,6 +304,10 @@ impl CallStore for DiskCallStore {
         let text = std::fs::read_to_string(&path).map_err(|err| format!("warning: {err}"))?;
         let mut file: TicketFile =
             toml::from_str(&text).map_err(|_| "warning: malformed ticket metadata".to_owned())?;
+        let _ = validate_ticket_file(id, &file)?;
+        if file.used {
+            return Err("warning: the ticket has already been used".to_owned());
+        }
         file.used = true;
         let text = toml::to_string(&file)
             .map_err(|_| "warning: the ticket could not be serialized".to_owned())?;
@@ -274,34 +320,56 @@ impl CallStore for DiskCallStore {
 }
 
 impl DiskCallStore {
-    /// Remove the records past their retention. The caller holds the write lease, so no other
-    /// writer can add or replace a record while this runs.
-    fn purge(&self, record: &CallRecord) {
-        let today = days_from_civil(record.now.date);
-        let mut removed = 0u64;
-        for (path, file) in self.call_records() {
-            let Some(written) = file.written_on.as_deref() else {
-                continue;
-            };
-            let Ok(date) = fieldbook_core::CivilDate::parse(written) else {
-                continue;
-            };
-            let age = today.saturating_sub(days_from_civil(date));
-            if age > u64::from(file.keep_days.unwrap_or(record.keep_days))
-                && std::fs::remove_file(&path).is_ok()
-            {
-                removed += 1;
+    /// Remove the records past their retention after appending the `purge` audit event.
+    ///
+    /// The caller holds the write lease and an active journal state scope, so a read-only or
+    /// broken journal refuses before any file is deleted and a purge append failure stops deletion
+    /// and propagates to the caller.
+    fn purge(&self, journal: &Journal<'_>, expired: &[PathBuf]) -> Result<(), String> {
+        if expired.is_empty() {
+            return Ok(());
+        }
+        let count = u64::try_from(expired.len())
+            .map_err(|_| "warning: too many expired call records".to_owned())?;
+        #[cfg(any(test, feature = "test-hooks"))]
+        {
+            let action = self
+                .before_purge_append
+                .lock()
+                .ok()
+                .and_then(|mut g| g.take());
+            if let Some(action) = action {
+                action(self.state_dir());
             }
         }
-        if removed > 0
-            && let Ok(journal) = Journal::open(&self.disk, self.state_dir(), Via::Cli)
-        {
-            let _ = journal.append_payload(EventPayload::Purge {
+        journal
+            .append_payload(EventPayload::Purge {
                 what: Word::new_static("calls"),
-                count: Count(removed),
-            });
+                count: Count(count),
+            })
+            .map_err(|err| format!("warning: {err}"))?;
+        for path in expired {
+            std::fs::remove_file(path).map_err(|err| format!("warning: {err}"))?;
         }
+        Ok(())
     }
+}
+
+fn parse_call_filename(name: &str) -> Option<u64> {
+    let bytes = name.as_bytes();
+    if bytes.len() <= 7 {
+        return None;
+    }
+    if !bytes[..2].eq_ignore_ascii_case(b"C-")
+        || !bytes[bytes.len() - 5..].eq_ignore_ascii_case(b".json")
+    {
+        return None;
+    }
+    let digits = &bytes[2..bytes.len() - 5];
+    if digits.is_empty() || !digits.iter().all(u8::is_ascii_digit) {
+        return None;
+    }
+    std::str::from_utf8(digits).ok()?.parse::<u64>().ok()
 }
 
 fn next_handoff_id(state_dir: &Path) -> Option<HandoffId> {
@@ -312,17 +380,60 @@ fn next_handoff_id(state_dir: &Path) -> Option<HandoffId> {
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => None,
         Err(_) => return None,
     };
-    let max = entries
-        .into_iter()
-        .flatten()
-        .flatten()
-        .filter_map(|entry| entry.file_name().to_str().map(str::to_owned))
-        .filter_map(|name| name.strip_suffix(".toml").map(str::to_owned))
-        .filter_map(|stem| HandoffId::parse(&stem).ok())
-        .map(HandoffId::value)
-        .max()
-        .unwrap_or(0);
-    HandoffId::new(max + 1)
+    let mut max = 0u32;
+    if let Some(entries) = entries {
+        for entry in entries {
+            let entry = entry.ok()?;
+            let Some(name) = entry.file_name().to_str().map(str::to_ascii_uppercase) else {
+                continue;
+            };
+            let stem = name
+                .strip_suffix(".TOML")
+                .or_else(|| name.strip_suffix(".TXT"));
+            if let Some(id) = stem.and_then(|stem| HandoffId::parse(stem).ok()) {
+                max = max.max(id.value());
+            }
+        }
+    }
+    max.checked_add(1).and_then(HandoffId::new)
+}
+
+fn validate_ticket_file(id: HandoffId, file: &TicketFile) -> Result<StoredTicket, String> {
+    if file.ticket_version != 1
+        || file.id != id.format()
+        || file.pack_seq == 0
+        || Template::new(&file.template).is_err()
+        || file.context_ids.iter().any(String::is_empty)
+    {
+        return Err("warning: malformed ticket metadata".to_owned());
+    }
+    let response_schema = file.response_schema.as_ref().map(|s| s.0.clone());
+    let labels =
+        parse_labels(&file.labels).ok_or_else(|| "warning: malformed ticket labels".to_owned())?;
+    let inputs = file
+        .inputs
+        .iter()
+        .map(|input| {
+            if input.id.is_empty() {
+                return Err("warning: malformed ticket input".to_owned());
+            }
+            StoreId::from_root_name(&input.store)
+                .map(|store| ItemRef::new(store, input.id.clone()))
+                .ok_or_else(|| "warning: malformed ticket input".to_owned())
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(StoredTicket {
+        id,
+        meta: TicketMeta {
+            response_schema,
+            pack_seq: file.pack_seq,
+            template: file.template.clone(),
+            labels,
+            context_ids: file.context_ids.clone(),
+            inputs,
+        },
+        used: file.used,
+    })
 }
 
 fn parse_labels(labels: &[String]) -> Option<LabelSet> {

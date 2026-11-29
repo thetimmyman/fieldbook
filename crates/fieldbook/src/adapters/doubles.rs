@@ -533,6 +533,9 @@ impl AiJournal for MemJournal {
         output_sha256: Sha256,
         labels: &LabelSet,
     ) -> Result<(), ModelError> {
+        if !self.audited.load(Ordering::SeqCst) {
+            return Err(ModelError::new(Code::Fb0904, ErrorKind::Availability));
+        }
         if let Ok(mut pastes) = self.pastes.lock() {
             pastes.push(PasteRecord {
                 pack_seq,
@@ -703,9 +706,13 @@ impl CallStore for MemCalls {
 
     fn mark_used(&self, id: HandoffId) -> Result<(), String> {
         let mut packs = self.packs.lock().map_err(|_| "pack lock".to_owned())?;
-        if let Some((_, _, used)) = packs.get_mut(&id.value()) {
-            *used = true;
+        let Some((_, _, used)) = packs.get_mut(&id.value()) else {
+            return Err("warning: the ticket does not exist".to_owned());
+        };
+        if *used {
+            return Err("warning: the ticket has already been used".to_owned());
         }
+        *used = true;
         Ok(())
     }
 }
