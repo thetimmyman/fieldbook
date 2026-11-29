@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use fieldbook_core::audit::chain::{self, RawEventObject, parse_json_object};
-use fieldbook_core::audit::export::{Finding, Manifest, verify_export};
+use fieldbook_core::audit::export::{Finding, Manifest, verify_export_bytes};
 use fieldbook_core::audit::{
     Event, EventPayload, Id, Kind, LabelId, Now, RecordRef, Sha256, Via, ZERO_HASH,
 };
@@ -492,6 +492,42 @@ pub fn render_verify_export_json(report: &AuditVerifyExport) -> String {
     json
 }
 
+fn format_export_outcome(
+    args: &AuditExportArgs,
+    report: &crate::io::audit_export::ExportReport,
+) -> Outcome {
+    let stdout = if args.json {
+        render_export_json(&AuditExport {
+            report_version: REPORT_VERSION,
+            verb: "audit export",
+            written: report.written,
+            events: report.events,
+            first_seq: report.first_seq,
+            last_seq: report.last_seq,
+            head: report.head.as_str().to_owned(),
+            file: report.file.clone(),
+            manifest: report.manifest.clone(),
+            exit: EXIT_OK,
+        })
+    } else if report.written {
+        let short = &report.head.as_str()[..12.min(report.head.as_str().len())];
+        format!(
+            "audit export: {} events ({} to {}), head {short}, written to {}\n",
+            report.events, report.first_seq, report.last_seq, report.file
+        )
+    } else {
+        format!(
+            "audit export: nothing new; the journal ends at {}\n",
+            report.journal_end
+        )
+    };
+    Outcome {
+        stdout,
+        stderr: String::new(),
+        code: EXIT_OK,
+    }
+}
+
 fn run_export(args: &AuditExportArgs, state_flag: Option<&Path>, world: &dyn World) -> Outcome {
     let state_dir = resolve_state_dir(state_flag, world);
     let policy: PolicyCtx = match crate::policy::active_policy() {
@@ -507,6 +543,20 @@ fn run_export(args: &AuditExportArgs, state_flag: Option<&Path>, world: &dyn Wor
             }
         },
     };
+    let layout = crate::io::audit_export::Layout {
+        tree_root: world.tree_root().to_path_buf(),
+        state_dir: state_dir.clone(),
+    };
+    if let Some(report) = crate::io::audit_export::check_empty_range_read_only(
+        world,
+        &layout,
+        &policy,
+        &state_dir,
+        args.to.as_deref(),
+        args.since,
+    ) {
+        return format_export_outcome(args, &report);
+    }
     let mut journal = match crate::io::state::open(world, &state_dir, Via::Cli) {
         Ok(journal) => journal,
         Err(err) => {
@@ -517,7 +567,6 @@ fn run_export(args: &AuditExportArgs, state_flag: Option<&Path>, world: &dyn Wor
             };
         }
     };
-    let layout = crate::io::audit_export::Layout::of(world);
     match crate::io::audit_export::export(
         world,
         &layout,
@@ -526,38 +575,7 @@ fn run_export(args: &AuditExportArgs, state_flag: Option<&Path>, world: &dyn Wor
         args.to.as_deref(),
         args.since,
     ) {
-        Ok(report) => {
-            let stdout = if args.json {
-                render_export_json(&AuditExport {
-                    report_version: REPORT_VERSION,
-                    verb: "audit export",
-                    written: report.written,
-                    events: report.events,
-                    first_seq: report.first_seq,
-                    last_seq: report.last_seq,
-                    head: report.head.as_str().to_owned(),
-                    file: report.file.clone(),
-                    manifest: report.manifest.clone(),
-                    exit: EXIT_OK,
-                })
-            } else if report.written {
-                let short = &report.head.as_str()[..12.min(report.head.as_str().len())];
-                format!(
-                    "audit export: {} events ({} to {}), head {short}, written to {}\n",
-                    report.events, report.first_seq, report.last_seq, report.file
-                )
-            } else {
-                format!(
-                    "audit export: nothing new; the journal ends at {}\n",
-                    report.journal_end
-                )
-            };
-            Outcome {
-                stdout,
-                stderr: String::new(),
-                code: EXIT_OK,
-            }
-        }
+        Ok(report) => format_export_outcome(args, &report),
         Err(refusal) => Outcome {
             stdout: String::new(),
             stderr: format!("error[{}]: {}\n", refusal.code.id(), refusal.message),
@@ -589,27 +607,45 @@ fn run_verify_export(args: &AuditVerifyArgs, manifest_path: &Path, world: &dyn W
             };
         }
     };
-    let manifest_text = String::from_utf8_lossy(&bytes).into_owned();
-    let parsed = Manifest::parse(&manifest_text);
+    let parsed = Manifest::parse_bytes(&bytes);
 
-    let (first_seq, last_seq, head, segment_bytes) = match &parsed {
+    let (first_seq, last_seq, head, events, findings) = match parsed {
         Ok(manifest) => {
             let folder = manifest_path.parent().unwrap_or_else(|| Path::new("."));
             let segment_path = folder.join(&manifest.file);
             match world.read_file(&segment_path) {
-                Ok(Some(bytes)) => (
+                Ok(Some(segment_bytes)) => {
+                    let findings = verify_export_bytes(
+                        &bytes,
+                        &segment_bytes,
+                        args.expect_head.as_deref(),
+                        args.expect_seq,
+                    );
+                    let events = manifest
+                        .last_seq
+                        .checked_sub(manifest.first_seq)
+                        .and_then(|diff| diff.checked_add(1))
+                        .and_then(|count| usize::try_from(count).ok())
+                        .unwrap_or(0);
+                    (
+                        manifest.first_seq,
+                        manifest.last_seq,
+                        manifest.head,
+                        events,
+                        findings,
+                    )
+                }
+                Ok(None) => (
                     manifest.first_seq,
                     manifest.last_seq,
-                    manifest.head.clone(),
-                    bytes,
+                    manifest.head,
+                    0,
+                    vec![Finding {
+                        code: fieldbook_core::check::Code::Fb0802,
+                        seq: 0,
+                        message: format!("the exported segment `{}` is missing", manifest.file),
+                    }],
                 ),
-                Ok(None) => {
-                    return Outcome {
-                        stdout: String::new(),
-                        stderr: format!("error: {} cannot be read\n", segment_path.display()),
-                        code: EXIT_IO,
-                    };
-                }
                 Err(err) => {
                     return Outcome {
                         stdout: String::new(),
@@ -619,18 +655,9 @@ fn run_verify_export(args: &AuditVerifyArgs, manifest_path: &Path, world: &dyn W
                 }
             }
         }
-        Err(_) => (0, 0, Sha256::zero(), Vec::new()),
+        Err(findings) => (0, 0, Sha256::zero(), 0, findings),
     };
 
-    let findings = match parsed {
-        Ok(_) => verify_export(
-            &manifest_text,
-            &segment_bytes,
-            args.expect_head.as_deref(),
-            args.expect_seq,
-        ),
-        Err(findings) => findings,
-    };
     let exit = if findings.is_empty() {
         EXIT_OK
     } else {
@@ -638,8 +665,6 @@ fn run_verify_export(args: &AuditVerifyArgs, manifest_path: &Path, world: &dyn W
     };
 
     if args.json {
-        let events =
-            usize::try_from(last_seq.saturating_sub(first_seq).saturating_add(1)).unwrap_or(0);
         let report = AuditVerifyExport {
             report_version: REPORT_VERSION,
             verb: "audit verify",
@@ -649,7 +674,7 @@ fn run_verify_export(args: &AuditVerifyArgs, manifest_path: &Path, world: &dyn W
             } else {
                 fieldbook_core::strings::cite_statuses()[0]
             },
-            events: if first_seq == 0 { 0 } else { events },
+            events,
             first_seq,
             last_seq,
             head: head.as_str().to_owned(),
@@ -665,8 +690,6 @@ fn run_verify_export(args: &AuditVerifyArgs, manifest_path: &Path, world: &dyn W
 
     let mut stdout = String::new();
     if findings.is_empty() {
-        let events =
-            usize::try_from(last_seq.saturating_sub(first_seq).saturating_add(1)).unwrap_or(0);
         let short = &head.as_str()[..12.min(head.as_str().len())];
         stdout.push_str(&format!(
             "export ok: {events} events ({first_seq} to {last_seq}), head {short}\n"

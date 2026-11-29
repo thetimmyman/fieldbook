@@ -16,14 +16,14 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use fieldbook_core::assist::{
-    Budget, ContextItem, ContextPack, Edits, Include, Scope, Why, apply_edits, context_pack,
-    context_pack_for, export_units,
+    Budget, ContextItem, ContextPack, Edits, Include, Scope, Why, apply_edits, apply_edits_for,
+    context_pack, context_pack_for, export_units,
 };
 use fieldbook_core::audit::Now;
 use fieldbook_core::authz::ReadableStores;
 use fieldbook_core::check::{Host, Model, Options, Tree, load};
 use fieldbook_core::date::CivilDate;
-use fieldbook_core::egress::{Decision, Dest, LabelledView, Shipped, check};
+use fieldbook_core::egress::{Decision, Delivery, Dest, LabelledView, Shipped, Transfer, check};
 use fieldbook_core::labels::{LabelAllow, LabelId, LabelSet, OWNER_SUPPLIED, PUBLIC};
 use fieldbook_core::policy::{EffectivePolicy, OwnerSettings, Policy, PolicyState};
 use fieldbook_core::strings;
@@ -1453,4 +1453,291 @@ fn goldens_match() {
         failures.len(),
         failures.join("\n\n")
     );
+}
+
+fn claim_status_line(pack: &ContextPack, claim_id: &str) -> String {
+    pack.blocks()
+        .iter()
+        .find(|b| b.id == claim_id && b.kind == "claim")
+        .unwrap_or_else(|| panic!("{claim_id} missing from blocks"))
+        .text
+        .lines()
+        .find_map(|line| line.strip_prefix("Status: "))
+        .unwrap_or_else(|| panic!("{claim_id} missing Status line"))
+        .to_owned()
+}
+
+// control: HG-02
+#[test]
+fn noop_rebuild_preserves_statuses_when_promoted_opponent_precedes_selected_claim() {
+    let model = load_model(Plant {
+        contradicted_conflict_claim: true,
+        promoted_third_claim: true,
+        ..Plant::default()
+    });
+    let eff = policy_default();
+    let view = view_for(&model, &eff, &Dest::Handoff);
+    let base = context_pack(
+        &view,
+        PROMOTE_QUERY,
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+
+    let idx_promoted = base
+        .items()
+        .iter()
+        .position(|i| i.unit == "CL-CMP-0001")
+        .unwrap();
+    let idx_selected = base
+        .items()
+        .iter()
+        .position(|i| i.unit == "CL-CMP-0002")
+        .unwrap();
+    assert!(
+        idx_promoted < idx_selected,
+        "fixture must place the promoted previously-excluded opponent before the selected claim"
+    );
+    assert_eq!(claim_status_line(&base, "CL-CMP-0002"), "unchecked");
+    assert_eq!(
+        claim_status_line(&base, "CL-CMP-0001"),
+        "contradicted (conflict XC-01)"
+    );
+    assert_eq!(
+        claim_status_line(&base, "CL-CMP-0003"),
+        "contradicted (conflict XC-02)"
+    );
+
+    let rebuilt = apply_edits(&view, &base, &Edits::default(), BUDGET);
+    assert!(rebuilt.request_budget().sendable);
+    assert_eq!(
+        claim_status_line(&rebuilt, "CL-CMP-0002"),
+        "unchecked",
+        "no-op rebuild must keep the selected claim's status when a promoted opponent precedes it"
+    );
+    assert_eq!(
+        claim_status_line(&rebuilt, "CL-CMP-0001"),
+        "contradicted (conflict XC-01)",
+        "no-op rebuild must keep the promoted opponent's conflict status"
+    );
+    assert_eq!(
+        claim_status_line(&rebuilt, "CL-CMP-0003"),
+        "contradicted (conflict XC-02)"
+    );
+
+    let again = apply_edits(&view, &rebuilt, &Edits::default(), BUDGET);
+    assert_eq!(claim_status_line(&again, "CL-CMP-0002"), "unchecked");
+    assert_eq!(
+        claim_status_line(&again, "CL-CMP-0001"),
+        "contradicted (conflict XC-01)"
+    );
+    assert_eq!(
+        claim_status_line(&again, "CL-CMP-0003"),
+        "contradicted (conflict XC-02)"
+    );
+}
+
+// control: HG-01
+#[test]
+fn rebuilt_pack_recomputes_policy_omission_notice_and_banners_from_current_view() {
+    let model = load_model(Plant {
+        np_records: true,
+        ..Plant::default()
+    });
+    let eff_np = policy_with_np();
+    let view_np = view_for(&model, &eff_np, &Dest::Handoff);
+    assert_eq!(view_np.left_out(), 0);
+
+    let base_handoff = context_pack_for(
+        &view_np,
+        &Dest::Handoff,
+        Some(&eff_np),
+        NP_PAGE_TITLE,
+        &LabelSet::owner_supplied(),
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+    assert_eq!(
+        last_line(&base_handoff.to_text()),
+        "Left out (policy): 0 records"
+    );
+    assert!(base_handoff.to_text().contains(MARKER_PAGE));
+
+    // Rebuilding under the stricter default policy must drop restricted records AND update the
+    // Handoff omission count from 0 to 3.
+    let eff_pub = policy_default();
+    let view_pub = view_for(&model, &eff_pub, &Dest::Handoff);
+    assert_eq!(view_pub.left_out(), 3);
+
+    let rebuilt = apply_edits(&view_pub, &base_handoff, &Edits::default(), BUDGET);
+    let rebuilt_text = rebuilt.to_text();
+    assert_eq!(rebuilt.left_out_line(), "Left out (policy): 3 records");
+    assert_eq!(last_line(&rebuilt_text), "Left out (policy): 3 records");
+    for marker in [MARKER_PAGE, MARKER_SOURCE, MARKER_CLAIM] {
+        assert!(!rebuilt_text.contains(marker));
+    }
+
+    // Exact delivery of the rebuilt Handoff pack passes policy check.
+    let delivery = Delivery::new(
+        vec![Transfer::reply("handoff:stdout", rebuilt_text.as_bytes())],
+        None,
+    );
+    assert!(matches!(
+        check(
+            &eff_pub,
+            &Dest::Handoff,
+            Some(rebuilt.labels()),
+            Some(&delivery),
+            now(),
+            Shipped::Hours(1),
+        ),
+        Decision::Allowed(_)
+    ));
+
+    // Fixed-notice destinations (model, bridge) keep `Some records were omitted.` with no digit,
+    // both on in-place rebuilds and when retargeting a Handoff pack via `apply_edits_for`.
+    let policy_full_text = include_str!("../../../tests/fixtures/policy/policy.toml");
+    let policy_full = Policy::parse(policy_full_text, None).unwrap();
+    let mut owner = OwnerSettings::unset();
+    owner.endpoints.insert(
+        "approved-gateway".to_owned(),
+        LabelAllow::from_ids([PUBLIC, OWNER_SUPPLIED]),
+    );
+    let eff_full = EffectivePolicy::new(&PolicyState::Loaded(policy_full), &owner);
+    for dest in [
+        Dest::Bridge,
+        Dest::Model {
+            name: "approved-gateway".to_owned(),
+            base_url: "https://ai-gateway.example/v1".to_owned(),
+        },
+    ] {
+        let dest_view = view_for(&model, &eff_full, &dest);
+        let base_dest = context_pack_for(
+            &dest_view,
+            &dest,
+            Some(&eff_full),
+            "withholding",
+            &LabelSet::owner_supplied(),
+            &Scope::All,
+            BUDGET,
+            &Include::default(),
+        );
+        let rebuilt_dest = apply_edits(&dest_view, &base_dest, &Edits::default(), BUDGET);
+        assert_eq!(rebuilt_dest.left_out_line(), "Some records were omitted.");
+        assert_eq!(
+            last_line(&rebuilt_dest.to_text()),
+            "Some records were omitted."
+        );
+        assert!(
+            !rebuilt_dest
+                .left_out_line()
+                .chars()
+                .any(|c| c.is_ascii_digit())
+        );
+
+        let retargeted = apply_edits_for(
+            &dest_view,
+            &dest,
+            Some(&eff_full),
+            &base_handoff,
+            &Edits::default(),
+            BUDGET,
+        );
+        assert_eq!(retargeted.left_out_line(), "Some records were omitted.");
+        assert_eq!(
+            last_line(&retargeted.to_text()),
+            "Some records were omitted."
+        );
+        for marker in [MARKER_PAGE, MARKER_SOURCE, MARKER_CLAIM] {
+            assert!(!retargeted.to_text().contains(marker));
+        }
+    }
+}
+
+#[test]
+fn explicit_page_scope_includes_superseded_scoped_page() {
+    let mut tree = fixture_tree(Plant::default());
+    let path = "corpus/pages/compliance/business-systems/cmp-system-review.md";
+    let body = String::from_utf8(tree.get_bytes(path).unwrap().to_vec()).unwrap();
+    let superseded_body = body.replace(
+        "status = \"draft\"",
+        "status = \"draft\"\nsuperseded_by = [\"cmp-withhold-case\"]",
+    );
+    assert_ne!(superseded_body, body);
+    tree.insert_bytes(path, superseded_body.into_bytes());
+
+    let (model, _) = load(&Host::new(tree, today()), &Options::new(false));
+    let eff = policy_default();
+    let view = view_for(&model, &eff, &Dest::Handoff);
+
+    let scoped = context_pack(
+        &view,
+        "escalation",
+        &Scope::Page("cmp-system-review".to_owned()),
+        BUDGET,
+        &Include::default(),
+    );
+    assert_eq!(scoped.items()[0].unit, "cmp-system-review");
+    assert_eq!(scoped.items()[0].why, Why::Scope);
+    assert!(
+        scoped.items()[0].included,
+        "an explicitly requested Scope::Page must include the scoped page even when superseded"
+    );
+    assert!(scoped.blocks().iter().any(|b| b.id == "cmp-system-review"));
+}
+
+// control: HG-01, HG-02
+#[test]
+fn destination_filtered_conflict_opponent_never_leaks_or_blocks_public_claim_on_edit() {
+    let mut tree = fixture_tree(Plant {
+        np_records: true,
+        ..Plant::default()
+    });
+    // Add a conflict connecting public `CL-EST-0001` with restricted `CL-CMP-0009` (`np-0007`).
+    let conflicts_path = "corpus/registers/conflicts.csv";
+    let existing = String::from_utf8(tree.get_bytes(conflicts_path).unwrap().to_vec()).unwrap();
+    let header = existing.lines().next().unwrap().to_owned();
+    let mut lines: Vec<String> = existing.lines().map(str::to_owned).collect();
+    lines.push(csv_row(
+        &header,
+        &[
+            ("conflict_id", "XC-09"),
+            ("topic", "Synthetic restricted conflict"),
+            ("claim_ids", "CL-EST-0001;CL-CMP-0009"),
+            ("status", "open"),
+            ("positions", "Public view | Restricted view"),
+        ],
+    ));
+    let updated = format!("{}\n", lines.join("\n"));
+    tree.insert_bytes(conflicts_path, updated.into_bytes());
+
+    let (model, _) = load(&Host::new(tree, today()), &Options::new(false));
+    let eff_pub = policy_default();
+    let view_pub = view_for(&model, &eff_pub, &Dest::Handoff);
+    let base = context_pack(
+        &view_pub,
+        "CL-EST-0001",
+        &Scope::All,
+        BUDGET,
+        &Include::default(),
+    );
+    let edited = apply_edits(
+        &view_pub,
+        &base,
+        &Edits {
+            pinned: vec!["CL-EST-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(
+        edited.request_budget().sendable,
+        "a destination-filtered opponent outside the view must not make the public claim unsendable"
+    );
+    assert!(edited.blocks().iter().any(|b| b.id == "CL-EST-0001"));
+    assert!(!edited.to_text().contains("CL-CMP-0009"));
+    assert!(!edited.to_text().contains(MARKER_CLAIM));
+    assert!(!edited.to_text().contains("XC-09"));
 }

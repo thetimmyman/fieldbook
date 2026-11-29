@@ -185,6 +185,14 @@ fn the_exported_file_equals_the_journal_lines() {
     let fx = fixture();
     let world = TestWorld::with_state(&corpus_mini(), &fx.state);
     let mut journal = open(&world, &fx);
+    let expected_lines = journal.lines().expect("journal lines before export");
+    let expected_first = expected_lines.first().expect("first line").seq;
+    let expected_last = expected_lines.last().expect("last line").seq;
+    let expected_head = expected_lines.last().expect("last line").hash.clone();
+    let expected_bytes: String = expected_lines
+        .iter()
+        .map(|line| line.raw.as_str())
+        .collect();
     let report = export(
         &world,
         &Layout::of(&world),
@@ -194,15 +202,13 @@ fn the_exported_file_equals_the_journal_lines() {
         None,
     )
     .expect("export");
+    assert!(report.written);
+    assert_eq!(report.events, expected_lines.len());
+    assert_eq!(report.first_seq, expected_first);
+    assert_eq!(report.last_seq, expected_last);
+    assert_eq!(report.head, expected_head);
     let exported = std::fs::read(fx.sink.join(&report.file)).expect("read export");
-    let live: String = journal
-        .lines()
-        .expect("journal lines")
-        .iter()
-        .take(report.events)
-        .map(|line| line.raw.as_str())
-        .collect();
-    assert_eq!(exported, live.as_bytes());
+    assert_eq!(exported, expected_bytes.as_bytes());
 }
 
 #[test]
@@ -981,17 +987,19 @@ fn audit_output_preserves_selected_lines_when_closed() {
         audit_sink: Some(fx.sink.clone()),
     });
     let mut journal = open(&world, &fx);
-    let report =
-        export(&world, &Layout::of(&world), &ctx, &mut journal, None, None).expect("closed export");
-    let exported = std::fs::read(fx.sink.join(&report.file)).expect("read");
-    let live: String = journal
-        .lines()
-        .expect("lines")
+    let expected_lines = journal.lines().expect("lines before export");
+    let expected_last = expected_lines.last().expect("last line");
+    let expected_bytes: String = expected_lines
         .iter()
-        .take(report.events)
         .map(|line| line.raw.as_str())
         .collect();
-    assert_eq!(exported, live.as_bytes());
+    let report =
+        export(&world, &Layout::of(&world), &ctx, &mut journal, None, None).expect("closed export");
+    assert_eq!(report.events, expected_lines.len());
+    assert_eq!(report.last_seq, expected_last.seq);
+    assert_eq!(report.head, expected_last.hash);
+    let exported = std::fs::read(fx.sink.join(&report.file)).expect("read");
+    assert_eq!(exported, expected_bytes.as_bytes());
 }
 
 #[test]
@@ -1189,12 +1197,427 @@ fn a_first_file_created_in_the_race_window_is_not_replaced() {
 }
 
 #[test]
-fn an_empty_reservation_left_by_a_crash_is_completed_by_the_next_export() {
+fn an_existing_zero_byte_file_is_refused_and_never_replaced() {
     let fx = fixture();
     let world = TestWorld::with_state(&corpus_mini(), &fx.state);
     let mut journal = open(&world, &fx);
     let planned = planned_name(&journal, &fx.policy_ctx);
-    std::fs::write(fx.sink.join(&planned), b"").expect("reservation");
+    let target = fx.sink.join(&planned);
+    std::fs::write(&target, b"").expect("plant zero-byte file");
+    let err = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect_err("an existing zero-byte file must never be overwritten");
+    assert_eq!(err.code, Code::Fb0806);
+    assert_eq!(err.reason, "mismatch");
+    assert_eq!(std::fs::read(&target).expect("read"), b"");
+    assert!(audit_export_events(&fx).is_empty());
+
+    // A zero-byte file created in the race window right before commit must also win without
+    // being overwritten.
+    let fx2 = fixture();
+    let world2 = TestWorld::with_state(&corpus_mini(), &fx2.state);
+    let mut journal2 = open(&world2, &fx2);
+    let planned2 = planned_name(&journal2, &fx2.policy_ctx);
+    let target2 = fx2.sink.join(&planned2);
+    let for_hook = target2.clone();
+    let hook_name = planned2.clone();
+    set_atomic_stage_hook(Some(std::sync::Arc::new(move |stage, path| {
+        if stage == AtomicStage::BeforeRename
+            && path.file_name().and_then(|n| n.to_str()) == Some(hook_name.as_str())
+        {
+            let _ = std::fs::write(&for_hook, b"");
+        }
+    })));
+    let res = export(
+        &world2,
+        &Layout::of(&world2),
+        &fx2.policy_ctx,
+        &mut journal2,
+        None,
+        None,
+    );
+    set_atomic_stage_hook(None);
+    let err2 = res.expect_err("a zero-byte file appearing before commit must be refused");
+    assert_eq!(err2.code, Code::Fb0806);
+    assert_eq!(err2.reason, "mismatch");
+    assert_eq!(std::fs::read(&target2).expect("read"), b"");
+    assert!(audit_export_events(&fx2).is_empty());
+}
+
+#[test]
+fn failed_second_write_leaves_recoverable_segment_and_next_run_reconciles_without_deletes() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let mut journal = open(&world, &fx);
+    let initial_lines = journal.lines().expect("lines before export");
+    let initial_last = initial_lines.last().expect("last line").seq;
+    let initial_bytes: Vec<u8> = initial_lines
+        .iter()
+        .flat_map(|line| line.raw.as_bytes().iter().copied())
+        .collect();
+    let planned_seg = planned_name(&journal, &fx.policy_ctx);
+    let planned_man = planned_seg.replace(".jsonl", ".manifest.toml");
+
+    // Simulate a failed second write: place an unreadable directory at the manifest path during
+    // BeforeRename of the segment so the segment publishes cleanly and the manifest write fails.
+    let seg_name_for_hook = planned_seg.clone();
+    let man_dir_for_hook = fx.sink.join(&planned_man);
+    set_atomic_stage_hook(Some(std::sync::Arc::new(move |stage, path| {
+        if stage == AtomicStage::BeforeRename
+            && path.file_name().and_then(|n| n.to_str()) == Some(seg_name_for_hook.as_str())
+        {
+            let _ = std::fs::create_dir(&man_dir_for_hook);
+        }
+    })));
+    let first_err = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect_err("manifest write failure must refuse the export");
+    set_atomic_stage_hook(None);
+    assert_eq!(first_err.code, Code::Fb0806);
+    assert!(
+        audit_export_events(&fx).is_empty(),
+        "failed export must record no audit.export receipt"
+    );
+    assert_eq!(journal.last_export_to_seq(), None);
+    assert_eq!(journal.last_time_of(Kind::AuditExport), None);
+
+    // Recoverable evidence remains in the sink untouched.
+    assert_eq!(
+        std::fs::read(fx.sink.join(&planned_seg)).expect("read segment"),
+        initial_bytes
+    );
+
+    // Clear the transient obstruction (the test-only directory blocking the manifest name) and
+    // run the next export: it must reconcile the exact partial pair deterministically without
+    // deleting or replacing the existing segment.
+    std::fs::remove_dir(fx.sink.join(&planned_man)).expect("clear transient obstruction");
+
+    #[cfg(unix)]
+    let seg_inode_before = {
+        use std::os::unix::fs::MetadataExt as _;
+        std::fs::metadata(fx.sink.join(&planned_seg))
+            .expect("meta")
+            .ino()
+    };
+
+    let reconciled = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("reconcile partial pair");
+    assert!(reconciled.written);
+    assert_eq!(reconciled.first_seq, 1);
+    assert_eq!(reconciled.last_seq, initial_last);
+    assert_eq!(reconciled.file, planned_seg);
+    assert_eq!(reconciled.manifest, planned_man);
+    assert_eq!(
+        std::fs::read(fx.sink.join(&planned_seg)).expect("read reconciled segment"),
+        initial_bytes
+    );
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt as _;
+        let seg_inode_after = std::fs::metadata(fx.sink.join(&planned_seg))
+            .expect("meta")
+            .ino();
+        assert_eq!(
+            seg_inode_before, seg_inode_after,
+            "reconciliation must preserve the existing segment file in place without replacing or deleting it"
+        );
+    }
+
+    // The reconciled pair verifies offline.
+    let manifest_text =
+        std::fs::read_to_string(fx.sink.join(&reconciled.manifest)).expect("read manifest");
+    assert_eq!(
+        verify_export(&manifest_text, &initial_bytes, None, None),
+        Vec::new()
+    );
+
+    // The following default export continues contiguously at initial_last + 1 with zero deletes.
+    let next = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("follow-up export");
+    assert_eq!(next.first_seq, initial_last + 1);
+    assert_eq!(std::fs::read_dir(&fx.sink).expect("read sink").count(), 4);
+}
+
+#[test]
+fn orphan_manifest_partial_pair_is_reconciled_deterministically_without_deletes() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let mut journal = open(&world, &fx);
+    let lines = journal.lines().expect("lines");
+    let chain = lines.first().expect("first").hash.clone();
+    let first_half_end = lines.len() as u64 - 1;
+    let plan_first = fieldbook_core::audit::export::plan_export_range(
+        &lines,
+        chain,
+        journal.writer(),
+        &store_uid_of(&journal),
+        1,
+        first_half_end,
+        fx.policy_ctx.hash.clone(),
+        env!("CARGO_PKG_VERSION"),
+    )
+    .expect("plan first half");
+    std::fs::write(
+        fx.sink.join(&plan_first.manifest_name),
+        plan_first.manifest_text(),
+    )
+    .expect("plant orphan manifest");
+
+    let reconciled = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("reconcile orphan manifest");
+    assert_eq!(reconciled.first_seq, 1);
+    assert_eq!(reconciled.last_seq, first_half_end);
+    assert_eq!(reconciled.file, plan_first.file_name);
+    assert_eq!(reconciled.manifest, plan_first.manifest_name);
+    assert_eq!(
+        std::fs::read(fx.sink.join(&plan_first.file_name)).expect("segment"),
+        plan_first.bytes
+    );
+    assert_eq!(
+        verify_export(
+            &plan_first.manifest_text(),
+            &std::fs::read(fx.sink.join(&plan_first.file_name)).expect("segment"),
+            None,
+            None,
+        ),
+        Vec::new()
+    );
+}
+
+#[test]
+fn gapped_export_preserves_cursor_and_freshness_until_gap_is_filled() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let t1 = Now::new(fixture_today().date, 3600).expect("t1");
+    let t2 = Now::new(fixture_today().date, 7200).expect("t2");
+    let t3 = Now::new(fixture_today().date, 10_800).expect("t3");
+
+    world.set_now(t1);
+    let mut journal = open(&world, &fx);
+    let first = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("first export");
+    assert_eq!(journal.last_export_to_seq(), Some(first.last_seq));
+    assert_eq!(journal.last_time_of(Kind::AuditExport), Some(t1));
+
+    // Export a trailing range that leaves a gap after `first.last_seq`.
+    world.set_now(t2);
+    let gapped_since = first.last_seq + 3;
+    let gapped = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        Some(gapped_since),
+    )
+    .expect("gapped export");
+    assert!(gapped.written);
+    assert_eq!(gapped.first_seq, gapped_since);
+
+    // Cursor and freshness must remain pinned to the contiguous prefix from t1 across both the
+    // journal reader and the policy snapshot provider.
+    assert_eq!(journal.last_export_to_seq(), Some(first.last_seq));
+    assert_eq!(journal.last_time_of(Kind::AuditExport), Some(t1));
+    assert_eq!(
+        fieldbook::io::journal::last_contiguous_export_time(&fx.state),
+        Some(t1)
+    );
+    let provider =
+        fieldbook::policy::WorldPolicyProvider::new(&world, &fx.state, corpus_mini(), false);
+    let snapshot_after_gap = fieldbook::policy::PolicyProvider::snapshot(&provider)
+        .expect("policy snapshot after gapped export");
+    assert_eq!(
+        snapshot_after_gap.shipped,
+        fieldbook_core::egress::shipped(Some(t1), t2),
+        "policy snapshot shipped age must reflect the last contiguous export (t1), not the gapped export (t2)"
+    );
+
+    // The next default export must start right after `first.last_seq`, fill the gap, and
+    // advance both cursor and freshness to t3.
+    world.set_now(t3);
+    let filled = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("gap-filling default export");
+    assert_eq!(filled.first_seq, first.last_seq + 1);
+    assert!(filled.last_seq >= gapped.last_seq);
+    assert_eq!(journal.last_export_to_seq(), Some(filled.last_seq));
+    assert_eq!(journal.last_time_of(Kind::AuditExport), Some(t3));
+    let snapshot_after_fill = fieldbook::policy::PolicyProvider::snapshot(&provider)
+        .expect("policy snapshot after filling gap");
+    assert_eq!(
+        snapshot_after_fill.shipped,
+        fieldbook_core::egress::shipped(Some(t3), t3)
+    );
+}
+
+#[test]
+fn initial_gapped_export_leaves_cursor_and_freshness_unset() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let t1 = Now::new(fixture_today().date, 3600).expect("t1");
+    let t2 = Now::new(fixture_today().date, 7200).expect("t2");
+
+    world.set_now(t1);
+    let mut journal = open(&world, &fx);
+    let gapped = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        Some(2),
+    )
+    .expect("initial gapped export");
+    assert!(gapped.written);
+    assert_eq!(gapped.first_seq, 2);
+    assert_eq!(journal.last_export_to_seq(), None);
+    assert_eq!(journal.last_time_of(Kind::AuditExport), None);
+
+    world.set_now(t2);
+    let full = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("default export starts at 1");
+    assert_eq!(full.first_seq, 1);
+    assert_eq!(journal.last_export_to_seq(), Some(full.last_seq));
+    assert_eq!(journal.last_time_of(Kind::AuditExport), Some(t2));
+}
+
+#[test]
+fn configured_sink_containing_data_root_is_refused_even_for_disjoint_subfolder() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    // `fx.tmp` is an ancestor of `fx.state`, while `disjoint` does not overlap `fx.state`.
+    let disjoint = fx.tmp.path().join("disjoint-out");
+    std::fs::create_dir_all(&disjoint).expect("create disjoint subfolder");
+    let text = AUDIT_POLICY.replace("SINK", &toml_escape(fx.tmp.path()));
+    let ctx = PolicyCtx::loaded(Policy::parse(&text, None).expect("parse policy"));
+    let mut journal = open(&world, &fx);
+    let before = refuse_events(&fx);
+    let err = export(
+        &world,
+        &Layout::of(&world),
+        &ctx,
+        &mut journal,
+        Some(&disjoint),
+        None,
+    )
+    .expect_err(
+        "a configured sink containing the data root must be refused even with a disjoint --to",
+    );
+    assert_eq!(err.code, Code::Fb0806);
+    assert_eq!(err.reason, "store");
+    assert_eq!(refuse_events(&fx), before + 1);
+    assert_eq!(std::fs::read_dir(&disjoint).expect("read").count(), 0);
+}
+
+#[test]
+fn unterminated_stored_journal_line_is_refused_before_export() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let mut journal = open(&world, &fx);
+    let journal_path = fx.state.join("audit/journal.jsonl");
+    let mut raw = std::fs::read(&journal_path).expect("read journal");
+    assert_eq!(raw.last(), Some(&b'\n'));
+    raw.pop();
+    std::fs::write(&journal_path, &raw).expect("strip trailing lf");
+
+    let err = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect_err("unterminated stored journal segment must be refused before export");
+    assert_eq!(err.code, Code::Fb0806);
+    assert_eq!(err.reason, "store");
+    assert_eq!(std::fs::read_dir(&fx.sink).expect("read sink").count(), 0);
+
+    // Cross-segment boundary case: segment 1 lacks a trailing `\n` while segment 2 is valid.
+    // Export must refuse rather than concatenating segment 1's last line with segment 2's first.
+    let fx2 = fixture();
+    let world2 = TestWorld::with_state(&corpus_mini(), &fx2.state);
+    let mut journal2 = open(&world2, &fx2);
+    let lines = journal2.lines().expect("lines");
+    assert!(lines.len() >= 2);
+    let mut seg1 = lines[0].raw.clone();
+    seg1.pop(); // strip trailing `\n`
+    let seg2: String = lines[1..].iter().map(|line| line.raw.as_str()).collect();
+    std::fs::write(fx2.state.join("audit/journal.jsonl"), seg1).expect("write seg1");
+    std::fs::write(fx2.state.join("audit/journal-0002.jsonl"), seg2).expect("write seg2");
+
+    let err2 = export(
+        &world2,
+        &Layout::of(&world2),
+        &fx2.policy_ctx,
+        &mut journal2,
+        None,
+        None,
+    )
+    .expect_err("unterminated earlier rotated segment must be refused before export");
+    assert_eq!(err2.code, Code::Fb0806);
+    assert_eq!(err2.reason, "store");
+    assert_eq!(std::fs::read_dir(&fx2.sink).expect("read sink").count(), 0);
+}
+
+#[test]
+fn verify_export_rejects_non_utf8_manifest_and_emits_json() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let mut journal = open(&world, &fx);
     let report = export(
         &world,
         &Layout::of(&world),
@@ -1203,12 +1626,124 @@ fn an_empty_reservation_left_by_a_crash_is_completed_by_the_next_export() {
         None,
         None,
     )
-    .expect("an empty file is completed");
-    assert!(report.written);
-    assert!(
-        !std::fs::read(fx.sink.join(&planned))
-            .expect("read")
-            .is_empty()
+    .expect("export");
+    let manifest = manifest_path(&fx, &report.manifest);
+    let mut raw = std::fs::read(&manifest).expect("read manifest");
+    let needle = b"tool_version = \"";
+    let pos = raw
+        .windows(needle.len())
+        .position(|w| w == needle)
+        .expect("tool_version");
+    raw[pos + needle.len()] = 0xff;
+    std::fs::write(&manifest, &raw).expect("write malformed manifest");
+
+    let args = vec![
+        "audit".to_owned(),
+        "verify".to_owned(),
+        "--export".to_owned(),
+        manifest.to_string_lossy().into_owned(),
+        "--json".to_owned(),
+    ];
+    let outcome = fieldbook::run(&args, &world);
+    assert_eq!(outcome.code, 1, "stderr: {}", outcome.stderr);
+    let parsed: serde_json::Value =
+        serde_json::from_str(&outcome.stdout).expect("valid JSON on non-UTF-8 manifest");
+    assert_eq!(parsed["state"], fieldbook_core::strings::cite_statuses()[0]);
+    assert_eq!(parsed["exit"], 1);
+    assert_eq!(parsed["findings"][0]["code"], "FB0802");
+}
+
+#[test]
+fn verify_export_emits_json_for_missing_companion_segment() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let mut journal = open(&world, &fx);
+    let report = export(
+        &world,
+        &Layout::of(&world),
+        &fx.policy_ctx,
+        &mut journal,
+        None,
+        None,
+    )
+    .expect("export");
+    let manifest = manifest_path(&fx, &report.manifest);
+    std::fs::remove_file(fx.sink.join(&report.file)).expect("remove companion segment");
+
+    let args_json = vec![
+        "audit".to_owned(),
+        "verify".to_owned(),
+        "--export".to_owned(),
+        manifest.to_string_lossy().into_owned(),
+        "--json".to_owned(),
+    ];
+    let outcome = fieldbook::run(&args_json, &world);
+    assert_eq!(outcome.code, 1, "stderr: {}", outcome.stderr);
+    let parsed: serde_json::Value =
+        serde_json::from_str(&outcome.stdout).expect("valid JSON for missing segment");
+    assert_eq!(parsed["state"], fieldbook_core::strings::cite_statuses()[0]);
+    assert_eq!(parsed["events"], 0);
+    assert_eq!(parsed["first_seq"], report.first_seq);
+    assert_eq!(parsed["last_seq"], report.last_seq);
+    assert_eq!(parsed["exit"], 1);
+    assert_eq!(parsed["findings"][0]["code"], "FB0802");
+
+    let args_text = vec![
+        "audit".to_owned(),
+        "verify".to_owned(),
+        "--export".to_owned(),
+        manifest.to_string_lossy().into_owned(),
+    ];
+    let text_outcome = fieldbook::run(&args_text, &world);
+    assert_eq!(text_outcome.code, 1);
+    assert!(text_outcome.stdout.contains("FB0802"));
+}
+
+#[test]
+fn cli_empty_range_leaves_both_sink_and_journal_unchanged() {
+    let fx = fixture();
+    let world = TestWorld::with_state(&corpus_mini(), &fx.state);
+    let journal_path = fx.state.join("audit/journal.jsonl");
+    let journal_before = std::fs::read(&journal_path).expect("read journal before");
+    let expected_end = fieldbook::io::journal::read_export_lines(&fx.state)
+        .expect("read lines")
+        .last()
+        .expect("at least one line")
+        .seq;
+
+    let args = vec![
+        "audit".to_owned(),
+        "export".to_owned(),
+        "--state".to_owned(),
+        fx.state.to_string_lossy().into_owned(),
+        "--policy".to_owned(),
+        fx.policy_path.to_string_lossy().into_owned(),
+        "--since".to_owned(),
+        "1000000".to_owned(),
+    ];
+    let outcome = fieldbook::run(&args, &world);
+    assert_eq!(outcome.code, 0, "stderr: {}", outcome.stderr);
+    assert_eq!(
+        outcome.stdout,
+        format!("audit export: nothing new; the journal ends at {expected_end}\n")
+    );
+    assert_eq!(std::fs::read_dir(&fx.sink).expect("read sink").count(), 0);
+    assert_eq!(
+        std::fs::read(&journal_path).expect("read journal after"),
+        journal_before,
+        "CLI empty-range export must not append journal.open or mutate the journal"
+    );
+
+    let mut json_args = args;
+    json_args.push("--json".to_owned());
+    let json_outcome = fieldbook::run(&json_args, &world);
+    assert_eq!(json_outcome.code, 0, "stderr: {}", json_outcome.stderr);
+    let parsed: serde_json::Value = serde_json::from_str(&json_outcome.stdout).expect("valid JSON");
+    assert_eq!(parsed["written"], false);
+    assert_eq!(parsed["events"], 0);
+    assert_eq!(
+        std::fs::read(&journal_path).expect("read journal after json"),
+        journal_before
     );
 }
 
