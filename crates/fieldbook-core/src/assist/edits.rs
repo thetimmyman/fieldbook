@@ -599,6 +599,19 @@ fn apply_edits_inner(
     // Demote any removed pin so subsequent rebuilds keep it removed and do not disable send again.
     for item in &existing {
         if !seen.insert(item.unit.clone()) {
+            // A pin's closure may have reached an item the owner selected independently. Keep
+            // that explicit selection's provenance so removing the pin cannot orphan it.
+            let independent = matches!(item.origin, Origin::Added | Origin::Suggested);
+            if independent
+                && !removed_set.contains(item.unit.as_str())
+                && let Some(reached) = items.iter_mut().find(|it| it.unit == item.unit)
+                && reached.origin == Origin::Auto
+                && reached.why == Why::Closure
+            {
+                reached.origin = item.origin;
+                reached.why = item.why;
+                reached.via.clone_from(&item.via);
+            }
             continue;
         }
         let mut next = item.clone();
@@ -746,6 +759,48 @@ fn apply_edits_inner(
         .filter(|id| catalog.units.get(*id).is_some_and(|u| u.kind == "claim"))
         .cloned()
         .collect();
+    // An explicitly selected conflict row brings the claims it names, so the row is never
+    // dropped as an incomplete group.
+    let restored_rows: BTreeSet<String> = items
+        .iter()
+        .filter(|it| it.included && explicitly_restored.contains(&it.unit))
+        .filter(|it| {
+            catalog
+                .units
+                .get(&it.unit)
+                .is_some_and(|u| u.kind != "claim")
+        })
+        .map(|it| it.unit.clone())
+        .collect();
+    let row_claims: Vec<(String, String)> = catalog
+        .claim_conflicts
+        .iter()
+        .filter(|(cid, _)| !removed_set.contains(cid.as_str()))
+        .filter_map(|(cid, entries)| {
+            entries
+                .iter()
+                .find(|(xid, _)| restored_rows.contains(xid.as_str()))
+                .map(|(xid, _)| (cid.clone(), xid.as_str().to_owned()))
+        })
+        .collect();
+    for (cid, row) in row_claims {
+        if !catalog.units.contains_key(&cid) {
+            continue;
+        }
+        if let Some(item) = items.iter_mut().find(|it| it.unit == cid) {
+            item.included = true;
+        } else if seen.insert(cid.clone()) {
+            items.push(ContextItem {
+                unit: cid.clone(),
+                origin: Origin::Auto,
+                why: Why::Closure,
+                via: Some(row),
+                included: true,
+                stale: false,
+            });
+        }
+        restored_claims.insert(cid);
+    }
     loop {
         let active_restored: Vec<String> = items
             .iter()

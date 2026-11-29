@@ -998,6 +998,116 @@ fn removing_a_pin_does_not_introduce_or_leave_unneeded_dependencies() {
     }
 }
 
+#[test]
+fn an_explicitly_added_conflict_row_brings_its_claims_instead_of_vanishing() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "escalation",
+        &Scope::Area("est".to_owned()),
+        BUDGET,
+        &Include::default(),
+    );
+    let edited = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            added: vec!["XC-01".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(edited.request_budget().sendable);
+    for id in ["XC-01", "CL-CMP-0001", "CL-CMP-0002"] {
+        assert!(
+            edited.blocks().iter().any(|b| b.id == id),
+            "an added conflict row must bring {id}"
+        );
+    }
+
+    // An explicit removal of one participant still withholds the whole group.
+    let partial = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            added: vec!["XC-01".to_owned()],
+            removed: vec!["CL-CMP-0002".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    for id in ["XC-01", "CL-CMP-0001", "CL-CMP-0002"] {
+        assert!(
+            !partial.blocks().iter().any(|b| b.id == id),
+            "a removed participant must not leave a partial group with {id}"
+        );
+    }
+}
+
+#[test]
+fn removing_a_pinned_page_keeps_a_claim_the_owner_added_independently() {
+    let model = load_tree(mini_tree());
+    let view = view_for(&model, &policy_default());
+    let base = context_pack(
+        &view,
+        "escalation",
+        &Scope::Area("est".to_owned()),
+        BUDGET,
+        &Include::default(),
+    );
+    let added = apply_edits(
+        &view,
+        &base,
+        &Edits {
+            added: vec!["CL-CMP-0001".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    let pinned = apply_edits(
+        &view,
+        &added,
+        &Edits {
+            pinned: vec!["cmp-system-review".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    let claim = pinned
+        .items()
+        .iter()
+        .find(|i| i.unit == "CL-CMP-0001")
+        .unwrap();
+    assert_eq!(
+        claim.origin,
+        Origin::Added,
+        "pin closure must not rewrite provenance"
+    );
+    let unpinned = apply_edits(
+        &view,
+        &pinned,
+        &Edits {
+            removed: vec!["cmp-system-review".to_owned()],
+            ..Edits::default()
+        },
+        BUDGET,
+    );
+    assert!(unpinned.request_budget().sendable);
+    for id in ["CL-CMP-0001", "XC-01", "CL-CMP-0002"] {
+        assert!(
+            unpinned.blocks().iter().any(|b| b.id == id),
+            "{id} was selected independently of the removed pin"
+        );
+    }
+    assert!(
+        !unpinned
+            .blocks()
+            .iter()
+            .any(|b| b.id == "cmp-system-review")
+    );
+}
+
 // control: HG-02
 #[test]
 fn removing_a_conflict_row_or_opponent_never_sends_a_partial_conflict_group() {
