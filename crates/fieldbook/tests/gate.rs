@@ -3520,6 +3520,7 @@ fn an_orphan_pack_file_raises_the_next_ticket_id() {
     );
 }
 
+#[cfg(feature = "test-hooks")]
 fn expired_then_later() -> (Now, Now) {
     (
         Now::new(CivilDate::from_ymd(2026, 1, 1).expect("early date"), 0).expect("now"),
