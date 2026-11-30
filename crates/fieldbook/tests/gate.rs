@@ -2628,3 +2628,999 @@ fn lock_is_free_during_a_model_call() {
         EventPayload::AiCall { tx, .. } if tx.0 == begin.0
     )));
 }
+
+fn sample_call_record(at: Now) -> fieldbook::adapters::model::CallRecord {
+    fieldbook::adapters::model::CallRecord {
+        adapter: "scripted@1".to_owned(),
+        endpoint: "work".to_owned(),
+        model: "test-model".to_owned(),
+        template: "ask@1".to_owned(),
+        purpose: "ask".to_owned(),
+        labels: LabelSet::public(),
+        inputs: Vec::new(),
+        policy: Sha256::digest(b"synthetic-policy"),
+        prompt_sha256: Sha256::digest(b"synthetic prompt"),
+        output_sha256: Some(Sha256::digest(b"synthetic reply")),
+        system: "synthetic system".to_owned(),
+        prompt: "synthetic prompt".to_owned(),
+        reply: "synthetic reply".to_owned(),
+        tokens_in: 1,
+        tokens_out: 1,
+        attempts: 1,
+        outcome: "ok".to_owned(),
+        keep_days: 14,
+        now: at,
+    }
+}
+
+struct ResetWritePauseHook;
+
+impl Drop for ResetWritePauseHook {
+    fn drop(&mut self) {
+        fieldbook::io::journal::set_write_pause_hook(None);
+    }
+}
+
+#[test]
+fn an_occupied_call_record_without_a_sequence_is_preserved() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    const LEGACY_NO_SEQ: &[u8] = br#"{
+        "seq": null,
+        "adapter": "scripted@1",
+        "endpoint": "work",
+        "model": "test-model",
+        "template": "ask@1",
+        "purpose": "ask",
+        "labels": ["public"],
+        "inputs": [],
+        "policy": "synthetic-policy",
+        "prompt_sha256": "synthetic prompt",
+        "output_sha256": null,
+        "system": "synthetic system",
+        "prompt": "synthetic prompt",
+        "reply": "legacy reply",
+        "tokens_in": 1,
+        "tokens_out": 1,
+        "attempts": 1,
+        "outcome": "ok",
+        "keep_days": null,
+        "written_on": null
+    }"#;
+    const MALFORMED_OCCUPIED: &[u8] = b"{ not valid json }";
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    let calls = state.join("ai/calls");
+    std::fs::create_dir_all(&calls).expect("create calls dir");
+    std::fs::write(calls.join("C-0001.json"), LEGACY_NO_SEQ).expect("legacy record");
+    std::fs::write(calls.join("C-0002.json"), MALFORMED_OCCUPIED).expect("occupied record");
+
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    store
+        .put_call(&sample_call_record(now()))
+        .expect("put_call allocates past occupied filenames");
+
+    assert_eq!(
+        std::fs::read(calls.join("C-0001.json")).expect("legacy record intact"),
+        LEGACY_NO_SEQ,
+        "an occupied legacy call record without seq must never be overwritten"
+    );
+    assert_eq!(
+        std::fs::read(calls.join("C-0002.json")).expect("malformed occupied record intact"),
+        MALFORMED_OCCUPIED,
+        "an occupied call-record filename with malformed content must never be overwritten"
+    );
+    let written =
+        std::fs::read_to_string(calls.join("C-0003.json")).expect("new record lands at C-0003");
+    let parsed: serde_json::Value = serde_json::from_str(&written).expect("valid json");
+    assert_eq!(parsed["seq"], serde_json::json!(3));
+}
+
+#[test]
+fn put_call_refuses_to_overwrite_an_existing_file_at_the_target_name() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    const PLANTED: &[u8] = b"planted existing call record";
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    let calls = state.join("ai/calls");
+    std::fs::create_dir_all(&calls).expect("create calls dir");
+
+    let target = calls.join("C-0001.json");
+    let target_for_hook = target.clone();
+    let _reset = ResetWritePauseHook;
+    fieldbook::io::journal::set_write_pause_hook(Some(Arc::new(move |path| {
+        if path.file_name() == target_for_hook.file_name() {
+            std::fs::write(&target_for_hook, PLANTED).expect("plant target file");
+        }
+    })));
+
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let err = store
+        .put_call(&sample_call_record(now()))
+        .expect_err("create-only call-record write must refuse to overwrite an existing file");
+    assert!(err.starts_with("warning:"), "{err}");
+    assert_eq!(
+        std::fs::read(&target).expect("planted file remains intact"),
+        PLANTED
+    );
+}
+
+#[test]
+fn an_unreadable_call_record_folder_never_reuses_id_one() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(state.join("ai")).expect("create ai dir");
+    std::fs::write(state.join("ai/calls"), b"not a folder").expect("write blocker");
+
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    assert!(store.put_call(&sample_call_record(now())).is_err());
+    assert!(
+        state.join("ai/calls").is_file(),
+        "blocker must remain untouched"
+    );
+
+    #[cfg(unix)]
+    {
+        let tmp2 = tempfile::tempdir().expect("tempdir");
+        let state2 = tmp2.path().join(".fieldbook");
+        let calls2 = state2.join("ai/calls");
+        std::fs::create_dir_all(&calls2).expect("create calls dir");
+        let existing = calls2.join("C-0001.json");
+        std::fs::write(&existing, b"existing record").expect("existing record");
+        let store2 = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp2.path(), &state2));
+        {
+            // Write+execute without read: `read_dir` fails even though creating `C-0001.json`
+            // would otherwise overwrite the existing file.
+            let _unreadable = RestorePermissions::set_mode(&calls2, 0o300);
+            assert!(
+                store2.put_call(&sample_call_record(now())).is_err(),
+                "unreadable calls folder must refuse instead of reusing id 1"
+            );
+        }
+        assert_eq!(
+            std::fs::read(&existing).expect("existing record intact"),
+            b"existing record"
+        );
+    }
+}
+
+#[cfg(unix)]
+struct RestorePermissions {
+    path: std::path::PathBuf,
+    original: std::fs::Permissions,
+}
+
+#[cfg(unix)]
+impl RestorePermissions {
+    fn set_mode(path: impl Into<std::path::PathBuf>, mode: u32) -> Self {
+        use std::os::unix::fs::PermissionsExt as _;
+        let path = path.into();
+        let original = std::fs::metadata(&path).expect("meta").permissions();
+        let mut updated = original.clone();
+        updated.set_mode(mode);
+        std::fs::set_permissions(&path, updated).expect("set permissions");
+        Self { path, original }
+    }
+}
+
+#[cfg(unix)]
+impl Drop for RestorePermissions {
+    fn drop(&mut self) {
+        let _ = std::fs::set_permissions(&self.path, self.original.clone());
+    }
+}
+
+fn sample_ticket_meta() -> fieldbook::adapters::model::TicketMeta {
+    fieldbook::adapters::model::TicketMeta {
+        response_schema: None,
+        pack_seq: 1,
+        template: "ask@1".to_owned(),
+        labels: LabelSet::public(),
+        context_ids: vec!["corpus/S-0001-v1".to_owned()],
+        inputs: Vec::new(),
+    }
+}
+
+fn disk_handoff_gate(
+    root: &std::path::Path,
+    state: &std::path::Path,
+    store: Arc<fieldbook::io::call_store::DiskCallStore>,
+) -> Guarded {
+    use fieldbook::io::ai_journal::AiJournalWriter;
+
+    let world: Arc<dyn fieldbook::World + Send + Sync> =
+        Arc::new(support::world::TestWorld::new(root));
+    let journal: Arc<dyn AiJournal> = Arc::new(AiJournalWriter::new(world, state.to_path_buf()));
+    let h = Harness::shipped(Shipped::Hours(1));
+    let mut deps = h.deps();
+    deps.journal = journal;
+    deps.store = store;
+    Guarded::new(Box::new(HandoffAdapter), handoff(), deps)
+}
+
+#[test]
+fn mark_used_is_a_single_unused_to_used_transition() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let ticket = store
+        .put_pack(b"synthetic pack", &sample_ticket_meta())
+        .expect("put_pack");
+
+    assert!(
+        store.mark_used(ticket.id).is_ok(),
+        "first unused-to-used transition succeeds"
+    );
+    assert!(
+        store.mark_used(ticket.id).is_err(),
+        "second claim on an already-used disk ticket must fail"
+    );
+
+    let mem = MemCalls::new();
+    let mem_ticket = mem
+        .put_pack(b"synthetic pack", &sample_ticket_meta())
+        .expect("mem put_pack");
+    assert!(mem.mark_used(mem_ticket.id).is_ok());
+    assert!(
+        mem.mark_used(mem_ticket.id).is_err(),
+        "second claim on an already-used in-memory ticket must fail"
+    );
+}
+
+#[cfg(feature = "test-hooks")]
+#[test]
+fn a_stale_mark_used_caller_fails_under_the_write_lease() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    fn competing_claimant(state: &std::path::Path) {
+        let path = state.join("handoff/H-0001.toml");
+        let text = std::fs::read_to_string(&path).expect("read ticket");
+        let updated = text.replace("used = false", "used = true");
+        assert_ne!(updated, text, "ticket started unused");
+        std::fs::write(&path, updated).expect("mark used by competing claimant");
+    }
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let ticket = store
+        .put_pack(b"synthetic pack", &sample_ticket_meta())
+        .expect("put_pack");
+
+    // Simulate a reader that inspected `used = false` before another caller claimed the ticket.
+    assert!(
+        !store
+            .get_ticket(ticket.id)
+            .expect("get_ticket")
+            .expect("ticket exists")
+            .used
+    );
+    store.set_before_write_lease(competing_claimant);
+    assert!(
+        store.mark_used(ticket.id).is_err(),
+        "stale mark_used must fail after another claimant won before the write lease"
+    );
+}
+
+#[cfg(feature = "test-hooks")]
+#[test]
+fn mark_used_preserves_metadata_updated_before_the_write_lease() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    fn competing_metadata_update(state: &std::path::Path) {
+        let path = state.join("handoff/H-0001.toml");
+        let text = std::fs::read_to_string(&path).expect("read ticket");
+        let updated = text.replace(
+            "context_ids = [\"corpus/S-0001-v1\"]",
+            "context_ids = [\"corpus/S-0001-v1\", \"corpus/S-0002-v1\"]",
+        );
+        assert_ne!(updated, text, "metadata line present");
+        std::fs::write(&path, updated).expect("update metadata before lease");
+    }
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let ticket = store
+        .put_pack(b"synthetic pack", &sample_ticket_meta())
+        .expect("put_pack");
+
+    store.set_before_write_lease(competing_metadata_update);
+    store
+        .mark_used(ticket.id)
+        .expect("mark_used succeeds on unused ticket");
+
+    let stored = store
+        .get_ticket(ticket.id)
+        .expect("get_ticket")
+        .expect("ticket exists");
+    assert!(stored.used);
+    assert_eq!(
+        stored.meta.context_ids,
+        vec!["corpus/S-0001-v1".to_owned(), "corpus/S-0002-v1".to_owned()],
+        "mark_used must reread under the lease and preserve competing metadata updates"
+    );
+}
+
+#[cfg(feature = "test-hooks")]
+#[test]
+fn a_stale_resume_caller_fails_without_recording_a_paste() {
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook_core::audit::EventPayload;
+
+    fn competing_claimant(state: &std::path::Path) {
+        let path = state.join("handoff/H-0001.toml");
+        let text = std::fs::read_to_string(&path).expect("read ticket");
+        let updated = text.replace("used = false", "used = true");
+        assert_ne!(updated, text, "ticket started unused");
+        std::fs::write(&path, updated).expect("mark used by competing claimant");
+    }
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = Arc::new(DiskCallStore::new(fieldbook::io::Disk::with_state(
+        tmp.path(),
+        &state,
+    )));
+    let gate = disk_handoff_gate(tmp.path(), &state, Arc::clone(&store));
+
+    let ticket = match run(&gate, &question(LabelSet::public(), "Synthetic question"))
+        .expect("pack succeeds")
+    {
+        ModelOutcome::Deferred(ticket) => ticket,
+        _ => panic!("expected deferred ticket"),
+    };
+
+    // Another claimant wins between `get_ticket` and `mark_used`.
+    store.set_before_write_lease(competing_claimant);
+    assert_code(
+        gate.resume(&ticket.id.format(), "stale pasted answer", None)
+            .map(ModelOutcome::Answer),
+        CheckCode::Fb0916,
+    );
+
+    let events = fieldbook::io::journal::read_valid_events_prefix(&state);
+    let pastes: Vec<_> = events
+        .iter()
+        .filter(|e| matches!(e.payload, EventPayload::AiPaste { .. }))
+        .collect();
+    assert!(
+        pastes.is_empty(),
+        "a rejected stale resume must not record an ai.paste event, found {pastes:?}"
+    );
+}
+
+#[test]
+fn concurrent_resume_callers_consume_a_ticket_once_with_one_paste() {
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook_core::audit::EventPayload;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = Arc::new(DiskCallStore::new(fieldbook::io::Disk::with_state(
+        tmp.path(),
+        &state,
+    )));
+    let gate = disk_handoff_gate(tmp.path(), &state, Arc::clone(&store));
+
+    let ticket = match run(&gate, &question(LabelSet::public(), "Synthetic question"))
+        .expect("pack succeeds")
+    {
+        ModelOutcome::Deferred(ticket) => ticket,
+        _ => panic!("expected deferred ticket"),
+    };
+    let ticket_id = ticket.id.format();
+
+    let barrier = Arc::new(std::sync::Barrier::new(2));
+    let mut handles = Vec::new();
+    for reply in ["first caller reply", "second caller reply"] {
+        let root = tmp.path().to_path_buf();
+        let state_dir = state.clone();
+        let tid = ticket_id.clone();
+        let bar = Arc::clone(&barrier);
+        handles.push(std::thread::spawn(move || {
+            let store = Arc::new(DiskCallStore::new(fieldbook::io::Disk::with_state(
+                &root, &state_dir,
+            )));
+            let gate = disk_handoff_gate(&root, &state_dir, store);
+            bar.wait();
+            gate.resume(&tid, reply, None)
+        }));
+    }
+
+    let mut winners = Vec::new();
+    let mut losers = Vec::new();
+    for handle in handles {
+        match handle.join().expect("resume thread") {
+            Ok(answer) => winners.push(answer),
+            Err(err) => losers.push(err),
+        }
+    }
+    assert_eq!(winners.len(), 1, "exactly one concurrent claimant must win");
+    assert_eq!(losers.len(), 1, "exactly one concurrent claimant must fail");
+    assert_eq!(losers[0].code, CheckCode::Fb0916);
+
+    assert!(
+        fieldbook::io::journal::is_journal_chain_clean(&state),
+        "journal chain must verify after concurrent resume"
+    );
+    let events = fieldbook::io::journal::read_valid_events_prefix(&state);
+    let pastes: Vec<_> = events
+        .iter()
+        .filter_map(|e| match &e.payload {
+            EventPayload::AiPaste { output_sha256, .. } => Some(output_sha256.clone()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        pastes,
+        vec![Sha256::digest(winners[0].text().as_bytes())],
+        "exactly one ai.paste matching the winning reply must be recorded"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn resume_refuses_an_unwritable_journal_without_consuming_the_ticket() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook_core::audit::EventPayload;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = Arc::new(DiskCallStore::new(fieldbook::io::Disk::with_state(
+        tmp.path(),
+        &state,
+    )));
+    let gate = disk_handoff_gate(tmp.path(), &state, Arc::clone(&store));
+
+    let ticket = match run(&gate, &question(LabelSet::public(), "Synthetic question"))
+        .expect("pack succeeds")
+    {
+        ModelOutcome::Deferred(ticket) => ticket,
+        _ => panic!("expected deferred ticket"),
+    };
+
+    {
+        let _ro = RestorePermissions::set_mode(state.join("audit/journal.jsonl"), 0o400);
+        assert_code(
+            gate.resume(&ticket.id.format(), "pasted answer", None)
+                .map(ModelOutcome::Answer),
+            CheckCode::Fb0904,
+        );
+    }
+
+    assert!(
+        !store
+            .get_ticket(ticket.id)
+            .expect("get_ticket")
+            .expect("ticket exists")
+            .used,
+        "an unwritable journal must not consume the ticket"
+    );
+    let events_before = fieldbook::io::journal::read_valid_events_prefix(&state);
+    assert!(
+        !events_before
+            .iter()
+            .any(|e| matches!(e.payload, EventPayload::AiPaste { .. })),
+        "no paste may be recorded while the journal is read-only"
+    );
+
+    gate.resume(&ticket.id.format(), "pasted answer", None)
+        .expect("resume succeeds once the journal is writable again");
+    assert!(
+        store
+            .get_ticket(ticket.id)
+            .expect("get_ticket")
+            .expect("ticket exists")
+            .used
+    );
+    let events_after = fieldbook::io::journal::read_valid_events_prefix(&state);
+    let paste_count = events_after
+        .iter()
+        .filter(|e| matches!(e.payload, EventPayload::AiPaste { .. }))
+        .count();
+    assert_eq!(paste_count, 1);
+}
+
+#[cfg(unix)]
+#[test]
+fn retention_preserves_expired_calls_when_the_journal_is_read_only() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook_core::audit::EventPayload;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+
+    let early = Now::new(CivilDate::from_ymd(2026, 1, 1).expect("early date"), 0).expect("now");
+    let later = Now::new(CivilDate::from_ymd(2026, 4, 1).expect("later date"), 0).expect("now");
+    store
+        .put_call(&sample_call_record(early))
+        .expect("initial call record");
+    let expired_path = state.join("ai/calls/C-0001.json");
+    let original_bytes = std::fs::read(&expired_path).expect("initial record bytes");
+
+    {
+        let _ro = RestorePermissions::set_mode(state.join("audit/journal.jsonl"), 0o400);
+        let err = store
+            .put_call(&sample_call_record(later))
+            .expect_err("read-only journal must refuse call-store write and purge");
+        assert!(err.starts_with("warning:"), "{err}");
+    }
+
+    assert_eq!(
+        std::fs::read(&expired_path).expect("expired call record must survive read-only journal"),
+        original_bytes
+    );
+    assert!(
+        !state.join("ai/calls/C-0002.json").exists(),
+        "no replacement record may be written when the journal is read-only"
+    );
+
+    store
+        .put_call(&sample_call_record(later))
+        .expect("call write and purge succeed once the journal is writable");
+    assert!(
+        !expired_path.exists(),
+        "expired record is removed once purge is audited"
+    );
+    assert!(state.join("ai/calls/C-0002.json").is_file());
+    assert!(
+        fieldbook::io::journal::is_journal_chain_clean(&state),
+        "journal chain must verify after audited call purge"
+    );
+    let events = fieldbook::io::journal::read_valid_events_prefix(&state);
+    assert!(
+        events.iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Purge { what, count } if what.as_str() == "calls" && count.value() == 1
+        )),
+        "expected a purge event for calls count=1, got {events:?}"
+    );
+}
+
+#[test]
+fn retention_preserves_expired_calls_when_the_journal_chain_is_broken() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+
+    let early = Now::new(CivilDate::from_ymd(2026, 1, 1).expect("early date"), 0).expect("now");
+    let later = Now::new(CivilDate::from_ymd(2026, 4, 1).expect("later date"), 0).expect("now");
+    store
+        .put_call(&sample_call_record(early))
+        .expect("initial call record");
+    let expired_path = state.join("ai/calls/C-0001.json");
+    let original_bytes = std::fs::read(&expired_path).expect("initial record bytes");
+
+    let segment = state.join("audit/journal.jsonl");
+    let text = std::fs::read_to_string(&segment).expect("read journal");
+    let broken = text.replacen("\"seq\":1", "\"seq\":99", 1);
+    assert_ne!(broken, text, "journal line mutated");
+    std::fs::write(&segment, broken).expect("write broken journal");
+
+    let err = store
+        .put_call(&sample_call_record(later))
+        .expect_err("broken journal chain must refuse call-store write and purge");
+    assert!(err.starts_with("warning:"), "{err}");
+    assert_eq!(
+        std::fs::read(&expired_path).expect("expired call record must survive broken journal"),
+        original_bytes
+    );
+    assert!(!state.join("ai/calls/C-0002.json").exists());
+}
+
+#[cfg(all(unix, feature = "test-hooks"))]
+#[test]
+fn retention_propagates_purge_audit_failure_without_deleting_expired_calls() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook_core::audit::EventPayload;
+    use std::os::unix::fs::PermissionsExt as _;
+
+    fn freeze_journal_before_purge(state: &std::path::Path) {
+        let segment = state.join("audit/journal.jsonl");
+        let mut ro = std::fs::metadata(&segment).expect("meta").permissions();
+        ro.set_mode(0o400);
+        std::fs::set_permissions(&segment, ro).expect("freeze journal segment");
+    }
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+
+    let early = Now::new(CivilDate::from_ymd(2026, 1, 1).expect("early date"), 0).expect("now");
+    let later = Now::new(CivilDate::from_ymd(2026, 4, 1).expect("later date"), 0).expect("now");
+    store
+        .put_call(&sample_call_record(early))
+        .expect("initial call record");
+    let expired_path = state.join("ai/calls/C-0001.json");
+    let original_bytes = std::fs::read(&expired_path).expect("initial record bytes");
+    let segment = state.join("audit/journal.jsonl");
+    let orig_mode = std::fs::metadata(&segment)
+        .expect("meta")
+        .permissions()
+        .mode();
+
+    store.set_before_purge_append(freeze_journal_before_purge);
+    let res = {
+        let _restore = RestorePermissions::set_mode(&segment, orig_mode);
+        store.put_call(&sample_call_record(later))
+    };
+
+    let err = res.expect_err("purge append failure must be propagated to the caller");
+    assert!(err.starts_with("warning:"), "{err}");
+    assert_eq!(
+        std::fs::read(&expired_path)
+            .expect("expired call record must survive a failed purge audit append"),
+        original_bytes
+    );
+    assert!(!state.join("ai/calls/C-0002.json").exists());
+    let events = fieldbook::io::journal::read_valid_events_prefix(&state);
+    assert!(
+        !events
+            .iter()
+            .any(|e| matches!(e.payload, EventPayload::Purge { .. })),
+        "no purge event should exist when the purge append failed"
+    );
+}
+
+/// A journal that records through a `MemJournal` but can be told to fail every paste.
+struct PasteFailsOnce {
+    inner: Arc<MemJournal>,
+    fail: std::sync::atomic::AtomicBool,
+}
+
+impl AiJournal for PasteFailsOnce {
+    fn begin(&self, record: fieldbook::adapters::model::BeginRecord) -> Result<u64, ModelError> {
+        self.inner.begin(record)
+    }
+
+    fn finish(
+        &self,
+        tx: u64,
+        event: fieldbook::adapters::model::CallEvent,
+    ) -> Result<(), ModelError> {
+        self.inner.finish(tx, event)
+    }
+
+    fn refuse(
+        &self,
+        dest: Option<DestKind>,
+        labels: &LabelSet,
+        code: CheckCode,
+        reason: fieldbook_core::audit::Word,
+    ) -> Result<(), ModelError> {
+        self.inner.refuse(dest, labels, code, reason)
+    }
+
+    fn paste(
+        &self,
+        pack_seq: Option<u64>,
+        output_sha256: Sha256,
+        labels: &LabelSet,
+    ) -> Result<(), ModelError> {
+        if self.fail.load(std::sync::atomic::Ordering::SeqCst) {
+            return Err(ModelError::new(
+                CheckCode::Fb0904,
+                fieldbook::adapters::model::ErrorKind::Availability,
+            ));
+        }
+        self.inner.paste(pack_seq, output_sha256, labels)
+    }
+
+    fn audited(&self) -> bool {
+        self.inner.audited()
+    }
+}
+
+#[test]
+fn a_paste_failure_after_the_claim_releases_the_ticket_for_a_retry() {
+    use fieldbook::adapters::model::CallStore;
+
+    let h = Harness::shipped(Shipped::Hours(1));
+    let journal = Arc::new(PasteFailsOnce {
+        inner: Arc::clone(&h.mem),
+        fail: std::sync::atomic::AtomicBool::new(false),
+    });
+    let mut deps = h.deps();
+    deps.journal = journal.clone();
+    let gate = Guarded::new(Box::new(HandoffAdapter), handoff(), deps);
+    let ticket =
+        match run(&gate, &question(LabelSet::public(), "Synthetic question")).expect("pack") {
+            ModelOutcome::Deferred(ticket) => ticket,
+            _ => panic!("deferred"),
+        };
+
+    journal
+        .fail
+        .store(true, std::sync::atomic::Ordering::SeqCst);
+    assert_code(
+        gate.resume(&ticket.id.format(), "pasted answer", None)
+            .map(ModelOutcome::Answer),
+        CheckCode::Fb0904,
+    );
+    assert!(
+        !h.calls
+            .get_ticket(ticket.id)
+            .expect("get_ticket")
+            .expect("ticket exists")
+            .used,
+        "a paste that failed after the claim must give the ticket back"
+    );
+    assert!(h.mem.pastes().is_empty(), "no paste was recorded");
+
+    journal
+        .fail
+        .store(false, std::sync::atomic::Ordering::SeqCst);
+    gate.resume(&ticket.id.format(), "pasted answer", None)
+        .expect("the retry succeeds");
+    assert_eq!(h.mem.pastes().len(), 1);
+}
+
+#[test]
+fn a_released_disk_claim_can_be_claimed_again() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let ticket = store
+        .put_pack(b"synthetic pack", &sample_ticket_meta())
+        .expect("put_pack");
+    store.mark_used(ticket.id).expect("claim");
+    store.release_claim(ticket.id).expect("release");
+    assert!(
+        !store
+            .get_ticket(ticket.id)
+            .expect("get_ticket")
+            .expect("ticket exists")
+            .used
+    );
+    store
+        .release_claim(ticket.id)
+        .expect("releasing an unused ticket is a no-op");
+    store.mark_used(ticket.id).expect("claimable again");
+}
+
+fn call_record_with_reply(reply: &str) -> fieldbook::adapters::model::CallRecord {
+    let mut record = sample_call_record(now());
+    record.reply = reply.to_owned();
+    record
+}
+
+#[test]
+fn concurrent_put_call_writers_get_distinct_ids() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+
+    let writers = 4;
+    let barrier = Arc::new(std::sync::Barrier::new(writers));
+    let handles: Vec<_> = (0..writers)
+        .map(|n| {
+            let root = tmp.path().to_path_buf();
+            let state_dir = state.clone();
+            let bar = Arc::clone(&barrier);
+            std::thread::spawn(move || {
+                let store = DiskCallStore::new(fieldbook::io::Disk::with_state(&root, &state_dir));
+                bar.wait();
+                store.put_call(&call_record_with_reply(&format!("reply {n}")))
+            })
+        })
+        .collect();
+    for handle in handles {
+        handle.join().expect("writer").expect("put_call");
+    }
+
+    let mut replies = Vec::new();
+    for id in 1..=writers {
+        let text = std::fs::read_to_string(state.join(format!("ai/calls/C-{id:04}.json")))
+            .expect("every id holds a record");
+        let parsed: serde_json::Value = serde_json::from_str(&text).expect("json");
+        assert_eq!(parsed["seq"], serde_json::json!(id));
+        replies.push(parsed["reply"].as_str().expect("reply").to_owned());
+    }
+    replies.sort();
+    replies.dedup();
+    assert_eq!(replies.len(), writers, "no record replaced another");
+}
+
+#[test]
+fn concurrent_put_pack_writers_get_distinct_tickets() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+
+    let writers = 4;
+    let barrier = Arc::new(std::sync::Barrier::new(writers));
+    let handles: Vec<_> = (0..writers)
+        .map(|n| {
+            let root = tmp.path().to_path_buf();
+            let state_dir = state.clone();
+            let bar = Arc::clone(&barrier);
+            std::thread::spawn(move || {
+                let store = DiskCallStore::new(fieldbook::io::Disk::with_state(&root, &state_dir));
+                bar.wait();
+                let pack = format!("pack {n}");
+                store
+                    .put_pack(pack.as_bytes(), &sample_ticket_meta())
+                    .map(|ticket| (ticket.id.format(), pack))
+            })
+        })
+        .collect();
+    let mut ids = Vec::new();
+    for handle in handles {
+        let (id, pack) = handle.join().expect("writer").expect("put_pack");
+        assert_eq!(
+            std::fs::read_to_string(state.join(format!("handoff/{id}.txt"))).expect("pack"),
+            pack,
+            "each ticket holds its own pack"
+        );
+        ids.push(id);
+    }
+    ids.sort();
+    ids.dedup();
+    assert_eq!(ids.len(), writers, "every ticket id is distinct");
+}
+
+#[test]
+fn an_orphan_pack_file_raises_the_next_ticket_id() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(state.join("handoff")).expect("create handoff dir");
+    // A pack whose metadata was never written (a crash between the two creates).
+    std::fs::write(state.join("handoff/H-0003.txt"), b"orphan pack").expect("orphan");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let ticket = store
+        .put_pack(b"synthetic pack", &sample_ticket_meta())
+        .expect("put_pack");
+    assert_eq!(ticket.id.format(), "H-0004");
+    assert_eq!(
+        std::fs::read(state.join("handoff/H-0003.txt")).expect("orphan intact"),
+        b"orphan pack"
+    );
+}
+
+#[cfg(feature = "test-hooks")]
+fn expired_then_later() -> (Now, Now) {
+    (
+        Now::new(CivilDate::from_ymd(2026, 1, 1).expect("early date"), 0).expect("now"),
+        Now::new(CivilDate::from_ymd(2026, 4, 1).expect("later date"), 0).expect("now"),
+    )
+}
+
+#[cfg(feature = "test-hooks")]
+#[test]
+fn a_purge_removal_failure_never_blocks_the_new_record() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    // After the purge event is appended, the expired file becomes a non-empty folder, so the
+    // unlink fails on every platform.
+    fn swap_for_a_folder(state: &std::path::Path) {
+        let path = state.join("ai/calls/C-0001.json");
+        std::fs::remove_file(&path).expect("remove");
+        std::fs::create_dir(&path).expect("folder in its place");
+        std::fs::write(path.join("keep"), b"x").expect("fill");
+    }
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let (early, later) = expired_then_later();
+    store.put_call(&sample_call_record(early)).expect("first");
+
+    store.set_before_purge_unlink(swap_for_a_folder);
+    store
+        .put_call(&sample_call_record(later))
+        .expect("a failed removal is a warning, never a failure of the call");
+    assert!(state.join("ai/calls/C-0002.json").is_file());
+    assert!(state.join("ai/calls/C-0001.json").is_dir());
+
+    store
+        .put_call(&sample_call_record(later))
+        .expect("every later call still succeeds");
+    assert!(state.join("ai/calls/C-0003.json").is_file());
+    assert!(fieldbook::io::journal::is_journal_chain_clean(&state));
+}
+
+#[cfg(feature = "test-hooks")]
+#[test]
+fn a_record_deleted_by_a_concurrent_writer_is_neither_an_error_nor_counted() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook_core::audit::EventPayload;
+
+    fn delete_expired(state: &std::path::Path) {
+        std::fs::remove_file(state.join("ai/calls/C-0001.json")).expect("concurrent delete");
+    }
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    let (early, later) = expired_then_later();
+    store.put_call(&sample_call_record(early)).expect("first");
+
+    store.set_before_purge_append(delete_expired);
+    store
+        .put_call(&sample_call_record(later))
+        .expect("NotFound on a purge is ignored");
+    assert!(state.join("ai/calls/C-0002.json").is_file());
+    assert!(
+        !fieldbook::io::journal::read_valid_events_prefix(&state)
+            .iter()
+            .any(|e| matches!(e.payload, EventPayload::Purge { .. })),
+        "a record that was already gone is not counted as purged"
+    );
+}
+
+#[test]
+fn a_corrupt_maximal_sequence_never_stops_later_calls() {
+    use fieldbook::adapters::model::CallStore;
+    use fieldbook::io::call_store::DiskCallStore;
+
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let state = tmp.path().join(".fieldbook");
+    let calls = state.join("ai/calls");
+    std::fs::create_dir_all(&calls).expect("create calls dir");
+    let store = DiskCallStore::new(fieldbook::io::Disk::with_state(tmp.path(), &state));
+    store.put_call(&sample_call_record(now())).expect("first");
+
+    let first = std::fs::read_to_string(calls.join("C-0001.json")).expect("record");
+    let corrupt = first.replace("\"seq\": 1", &format!("\"seq\": {}", u64::MAX));
+    assert_ne!(corrupt, first);
+    std::fs::write(calls.join("C-0002.json"), &corrupt).expect("corrupt record");
+    std::fs::write(calls.join(format!("C-{}.json", u64::MAX)), b"corrupt name")
+        .expect("corrupt name");
+
+    store
+        .put_call(&sample_call_record(now()))
+        .expect("a corrupt seq or name must not stop the next record");
+    assert!(calls.join("C-0003.json").is_file());
+    assert_eq!(
+        std::fs::read_to_string(calls.join("C-0002.json")).expect("kept"),
+        corrupt,
+        "the corrupt record is left for the owner"
+    );
+}
