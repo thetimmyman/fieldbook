@@ -715,6 +715,15 @@ impl CallStore for MemCalls {
         *used = true;
         Ok(())
     }
+
+    fn release_claim(&self, id: HandoffId) -> Result<(), String> {
+        let mut packs = self.packs.lock().map_err(|_| "pack lock".to_owned())?;
+        let Some((_, _, used)) = packs.get_mut(&id.value()) else {
+            return Err("warning: the ticket does not exist".to_owned());
+        };
+        *used = false;
+        Ok(())
+    }
 }
 
 /// A model adapter that sends through [`HttpPost`], for the gate's transport tests.

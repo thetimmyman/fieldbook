@@ -692,6 +692,15 @@ pub trait CallStore: Send + Sync {
     ///
     /// Returns a warning line when the ticket is missing, already used, or cannot be updated.
     fn mark_used(&self, id: HandoffId) -> Result<(), String>;
+
+    /// Gives back a claim made by [`CallStore::mark_used`], for a resume that failed after the
+    /// claim and recorded no paste. Releasing a ticket that is not used is a no-op.
+    ///
+    /// # Errors
+    ///
+    /// Returns a warning line when the ticket is missing or cannot be updated; the ticket then
+    /// stays used (fail closed).
+    fn release_claim(&self, id: HandoffId) -> Result<(), String>;
 }
 
 /// One recorded model call.

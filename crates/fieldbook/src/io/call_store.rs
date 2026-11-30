@@ -35,10 +35,13 @@ pub struct DiskCallStore {
     /// between an unlocked look and the lease does.
     #[cfg(any(test, feature = "test-hooks"))]
     before_write_lease: std::sync::Mutex<Option<fn(&Path)>>,
-    /// Runs once just before retention appends its `purge` audit event, after the journal has
-    /// opened and acquired its state scope.
+    /// Runs once just before retention picks its records and appends its `purge` audit event,
+    /// after the journal has opened and acquired its state scope.
     #[cfg(any(test, feature = "test-hooks"))]
     before_purge_append: std::sync::Mutex<Option<fn(&Path)>>,
+    /// Runs once after the `purge` event is appended and before the unlinks.
+    #[cfg(any(test, feature = "test-hooks"))]
+    before_purge_unlink: std::sync::Mutex<Option<fn(&Path)>>,
 }
 
 impl Clone for DiskCallStore {
@@ -49,6 +52,8 @@ impl Clone for DiskCallStore {
             before_write_lease: std::sync::Mutex::new(None),
             #[cfg(any(test, feature = "test-hooks"))]
             before_purge_append: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_unlink: std::sync::Mutex::new(None),
         }
     }
 }
@@ -63,6 +68,8 @@ impl DiskCallStore {
             before_write_lease: std::sync::Mutex::new(None),
             #[cfg(any(test, feature = "test-hooks"))]
             before_purge_append: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_unlink: std::sync::Mutex::new(None),
         }
     }
 
@@ -78,6 +85,14 @@ impl DiskCallStore {
     #[cfg(any(test, feature = "test-hooks"))]
     pub fn set_before_purge_append(&self, action: fn(&Path)) {
         if let Ok(mut guard) = self.before_purge_append.lock() {
+            *guard = Some(action);
+        }
+    }
+
+    /// Run `action` once, after the `purge` event is appended and before the records are removed.
+    #[cfg(any(test, feature = "test-hooks"))]
+    pub fn set_before_purge_unlink(&self, action: fn(&Path)) {
+        if let Ok(mut guard) = self.before_purge_unlink.lock() {
             *guard = Some(action);
         }
     }
@@ -141,6 +156,7 @@ impl DiskCallStore {
             })?;
             if let Some(name) = entry.file_name().to_str()
                 && let Some(file_id) = parse_call_filename(name)
+                && file_id <= MAX_CALL_ID
             {
                 max_id = max_id.max(file_id);
             }
@@ -149,7 +165,9 @@ impl DiskCallStore {
                 && let Ok(text) = std::fs::read_to_string(&path)
                 && let Ok(file) = serde_json::from_str::<CallRecordFile>(&text)
             {
-                if let Some(seq) = file.seq {
+                if let Some(seq) = file.seq
+                    && seq <= MAX_CALL_ID
+                {
                     max_id = max_id.max(seq);
                 }
                 if let Some(written) = file.written_on.as_deref()
@@ -166,6 +184,12 @@ impl DiskCallStore {
         Ok(CallsScan { max_id, expired })
     }
 }
+
+/// The largest id read from a record folder. A name or `seq` above it is corrupt (a hand edit or a
+/// damaged file); trusting it would make the next id overflow and every later `put_call` fail.
+/// Such a value is ignored, so the next id follows the sane records and the corrupt file stays
+/// untouched for the owner to inspect.
+const MAX_CALL_ID: u64 = 1_000_000_000_000;
 
 struct CallsScan {
     max_id: u64,
@@ -187,7 +211,8 @@ impl CallStore for DiskCallStore {
 
         // One lease spans folder inspection, audit readiness, retention purge, id choice and the
         // create-only write, so no other writer can pick the same id or replace a record, and no
-        // expired record is removed unless the journal accepts the purge event first.
+        // expired record is removed unless the journal accepts the purge event first. A failed
+        // removal never fails the call.
         let lease = self.lease()?;
         let scan = self.inspect_calls_dir(record)?;
         let next = scan
@@ -317,20 +342,49 @@ impl CallStore for DiskCallStore {
             text.as_bytes(),
         )
     }
+
+    fn release_claim(&self, id: HandoffId) -> Result<(), String> {
+        // Read, verify used, and write back under one lease, as `mark_used` does.
+        let lease = self.lease()?;
+        let path = self
+            .state_dir()
+            .join(format!("handoff/{}.toml", id.format()));
+        let text = std::fs::read_to_string(&path).map_err(|err| format!("warning: {err}"))?;
+        let mut file: TicketFile =
+            toml::from_str(&text).map_err(|_| "warning: malformed ticket metadata".to_owned())?;
+        let _ = validate_ticket_file(id, &file)?;
+        if !file.used {
+            return Ok(());
+        }
+        file.used = false;
+        let text = toml::to_string(&file)
+            .map_err(|_| "warning: the ticket could not be serialized".to_owned())?;
+        self.write_state_file(
+            &lease,
+            &format!("handoff/{}.toml", id.format()),
+            text.as_bytes(),
+        )
+    }
 }
 
 impl DiskCallStore {
-    /// Remove the records past their retention after appending the `purge` audit event.
+    /// Remove the records past their retention, auditing the purge before the first unlink.
     ///
-    /// The caller holds the write lease and an active journal state scope, so a read-only or
-    /// broken journal refuses before any file is deleted and a purge append failure stops deletion
-    /// and propagates to the caller.
+    /// A problem *removing* a record is a warning, never a failure of the call: it is ignored and
+    /// leaves the file for a later purge, so one stuck record cannot make every later `put_call`
+    /// fail. Only the journal refusing the `purge` event is an error, because the store would
+    /// then be writing without an audit trail; nothing is deleted in that case. The caller holds
+    /// the write lease and an active journal state scope, so a read-only or broken journal
+    /// already refused before any file was touched.
+    ///
+    /// The event is appended *before* the unlinks. A crash can then leave an event for a file
+    /// that is still there (the next purge removes it and audits it again), but never a deleted
+    /// record with no event. To keep the count close to the truth, only records that are still
+    /// plain, writable files at that moment are counted: one a concurrent writer already removed
+    /// (`NotFound`), a non-file, or a read-only file (whose removal fails on Windows) is left
+    /// out. A removal that still fails after the event (a sharing violation, a race) leaves the
+    /// count as an upper bound in that narrow race only.
     fn purge(&self, journal: &Journal<'_>, expired: &[PathBuf]) -> Result<(), String> {
-        if expired.is_empty() {
-            return Ok(());
-        }
-        let count = u64::try_from(expired.len())
-            .map_err(|_| "warning: too many expired call records".to_owned())?;
         #[cfg(any(test, feature = "test-hooks"))]
         {
             let action = self
@@ -342,14 +396,37 @@ impl DiskCallStore {
                 action(self.state_dir());
             }
         }
+        let removable: Vec<&PathBuf> = expired
+            .iter()
+            .filter(|path| {
+                std::fs::symlink_metadata(path)
+                    .is_ok_and(|meta| meta.file_type().is_file() && !meta.permissions().readonly())
+            })
+            .collect();
+        if removable.is_empty() {
+            return Ok(());
+        }
+        let count = u64::try_from(removable.len())
+            .map_err(|_| "warning: too many expired call records".to_owned())?;
         journal
             .append_payload(EventPayload::Purge {
                 what: Word::new_static("calls"),
                 count: Count(count),
             })
             .map_err(|err| format!("warning: {err}"))?;
-        for path in expired {
-            std::fs::remove_file(path).map_err(|err| format!("warning: {err}"))?;
+        #[cfg(any(test, feature = "test-hooks"))]
+        {
+            let action = self
+                .before_purge_unlink
+                .lock()
+                .ok()
+                .and_then(|mut g| g.take());
+            if let Some(action) = action {
+                action(self.state_dir());
+            }
+        }
+        for path in removable {
+            let _ = std::fs::remove_file(path);
         }
         Ok(())
     }

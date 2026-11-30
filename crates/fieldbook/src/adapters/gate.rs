@@ -555,7 +555,8 @@ impl Guarded {
     /// # Errors
     ///
     /// Returns `FB0916` for an unknown, used or empty ticket and `FB0919` for an oversized reply;
-    /// an invalid reply is `FB0909`.
+    /// an invalid reply is `FB0909`. A journal that cannot take the paste is `FB0904`, and the
+    /// ticket claim is given back so the caller can retry.
     pub fn resume_inner(
         &self,
         ticket: &str,
@@ -588,10 +589,19 @@ impl Guarded {
             .store
             .mark_used(id)
             .map_err(|_warning| ModelError::new(Code::Fb0916, ErrorKind::Invalid))?;
-        self.deps
+        // The claim comes first so two callers cannot both paste. If the paste event then fails,
+        // the claim is given back under the store's lease so the caller can retry: a spent ticket
+        // with no `ai.paste` would be unusable and unaudited. If the release itself fails the
+        // ticket stays used (fail closed); the caller gets the same journal error either way.
+        if self
+            .deps
             .journal
             .paste(Some(stored.meta.pack_seq), output, &stored.meta.labels)
-            .map_err(|_| self.invalid_error(Code::Fb0904))?;
+            .is_err()
+        {
+            let _ = self.deps.store.release_claim(id);
+            return Err(self.invalid_error(Code::Fb0904));
+        }
         Ok(ModelAnswer {
             text: pasted.to_owned(),
             request_labels: stored.meta.labels,
