@@ -1554,10 +1554,7 @@ impl<'a> Journal<'a> {
         }
 
         let lock = acquire_journal_lock(&self.state_dir)?;
-        if !is_journal_chain_clean(&self.state_dir) {
-            return Err(JournalError::BrokenChain("hash chain broken".to_owned()));
-        }
-        let tail = inspect_tail_strict(&self.state_dir)?;
+        let tail = inspect_clean_tail(&self.state_dir)?;
         let pending_path = self.state_dir.join("pending.toml");
         if pending_path.exists() {
             return Err(JournalError::InvalidPending(
@@ -1814,10 +1811,7 @@ impl<'a> Journal<'a> {
         }
 
         let lock = acquire_journal_lock(&self.state_dir)?;
-        if !is_journal_chain_clean(&self.state_dir) {
-            return Err(JournalError::BrokenChain("hash chain broken".to_owned()));
-        }
-        let tail = inspect_tail_strict(&self.state_dir)?;
+        let tail = inspect_clean_tail(&self.state_dir)?;
         let begin_seq = tail.last_seq + 1;
 
         let payload = EventPayload::WriteBegin {
@@ -2284,11 +2278,7 @@ impl<'a> Journal<'a> {
             Some(acquire_journal_lock(&self.state_dir)?)
         };
 
-        if !is_journal_chain_clean(&self.state_dir) {
-            return Err(JournalError::BrokenChain("hash chain broken".to_owned()));
-        }
-
-        let tail = inspect_tail_strict(&self.state_dir)?;
+        let tail = inspect_clean_tail(&self.state_dir)?;
         let payload = EventPayload::Refuse {
             code,
             sha256: about.sha256.clone(),
@@ -3052,11 +3042,8 @@ impl<'a> Journal<'a> {
         }
 
         let lock = acquire_journal_lock(&self.state_dir)?;
-        if !is_journal_chain_clean(&self.state_dir) {
-            return Err(JournalError::BrokenChain("hash chain broken".to_owned()));
-        }
-        let tail = inspect_tail_strict(&self.state_dir)?;
-        let events = read_verified_events(&self.state_dir)?;
+        let mut events = Vec::new();
+        let tail = inspect_clean_journal(&self.state_dir, |event| events.push(event))?;
 
         let has_begin = events.iter().any(|e| {
             e.seq == pw.begin_seq
@@ -3283,11 +3270,11 @@ pub fn read_segment_bytes(seg_path: &Path) -> Result<Vec<u8>, JournalError> {
 ///
 /// Returns [`JournalError`] if `audit_dir` exists and cannot be read.
 pub fn list_segments(audit_dir: &Path) -> Result<Vec<(u32, PathBuf)>, JournalError> {
-    if !audit_dir.exists() {
-        return Ok(Vec::new());
-    }
-    let iter =
-        std::fs::read_dir(audit_dir).map_err(|err| JournalError::io(audit_dir, err.to_string()))?;
+    let iter = match std::fs::read_dir(audit_dir) {
+        Ok(iter) => iter,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(err) => return Err(JournalError::io(audit_dir, err.to_string())),
+    };
     let mut segments = Vec::new();
     for entry in iter {
         let entry = entry.map_err(|err| JournalError::io(audit_dir, err.to_string()))?;
@@ -3447,6 +3434,73 @@ fn inspect_and_recover_tail(
     inspect_tail_strict(state_dir)
 }
 
+fn inspect_clean_tail(state_dir: &Path) -> Result<TailState, JournalError> {
+    inspect_clean_journal(state_dir, |_| {})
+}
+
+fn inspect_clean_journal(
+    state_dir: &Path,
+    mut on_event: impl FnMut(Event),
+) -> Result<TailState, JournalError> {
+    let audit_dir = state_dir.join("audit");
+    let segments = list_segments(&audit_dir)?;
+    let zero_hash = Sha256::parse(ZERO_HASH).unwrap_or_else(|_| unreachable!());
+
+    if segments.is_empty() {
+        let first_seg = audit_dir.join("journal.jsonl");
+        return Ok(TailState {
+            last_seq: 0,
+            last_hash: zero_hash,
+            active_segment: first_seg,
+            active_segment_num: 1,
+            active_segment_len: 0,
+        });
+    }
+
+    let mut last_seq = 0u64;
+    let mut last_hash = zero_hash;
+    let mut last_seg_len = 0u64;
+
+    for (_, seg_path) in &segments {
+        let raw = std::fs::read_to_string(seg_path)
+            .map_err(|err| JournalError::io(seg_path, err.to_string()))?;
+        if !raw.is_empty() && !raw.ends_with('\n') {
+            return Err(JournalError::BrokenChain(
+                "unterminated journal segment line".to_owned(),
+            ));
+        }
+        last_seg_len = raw.len() as u64;
+        for line in raw.lines() {
+            if line.is_empty() {
+                continue;
+            }
+            let verified = verify_line(last_hash.as_str(), line)
+                .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
+            let (event, _) = Event::parse_line(line)
+                .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
+            let expected_seq = last_seq + 1;
+            if event.seq != expected_seq {
+                return Err(JournalError::BrokenChain(format!(
+                    "sequence {} does not match line number {expected_seq}",
+                    event.seq
+                )));
+            }
+            last_seq = event.seq;
+            last_hash = verified.hash;
+            on_event(event);
+        }
+    }
+
+    let &(last_seg_num, ref last_seg_path) = segments.last().unwrap_or_else(|| unreachable!());
+    Ok(TailState {
+        last_seq,
+        last_hash,
+        active_segment: last_seg_path.clone(),
+        active_segment_num: last_seg_num,
+        active_segment_len: last_seg_len,
+    })
+}
+
 fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
     let audit_dir = state_dir.join("audit");
     let segments = list_segments(&audit_dir)?;
@@ -3464,6 +3518,7 @@ fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
     }
 
     let mut all_lines: Vec<String> = Vec::new();
+    let mut last_seg_len = 0u64;
     for (_, seg_path) in &segments {
         let raw = std::fs::read_to_string(seg_path)
             .map_err(|err| JournalError::io(seg_path, err.to_string()))?;
@@ -3472,6 +3527,7 @@ fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
                 "unterminated journal segment line".to_owned(),
             ));
         }
+        last_seg_len = raw.len() as u64;
         for line in raw.lines() {
             if !line.is_empty() {
                 all_lines.push(line.to_owned());
@@ -3480,9 +3536,6 @@ fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
     }
 
     let &(last_seg_num, ref last_seg_path) = segments.last().unwrap_or_else(|| unreachable!());
-    let last_seg_len = std::fs::metadata(last_seg_path)
-        .map(|m| m.len())
-        .unwrap_or(0);
 
     if all_lines.is_empty() {
         return Ok(TailState {
@@ -3494,7 +3547,6 @@ fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
         });
     }
 
-    let mut prev_hex = ZERO_HASH.to_owned();
     let mut last_seq = 0u64;
     let mut last_hash = zero_hash;
 
@@ -3509,9 +3561,8 @@ fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
             )));
         }
         let is_last = idx == all_lines.len() - 1;
-        match verify_line(&prev_hex, line) {
+        match verify_line(last_hash.as_str(), line) {
             Ok(verified) => {
-                prev_hex = verified.hash.as_str().to_owned();
                 last_seq = event.seq;
                 last_hash = verified.hash;
             }
@@ -3521,7 +3572,6 @@ fn inspect_tail_strict(state_dir: &Path) -> Result<TailState, JournalError> {
                 }
                 let (_, parsed_hash) = split_hash_suffix(line)
                     .map_err(|err| JournalError::BrokenChain(err.to_string()))?;
-                prev_hex = parsed_hash.as_str().to_owned();
                 last_seq = event.seq;
                 last_hash = parsed_hash;
             }

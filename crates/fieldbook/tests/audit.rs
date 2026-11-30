@@ -550,6 +550,77 @@ fn broken_chain_refuses_the_append() {
 }
 
 #[test]
+fn clean_tail_append_rejects_mid_chain_tamper_and_unterminated_segment() {
+    // 1. Tampering with a middle line (neither first nor last) still blocks refuse and begin.
+    let tmp = tempfile::tempdir().expect("tempdir");
+    copy_dir_all(&corpus_mini(), tmp.path());
+    let state_dir = tmp.path().join(".fieldbook");
+    let world = TestWorld::new(tmp.path());
+
+    let mut journal = state::open(&world, &state_dir, Via::Cli).expect("open");
+    for _ in 0..4 {
+        journal
+            .refuse(
+                Some("add"),
+                Code::Fb0410,
+                Word::new_static("label"),
+                &RefuseAbout::default(),
+            )
+            .expect("append refuse");
+    }
+
+    let journal_path = state_dir.join("audit/journal.jsonl");
+    let raw = std::fs::read_to_string(&journal_path).expect("read");
+    let mut lines: Vec<String> = raw.lines().map(str::to_owned).collect();
+    assert!(lines.len() >= 5, "expected at least 5 journal lines");
+    lines[2] = lines[2].replacen("\"reason\":\"label\"", "\"reason\":\"marked\"", 1);
+    let mut tampered = lines.join("\n");
+    tampered.push('\n');
+    write_sync_file(&journal_path, tampered.as_bytes()).expect("write mid-chain tamper");
+
+    let refuse_err = journal
+        .refuse(
+            Some("add"),
+            Code::Fb0410,
+            Word::new_static("label"),
+            &RefuseAbout::default(),
+        )
+        .expect_err("mid-chain tamper must refuse append");
+    assert!(matches!(refuse_err, JournalError::BrokenChain(_)));
+
+    let lease = world.write_lease().expect("write lease");
+    let intent = sample_intent("new claim", 11, 11);
+    let ws = sample_write_set();
+    let begin_err = journal
+        .begin(&lease, &intent, &ws)
+        .expect_err("mid-chain tamper must refuse begin");
+    assert!(matches!(begin_err, JournalError::BrokenChain(_)));
+
+    // 2. An unterminated segment (missing trailing LF) also refuses append.
+    let tmp2 = tempfile::tempdir().expect("tempdir 2");
+    copy_dir_all(&corpus_mini(), tmp2.path());
+    let state_dir2 = tmp2.path().join(".fieldbook");
+    let world2 = TestWorld::new(tmp2.path());
+    let journal2 = state::open(&world2, &state_dir2, Via::Cli).expect("open 2");
+    let path2 = state_dir2.join("audit/journal.jsonl");
+    let trimmed = std::fs::read_to_string(&path2)
+        .expect("read 2")
+        .trim_end_matches('\n')
+        .to_owned();
+    write_sync_file(&path2, trimmed.as_bytes()).expect("write unterminated");
+
+    let unterminated_err = journal2
+        .refuse(
+            Some("add"),
+            Code::Fb0410,
+            Word::new_static("label"),
+            &RefuseAbout::default(),
+        )
+        .expect_err("unterminated segment must refuse append");
+    assert!(matches!(unterminated_err, JournalError::BrokenChain(_)));
+}
+
+#[test]
 fn repair_moves_a_broken_chain_aside() {
     let tmp = tempfile::tempdir().expect("tempdir");
     copy_dir_all(&corpus_mini(), tmp.path());
