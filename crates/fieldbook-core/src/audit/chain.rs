@@ -244,7 +244,7 @@ impl Serialize for RawEventObject {
 ///
 /// Returns an error string if `line` is not a valid JSON object or contains duplicate keys.
 pub fn parse_json_object(line: &str) -> Result<RawEventObject, String> {
-    let mut parser = JsonParser::new(line.as_bytes());
+    let mut parser = JsonParser::new(line);
     let val = parser.parse_value(0)?;
     if parser.pos != parser.input.len() {
         return Err("trailing characters after JSON object".to_owned());
@@ -276,13 +276,18 @@ pub fn push_json_str(out: &mut String, s: &str) {
 }
 
 struct JsonParser<'a> {
+    source: &'a str,
     input: &'a [u8],
     pos: usize,
 }
 
 impl<'a> JsonParser<'a> {
-    const fn new(input: &'a [u8]) -> Self {
-        Self { input, pos: 0 }
+    const fn new(source: &'a str) -> Self {
+        Self {
+            source,
+            input: source.as_bytes(),
+            pos: 0,
+        }
     }
 
     fn peek(&self) -> Option<u8> {
@@ -363,7 +368,7 @@ impl<'a> JsonParser<'a> {
         if matches!(self.peek(), Some(b'.' | b'e' | b'E')) {
             return Err("fractional or exponent numbers are not permitted".to_owned());
         }
-        let text = std::str::from_utf8(slice).map_err(|_| "invalid UTF-8 in number".to_owned())?;
+        let text = &self.source[start..self.pos];
         text.parse::<u64>()
             .map_err(|_| "integer overflow in JSON".to_owned())
     }
@@ -372,22 +377,37 @@ impl<'a> JsonParser<'a> {
         if self.next_byte()? != b'"' {
             return Err("expected `\"`".to_owned());
         }
-        let mut out = String::new();
-        loop {
-            let b = self.next_byte()?;
+        // `source` is valid UTF-8 and `"`, `\`, and `0x00..=0x1f` are all single-byte ASCII,
+        // so slicing between those delimiters always lands on UTF-8 character boundaries.
+        let mut seg_start = self.pos;
+        let mut out: Option<String> = None;
+        while let Some(&b) = self.input.get(self.pos) {
             match b {
-                b'"' => return Ok(out),
+                b'"' => {
+                    let tail = &self.source[seg_start..self.pos];
+                    self.pos += 1;
+                    return Ok(match out {
+                        Some(mut buf) => {
+                            buf.push_str(tail);
+                            buf
+                        }
+                        None => tail.to_owned(),
+                    });
+                }
                 b'\\' => {
+                    let buf = out.get_or_insert_with(String::new);
+                    buf.push_str(&self.source[seg_start..self.pos]);
+                    self.pos += 1;
                     let esc = self.next_byte()?;
                     match esc {
-                        b'"' => out.push('"'),
-                        b'\\' => out.push('\\'),
-                        b'/' => out.push('/'),
-                        b'b' => out.push('\u{0008}'),
-                        b'f' => out.push('\u{000c}'),
-                        b'n' => out.push('\n'),
-                        b'r' => out.push('\r'),
-                        b't' => out.push('\t'),
+                        b'"' => buf.push('"'),
+                        b'\\' => buf.push('\\'),
+                        b'/' => buf.push('/'),
+                        b'b' => buf.push('\u{0008}'),
+                        b'f' => buf.push('\u{000c}'),
+                        b'n' => buf.push('\n'),
+                        b'r' => buf.push('\r'),
+                        b't' => buf.push('\t'),
                         b'u' => {
                             let hex_bytes = self
                                 .input
@@ -401,25 +421,21 @@ impl<'a> JsonParser<'a> {
                             let ch = char::from_u32(code).ok_or_else(|| {
                                 "surrogate or invalid scalar in \\u escape".to_owned()
                             })?;
-                            out.push(ch);
+                            buf.push(ch);
                         }
                         _ => return Err("invalid escape sequence in JSON string".to_owned()),
                     }
+                    seg_start = self.pos;
                 }
-                0x00..=0x1f => return Err("unescaped control character in JSON string".to_owned()),
+                0x00..=0x1f => {
+                    return Err("unescaped control character in JSON string".to_owned());
+                }
                 _ => {
-                    self.pos -= 1;
-                    let rest = std::str::from_utf8(&self.input[self.pos..])
-                        .map_err(|_| "invalid UTF-8 in JSON string".to_owned())?;
-                    let ch = rest
-                        .chars()
-                        .next()
-                        .ok_or_else(|| "unexpected end of string".to_owned())?;
-                    self.pos += ch.len_utf8();
-                    out.push(ch);
+                    self.pos += 1;
                 }
             }
         }
+        Err("unexpected end of JSON input".to_owned())
     }
 
     fn parse_array(&mut self, depth: usize) -> Result<Vec<RawJsonValue>, String> {

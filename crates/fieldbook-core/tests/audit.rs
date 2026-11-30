@@ -3,7 +3,9 @@
 #![expect(clippy::expect_used, reason = "integration tests use expect")]
 
 use fieldbook_core::CivilDate;
-use fieldbook_core::audit::chain::{compute_hash, reseal_line, seal_body, verify_line};
+use fieldbook_core::audit::chain::{
+    RawJsonValue, compute_hash, parse_json_object, reseal_line, seal_body, verify_line,
+};
 use fieldbook_core::audit::{
     Actor, AskedVia, BackupVerified, CorpusPath, Count, DestKind, Event, EventEnvelope,
     EventPayload, FileHash, Id, Kind, LabelAllow, LabelId, LabelSet, NIL_UUID, Now,
@@ -698,4 +700,40 @@ fn store_uid_and_operation_intent_round_trip() {
     let parsed = PendingWrite::parse_toml(&toml_text).expect("PendingWrite round-trip");
     assert_eq!(parsed, pending);
     assert_eq!(parsed.intent.allocated_store_uid, Some(uid));
+}
+
+#[test]
+fn parse_json_object_handles_utf8_and_escapes_without_accepting_controls() {
+    let raw = r#"{"empty":"","plain":"hello","utf8":"café 日本語 🧭","mixed":"α\"\\\/\b\f\n\r\t\u0041\u20acΩ"}"#;
+    let obj = parse_json_object(raw).expect("valid JSON with UTF-8 and escapes");
+    assert_eq!(obj.get("empty"), Some(&RawJsonValue::Str(String::new())));
+    assert_eq!(
+        obj.get("plain"),
+        Some(&RawJsonValue::Str("hello".to_owned()))
+    );
+    assert_eq!(
+        obj.get("utf8"),
+        Some(&RawJsonValue::Str("café 日本語 🧭".to_owned()))
+    );
+    assert_eq!(
+        obj.get("mixed"),
+        Some(&RawJsonValue::Str(
+            "α\"\\/\u{0008}\u{000c}\n\r\tA€Ω".to_owned()
+        ))
+    );
+
+    for bad in [
+        "{\"ctl\":\"a\x00b\"}",
+        "{\"ctl\":\"a\x1fb\"}",
+        "{\"ctl\":\"a\nb\"}",
+        "{\"esc\":\"\\u12\"}",
+        "{\"esc\":\"\\uD800\"}",
+        "{\"esc\":\"\\q\"}",
+        "{\"unterminated\":\"café",
+    ] {
+        assert!(
+            parse_json_object(bad).is_err(),
+            "malformed JSON string `{bad:?}` must fail"
+        );
+    }
 }

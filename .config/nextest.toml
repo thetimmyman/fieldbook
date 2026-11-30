@@ -1,3 +1,9 @@
 [[profile.default.overrides]]
 filter = 'package(fieldbook) & binary(audit) & test(=append_p95)'
+threads-required = "num-test-threads"
+success-output = "immediate"
+
+[[profile.default.overrides]]
+filter = 'package(fieldbook) & binary(audit) & test(=verify_100000_events)'
+threads-required = "num-test-threads"
 success-output = "immediate"
