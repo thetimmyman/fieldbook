@@ -35,6 +35,7 @@ pub mod pipeline;
 pub mod policy;
 pub mod ports;
 pub mod quote;
+pub mod quote_found;
 pub mod report;
 pub mod review;
 pub mod scan;
