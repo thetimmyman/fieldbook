@@ -5,6 +5,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 ## Unreleased
 
 - Fixed: `audit export` publishes files without replacing existing sink files or exposing empty names, reconciles partial pairs without deleting files, advances the default cursor and freshness only for contiguous coverage, checks both the configured sink and selected folder against the data root, rejects malformed stored line boundaries, and leaves both the sink and journal unchanged on empty ranges; `audit verify --export` rejects reversed ranges and non-UTF-8 manifests, checks the final event sequence against the manifest, and emits JSON when the companion segment is missing.
+- Added: the Review pages. `review.html` lists the pages that cite a claim in review order; `r/<page-id>.html` shows each source passage beside the claims drawn from it, with each quote marked, whether the build found the quote, and the one command that records the page; a reader page with an unchecked claim links to its review page.
 - Added: verify takes several claim ids, or `--page PAGE-ID` (repeatable) with `--except CLAIM-ID...` for a page's unchecked claims; it lists the claims, asks once and records them in one audited write.
 - Added: the context command, which builds a context pack from the records the `handoff` destination allows.
 - Added: audit export to the policy's audit sink, and audit verify --export.

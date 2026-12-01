@@ -8,6 +8,7 @@
 
 use crate::check::Tree;
 use crate::check::quotes::{read_extraction, read_pages};
+use crate::extraction::ExtractionToml;
 use crate::ids::VersionId;
 use crate::quote;
 use crate::schema::claims::ClaimRow;
@@ -46,10 +47,30 @@ pub fn of(tree: &Tree, claim: &ClaimRow) -> Option<QuoteFound> {
         .quote
         .as_deref()
         .filter(|q| !quote::normalise(q).is_empty())?;
-    Some(look_for(tree, claim, quote_str).unwrap_or(QuoteFound::NotChecked))
+    Some(look_for(tree, claim, quote_str, None).unwrap_or(QuoteFound::NotChecked))
 }
 
-fn look_for(tree: &Tree, claim: &ClaimRow, quote_str: &str) -> Option<QuoteFound> {
+/// [`of`] with the extraction record of the claim's source version already read (`None` when
+/// that version has none), for a caller that states the fact for many claims of one version.
+#[must_use]
+pub fn of_with(
+    tree: &Tree,
+    claim: &ClaimRow,
+    extraction: Option<&ExtractionToml>,
+) -> Option<QuoteFound> {
+    let quote_str = claim
+        .quote
+        .as_deref()
+        .filter(|q| !quote::normalise(q).is_empty())?;
+    Some(look_for(tree, claim, quote_str, Some(extraction)).unwrap_or(QuoteFound::NotChecked))
+}
+
+fn look_for(
+    tree: &Tree,
+    claim: &ClaimRow,
+    quote_str: &str,
+    known: Option<Option<&ExtractionToml>>,
+) -> Option<QuoteFound> {
     let sid = claim.source_id.as_ref()?;
     let ver = claim.version?;
     let locator = claim.locator.as_deref().filter(|s| !s.is_empty())?;
@@ -60,8 +81,15 @@ fn look_for(tree: &Tree, claim: &ClaimRow, quote_str: &str) -> Option<QuoteFound
         return None;
     }
     let vid = VersionId::parse(&format!("{sid}-v{ver}")).ok()?;
-    let extraction = read_extraction(tree, &vid)?;
-    let range = quote::locator_resolves(&extraction, locator).ok()??;
+    let read;
+    let extraction = match known {
+        Some(given) => given?,
+        None => {
+            read = read_extraction(tree, &vid)?;
+            &read
+        }
+    };
+    let range = quote::locator_resolves(extraction, locator).ok()??;
     let pages = read_pages(tree, &vid, range.clone())?;
     if quote::find(quote_str, &pages, range.clone()).is_some() {
         return Some(QuoteFound::Found);
@@ -174,6 +202,19 @@ mod tests {
         let mut coarse = row;
         coarse.locator_kind = Some(LocatorKind::NoFineLocator);
         assert_eq!(of(&tree_with(HELD), &coarse), Some(QuoteFound::NotChecked));
+    }
+
+    #[test]
+    fn quote_found_with_a_given_extraction_agrees_with_reading_it() {
+        let tree = tree_with(HELD);
+        let vid = VersionId::parse("S-0001-v1").unwrap();
+        let record = read_extraction(&tree, &vid);
+        for text in ["reviews occur every 30 days", "reviews occur every 45 days"] {
+            let row = claim(Some(text));
+            assert_eq!(of_with(&tree, &row, record.as_ref()), of(&tree, &row));
+        }
+        let row = claim(Some("reviews occur every 30 days"));
+        assert_eq!(of_with(&tree, &row, None), Some(QuoteFound::NotChecked));
     }
 
     #[test]

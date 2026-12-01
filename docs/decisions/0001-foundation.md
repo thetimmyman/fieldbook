@@ -355,6 +355,7 @@ One Rust tokenizer defines how text is split and folded. BM25F ranking with inte
 | `p/<page-id>.html` | Page in the frozen part order, Sources built from citations; its page context pack in `<details><pre>` (Could) | Day 1 |
 | `s/<version-id>.html` | Source version: metadata, hash, the original at its locator, section anchors, citing claims, extraction status | Day 1 |
 | `claims.html`, `claims/<AREA>-<part>.html` | The claims index, one entry per area part with its id range and count; and one register page per area part of 500 claim numbers, with an anchor per row | Day 1 |
+| `review.html`, `r/<page-id>.html` | Claim review: the pages that cite a claim in review order with their checked counts; and one page per such page, each cited source passage beside the claims drawn from it, with the command that records the page | Day 30 |
 | `sources.html`, `questions.html`, `conflicts.html`, `glossary.html` | Registers, from one generic template, with an anchor per row | Day 1 |
 | `ids.html`, `ids/<slug>.html`, `ids/claims-<AREA>-<part>.html` | The id index: the seven id groups with their counts. One page per group but claims (`<slug>` is `pages`, `sources`, `versions`, `questions`, `conflicts` or `terms`), each holding every id of the group with its link; the claims group in one page per area part of 500 claim numbers, by the claims register's part rule, so no id-list page is over 3 MB | Day 1 |
 | `search.html` | Results for `#q=` | Day 1 |
@@ -946,6 +947,7 @@ fieldbook-edition-NNN.zip            -> %LOCALAPPDATA%\Fieldbook\edition\
     claims/<AREA>-<part>.html
     ids/<slug>.html  ids/claims-<AREA>-<part>.html
     a/<area>.html  p/<page-id>.html  s/<version-id>.html
+    review.html  r/<page-id>.html (Day 30)
     assets/  app.css app.js search.js search-index.js strings.js
              (assist.js and assist-data.js from Day 30)
     data/registers.xlsx  data/*.csv  read-only copies (BOM, CRLF)
