@@ -106,9 +106,17 @@ pub struct FmtArgs {
 /// Arguments for `fieldbook verify`.
 #[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
 pub struct VerifyArgs {
-    /// The claim to verify (`CL-AAA-nnnn`).
+    /// The claims to verify (`CL-AAA-nnnn`), one or several.
     #[arg(value_name = "CLAIM-ID")]
-    pub claim: String,
+    pub claims: Vec<String>,
+
+    /// A page whose unchecked claims are verified; repeat it for several pages.
+    #[arg(long = "page", value_name = "PAGE-ID")]
+    pub pages: Vec<String>,
+
+    /// Claims of the named pages to leave unchecked.
+    #[arg(long, value_name = "CLAIM-ID", num_args = 1..)]
+    pub except: Vec<String>,
 
     /// The calendar date (YYYY-MM-DD) the original was read at the locator.
     #[arg(long, value_name = "YYYY-MM-DD")]
