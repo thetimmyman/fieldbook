@@ -35,6 +35,8 @@ The Day 30 cards are `handoff-context`, `handoff-cite-check`, `handoff-new-note`
 | `#desk/import`: ImportReport | state/pages/import.html | Desk pages: ImportReport, ActivityLog and BackupStatus | `status-command`; AddReport from `add-folder-mode` |
 | `#desk/activity`: ActivityLog | state/pages/activity.html | Desk pages: ImportReport, ActivityLog and BackupStatus | `status-command`; show and verify reports from `audit-journal` |
 | `#desk/backup`: BackupStatus | state/pages/backup.html | Desk pages: ImportReport, ActivityLog and BackupStatus | `status-command`; BackupList from `backup-snapshot` |
+| `#review`: RegisterTable, ReviewBar, CommandChip | `review.html` | §2 Routes, §5, revision 28 changes 1 and 4 | `claim-review-pages`; the commands it prints are built by `verify-many` |
+| `#review/<page-id>`: ReviewPassage, ReviewClaim, ReviewBar, Segmented, CommandChip | `r/<page-id>.html` | §2 Routes, §5, §7 Quote found, Claim review pages, revision 28 changes 2 to 5 | `claim-review-pages`; the quote-found chip and its fact: `quote-found-fact`; the commands: `verify-many` and `verify-contradicted` |
 | `#queue`: RegisterTable, StatusChip, CommandChip | `pages/queue.html` | Queue review pages | `review-queue` |
 | `#queue/P-nnnn`: MetaRow, Panel, Fold, CommandChip | `pages/queue/P-nnnn.html` | Queue review pages | `review-queue` |
 | `#assistant`, `#assistant/<id>`: ThreadList / ThreadPick, Message, ThreadNote, AdapterStatus, Composer, CheckedAnswer, VerdictChips, Fold, ReadFold, AnswerActions, ContextPanel, ContextItem, ContextMeter, ContextBar, RelatedPanel | `assistant.html` | §9 Assistant page, Context panel | `assistant-page` (with `assist.js`); `handoff-context` for the items, their reasons and the saved context packs |
