@@ -278,7 +278,7 @@ The edition as a usable reference for the owner without company data: search tha
 - changes-empty-by-check: the empty Changes to review line follows the check state of the claims in scope
 - workspace-unbuilt-fold: unbuilt workspace sections fold into one closed "Not built yet" disclosure on the area and view pages
 - design-claim-review: design revision 28: the Review index and the review page, with each source passage beside its claims, a Quote found fact apart from verification, and the one `fieldbook verify` command the page prints (owner review)
-- verify-many: `fieldbook verify` takes several claim ids, `--page PAGE-ID` more than once and `--except CLAIM-ID...`, lists the claims and asks once, and records each claim as its own journal event; an AD-17 amendment (owner review)
+- verify-many: `fieldbook verify` takes several claim ids, `--page PAGE-ID` more than once and `--except CLAIM-ID...`, lists the claims and asks once, and records them in one audited write that names each claim; an AD-17 amendment (owner review)
 - verify-contradicted: `fieldbook verify <claim-id> --contradicted --on YYYY-MM-DD` asks for the conflicting text and records the claim as contradicted with its conflict row (owner review)
 - quote-found-fact: the build states for each claim whether its quote was found at the cited place, with the shared quote matcher, as a fact the pages can show and no status reads
 - claim-review-pages: `review.html` and `r/<page-id>.html` as revision 28 specifies them, the Library sidebar entry and the reader page's link (owner review if the page script needs an AD-15 budget change)
