@@ -5,6 +5,7 @@
 //! and `handling`). Unmapped enum columns in register tables render their
 //! escaped canonical text directly and must never pass through a colour or icon guesser.
 
+use fieldbook_core::quote_found::QuoteFound;
 use fieldbook_core::schema::{Adoption, Applicability, Verification};
 
 use crate::links::escape_html;
@@ -58,6 +59,20 @@ pub fn render_verification_chip(ver: Verification) -> String {
     format!("<span class=\"{class_attr}\" title=\"{raw}\">{icon}<span>{text}</span></span>")
 }
 
+/// Render the quote-found fact as a chip (`HANDOFF.md` §7, revision 28): the build's own match of
+/// a claim's quote against the stored text of the cited place. It sits beside the verification
+/// chip, never in place of it, and is not a verification value.
+#[must_use]
+pub fn render_quote_found_chip(found: QuoteFound) -> String {
+    let (class_attr, icon) = match found {
+        QuoteFound::Found => ("chip ok", ICON_CHECK),
+        QuoteFound::NotFound => ("chip bad", ICON_X),
+        QuoteFound::NotChecked => ("chip", ICON_CIRCLE_DASHED),
+    };
+    let text = found.label();
+    format!("<span class=\"{class_attr}\">{icon}<span>{text}</span></span>")
+}
+
 /// Return the display label for [`Applicability`] (`HANDOFF.md` §7).
 #[must_use]
 pub const fn applicability_label(app: Applicability) -> &'static str {
@@ -107,4 +122,33 @@ pub fn render_handling_chips(handling: &[String]) -> String {
         .map(|label| format!("<span class=\"chip\">{}</span>", escape_html(label)))
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+#[cfg(test)]
+mod quote_found_tests {
+    use super::*;
+
+    #[test]
+    fn each_fact_has_its_own_words_tone_and_icon() {
+        let found = render_quote_found_chip(QuoteFound::Found);
+        assert!(found.starts_with("<span class=\"chip ok\">") && found.contains("Quote found"));
+        let missing = render_quote_found_chip(QuoteFound::NotFound);
+        assert!(missing.starts_with("<span class=\"chip bad\">"));
+        assert!(missing.contains("Quote not found"));
+        let unread = render_quote_found_chip(QuoteFound::NotChecked);
+        assert!(unread.starts_with("<span class=\"chip\">"));
+        assert!(unread.contains("Quote not checked") && unread.contains("stroke-dasharray"));
+    }
+
+    #[test]
+    fn the_fact_never_borrows_a_verification_word() {
+        for found in [
+            QuoteFound::Found,
+            QuoteFound::NotFound,
+            QuoteFound::NotChecked,
+        ] {
+            let chip = render_quote_found_chip(found);
+            assert!(!chip.contains("Supported") && !chip.contains("title="));
+        }
+    }
 }
