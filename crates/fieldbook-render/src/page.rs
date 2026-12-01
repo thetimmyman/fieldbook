@@ -66,6 +66,8 @@ pub struct MetaRowView {
     /// True when the page writes the hidden review-overdue banner, false on an unreleased build,
     /// where the build status banner says each page shows its review date.
     pub overdue_banner: bool,
+    /// Link to the page's review page, set by the reader when a cited claim is still unchecked.
+    pub review_href: Option<String>,
 }
 
 /// A part that the reader shows as a closed fold under its heading.
@@ -591,6 +593,7 @@ pub(crate) fn build_meta_row(
         readiness: page.meta.readiness.as_str().to_owned(),
         due_claims_html,
         overdue_banner,
+        review_href: None,
     }
 }
 
@@ -828,13 +831,23 @@ pub fn render_main_with_packs(
     } else {
         String::new()
     };
-    let meta_row = build_meta_row(
+    let mut meta_row = build_meta_row(
         page,
         view,
         &distinct_claims,
         due_claims_html,
         overdue_banner,
     );
+    if crate::review::cited_claims(view, page)
+        .iter()
+        .any(|c| crate::review::is_open(c))
+    {
+        meta_row.review_href = crate::links::href_if_planned(
+            &from_path,
+            &crate::review::page_path(page.id.as_str()),
+            planned,
+        );
+    }
     let superseded_by_html = render_superseded_by(&from_path, page, view, planned);
 
     let toc_items = if is_brief {

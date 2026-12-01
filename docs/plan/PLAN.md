@@ -282,6 +282,8 @@ The edition as a usable reference for the owner without company data: search tha
 - verify-contradicted: `fieldbook verify <claim-id> --contradicted --on YYYY-MM-DD` asks for the conflicting text and records the claim as contradicted with its conflict row (owner review)
 - quote-found-fact: the build states for each claim whether its quote was found at the cited place, with the shared quote matcher, as a fact the pages can show and no status reads
 - claim-review-pages: `review.html` and `r/<page-id>.html` as revision 28 specifies them, the Library sidebar entry and the reader page's link (owner review if the page script needs an AD-15 budget change)
+- source-text-for-review: the extractor records the section labels of the stored HTML sources and the library commits its extracted text, so a review page shows each passage and the build checks each quote
+- claim-review-script: the review page script of revision 28: the three-way calls, the exception and id-list commands, the viewer's date and the selection of pages on the index (owner review: the AD-15 budget)
 
 ## P4
 

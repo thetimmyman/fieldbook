@@ -476,7 +476,7 @@ fn terminal_chip_cases_need_a_terminal_and_write_nothing() {
         .iter()
         .filter(|c| matches!(c.outcome, ChipOutcome::Terminal))
         .collect();
-    assert_eq!(terminal_cases.len(), 1);
+    assert_eq!(terminal_cases.len(), 2);
 
     for case in terminal_cases {
         let tmp = temp_copy(&repo_root.join(case.fixture));
