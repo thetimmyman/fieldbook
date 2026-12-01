@@ -716,7 +716,7 @@ fn check_just_installed(yaml: &str, job: &str) -> Result<(), String> {
     let mut just_invocation_idx = None;
 
     const INSTALL_ACTION_REF: &str =
-        "taiki-e/install-action@682ce6c3c696a4cd5168a05f98e51aa02b877941 # v2.89.1";
+        "taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5";
 
     for (idx, step) in steps.iter().enumerate() {
         let uses = step_uses_line(step).unwrap_or("");
