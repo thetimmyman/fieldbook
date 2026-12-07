@@ -37,7 +37,7 @@ A multiyear contract is a contract for the purchase of supplies or services for 
 
 Synthetic example. The numbers are made up.
 
-A four-year DoD multiyear contract is priced at 100 million, with nonrecurring costs estimated at 8 million and the program years carrying 40, 30, 20 and 10 percent of the requirements. The first year has no ceiling. The later years' ceilings step down as 8 million times the share of requirements still subject to cancellation: 4.8, 2.4 and 0.8 million. A 150 million ceiling would be below the 200 million ceiling threshold, but economic order quantity purchases of 25 million in one year would still require the 30-day DFARS notice.
+A four-year DoD multiyear contract is priced at 100 million, with nonrecurring costs estimated at 8 million and the program years carrying 40, 30, 20 and 10 percent of the requirements. The first year has no ceiling. The later years' ceilings step down as 8 million times the share of requirements still subject to cancellation: 4.8, 2.4 and 0.8 million. A 150 million ceiling would be below the 200 million ceiling threshold [@CL-IND-0114], but economic order quantity purchases of 25 million in one year, above the 20 million line, would still require the 30-day DFARS notice [@CL-IND-0117; @CL-IND-0119].
 
 ## Never confuse
 
@@ -54,4 +54,5 @@ Which supplier commitments and lead times would have to hold across several prog
 ## Change note
 
 - COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for multiyear contracts, assembled from existing claims and linking the detailed pages in this area.

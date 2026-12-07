@@ -45,7 +45,7 @@ There are two levels of priority, identified by the rating symbols DO and DX [@C
 
 Synthetic example. The numbers are made up.
 
-A machine shop receives a DO-A1 order with a required delivery date of 1 March, and it already holds an unrated order due 15 February that would delay it. The shop can make 1 March. Scheduling conflicts with lower rated or unrated orders are not sufficient reason to reject, so the shop accepts in writing within fifteen working days. If the DO order cannot be met without moving the unrated order, the unrated work gives way. The shop then places its own DO-A1 order for the bar stock with its supplier, with the same rating, a delivery date and the required statement.
+A machine shop receives a DO-A1 order with a required delivery date of 1 March, and it already holds an unrated order due 15 February that would delay it. The shop can make 1 March. Scheduling conflicts with lower rated or unrated orders are not sufficient reason to reject, so the shop accepts in writing within fifteen working days [@CL-IND-0145]. If the DO order cannot be met without moving the unrated order, the unrated work gives way. The shop then places its own DO-A1 order for the bar stock with its supplier, with the same rating, a delivery date and the required statement.
 
 ## Never confuse
 
@@ -62,4 +62,5 @@ Which customer orders carry ratings, and how the order book records the rating a
 ## Change note
 
 - COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for priority-rated orders, assembled from existing claims and linking the detailed pages in this area.

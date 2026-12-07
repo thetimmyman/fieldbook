@@ -39,7 +39,7 @@ Once a priority rating has been authorized, further action by the Department of 
 
 Synthetic example. The numbers are made up.
 
-A supplier holding a DX order learns that a sub-tier vendor will ship 30 days late. It contacts its contract administration officer at once and files a request on the required form, showing the urgent need and the steps already taken. While the request is open, the supplier keeps complying with the order. If it asks instead for an adjustment and is denied, the written denial arrives on a Monday, and the appeal must be received within 45 days of receipt of that notice.
+A supplier holding a DX order learns that a sub-tier vendor will ship 30 days late. It contacts its contract administration officer at once and files a request on the required form, showing the urgent need and the steps already taken. While the request is open, the supplier keeps complying with the order. If it asks instead for an adjustment and is denied, the written denial arrives on a Monday, and the appeal must be received within 45 days of receipt of that notice [@CL-IND-0205].
 
 ## Never confuse
 
@@ -56,4 +56,5 @@ Which officer owns each open assistance request and how the company records the 
 ## Change note
 
 - COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for DPAS help, relief and enforcement, assembled from existing claims and linking the detailed pages in this area.
