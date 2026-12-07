@@ -38,7 +38,7 @@ Final indirect cost rates are used for contract closeout for a business unit unl
 
 Synthetic example. The numbers are made up.
 
-A physically complete task order has a total amount of 8,000,000, and unsettled direct and indirect costs to be allocated to it are 600,000. Under the codified test the limit is the lesser of 1,000,000 or 10 percent of 8,000,000, which is 800,000, so the unsettled 600,000 passes that test, but the other three conditions must still be met.
+A physically complete task order has a total amount of 8,000,000, and unsettled direct and indirect costs to be allocated to it are 600,000. Under the codified test the limit is the lesser of 1,000,000 or 10 percent of 8,000,000 [@CL-RTE-0153; @CL-RTE-0154], which is 800,000, so the unsettled 600,000 passes that test, but the other three conditions must still be met.
 
 ## Never confuse
 

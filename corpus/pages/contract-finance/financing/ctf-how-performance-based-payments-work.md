@@ -49,7 +49,7 @@ Performance-based payments are contract financing payments made on the basis of 
 
 Synthetic example. The numbers are made up.
 
-A $5,000,000 whole-contract performance-based arrangement defines four events with values of $1,000,000 each. The 90 percent ceiling is $4,500,000, so the four events fit under it. After the second event is accepted by the contracting officer, the contractor bills $2,000,000, and each later delivery payment is reduced by an agreed percentage until the financing is fully liquidated by final payment.
+A $5,000,000 whole-contract performance-based arrangement defines four events with values of $1,000,000 each. The 90 percent ceiling [@CL-CTF-0112] is $4,500,000, so the four events fit under it. After the second event is accepted by the contracting officer, the contractor bills $2,000,000, and each later delivery payment is reduced by an agreed percentage until the financing is fully liquidated by final payment.
 
 ## Never confuse
 
