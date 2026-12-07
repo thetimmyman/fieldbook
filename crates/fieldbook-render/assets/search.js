@@ -24,7 +24,6 @@ function norm(t) {
     .replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00ad\p{M}*/gu, '');
   return t;
 }
-function stem(w) { return w.replace(/s$/, ''); }
 function trim(t) { return t.replace(TRIM, ''); }
 function wordAt(s, i) { WORD.lastIndex = i; return i < s.length && WORD.test(s); }
 
@@ -64,7 +63,7 @@ function lowerBound(terms, t) {
 function isExact(d, s) {
   var id = trim(norm(d[0])), key = trim(norm(d[9] || ''));
   var m = /^([\s\S]+)-v[0-9]+$/.exec(id);
-  return s !== '' && (s === id || s === key || s === norm(d[2]) ||
+  return s !== '' && (s === id || s === key ||
     (m !== null && (d[1] === 'source' || d[1] === 'record') && s === m[1]));
 }
 
@@ -99,18 +98,15 @@ function rank(ix, text, limit) {
   var lead = {};
   ix.docs.forEach(function (d) { if (d[0].indexOf('#') < 0) lead[d[0]] = d[2]; });
   ix.docs.forEach(function (d, u) {
-    var exact = isExact(d, s), w = lex(norm(d[2])).map(stem), t = 0, h;
+    var exact = isExact(d, s), h;
     if (!exact && !matched[u]) return;
-    toks.forEach(function (k) { if (w.indexOf(stem(k)) >= 0) t += 1; });
     h = hit(d, u, matched[u], sum[u], exact);
-    if (d[0].indexOf('#') > 0) h.parent = lead[pageOf(d[0])] || '';
-    h.t = t;
-    h.p = d[1] == 'page';
+    if (!h.parent && d[0].indexOf('#') > 0) h.parent = lead[pageOf(d[0])] || '';
     hits.push(h);
   });
   hits.sort(function (a, b) {
-    return (b.exact - a.exact) || (a.exact ? 0 : (b.t - a.t) || (b.p - a.p) ||
-      (b.matched - a.matched) || (b.score - a.score)) || (a.unit - b.unit);
+    return (b.exact - a.exact) || (a.exact ? 0 : (b.matched - a.matched) ||
+      (b.score - a.score)) || (a.unit - b.unit);
   });
   return { hits: limit == null ? hits : hits.slice(0, limit), total: hits.length };
 }
