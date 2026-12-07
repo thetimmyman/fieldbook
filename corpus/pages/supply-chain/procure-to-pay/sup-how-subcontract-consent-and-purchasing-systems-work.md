@@ -53,7 +53,7 @@ Consent to subcontract means the contracting officer's written consent for the p
 
 Synthetic example. The numbers are made up.
 
-A prime on a DoD cost-reimbursement contract with a total estimated cost of $40,000,000 plans a fixed-price subcontract of $3,000,000. Five percent of the estimated cost is $2,000,000. If the simplified acquisition threshold is below that figure, the greater of the two is $2,000,000, so a contractor without an approved purchasing system needs consent before awarding it.
+A prime on a DoD cost-reimbursement contract with a total estimated cost of $40,000,000 plans a fixed-price subcontract of $3,000,000. Five percent of the estimated cost, the alternative figure in the rule [@CL-SUP-0205], is $2,000,000. If the simplified acquisition threshold is below that figure, the greater of the two is $2,000,000, so a contractor without an approved purchasing system needs consent before awarding it.
 
 ## Never confuse
 
@@ -67,4 +67,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations for regulatory figures used in the worked example.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for subcontract consent and purchasing systems, assembled from existing claims and linking the detailed pages in this area.

@@ -27,7 +27,7 @@ The time of delivery or performance is an essential contract element that must b
 3. **Liquidated damages.** If the contractor fails to deliver within the time specified, it pays liquidated damages of the inserted amount per calendar day of delay, in place of actual damages [@CL-SUP-2568]. If the Government terminates for default, liability continues until the Government reasonably obtains delivery or performance of similar supplies or services, in addition to excess repurchase costs [@CL-SUP-2569; @CL-SUP-2570]. No damages are charged where the delay is beyond the contractor's control and without its fault or negligence [@CL-SUP-2571]. For construction, damages accrue for each calendar day until the work is completed or accepted [@CL-SUP-2572]. See [Liquidated damages for late delivery and for late construction](sup-liquidated-damages.md).
 4. **When the Government may use them.** A liquidated damages clause may be used only when, among other conditions, timely delivery is so important that the Government may reasonably expect damage if it is late [@CL-SUP-3301], and the amount of damage would be difficult or impossible to estimate or prove [@CL-SUP-3353]. They are not punitive and compensate for probable damages [@CL-SUP-3354]. The rate must be a reasonable forecast of just compensation [@CL-SUP-3302]. The agency head may reduce or waive the amount if the Commissioner, Financial Management Service, or designee approves [@CL-SUP-3305].
 5. **Freight terms.** Under f.o.b. origin the contractor delivers the shipment in good order to the carrier and is responsible for loss or damage before delivery to the carrier or from improper packing and marking [@CL-SUP-1965; @CL-SUP-1966]. Under f.o.b. destination the contractor pays all charges to the specified delivery point and is responsible for loss or damage until the consignee receives the shipment [@CL-SUP-1983; @CL-SUP-1982]. The Government is not liable for charges before actual delivery, except those caused by its own act or order in its contractual capacity [@CL-SUP-1980; @CL-SUP-1981]. See [F.o.b. origin delivery term](sup-fob-origin-delivery-term.md) and [F.o.b. destination terms](sup-fob-destination-terms.md).
-6. **Quantity variation.** A variation in quantity is accepted only if caused by loading, shipping or packing conditions, or manufacturing allowances, and only to the extent specified [@CL-SUP-2578]. The contract states the permitted percentage [@CL-SUP-2579]; it may not exceed plus or minus 10 percent unless agency regulations set a different limit [@CL-SUP-3307]. Excess is treated as delivered for the contractor's convenience; the Government may keep up to $250 in value without payment, and above $250 either return it at the contractor's expense or keep and pay at the unit price [@CL-SUP-2582; @CL-SUP-2583; @CL-SUP-2584]. See [Variation in quantity policy](sup-variation-in-quantity-policy.md) and [Variation in quantity and excess deliveries](sup-variation-in-quantity-and-excess-deliveries.md).
+6. **Quantity variation.** A variation in quantity is accepted only if caused by loading, shipping or packing conditions, or manufacturing allowances, and only to the extent specified [@CL-SUP-2578]. The contract states the permitted percentage [@CL-SUP-2579]; it may not exceed plus or minus 10 percent unless agency regulations set a different limit [@CL-SUP-3307]. Under the clause on delivery of excess quantities, which the contract may include [@CL-SUP-3308], excess is treated as delivered for the contractor's convenience; the Government may keep up to $250 in value without payment, and above $250 either return it at the contractor's expense or keep and pay at the unit price [@CL-SUP-2582; @CL-SUP-2583; @CL-SUP-2584]. The estimated-quantity rules in the key numbers table below apply only to construction contracts and are separate from this supply quantity-variation rule [@CL-SUP-3309; @CL-SUP-3310]. See [Variation in quantity policy](sup-variation-in-quantity-policy.md) and [Variation in quantity and excess deliveries](sup-variation-in-quantity-and-excess-deliveries.md).
 
 ### Key numbers
 
@@ -35,9 +35,9 @@ The time of delivery or performance is an essential contract element that must b
 |---|---|
 | Mail allowance when evaluating offers | 5 calendar days; one working day if electronic [@CL-SUP-2547; @CL-SUP-2548] |
 | Quantity variation cap | not above plus or minus 10 percent unless agency regulations differ [@CL-SUP-3307] |
-| Unit-priced estimate variation triggering adjustment | more than plus or minus 15 percent [@CL-SUP-3309] |
+| Construction contracts only: unit-priced estimate variation triggering adjustment | more than plus or minus 15 percent [@CL-SUP-3309] |
 | Excess retained without payment | up to $250 in value [@CL-SUP-2583] |
-| Time-extension request for quantity-caused delay | in writing within 10 days from the start of the delay [@CL-SUP-3310] |
+| Construction contracts only: time-extension request for quantity-caused delay | in writing within 10 days from the start of the delay [@CL-SUP-3310] |
 
 ### What to check first
 
@@ -50,7 +50,7 @@ The time of delivery or performance is an essential contract element that must b
 
 Synthetic example. The numbers are made up.
 
-A contract sets damages at $200 per calendar day and delivery is 12 days late with no excusable cause, so $2,400 is owed in place of actual damages. Separately, a shipment carries excess worth $180 above the allowed variation, which the Government may keep without payment.
+A contract sets damages at $200 per calendar day and delivery is 12 days late with no excusable cause, so $2,400 is owed in place of actual damages. Separately, a shipment carries excess worth $180 above the allowed variation, which the Government may keep without payment, up to $250 in value, where the contract includes the excess-quantities clause [@CL-SUP-2583].
 
 ## Never confuse
 
@@ -64,4 +64,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Cited the $250 excess figure in the worked example, labelled the 15 percent adjustment and 10-day extension rules as construction-only and tied the excess-quantity rule to its clause.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for delivery terms and liquidated damages, assembled from existing claims.

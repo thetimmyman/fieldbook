@@ -54,7 +54,7 @@ The Buy American statute provides a preference for domestic end products for sup
 
 Synthetic example. The numbers are made up.
 
-A contractor delivers an assembly that is not predominantly iron or steel. Components cost $1,000 in total, of which $620 are mined, produced or manufactured in the United States. For delivery in calendar year 2026, the 65 percent test applies, and 62 percent does not exceed 65 percent, so the item fails the component cost test unless it is a COTS item or an alternate percentage governs the contract.
+A contractor delivers an assembly that is not predominantly iron or steel. Components cost $1,000 in total, of which $620 are mined, produced or manufactured in the United States. For delivery in calendar year 2026, the 65 percent test applies [@CL-SUP-1231], and 62 percent does not exceed 65 percent, so the item fails the component cost test unless it is a COTS item or an alternate percentage governs the contract.
 
 ## Never confuse
 
@@ -68,4 +68,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations for regulatory figures used in the worked example.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for domestic-source and specialty metals rules, assembled from existing claims and linking the detailed pages in this area.
