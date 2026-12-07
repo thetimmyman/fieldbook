@@ -1207,7 +1207,8 @@ body.wk-on .wk{display:grid;position:fixed;inset:0;z-index:var(--z-raised);grid-
  .wk-btn span{display:none}.wk-dl{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.wk-side{transition:none}}
-@media print{body.wk-on .wk{position:static;display:block}.wk-side,.wk-top,.wk-rail,.wk-scrim,.wk-ask{display:none}}
+/* Paper: the wiki page is copied into the print frame (script, section 12) so it carries the edition and page identity footer. The live wiki is not printed. */
+@media print{body.wk-on .wk{display:none}body.wk-on .app{display:block}.wk-side,.wk-top,.wk-rail,.wk-scrim,.wk-ask{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3224,7 +3225,7 @@ function wikiRoute(h){const sub=h.split('/')[1]||'home';const fn={home:wikiHome,
 function route(){
  const h=(location.hash||'#today').slice(1)||'today';
  const wkOn=h==='wiki'||h.startsWith('wiki/');document.body.classList.toggle('wk-on',wkOn);
- if(wkOn){wikiRoute(h);route.first=false;return}
+ if(wkOn){wikiRoute(h);$('#printFoot').textContent='Fieldbook · '+PRINT_EDITION+' · '+printPageId(h)+' · Check the current edition';route.first=false;return}
  let html,crumb=[],nav=h,title,focusId;
  if(h==='frame/unbuilt'||h==='frameUnbuilt'){html=V.frameUnbuilt();nav='states';title='Frame · unbuilt sections'}
  else if(h==='workspace/unbuilt'||h==='workspaceUnbuilt'){html=V.workspaceUnbuilt();nav='states';title='Workspace · unbuilt sections'}
@@ -3653,13 +3654,13 @@ addEventListener('afterprint',()=>{$$('details[data-chart-values], details.compa
    the reader is looking at. The rows are read from the live main, so there is one content model, and printing copies that
    content into the frame and removes the frame again: route, version, sort, dialogs, folds and focus are never touched.
    Layout wrappers are unwrapped so no reader, dashboard or decision section becomes one tall row; real blocks stay whole. */
-const PRINT_LAYOUT='.page-w,.grid,.split,.rows,.stack,.cols,.tiles,.items,.list,.prose,.reader,.reader-main,.asst';
+const PRINT_LAYOUT='.page-w,.grid,.split,.rows,.stack,.cols,.tiles,.items,.list,.prose,.reader,.reader-main,.asst,.wk-pad,.wk-home,.wk-area,.wk-art,.wk-text,.wk-aq';
 /* Only an element the document itself marks hidden is left out. Everything else is copied and the page's own print
    rules decide what shows, so a block that the paper reveals (the precise wording, a chart value table) keeps printing. */
 function printUnits(root,out){for(const el of root.children){if(el.hidden)continue;if(el.matches(PRINT_LAYOUT))printUnits(el,out);else out.push(el)}return out}
 /* A copy keeps the content and drops every id, so the frame adds no duplicate id and no second addressable control. */
 function printCopy(el){const c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.querySelectorAll('[aria-labelledby],[aria-describedby],[aria-controls],[aria-owns],[for]').forEach(n=>['aria-labelledby','aria-describedby','aria-controls','aria-owns','for'].forEach(a=>n.removeAttribute(a)));return c}
-function buildPrintFrame(){const body=$('#printRows'),main=$('#main');if(!body||!main)return;body.textContent='';const units=printUnits(main,[]);if(!units.length)return;const frag=document.createDocumentFragment();units.forEach(u=>{const tr=document.createElement('tr'),td=document.createElement('td');td.appendChild(printCopy(u));tr.appendChild(td);frag.appendChild(tr)});body.appendChild(frag);document.documentElement.setAttribute('data-print-frame','1')}
+function buildPrintFrame(){const body=$('#printRows'),main=document.body.classList.contains('wk-on')?$('#wk-main'):$('#main');if(!body||!main)return;body.textContent='';const units=printUnits(main,[]);if(!units.length)return;const frag=document.createDocumentFragment();units.forEach(u=>{const tr=document.createElement('tr'),td=document.createElement('td');td.appendChild(printCopy(u));tr.appendChild(td);frag.appendChild(tr)});body.appendChild(frag);document.documentElement.setAttribute('data-print-frame','1')}
 function clearPrintFrame(){document.documentElement.removeAttribute('data-print-frame');const b=$('#printRows');if(b)b.textContent=''}
 function setDayChip(){const dc=$('#dayBtn'),l=dayLabel();dc.textContent=l||'Day';dc.hidden=!l}
 function openDay(){const o=document.activeElement;dayKeyed=false;openDlg('',`<label class="field" for="dayIn" id="dayInL">Set your start date<input class="input" type="date" id="dayIn" value="${startDate()||''}"></label>`);
@@ -3680,7 +3681,9 @@ $('#secSwitch').innerHTML=SECTIONS.map(([k,l,,ic])=>`<button type="button" data-
 setDayChip();
 $('#nXc').textContent=Object.keys(D.conflicts).length;
 $('#nClaims').textContent='186';$('#nReview').textContent=REVIEW_PAGES.filter(p=>rvOpen(p).length).length;$('#nQs').textContent='24';$('#nTerms').textContent='150';$('#nSrc').textContent=Object.keys(D.sources).length;
-addEventListener('hashchange',route);
+/* A local anchor inside a wiki specimen (a citation, On this page, an area jump link) scrolls to its target and leaves the specimen on screen. */
+function wikiLocalAnchor(){const h=location.hash;if(!document.body.classList.contains('wk-on')||!h.startsWith('#wk-'))return false;const el=document.getElementById(h.slice(1));if(el){el.scrollIntoView({block:'start'});flash(el)}return true}
+addEventListener('hashchange',()=>{if(!wikiLocalAnchor())route()});
 seedThreads();
 route();
 </script>
