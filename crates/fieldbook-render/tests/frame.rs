@@ -455,6 +455,26 @@ mod frame {
     }
 
     #[test]
+    fn search_forms_go_by_navigation_because_the_csp_forbids_form_submission() {
+        assert!(fieldbook_render::csp::CSP_STATIC.contains("form-action 'none'"));
+        assert!(APP_JS.contains("addEventListener('submit'"));
+        assert!(APP_JS.contains("ev.preventDefault();\n      location.href = to + "));
+        let (_model, view) = build_public_view();
+        let site = site::render(&view, &BuildInfo::default()).unwrap();
+        for (path, bytes) in site.files() {
+            let html = std::str::from_utf8(bytes).unwrap_or("");
+            if path.ends_with(".html") && html.contains("class=\"wk-find\"") {
+                let depth = path.matches('/').count();
+                let action = format!("action=\"{}search.html\"", "../".repeat(depth));
+                assert!(
+                    html.contains(&action),
+                    "{path}: the search form's action is relative to the page"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn built_pages_hold_no_day_chip_and_no_start_date() {
         let (_model, view) = build_public_view();
         let site = site::render(&view, &BuildInfo::default()).unwrap();

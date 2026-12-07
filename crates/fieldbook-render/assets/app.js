@@ -116,6 +116,18 @@ function initFrame() {
     });
   }
 
+  // The page CSP has form-action 'none', so a form never submits: a search form goes to its page
+  // by navigation instead. `action` is relative to the page, so this works from file:// too.
+  document.addEventListener('submit', function (ev) {
+    const form = ev.target;
+    const q = form.elements && form.elements.q;
+    const to = form.getAttribute && form.getAttribute('action');
+    if (q && to && form.method === 'get') {
+      ev.preventDefault();
+      location.href = to + (/search\.html$/.test(to) ? '?q=' : '#q=') + encodeURIComponent(q.value.trim());
+    }
+  });
+
   initCommandChips();
   initPageReader();
   initRegister();
