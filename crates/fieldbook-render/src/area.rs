@@ -206,7 +206,7 @@ fn page_row(page: &PageEntry, from_path: &str, planned: &PlannedPaths) -> PageRo
         ),
         why,
         subarea: page.meta.subarea.clone(),
-        page_type: page.meta.r#type.as_str(),
+        page_type: strings::page_type_name(page.meta.r#type),
         stage: page.meta.stage,
         as_of: page.meta.as_of.to_string(),
     }

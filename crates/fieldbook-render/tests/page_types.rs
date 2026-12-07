@@ -772,6 +772,54 @@ mod page_types {
     }
 
     #[test]
+    fn page_tag_shows_the_plain_name_not_the_type_id() {
+        let html = render_fixture_golden("cmp-clause-9900-101");
+        assert!(html.contains("<span class=\"chip\">Rule summary</span>"));
+        assert!(!html.contains("<span class=\"chip\">clause-card</span>"));
+        let html = render_fixture_golden("est-calc-01");
+        assert!(html.contains("<span class=\"chip\">Worked calculation</span>"));
+    }
+
+    /// The plain names live only in `fieldbook_core::strings`: a literal elsewhere in the
+    /// build's sources or templates would drift from the shared group.
+    #[test]
+    #[expect(
+        clippy::disallowed_methods,
+        reason = "test scans the render crate's own sources on disk"
+    )]
+    fn plain_names_are_not_literals_in_the_render_crate() {
+        fn scan(dir: &Path, hits: &mut Vec<String>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    scan(&path, hits);
+                } else if path
+                    .extension()
+                    .is_some_and(|e| e == "rs" || e == "html" || e == "js")
+                {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    for (_, name) in strings::PAGE_TYPE_NAMES {
+                        // A one-word name (Overview, Reference) is also an ordinary label elsewhere,
+                        // so only the names that mean a page type alone are scanned.
+                        if name.contains(' ') && text.contains(&format!("\"{name}\"")) {
+                            hits.push(format!("{}: \"{name}\"", path.display()));
+                        }
+                    }
+                }
+            }
+        }
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let mut hits = Vec::new();
+        scan(&root.join("src"), &mut hits);
+        scan(&root.join("templates"), &mut hits);
+        scan(&root.join("assets"), &mut hits);
+        assert!(
+            hits.is_empty(),
+            "page-type name literals outside strings: {hits:?}"
+        );
+    }
+
+    #[test]
     fn calc_page_renders() {
         let html = render_fixture_golden("est-calc-01");
         insta::assert_snapshot!("calc_page_renders", html);

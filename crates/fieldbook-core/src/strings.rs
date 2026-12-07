@@ -10,6 +10,8 @@
 
 use std::fmt;
 
+use crate::schema::PageType;
+
 /// A row of the first (key) table in the Strings section of `corpus-format.md`.
 ///
 /// The four continuation rows under `brief_parts` carry `key: None`.
@@ -504,6 +506,24 @@ pub const ASSISTANT_LABEL_TEXTS: [&str; 8] = [
 /// The two labels for an AI-drafted note (`ai_note_label`): unreviewed first, reviewed second.
 pub const AI_NOTE_LABELS: [&str; 2] = ["AI-drafted · unreviewed", "AI-drafted · reviewed"];
 
+/// The plain reader-facing name of each page type, in the order of [`PageType`].
+///
+/// **Unfrozen.** The reader shows a type by this name wherever a page type appears (a page's tag,
+/// a list row, At a glance). The group is shared by the build and `strings.js` but is not in the
+/// frozen tables of `corpus-format.md`, so changing a name crosses no format gate and the
+/// front-matter value (`clause-card`) is unchanged.
+pub const PAGE_TYPE_NAMES: [(PageType, &str); 9] = [
+    (PageType::Concept, "Overview"),
+    (PageType::ClauseCard, "Rule summary"),
+    (PageType::Calc, "Worked calculation"),
+    (PageType::Procedure, "Procedure"),
+    (PageType::Checklist, "Checklist"),
+    (PageType::Reference, "Reference"),
+    (PageType::Case, "Case study"),
+    (PageType::Brief, "Decision brief"),
+    (PageType::Template, "Template"),
+];
+
 /// The note on a source page whose text was supplied by hand (corpus-format.md, Extraction, `supplied`).
 pub const EXTRACTION_SUPPLIED: &str = "text supplied by hand; not checked against the original";
 
@@ -676,6 +696,15 @@ pub const fn ai_note_label() -> &'static [&'static str; 2] {
     &AI_NOTE_LABELS
 }
 
+/// The plain name of a page type (`Rule summary` for `clause-card`); see [`PAGE_TYPE_NAMES`].
+#[must_use]
+pub fn page_type_name(ty: PageType) -> &'static str {
+    PAGE_TYPE_NAMES
+        .iter()
+        .find_map(|(t, name)| (*t == ty).then_some(*name))
+        .unwrap_or("")
+}
+
 /// Escape `s` as a double-quoted JS/JSON string literal, writing `</` as `<\/`.
 #[must_use]
 pub fn escape_js(s: &str) -> String {
@@ -801,6 +830,19 @@ pub fn js() -> String {
         out.push_str(": ");
         out.push_str(&escape_js(text));
         if idx + 1 < ASSISTANT_LABELS.len() {
+            out.push(',');
+        }
+        out.push('\n');
+    }
+    out.push_str("  },\n");
+
+    out.push_str("  \"page_type_names\": {\n");
+    for (idx, (ty, name)) in PAGE_TYPE_NAMES.iter().enumerate() {
+        out.push_str("    ");
+        out.push_str(&escape_js(ty.as_str()));
+        out.push_str(": ");
+        out.push_str(&escape_js(name));
+        if idx + 1 < PAGE_TYPE_NAMES.len() {
             out.push(',');
         }
         out.push('\n');
@@ -1011,6 +1053,12 @@ mod tests {
             })
             .collect();
 
-        assert_eq!(js_keys, doc_keys);
+        // `page_type_names` is the unfrozen group: shared with the page scripts, not in the
+        // document's frozen tables.
+        let frozen: Vec<String> = js_keys
+            .into_iter()
+            .filter(|k| k != "page_type_names")
+            .collect();
+        assert_eq!(frozen, doc_keys);
     }
 }
