@@ -45,7 +45,7 @@ Each person required to file notification shall complete and file a Notification
 
 Synthetic example. The numbers are made up.
 
-In an ordinary negotiated acquisition, the buyer and the seller each file a complete notification, and the last of the required filings is received on a Thursday. The waiting period begins on the date of receipt from all persons required to file [@CL-MNA-0608]. Thirty calendar days later falls on a Saturday [@CL-MNA-0609], so it runs to 11:59 p.m. Eastern Time on the next regular business day. If the agencies instead issue a request for additional information, the period is extended by 30 calendar days from the date of receipt of the material requested. If the buyer had withdrawn on a Friday before any request, it could refile, one time and without a new fee, if it met the other listed circumstances and refiled before the close of the second business day after withdrawal.
+In an ordinary negotiated acquisition, the buyer and the seller each file a complete notification, and the last of the required filings is received on a Thursday. The waiting period begins on the date of receipt from all persons required to file [@CL-MNA-0608]. Thirty calendar days later falls on a Saturday [@CL-MNA-0609], so it runs to 11:59 p.m. Eastern Time on the next regular business day [@CL-MNA-0651]. If the agencies instead issue a request for additional information, the period is extended by 30 calendar days from the date of receipt of the material requested [@CL-MNA-0618]. If the buyer had withdrawn on a Friday before any request, it could refile, one time and without a new fee, if it met the other listed circumstances and refiled before the close of the second business day after withdrawal [@CL-MNA-0617].
 
 ## Never confuse
 
@@ -62,4 +62,5 @@ How the value of a planned acquisition is measured and who tracks the waiting pe
 ## Change note
 
 - COMPATIBLE_EXTENSION, 2026-12-06: Restored the receipt-from-all-filers rule, the tender-offer and bankruptcy exclusions from the second-request extension, and corrected the weekend example.
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations and qualified an exception from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for premerger notification, assembled from existing claims and linking the detailed pages in this area.

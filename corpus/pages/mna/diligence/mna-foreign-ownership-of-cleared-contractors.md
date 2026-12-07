@@ -33,7 +33,7 @@ The National Industrial Security Program rule, 32 CFR 117.11, is a DoD rule for 
 
 **Mitigation measures.** Among the measures, a security control agreement may be adequate where the foreign interest does not effectively own or control the entity but is entitled to board representation [@CL-MNA-0533]; a special security agreement may be adequate where a foreign interest effectively owns or controls it [@CL-MNA-0534]; and a voting trust or proxy agreement vests the foreign-owned voting rights in cleared U.S. citizens approved by the Government [@CL-MNA-0535].
 
-**Link to foreign investment review.** The mandatory-declaration rules for foreign investment review list among their exceptions an entity operating under an approved arrangement that offsets foreign ownership, control or influence; see [Foreign investment review: mandatory declarations](../deal-gates/mna-cfius-mandatory-declarations.md) and [Foreign investment review (CFIUS)](../deal-gates/mna-foreign-investment-review.md).
+**Link to foreign investment review.** The mandatory-declaration rules for foreign investment review list among their exceptions one that involves an approved arrangement that offsets foreign ownership, control or influence. That exception has further conditions that this page does not establish, so an approved mitigation arrangement at the target is not by itself a reason to skip a filing, including under the foreign-government-interest trigger; see [Foreign investment review: mandatory declarations](../deal-gates/mna-cfius-mandatory-declarations.md) and [Foreign investment review (CFIUS)](../deal-gates/mna-foreign-investment-review.md).
 
 ## Worked example
 
@@ -55,4 +55,5 @@ Whether the company holds or seeks access to classified information, which forei
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations and qualified an exception from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for foreign ownership of cleared contractors, assembled from existing claims and linking the detailed pages in this area.
