@@ -4064,8 +4064,16 @@ dialog.dlg .note:empty {
   font-size: var(--text-lg);
 }
 
-.wk-prose .sheet > .part:first-child h2 {
-  margin-top: 0;
+/* A brief's sheet is the paper page for print; on screen it reads as the rest of the article. */
+@media screen {
+  .wk-prose .sheet {
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 .wk-lead > :last-child {

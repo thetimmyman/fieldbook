@@ -239,7 +239,7 @@ fn build_outputs_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
 fn build_work_core_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
     let mut specs = vec![PillSpec {
         code: None,
-        label: "Today".to_owned(),
+        label: "Home".to_owned(),
         target: home::OUTPUT_PATH.to_owned(),
     }];
     for reg in Register::ALL {
@@ -457,8 +457,8 @@ pub fn render_page(
         RenderContext::Public(_) => StoreContext::Public,
     };
     let today_crumb = match SectionId::Today.first_path() {
-        Some(first) => Crumb::linked("Today", first, planned),
-        None => Crumb::current("Today"),
+        Some(first) => Crumb::linked("Home", first, planned),
+        None => Crumb::current("Home"),
     };
     let crumbs = [today_crumb, Crumb::current(PAGE_TITLE)];
     render_frame_page(&FrameInput {
