@@ -745,10 +745,25 @@ pub fn render_main_with_links(
         });
     }
 
+    const PRECISE: &str = "class=\"precise\"";
     let has_precise = brief_parts
         .iter()
-        .chain([&the_rule, &how_it_works, &worked_example, &never_confuse])
-        .any(|part| part.body_html.contains("class=\"precise\""));
+        .chain([
+            &the_rule,
+            &how_it_works,
+            &worked_example,
+            &never_confuse,
+            &company_calibration,
+        ])
+        .any(|part| part.body_html.contains(PRECISE))
+        || purpose.body_html.contains(PRECISE)
+        || [
+            &case_split.prefix_html,
+            &case_split.public_record_html,
+            &case_split.inference_html,
+        ]
+        .iter()
+        .any(|html| html.contains(PRECISE));
     let article = ArticleView {
         title: page.meta.title.clone(),
         page_id: page.id.to_string(),

@@ -597,6 +597,61 @@ mod page_types {
     }
 
     #[test]
+    fn wording_switch_appears_wherever_precise_wording_does() {
+        let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
+        let render = |md: String| {
+            let mut tree = fixture_tree();
+            tree.insert_bytes(
+                "corpus/pages/compliance/business-systems/cmp-withhold-case.md",
+                md.into_bytes(),
+            );
+            let (_m, view) = load_view(tree);
+            let page = view
+                .pages()
+                .iter()
+                .find(|p| p.id.as_str() == "cmp-withhold-case")
+                .unwrap();
+            render_main(page, &view, &planned)
+        };
+        let switch = "id=\"fb:wordingSeg\"";
+        assert!(
+            !render(CMP_WITHHOLD_CASE_MD.to_owned()).contains(switch),
+            "a page with no precise wording has no wording switch"
+        );
+        for (place, from, to) in [
+            (
+                "the lead",
+                "Examine a synthetic case separating public-record findings from analyst inference.",
+                "Examine a synthetic case.\n\n> Precise: Synthetic verbatim purpose [@CL-CMP-0001].",
+            ),
+            (
+                "the calibration part",
+                "Confirm who tracks synthetic pre-review findings [@Q-001].",
+                "Confirm who tracks synthetic pre-review findings [@Q-001].\n\n> Precise: Synthetic verbatim calibration [@CL-CMP-0001].",
+            ),
+            (
+                "Public record",
+                "The synthetic review board recorded a 30 days cycle [@CL-CMP-0001] and a 5 percent billing withhold threshold [@CL-CMP-0002].",
+                "> Precise: Synthetic verbatim record [@CL-CMP-0001].\n\nThe synthetic review board recorded a 30 days cycle [@CL-CMP-0001] and a 5 percent billing withhold threshold [@CL-CMP-0002].",
+            ),
+        ] {
+            assert!(
+                CMP_WITHHOLD_CASE_MD.contains(from),
+                "{place}: anchor text moved"
+            );
+            let html = render(CMP_WITHHOLD_CASE_MD.replace(from, to));
+            assert!(
+                html.contains("class=\"precise\""),
+                "{place}: the precise block renders"
+            );
+            assert!(
+                html.contains(switch),
+                "{place}: a precise block there needs the wording switch"
+            );
+        }
+    }
+
+    #[test]
     fn case_keeps_record_and_inference_apart() {
         let (_model, view) = load_view(fixture_tree());
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
