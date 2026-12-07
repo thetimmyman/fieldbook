@@ -19,7 +19,7 @@ use fieldbook_core::egress::{Dest, LabelledView};
 use fieldbook_core::ids::{ClaimId, ConflictId};
 use fieldbook_core::review::{newest_change_note_date, page_review_by};
 use fieldbook_core::schema::{
-    ChangeClass, ClaimKind, ClaimRow, ConflictStatus, PageStatus, PageType, Readiness, Verification,
+    ChangeClass, ClaimRow, ConflictStatus, PageStatus, PageType, Readiness, Verification,
 };
 use fieldbook_core::strings;
 use pulldown_cmark::{Options, Parser};
@@ -28,19 +28,14 @@ use crate::chip;
 use crate::cite::OriginalAvailability;
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::inline::{
-    CitationTarget, InlineRenderer, find_claim, find_conflict, find_page, find_question,
-    first_sentence_of_purpose,
+    CitationTarget, InlineRenderer, find_claim, find_conflict, find_page, first_sentence_of_purpose,
 };
-use crate::links::{
-    escape_html, render_area_chip, render_claim_chip, render_conflict_chip, render_page_link,
-    render_question_chip,
-};
+use crate::links::{area_href, escape_html, render_claim_chip, render_page_link};
 use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId};
+use crate::nav::{Navigation, subarea_label};
 use crate::site::PlannedPaths;
 use crate::sources_block::{
-    ICON_ALERT, ICON_CHECK, ICON_CLOCK, NumberedSourceRow, build_sources_rows, claim_citation_chip,
-    render_verification_chips,
+    ICON_ALERT, ICON_CHECK, ICON_CLOCK, NumberedSourceRow, SourceRowKind, build_sources_rows,
 };
 
 /// Metadata row (`parts/meta_row.html`) below the page `h1`.
@@ -115,6 +110,23 @@ pub enum ChangeNoteLine {
     Plain(String),
 }
 
+impl ChangeNoteLine {
+    /// The change class in plain words (`NEW_KNOWLEDGE` reads `New knowledge`); empty for a plain line.
+    #[must_use]
+    pub fn class_label(&self) -> String {
+        match self {
+            Self::Structured { class_name, .. } => {
+                let lower = class_name.replace('_', " ").to_ascii_lowercase();
+                let mut chars = lower.chars();
+                chars.next().map_or_else(String::new, |first| {
+                    first.to_ascii_uppercase().to_string() + chars.as_str()
+                })
+            }
+            Self::Plain(_) => String::new(),
+        }
+    }
+}
+
 /// One `ConflictBox` rendered under `Never confuse` (`parts/conflict_box.html`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConflictBoxView {
@@ -124,88 +136,16 @@ pub struct ConflictBoxView {
     pub is_resolved: bool,
     /// Status chip HTML (`Resolved` or `Unresolved`).
     pub status_chip_html: String,
-    /// Conflict ID chip HTML (linked to `conflicts.html#<id>` if planned).
-    pub conflict_chip_html: String,
     /// Conflict topic.
     pub topic: String,
     /// Competing position strings.
     pub positions: Vec<String>,
-    /// Disputed claim chips HTML.
-    pub claims_html: String,
-    /// Settling question chip HTML when `question_id` is present.
-    pub question_chip_html: Option<String>,
     /// Resolution text when resolved.
     pub resolution: Option<String>,
     /// Rationale text when resolved.
     pub rationale: Option<String>,
     /// Resolution date (`YYYY-MM-DD`) when resolved.
     pub resolved_on: Option<String>,
-}
-
-/// One `EvidenceCard` rendered in the right-hand `EvidenceRail` (`parts/evidence_card.html`).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct EvidenceCardView {
-    /// Claim identifier (`CL-...`).
-    pub claim_id: String,
-    /// Claim ID chip HTML (linked to the claim's part page `claims/<AREA>-<part>.html#<id>` if planned).
-    pub claim_chip_html: String,
-    /// Verification `StatusChip` HTML.
-    pub status_chip_html: String,
-    /// Canonical `ClaimKind` string (`fact`, `assumption`, ...).
-    pub kind_label: String,
-    /// Claim statement text.
-    pub statement: String,
-    /// Optional verbatim quote.
-    pub quote: Option<String>,
-    /// Source `CitationChip` HTML (or `No source yet`).
-    pub citation_chip_html: String,
-    /// Canonical `Applicability` string.
-    pub applicability: String,
-    /// Canonical `Adoption` string.
-    pub adoption: String,
-    /// Canonical `Volatility` string (`V1`, `V2`, `V3`).
-    pub volatility: String,
-    /// Optional `verified_on` date (`YYYY-MM-DD`).
-    pub verified_on: Option<String>,
-    /// Optional `verified_by_role` string (`owner`, `lead`).
-    pub verified_by_role: Option<String>,
-    /// Optional question chip HTML when the claim waits on a question.
-    pub question_chip_html: Option<String>,
-    /// Optional conflict chip HTML when the claim waits on a conflict.
-    pub conflict_chip_html: Option<String>,
-}
-
-#[derive(Template)]
-#[template(path = "page.html")]
-struct PageTemplate {
-    area_chip_html: String,
-    subarea: String,
-    page_type: String,
-    stage: u8,
-    status_chip_html: String,
-    handling_chips: Vec<String>,
-    title: String,
-    meta_row: MetaRowView,
-    is_synthetic_now: bool,
-    superseded_by_html: String,
-    is_brief: bool,
-    brief_parts: Vec<RenderedPart>,
-    purpose: RenderedPart,
-    the_rule: RenderedPart,
-    how_it_works: RenderedPart,
-    worked_example: RenderedPart,
-    never_confuse: RenderedPart,
-    company_calibration: RenderedPart,
-    sources_part: RenderedPart,
-    change_note_part: RenderedPart,
-    empty_part_text: &'static str,
-    sources_rows: Vec<NumberedSourceRow>,
-    conflict_boxes: Vec<ConflictBoxView>,
-    change_entries: Vec<ChangeNoteLine>,
-    toc_items: Vec<TocItem>,
-    evidence_cards: Vec<EvidenceCardView>,
-    rail_lists_html: String,
-    context_pack: String,
 }
 
 /// Renders the page status chip HTML (`Stable`, `Reviewed`, or `Draft`).
@@ -459,10 +399,8 @@ pub(crate) fn collect_distinct_conflicts(page: &PageEntry, view: &LabelledView) 
 
 /// Builds conflict box views for the given conflict IDs.
 pub(crate) fn build_conflict_boxes(
-    from_path: &str,
     conflict_ids: &[ConflictId],
     view: &LabelledView,
-    planned: &PlannedPaths,
 ) -> Vec<ConflictBoxView> {
     let mut out = Vec::new();
     for cid in conflict_ids {
@@ -475,74 +413,15 @@ pub(crate) fn build_conflict_boxes(
         } else {
             format!("<span class=\"chip warn\">{ICON_ALERT}<span>Unresolved</span></span>")
         };
-        let conflict_chip_html = render_conflict_chip(from_path, cid, Some(&row.topic), planned);
-        let claims_html = row
-            .claim_ids
-            .iter()
-            .map(|claim_id| render_claim_chip(from_path, claim_id, planned))
-            .collect::<Vec<_>>()
-            .join(" ");
-        let question_chip_html = row.question_id.as_ref().map(|qid| {
-            let q_body = find_question(view, qid).map(|q| q.question.as_str());
-            render_question_chip(from_path, qid, q_body, planned)
-        });
         out.push(ConflictBoxView {
             conflict_id: cid.to_string(),
             is_resolved,
             status_chip_html,
-            conflict_chip_html,
             topic: row.topic.clone(),
             positions: row.positions.clone(),
-            claims_html,
-            question_chip_html,
             resolution: row.resolution.clone(),
             rationale: row.rationale.clone(),
             resolved_on: row.resolved_on.map(|d| d.to_string()),
-        });
-    }
-    out
-}
-
-fn build_evidence_cards(
-    from_path: &str,
-    claim_ids: &[ClaimId],
-    view: &LabelledView,
-    planned: &PlannedPaths,
-    availability: &OriginalAvailability,
-) -> Vec<EvidenceCardView> {
-    let mut out = Vec::new();
-    for cid in claim_ids {
-        let claim = find_claim(view, cid);
-        let ver = claim.map_or(Verification::Unchecked, |c| c.verification);
-        let kind = claim.map_or(ClaimKind::Fact, |c| c.kind);
-        let claim_chip_html = render_claim_chip(from_path, cid, planned);
-        let status_chip_html = render_verification_chips(ver, kind);
-        let citation_chip_html = claim_citation_chip(from_path, claim, view, planned, availability);
-        out.push(EvidenceCardView {
-            claim_id: cid.to_string(),
-            claim_chip_html,
-            status_chip_html,
-            kind_label: kind.as_str().to_owned(),
-            statement: claim.map_or_else(String::new, |c| c.statement.clone()),
-            quote: claim.and_then(|c| c.quote.clone()),
-            citation_chip_html,
-            applicability: claim.map_or_else(
-                || "pending_company_confirmation".to_owned(),
-                |c| c.applicability.as_str().to_owned(),
-            ),
-            adoption: claim
-                .map_or_else(|| "proposed".to_owned(), |c| c.adoption.as_str().to_owned()),
-            volatility: claim.map_or_else(|| "V2".to_owned(), |c| c.volatility.as_str().to_owned()),
-            verified_on: claim.and_then(|c| c.verified_on.map(|d| d.to_string())),
-            verified_by_role: claim.and_then(|c| c.verified_by_role.map(|r| r.as_str().to_owned())),
-            question_chip_html: claim.and_then(|c| c.question_id.as_ref()).map(|qid| {
-                let q_body = find_question(view, qid).map(|q| q.question.as_str());
-                render_question_chip(from_path, qid, q_body, planned)
-            }),
-            conflict_chip_html: claim.and_then(|c| c.conflict_id.as_ref()).map(|xcid| {
-                let xc_body = find_conflict(view, xcid).map(|xc| xc.topic.as_str());
-                render_conflict_chip(from_path, xcid, xc_body, planned)
-            }),
         });
     }
     out
@@ -673,33 +552,164 @@ pub(crate) fn render_change_note(body: &str, page: &PageEntry) -> String {
 /// Default character budget for context packs when unspecified in corpus settings (`HG-02`).
 const DEFAULT_PACK_BUDGET_CHARS: usize = 12_000;
 
+/// The plain name the reader shows for a page type (design revision 29, change 5).
+///
+/// This is the table of HANDOFF section 2; the `wiki-page-type-names` card moves it into the
+/// shared `fieldbook-core::strings` group, and this function then reads that group.
+#[must_use]
+pub(crate) const fn plain_type_name(page_type: PageType) -> &'static str {
+    match page_type {
+        PageType::Concept => "Overview",
+        PageType::ClauseCard => "Rule summary",
+        PageType::Calc => "Worked calculation",
+        PageType::Procedure => "Procedure",
+        PageType::Checklist => "Checklist",
+        PageType::Reference => "Reference",
+        PageType::Case => "Case study",
+        PageType::Brief => "Decision brief",
+        PageType::Template => "Template",
+    }
+}
+
+/// One row of the `At a glance` box.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GlanceRow {
+    /// Row label (`Area`, `Subarea`, `Type`, `As of`, `Sources`, `Claims`).
+    pub label: &'static str,
+    /// Row text.
+    pub text: String,
+    /// Link of the text, when the row names a built page.
+    pub href: Option<String>,
+}
+
+/// What the article shows around its parts, the same for every page type: the title, the lead,
+/// `At a glance`, `On this page`, `References`, the two page lists and `Page history`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ArticleView {
+    /// Page title (the `h1`).
+    pub title: String,
+    /// Page identifier, printed only in `Page history`.
+    pub page_id: String,
+    /// The rows of `At a glance`.
+    pub glance: Vec<GlanceRow>,
+    /// Links to the pages that replace this one; empty when none does.
+    pub superseded_by_html: String,
+    /// `true` when the page's figures are synthetic examples to replace with company records.
+    pub synthetic_figures: bool,
+    /// The Purpose part, rendered with no heading; empty when the part says nothing.
+    pub lead_html: String,
+    /// Anchor of the Purpose heading, kept on the lead so earlier links still land.
+    pub lead_anchor: String,
+    /// `true` when some part holds a `Precise` block, so the page offers the wording switch.
+    pub has_precise: bool,
+    /// `On this page`: the `h2` sections in reading order.
+    pub toc_items: Vec<TocItem>,
+    /// Anchor of `References`.
+    pub sources_anchor: String,
+    /// The numbered Reference rows, in order of first citation.
+    pub sources_rows: Vec<NumberedSourceRow>,
+    /// `ConflictBox`es under `Never confuse`.
+    pub conflict_boxes: Vec<ConflictBoxView>,
+    /// The page's change note entries, shown under `Page history`.
+    pub change_entries: Vec<ChangeNoteLine>,
+    /// Anchor of `Page history`.
+    pub history_anchor: String,
+    /// The `Related pages` section, or an empty string.
+    pub related_html: String,
+    /// The `What links here` section, or an empty string.
+    pub linked_from_html: String,
+    /// Serialized context pack plain text for the page.
+    pub context_pack: String,
+    /// Frozen empty-part text (`strings::empty_part()`).
+    pub empty_part_text: &'static str,
+}
+
 /// Render the inner `<main>` content (`templates/page.html`) for `page`.
 #[must_use]
 pub fn render_main(page: &PageEntry, view: &LabelledView, planned: &PlannedPaths) -> String {
-    render_main_in(page, view, &StoreContext::Public, planned, true)
+    render_main_in(page, view, &StoreContext::Public, planned)
 }
 
 /// Render the inner `<main>` content for `page` in the given store context; with no company overlay (`StoreContext::Public`) the Company calibration part is a closed fold, in a company view it is open.
-///
-/// `overdue_banner` is true when the page writes the hidden review-overdue banner,
-/// false on an unreleased build.
 #[must_use]
 pub fn render_main_in(
     page: &PageEntry,
     view: &LabelledView,
     store: &StoreContext,
     planned: &PlannedPaths,
-    overdue_banner: bool,
 ) -> String {
     let packs = PackSource::new(view);
     let links = crate::related::LinkIndex::new(view);
-    render_main_with_packs(page, view, store, planned, &packs, &links, overdue_banner)
+    render_main_with_packs(page, view, store, planned, &packs, &links)
+}
+
+/// The `Area`, `Subarea`, `Type`, `As of`, `Sources` and `Claims` rows of `At a glance`; a count
+/// of zero is not a row.
+fn build_glance(
+    from_path: &str,
+    page: &PageEntry,
+    view: &LabelledView,
+    planned: &PlannedPaths,
+    sources_rows: &[NumberedSourceRow],
+    claim_count: usize,
+) -> Vec<GlanceRow> {
+    let area_name = area_name(view, page.meta.area.as_str());
+    let area_page = area_href(from_path, &page.meta.area, planned);
+    let source_count = sources_rows
+        .iter()
+        .filter_map(|row| match &row.kind {
+            SourceRowKind::Claim(c) => c.reference.as_ref().map(|r| r.source_id.as_str()),
+            SourceRowKind::Version(v) => Some(v.reference.source_id.as_str()),
+        })
+        .collect::<BTreeSet<_>>()
+        .len();
+    let mut rows = vec![
+        GlanceRow {
+            label: "Area",
+            text: area_name,
+            href: area_page.clone(),
+        },
+        GlanceRow {
+            label: "Subarea",
+            text: subarea_label(&page.meta.subarea),
+            href: area_page,
+        },
+        GlanceRow {
+            label: "Type",
+            text: plain_type_name(page.meta.r#type).to_owned(),
+            href: None,
+        },
+        GlanceRow {
+            label: "As of",
+            text: page.meta.as_of.to_string(),
+            href: None,
+        },
+    ];
+    if source_count > 0 {
+        rows.push(GlanceRow {
+            label: "Sources",
+            text: source_count.to_string(),
+            href: None,
+        });
+    }
+    if claim_count > 0 {
+        rows.push(GlanceRow {
+            label: "Claims",
+            text: format!("{claim_count} cited"),
+            href: None,
+        });
+    }
+    rows
+}
+
+/// The plain name of the area with `code`, or its upper-case code when the Corpus names none.
+fn area_name(view: &LabelledView, code: &str) -> String {
+    view.corpus()
+        .and_then(|ct| ct.area.iter().find(|a| a.code.eq_ignore_ascii_case(code)))
+        .map_or_else(|| code.to_ascii_uppercase(), |a| a.name.clone())
 }
 
 /// Render the inner `<main>` content (`templates/page.html`) for `page` in the given store context, reusing pre-built context packs.
-///
-/// `overdue_banner` is true when the page writes the hidden review-overdue banner,
-/// false on an unreleased build where the build status banner says each page shows its review date.
 #[must_use]
 pub fn render_main_with_packs(
     page: &PageEntry,
@@ -708,26 +718,21 @@ pub fn render_main_with_packs(
     planned: &PlannedPaths,
     packs: &PackSource<'_>,
     links: &crate::related::LinkIndex,
-    overdue_banner: bool,
 ) -> String {
     let from_path = format!("p/{}.html", page.id);
-    let area_title = view
-        .corpus()
-        .and_then(|ct| {
-            ct.area
-                .iter()
-                .find(|a| a.code.eq_ignore_ascii_case(page.meta.area.as_str()))
-        })
-        .map(|a| a.name.as_str());
-    let area_chip_html = render_area_chip(&from_path, &page.meta.area, area_title, planned);
-    let status_chip_html = render_page_status_chip(page.meta.status);
-
     let mut inline = InlineRenderer::new(&from_path, page, view, planned);
     let part_names = strings::parts();
     let is_brief = page.meta.r#type == PageType::Brief;
 
     let mut brief_parts = Vec::new();
     let mut case_split = crate::types::CaseSplitView::default();
+    let absent = |name: &str, slug: &str| RenderedPart {
+        heading: name.to_owned(),
+        anchor: slug.to_owned(),
+        is_empty: true,
+        body_html: String::new(),
+        fold: None,
+    };
     let (
         purpose,
         the_rule,
@@ -748,22 +753,15 @@ pub fn render_main_with_packs(
                 &mut inline,
             ));
         }
-        let dummy = |name: &str, slug: &str| RenderedPart {
-            heading: name.to_owned(),
-            anchor: slug.to_owned(),
-            is_empty: true,
-            body_html: String::new(),
-            fold: None,
-        };
         (
-            dummy(part_names[0], "purpose"),
-            dummy(part_names[1], "the-rule"),
-            dummy(part_names[2], "how-it-works"),
-            dummy(part_names[3], "worked-example"),
-            dummy(part_names[4], "never-confuse"),
-            dummy(part_names[5], "company-calibration"),
-            dummy(part_names[6], "sources"),
-            dummy(part_names[7], "change-note"),
+            absent(part_names[0], "purpose"),
+            absent(part_names[1], "the-rule"),
+            absent(part_names[2], "how-it-works"),
+            absent(part_names[3], "worked-example"),
+            absent(part_names[4], "never-confuse"),
+            absent(part_names[5], "company-calibration"),
+            absent(part_names[6], "sources"),
+            absent(part_names[7], "change-note"),
         )
     } else {
         let p0 = build_part_by_name(part_names[0], "purpose", true, page, &mut inline);
@@ -812,164 +810,101 @@ pub fn render_main_with_packs(
     let availability = OriginalAvailability::from_view(view);
     let sources_rows = build_sources_rows(&from_path, &markers, view, planned, &availability);
     let conflict_ids = collect_distinct_conflicts(page, view);
-    let conflict_boxes = build_conflict_boxes(&from_path, &conflict_ids, view, planned);
+    let conflict_boxes = build_conflict_boxes(&conflict_ids, view);
     let change_entries = parse_change_note(&page.body, page);
-    let evidence_cards =
-        build_evidence_cards(&from_path, &distinct_claims, view, planned, &availability);
+    let lists = crate::related::render_article_lists(page, view, planned, links);
 
-    let due_claims_html = if overdue_banner {
-        render_due_claims(
-            &from_path,
-            &distinct_claims,
-            view,
-            planned,
-            chip::VERIFY_LANDED,
-        )
-    } else {
-        String::new()
-    };
-    let meta_row = build_meta_row(
-        page,
-        view,
-        &distinct_claims,
-        due_claims_html,
-        overdue_banner,
-    );
-    let superseded_by_html = render_superseded_by(&from_path, page, view, planned);
-
-    let toc_items = if is_brief {
-        let mut items: Vec<TocItem> = brief_parts
-            .iter()
-            .map(|p| TocItem {
-                heading: p.heading.clone(),
-                anchor: p.anchor.clone(),
-            })
-            .collect();
-        items.push(TocItem {
-            heading: sources_part.heading.clone(),
-            anchor: sources_part.anchor.clone(),
+    let mut toc_items: Vec<TocItem> = Vec::new();
+    let mut push_toc = |part: &RenderedPart| {
+        toc_items.push(TocItem {
+            heading: part.heading.clone(),
+            anchor: part.anchor.clone(),
         });
-        items
-    } else {
-        vec![
-            TocItem {
-                heading: purpose.heading.clone(),
-                anchor: purpose.anchor.clone(),
-            },
-            TocItem {
-                heading: the_rule.heading.clone(),
-                anchor: the_rule.anchor.clone(),
-            },
-            TocItem {
-                heading: how_it_works.heading.clone(),
-                anchor: how_it_works.anchor.clone(),
-            },
-            TocItem {
-                heading: worked_example.heading.clone(),
-                anchor: worked_example.anchor.clone(),
-            },
-            TocItem {
-                heading: never_confuse.heading.clone(),
-                anchor: never_confuse.anchor.clone(),
-            },
-            TocItem {
-                heading: company_calibration.heading.clone(),
-                anchor: company_calibration.anchor.clone(),
-            },
-            TocItem {
-                heading: sources_part.heading.clone(),
-                anchor: sources_part.anchor.clone(),
-            },
-            TocItem {
-                heading: change_note_part.heading.clone(),
-                anchor: change_note_part.anchor.clone(),
-            },
-        ]
     };
+    if is_brief {
+        brief_parts.iter().for_each(&mut push_toc);
+    } else {
+        [&the_rule, &how_it_works, &worked_example, &never_confuse]
+            .into_iter()
+            .for_each(&mut push_toc);
+        if company_calibration.fold.is_none() {
+            push_toc(&company_calibration);
+        }
+    }
+    toc_items.push(TocItem {
+        heading: REFERENCES_HEADING.to_owned(),
+        anchor: sources_part.anchor.clone(),
+    });
+    if !lists.related_html.is_empty() {
+        toc_items.push(TocItem {
+            heading: crate::related::RELATED_HEADING.to_owned(),
+            anchor: crate::related::RELATED_ANCHOR.to_owned(),
+        });
+    }
+    if !lists.linked_from_html.is_empty() {
+        toc_items.push(TocItem {
+            heading: crate::related::LINKED_HEADING.to_owned(),
+            anchor: crate::related::LINKED_ANCHOR.to_owned(),
+        });
+    }
 
+    let has_precise = brief_parts
+        .iter()
+        .chain([&the_rule, &how_it_works, &worked_example, &never_confuse])
+        .any(|part| part.body_html.contains("class=\"precise\""));
     let budget = view
         .corpus()
         .and_then(|c| usize::try_from(c.assistant.pack_budget_chars).ok())
         .unwrap_or(DEFAULT_PACK_BUDGET_CHARS);
     let context_pack = packs.page_pack(&Dest::Edition, &page.id, budget).to_text();
-    let rail_lists_html = crate::related::render_rail_lists(page, view, planned, links);
 
-    let common = crate::types::TypedPageCommon {
-        area_chip_html,
-        subarea: page.meta.subarea.clone(),
-        page_type: page.meta.r#type.as_str().to_owned(),
-        stage: page.meta.stage,
-        status_chip_html,
-        handling_chips: page.meta.handling.clone(),
+    let article = ArticleView {
         title: page.meta.title.clone(),
-        meta_row,
-        is_synthetic_now: page.meta.readiness == Readiness::SyntheticNow,
-        superseded_by_html,
-        purpose,
+        page_id: page.id.to_string(),
+        glance: build_glance(
+            &from_path,
+            page,
+            view,
+            planned,
+            &sources_rows,
+            distinct_claims.len(),
+        ),
+        superseded_by_html: render_superseded_by(&from_path, page, view, planned),
+        synthetic_figures: page.meta.readiness == Readiness::SyntheticNow,
+        lead_html: if purpose.is_empty {
+            String::new()
+        } else {
+            purpose.body_html
+        },
+        lead_anchor: purpose.anchor,
+        has_precise,
+        toc_items,
+        sources_anchor: sources_part.anchor,
+        sources_rows,
+        conflict_boxes,
+        change_entries,
+        history_anchor: change_note_part.anchor,
+        related_html: lists.related_html,
+        linked_from_html: lists.linked_from_html,
+        context_pack,
+        empty_part_text: strings::empty_part(),
+    };
+    let common = crate::types::TypedPageCommon {
+        article,
         the_rule,
         how_it_works,
         worked_example,
         never_confuse,
         company_calibration,
-        sources_part,
-        change_note_part,
-        empty_part_text: strings::empty_part(),
-        sources_rows,
-        conflict_boxes,
-        change_entries,
-        toc_items,
-        evidence_cards,
-        rail_lists_html,
-        context_pack,
     };
 
     if is_brief {
         return crate::types::render_brief(common, brief_parts);
     }
-    let common = match crate::types::render_typed_eight_part(
-        page,
-        view,
-        planned,
-        Box::new(common),
-        case_split,
-    ) {
-        Ok(typed_html) => return typed_html,
-        Err(c) => *c,
-    };
-
-    let tpl = PageTemplate {
-        area_chip_html: common.area_chip_html,
-        subarea: common.subarea,
-        page_type: common.page_type,
-        stage: common.stage,
-        status_chip_html: common.status_chip_html,
-        handling_chips: common.handling_chips,
-        title: common.title,
-        meta_row: common.meta_row,
-        is_synthetic_now: common.is_synthetic_now,
-        superseded_by_html: common.superseded_by_html,
-        is_brief,
-        brief_parts,
-        purpose: common.purpose,
-        the_rule: common.the_rule,
-        how_it_works: common.how_it_works,
-        worked_example: common.worked_example,
-        never_confuse: common.never_confuse,
-        company_calibration: common.company_calibration,
-        sources_part: common.sources_part,
-        change_note_part: common.change_note_part,
-        empty_part_text: common.empty_part_text,
-        sources_rows: common.sources_rows,
-        conflict_boxes: common.conflict_boxes,
-        change_entries: common.change_entries,
-        toc_items: common.toc_items,
-        evidence_cards: common.evidence_cards,
-        rail_lists_html: common.rail_lists_html,
-        context_pack: common.context_pack,
-    };
-
-    tpl.render()
-        .unwrap_or_else(|e| unreachable!("page.html is infallible: {e}"))
+    match crate::types::render_typed_eight_part(page, view, planned, Box::new(common), case_split) {
+        Ok(typed_html) => typed_html,
+        Err(common) => crate::types::render_standard(*common),
+    }
 }
 
 /// Render a complete `p/<page-id>.html` document wrapped in the global site frame.
@@ -1002,32 +937,13 @@ pub fn render_page_with_packs(
         RenderContext::Public(_) => StoreContext::Public,
     };
     let edition = ctx.edition_info();
-    let overdue_banner = crate::edition::built_date(edition).is_some();
-    let main_html =
-        render_main_with_packs(page, view, &store, planned, packs, links, overdue_banner);
+    let main_html = render_main_with_packs(page, view, &store, planned, packs, links);
     let area_code = page.meta.area.as_str();
-    let area_label = view
-        .corpus()
-        .and_then(|ct| {
-            ct.area
-                .iter()
-                .find(|a| a.code.eq_ignore_ascii_case(area_code))
-        })
-        .map_or_else(
-            || area_code.to_ascii_uppercase(),
-            |a| format!("{} · {}", a.code.to_ascii_uppercase(), a.name),
-        );
-    let areas_crumb = match SectionId::Areas.first_path() {
-        Some(path) => Crumb::linked("Areas", path, planned),
-        None => Crumb::current("Areas"),
-    };
+    let area_page = format!("a/{}.html", area_code.to_ascii_lowercase());
     let crumbs = [
-        areas_crumb,
-        Crumb::linked(
-            area_label,
-            format!("a/{}.html", area_code.to_ascii_lowercase()),
-            planned,
-        ),
+        Crumb::linked("Home", "index.html", planned),
+        Crumb::linked(area_name(view, area_code), area_page.clone(), planned),
+        Crumb::linked(subarea_label(&page.meta.subarea), area_page, planned),
         Crumb::current(page.meta.title.clone()),
     ];
     render_frame_page(&FrameInput {
@@ -1041,3 +957,8 @@ pub fn render_page_with_packs(
         nav,
     })
 }
+
+/// The heading of the Sources part as the reader shows it (design revision 29, change 4).
+pub(crate) const REFERENCES_HEADING: &str = "References";
+/// The heading of the Change note part as the reader shows it.
+pub(crate) const HISTORY_HEADING: &str = "Page history";

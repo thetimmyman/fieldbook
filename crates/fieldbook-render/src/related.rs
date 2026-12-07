@@ -1,8 +1,8 @@
-//! Rail lists for reader pages: Related and Linked from.
+//! The page lists that close an article: Related pages and What links here.
 //!
-//! Computes and renders the `Related` and `Linked from` rail sections
-//! for reader pages. Does not render other rail sections such as
-//! `On this page`, `Read first`, `Depends on`, or `Cited claims`.
+//! Computes and renders the two lists as `wk-cat` sections with the title, plain type name and
+//! first sentence of each page, eight rows first and the rest folded. A list with no page is not
+//! drawn. Does not render `At a glance` or `On this page`.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -12,6 +12,7 @@ use fieldbook_core::egress::LabelledView;
 
 use crate::inline::{find_page, first_sentence_of_purpose, parse_md_link_target};
 use crate::links::{escape_html, render_page_link};
+use crate::page::plain_type_name;
 use crate::site::PlannedPaths;
 
 /// Inbound link index mapping target page IDs to sorted inbound page IDs.
@@ -70,81 +71,112 @@ impl LinkIndex {
     }
 }
 
-const RAIL_LIST_CAP: usize = 10;
+/// Rows each list shows before the rest fold under "Show the other N pages".
+const LIST_CAP: usize = 8;
 
-fn render_rows<S: AsRef<str>>(
-    ids: &[S],
-    from_path: &str,
-    view: &LabelledView,
-    planned: &PlannedPaths,
-) -> String {
-    let mut out = String::new();
-    for id in ids {
-        let id_str = id.as_ref();
-        if let Some(target_page) = find_page(view, id_str) {
-            let title = &target_page.meta.title;
-            let pv_body = first_sentence_of_purpose(target_page);
-            let plink = render_page_link(
-                from_path,
-                id_str,
-                None,
-                &escape_html(title),
-                Some(title.as_str()),
-                Some(pv_body.as_str()),
-                planned,
-            );
-            out.push_str("<li>");
-            out.push_str(&plink);
-            out.push_str("</li>");
-        }
-    }
-    out
+/// The two page lists that close an article. An empty list is an empty string: no group is drawn
+/// without a page to put in it.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ArticleLists {
+    /// The `Related pages` section: the pages this page's front matter links to.
+    pub related_html: String,
+    /// The `What links here` section: the pages that link to this page.
+    pub linked_from_html: String,
 }
 
-fn render_section<S: AsRef<str>>(
-    label: &str,
-    empty_line: &str,
+/// One page of a list as a row: its title as the link, its plain type name as a tag and the
+/// first sentence of its purpose under it.
+fn render_row(
+    id: &str,
+    from_path: &str,
+    view: &LabelledView,
+    planned: &PlannedPaths,
+) -> Option<String> {
+    let target = find_page(view, id)?;
+    let title = &target.meta.title;
+    let summary = first_sentence_of_purpose(target);
+    let link = render_page_link(
+        from_path,
+        id,
+        None,
+        &escape_html(title),
+        Some(title.as_str()),
+        Some(summary.as_str()),
+        planned,
+    );
+    let tag = escape_html(plain_type_name(target.meta.r#type));
+    let summary_html = if summary.is_empty() {
+        String::new()
+    } else {
+        format!("<span>{}</span>", escape_html(&summary))
+    };
+    Some(format!(
+        "<li>{link}<span class=\"wk-tag\">{tag}</span>{summary_html}</li>"
+    ))
+}
+
+/// A title-only row of the folded part of a list.
+fn render_title_row(
+    id: &str,
+    from_path: &str,
+    view: &LabelledView,
+    planned: &PlannedPaths,
+) -> Option<String> {
+    let target = find_page(view, id)?;
+    let title = &target.meta.title;
+    let link = render_page_link(
+        from_path,
+        id,
+        None,
+        &escape_html(title),
+        Some(title.as_str()),
+        None,
+        planned,
+    );
+    Some(format!("<li>{link}</li>"))
+}
+
+fn render_list<S: AsRef<str>>(
+    heading: &str,
+    anchor: &str,
     ids: &[S],
     from_path: &str,
     view: &LabelledView,
     planned: &PlannedPaths,
 ) -> String {
-    let label_escaped = escape_html(label);
-    if ids.is_empty() {
-        let empty_escaped = escape_html(empty_line);
-        return format!(
-            "<section class=\"rail-sec rail-list\" aria-label=\"{label_escaped}\"><div class=\"rail-head\">{label_escaped}</div><p class=\"rail-empty\">{empty_escaped}</p></section>"
-        );
+    let (first, rest) = ids.split_at(ids.len().min(LIST_CAP));
+    let rows: String = first
+        .iter()
+        .filter_map(|id| render_row(id.as_ref(), from_path, view, planned))
+        .collect();
+    if rows.is_empty() {
+        return String::new();
     }
-
-    let count = ids.len();
-    let cap = count.min(RAIL_LIST_CAP);
-    let (first, rest) = ids.split_at(cap);
-
-    let first_items = render_rows(first, from_path, view, planned);
-    let fold = if rest.is_empty() {
+    let folded: String = rest
+        .iter()
+        .filter_map(|id| render_title_row(id.as_ref(), from_path, view, planned))
+        .collect();
+    let fold = if folded.is_empty() {
         String::new()
     } else {
-        let rest_items = render_rows(rest, from_path, view, planned);
         format!(
-            "<details class=\"fold\"><summary><b>{} more</b></summary><ul>{rest_items}</ul></details>",
+            "<details class=\"wk-more\"><summary>Show the other {} pages</summary><ul class=\"wk-titles\">{folded}</ul></details>",
             rest.len()
         )
     };
-
     format!(
-        "<section class=\"rail-sec rail-list\" aria-label=\"{label_escaped}\"><div class=\"rail-head\">{label_escaped} <span class=\"rail-n\">({count})</span></div><ul>{first_items}</ul>{fold}</section>"
+        "<section class=\"wk-cat\" id=\"{anchor}\"><h2>{heading}</h2><ul class=\"wk-list\">{rows}</ul>{fold}</section>"
     )
 }
 
-/// Render the Related and Linked from rail lists for `page`.
+/// Render `Related pages` and `What links here` for `page`.
 #[must_use]
-pub fn render_rail_lists(
+pub fn render_article_lists(
     page: &PageEntry,
     view: &LabelledView,
     planned: &PlannedPaths,
     links: &LinkIndex,
-) -> String {
+) -> ArticleLists {
     let from_path = format!("p/{}.html", page.id);
 
     let mut seen = BTreeSet::new();
@@ -156,27 +188,34 @@ pub fn render_rail_lists(
         }
     }
 
-    let related_html = render_section(
-        "Related",
-        "No related pages listed.",
-        &related_ids,
-        &from_path,
-        view,
-        planned,
-    );
-
-    let linked_from_ids = links.linked_from(page.id.as_str());
-    let linked_from_html = render_section(
-        "Linked from",
-        "No page links here.",
-        linked_from_ids,
-        &from_path,
-        view,
-        planned,
-    );
-
-    format!("{related_html}\n{linked_from_html}")
+    ArticleLists {
+        related_html: render_list(
+            RELATED_HEADING,
+            RELATED_ANCHOR,
+            &related_ids,
+            &from_path,
+            view,
+            planned,
+        ),
+        linked_from_html: render_list(
+            LINKED_HEADING,
+            LINKED_ANCHOR,
+            links.linked_from(page.id.as_str()),
+            &from_path,
+            view,
+            planned,
+        ),
+    }
 }
+
+/// Heading and anchor of the `Related pages` section.
+pub const RELATED_HEADING: &str = "Related pages";
+/// Anchor of the `Related pages` section.
+pub const RELATED_ANCHOR: &str = "related-pages";
+/// Heading of the `What links here` section.
+pub const LINKED_HEADING: &str = "What links here";
+/// Anchor of the `What links here` section.
+pub const LINKED_ANCHOR: &str = "what-links-here";
 
 #[cfg(test)]
 mod tests {
