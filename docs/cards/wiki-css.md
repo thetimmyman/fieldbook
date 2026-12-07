@@ -15,8 +15,8 @@
 
 ## Scope
 
-- Files: `crates/fieldbook-render/assets/app.css`, `crates/fieldbook-render/assets/app.js`, `crates/fieldbook-render/tests/tokens.rs`, `crates/fieldbook-render/tests/about.rs`, `crates/fieldbook-render/tests/frame.rs`, `crates/fieldbook-render/tests/print.rs`.
-- Registration lines: the tests of `about.rs`, `frame.rs` and `print.rs` that read the removed `initBuildAge` and `ROUTE_SECTIONS` code or the `.sidebar` print rule are removed or pointed at `.wk-side`, so the branch stays green.
+- Files: `crates/fieldbook-render/assets/app.css`, `crates/fieldbook-render/assets/app.js`, `crates/fieldbook-render/tests/tokens.rs`, `crates/fieldbook-render/tests/about.rs`, `crates/fieldbook-render/tests/frame.rs`, `crates/fieldbook-render/tests/print.rs`, `crates/fieldbook/tests/pages.rs`.
+- Registration lines: the tests of `about.rs`, `frame.rs` and `print.rs`, and the desk frame test of `pages.rs`, that read the removed `initBuildAge` and `ROUTE_SECTIONS` code or the `.sidebar` print rule are removed or pointed at `.wk-side`, so the branch stays green.
 - Docs to update: none.
 
 ## Out of scope
