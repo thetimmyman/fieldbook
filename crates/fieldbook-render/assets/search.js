@@ -52,7 +52,7 @@ function tokens(text) {
   return out;
 }
 
-// First term not below t, in UTF-16 order.
+// Lower bound in UTF-16 order.
 function lowerBound(terms, t) {
   var lo = 0, hi = terms.length, mid;
   while (lo < hi) {
@@ -66,7 +66,7 @@ function lowerBound(terms, t) {
 function isExact(d, s) {
   var id = trim(norm(d[0])), key = trim(norm(d[9] || ''));
   var m = /^([\s\S]+)-v[0-9]+$/.exec(id);
-  return s !== '' && (s === id || s === key ||
+  return s !== '' && (s === id || s === key || s === norm(d[2]) ||
     (m !== null && (d[1] === 'source' || d[1] === 'record') && s === m[1]));
 }
 
@@ -76,7 +76,7 @@ function hit(d, u, matched, score, exact) {
   return h;
 }
 
-// Exact class, matched, sum, then unit.
+// Exact, matched, sum, unit.
 function rank(ix, text, limit) {
   var s = trim(norm(text)), toks = tokens(text), terms = ix.terms, n = ix.docs.length;
   var matched = new Array(n).fill(0), sum = new Array(n).fill(0), hits = [];
@@ -101,7 +101,7 @@ function rank(ix, text, limit) {
   });
   ix.docs.forEach(function (d, u) {
     var exact = isExact(d, s);
-    if (exact || matched[u]) hits.push(hit(d, u, matched[u], sum[u], exact));
+    if (exact || matched[u]) hits.push(hit(d, u, matched[u], sum[u] + (d[1] == 'page') * 1500, exact));
   });
   hits.sort(function (a, b) {
     return (b.exact - a.exact) || (a.exact ? 0 : (b.matched - a.matched) ||
