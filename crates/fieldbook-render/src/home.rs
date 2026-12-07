@@ -7,7 +7,7 @@
 
 use askama::Template;
 use fieldbook_core::egress::LabelledView;
-use fieldbook_core::schema::vocab::{PageType, QuestionStatus};
+use fieldbook_core::schema::vocab::PageType;
 use fieldbook_core::strings;
 
 use crate::frame::{FrameInput, PRODUCT_TITLE, StoreContext, render_page as render_frame_page};
@@ -45,6 +45,9 @@ struct HomeTemplate {
     search_placeholder: String,
     ask_action: &'static str,
     starters: Vec<Starter>,
+    /// What the Ask box does on a build with no Assistant page; empty when it asks the assistant.
+    ask_note: Option<&'static str>,
+    ask_button: &'static str,
     briefs: Vec<BriefRow>,
     tiles: Vec<AreaTile>,
     colophon: Option<&'static str>,
@@ -55,6 +58,11 @@ const DESCRIPTION: &str = "A reference library for government-contract finance, 
 
 /// The search page, where the Ask box and its starters go while no Assistant page is built.
 const SEARCH_PATH: &str = "search.html";
+
+/// The Ask box on a build with no Assistant page (`AdapterStatus`, No model here): it says so and
+/// searches, rather than promise an answer.
+const NO_MODEL_NOTE: &str =
+    "No model is connected here, so a question searches the library's pages.";
 
 /// How many starter questions the Ask box offers.
 const STARTERS_SHOWN: usize = 3;
@@ -82,21 +90,26 @@ fn ask_action(planned: &PlannedPaths) -> &'static str {
     }
 }
 
-/// Starter questions: the first open day-one questions of the library, each a link that asks it
-/// (a search while no Assistant page is built).
-fn starter_rows(view: &LabelledView, action: &str) -> Vec<Starter> {
-    view.questions()
+/// Starter questions: ordinary finance questions a reader of the library would ask, each a link
+/// that asks it (a search while no Assistant page is built). They are the design's examples of
+/// the Ask box, not onboarding questions: the question register is for the company's own setup.
+const STARTER_QUESTIONS: [&str; 3] = [
+    "When is certified cost or pricing data required, and what are the exceptions?",
+    "What do the Cost Accounting Standards govern, and when do they apply?",
+    "How does a provisional billing rate get set?",
+];
+
+fn starter_rows(action: &str) -> Vec<Starter> {
+    STARTER_QUESTIONS
         .iter()
-        .map(|q| &q.value)
-        .filter(|q| q.day_one && q.status == QuestionStatus::Open)
         .take(STARTERS_SHOWN)
-        .map(|q| Starter {
+        .map(|question| Starter {
             href: if action == SEARCH_PATH {
-                format!("{SEARCH_PATH}#q={}", query_escape(&q.question))
+                format!("{SEARCH_PATH}#q={}", query_escape(question))
             } else {
                 action.to_owned()
             },
-            question: q.question.clone(),
+            question: (*question).to_owned(),
         })
         .collect()
 }
@@ -163,7 +176,13 @@ pub fn render_main(view: &LabelledView, planned: &PlannedPaths, unreleased: bool
             format_comma_separated(view.pages().len())
         ),
         ask_action: action,
-        starters: starter_rows(view, action),
+        starters: starter_rows(action),
+        ask_note: (action == SEARCH_PATH).then_some(NO_MODEL_NOTE),
+        ask_button: if action == SEARCH_PATH {
+            "Search"
+        } else {
+            "Ask"
+        },
         briefs: brief_rows(view, planned),
         tiles: area_tiles(view, planned),
         colophon: unreleased.then_some(strings::unreleased_build()),

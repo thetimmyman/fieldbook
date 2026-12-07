@@ -464,7 +464,7 @@ fn build_home_and_areas_counts_use_the_permitted_view(edition: &Path) {
     for shown in [
         "5 pages",
         "4 pages",
-        "Which synthetic business-system control owner",
+        "How does a provisional billing rate get set?",
         "href=\"a/cmp.html\"",
         "href=\"a/est.html\"",
         "id=\"areas\"",

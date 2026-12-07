@@ -8,10 +8,13 @@
       <button class="wk-btn primary" type="submit">Search</button>
     </form>
     <form class="wk-ask" id="ask" action="{{ ask_action }}" method="get">
-      <label for="ask-q">Ask the library</label>
+      <div class="wk-ask-head">
+        <label for="ask-q">Ask the library</label>
+        {% if let Some(note) = ask_note %}<p class="wk-meta">{{ note }}</p>{% endif %}
+      </div>
       <div class="wk-ask-row">
         <textarea id="ask-q" name="q" rows="2" placeholder="Ask a question in plain words"></textarea>
-        <button class="wk-btn primary" type="submit">Ask</button>
+        <button class="wk-btn primary" type="submit">{{ ask_button }}</button>
       </div>
       {% if !starters.is_empty() %}
       <ul class="wk-starters" aria-label="Example questions">

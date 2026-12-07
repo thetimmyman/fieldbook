@@ -245,16 +245,33 @@ mod home {
         assert_eq!(main.matches("id=\"ask\"").count(), 1, "{main}");
         let ask = &main[main.find("id=\"ask\"").unwrap()..];
         let ask = &ask[..ask.find("</form>").unwrap()];
-        assert_eq!(ask.matches("class=\"wk-starter\"").count(), 1, "{ask}");
+        assert_eq!(ask.matches("class=\"wk-starter\"").count(), 3, "{ask}");
+        for question in [
+            "When is certified cost or pricing data required, and what are the exceptions?",
+            "What do the Cost Accounting Standards govern, and when do they apply?",
+            "How does a provisional billing rate get set?",
+        ] {
+            assert!(ask.contains(question), "{ask}");
+        }
         assert!(
-            ask.contains("Which synthetic business-system control owner"),
+            ask.contains("href=\"search.html#q=How%20does%20a%20provisional%20billing%20rate%20get%20set%3F\""),
+            "a starter searches its question: {ask}"
+        );
+        assert!(
+            !ask.contains("Which synthetic") && !ask.contains("Q-0"),
+            "a starter is an ordinary finance question, not a register row or an id"
+        );
+        // No Assistant page is built, so the box says it searches and its button says Search.
+        assert!(
+            ask.contains(
+                "No model is connected here, so a question searches the library&#39;s pages."
+            ) || ask.contains(
+                "No model is connected here, so a question searches the library's pages."
+            ),
             "{ask}"
         );
-        assert!(!ask.contains("Q-001"), "a starter is a question, not an id");
-        assert!(
-            !ask.contains("Which synthetic escalation index"),
-            "not a day-one question"
-        );
+        assert!(ask.contains(">Search</button>"), "{ask}");
+        assert!(!ask.contains(">Ask</button>"), "{ask}");
         // Area cards: one per area, each a link with its page count.
         assert!(main.contains("id=\"areas\""));
         assert_eq!(main.matches("class=\"wk-tile\"").count(), 3);
@@ -313,7 +330,7 @@ mod home {
         let html = page(&site, "index.html");
         assert!(html.contains("href=\"index.html#ask\""), "the top-bar Ask");
         assert!(
-            html.contains("action=\"search.html\" method=\"get\">\n      <label for=\"ask-q\">"),
+            html.contains("id=\"ask\" action=\"search.html\" method=\"get\">"),
             "the Ask box submits to search while no assistant page is built"
         );
     }
@@ -328,34 +345,6 @@ mod home {
         // A larger state keeps a larger share.
         let segs = segments(&coverage_bar(&counts(1, 3, 0, 0, 0)));
         assert!(segs[0].2 < segs[1].2, "{segs:?}");
-    }
-
-    #[test]
-    fn withdrawn_questions_are_not_asked() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/corpus-mini");
-        let csv = std::fs::read_to_string(root.join("corpus/registers/questions.csv")).unwrap();
-        let withdrawn: String = csv
-            .lines()
-            .map(|l| {
-                if l.starts_with("Q-001,") {
-                    l.replace(",open,", ",withdrawn,")
-                } else {
-                    l.to_owned()
-                }
-            })
-            .collect::<Vec<_>>()
-            .join("\n");
-        assert_ne!(csv.trim_end(), withdrawn.trim_end(), "the row must change");
-        let mut tree = fixture_tree();
-        tree.insert_bytes(
-            "corpus/registers/questions.csv",
-            format!("{withdrawn}\n").into_bytes(),
-        );
-        let site = built(tree);
-        assert!(
-            !main_of(&page(&site, "index.html")).contains("Which synthetic business-system"),
-            "a withdrawn question is no longer a starter on the home page"
-        );
     }
 
     #[test]
