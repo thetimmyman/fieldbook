@@ -395,8 +395,8 @@ pub struct SubareaNav {
     pub slug: String,
     /// Display label, made from the slug by [`subarea_label`] (or a view's name).
     pub label: String,
-    /// Link from the edition root: the page of a view over the subarea, else the area page (the
-    /// area page names no subarea section yet; `wiki-area` adds `#wk-<slug>` anchors and this link).
+    /// Link from the edition root: the page of a view over the subarea, else the subarea's group on
+    /// the area page (`a/est.html#wk-pricing`).
     pub href: String,
     /// The view page (`a/cpy.html`) when a view filters exactly this subarea.
     pub view_stem: Option<String>,
@@ -488,7 +488,9 @@ fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {
                         label: found
                             .filter(|_| view_path.is_some())
                             .map_or_else(|| subarea_label(&slug), |v| v.name.clone()),
-                        href: view_path.clone().unwrap_or_else(|| href.clone()),
+                        href: view_path.clone().unwrap_or_else(|| {
+                            format!("{href}#{}", crate::area::subarea_anchor(&slug))
+                        }),
                         view_stem: view_path,
                         slug,
                         count: n,

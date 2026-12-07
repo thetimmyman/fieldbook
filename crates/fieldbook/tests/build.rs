@@ -2097,26 +2097,11 @@ mod build {
             assert!(index.contains(shown), "index.html must show `{shown}`");
         }
         let cmp = read("a/cmp.html");
-        assert!(cmp.contains(
-            "aria-label=\"1 of 2 supported: 1 supported, 1 unchecked, 0 contradicted, 0 stale, 0 unresolved\""
-        ));
-        assert!(cmp.contains("<span class=\"count\">5</span>"), "cmp pages");
-        assert!(cmp.contains("<tr id=\"cmp-system-review\""));
-        assert!(cmp.contains("Q-001"));
+        assert!(cmp.contains("5 pages in 1 subarea."), "cmp pages");
+        assert!(cmp.contains("<a class=\"plink\" href=\"../p/cmp-system-review.html\""));
         let est = read("a/est.html");
-        assert!(est.contains(
-            "aria-label=\"0 of 3 supported: 0 supported, 3 unchecked, 0 contradicted, 0 stale, 0 unresolved\""
-        ));
-        assert!(est.contains("<span class=\"count\">4</span>"), "est pages");
-        assert!(est.contains("<tr id=\"est-rate-window-brief\""));
-        assert!(
-            est.contains("Not established: none of the 3 claims here has been checked yet."),
-            "no canary change, and no claim of est has been checked"
-        );
-        assert!(
-            !est.contains("Nothing upstream has moved."),
-            "an unchecked area states no result"
-        );
+        assert!(est.contains("4 pages in 1 subarea."), "est pages");
+        assert!(est.contains("<a class=\"plink\" href=\"../p/est-rate-window-brief.html\""));
     }
 
     /// Records whose own handling is public but which name a record the ledger leaves out, so the

@@ -86,18 +86,6 @@ mod charts {
         String::from_utf8(site.files().get(path).unwrap().clone()).unwrap()
     }
 
-    /// The text of the `<section id="id">` of an area page, up to the next workspace section.
-    fn section<'a>(html: &'a str, id: &str) -> &'a str {
-        let m = format!("<section class=\"ws-section\" id=\"{id}\">");
-        let start = html
-            .find(&m)
-            .unwrap_or_else(|| panic!("section {id} must exist"))
-            + m.len();
-        let rest = &html[start..];
-        rest.find("<section class=\"ws-section\"")
-            .map_or(rest, |e| &rest[..e])
-    }
-
     fn dec(out: &fieldbook_calc::Outcome, name: &str) -> Dec {
         match out.outputs.iter().find(|o| o.name == name).unwrap().value {
             Known(d) => d,
@@ -294,22 +282,12 @@ mod charts {
     }
 
     #[test]
-    fn area_overview_holds_the_charts() {
+    fn area_pages_hold_no_chart_and_no_script() {
         let site = built(fixture_tree());
-        let (p_rte, p_est, p_cmp) = (
-            page(&site, "a/rte.html"),
-            page(&site, "a/est.html"),
-            page(&site, "a/cmp.html"),
-        );
-        let rte = section(&p_rte, "overview");
-        assert!(rte.contains("class=\"chart-row\"") && rte.contains("Price build-up"));
-        let est = section(&p_est, "overview");
-        assert!(est.contains("class=\"chart-row\"") && est.contains("Escalation index"));
-        assert!(!section(&p_cmp, "overview").contains("chart-row"));
-
         for (path, bytes) in site.files() {
             if path.starts_with("a/") && path.ends_with(".html") {
                 let html = std::str::from_utf8(bytes).unwrap();
+                assert!(!html.contains("chart-row"), "{path} is a category page");
                 for bad in ["<text", "<script>", " style=\""] {
                     assert!(!html.contains(bad), "{path} has {bad}");
                 }
