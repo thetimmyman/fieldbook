@@ -37,7 +37,7 @@ Contractors are ordinarily required to furnish all property necessary to perform
 
 Synthetic example. The numbers are made up.
 
-A contractor needs a 5 million test cell for a new program. It cannot ask for Government property just because it lacks the funds, since inability or unwillingness to supply resources is not sufficient reason. If it buys the cell, the net book value joins facilities capital and earns an imputed cost of money factor in the pools that carry it. If Government property is already on site and the contractor uses 20 percent of its capacity for commercial work, rental applies to that portion, and the threshold for prior approval of the Head of the Contracting Activity is not reached.
+A contractor needs a 5 million test cell for a new program. It cannot ask for Government property just because it lacks the funds, since inability or unwillingness to supply resources is not sufficient reason. If it buys the cell, the net book value joins facilities capital and earns an imputed cost of money factor in the pools that carry it. If Government property is already on site and the contractor commercial work is expected to be 20 percent of the total use of Government and commercial work, rental applies to that portion, and the 25 percent threshold for prior approval of the Head of the Contracting Activity is not exceeded [@CL-IND-0025].
 
 ## Never confuse
 
@@ -53,4 +53,5 @@ Which capital projects face a decision between buying assets and asking for Gove
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for Government property and facilities capital, assembled from existing claims and linking the detailed pages in this area.

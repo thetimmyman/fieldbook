@@ -45,7 +45,7 @@ A supplier holding a DX order learns that a sub-tier vendor will ship 30 days la
 
 An adjustment or exception request is not a stay: compliance continues unless interim relief is granted in writing [@CL-IND-0203; @CL-IND-0224]. A letter of understanding confirms schedules and does not alter scheduling between rated orders [@CL-IND-0307; @CL-IND-0308]. Assistance is not a way to gain a price or competitive advantage [@CL-IND-0267]. The section heading calls these "instances where assistance will not be provided", while the text of the examples says assistance "may not be provided" [@CL-IND-0278; @CL-IND-0267].
 
-What to check first: whether the contact route follows who placed the order; whether a Form BIS-999 is attached; the 25-day and 45-day clocks; and whether delivery to a party likely to misuse the item has been stopped and reported. How rated orders themselves work is on [Priority-rated orders (DO and DX)](ind-priority-rated-orders.md); rating authority is on [Requests for priority rating authority](ind-dpas-priority-rating-authority-requests.md) and [Requests for a determination that a program is necessary or appropriate to promote the national defense](ind-dpas-approved-program-determination.md); defined terms are on [Defined terms for priority ratings and allocation orders](ind-dpas-definitions.md).
+What to check first: whether the contact route follows who placed the order; whether a Form BIS-999 is attached; the 25-day response clock, which excludes Saturdays, Sundays and Government holidays [@CL-IND-0202], and the separate 45-day appeal deadline from receipt of the written denial [@CL-IND-0205]; and whether delivery to a party likely to misuse the item has been stopped and reported. How rated orders themselves work is on [Priority-rated orders (DO and DX)](ind-priority-rated-orders.md); rating authority is on [Requests for priority rating authority](ind-dpas-priority-rating-authority-requests.md) and [Requests for a determination that a program is necessary or appropriate to promote the national defense](ind-dpas-approved-program-determination.md); defined terms are on [Defined terms for priority ratings and allocation orders](ind-dpas-definitions.md).
 
 ## Company calibration
 
@@ -55,4 +55,5 @@ Which officer owns each open assistance request and how the company records the 
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for DPAS help, relief and enforcement, assembled from existing claims and linking the detailed pages in this area.

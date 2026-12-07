@@ -15,7 +15,7 @@ links = ["ind-multiyear-contracting", "ind-multiyear-cancellation-ceilings", "in
 
 ## Purpose
 
-A multiyear contract buys supplies or services over more than one program year under a single award, which lets a contractor invest in tooling and startup against a longer commitment. A finance director cares because the conditions for award, the cancellation ceiling that limits termination exposure, and the notice to Congress all shape the cash and risk profile of a production ramp.
+A multiyear contract buys supplies or services over more than one program year under a single award, which lets a contractor invest in tooling and startup against a longer commitment. A finance director cares because the conditions for award, the cancellation ceiling that limits the cancellation charge (cancellation is distinct from termination), and the notice to Congress all shape the cash and risk profile of a production ramp.
 
 ## The rule
 
@@ -53,4 +53,5 @@ Which supplier commitments and lead times would have to hold across several prog
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for multiyear contracts, assembled from existing claims and linking the detailed pages in this area.

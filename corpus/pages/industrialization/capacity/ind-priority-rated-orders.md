@@ -51,7 +51,7 @@ A machine shop receives a DO-A1 order with a required delivery date of 1 March, 
 
 DO and DX are not program codes: A1 or N1 is the program identification symbol and carries no priority of its own [@CL-IND-0168]. A DO rating does not beat a DX rating [@CL-IND-0166]. "As soon as possible" is not a delivery date [@CL-IND-0135]. A rated order is not an allocation order: the first is placed with a supplier under the rating rules, the second is issued by Commerce for a defined action and period [@CL-IND-0189; @CL-IND-0190]. Amending a rated order is not always a new order, see the exceptions above [@CL-IND-0170; @CL-IND-0215].
 
-What to check first: whether the order carries a rating, a delivery date, an authorized signature and the certification statement; the acceptance clock (fifteen working days for DO, ten for DX); whether the earliest deliverable date differs from the required date; whether each sub-tier order repeats the rating and its elements; and whether records are kept for at least three years. Defined terms, including industrial resources and production equipment, are on [Defined terms for priority ratings and allocation orders](ind-dpas-definitions.md). Help when delivery goes wrong, relief from a provision and enforcement are on [DPAS: help, relief and enforcement](ind-dpas-help-relief-and-enforcement.md).
+What to check first: whether the order carries a rating, a delivery date, an authorized signature and the certification statement; the acceptance clock (fifteen working days for DO, ten for DX [@CL-IND-0145]); whether the earliest deliverable date differs from the required date; whether each sub-tier order repeats the rating and its elements; and whether records are kept for at least three years [@CL-IND-0208]. Defined terms, including industrial resources and production equipment, are on [Defined terms for priority ratings and allocation orders](ind-dpas-definitions.md). Help when delivery goes wrong, relief from a provision and enforcement are on [DPAS: help, relief and enforcement](ind-dpas-help-relief-and-enforcement.md).
 
 ## Company calibration
 
@@ -61,4 +61,5 @@ Which customer orders carry ratings, and how the order book records the rating a
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Fixed scope and added citations to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for priority-rated orders, assembled from existing claims and linking the detailed pages in this area.
