@@ -5,6 +5,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 ## Unreleased
 
 - Changed: every page uses the wiki frame, a sidebar of the areas and a top bar of search, Ask and theme.
+- Changed: an area page is a category page: a lead, a jump box, the overview articles first, then one group per subarea with eight rows and the rest folded to titles, each group reachable at `#wk-<subarea>`; the workspace sections, the charts and the "Not built yet" disclosure are gone.
 - Fixed: `audit export` publishes files without replacing existing sink files or exposing empty names, reconciles partial pairs without deleting files, advances the default cursor and freshness only for contiguous coverage, checks both the configured sink and selected folder against the data root, rejects malformed stored line boundaries, and leaves both the sink and journal unchanged on empty ranges; `audit verify --export` rejects reversed ranges and non-UTF-8 manifests, checks the final event sequence against the manifest, and emits JSON when the companion segment is missing.
 - Added: the context command, which builds a context pack from the records the `handoff` destination allows.
 - Added: audit export to the policy's audit sink, and audit verify --export.
@@ -14,7 +15,6 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 - Added: a price change bridge sheet in templates/decision-package.xlsx.
 - Added: templates/decision-package.xlsx, a synthetic decision package workbook labelled preview.
 
-- Changed: on an area or view page, the sections whose object has not landed fold into one closed "Not built yet" disclosure after the last built section, and the jump list links it in place of each of them.
 - Changed: an empty Changes to review panel says what was observed (no claims, none checked, some checked, or all checked) in place of "Nothing upstream has moved." over claims nobody has checked.
 - Changed: each of the six briefs prints on one Letter sheet.
 - Changed: the tag checks write `release-identity.toml` (the tag and commit they verified) with the evidence, and `archive-release` and `verify-archive` refuse evidence from another tag or commit. Evidence and archives made before this file existed are refused; repeat the tag run rather than writing an identity by hand.

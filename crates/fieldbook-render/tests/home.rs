@@ -20,18 +20,6 @@ mod home {
     use fieldbook_render::site::{Site, render};
     use fieldbook_render::svg::{CoverageCounts, coverage_bar};
 
-    /// The default workspace in HANDOFF order.
-    const SECTIONS: [&str; 8] = [
-        "overview",
-        "processes",
-        "procedures",
-        "templates",
-        "module",
-        "library-pages",
-        "history",
-        "questions",
-    ];
-
     const NEW_AREA: &str = "\n[[area]]\ncode = \"mna\"\nslug = \"mergers\"\nname = \"M&A\"\nsummary = \"Synthetic empty area for fixture tests\"\nsubareas = [\"deals\"]\n";
 
     fn insert_all(tree: &mut Tree, dir: &Path, rel: &str) {
@@ -102,18 +90,6 @@ mod home {
         &html[start..end]
     }
 
-    /// The text of the `<section id="id">` of an area page, up to the next workspace section (a built
-    /// one or the "Not built yet" disclosure).
-    fn section<'a>(html: &'a str, id: &str) -> &'a str {
-        let marker = format!("<section class=\"ws-section\" id=\"{id}\">");
-        let start = html
-            .find(&marker)
-            .unwrap_or_else(|| panic!("section {id} must exist"));
-        let rest = &html[start + marker.len()..];
-        rest.find("<section class=\"ws-section")
-            .map_or(rest, |end| &rest[..end])
-    }
-
     /// Every `(class, x, width)` segment of a bar, in hundredths of a viewBox unit.
     fn segments(svg: &str) -> Vec<(String, u32, u32)> {
         svg.split("<rect class=\"seg ")
@@ -175,53 +151,15 @@ mod home {
         for area in areas {
             let html = page(&site, &format!("a/{}.html", area.code));
             let main = main_of(&html);
-            assert!(main.contains(&format!("<h1>{}</h1>", area.name.replace('&', "&#38;"))));
-            assert!(main.contains(&area.summary), "{} summary", area.code);
-            let mut last = 0;
-            let mut last_folded = 0;
-            for id in SECTIONS {
-                // Processes, Procedures and Module have not landed, and only est holds a template
-                // page: those sections fold, in table order, and have no jump link.
-                let folded = ["processes", "procedures", "module"].contains(&id)
-                    || (id == "templates" && area.code != "est");
-                if folded {
-                    let at = main
-                        .find(&format!("<p class=\"ws-sub\" id=\"{id}\">"))
-                        .unwrap_or_else(|| panic!("{} must fold section {id}", area.code));
-                    assert!(
-                        at > last_folded,
-                        "{} folded section {id} is out of order",
-                        area.code
-                    );
-                    last_folded = at;
-                    assert!(
-                        !main.contains(&format!("<section class=\"ws-section\" id=\"{id}\">")),
-                        "{} must not place the unbuilt section {id}",
-                        area.code
-                    );
-                    assert!(
-                        !main.contains(&format!("<a href=\"#{id}\">")),
-                        "{} jump list links the unbuilt section {id}",
-                        area.code
-                    );
-                    continue;
-                }
-                let at = main
-                    .find(&format!("<section class=\"ws-section\" id=\"{id}\">"))
-                    .unwrap_or_else(|| panic!("{} lacks section {id}", area.code));
-                assert!(at > last, "{} section {id} is out of order", area.code);
-                last = at;
-                assert!(
-                    main.contains(&format!("<a href=\"#{id}\">")),
-                    "{} jump list lacks {id}",
-                    area.code
-                );
-            }
             assert!(
-                main.find("id=\"not-built\"").unwrap() > last,
-                "{} closes with the disclosure",
+                main.contains(&format!(
+                    "<h1 class=\"wk-h1\">{}</h1>",
+                    area.name.replace('&', "&#38;")
+                )),
+                "{} name",
                 area.code
             );
+            assert!(main.contains(&area.summary), "{} summary", area.code);
         }
     }
 
@@ -294,29 +232,9 @@ mod home {
             (toml.to_owned(), out)
         }));
         let site = render(&view, &BuildInfo::default()).unwrap();
-        let cmp = page(&site, "a/cmp.html");
-        assert!(
-            cmp.contains(
-                "aria-label=\"1 of 5 supported: 1 supported, 1 unchecked, 1 contradicted, 1 stale, 1 unresolved\""
-            ),
-            "five claims must be accounted for"
-        );
-        assert_eq!(
-            segments(section(&cmp, "overview"))
-                .iter()
-                .map(|s| s.0.as_str())
-                .collect::<Vec<_>>(),
-            ["s-ok", "s-un", "s-bad", "s-stale", "s-unres"]
-        );
         let index = page(&site, "index.html");
         assert!(index.contains("1 of 5 supported"), "the tile repeats it");
         assert!(index.contains("0 of 3 supported"), "est is counted alone");
-        // Flags by exception: unchecked claims are not changes; stale and contradicted ones are.
-        let changes = section(&cmp, "overview");
-        assert!(changes.contains("CL-CMP-0091"));
-        assert!(changes.contains("CL-CMP-0092"));
-        assert!(!changes.contains("CL-CMP-0093"));
-        assert!(!changes.contains("CL-CMP-0002"));
     }
 
     #[test]
@@ -336,69 +254,6 @@ mod home {
                 .collect();
             assert_eq!(without_tags, "", "no text inside the SVG");
         }
-    }
-
-    #[test]
-    fn empty_sections_show_their_line() {
-        let site = built(fixture_tree());
-        let html = page(&site, "a/mna.html");
-        let unavailable = [
-            (
-                "processes",
-                "The process list is not available until Release 3.",
-            ),
-            (
-                "procedures",
-                "The procedure list is not available until Release 3.",
-            ),
-            ("templates", "The template list is not available until E1."),
-            (
-                "module",
-                "The module card is not available until Release 3.",
-            ),
-        ];
-        let fold = &html[html
-            .find("<section class=\"ws-section ws-unbuilt\" id=\"not-built\"")
-            .unwrap()..];
-        let fold = &fold[..fold.find("</section>").unwrap()];
-        for (id, line) in unavailable {
-            let at = fold
-                .find(&format!("<p class=\"ws-sub\" id=\"{id}\">"))
-                .unwrap_or_else(|| panic!("{id} must be listed in the disclosure: {fold}"));
-            assert!(
-                fold[at..].contains(&format!("<p class=\"ws-line\">{line}</p>")),
-                "{id} must say {line}: {fold}"
-            );
-            assert!(
-                !html.contains(&format!("<section class=\"ws-section\" id=\"{id}\">")),
-                "{id} has no place in the section sequence"
-            );
-        }
-        assert!(!fold.contains("class=\"unavailable\""), "{fold}");
-        let history = section(&html, "history");
-        assert!(
-            history.contains("Nothing recorded yet. History fills as pages and registers change."),
-            "{history}"
-        );
-        assert!(history.contains("class=\"muted\""), "{history}");
-        assert!(!history.contains("History is not available"), "{history}");
-        let library = section(&html, "library-pages");
-        assert!(library.contains("No pages in M&#38;A yet."), "{library}");
-        assert!(library.contains("sources.html"), "{library}");
-        assert!(library.contains("Learn path"), "{library}");
-        let questions = section(&html, "questions");
-        assert!(
-            questions.contains(
-                "No questions for M&#38;A yet. That means none recorded here, not that none exist."
-            ),
-            "{questions}"
-        );
-        let overview = section(&html, "overview");
-        assert!(overview.contains("Nothing approved or proven here yet."));
-        assert!(overview.contains("No claims here yet."));
-        assert!(!overview.contains("Nothing upstream has moved."));
-        assert!(overview.contains("Continue working is not available until"));
-        assert!(overview.contains("aria-label=\"No claims\""));
     }
 
     #[test]
@@ -481,33 +336,6 @@ mod home {
     }
 
     #[test]
-    fn source_update_stays_with_the_area_that_cites_it() {
-        // No claim in the fixture cites S-0002-v1, so no area page lists it.
-        let site = built(fixture_tree());
-        for path in ["a/cmp.html", "a/est.html", "a/mna.html"] {
-            let html = page(&site, path);
-            assert_eq!(source_updates(main_of(&html)), Vec::<&str>::new(), "{path}");
-        }
-        // One est claim citing the older version brings it to est, and only to est.
-        let site = built(tree_with(|toml, claims| {
-            let cited = claims.replace(
-                "S-0002,2,text_section,sec. 4",
-                "S-0002,1,text_section,sec. 4",
-            );
-            assert_ne!(cited, claims, "the est claim must be edited");
-            (format!("{toml}{NEW_AREA}"), cited)
-        }));
-        let est = page(&site, "a/est.html");
-        let rows = source_updates(main_of(&est));
-        assert_eq!(rows.len(), 1, "{rows:?}");
-        assert!(rows[0].contains("S-0002-v1"), "{}", rows[0]);
-        for path in ["a/cmp.html", "a/mna.html"] {
-            let html = page(&site, path);
-            assert_eq!(source_updates(main_of(&html)), Vec::<&str>::new(), "{path}");
-        }
-    }
-
-    #[test]
     fn held_source_versions_make_no_source_update() {
         // A held older version is not listed, and a held newer version supersedes nothing.
         for marker in ["S-0002,1,", "S-0002,2,"] {
@@ -536,7 +364,8 @@ mod home {
     #[test]
     fn three_up_sections_are_named_by_their_headings() {
         let site = built(fixture_tree());
-        for (path, heading) in [("index.html", "h2"), ("a/cmp.html", "h3")] {
+        {
+            let (path, heading) = ("index.html", "h2");
             let html = page(&site, path);
             for (id, title) in [
                 ("tu-continue-working", "Continue working"),
@@ -578,10 +407,6 @@ mod home {
         assert!(
             !main_of(&page(&site, "index.html")).contains("Q-001"),
             "a withdrawn question is no longer asked on the home page"
-        );
-        assert!(
-            !section(&page(&site, "a/cmp.html"), "questions").contains("Q-001"),
-            "a withdrawn question is no longer asked on its area page"
         );
     }
 
@@ -635,12 +460,12 @@ mod home {
         );
         let site = built(tree);
         let html = page(&site, "a/cmp.html");
-        let library = section(&html, "library-pages");
+        let main = main_of(&html);
         assert!(
-            library.contains("a synthetic billing withhold.</span>"),
-            "{library}"
+            main.contains("a synthetic billing withhold.</span>"),
+            "{main}"
         );
-        assert!(!library.contains("[@"), "{library}");
+        assert!(!main.contains("[@"), "{main}");
     }
 
     #[test]
@@ -721,33 +546,6 @@ mod home {
             format!("<p class=\"muted\">{text}</p>")
         }
 
-        /// The M&A area (empty in `fixture_tree`) holding `supported` checked and `unchecked`
-        /// unchecked claims, built.
-        fn mna_with(supported: usize, unchecked: usize) -> String {
-            let site = built(tree_with(|toml, claims| {
-                let row = claims
-                    .lines()
-                    .find(|l| l.starts_with("CL-CMP-0002,"))
-                    .unwrap();
-                let mut out = claims.to_owned();
-                for n in 0..supported + unchecked {
-                    let state = if n < supported {
-                        "primary_source_supported"
-                    } else {
-                        "unchecked"
-                    };
-                    let copy = row
-                        .replace("CL-CMP-0002", &format!("CL-MNA-{:04}", n + 1))
-                        .replacen(",cmp,", ",mna,", 1)
-                        .replace(",unchecked,", &format!(",{state},"));
-                    out.push_str(&copy);
-                    out.push('\n');
-                }
-                (format!("{toml}{NEW_AREA}"), out)
-            }));
-            page(&site, "a/mna.html")
-        }
-
         /// Today with no change to list (no open conflict, no superseded source in use), whose
         /// claims register is `claims_edit` of the fixture's.
         fn quiet_today(claims_edit: impl Fn(&str) -> String) -> String {
@@ -766,117 +564,6 @@ mod home {
             tree.insert_bytes("corpus/registers/conflicts.csv", format!("{header}\n"));
             let site = built(quarantined(tree, "S-0002,1,"));
             page(&site, "index.html")
-        }
-
-        #[test]
-        fn an_area_without_claims_says_there_are_none() {
-            let html = mna_with(0, 0);
-            let panel = changes_panel(&html);
-            assert!(panel.contains(&line("No claims here yet.")), "{panel}");
-            assert!(panel.contains(NONE_RECORDED), "{panel}");
-            assert!(!panel.contains("Nothing upstream has moved."), "{panel}");
-        }
-
-        #[test]
-        fn an_area_with_no_checked_claim_is_not_established() {
-            for (unchecked, expected) in [
-                (
-                    1,
-                    "Not established: the claim here has not been checked yet.",
-                ),
-                (
-                    3,
-                    "Not established: none of the 3 claims here has been checked yet.",
-                ),
-            ] {
-                let html = mna_with(0, unchecked);
-                let panel = changes_panel(&html);
-                assert!(panel.contains(&line(expected)), "{unchecked}: {panel}");
-                assert!(panel.contains(NONE_RECORDED), "{panel}");
-                assert!(!panel.contains("Nothing upstream has moved."), "{panel}");
-            }
-        }
-
-        #[test]
-        fn a_fixture_area_with_only_unchecked_claims_is_not_established() {
-            // est holds three claims, none checked, and nothing upstream of it has moved.
-            let html = page(&built(fixture_tree()), "a/est.html");
-            let panel = changes_panel(&html);
-            assert!(
-                panel.contains(&line(
-                    "Not established: none of the 3 claims here has been checked yet."
-                )),
-                "{panel}"
-            );
-        }
-
-        #[test]
-        fn an_area_with_some_checked_claims_gives_both_counts() {
-            for (supported, unchecked, expected) in [
-                (
-                    2,
-                    3,
-                    "None of the 2 checked claims here has moved; 3 are unchecked.",
-                ),
-                (
-                    1,
-                    3,
-                    "The one checked claim here has not moved; 3 are unchecked.",
-                ),
-                (
-                    2,
-                    1,
-                    "None of the 2 checked claims here has moved; 1 is unchecked.",
-                ),
-                (
-                    1,
-                    1,
-                    "The one checked claim here has not moved; 1 is unchecked.",
-                ),
-            ] {
-                let html = mna_with(supported, unchecked);
-                let panel = changes_panel(&html);
-                assert!(
-                    panel.contains(&line(expected)),
-                    "{supported} checked, {unchecked} unchecked: {panel}"
-                );
-                assert!(panel.contains(NONE_RECORDED), "{panel}");
-                assert!(!panel.contains("Nothing upstream has moved."), "{panel}");
-            }
-        }
-
-        #[test]
-        fn an_area_with_every_claim_checked_keeps_the_nothing_moved_line() {
-            for supported in [1, 2] {
-                let html = mna_with(supported, 0);
-                let panel = changes_panel(&html);
-                assert!(
-                    panel.contains(&line("Nothing upstream has moved.")),
-                    "{supported}: {panel}"
-                );
-                assert!(panel.contains(NONE_RECORDED), "{panel}");
-                assert!(!panel.contains("Not established"), "{panel}");
-            }
-        }
-
-        #[test]
-        fn counts_use_the_thousands_separator_of_the_build_banner() {
-            let html = mna_with(0, 1_200);
-            assert!(
-                changes_panel(&html).contains(&line(
-                    "Not established: none of the 1,200 claims here has been checked yet."
-                )),
-                "{}",
-                changes_panel(&html)
-            );
-            let html = mna_with(1, 1_200);
-            assert!(
-                changes_panel(&html).contains(&line(
-                    "The one checked claim here has not moved; 1,200 are unchecked."
-                )),
-                "{}",
-                changes_panel(&html)
-            );
         }
 
         #[test]
@@ -920,7 +607,8 @@ mod home {
         #[test]
         fn a_filled_panel_is_unchanged() {
             let site = built(fixture_tree());
-            for (path, item) in [("index.html", "XC-01"), ("a/cmp.html", "XC-01")] {
+            {
+                let (path, item) = ("index.html", "XC-01");
                 let html = page(&site, path);
                 let panel = changes_panel(&html);
                 assert!(panel.contains(item), "{path}: {panel}");
