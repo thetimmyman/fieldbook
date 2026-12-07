@@ -441,6 +441,39 @@ mod about {
         assert!(main.contains("No record is certified by this page"));
     }
 
+    /// A thousand claims print as `1,001`, the way the build banner prints a count.
+    #[test]
+    fn about_counts_carry_thousands_separators() {
+        let tree = tree_with_register("claims", |csv| {
+            let row = csv
+                .lines()
+                .find(|line| line.starts_with("CL-CMP-0002,"))
+                .unwrap()
+                .to_owned();
+            let mut out = csv.to_owned();
+            for n in 0..1000 {
+                out.push_str(&row.replace("CL-CMP-0002", &format!("CL-CMP-{:04}", 1000 + n)));
+                out.push('\n');
+            }
+            out
+        });
+        let site = built(tree, &BuildInfo::default());
+        let html = text(&site, about::OUTPUT_PATH);
+        let main = about_main(&html);
+        assert!(
+            main.contains("<dd>1,00"),
+            "a four-digit count has a comma:\n{main}"
+        );
+        assert!(
+            main.contains("<dt>Claims</dt><dd>1,00"),
+            "the contents row too:\n{main}"
+        );
+        assert!(
+            !main.contains("<dd>1000") && !main.contains(">100"),
+            "{main}"
+        );
+    }
+
     #[test]
     fn about_counts_the_contents_and_has_no_warning_chrome() {
         let site = built(fixture_tree(), &BuildInfo::default());

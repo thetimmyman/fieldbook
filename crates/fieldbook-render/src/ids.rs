@@ -25,7 +25,7 @@ use crate::links::{
     href_if_planned, render_claim_chip, render_conflict_chip, render_page_chip,
     render_question_chip, render_source_id_chip, render_term_chip, render_version_chip,
 };
-use crate::meta::RenderContext;
+use crate::meta::{RenderContext, format_comma_separated};
 use crate::nav::{Navigation, SectionId};
 use crate::register;
 use crate::site::PlannedPaths;
@@ -165,7 +165,7 @@ fn count_chip_label(count: usize) -> String {
     if count == 1 {
         "1 ID".to_owned()
     } else {
-        format!("{count} IDs")
+        format!("{} IDs", format_comma_separated(count))
     }
 }
 
@@ -436,7 +436,7 @@ fn build_ids_index_view(
         let count_label = if group.items.is_empty() {
             "None recorded".to_owned()
         } else {
-            group.items.len().to_string()
+            format_comma_separated(group.items.len())
         };
 
         if group.slug == "claims" {
@@ -451,7 +451,10 @@ fn build_ids_index_view(
                     } else {
                         format!(
                             "{}, part {} of {}, {} claims",
-                            p.area_name, p.ordinal, p.of, p.count
+                            p.area_name,
+                            p.ordinal,
+                            p.of,
+                            format_comma_separated(p.count)
                         )
                     };
                     IdsIndexClaimPartView {

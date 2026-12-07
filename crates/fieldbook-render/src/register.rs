@@ -24,7 +24,7 @@ use crate::links::{
     escape_html, href_if_planned, render_area_chip, render_claim_chip, render_conflict_chip,
     render_question_chip, render_source_id_chip, render_term_chip, render_version_chip,
 };
-use crate::meta::RenderContext;
+use crate::meta::{RenderContext, format_comma_separated};
 use crate::nav::{Navigation, SectionId};
 use crate::site::PlannedPaths;
 use crate::status_chip::{
@@ -1238,12 +1238,12 @@ pub fn build_register_view(
         let total_claims = view.claims().len();
         match total_claims {
             1 => "1 row".to_owned(),
-            n => format!("{n} rows"),
+            n => format!("{} rows", format_comma_separated(n)),
         }
     } else {
         match rows.len() {
             1 => "1 row".to_owned(),
-            n => format!("{n} rows"),
+            n => format!("{} rows", format_comma_separated(n)),
         }
     };
 
@@ -1290,7 +1290,7 @@ fn build_claims_index(view: &LabelledView, planned: &PlannedPaths) -> ClaimsInde
             label: format!("{} to {}", part.first_id, part.last_id),
             count_label: match part.count {
                 1 => "1 claim".to_owned(),
-                n => format!("{n} claims"),
+                n => format!("{} claims", format_comma_separated(n)),
             },
         };
         let entry = area_map
@@ -1307,7 +1307,7 @@ fn build_claims_index(view: &LabelledView, planned: &PlannedPaths) -> ClaimsInde
             code,
             count_label: match count {
                 1 => "1 claim".to_owned(),
-                n => format!("{n} claims"),
+                n => format!("{} claims", format_comma_separated(n)),
             },
             parts,
         })
@@ -1443,7 +1443,7 @@ pub fn build_claims_part_view(
 
     let row_count_label = match rows.len() {
         1 => "1 row".to_owned(),
-        n => format!("{n} rows"),
+        n => format!("{} rows", format_comma_separated(n)),
     };
 
     let title = format!(

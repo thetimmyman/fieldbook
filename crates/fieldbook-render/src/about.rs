@@ -11,7 +11,7 @@ use fieldbook_core::strings;
 
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::links::{escape_html, href_if_planned};
-use crate::meta::{BuildProfile, RenderContext};
+use crate::meta::{BuildProfile, RenderContext, format_comma_separated};
 use crate::nav::Navigation;
 use crate::register;
 use crate::site::PlannedPaths;
@@ -125,7 +125,7 @@ pub fn render_main(
     let counts = edition.counts;
     let fact = |label: &str, n: usize| Fact {
         label: label.to_owned(),
-        value: n.to_string(),
+        value: format_comma_separated(n),
     };
     let contents = vec![
         fact("Pages", counts.pages),
@@ -157,8 +157,12 @@ pub fn render_main(
             .count();
         let (_, word, _) = verification_chip_spec(verification);
         let value_html = match &register_href {
-            Some(href) => format!("<a href=\"{}\">{n}</a>", escape_html(href)),
-            None => n.to_string(),
+            Some(href) => format!(
+                "<a href=\"{}\">{}</a>",
+                escape_html(href),
+                format_comma_separated(n)
+            ),
+            None => format_comma_separated(n),
         };
         StatusRow {
             label: word.to_owned(),

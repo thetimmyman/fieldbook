@@ -22,7 +22,7 @@ use fieldbook_core::strings;
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::inline::first_sentence_of_purpose;
 use crate::links::{escape_html, render_page_link};
-use crate::meta::RenderContext;
+use crate::meta::{RenderContext, format_comma_separated};
 use crate::nav::{Navigation, subarea_label};
 use crate::site::PlannedPaths;
 
@@ -209,7 +209,11 @@ fn groups_of(
 }
 
 fn plural(n: usize, one: &str, many: &str) -> String {
-    format!("{n} {}", if n == 1 { one } else { many })
+    format!(
+        "{} {}",
+        format_comma_separated(n),
+        if n == 1 { one } else { many }
+    )
 }
 
 /// The lead: what the scope covers, then how many pages it holds and where to start. A scope with
