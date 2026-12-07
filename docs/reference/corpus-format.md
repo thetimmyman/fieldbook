@@ -1568,7 +1568,7 @@ One HTML file per page. A `#` is used only for anchors and for `search.html#q=`.
 |---|---|---|
 | `index.html` | Home: day-one list, briefs, areas, search, edition and as-of | Day 1 |
 | `a/<area>.html` | Area by subarea and stage. A section without data shows its empty-state line | Day 1; views at Day 30 |
-| `p/<page-id>.html` | Page in the frozen part order, with Sources built from the citations. The page context pack in `<details><pre>` is a Could item (card `page-context-packs`) | Day 1 |
+| `p/<page-id>.html` | Page in the frozen part order, with Sources built from the citations. A reader's page carries no raw context pack; Copy context pack is a page action | Day 1 |
 | `s/<version-id>.html` | Source version: row, hash, the original at its locator, section anchors, citing claims, extraction status | Day 1 |
 | `claims.html`, `claims/<AREA>-<part>.html` | The claims index, one entry per area part with its id range and count; and one register page per area part of 500 claim numbers, with an anchor per row | Day 1 |
 | `sources.html`, `questions.html`, `conflicts.html`, `glossary.html` | Registers, from one generic template, with an anchor per row | Day 1 |

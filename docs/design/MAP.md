@@ -19,7 +19,7 @@ The Day 30 cards are `handoff-context`, `handoff-cite-check`, `handoff-new-note`
 | ProgramsTable (PGM overview) | MKT pages in subarea `programs`, listed in `a/pgm.html` | §5 | `views-and-day-n` |
 | `#wiki/page`, `#page-<id>`: PageHeader, MetaRow, AtAGlance, PageContents, PageLink, CitationMarker, RefChip, ClaimMark, PreciseBlock, ConflictBox, RelatedList, SourcesBlock, ChangeNote, Popover | `p/<page-id>.html`: the article of revision 29 change 4; Sources rendered as References | §2 Page template, §5 Inline token kinds, §7, revision 29 changes 4 and 8 | `wiki-article`; `wiki-page-type-names`; `build-page` and `check-citations` (the lexing and resolution stay) |
 | CalcTable (worked example) | A part of `p/<page-id>.html` | §5 | `calc-cases` computes the values; `build-charts` renders them |
-| Page context pack (`<details><pre>`) | A part of `p/<page-id>.html` (a Could) | §9 Context pack | `page-context-packs` |
+| Page context pack | Not on the reader page (revision 29 integration: the `<details><pre>` dump showed record ids outside References); Copy context pack is a page action | §9 Context pack | `assistant-page` |
 | `#brief-<id>`: BriefSheet | `p/<page-id>.html`, page type `brief` | §5 | `build-page-types`; the print contract is `day-one-binder-and-registers-xlsx` |
 | `#plan`: the 90-day plan, PlanTimeline | The 30/60/90 checklist, `p/<page-id>.html`, page type `checklist`; `templates/90-day-plan.xlsx` | §2 Routes, §5 | `build-page-types` for the page and timeline; `views-and-day-n-2` for the today line (revision 24 change 4); `e1-workbook-templates` for the workbook |
 | `#learn`: StageTrack | Curriculum stage pages, `p/<page-id>.html` | §2 Routes | `build-page-types` (no reading progress) |

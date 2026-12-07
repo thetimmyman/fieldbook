@@ -11,10 +11,9 @@ use std::collections::BTreeSet;
 
 use askama::Template;
 use fieldbook_core::CivilDate;
-use fieldbook_core::assist::PackSource;
 use fieldbook_core::check::PageEntry;
 use fieldbook_core::cite::KeyKind;
-use fieldbook_core::egress::{Dest, LabelledView};
+use fieldbook_core::egress::LabelledView;
 use fieldbook_core::ids::{ClaimId, ConflictId};
 use fieldbook_core::review::{newest_change_note_date, page_review_by};
 use fieldbook_core::schema::{
@@ -474,9 +473,6 @@ pub(crate) fn render_change_note(body: &str, page: &PageEntry) -> String {
     .unwrap_or_else(|e| unreachable!("parts/change_note.html is infallible: {e}"))
 }
 
-/// Default character budget for context packs when unspecified in corpus settings (`HG-02`).
-const DEFAULT_PACK_BUDGET_CHARS: usize = 12_000;
-
 /// One row of the `At a glance` box.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GlanceRow {
@@ -523,7 +519,6 @@ pub struct ArticleView {
     /// The `What links here` section, or an empty string.
     pub linked_from_html: String,
     /// Serialized context pack plain text for the page.
-    pub context_pack: String,
     /// Frozen empty-part text (`strings::empty_part()`).
     pub empty_part_text: &'static str,
 }
@@ -542,9 +537,8 @@ pub fn render_main_in(
     store: &StoreContext,
     planned: &PlannedPaths,
 ) -> String {
-    let packs = PackSource::new(view);
     let links = crate::related::LinkIndex::new(view);
-    render_main_with_packs(page, view, store, planned, &packs, &links)
+    render_main_with_links(page, view, store, planned, &links)
 }
 
 /// The `Area`, `Subarea`, `Type`, `As of`, source count and `Claims` rows of `At a glance`; a count
@@ -613,14 +607,13 @@ fn area_name(view: &LabelledView, code: &str) -> String {
         .map_or_else(|| code.to_ascii_uppercase(), |a| a.name.clone())
 }
 
-/// Render the inner `<main>` content (`templates/page.html`) for `page` in the given store context, reusing pre-built context packs.
+/// Render the inner `<main>` content (`templates/page.html`) for `page` in the given store context, reusing the pre-built link index.
 #[must_use]
-pub fn render_main_with_packs(
+pub fn render_main_with_links(
     page: &PageEntry,
     view: &LabelledView,
     store: &StoreContext,
     planned: &PlannedPaths,
-    packs: &PackSource<'_>,
     links: &crate::related::LinkIndex,
 ) -> String {
     let from_path = format!("p/{}.html", page.id);
@@ -756,12 +749,6 @@ pub fn render_main_with_packs(
         .iter()
         .chain([&the_rule, &how_it_works, &worked_example, &never_confuse])
         .any(|part| part.body_html.contains("class=\"precise\""));
-    let budget = view
-        .corpus()
-        .and_then(|c| usize::try_from(c.assistant.pack_budget_chars).ok())
-        .unwrap_or(DEFAULT_PACK_BUDGET_CHARS);
-    let context_pack = packs.page_pack(&Dest::Edition, &page.id, budget).to_text();
-
     let article = ArticleView {
         title: page.meta.title.clone(),
         page_id: page.id.to_string(),
@@ -789,7 +776,6 @@ pub fn render_main_with_packs(
         history_anchor: change_note_part.anchor,
         related_html: lists.related_html,
         linked_from_html: lists.linked_from_html,
-        context_pack,
         empty_part_text: strings::empty_part(),
     };
     let common = crate::types::TypedPageCommon {
@@ -819,20 +805,18 @@ pub fn render_page(
     nav: &Navigation,
     planned: &PlannedPaths,
 ) -> String {
-    let packs = PackSource::new(view);
     let links = crate::related::LinkIndex::new(view);
-    render_page_with_packs(page, view, ctx, nav, planned, &packs, &links)
+    render_page_with_links(page, view, ctx, nav, planned, &links)
 }
 
-/// Render a complete `p/<page-id>.html` document wrapped in the global site frame, reusing pre-built context packs.
+/// Render a complete `p/<page-id>.html` document wrapped in the global site frame, reusing the pre-built link index.
 #[must_use]
-pub fn render_page_with_packs(
+pub fn render_page_with_links(
     page: &PageEntry,
     view: &LabelledView,
     ctx: &RenderContext,
     nav: &Navigation,
     planned: &PlannedPaths,
-    packs: &PackSource<'_>,
     links: &crate::related::LinkIndex,
 ) -> String {
     let page_path = format!("p/{}.html", page.id);
@@ -840,7 +824,7 @@ pub fn render_page_with_packs(
         RenderContext::Public(_) => StoreContext::Public,
     };
     let edition = ctx.edition_info();
-    let main_html = render_main_with_packs(page, view, &store, planned, packs, links);
+    let main_html = render_main_with_links(page, view, &store, planned, links);
     let area_code = page.meta.area.as_str();
     let area_page = format!("a/{}.html", area_code.to_ascii_lowercase());
     let crumbs = [

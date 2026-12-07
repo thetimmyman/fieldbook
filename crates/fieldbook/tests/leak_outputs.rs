@@ -1008,20 +1008,9 @@ fn run_edition_surface() {
     check_delivered_map_is_public_and_bound();
 }
 
-/// The text of the `<pre>` of the context pack of an edition page, unescaped for the characters
-/// the pack surface asserts on.
-fn pack_pre(html: &str) -> &str {
-    let start = html
-        .find("<details class=\"context-pack\"><summary>context pack</summary><pre>")
-        .unwrap_or_else(|| panic!("a page without a context pack"));
-    let rest = &html[start..];
-    let from = rest.find("<pre>").unwrap_or_else(|| panic!("<pre>")) + "<pre>".len();
-    let to = rest.find("</pre>").unwrap_or_else(|| panic!("</pre>"));
-    &rest[from..to]
-}
-
-/// The page packs of the edition: the real handler builds them for every page from the permitted
-/// view only, the plan binds their bytes, and the final sink refuses a pack that changed.
+/// The edition's reader pages: the real handler builds them from the permitted view only (a page
+/// carries no raw context pack), the plan binds their bytes, and the final sink refuses a page
+/// that changed.
 fn run_page_packs_surface() {
     const FORBIDDEN_MARKER: &str = "Forbidden pack marker text";
     const FORBIDDEN_TITLE: &str = "Forbidden pack canary page";
@@ -1080,16 +1069,19 @@ fn run_page_packs_surface() {
     .unwrap_or_else(|e| panic!("plan_edition failed: {e:?}"))
     .unwrap_or_else(|d| panic!("plan_edition denied: {d:?}"));
 
-    // Every page carries a pack: the forbidden text is in none, the permitted quote is in the
-    // pack of the page that cites it, and each ends with the fixed line and no count.
-    let mut packs = 0usize;
+    // No page carries a raw context pack, the forbidden text is in none, and the permitted quote
+    // is in the page that cites it.
+    let mut pages = 0usize;
     for (rel, bytes) in plan.site.files() {
         if !(rel.starts_with("p/") && rel.ends_with(".html")) {
             continue;
         }
         let html = String::from_utf8_lossy(bytes);
-        let pre = pack_pre(&html);
-        packs += 1;
+        pages += 1;
+        assert!(
+            !html.contains("context-pack"),
+            "{rel} carries a context pack"
+        );
         for forbidden in [
             FORBIDDEN_MARKER,
             FORBIDDEN_TITLE,
@@ -1097,19 +1089,12 @@ fn run_page_packs_surface() {
             "np-0007",
         ] {
             assert!(
-                !pre.contains(forbidden),
-                "forbidden `{forbidden}` reached the pack of {rel}"
+                !html.contains(forbidden),
+                "forbidden `{forbidden}` reached {rel}"
             );
         }
-        let last = pre.trim_end().lines().last().unwrap_or_default();
-        assert_eq!(
-            last, "Some records were omitted.",
-            "the pack of {rel} ends with the fixed line"
-        );
-        assert!(!last.chars().any(|c| c.is_ascii_digit()));
-        assert!(pre.contains("\nLabels: public\n"), "{rel}");
     }
-    assert_eq!(packs, view.pages().len(), "one pack on every page");
+    assert_eq!(pages, view.pages().len(), "one page for every page");
     let concept = String::from_utf8_lossy(
         plan.site
             .files()
@@ -1118,8 +1103,8 @@ fn run_page_packs_surface() {
     )
     .into_owned();
     assert!(
-        pack_pre(&concept).contains(&PERMITTED_QUOTE.replace('"', "&#34;")),
-        "the permitted claim quote must reach the pack of the page that cites it"
+        concept.contains(PERMITTED_QUOTE),
+        "the permitted claim quote must reach the page that cites it"
     );
 
     let mut journal =
@@ -1128,7 +1113,7 @@ fn run_page_packs_surface() {
         .begin_export("build", &plan.write_set, &plan.allowed, &plan.out_dir)
         .unwrap_or_else(|e| panic!("{e}"));
 
-    // Negative plants at the final sink: a canary planted into a pack after approval is refused,
+    // Negative plants at the final sink: a canary planted into a page after approval is refused,
     // and so is a changed target.
     let orig_site = plan.site.clone();
     for rec in &fixture.record {
@@ -1136,10 +1121,8 @@ fn run_page_packs_surface() {
             let mut mutated = Site::new();
             for (rel, bytes) in orig_site.files() {
                 if rel == "p/cmp-system-review.html" {
-                    let html = String::from_utf8_lossy(bytes).replace(
-                        "</pre></details>",
-                        &format!("{}</pre></details>", rec.canary),
-                    );
+                    let html = String::from_utf8_lossy(bytes)
+                        .replace("</article>", &format!("{}</article>", rec.canary));
                     mutated.insert(rel, html.into_bytes());
                 } else {
                     mutated.insert(rel, bytes.clone());
@@ -1149,7 +1132,7 @@ fn run_page_packs_surface() {
             let res = write_edition_outputs(&plan, &audited);
             assert!(
                 matches!(res, Err(Error::OutOfScope(_))),
-                "a canary for `{}` planted in a pack must be refused at write_edition_outputs",
+                "a canary for `{}` planted in a page must be refused at write_edition_outputs",
                 rec.label
             );
         }
