@@ -473,12 +473,8 @@ fn build_home_and_areas_counts_use_the_permitted_view(edition: &Path) {
     ] {
         assert!(index.contains(shown), "index.html must show `{shown}`");
     }
-    assert!(read("a/cmp.html").contains(
-        "aria-label=\"1 of 2 supported: 1 supported, 1 unchecked, 0 contradicted, 0 stale, 0 unresolved\""
-    ));
-    assert!(read("a/est.html").contains(
-        "aria-label=\"0 of 3 supported: 0 supported, 3 unchecked, 0 contradicted, 0 stale, 0 unresolved\""
-    ));
+    assert!(read("a/cmp.html").contains("5 pages in 1 subarea."));
+    assert!(read("a/est.html").contains("4 pages in 1 subarea."));
 }
 
 /// The delivered About page and manifest count only the permitted view. `run_edition_surface`

@@ -15,7 +15,7 @@ An area page is a category page: a lead that says what the area covers and how m
 
 ## Scope
 
-- Files: `crates/fieldbook-render/templates/area.html`, `crates/fieldbook-render/src/area.rs`, `crates/fieldbook-render/src/nav.rs`, `crates/fieldbook-render/tests/area.rs`, `crates/fieldbook-render/tests/home.rs`, `crates/fieldbook-render/tests/views.rs`, `crates/fieldbook-render/tests/charts.rs`, `CHANGELOG.md`.
+- Files: `crates/fieldbook-render/templates/area.html`, `crates/fieldbook-render/src/area.rs`, `crates/fieldbook-render/src/nav.rs`, `crates/fieldbook-render/tests/area.rs`, `crates/fieldbook-render/tests/home.rs`, `crates/fieldbook-render/tests/views.rs`, `crates/fieldbook-render/tests/charts.rs`, `crates/fieldbook/tests/build.rs`, `crates/fieldbook/tests/leak_outputs.rs`, `CHANGELOG.md`.
 - Registration lines: the tests that asserted the old workspace sections, the charts, the three-up row or the disclosure on an area or view page are rewritten or removed.
 - Docs to update: `CHANGELOG.md` (the area-page line).
 
