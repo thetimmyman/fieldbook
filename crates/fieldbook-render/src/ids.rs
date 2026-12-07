@@ -25,8 +25,8 @@ use crate::links::{
     href_if_planned, render_claim_chip, render_conflict_chip, render_page_chip,
     render_question_chip, render_source_id_chip, render_term_chip, render_version_chip,
 };
-use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId};
+use crate::meta::{RenderContext, format_comma_separated};
+use crate::nav::Navigation;
 use crate::register;
 use crate::site::PlannedPaths;
 
@@ -165,7 +165,7 @@ fn count_chip_label(count: usize) -> String {
     if count == 1 {
         "1 ID".to_owned()
     } else {
-        format!("{count} IDs")
+        format!("{} IDs", format_comma_separated(count))
     }
 }
 
@@ -436,7 +436,7 @@ fn build_ids_index_view(
         let count_label = if group.items.is_empty() {
             "None recorded".to_owned()
         } else {
-            group.items.len().to_string()
+            format_comma_separated(group.items.len())
         };
 
         if group.slug == "claims" {
@@ -451,7 +451,10 @@ fn build_ids_index_view(
                     } else {
                         format!(
                             "{}, part {} of {}, {} claims",
-                            p.area_name, p.ordinal, p.of, p.count
+                            p.area_name,
+                            p.ordinal,
+                            p.of,
+                            format_comma_separated(p.count)
                         )
                     };
                     IdsIndexClaimPartView {
@@ -524,10 +527,7 @@ fn render_page_from_ids_view(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let lib_crumb = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let lib_crumb = Crumb::linked("Home", "index.html", planned);
     let crumbs = [lib_crumb, Crumb::current(PAGE_TITLE)];
     render_frame_page(&FrameInput {
         output_path: OUTPUT_PATH,
@@ -596,10 +596,7 @@ pub fn render_list_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let lib_crumb = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let lib_crumb = Crumb::linked("Home", "index.html", planned);
     let all_ids_crumb = Crumb::linked(PAGE_TITLE, OUTPUT_PATH, planned);
     let current_crumb = Crumb::current(&page.crumb);
     let crumbs = [lib_crumb, all_ids_crumb, current_crumb];

@@ -388,10 +388,7 @@ mod changes_tests {
             "{html}"
         );
         assert!(!html.contains("style=\""), "{html}");
-        assert!(
-            html.contains(">Today</a>"),
-            "Today crumb must link:\n{html}"
-        );
+        assert!(html.contains(">Home</a>"), "Home crumb must link:\n{html}");
         assert!(
             html.contains("aria-current=\"page\">Changes</span>"),
             "Changes crumb must be current:\n{html}"

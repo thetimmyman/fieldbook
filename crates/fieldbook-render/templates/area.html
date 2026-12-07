@@ -1,132 +1,34 @@
-<div class="area-view page-w" data-area="{{ code }}">
-  <header class="ws-head">
-    <div class="eyebrow">{{ eyebrow }}</div>
-    <h1>{{ name }}</h1>
-    {% if let Some(summary) = &summary %}<p>{{ summary }}</p>{% endif %}
-    {% if let Some(note) = &note %}<p class="view-note">{{ note }}</p>{% endif %}
-  </header>
-
-  <nav class="tabs" aria-label="On this page">
-    {% for s in &sections %}
-    <a href="#{{ s.id }}">{{ s.label }}{% if let Some(n) = s.count %} <span class="count">{{ n }}</span>{% endif %}</a>
-    {% endfor %}
-    {% if !unbuilt.is_empty() %}
-    <a href="#not-built">Not built yet <span class="count">{{ unbuilt.len() }}</span></a>
-    {% endif %}
+<div class="wk-area" data-area="{{ code }}">
+  <h1 class="wk-h1">{{ name }}</h1>
+  {% if !lead.is_empty() %}<p class="wk-lead">{{ lead }}</p>{% endif %}
+  {% if !jumps.is_empty() %}
+  <nav class="wk-jump" aria-label="In this area">
+    <ul>
+      {% for j in &jumps %}
+      <li><a href="#{{ j.id }}">{{ j.label }}</a> <span class="wk-meta">{{ j.count }}</span></li>
+      {% endfor %}
+    </ul>
   </nav>
-  {% for s in &sections %}
+  {% endif %}
+  {% for g in &groups %}
 
-  <section class="ws-section" id="{{ s.id }}">
-    <h2>{{ s.label }}</h2>
-    {% match s.body %}
-    {% when Body::Overview %}
-    {{ three_up_html|safe }}
-    {{ charts_html|safe }}
-    <section class="panel cover-panel">
-      <div class="panel-head">
-        <h3 class="panel-title">Claim coverage</h3>
-        <span class="panel-sub">{{ coverage }}</span>
-      </div>
-      {{ bar_html|safe }}
-      {% if !legend_html.is_empty() %}<div class="cover-legend">{{ legend_html|safe }}</div>{% endif %}
-    </section>
-    {% when Body::Html with (html) %}
-    {{ html|safe }}
-    {% when Body::Templates %}
-    <ul class="tu-list panel">
-      {% for t in &templates %}
-      <li class="tu-item">{{ t.link_html|safe }}<span class="meta">{{ t.why }}</span></li>
+  <section class="wk-cat" id="{{ g.id }}">
+    <h2>{{ g.label }} <span class="wk-meta">{{ g.count_text }}</span></h2>
+    <ul class="wk-list">
+      {% for r in &g.rows %}
+      <li>{{ r.link_html|safe }}<span class="wk-tag">{{ r.kind }}</span>{% if !r.why.is_empty() %}<span>{{ r.why }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
-    {% when Body::Profiles %}
-    {% if profiles.is_empty() %}
-    <p>No profiles for {{ name }} yet. That means none recorded here, not that none exist.</p>
-    {% else %}
-    <ul class="tu-list panel">
-      {% for p in &profiles %}
-      <li class="tu-item">{{ p.link_html|safe }}<span class="meta">{{ p.why }}</span></li>
-      {% endfor %}
-    </ul>
+    {% if !g.rest.is_empty() %}
+    <details class="wk-more">
+      <summary>{{ g.fold_text }}</summary>
+      <ul class="wk-titles">
+        {% for t in &g.rest %}
+        <li>{{ t|safe }}</li>
+        {% endfor %}
+      </ul>
+    </details>
     {% endif %}
-    {% when Body::Library %}
-    {% if pages.is_empty() %}
-    <p>No pages in {{ name }} yet.</p>
-    <p class="muted">
-      {% if let Some(href) = &sources_href %}<a href="{{ href }}">Sources register</a>{% endif %}
-      {% if let Some(href) = &learn_href %}<a href="{{ href }}">Learn path</a>{% endif %}
-    </p>
-    {% else %}
-    <div class="table-wrap">
-      <table class="reg-table area-table" id="fb:registerTable">
-        <caption>{{ caption }}</caption>
-        <thead>
-          <tr>
-            <th scope="col" data-col="Page">Page</th>
-            <th scope="col" data-col="Subarea">Subarea</th>
-            <th scope="col" data-col="Type">Type</th>
-            <th scope="col" data-col="Stage">Stage</th>
-            <th scope="col" data-col="As of">As of</th>
-          </tr>
-        </thead>
-        <tbody>
-          {%- for p in &pages %}
-          <tr id="{{ p.id }}">
-            <td>{{ p.link_html|safe }}<span class="meta">{{ p.why }}</span></td>
-            <td>{{ p.subarea }}</td>
-            <td>{{ p.page_type }}</td>
-            <td>{{ p.stage }}</td>
-            <td class="mono">{{ p.as_of }}</td>
-          </tr>
-          {%- endfor %}
-        </tbody>
-      </table>
-    </div>
-    <nav class="pager" id="fb:registerPager" aria-label="Library pages" hidden>
-      <div class="seg" role="group" aria-label="Page">
-        <button type="button" data-pg="prev">Previous</button>
-        <button type="button" data-pg="next">Next</button>
-      </div>
-      <span id="fb:registerPageInfo" aria-live="polite"></span>
-    </nav>
-    {% endif %}
-    {% when Body::Sources %}
-    {% if sources.is_empty() %}
-    <p>No sources for {{ name }} yet. That means none recorded here, not that none exist.</p>
-    {% else %}
-    <ul class="tu-list panel">
-      {% for src in &sources %}
-      <li class="tu-item"><span>{{ src.chip_html|safe }} {{ src.title }}</span></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-    {% when Body::Questions %}
-    {% if questions.is_empty() %}
-    <p>No questions for {{ name }} yet. That means none recorded here, not that none exist.</p>
-    {% else %}
-    <ul class="tu-list panel">
-      {% for q in &questions %}
-      <li class="tu-item">
-        <span>{{ q.chip_html|safe }} {{ q.question }}</span>
-        {% if let Some(role) = &q.owner_role %}<span class="meta">Ask {{ role }}</span>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-    {% endmatch %}
   </section>
   {% endfor %}
-  {% if !unbuilt.is_empty() %}
-
-  <section class="ws-section ws-unbuilt" id="not-built" aria-label="Not built yet">
-    <details class="fold">
-      <summary><b>Not built yet</b> <span class="meta">· {{ unbuilt.len() }}</span></summary>
-      <div class="fold-b">
-        {% for u in &unbuilt %}
-        <p class="ws-sub" id="{{ u.id }}">{{ u.label }}</p>
-        <p class="ws-line">{{ u.line }}</p>
-        {% endfor %}
-      </div>
-    </details>
-  </section>
-  {% endif %}
 </div>

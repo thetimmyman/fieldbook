@@ -525,8 +525,8 @@ pub fn render_page(
         RenderContext::Public(_) => StoreContext::Public,
     };
     let today_crumb = match SectionId::Today.first_path() {
-        Some(first) => Crumb::linked("Today", first, planned),
-        None => Crumb::current("Today"),
+        Some(first) => Crumb::linked("Home", first, planned),
+        None => Crumb::current("Home"),
     };
     let crumbs = [today_crumb, Crumb::current(PAGE_TITLE)];
     let doc_title = format!("{PAGE_TITLE} · {PRODUCT_TITLE}");

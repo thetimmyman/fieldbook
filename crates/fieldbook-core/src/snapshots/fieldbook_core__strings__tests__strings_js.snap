@@ -114,6 +114,17 @@ window.FB_STRINGS = {
     "copy_draft_note": "Copy as draft note",
     "this_session_only": "This session only"
   },
+  "page_type_names": {
+    "concept": "Overview",
+    "clause-card": "Rule summary",
+    "calc": "Worked calculation",
+    "procedure": "Procedure",
+    "checklist": "Checklist",
+    "reference": "Reference",
+    "case": "Case study",
+    "brief": "Decision brief",
+    "template": "Template"
+  },
   "ai_note_label": [
     "AI-drafted · unreviewed",
     "AI-drafted · reviewed"

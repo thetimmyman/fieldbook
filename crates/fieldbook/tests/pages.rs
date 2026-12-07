@@ -999,9 +999,10 @@ fn desk_frame_spans_full_grid_and_keeps_nav_visible_below_960px() {
         "app.css must style `.desk-sections` and its active link"
     );
 
-    let mobile_start = css
-        .find("@media (max-width: 959px)")
-        .expect("mobile media query");
+    // The wiki frame has no 959px query; a desk rule at that width must still leave the nav alone.
+    let Some(mobile_start) = css.find("@media (max-width: 959px)") else {
+        return;
+    };
     let rest = &css[mobile_start..];
     let mut depth = 0usize;
     let mut mobile_end = rest.len();

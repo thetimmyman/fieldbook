@@ -18,538 +18,279 @@ expression: html
 </head>
 <body>
 <a class="skip" href="#fb:main">Skip to content</a>
-<div class="app" data-route="p/cmp-clause-9900-101.html" data-page-id="cmp-clause-9900-101" data-section="areas" data-item="area-cmp">
-<aside class="sidebar" id="fb:sidebar" aria-label="Navigation">
-  <div class="brand">
-    <img class="brand-mark" src="data:image/svg+xml,%3C%73%76%67%20%78%6D%6C%6E%73%3D%22%68%74%74%70%3A%2F%2F%77%77%77%2E%77%33%2E%6F%72%67%2F%32%30%30%30%2F%73%76%67%22%20%76%69%65%77%42%6F%78%3D%22%30%20%30%20%36%34%20%36%34%22%20%72%6F%6C%65%3D%22%69%6D%67%22%20%61%72%69%61%2D%6C%61%62%65%6C%3D%22%46%69%65%6C%64%62%6F%6F%6B%22%3E%3C%64%65%66%73%3E%3C%6C%69%6E%65%61%72%47%72%61%64%69%65%6E%74%20%69%64%3D%22%74%2D%66%69%65%6C%64%62%6F%6F%6B%22%20%78%31%3D%22%30%22%20%79%31%3D%22%30%22%20%78%32%3D%22%30%22%20%79%32%3D%22%31%22%3E%3C%73%74%6F%70%20%6F%66%66%73%65%74%3D%22%30%22%20%73%74%6F%70%2D%63%6F%6C%6F%72%3D%22%23%31%62%32%32%32%33%22%2F%3E%3C%73%74%6F%70%20%6F%66%66%73%65%74%3D%22%31%22%20%73%74%6F%70%2D%63%6F%6C%6F%72%3D%22%23%30%65%31%32%31%33%22%2F%3E%3C%2F%6C%69%6E%65%61%72%47%72%61%64%69%65%6E%74%3E%3C%2F%64%65%66%73%3E%3C%67%3E%3C%72%65%63%74%20%78%3D%22%30%2E%35%22%20%79%3D%22%30%2E%35%22%20%77%69%64%74%68%3D%22%36%33%22%20%68%65%69%67%68%74%3D%22%36%33%22%20%72%78%3D%22%31%35%2E%35%22%20%66%69%6C%6C%3D%22%75%72%6C%28%23%74%2D%66%69%65%6C%64%62%6F%6F%6B%29%22%2F%3E%3C%72%65%63%74%20%78%3D%22%30%2E%35%22%20%79%3D%22%30%2E%35%22%20%77%69%64%74%68%3D%22%36%33%22%20%68%65%69%67%68%74%3D%22%36%33%22%20%72%78%3D%22%31%35%2E%35%22%20%66%69%6C%6C%3D%22%6E%6F%6E%65%22%20%73%74%72%6F%6B%65%3D%22%23%36%65%61%38%66%65%22%20%73%74%72%6F%6B%65%2D%6F%70%61%63%69%74%79%3D%22%30%2E%33%38%22%2F%3E%3C%67%20%74%72%61%6E%73%66%6F%72%6D%3D%22%74%72%61%6E%73%6C%61%74%65%28%38%20%38%29%20%73%63%61%6C%65%28%32%29%22%3E%3C%67%20%66%69%6C%6C%3D%22%6E%6F%6E%65%22%20%73%74%72%6F%6B%65%2D%77%69%64%74%68%3D%22%31%2E%38%22%20%73%74%72%6F%6B%65%2D%6C%69%6E%65%63%61%70%3D%22%72%6F%75%6E%64%22%20%73%74%72%6F%6B%65%2D%6C%69%6E%65%6A%6F%69%6E%3D%22%72%6F%75%6E%64%22%20%73%74%72%6F%6B%65%3D%22%23%65%64%66%30%65%39%22%3E%3C%70%61%74%68%20%64%3D%22%4D%31%32%20%36%2E%37%43%31%30%2E%31%20%35%2E%33%20%37%20%34%2E%38%20%33%2E%34%20%35%2E%35%76%31%32%2E%39%63%33%2E%36%2D%2E%37%20%36%2E%37%2D%2E%32%20%38%2E%36%20%31%2E%32%20%31%2E%39%2D%31%2E%34%20%35%2D%31%2E%39%20%38%2E%36%2D%31%2E%32%56%35%2E%35%43%31%37%20%34%2E%38%20%31%33%2E%39%20%35%2E%33%20%31%32%20%36%2E%37%5A%22%2F%3E%3C%70%61%74%68%20%64%3D%22%4D%31%32%20%36%2E%37%76%31%32%2E%39%22%2F%3E%3C%70%61%74%68%20%64%3D%22%4D%36%2E%32%20%31%30%2E%32%68%32%2E%39%22%2F%3E%3C%70%61%74%68%20%64%3D%22%4D%36%2E%32%20%31%33%2E%34%68%32%2E%39%22%2F%3E%3C%2F%67%3E%3C%67%20%66%69%6C%6C%3D%22%23%36%65%61%38%66%65%22%3E%3C%63%69%72%63%6C%65%20%63%78%3D%22%31%36%2E%34%22%20%63%79%3D%22%31%31%2E%31%22%20%72%3D%22%32%2E%31%22%2F%3E%3C%2F%67%3E%3C%2F%67%3E%3C%2F%67%3E%3C%2F%73%76%67%3E%0A" width="28" height="28" alt="" aria-hidden="true">
-    <div class="brand-text">
-      <div class="brand-title">Fieldbook</div>
-      <div class="brand-sub">Finance role workbench</div>
-    </div>
-    <button class="btn ghost icon-btn sidebar-close" id="fb:sidebarCloseBtn" type="button" aria-label="Close navigation">&times;</button>
-  </div>
-  <div class="sec-switch" id="fb:secSwitch" role="group" aria-label="Sections">
+<div class="app" data-route="p/cmp-clause-9900-101.html" data-page-id="cmp-clause-9900-101" data-edition="unreleased build">
+<div class="wk">
+<input class="wk-nav-toggle" type="checkbox" id="fb:nav" aria-label="Show the navigation">
+<aside class="wk-side" id="fb:sidebar" aria-label="Navigation">
+  <a class="wk-brand" href="../index.html"><i aria-hidden="true">F</i><span><b>Fieldbook</b><small>Finance knowledge book</small></span></a>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#ask">Ask the library</a></li>
+  </ul>
+  <div class="wk-side-h" id="fb:areasHead">Subject areas</div>
+  <ul aria-labelledby="fb:areasHead">
     
-  </div>
+  </ul>
   
   
-  <details class="fold nav-more">
-    <summary><b>Not built yet</b> <span class="fold-d">29</span></summary>
-    <div class="fold-b">
-      
-      <div class="nav-sub" role="presentation">Today</div>
-      
-      <p class="nav-line">Today is not available until Day 1.</p>
-      
-      <p class="nav-line">The app map is not available until Day 30.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Assistant</div>
-      
-      <p class="nav-line">The assistant is not available until Day 30.</p>
-      
-      <p class="nav-line">Handoff packs is not available until Day 30.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Work</div>
-      
-      <p class="nav-line">Bids is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Programs is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Close &#38; forecast is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Rates &#38; pools is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Suppliers &#38; make/buy is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Systems &#38; compliance is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">M&#38;A &#38; cases is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Actions &#38; calendar is not available until the ORG overlay, Release 2 or later.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Plan</div>
-      
-      <p class="nav-line">The 90-day plan is not available until Day 1.</p>
-      
-      <p class="nav-line">The curriculum is not available until Day 1.</p>
-      
-      <p class="nav-line">Stakeholders is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Systems is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">The artifact log is not available until the ORG overlay, Release 2 or later.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Areas</div>
-      
-      <p class="nav-line">Areas is not available until Day 1.</p>
-      
-      <p class="nav-line"><code>CMP</code> Compliance is not available until Day 1.</p>
-      
-      <p class="nav-line"><code>EST</code> Estimating is not available until Day 1.</p>
-      
-      <p class="nav-line"><code>PRC</code> Pricing is not available until Day 30.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Library</div>
-      
-      <p class="nav-line">The library is not available until Day 1.</p>
-      
-      <p class="nav-line">The day-one binder is not available until Day 1.</p>
-      
-      <p class="nav-line">Claim review is not available until Day 30.</p>
-      
-      <p class="nav-line">The claims register is not available until Day 1.</p>
-      
-      <p class="nav-line">The questions register is not available until Day 1.</p>
-      
-      <p class="nav-line">The conflicts register is not available until Day 1.</p>
-      
-      <p class="nav-line">The glossary is not available until Day 1.</p>
-      
-      <p class="nav-line">The sources register is not available until Day 1.</p>
-      
-      
-    </div>
-  </details>
   
-  <div class="side-foot">
-    <div class="build-note" id="fb:sideFootNote">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-      <span><b>Public data only.</b> Company data is not connected.</span>
-    </div>
-    <button class="btn ghost sm keys-link" id="fb:keysBtn" type="button" hidden>Keyboard shortcuts <kbd>?</kbd></button>
-    <div class="byline">
-      <span>A personal working tool. Not an official company product.</span>
-    </div>
-  </div>
 </aside>
-<div class="shell">
-<header class="topbar">
-  <button class="btn ghost icon-btn menu-btn" id="fb:menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fb:sidebar">
-    <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+<label class="wk-scrim" for="fb:nav"></label>
+<div class="wk-col">
+<header class="wk-top">
+  <label class="wk-menu" for="fb:nav" aria-label="Open navigation"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></label>
+  <form class="wk-find" role="search" action="../search.html" method="get">
+    <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="fb:find" type="search" name="q" placeholder="Search the library" aria-label="Search the library" autocomplete="off">
+  </form>
+  <a class="wk-btn primary" href="../index.html#ask"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
+  <button class="wk-btn icon wk-theme" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
+    <svg class="wk-ic wk-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
+    <svg class="wk-ic wk-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/></svg>
   </button>
-  <nav aria-label="Sections">
-    
-  </nav>
-  <div class="topbar-end">
-    <a class="searchbox" id="fb:searchBtn" href="../ids.html"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg><span>Search the library</span></a>
-    <a class="build-date-link" href="../about.html"><span class="sr-only">About this edition: </span><span class="chip">unreleased build</span></a>
-    <span class="build-chip" id="fb:frameChip" title="This build reads the public library only. Company data is not connected.">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-      <span>Public data only</span>
-    </span>
-    <button class="btn ghost icon-btn" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
-    </button>
-  </div>
 </header>
 
-<nav class="crumbs" id="fb:crumbs" aria-label="Breadcrumb">
-  
-  
-  
-  <span aria-current="page">Areas</span>
-  
-  
-  <span class="sep" aria-hidden="true">/</span>
-  
-  <span aria-current="page">CMP · Compliance</span>
-  
-  
-  <span class="sep" aria-hidden="true">/</span>
-  
-  <span aria-current="page">Synthetic clause card for 48 CFR 9900.101 compliance review</span>
-  
-  
+
+<nav class="wk-crumbs" id="fb:crumbs" aria-label="Breadcrumb">
+  <ol>
+    
+    
+    <li><span aria-current="page">Home</span></li>
+    
+    
+    
+    <li><span aria-current="page">Compliance</span></li>
+    
+    
+    
+    <li><span aria-current="page">Business systems</span></li>
+    
+    
+    
+    <li><span aria-current="page">Synthetic clause card for 48 CFR 9900.101 compliance review</span></li>
+    
+    
+  </ol>
 </nav>
 
-<div class="banners" id="fb:banners">
-
-<div class="banner warn build-status" role="region" aria-label="Build status">
-  <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2L8 2.5Z"/><path d="M8 6.5v3"/><circle cx="8" cy="11.2" r="0.6"/></svg>
-  <div class="body"><b>This is an unreleased build, not an edition.</b> 5 of 5 claims are AI-drafted; 4 of 5 are unchecked. 1 of 5 has been checked and found supported. Each page shows its review date; none is flagged as overdue. See the claims register.</div>
-</div>
-
-
-</div>
-<main id="fb:main" tabindex="-1"><div class="reader" id="fb:reader">
-  <article class="prose">
+<main id="fb:main" tabindex="-1"><div class="wk-art" id="fb:reader">
+  <article class="wk-text">
+    <h1 class="wk-h1">Synthetic clause card for 48 CFR 9900.101 compliance review</h1>
     
     
-    <div class="banner" role="region" aria-label="Readiness notice">
-      <div class="body"><b>SYNTHETIC-NOW.</b> Uses synthetic example figures; replace with company records before operational use.</div>
-    </div>
-    
-    
-
-    <header class="page-head">
-      <div class="eyebrow">
-        <span class="chip accent">CMP · Compliance</span>
-        <span class="chip">business-systems</span>
-        <span class="chip">clause-card</span>
-        <span class="chip">Stage 5</span>
-        <span class="chip"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Draft</span></span>
-        
-        <span class="chip">public</span>
-        
-      </div>
-      <h1>Synthetic clause card for 48 CFR 9900.101 compliance review</h1>
-      <div class="meta-row">
-  <span>As of <time datetime="2026-02-01">2026-02-01</time></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span>Review by <time datetime="2026-07-31">2026-07-31</time></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span><b>1 of 2</b> claims supported</span>
-  <span class="sep" aria-hidden="true">·</span>
-  
-  <span>Last verified <time datetime="2026-02-10">2026-02-10</time></span>
-  
-  <span class="sep" aria-hidden="true">·</span>
-  <span>Readiness <b>SYNTHETIC-NOW</b></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span class="mono">cmp-clause-9900-101</span>
-  
-</div>
-      <div class="page-actions">
-        <button type="button" class="btn sm" id="fb:copyLinkBtn" data-copy-link="cmp-clause-9900-101">Copy link</button>
-        <div class="seg" id="fb:wordingSeg" role="group" aria-label="Wording">
-          <button type="button" data-wording="both" aria-pressed="true">Both</button>
-          <button type="button" data-wording="plain" aria-pressed="false">Plain</button>
-        </div>
-      </div>
-    </header>
-
-    <section class="part" aria-labelledby="purpose">
-      <h2 id="purpose">Purpose</h2>
-      
+    <div class="wk-lead" id="purpose">
       <p>Summarize the synthetic clause governing recurring business-system reviews.</p>
 
-      
-    </section>
+    </div>
+    
+    <aside class="wk-glance wk-inline" aria-label="At a glance">
+      <h2>At a glance</h2>
+<dl>
+  
+  <dt>Area</dt>
+  <dd>Compliance</dd>
+  
+  <dt>Subarea</dt>
+  <dd>Business systems</dd>
+  
+  <dt>Type</dt>
+  <dd>Rule summary</dd>
+  
+  <dt>As of</dt>
+  <dd>2026-02-01</dd>
+  
+  <dt>Sources</dt>
+  <dd>1</dd>
+  
+  <dt>Claims</dt>
+  <dd>2 cited</dd>
+  
+</dl>
+    </aside>
+    
 
-    <section class="part" aria-labelledby="the-rule">
-      <h2 id="the-rule">The rule</h2>
+    <div class="wk-prose prose">
       
-      <div class="clause-card-rule">
-        <div class="table-wrap"><table>
+
+
+<section class="part" aria-labelledby="the-rule">
+  <h2 id="the-rule">The rule</h2>
+  
+  <div class="clause-card-rule">
+    <div class="table-wrap"><table>
 <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
 <tbody>
-<tr><td>Instrument</td><td>FAR codified synthetic rule <a id="cite-ref-1-1" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-CMP-0001" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
-<tr><td>Codified citation</td><td>48 CFR 9900.101 <a id="cite-ref-1-2" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-CMP-0001" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
+<tr><td>Instrument</td><td>FAR codified synthetic rule <a id="cite-ref-1-1" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
+<tr><td>Codified citation</td><td>48 CFR 9900.101 <a id="cite-ref-1-2" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
 <tr><td>RFO citation</td><td>Not established.</td></tr>
-<tr><td>Edition date</td><td>2026-01 <a id="cite-ref-1-3" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-CMP-0001" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
-<tr><td>Text status</td><td>Final synthetic rule <a id="cite-ref-1-4" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-CMP-0001" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
-<tr><td>Applies to</td><td>Fixed-price synthetic awards <a id="cite-ref-1-5" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-CMP-0001" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
+<tr><td>Edition date</td><td>2026-01 <a id="cite-ref-1-3" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
+<tr><td>Text status</td><td>Final synthetic rule <a id="cite-ref-1-4" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
+<tr><td>Applies to</td><td>Fixed-price synthetic awards <a id="cite-ref-1-5" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a></td></tr>
 </tbody></table></div>
-<p>The synthetic clause requires a <span class="term" data-pv="term:system_review" data-pv-title="system review" data-pv-body="Synthetic periodic assessment of business-system control operation.">system review</span> every 30 days <a id="cite-ref-1-6" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-CMP-0001" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a> and sets a 5 percent <span class="term" data-pv="term:billing_withhold" data-pv-title="billing withhold" data-pv-body="Synthetic retention of a percentage of interim payments pending system correction.">billing withhold</span> <a id="cite-ref-2-1" class="cite-n" href="#cite-2" data-pv="cite:2" data-pv-title="CL-CMP-0002" data-pv-body="Synthetic withholding threshold is 5 percent of billed amounts." aria-label="Source 2">2</a>.</p>
+<p>The synthetic clause requires a <span class="term" data-pv="term:system_review" data-pv-title="system review" data-pv-body="Synthetic periodic assessment of business-system control operation.">system review</span> every 30 days <a id="cite-ref-1-6" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic compliance reviews occur every 30 days under the synthetic rule." aria-label="Source 1">1</a> and sets a 5 percent <span class="term" data-pv="term:billing_withhold" data-pv-title="billing withhold" data-pv-body="Synthetic retention of a percentage of interim payments pending system correction.">billing withhold</span> <a id="cite-ref-2-1" class="cite-n" href="#cite-2" data-pv="cite:2" data-pv-title="Source 2" data-pv-body="Synthetic withholding threshold is 5 percent of billed amounts." aria-label="Source 2">2</a>.</p>
 
-      </div>
-      
-    </section>
+  </div>
+  
+</section>
 
-    <section class="part" aria-labelledby="how-it-works">
-      <h2 id="how-it-works">How it works</h2>
-      
-      <p>Contracting officers apply the synthetic clause to covered awards and monitor the review schedule.</p>
 
-      
-    </section>
 
-    <section class="part" aria-labelledby="worked-example">
-      <h2 id="worked-example">Worked example</h2>
-      
-      <p>Synthetic example. The numbers are made up.</p>
+<section class="part" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How it works</h2>
+  
+  <p>Contracting officers apply the synthetic clause to covered awards and monitor the review schedule.</p>
+
+  
+</section>
+
+
+<section class="part" aria-labelledby="worked-example">
+  <h2 id="worked-example">Worked example</h2>
+  
+  <p>Synthetic example. The numbers are made up.</p>
 <p>A covered contract with 200,000 USD in monthly billings faces a 10,000 USD hold when a deficiency remains open.</p>
 
-      
-    </section>
+  
+</section>
 
-    <section class="part" aria-labelledby="never-confuse">
-      <h2 id="never-confuse">Never confuse</h2>
-      
-      <p>Do not confuse this synthetic clause card with an uncodified agency class deviation.</p>
+<section class="part" aria-labelledby="never-confuse">
+  <h2 id="never-confuse">Never confuse</h2>
+  
+  <p>Do not confuse this synthetic clause card with an uncodified agency class deviation.</p>
 
-      
-      
-    </section>
+  
+  
+</section>
 
-    <section class="part" aria-labelledby="company-calibration">
-      <h2 id="company-calibration">Company calibration</h2>
-      
-      <details class="fold company-fold">
-        <summary><b>Company questions</b> <span class="meta">1 to settle with company data</span></summary>
-      
-      <div class="clause-calibration">
-        
-        <p>Not established. Confirm which active contracts include the synthetic clause <span class="cite neutral" data-pv="q:Q-001" data-pv-title="Q-001" data-pv-body="Which synthetic business-system control owner approves the monthly compliance review?">Q-001</span>.</p>
 
-        
-        
-        <div class="chips clause-questions" aria-label="Questions settling applicability">
+
+<details class="fold company-fold" id="company-calibration">
+  <summary><b>Company questions</b> <span class="meta">1 to settle with company data</span></summary>
+  <div class="clause-calibration">
+  
+  <p>Not established. Confirm which active contracts include the synthetic clause <span class="cite neutral" data-pv="q:Q-001" data-pv-title="Q-001" data-pv-body="Which synthetic business-system control owner approves the monthly compliance review?">Q-001</span>.</p>
+
+  
+  
+  <div class="chips clause-questions" aria-label="Questions settling applicability">
           
           <span class="cite neutral" data-pv="q:Q-001" data-pv-title="Q-001" data-pv-body="Which synthetic business-system control owner approves the monthly compliance review?">Q-001</span>
           
         </div>
-        
-      </div>
-      
-      </details>
-      
-    </section>
+  
+</div>
+</details>
 
-    <section class="part" aria-labelledby="sources">
-      <h2 id="sources">Sources</h2>
-      
-<ol class="sources-list" aria-label="Sources cited on this page">
 
-  <li id="cite-1" class="source-row">
-    <span class="source-num">1.</span>
-    <div class="source-body">
-    
-      <div class="source-chips">
-        <span class="claim-mark ok" data-claim="CL-CMP-0001" aria-label="Claim CL-CMP-0001: Primary-source supported" title="CL-CMP-0001 · Primary-source supported"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>CL-CMP-0001</span></span>
-        <span class="chip ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Primary-source supported</span></span>
-        <span class="cite" data-pv="src:S-0001-v1" data-pv-title="Synthetic Cost Rule, made up for tests" data-pv-body="Synthetic Standards Board"><span>S-0001-v1</span> <span class="loc">sec. 1</span></span>
-      </div>
-      
-      <p class="source-stmt">Synthetic compliance reviews occur every 30 days under the synthetic rule.</p>
-      
-      
-      <blockquote class="source-quote">“Synthetic compliance reviews occur every 30 days.”</blockquote>
-      
-      <div class="source-meta">
-        
-        <span>Verified <time datetime="2026-02-10">2026-02-10</time> (owner)</span>
-        
-      </div>
-    
-    
-      <div class="cite-back"><span>Back to text:</span> <a href="#cite-ref-1-1" aria-label="Back to citation a of 6 in the text">a</a> <a href="#cite-ref-1-2" aria-label="Back to citation b of 6 in the text">b</a> <a href="#cite-ref-1-3" aria-label="Back to citation c of 6 in the text">c</a> <a href="#cite-ref-1-4" aria-label="Back to citation d of 6 in the text">d</a> <a href="#cite-ref-1-5" aria-label="Back to citation e of 6 in the text">e</a> <a href="#cite-ref-1-6" aria-label="Back to citation f of 6 in the text">f</a></div>
-    
+
     </div>
+
+    <section class="wk-refs" id="sources">
+      <h2>References</h2>
+      
+<ol aria-label="Sources cited on this page">
+
+  <li id="cite-1">
+    
+    
+    <p>Synthetic compliance reviews occur every 30 days under the synthetic rule.</p>
+    
+    
+    <blockquote>“Synthetic compliance reviews occur every 30 days.”</blockquote>
+    
+    
+    <p class="ref-src"><b>Synthetic Cost Rule, made up for tests</b>, sec. 1, effective 2026-01-15.</p>
+    <small>Status: Supported. <code>CL-CMP-0001</code> · <code>S-0001-v1</code>
+    
+    
+    
+      <span class="cite-back"> · Back to text: <a href="#cite-ref-1-1" aria-label="Back to citation a of 6 in the text">a</a> <a href="#cite-ref-1-2" aria-label="Back to citation b of 6 in the text">b</a> <a href="#cite-ref-1-3" aria-label="Back to citation c of 6 in the text">c</a> <a href="#cite-ref-1-4" aria-label="Back to citation d of 6 in the text">d</a> <a href="#cite-ref-1-5" aria-label="Back to citation e of 6 in the text">e</a> <a href="#cite-ref-1-6" aria-label="Back to citation f of 6 in the text">f</a></span>
+    
+    </small>
   </li>
 
-  <li id="cite-2" class="source-row">
-    <span class="source-num">2.</span>
-    <div class="source-body">
-    
-      <div class="source-chips">
-        <span class="claim-mark warn" data-claim="CL-CMP-0002" aria-label="Claim CL-CMP-0002: Unchecked" title="CL-CMP-0002 · Unchecked"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>CL-CMP-0002</span></span>
-        <span class="chip warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Unchecked</span></span>
-        <span class="cite" data-pv="src:S-0001-v1" data-pv-title="Synthetic Cost Rule, made up for tests" data-pv-body="Synthetic Standards Board"><span>S-0001-v1</span> <span class="loc">sec. 2</span></span>
-      </div>
-      
-      <p class="source-stmt">Synthetic withholding threshold is 5 percent of billed amounts.</p>
-      
-      
-      <blockquote class="source-quote">“Synthetic withholding threshold is 5 percent.”</blockquote>
-      
-      <div class="source-meta">
-        
-        <span class="unver">Never verified</span>
-        
-      </div>
+  <li id="cite-2">
     
     
-      <div class="cite-back"><a href="#cite-ref-2-1" aria-label="Back to the citation in the text"><span aria-hidden="true">↑</span> Back to text</a></div>
+    <p>Synthetic withholding threshold is 5 percent of billed amounts.</p>
     
-    </div>
+    
+    <blockquote>“Synthetic withholding threshold is 5 percent.”</blockquote>
+    
+    
+    <p class="ref-src"><b>Synthetic Cost Rule, made up for tests</b>, sec. 2, effective 2026-01-15.</p>
+    <small>Status: Unchecked. <code>CL-CMP-0002</code> · <code>S-0001-v1</code>
+    
+    
+    
+      <span class="cite-back"> · <a href="#cite-ref-2-1" aria-label="Back to the citation in the text"><span aria-hidden="true">↑</span> Back to text</a></span>
+    
+    </small>
   </li>
 
 </ol>
 
     </section>
-
-    <section class="part" aria-labelledby="change-note">
-      <h2 id="change-note">Change note</h2>
+    
+    
+    <details class="wk-more wk-history" id="change-note">
+      <summary>Page history</summary>
       
-<div class="change-list">
+
+<p class="wk-meta"><time datetime="2026-02-01">2026-02-01</time> · New knowledge: Added the synthetic clause card page.</p>
 
 
-<p class="change"><span class="chip">NEW_KNOWLEDGE</span> <time datetime="2026-02-01">2026-02-01</time> Added the synthetic clause card page.</p>
-
-
-</div>
-
-    </section>
-    <details class="context-pack"><summary>context pack</summary><pre>rules_version = 1
-
-Synthetic assistant rules for the mini Corpus fixture.
-Use only the supplied context pack and cite every factual statement exactly as shown.
-If the context pack does not establish an answer, reply: Not established in the library.
-
-Labels: public
-
---- page cmp-clause-9900-101 ---
-Title: Synthetic clause card for 48 CFR 9900.101 compliance review
-As of: 2026-02-01
-Status: draft
-Text: Summarize the synthetic clause governing recurring business-system reviews.
-
---- claim CL-CMP-0001 ---
-Title: Synthetic compliance reviews occur every 30 days under the synthetic rule.
-As of: 2026-02-01
-Status: primary_source_supported
-Source: S-0001-v1, sec. 1
-Quote: &#34;Synthetic compliance reviews occur every 30 days.&#34;
-cite as: [@CL-CMP-0001]
-
---- claim CL-CMP-0002 ---
-Title: Synthetic withholding threshold is 5 percent of billed amounts.
-As of: 2026-02-01
-Status: unchecked
-Source: S-0001-v1, sec. 2
-Quote: &#34;Synthetic withholding threshold is 5 percent.&#34;
-cite as: [@CL-CMP-0002]
-
---- page cmp-onboarding-checklist#the-rule ---
-Title: The rule
-As of: 2026-02-01
-Status: draft
-Text: Complete synthetic compliance checks within the 30 days review cycle [@CL-CMP-0001].
-
---- question Q-001 ---
-Title: Which synthetic business-system control owner approves the monthly compliance review?
-As of: unknown
-Status: open
-Text: Synthetic withholding exposure depends on timely review sign-off.
-cite as: [@Q-001]
-
---- page cmp-review-steps ---
-Title: Synthetic procedure for running a business-system review
-As of: 2026-02-01
-Status: draft
-Text: Describe the synthetic step-by-step procedure for completing a system review.
-
---- page cmp-withhold-case#the-rule ---
-Title: The rule
-As of: 2026-02-01
-Status: draft
-Text: Synthetic compliance reviews occur every 30 days [@CL-CMP-0001], and unresolved deficiencies trigger a 5 percent billing withhold [@CL-CMP-0002].
-
---- claim CL-EST-0003 ---
-Title: Synthetic rate review window is 10 days under current guidance.
-As of: 2026-02-01
-Status: unchecked
-Source: S-0002-v2, sec. 4
-Quote: &#34;Synthetic rate review window is 10 days.&#34;
-cite as: [@CL-EST-0003]
-
---- page cmp-review-steps#purpose ---
-Title: Purpose
-As of: 2026-02-01
-Status: draft
-Text: Describe the synthetic step-by-step procedure for completing a system review.
-
---- page est-baseline-template#worked-example ---
-Title: Worked example
-As of: 2026-02-01
-Status: draft
-Text: Synthetic example. The numbers are made up.
-
-Some records were omitted.
-</pre></details>
+<p class="wk-meta">Page <code>cmp-clause-9900-101</code></p>
+    </details>
   </article>
 
-  <aside class="rail" aria-label="Evidence and connections">
-    <nav class="rail-sec" aria-label="On this page">
-      <div class="rail-head">On this page</div>
-      <ul class="toc">
+  <div class="wk-rail">
+    <aside class="wk-glance" aria-label="At a glance">
+      <h2>At a glance</h2>
+<dl>
+  
+  <dt>Area</dt>
+  <dd>Compliance</dd>
+  
+  <dt>Subarea</dt>
+  <dd>Business systems</dd>
+  
+  <dt>Type</dt>
+  <dd>Rule summary</dd>
+  
+  <dt>As of</dt>
+  <dd>2026-02-01</dd>
+  
+  <dt>Sources</dt>
+  <dd>1</dd>
+  
+  <dt>Claims</dt>
+  <dd>2 cited</dd>
+  
+</dl>
+    </aside>
+    <nav class="wk-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
         
-        <li class="toc-item"><a href="#purpose">Purpose</a></li>
+        <li><a href="#the-rule">The rule</a></li>
         
-        <li class="toc-item"><a href="#the-rule">The rule</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
         
-        <li class="toc-item"><a href="#how-it-works">How it works</a></li>
+        <li><a href="#worked-example">Worked example</a></li>
         
-        <li class="toc-item"><a href="#worked-example">Worked example</a></li>
+        <li><a href="#never-confuse">Never confuse</a></li>
         
-        <li class="toc-item"><a href="#never-confuse">Never confuse</a></li>
+        <li><a href="#sources">References</a></li>
         
-        <li class="toc-item"><a href="#company-calibration">Company calibration</a></li>
-        
-        <li class="toc-item"><a href="#sources">Sources</a></li>
-        
-        <li class="toc-item"><a href="#change-note">Change note</a></li>
-        
-      </ul>
+      </ol>
     </nav>
-
-    <section class="rail-sec rail-list" aria-label="Related"><div class="rail-head">Related</div><p class="rail-empty">No related pages listed.</p></section>
-<section class="rail-sec rail-list" aria-label="Linked from"><div class="rail-head">Linked from</div><p class="rail-empty">No page links here.</p></section>
-
-    <section class="rail-sec" aria-label="Cited claims">
-      <div class="rail-head">Cited claims (2)</div>
-      
-      
-<div class="ev-card" id="ev-CL-CMP-0001" data-claim-card="CL-CMP-0001">
-  <div class="ev-head">
-    <span class="cite neutral" data-claim="CL-CMP-0001">CL-CMP-0001</span>
-    <span class="chip ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Primary-source supported</span></span>
-    <span class="chip">fact</span>
   </div>
-  <p class="ev-stmt">Synthetic compliance reviews occur every 30 days under the synthetic rule.</p>
-  
-  <blockquote class="ev-quote">“Synthetic compliance reviews occur every 30 days.”</blockquote>
-  
-  <div class="ev-meta">
-    <div class="ev-source"><span class="cite" data-pv="src:S-0001-v1" data-pv-title="Synthetic Cost Rule, made up for tests" data-pv-body="Synthetic Standards Board"><span>S-0001-v1</span> <span class="loc">sec. 1</span></span></div>
-    <div class="ev-row">
-      <span>Applicability: <b>general_reference</b></span>
-      <span>Adoption: <b>prototype_reviewed</b></span>
-      <span>Volatility: <b>V2</b></span>
-    </div>
-    <div class="ev-row">
-      
-      <span>Verified <time datetime="2026-02-10">2026-02-10</time> (owner)</span>
-      
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="ev-card" id="ev-CL-CMP-0002" data-claim-card="CL-CMP-0002">
-  <div class="ev-head">
-    <span class="cite neutral" data-claim="CL-CMP-0002">CL-CMP-0002</span>
-    <span class="chip warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Unchecked</span></span>
-    <span class="chip">fact</span>
-  </div>
-  <p class="ev-stmt">Synthetic withholding threshold is 5 percent of billed amounts.</p>
-  
-  <blockquote class="ev-quote">“Synthetic withholding threshold is 5 percent.”</blockquote>
-  
-  <div class="ev-meta">
-    <div class="ev-source"><span class="cite" data-pv="src:S-0001-v1" data-pv-title="Synthetic Cost Rule, made up for tests" data-pv-body="Synthetic Standards Board"><span>S-0001-v1</span> <span class="loc">sec. 2</span></span></div>
-    <div class="ev-row">
-      <span>Applicability: <b>pending_company_confirmation</b></span>
-      <span>Adoption: <b>proposed</b></span>
-      <span>Volatility: <b>V2</b></span>
-    </div>
-    <div class="ev-row">
-      
-      <span class="unver">Never verified</span>
-      
-      
-      <span>Waits on <span class="cite neutral" data-pv="q:Q-001" data-pv-title="Q-001" data-pv-body="Which synthetic business-system control owner approves the monthly compliance review?">Q-001</span></span>
-      
-      
-    </div>
-  </div>
-</div>
-
-      
-    </section>
-  </aside>
   <div class="popover" id="fb:popover" role="tooltip" hidden></div>
 </div></main>
 </div>
 </div>
-<div class="scrim" id="fb:scrim" hidden></div>
+</div>
 <dialog class="palette" id="fb:palette" aria-label="Search the library"></dialog>
 <dialog class="dlg" id="fb:keys" aria-labelledby="fb:keysTitle"></dialog>
 <div class="toast" id="fb:toast" role="status" aria-live="polite" hidden></div>

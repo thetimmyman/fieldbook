@@ -1,4 +1,5 @@
-//! Global page frame (`AppShell`, `TopBar`, `Sidebar`, `CrumbsRow`, `Banner`, `Toast`, `StoreContext`).
+//! Global page frame (`AppShell`, `TopBar`, `Sidebar`, `CrumbsRow`, `Banner`, `Toast`, `StoreContext`):
+//! a sidebar of the areas, a top bar of search, Ask and theme, and the page column.
 
 use askama::Template;
 use fieldbook_core::audit::LabelSet;
@@ -7,7 +8,7 @@ use fieldbook_core::strings;
 use crate::about;
 use crate::csp::CSP_STATIC;
 use crate::edition::{self, EditionInfo};
-use crate::nav::{NavTarget, Navigation, SectionId, resolve_route};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 
 /// Product name rendered in the brand header and default page `<title>`.
@@ -41,21 +42,13 @@ impl StoreContext {
     fn presentation(&self) -> StorePresentation {
         match self {
             Self::Public => StorePresentation {
-                chip_label: "Public data only".to_owned(),
-                chip_title:
-                    "This build reads the public library only. Company data is not connected."
-                        .to_owned(),
-                foot_lead: "Public data only.".to_owned(),
-                foot_body: "Company data is not connected.".to_owned(),
+                foot: None,
                 banner: None,
             },
             Self::Company { effective_labels } => {
                 let joined = Self::formatted_labels(effective_labels);
                 StorePresentation {
-                    chip_label: "Company storage".to_owned(),
-                    chip_title: format!("Company storage. Handling: {joined}."),
-                    foot_lead: "Company storage.".to_owned(),
-                    foot_body: format!("Handling: {joined}."),
+                    foot: Some(format!("Company storage. Handling: {joined}.")),
                     banner: Some(StoreBannerView {
                         lead: format!("Handling: {joined}."),
                         body: "Company storage. Local view; no outward permission is implied."
@@ -67,29 +60,15 @@ impl StoreContext {
     }
 }
 
+/// What a store context adds to the frame: nothing on a public edition.
 struct StorePresentation {
-    chip_label: String,
-    chip_title: String,
-    foot_lead: String,
-    foot_body: String,
+    foot: Option<String>,
     banner: Option<StoreBannerView>,
 }
 
 struct StoreBannerView {
     lead: String,
     body: String,
-}
-
-/// Fixed sentence of the build status banner: an unreleased build writes no page-level overdue
-/// banner, so the build status banner says so (design revision 22).
-const REVIEW_RULE_SENTENCE: &str = "Each page shows its review date; none is flagged as overdue.";
-
-/// The build status banner's sentences, in order: `counts`, then `supported`, which holds the
-/// "checked and found supported" sentence when it applies followed by [`REVIEW_RULE_SENTENCE`].
-struct BuildStatusView {
-    counts: String,
-    supported: Option<String>,
-    claims_href: Option<String>,
 }
 
 /// One breadcrumb item in `CrumbsRow`.
@@ -151,14 +130,30 @@ fn page_id_of(output_path: &str) -> Option<&str> {
     (!id.is_empty() && !id.contains('/')).then_some(id)
 }
 
-/// The current item of a view page: `a/<stem>.html` is a view's page when the navigation holds
-/// the entry `view-<stem>`, and that entry is then the current item of the Areas section. Every
-/// other route, an area page among them, is left to [`resolve_route`].
-fn view_item_of(input: &FrameInput<'_>) -> Option<(SectionId, String)> {
-    let clean = input.output_path.split('#').next()?;
-    let stem = clean.strip_prefix("a/")?.strip_suffix(".html")?;
-    let id = format!("view-{}", stem.to_ascii_lowercase());
-    input.nav.entry(&id).map(|_| (SectionId::Areas, id))
+/// Where the reader is, for the sidebar: the area code, and the view page stem when the page is
+/// the page of a view over a subarea.
+fn current_area(input: &FrameInput<'_>) -> (Option<String>, Option<String>) {
+    let clean = input.output_path.split('#').next().unwrap_or("");
+    if let Some(stem) = clean
+        .strip_prefix("a/")
+        .and_then(|rest| rest.strip_suffix(".html"))
+    {
+        let stem = stem.to_ascii_lowercase();
+        for area in &input.nav.wiki.areas {
+            if area.code == stem {
+                return (Some(stem), None);
+            }
+            if area
+                .subareas
+                .iter()
+                .any(|sub| sub.view_stem.as_deref() == Some(&format!("a/{stem}.html")))
+            {
+                return (Some(area.code.clone()), Some(format!("a/{stem}.html")));
+            }
+        }
+        return (None, None);
+    }
+    (input.page_area.map(str::to_ascii_lowercase), None)
 }
 
 /// Inputs required to render one HTML page inside the global frame.
@@ -182,44 +177,20 @@ pub struct FrameInput<'a> {
     pub nav: &'a Navigation,
 }
 
-struct TabView<'a> {
-    key: &'a str,
+struct SubView<'a> {
     label: &'a str,
     href: &'a str,
+    count: usize,
     is_current: bool,
 }
 
-struct SwitchView<'a> {
-    key: &'a str,
+struct AreaView<'a> {
     label: &'a str,
-    is_current: bool,
-}
-
-struct EntryView<'a> {
-    id: &'a str,
-    code: Option<&'a str>,
-    label: &'a str,
-    sub_group: Option<&'a str>,
     href: &'a str,
-    count: Option<usize>,
-    is_current: bool,
-}
-
-struct GroupView<'a> {
-    key: &'a str,
-    aria_label: &'a str,
-    is_current: bool,
-    entries: Vec<EntryView<'a>>,
-}
-
-struct UnbuiltLineView<'a> {
-    code: Option<&'a str>,
-    text: &'a str,
-}
-
-struct UnbuiltSectionView<'a> {
-    label: &'static str,
-    lines: Vec<UnbuiltLineView<'a>>,
+    count: usize,
+    /// `page` for the area's own page, `true` for a page inside it, else none.
+    current: Option<&'static str>,
+    subs: Vec<SubView<'a>>,
 }
 
 #[derive(Template)]
@@ -231,24 +202,16 @@ struct BaseTemplate<'a> {
     output_path: &'a str,
     page_id: Option<&'a str>,
     root_prefix: &'a str,
-    current_section_key: &'a str,
-    current_item_id: &'a str,
-    built_date: Option<&'a str>,
-    edition_label: String,
-    unreleased_build: &'a str,
-    about_path: &'a str,
-    about_title: &'a str,
-    store_chip_label: &'a str,
-    store_chip_title: &'a str,
-    store_foot_lead: &'a str,
-    store_foot_body: &'a str,
-    build_status_banner: Option<BuildStatusView>,
+    edition_text: String,
+    home_current: bool,
+    ask_href: &'a str,
+    about_href: Option<&'a str>,
+    about_current: bool,
+    review: Option<(&'a str, usize)>,
+    review_current: bool,
+    areas: Vec<AreaView<'a>>,
+    store_foot: Option<String>,
     store_banner: Option<StoreBannerView>,
-    tabs: Vec<TabView<'a>>,
-    switch: Vec<SwitchView<'a>>,
-    groups: Vec<GroupView<'a>>,
-    unbuilt: Vec<UnbuiltSectionView<'a>>,
-    unbuilt_count: usize,
     crumbs: &'a [Crumb],
     main_html: &'a str,
 }
@@ -256,103 +219,52 @@ struct BaseTemplate<'a> {
 /// Renders one HTML document wrapped in the global frame (`base.html`).
 #[must_use]
 pub fn render_page(input: &FrameInput<'_>) -> String {
-    let (current_section, current_item) = view_item_of(input)
-        .or_else(|| resolve_route(input.output_path, input.page_area))
-        .unwrap_or((SectionId::Today, "today".to_owned()));
     let root_prefix = root_prefix_for_path(input.output_path);
     let store_pres = input.store.presentation();
+    let (area_code, view_href) = current_area(input);
+    let route = input.output_path.split('#').next().unwrap_or("");
 
-    let tabs = input
+    let areas = input
         .nav
-        .tabs
+        .wiki
+        .areas
         .iter()
-        .filter_map(|t| match &t.target {
-            NavTarget::Built { href } => Some(TabView {
-                key: t.key,
-                label: t.label,
-                href: href.as_str(),
-                is_current: t.id == current_section,
-            }),
-            NavTarget::Unbuilt { .. } => None,
+        .map(|area| {
+            let inside = area_code.as_deref() == Some(area.code.as_str());
+            let own_page = route == area.href;
+            AreaView {
+                label: &area.label,
+                href: &area.href,
+                count: area.count,
+                current: if own_page {
+                    Some("page")
+                } else if inside {
+                    Some("true")
+                } else {
+                    None
+                },
+                subs: if inside {
+                    area.subareas
+                        .iter()
+                        .map(|sub| SubView {
+                            label: &sub.label,
+                            href: &sub.href,
+                            count: sub.count,
+                            is_current: view_href.as_deref() == sub.view_stem.as_deref()
+                                && sub.view_stem.is_some(),
+                        })
+                        .collect()
+                } else {
+                    Vec::new()
+                },
+            }
         })
         .collect();
 
-    let switch = input
-        .nav
-        .tabs
-        .iter()
-        .filter(|t| input.nav.tab_is_built(t.id))
-        .map(|t| SwitchView {
-            key: t.key,
-            label: t.label,
-            is_current: t.id == current_section,
-        })
-        .collect();
-
-    let groups = input
-        .nav
-        .groups
-        .iter()
-        .filter_map(|g| {
-            let entries: Vec<EntryView<'_>> = g
-                .entries
-                .iter()
-                .filter_map(|e| match &e.target {
-                    NavTarget::Built { href } => Some(EntryView {
-                        id: e.id.as_str(),
-                        code: e.code.as_deref(),
-                        label: e.label.as_str(),
-                        sub_group: e.sub_group.as_deref(),
-                        href: href.as_str(),
-                        count: e.count,
-                        is_current: g.id == current_section && e.id == current_item,
-                    }),
-                    NavTarget::Unbuilt { .. } => None,
-                })
-                .collect();
-            (!entries.is_empty()).then(|| GroupView {
-                key: g.key,
-                aria_label: g.aria_label,
-                is_current: g.id == current_section,
-                entries,
-            })
-        })
-        .collect();
-
-    let unbuilt_sections = input.nav.unbuilt_sections();
-    let unbuilt_count = input.nav.unbuilt_count();
-    let unbuilt = unbuilt_sections
-        .iter()
-        .map(|s| UnbuiltSectionView {
-            label: s.label,
-            lines: s
-                .lines
-                .iter()
-                .map(|l| UnbuiltLineView {
-                    code: l.code.as_deref(),
-                    text: l.text.as_str(),
-                })
-                .collect(),
-        })
-        .collect();
-
-    let build_status_banner = edition::built_date(input.edition).is_none().then(|| {
-        let claims_href = input
-            .nav
-            .entry("claims")
-            .and_then(|entry| match &entry.target {
-                NavTarget::Built { href } => Some(href.clone()),
-                NavTarget::Unbuilt { .. } => None,
-            });
-        BuildStatusView {
-            counts: input.nav.build_status.count_sentence(),
-            supported: Some(input.nav.build_status.supported_sentence().map_or_else(
-                || REVIEW_RULE_SENTENCE.to_owned(),
-                |supported| format!("{supported} {REVIEW_RULE_SENTENCE}"),
-            )),
-            claims_href,
-        }
-    });
+    let edition_text = edition::built_date(input.edition).map_or_else(
+        || strings::unreleased_build().to_owned(),
+        |_| edition::header_label(input.edition),
+    );
 
     let tpl = BaseTemplate {
         csp: CSP_STATIC,
@@ -361,24 +273,21 @@ pub fn render_page(input: &FrameInput<'_>) -> String {
         output_path: input.output_path,
         page_id: page_id_of(input.output_path),
         root_prefix: &root_prefix,
-        current_section_key: current_section.key(),
-        current_item_id: &current_item,
-        built_date: edition::built_date(input.edition),
-        edition_label: edition::header_label(input.edition),
-        unreleased_build: strings::unreleased_build(),
-        about_path: about::OUTPUT_PATH,
-        about_title: about::PAGE_TITLE,
-        store_chip_label: &store_pres.chip_label,
-        store_chip_title: &store_pres.chip_title,
-        store_foot_lead: &store_pres.foot_lead,
-        store_foot_body: &store_pres.foot_body,
-        build_status_banner,
+        edition_text,
+        home_current: route == "index.html",
+        ask_href: &input.nav.wiki.ask_href,
+        about_href: input.nav.wiki.about_href.as_deref(),
+        about_current: route == about::OUTPUT_PATH,
+        review: input
+            .nav
+            .wiki
+            .review
+            .as_ref()
+            .map(|(h, n)| (h.as_str(), *n)),
+        review_current: route == crate::review::OUTPUT_PATH || route.starts_with("r/"),
+        areas,
+        store_foot: store_pres.foot,
         store_banner: store_pres.banner,
-        tabs,
-        switch,
-        groups,
-        unbuilt,
-        unbuilt_count,
         crumbs: input.crumbs,
         main_html: input.main_html,
     };

@@ -198,7 +198,11 @@ mod search_page {
         for row in &rows {
             assert!(!row.id.contains('#'), "a lead, not a section: {}", row.id);
             assert_eq!(Some(row.href.clone()), unit_href(&row.kind, &row.id));
-            assert!(row.meta.starts_with(&row.kind));
+            assert!(
+                row.meta.contains("as of ") && !row.meta.contains("draft"),
+                "{}",
+                row.meta
+            );
         }
         let html = page();
         for row in &rows {
@@ -243,6 +247,17 @@ mod search_page {
         }
         assert!(script.contains("SKELETON_DELAY_MS = 300"));
         assert!(script.contains("window.FB_SEARCH"));
+    }
+
+    // control: the hash read alone would leave `search.html?q=` empty
+    #[test]
+    fn search_js_reads_q_from_the_query_string_after_the_hash() {
+        let script = include_str!("../assets/search.js");
+        assert!(script.contains("location.hash || location.search"));
+        assert!(
+            script.contains("replace(/\\+/g, ' ')"),
+            "a form GET sends + for space"
+        );
     }
 
     #[test]

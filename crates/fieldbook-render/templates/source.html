@@ -1,15 +1,13 @@
 <div class="src-view" data-version="{{ v.version_id }}">
   <header class="page-head">
-    <div class="eyebrow">
-      <span class="chip accent">Source</span>
-      <span class="chip mono">{{ v.version_id }}</span>
+    {% if v.is_metadata_only || v.is_superseded %}<div class="eyebrow">
       {% if v.is_metadata_only %}
       <span class="chip warn">{{ v.lock_icon|safe }}<span>Metadata only</span></span>
       {% endif %}
       {% if v.is_superseded %}
       <span class="chip warn">{{ v.clock_icon|safe }}<span>v{{ v.version }} superseded</span></span>
       {% endif %}
-    </div>
+    </div>{% endif %}
     <h1>{{ v.title }}</h1>
     <p class="muted">{{ v.publisher }}</p>
     {% if !v.supplied_note_html.is_empty() %}
@@ -66,9 +64,7 @@
     </section>
     {% endif %}
 
-    {% if v.claims.is_empty() %}
-    {{ v.answer_meta_html|safe }}
-    {% else %}
+    {% if !v.claims.is_empty() %}
     <section class="panel src-claims">
       <div class="panel-head"><h2 class="panel-title">Cited by</h2><span class="panel-sub mono">{{ v.claims.len() }}</span></div>
       <ul class="src-list">
@@ -85,7 +81,7 @@
             {% if let Some(date) = &c.verified_on %}
             <span>Verified <time datetime="{{ date }}">{{ date }}</time>{% if let Some(role) = &c.verified_role %} · {{ role }}{% endif %}</span>
             {% else %}
-            <span class="unver">Never verified</span>
+            <span class="muted">Unchecked</span>
             {% endif %}
           </div>
         </li>

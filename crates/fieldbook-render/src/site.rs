@@ -250,7 +250,7 @@ pub fn render_with_previous(
             let html = area::render_page(def, view, ctx, &navigation, &planned);
             site.insert(&area::page_path(&def.code), html.into_bytes());
         }
-        for def in &corpus.view {
+        for def in corpus.view.iter().filter(|v| area::view_has_pages(view, v)) {
             let html = area::render_view_page(def, view, ctx, &navigation, &planned);
             site.insert(&area::page_path(&def.code), html.into_bytes());
         }
@@ -281,19 +281,11 @@ pub fn render_with_previous(
         day_one::render_page(view, ctx, &navigation, &planned).into_bytes(),
     );
     site.insert(edition::OUTPUT_PATH, edition::toml_bytes(ctx));
-    let packs = fieldbook_core::assist::PackSource::new(view);
     let links = crate::related::LinkIndex::new(view);
     for page in view.pages() {
         let page_path = format!("p/{}.html", page.id);
-        let html = crate::page::render_page_with_packs(
-            page,
-            view,
-            ctx,
-            &navigation,
-            &planned,
-            &packs,
-            &links,
-        );
+        let html =
+            crate::page::render_page_with_links(page, view, ctx, &navigation, &planned, &links);
         site.insert(&page_path, html.into_bytes());
     }
     let availability = OriginalAvailability::from_view(view);

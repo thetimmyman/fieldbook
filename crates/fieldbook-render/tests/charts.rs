@@ -86,18 +86,6 @@ mod charts {
         String::from_utf8(site.files().get(path).unwrap().clone()).unwrap()
     }
 
-    /// The text of the `<section id="id">` of an area page, up to the next workspace section.
-    fn section<'a>(html: &'a str, id: &str) -> &'a str {
-        let m = format!("<section class=\"ws-section\" id=\"{id}\">");
-        let start = html
-            .find(&m)
-            .unwrap_or_else(|| panic!("section {id} must exist"))
-            + m.len();
-        let rest = &html[start..];
-        rest.find("<section class=\"ws-section\"")
-            .map_or(rest, |e| &rest[..e])
-    }
-
     fn dec(out: &fieldbook_calc::Outcome, name: &str) -> Dec {
         match out.outputs.iter().find(|o| o.name == name).unwrap().value {
             Known(d) => d,
@@ -188,23 +176,17 @@ mod charts {
     }
 
     #[test]
-    fn est_shows_unavailable() {
-        let est = area_charts("est");
-        assert_eq!(est.matches("class=\"unavailable\"").count(), 2);
-        assert!(!est.contains("<svg class=\"plot\"") && !est.contains("<svg class=\"track\""));
-        assert!(!est.contains("bar1"));
-        assert!(est.contains("The escalation index is not available until"));
-        assert!(est.contains("Bid history is not available until Release 2."));
-        assert_eq!(area_charts("EST"), est);
+    fn est_has_no_chart_to_draw_and_no_placeholder() {
+        assert_eq!(area_charts("est"), "");
+        assert_eq!(area_charts("EST"), "");
     }
 
     #[test]
-    fn rte_has_one_waterfall_and_unavailable_history() {
+    fn rte_has_one_waterfall_and_no_placeholder_for_history() {
         let rte = area_charts("rte");
-        assert!(
-            rte.contains("Price build-up") && rte.matches("class=\"unavailable\"").count() == 1
-        );
-        assert!(rte.contains("Rate history is not available until Release 2."));
+        assert!(rte.contains("Price build-up"));
+        assert!(!rte.contains("unavailable") && !rte.contains("Rate history"));
+        assert_eq!(rte.matches("<figure").count(), 1);
         for tag in ["<details class=\"fold\">", "<caption>", "<table>"] {
             assert!(rte.contains(tag));
         }
@@ -280,7 +262,7 @@ mod charts {
     }
 
     #[test]
-    fn calc_table_is_unavailable_for_a_refused_case() {
+    fn calc_table_is_left_out_for_a_refused_case() {
         let tree = {
             let mut tree = fixture_tree();
             let path = "corpus/pages/estimating/pricing/est-calc-01.md";
@@ -289,27 +271,17 @@ mod charts {
             tree
         };
         let html = page(&built(tree), "p/est-calc-01.html");
-        assert!(html.contains("class=\"unavailable\"") && html.contains("The calculation table"));
+        assert!(!html.contains("class=\"unavailable\"") && !html.contains("not available"));
         assert!(!html.contains("class=\"panel calc\""));
     }
 
     #[test]
-    fn area_overview_holds_the_charts() {
+    fn area_pages_hold_no_chart_and_no_script() {
         let site = built(fixture_tree());
-        let (p_rte, p_est, p_cmp) = (
-            page(&site, "a/rte.html"),
-            page(&site, "a/est.html"),
-            page(&site, "a/cmp.html"),
-        );
-        let rte = section(&p_rte, "overview");
-        assert!(rte.contains("class=\"chart-row\"") && rte.contains("Price build-up"));
-        let est = section(&p_est, "overview");
-        assert!(est.contains("class=\"chart-row\"") && est.contains("Escalation index"));
-        assert!(!section(&p_cmp, "overview").contains("chart-row"));
-
         for (path, bytes) in site.files() {
             if path.starts_with("a/") && path.ends_with(".html") {
                 let html = std::str::from_utf8(bytes).unwrap();
+                assert!(!html.contains("chart-row"), "{path} is a category page");
                 for bad in ["<text", "<script>", " style=\""] {
                     assert!(!html.contains(bad), "{path} has {bad}");
                 }

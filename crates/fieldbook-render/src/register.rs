@@ -22,10 +22,10 @@ use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_
 use crate::inline::{find_conflict, find_question, find_source};
 use crate::links::{
     escape_html, href_if_planned, render_area_chip, render_claim_chip, render_conflict_chip,
-    render_question_chip, render_source_id_chip, render_term_chip, render_version_chip,
+    render_question_chip, render_source_id_chip, render_term_chip, render_version_chip, term_href,
 };
-use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId};
+use crate::meta::{RenderContext, format_comma_separated};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 use crate::status_chip::{
     ICON_ALERT, ICON_CHECK, render_adoption_chip, render_applicability_chip, render_handling_chips,
@@ -166,6 +166,49 @@ pub struct ClaimsIndexView {
     pub areas: Vec<ClaimsIndexAreaView>,
 }
 
+/// One glossary entry in the reader's list.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GlossaryEntryView {
+    /// Stable anchor (the term id); never shown.
+    pub anchor: String,
+    /// The term, as written for readers.
+    pub label: String,
+    /// Aliases joined for "Also called", when any.
+    pub aliases: Option<String>,
+    /// The definition.
+    pub definition: String,
+    /// What the term is not to be confused with.
+    pub boundary: String,
+    /// The definition's status in plain words (`pending company calibration`).
+    pub status: String,
+    /// The source versions that support the definition, as links; empty when it cites none.
+    pub sources_html: String,
+    /// Plain area name and link.
+    pub area: Option<(String, Option<String>)>,
+    /// Pages that use the term: title and link.
+    pub used_in: Vec<(String, String)>,
+    /// How many further pages use it.
+    pub used_more: usize,
+    /// The term that replaces this one: label and link.
+    pub replaced_by: Option<(String, Option<String>)>,
+}
+
+/// One letter of the glossary.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GlossaryGroupView {
+    /// The letter (or `#`).
+    pub letter: String,
+    /// Entries under it.
+    pub entries: Vec<GlossaryEntryView>,
+}
+
+/// The glossary as an A to Z list.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GlossaryView {
+    /// Letter groups in order.
+    pub groups: Vec<GlossaryGroupView>,
+}
+
 /// Complete view model for one of the register pages or a claims part page (`templates/register.html`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegisterView {
@@ -183,8 +226,12 @@ pub struct RegisterView {
     pub subtitle: String,
     /// Table `<caption>`.
     pub caption: &'static str,
-    /// Ordered column headers (`<th scope="col">`).
+    /// Ordered column names (`data-col`, the stable sort key).
     pub columns: Vec<&'static str>,
+    /// Reader-facing header text for each column (`<th scope="col">`), in the same order.
+    pub column_labels: Vec<String>,
+    /// The A to Z reader's list that replaces the table on `glossary.html`.
+    pub glossary: Option<GlossaryView>,
     /// `true` on claim part pages to render the verification filter bar.
     pub show_claims_filter: bool,
     /// Filter buttons for claim part pages.
@@ -252,10 +299,10 @@ pub fn register_title(reg: Register) -> &'static str {
 const fn register_subtitle(reg: Register) -> &'static str {
     match reg {
         Register::Sources => {
-            "Registered sources and byte-exact originals with authority tier, version lineage, and lifecycle state."
+            "Every source the library draws on, with its authority, version history and current state."
         }
         Register::Claims => {
-            "Every load-bearing statement with separate verification, applicability, and adoption statuses."
+            "Every statement the library relies on, and whether a primary source supports it."
         }
         Register::Questions => {
             "Open and answered company questions, who owns them, and which pages or claims wait on them."
@@ -264,7 +311,7 @@ const fn register_subtitle(reg: Register) -> &'static str {
             "Where sources or reports disagree. Unresolved conflicts keep every position and name the settling question."
         }
         Register::Glossary => {
-            "Canonical domain terms, definitions, external source references, aliases, and supersession."
+            "Plain definitions of the terms this library uses, and what each is easily mistaken for."
         }
     }
 }
@@ -349,6 +396,27 @@ fn text_cell(col_name: &'static str, text: &str) -> RegisterCellView {
         sort_key: String::new(),
         html: escape_html(text),
     }
+}
+
+/// Reader-facing column header for a snake_case column name (`owner_role` -> `Owner role`).
+fn column_label(name: &str) -> String {
+    let words: Vec<String> = name
+        .split('_')
+        .enumerate()
+        .map(|(i, w)| match w {
+            "id" | "ids" => "ID".to_owned(),
+            "url" => "URL".to_owned(),
+            "sha256" => "SHA-256".to_owned(),
+            _ if i == 0 => {
+                let mut c = w.chars();
+                c.next().map_or_else(String::new, |f| {
+                    f.to_uppercase().collect::<String>() + c.as_str()
+                })
+            }
+            _ => w.to_owned(),
+        })
+        .collect();
+    words.join(" ")
 }
 
 fn mono_cell(col_name: &'static str, text: &str) -> RegisterCellView {
@@ -590,11 +658,7 @@ fn build_claim_row_view(
 
     let verified_on_cell = match row.verified_on {
         Some(d) => mono_cell(cols[28].name, &d.to_string()),
-        None => RegisterCellView {
-            col_name: cols[28].name,
-            sort_key: String::new(),
-            html: "<span class=\"unver\">Never verified</span>".to_owned(),
-        },
+        None => empty_cell(cols[28].name, "Unchecked"),
     };
 
     let claim_list_cell = |col: usize, ids: &[ClaimId], empty_means: &str| {
@@ -1138,6 +1202,94 @@ fn build_glossary_row_view(
     }
 }
 
+/// Letter group key for a glossary label: its first letter or digit, upper-cased, else `#`.
+fn glossary_letter(label: &str) -> String {
+    label
+        .chars()
+        .find(|c| c.is_alphanumeric())
+        .filter(char::is_ascii_alphabetic)
+        .map_or_else(|| "#".to_owned(), |c| c.to_ascii_uppercase().to_string())
+}
+
+/// Most pages named under one term; the rest are counted.
+const GLOSSARY_USED_IN_MAX: usize = 4;
+
+fn build_glossary_view(view: &LabelledView, planned: &PlannedPaths) -> GlossaryView {
+    let from_path = output_path(Register::Glossary);
+    let mut used: BTreeMap<&str, Vec<(&str, String)>> = BTreeMap::new();
+    for page in view.pages() {
+        let href = format!("p/{}.html", page.id);
+        for t in &page.meta.terms {
+            used.entry(t.as_str())
+                .or_default()
+                .push((page.meta.title.as_str(), href.clone()));
+        }
+    }
+    for pages in used.values_mut() {
+        pages.sort();
+    }
+    let labels: BTreeMap<&str, &str> = view
+        .glossary()
+        .iter()
+        .map(|l| (l.value.term_id.as_str(), l.value.label.as_str()))
+        .collect();
+    let mut rows: Vec<&GlossaryRow> = view.glossary().iter().map(|l| &l.value).collect();
+    rows.sort_by(|a, b| {
+        a.label
+            .to_lowercase()
+            .cmp(&b.label.to_lowercase())
+            .then_with(|| a.term_id.cmp(&b.term_id))
+    });
+    let mut groups: Vec<GlossaryGroupView> = Vec::new();
+    for r in rows {
+        let pages = used.get(r.term_id.as_str());
+        let entry = GlossaryEntryView {
+            anchor: r.term_id.as_str().to_owned(),
+            label: r.label.clone(),
+            aliases: (!r.aliases.is_empty()).then(|| r.aliases.join("; ")),
+            definition: r.definition.clone(),
+            boundary: r.boundary_rule.clone(),
+            status: r.definition_status.as_str().replace('_', " "),
+            sources_html: render_ref_id_list(from_path, &r.source_ref, view, planned),
+            area: area_title(view, &r.owner_area).map(|n| {
+                (
+                    n.to_owned(),
+                    href_if_planned(
+                        from_path,
+                        &crate::area::page_path(r.owner_area.as_str()),
+                        planned,
+                    ),
+                )
+            }),
+            used_in: pages
+                .map(|v| {
+                    v.iter()
+                        .filter_map(|(t, h)| {
+                            href_if_planned(from_path, h, planned).map(|h| ((*t).to_owned(), h))
+                        })
+                        .take(GLOSSARY_USED_IN_MAX)
+                        .collect()
+                })
+                .unwrap_or_default(),
+            used_more: pages.map_or(0, |v| v.len().saturating_sub(GLOSSARY_USED_IN_MAX)),
+            replaced_by: r
+                .superseded_by
+                .as_ref()
+                .and_then(|t| labels.get(t.as_str()).map(|l| (t, *l)))
+                .map(|(t, l)| (l.to_owned(), term_href(from_path, t, planned))),
+        };
+        let letter = glossary_letter(&r.label);
+        match groups.last_mut() {
+            Some(g) if g.letter == letter => g.entries.push(entry),
+            _ => groups.push(GlossaryGroupView {
+                letter,
+                entries: vec![entry],
+            }),
+        }
+    }
+    GlossaryView { groups }
+}
+
 fn claims_filter_options() -> Vec<FilterOptionView> {
     vec![
         FilterOptionView {
@@ -1238,16 +1390,22 @@ pub fn build_register_view(
         }
     };
 
-    let row_count_label = if reg == Register::Claims {
-        let total_claims = view.claims().len();
-        match total_claims {
-            1 => "1 row".to_owned(),
-            n => format!("{n} rows"),
-        }
-    } else {
-        match rows.len() {
-            1 => "1 row".to_owned(),
-            n => format!("{n} rows"),
+    let (one, many) = match reg {
+        Register::Sources => ("source", "sources"),
+        Register::Claims => ("claim", "claims"),
+        Register::Questions => ("question", "questions"),
+        Register::Conflicts => ("conflict", "conflicts"),
+        Register::Glossary => ("term", "terms"),
+    };
+    let row_count_label = {
+        let n = if reg == Register::Claims {
+            view.claims().len()
+        } else {
+            rows.len()
+        };
+        match n {
+            1 => format!("1 {one}"),
+            n => format!("{} {many}", format_comma_separated(n)),
         }
     };
 
@@ -1265,7 +1423,9 @@ pub fn build_register_view(
         title: register_title(reg).to_owned(),
         subtitle: register_subtitle(reg).to_owned(),
         caption: register_caption(reg),
+        column_labels: columns.iter().map(|c| column_label(c)).collect(),
         columns,
+        glossary: (reg == Register::Glossary).then(|| build_glossary_view(view, planned)),
         show_claims_filter: false,
         filter_options: Vec::new(),
         conflict_boxes,
@@ -1294,7 +1454,7 @@ fn build_claims_index(view: &LabelledView, planned: &PlannedPaths) -> ClaimsInde
             label: format!("{} to {}", part.first_id, part.last_id),
             count_label: match part.count {
                 1 => "1 claim".to_owned(),
-                n => format!("{n} claims"),
+                n => format!("{} claims", format_comma_separated(n)),
             },
         };
         let entry = area_map
@@ -1311,7 +1471,7 @@ fn build_claims_index(view: &LabelledView, planned: &PlannedPaths) -> ClaimsInde
             code,
             count_label: match count {
                 1 => "1 claim".to_owned(),
-                n => format!("{n} claims"),
+                n => format!("{} claims", format_comma_separated(n)),
             },
             parts,
         })
@@ -1447,7 +1607,7 @@ pub fn build_claims_part_view(
 
     let row_count_label = match rows.len() {
         1 => "1 row".to_owned(),
-        n => format!("{n} rows"),
+        n => format!("{} rows", format_comma_separated(n)),
     };
 
     let title = format!(
@@ -1455,7 +1615,7 @@ pub fn build_claims_part_view(
         part.area_name, part.ordinal, part.of
     );
 
-    let columns = Register::Claims.columns().iter().map(|c| c.name).collect();
+    let columns: Vec<&'static str> = Register::Claims.columns().iter().map(|c| c.name).collect();
     let part_csv_path = csv_copy::claims_part_output_path(&part.area_code, part.part);
     let csv_file_name = part_csv_path
         .strip_prefix("data/")
@@ -1470,7 +1630,9 @@ pub fn build_claims_part_view(
         title,
         subtitle: register_subtitle(Register::Claims).to_owned(),
         caption: register_caption(Register::Claims),
+        column_labels: columns.iter().map(|c| column_label(c)).collect(),
         columns,
+        glossary: None,
         show_claims_filter: true,
         filter_options: claims_filter_options(),
         conflict_boxes: Vec::new(),
@@ -1519,10 +1681,7 @@ pub fn render_claims_part_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let lib_crumb = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let lib_crumb = Crumb::linked("Home", "index.html", planned);
     let claims_crumb = Crumb::linked("Claims", output_path(Register::Claims), planned);
     let current_crumb_label = format!("{}, part {} of {}", part.area_name, part.ordinal, part.of);
     let crumbs = [
@@ -1567,10 +1726,7 @@ pub fn render_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let lib_crumb = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let lib_crumb = Crumb::linked("Home", "index.html", planned);
     let crumbs = [lib_crumb, Crumb::current(title)];
     render_frame_page(&FrameInput {
         output_path: path,

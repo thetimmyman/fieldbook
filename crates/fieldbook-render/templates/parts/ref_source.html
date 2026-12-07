@@ -1,0 +1,1 @@
+<p class="ref-src">{% if let Some(href) = &r.href %}<a href="{{ href }}"><b>{{ r.title }}</b></a>{% else %}<b>{{ r.title }}</b>{% endif %}{% if let Some(loc) = &r.locator %}, {{ loc }}{% endif %}{% if let Some(date) = &r.date_text %}, {{ date }}{% endif %}{% if let Some(note) = &r.note %} ({{ note }}){% endif %}.</p>
