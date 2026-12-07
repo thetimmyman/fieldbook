@@ -43,7 +43,7 @@ The certified-data deviation, Class Deviation 2026-O0048 Revision 1, applies in 
 
 Synthetic example. The numbers are made up.
 
-An invented DoD prime is awarded a contract on the first of September 2026 with an expected value of 8 million. Under the deviation that applies after June 30, 2026, 8 million is below the 10 million figure; under the older figure of 2.5 million it would have been above. The finance director therefore asks first which instrument the contract carries and which award date applies before deciding whether certified data are needed, and reads the contract's exception language, since the threshold applies unless an exception applies.
+An invented DoD prime is awarded a contract on the first of September 2026 with an expected value of 8 million. Under the deviation that applies to awards after June 30, 2026, 8 million is below the 10 million figure [@CL-EST-0002]; under the older figure of 2.5 million it would have been above [@CL-EST-9457]. The finance director therefore asks first which instrument the contract carries and which award date applies before deciding whether certified data are needed, and reads the contract's exception language, since the threshold applies unless an exception applies.
 
 ## Never confuse
 
@@ -59,4 +59,5 @@ Where the executed contracts and modifications are kept, and who confirms their 
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Cited the thresholds in the worked example.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article on the FAR overhaul and DoD class deviations, assembled from existing claims and linking the detailed pages.
