@@ -105,7 +105,6 @@
   // every storage access throw.
   async function scenario(how) {
     $('stage').innerHTML =
-      '<header class="topbar"><div class="topbar-end"><a class="build-date-link" href="about.html">Built</a></div></header>' +
       '<main id="fb:main" tabindex="-1"><section class="panel plan-panel"><div class="panel-h">' +
       '<h3 id="fb:plan-timeline-head">Timeline</h3><span class="meta"></span></div><div class="panel-b">' +
       '<div class="tl90" data-axis-max="90"><div class="tl-axis-row"></div></div></div></section>' +
@@ -170,7 +169,7 @@
       await scenario({ stored: '2026-11-01' });
       var p = parts();
       check(!p.chip.hidden && p.chip.textContent === say('day_n_of_90', 13), 'the chip reads ' + say('day_n_of_90', 13) + ', not ' + p.chip.textContent);
-      check(p.chip.nextElementSibling && p.chip.nextElementSibling.classList.contains('build-date-link'), 'the chip sits before the build-date link');
+      check(p.chip.nextElementSibling && p.chip.nextElementSibling.classList.contains('meta') && p.chip.parentNode.classList.contains('panel-h'), 'the chip sits in the plan header, before its day line');
       check(!p.chip.hasAttribute('title'), 'the chip has no tooltip');
     });
 

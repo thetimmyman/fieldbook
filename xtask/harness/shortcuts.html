@@ -15,19 +15,17 @@
 <script src="assets/app.js" defer></script>
 </head>
 <body data-harness="@MODE@">
-<header class="topbar">
-  <button class="btn ghost icon-btn menu-btn" id="fb:menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fb:sidebar"></button>
-  <div class="topbar-end">
-    <a class="searchbox" id="fb:searchBtn" href="ids.html"><span>Search the library</span></a>
-  </div>
+<input class="wk-nav-toggle" type="checkbox" id="fb:nav" aria-label="Show the navigation">
+<header class="wk-top">
+  <label class="wk-menu" for="fb:nav" aria-label="Open navigation"></label>
+  <form class="wk-find" role="search" action="search.html" method="get">
+    <input id="fb:find" type="search" name="q" placeholder="Search the library" aria-label="Search the library" autocomplete="off">
+  </form>
 </header>
 <aside class="sidebar" id="fb:sidebar" aria-label="Navigation">
-  <button class="btn ghost icon-btn sidebar-close" id="fb:sidebarCloseBtn" type="button" aria-label="Close navigation"></button>
-  <div class="side-foot">
-    <button class="btn ghost sm keys-link" id="fb:keysBtn" type="button" hidden>Keyboard shortcuts <kbd>?</kbd></button>
-  </div>
+  <a href="ids.html">All IDs</a>
 </aside>
-<div class="scrim" id="fb:scrim" hidden></div>
+<label class="wk-scrim" for="fb:nav"></label>
 <main id="fb:main" tabindex="-1">
   <input type="text" id="harness-field" aria-label="A text field">
 </main>
