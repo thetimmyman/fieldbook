@@ -629,7 +629,7 @@ function paletteRows(ix, text) {
 // The six page leads with the latest as_of, compared as written.
 function latestPages(ix) {
   return ix.docs.map(asHit).filter(function (h) {
-    return /^(page|clause)$/.test(h.kind) && !h.parent && h.as_of;
+    return /^(page|clause)$/.test(h.kind) && h.id.indexOf('#') < 0 && h.as_of;
   }).sort(function (a, b) {
     return a.as_of < b.as_of ? 1 : a.as_of > b.as_of ? -1 : a.unit - b.unit;
   }).slice(0, 6);

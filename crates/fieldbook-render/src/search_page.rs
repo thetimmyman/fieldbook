@@ -98,7 +98,7 @@ fn meta_line(
     parts.join(" \u{b7} ")
 }
 
-/// The page leads (kind `page` or `clause`, no parent) with the latest `as_of` as written, latest
+/// The page leads (kind `page` or `clause`, no `#` in the id) with the latest `as_of` as written, latest
 /// first, ties in unit order, which is natural id order. A lead with no `as_of` is left out.
 #[must_use]
 pub fn latest_pages(index: &Index) -> Vec<LatestRow> {
@@ -107,7 +107,7 @@ pub fn latest_pages(index: &Index) -> Vec<LatestRow> {
         .iter()
         .filter(|d| {
             matches!(d.kind.as_str(), "page" | "clause")
-                && d.parent.is_empty()
+                && !d.id.contains('#')
                 && !d.as_of.is_empty()
         })
         .collect();

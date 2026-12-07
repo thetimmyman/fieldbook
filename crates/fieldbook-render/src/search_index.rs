@@ -101,7 +101,8 @@ pub fn cut_section_snippet(id: &str, snippet: &str) -> String {
 /// Builds the edition's [`Index`] over the page, section and term units of `view` alone. Section
 /// snippets are cut to [`SECTION_SNIPPET_MAX`] code points ([`cut_section_snippet`]). A term's
 /// entry carries its aliases as written, joined with `|`, in the `parent` position, which is empty
-/// for a term otherwise. The URL schemes are removed last from every display string
+/// for every other unit: a section's page title is the title of the entry named by its id before
+/// the `#`. The URL schemes are removed last from every display string
 /// ([`strip_url_schemes`]).
 #[must_use]
 pub fn build(view: &LabelledView) -> Index {
@@ -123,6 +124,11 @@ pub fn build(view: &LabelledView) -> Index {
         {
             // The result row shows the plain type name where the status was, never "draft".
             doc.status = (*name).to_owned();
+        }
+        if doc.kind != "term" && doc.id.contains('#') {
+            // A section's parent is its page's title, which the page lead's own entry already
+            // holds; `search.js` reads it from there.
+            doc.parent.clear();
         }
         doc.snippet = strip_citation_markers(&cut_section_snippet(&doc.id, &doc.snippet));
         if doc.kind == "term"

@@ -96,11 +96,14 @@ function rank(ix, text, limit) {
       if (v > 0) { matched[u] += 1; sum[u] += v; }
     });
   });
+  var lead = {};
+  ix.docs.forEach(function (d) { if (d[0].indexOf('#') < 0) lead[d[0]] = d[2]; });
   ix.docs.forEach(function (d, u) {
     var exact = isExact(d, s), w = lex(norm(d[2])).map(stem), t = 0, h;
     if (!exact && !matched[u]) return;
     toks.forEach(function (k) { if (w.indexOf(stem(k)) >= 0) t += 1; });
     h = hit(d, u, matched[u], sum[u], exact);
+    if (d[0].indexOf('#') > 0) h.parent = lead[pageOf(d[0])] || '';
     h.t = t;
     h.p = d[1] == 'page';
     hits.push(h);
