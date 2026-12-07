@@ -3,9 +3,9 @@
 //! **Responsibility.** Render a [`PageEntry`] and [`LabelledView`] into `templates/page.html`
 //! (and wrap it in the global frame via [`crate::frame::wrap`]), keeping the eight parts in
 //! the order of [`fieldbook_core::strings::parts`], computing `review_by` through
-//! [`fieldbook_core::review::page_review_by`], building Part 7 (`Sources`) strictly from
+//! [`fieldbook_core::review::page_review_by`], building the numbered References strictly from
 //! resolved citations via [`crate::sources_block`], and rendering Part 8 (`Change note`),
-//! `ConflictBox`es, and `EvidenceCard`s.
+//! and `ConflictBox`es.
 
 use std::collections::BTreeSet;
 
@@ -19,7 +19,7 @@ use fieldbook_core::egress::{Dest, LabelledView};
 use fieldbook_core::ids::{ClaimId, ConflictId};
 use fieldbook_core::review::{newest_change_note_date, page_review_by};
 use fieldbook_core::schema::{
-    ChangeClass, ClaimRow, ConflictStatus, PageStatus, PageType, Readiness, Verification,
+    ChangeClass, ClaimRow, ConflictStatus, PageStatus, PageType, Verification,
 };
 use fieldbook_core::strings;
 use pulldown_cmark::{Options, Parser};
@@ -574,7 +574,7 @@ pub(crate) const fn plain_type_name(page_type: PageType) -> &'static str {
 /// One row of the `At a glance` box.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GlanceRow {
-    /// Row label (`Area`, `Subarea`, `Type`, `As of`, `Sources`, `Claims`).
+    /// Row label (`Area`, `Subarea`, `Type`, `As of`, `Claims`).
     pub label: &'static str,
     /// Row text.
     pub text: String,
@@ -594,8 +594,6 @@ pub struct ArticleView {
     pub glance: Vec<GlanceRow>,
     /// Links to the pages that replace this one; empty when none does.
     pub superseded_by_html: String,
-    /// `true` when the page's figures are synthetic examples to replace with company records.
-    pub synthetic_figures: bool,
     /// The Purpose part, rendered with no heading; empty when the part says nothing.
     pub lead_html: String,
     /// Anchor of the Purpose heading, kept on the lead so earlier links still land.
@@ -643,7 +641,7 @@ pub fn render_main_in(
     render_main_with_packs(page, view, store, planned, &packs, &links)
 }
 
-/// The `Area`, `Subarea`, `Type`, `As of`, `Sources` and `Claims` rows of `At a glance`; a count
+/// The `Area`, `Subarea`, `Type`, `As of`, source count and `Claims` rows of `At a glance`; a count
 /// of zero is not a row.
 fn build_glance(
     from_path: &str,
@@ -687,7 +685,7 @@ fn build_glance(
     ];
     if source_count > 0 {
         rows.push(GlanceRow {
-            label: "Sources",
+            label: strings::parts()[6],
             text: source_count.to_string(),
             href: None,
         });
@@ -870,7 +868,6 @@ pub fn render_main_with_packs(
             distinct_claims.len(),
         ),
         superseded_by_html: render_superseded_by(&from_path, page, view, planned),
-        synthetic_figures: page.meta.readiness == Readiness::SyntheticNow,
         lead_html: if purpose.is_empty {
             String::new()
         } else {
@@ -958,7 +955,5 @@ pub fn render_page_with_packs(
     })
 }
 
-/// The heading of the Sources part as the reader shows it (design revision 29, change 4).
+/// The heading of the references part as the reader shows it (design revision 29, change 4).
 pub(crate) const REFERENCES_HEADING: &str = "References";
-/// The heading of the Change note part as the reader shows it.
-pub(crate) const HISTORY_HEADING: &str = "Page history";

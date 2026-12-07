@@ -4,9 +4,6 @@
     {% if !article.superseded_by_html.is_empty() %}
     <p class="wk-note" role="note">This page is superseded. It is replaced by {{ article.superseded_by_html|safe }}.</p>
     {% endif %}
-    {% if article.synthetic_figures %}
-    <p class="wk-note" role="note">The figures on this page are synthetic examples. Replace them with company records before using them.</p>
-    {% endif %}
     {% if !article.lead_html.is_empty() %}
     <div class="wk-lead" id="{{ article.lead_anchor }}">
       {{ article.lead_html|safe }}

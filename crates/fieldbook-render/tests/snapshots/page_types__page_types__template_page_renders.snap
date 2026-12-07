@@ -77,9 +77,6 @@ expression: html
     <h1 class="wk-h1">Synthetic fill-in template for a cost baseline update note</h1>
     
     
-    <p class="wk-note" role="note">The figures on this page are synthetic examples. Replace them with company records before using them.</p>
-    
-    
     <div class="wk-lead" id="purpose">
       <p>Provide a blank text template for recording a synthetic <span class="term" data-pv="term:cost_baseline" data-pv-title="cost baseline" data-pv-body="Synthetic time-phased budget basis used to measure synthetic estimating variance.">cost baseline</span> update.</p>
 

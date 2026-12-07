@@ -236,7 +236,7 @@ mod page_types {
             "brief must render inside a BriefSheet (.sheet)"
         );
         let rendered_headings = extract_part_headings(&html);
-        let mut expected: Vec<String> = strings::brief_parts()
+        let expected: Vec<String> = strings::brief_parts()
             .iter()
             .map(|&s| s.to_owned())
             .collect();

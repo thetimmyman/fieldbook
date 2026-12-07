@@ -4273,6 +4273,10 @@ dialog.dlg .note:empty {
   font-size: var(--text-lg);
 }
 
+.wk-prose .sheet > .part:first-child h2 {
+  margin-top: 0;
+}
+
 .wk-lead > :last-child {
   margin-bottom: 0;
 }
@@ -4295,8 +4299,20 @@ dialog.dlg .note:empty {
   color: var(--color-fg);
 }
 
+.wk-refs .cite-back {
+  display: inline;
+  margin: 0;
+}
+
 .wk-refs .cite-back a {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
   color: var(--color-accent);
+}
+
+.wk-prose .cite-n {
+  margin: 0 0 0 var(--space-0-5);
 }
 
 .wk-history {

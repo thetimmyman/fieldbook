@@ -1771,13 +1771,13 @@ mod build {
             delivered.contains("href=\"../../originals/S-0004-v1.pdf#page=14\""),
             "single-page citation must link to the shipped PDF at its page:\n{delivered}"
         );
-        assert!(delivered.contains("<span class=\"loc\">p. 14</span>"));
+        assert!(delivered.contains(", p. 14,"));
         // A range: the first page, never the last.
         assert!(
             delivered.contains("href=\"../../originals/S-0004-v1.pdf#page=30\""),
             "a pp. citation must link to the first page of the range:\n{delivered}"
         );
-        assert!(delivered.contains("<span class=\"loc\">pp. 30-31</span>"));
+        assert!(delivered.contains(", pp. 30-31,"));
         assert!(!delivered.contains("#page=31"));
         // A metadata-only version keeps its source page and its lock.
         assert!(
@@ -1787,7 +1787,7 @@ mod build {
         assert!(!delivered.contains("originals/S-0001"));
         // A held version is plain text with its escaped reason, and has no href of either kind.
         assert!(
-            delivered.contains("Held: Held &lt;for&gt; review &amp; test."),
+            delivered.contains("Held: Held &#60;for&#62; review &#38; test."),
             "a held citation shows its escaped reason:\n{delivered}"
         );
         assert!(!delivered.contains("S-0005-v1.html") && !delivered.contains("originals/S-0005"));
@@ -1806,7 +1806,7 @@ mod build {
             claim_only.contains("href=\"../../originals/S-0004-v1.pdf#page=20\""),
             "the claim's own locator must route its Sources row:\n{claim_only}"
         );
-        assert!(claim_only.contains("<span class=\"loc\">pp. 20-21</span>"));
+        assert!(claim_only.contains(", pp. 20-21,"));
         assert!(!claim_only.contains("#page=21"));
     }
 
@@ -2924,6 +2924,15 @@ mod build {
         out
     }
 
+    /// Every `id` attribute of the page: a part's anchor is its heading, the lead, References or
+    /// Page history.
+    fn element_ids(html: &str) -> Vec<String> {
+        html.split(" id=\"")
+            .skip(1)
+            .map(|rest| rest.split('"').next().unwrap_or_default().to_owned())
+            .collect()
+    }
+
     /// Every section fragment of the delivered index equals a heading id of the delivered page,
     /// with a repeated heading and a non-ASCII heading on the page; and a two-sentence Purpose
     /// gives the lead its first paragraph while summaries use its first sentence.
@@ -2963,10 +2972,10 @@ mod build {
             sections += 1;
             let html = std::fs::read_to_string(edition.join(format!("p/{page_id}.html")))
                 .unwrap_or_else(|e| panic!("p/{page_id}.html: {e}"));
-            let headings = heading_ids(&html);
+            let headings = element_ids(&html);
             assert!(
                 headings.iter().any(|h| h == fragment),
-                "section {id} must link to a rendered heading of p/{page_id}.html: {headings:?}"
+                "section {id} must link to a rendered anchor of p/{page_id}.html: {headings:?}"
             );
         }
         assert!(sections > 0, "the index holds section units");

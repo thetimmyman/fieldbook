@@ -25,7 +25,6 @@ mod page {
     use fieldbook_render::page::{render_due_claims, render_main, render_page};
     use fieldbook_render::site::{self, PlannedPaths};
 
-    const APP_CSS: &str = include_str!("../assets/app.css");
     const CORPUS_TOML: &str =
         include_str!("../../../tests/fixtures/corpus-mini/corpus/corpus.toml");
     const ASSISTANT_MD: &str =
@@ -693,7 +692,7 @@ mod page {
         };
         let rest = &html[start_idx..];
         let end_tag = "</section>";
-        let end_idx = rest.find(end_tag).expect("closing tag");
+        let end_idx = rest.find(end_tag).unwrap();
         rest[..end_idx + end_tag.len()].to_owned()
     }
 
@@ -1026,11 +1025,6 @@ mod page {
         );
         let (_model, view) = load_view(tree);
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
-        let page = view
-            .pages()
-            .iter()
-            .find(|p| p.id.as_str() == "cmp-system-review")
-            .unwrap();
         let claim = view
             .claims()
             .iter()
@@ -1126,17 +1120,11 @@ mod page {
         }
         tree.insert_bytes("corpus/registers/claims.csv", csv_text(&rows).into_bytes());
         let (_model, view) = load_view(tree);
-        let page = view
-            .pages()
-            .iter()
-            .find(|p| p.id.as_str() == "cmp-system-review")
-            .unwrap();
         let unknown = day_one::render(&view, &released_build()).unwrap();
         assert!(
             unknown.matches(row).count() < known_rows,
             "an unknown review date is never overdue:\n{unknown}"
         );
-        let _ = page;
 
         // The viewer's own date decides, in the page script; the build reads no clock.
         assert!(APP_JS.contains("rows[j].getAttribute('data-claim-review-by')"));
