@@ -45,7 +45,7 @@ A covered transaction includes a covered control transaction and a covered inves
 
 Synthetic example. The numbers are made up.
 
-A foreign investor proposes to buy 8 percent of the voting stock of a U.S. machining company that makes defense articles on the United States Munitions List, for a seat as board observer. Because the company is a TID U.S. business and the observer right is a listed right, the investment can be a covered investment even though the stake is far below any control level, unless the investor is an excepted investor. If the investor were instead to buy 8 percent solely for passive investment with no such rights, the 10-percent passive rule for control transactions would be the one to test. Filing a declaration and waiting through the 30-day assessment period is one route; a written notice with the fee and a 45-day review is the other.
+A foreign investor proposes to buy 8 percent of the voting stock of a U.S. machining company that makes defense articles on the United States Munitions List, for a seat as board observer. Because the company is a TID U.S. business and the observer right is a listed right, the investment can be a covered investment even though the stake is far below any control level, unless the investor is an excepted investor. If the investor were instead to buy 8 percent solely for passive investment with no such rights, the 10-percent passive rule for control transactions would be the one to test [@CL-MNA-0731]. Filing a declaration and waiting through the 30-day assessment period [@CL-MNA-0635] is one route; a written notice with the fee and a 45-day review [@CL-MNA-0640] is the other.
 
 ## Never confuse
 
@@ -62,4 +62,5 @@ Whether any foreign person holds or could acquire an interest, board seat or acc
 ## Change note
 
 - COMPATIBLE_EXTENSION, 2026-12-06: Restored the finality bar on the divestment authority and cited the thirty-day filing deadline.
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations and scope qualifiers from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for foreign investment review, assembled from existing claims and linking the detailed pages in this area.

@@ -39,7 +39,7 @@ Financial statements of a business acquired or to be acquired must be filed for 
 
 Synthetic example. The numbers are made up.
 
-A registrant buys a business whose significance conditions measure 15, 35 and 25 percent. The highest is 35 percent, above 20 but not above 40, so statements are required for at least the most recent fiscal year and the most recent interim period. If one condition had measured 45 percent, the two most recent fiscal years and any interim periods would be needed. If the registrant closed on 1 March and omitted the statements from its registration, the filing under Form 8-K would be due no later than 75 days after consummation, that is after 1 March [@CL-MNA-0771], provided the registrant is not one of the excluded issuers [@CL-MNA-0770].
+A registrant buys a business whose significance conditions measure 15, 35 and 25 percent. The highest is 35 percent, above 20 but not above 40, so statements are required for at least the most recent fiscal year and the most recent interim period [@CL-MNA-0677]. If one condition had measured 45 percent, the two most recent fiscal years and any interim periods would be needed [@CL-MNA-0678]. If the registrant closed on 1 March and omitted the statements from its registration, the filing under Form 8-K would be due no later than 75 days after consummation, that is after 1 March [@CL-MNA-0771], provided the registrant is not one of the excluded issuers [@CL-MNA-0770].
 
 ## Never confuse
 
@@ -56,4 +56,5 @@ What acquisition mandate, decision criteria and diligence scope the company has 
 ## Change note
 
 - COMPATIBLE_EXTENSION, 2026-12-06: Restored the to-be-acquired scope of the aggregate test, the retrospective-revision exception to the pro forma period limit, and cited the 75-day deadline.
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations and scope qualifiers from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for acquisition financial statements and pro forma information, assembled from existing claims and linking the detailed pages in this area.
