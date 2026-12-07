@@ -1086,6 +1086,10 @@ a:hover {
   margin: 0 0 var(--space-4);
 }
 
+.wk-h1 + .wk-inline {
+  margin-top: var(--space-4);
+}
+
 .wk-refs ol {
   list-style: none;
   counter-reset: wkref;
