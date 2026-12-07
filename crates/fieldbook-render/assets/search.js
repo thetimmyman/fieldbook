@@ -85,7 +85,7 @@ function rank(ix, text, limit) {
     var score = new Array(n).fill(0), j = lowerBound(terms, tok), c = 0;
     function post(list, half) {
       for (var p = 0; p + 1 < list.length; p += 2) {
-        var v = half ? Math.floor(list[p + 1] / 2) : list[p + 1];
+        var v = half ? list[p + 1] >> 1 : list[p + 1];
         if (list[p] < n && v > score[list[p]]) score[list[p]] = v;
       }
     }
@@ -162,7 +162,7 @@ function el(tag, cls, text) {
   return e;
 }
 
-// Holds up to cap term rows within limit in original order.
+// Holds up to cap term rows within limit.
 function hold(rows, limit, cap) {
   var t = [], r = [];
   rows.forEach(x => { (x.kind === 'term' && t.length < cap && t.length < limit ? t : r).push(x); });
@@ -172,7 +172,7 @@ function hold(rows, limit, cap) {
 
 function has(w, words) { return words.some(q => norm(w).startsWith(q)); }
 
-// Appends str to node with query words in mark elements.
+// Appends str with query words in marks.
 function marks(node, str, words) {
   var from = 0, s = str || '';
   s.replace(WORDS, (w, at) => {
@@ -218,7 +218,7 @@ function render(hits, text, list) {
   });
 }
 
-// Renders the first rows; returns the count.
+// Renders first rows; returns count.
 function run(text, limit, list) {
   var ix = window.FB_INDEX, v = view(ix, rank(ix, text).hits);
   var all = v.exact.concat(v.pages, v.other);
@@ -230,7 +230,7 @@ function usable(ix) {
   return ix && ix.v === 1 ? Promise.resolve(ix) : Promise.reject(ix ? 'version' : 'failed');
 }
 
-// Adds the index script once; a Skeleton only after SKELETON_DELAY_MS.
+// Adds the index script once; Skeleton after SKELETON_DELAY_MS.
 function load() {
   if (pending) return pending;
   if (window.FB_INDEX) return (pending = usable(window.FB_INDEX));
@@ -284,9 +284,9 @@ function paint() {
   });
 }
 
-// A bad #q= escape is ''; any other hash is null.
+// #q= wins over ?q= (+ is a space there). A bad escape is ''; no q= is null.
 function fromHash() {
-  var h = location.hash;
+  var h = location.hash || location.search.replace(/\+/g, ' ').replace('?', '#');
   if (!/^(#q=|$)/.test(h)) return null;
   try { return decodeURIComponent(h.slice(3)); } catch (e) { return ''; }
 }
