@@ -54,7 +54,7 @@ Contractors that are debarred, suspended, proposed for debarment or voluntarily 
 
 Synthetic example. The numbers are made up.
 
-A prime contractor plans a $200,000 subcontract with a supplier that has a SAM exclusion record, and the item is not a COTS item. Because the amount is above the clause threshold on the award date, the prime may not proceed without first giving the contracting officer a written notice from a corporate officer that names the supplier, the reason for the listing, the compelling reason to proceed and the controls the prime will use.
+A prime contractor plans a $200,000 subcontract with a supplier that has a SAM exclusion record, and the item is not a COTS item. Because the amount is above the clause threshold on the award date [@CL-SUP-0764], the prime may not proceed without first giving the contracting officer a written notice from a corporate officer that names the supplier, the reason for the listing, the compelling reason to proceed and the controls the prime will use.
 
 ## Never confuse
 

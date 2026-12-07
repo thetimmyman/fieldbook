@@ -37,7 +37,7 @@ Stop-work orders. On notice of a protest or a determination that one is likely, 
 
 Synthetic example. The numbers are made up.
 
-A cost-reimbursement contractor receives a written change order on day 0 that adds work estimated at 150,000. Because that exceeds $100,000, the contracting officer may require change order accounting. The contractor asserts its right to an adjustment by day 30.
+A cost-reimbursement contractor receives a written change order on day 0 that adds work estimated at 150,000. Because that exceeds $100,000, the contracting officer may require change order accounting [@CL-CLS-0207]. The contractor asserts its right to an adjustment by day 30 [@CL-CLS-1079].
 
 ## Never confuse
 

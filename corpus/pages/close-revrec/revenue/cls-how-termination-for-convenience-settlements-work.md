@@ -43,7 +43,7 @@ Inventory. Complete inventory disposal schedules are due within 120 days from th
 
 Synthetic example. The numbers are made up.
 
-A fixed-price contract worth 1,000 is terminated. The contractor submits a proposal on the inventory basis with 600 of allocable costs and a profit allowance on work done. It requests a partial payment of 90 percent of 200 of direct termination inventory cost, which is 180, less any unliquidated progress payments allocable to the terminated portion.
+A fixed-price contract worth 1,000 is terminated. The contractor submits a proposal on the inventory basis with 600 of allocable costs and a profit allowance on work done. It requests a partial payment of 90 percent of 200 of direct termination inventory cost [@CL-CLS-0933], which is 180, less any unliquidated progress payments allocable to the terminated portion [@CL-CLS-0935].
 
 ## Never confuse
 

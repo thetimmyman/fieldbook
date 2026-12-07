@@ -57,7 +57,7 @@ Unusual progress payments need predelivery expenditures that are large relative 
 
 Synthetic example. The numbers are made up.
 
-A large business (the small business rates differ, as above) holds a fixed-price contract priced at $10,000,000 with the 80 percent DoD customary rate. It has incurred $4,000,000 of eligible cost and has received no earlier progress payments. The request is 80 percent of $4,000,000, which is $3,200,000. A later delivery invoice of $1,000,000 is reduced by the lesser of the unliquidated balance and 80 percent of the invoice, so $800,000 is deducted and $200,000 is paid in cash.
+A large business (the small business rates differ, as above) holds a fixed-price contract priced at $10,000,000 with the 80 percent DoD customary rate [@CL-CTF-0001]. It has incurred $4,000,000 of eligible cost and has received no earlier progress payments. The request is 80 percent of $4,000,000 [@CL-CTF-0102], which is $3,200,000. A later delivery invoice of $1,000,000 is reduced by the lesser of the unliquidated balance and 80 percent of the invoice [@CL-CTF-0491], so $800,000 is deducted and $200,000 is paid in cash.
 
 ## Never confuse
 

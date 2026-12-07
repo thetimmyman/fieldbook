@@ -41,7 +41,7 @@ The contracting officer documents the reason for the contract type risk value in
 
 Synthetic example. The numbers are made up.
 
-Block 20 total contract costs are 1,000, and the contracting officer assigns the standard normal performance risk value of 5 percent. The performance risk objective is the value multiplied by the base, so 50 [@CL-EST-0774; @CL-EST-0778; @CL-EST-0779]. A working capital adjustment, if the contract were fixed-price with progress payments, would be capped at 4 percent of those costs, so 40 at most [@CL-EST-0780; @CL-EST-0782].
+Block 20 total contract costs are 1,000, and the contracting officer assigns the standard normal performance risk value of 5 percent [@CL-EST-0778]. The performance risk objective is the value multiplied by the base, so 50 [@CL-EST-0774; @CL-EST-0778; @CL-EST-0779]. A working capital adjustment, if the contract were fixed-price with progress payments, would be capped at 4 percent of those costs, so 40 at most [@CL-EST-0780; @CL-EST-0782].
 
 ## Never confuse
 

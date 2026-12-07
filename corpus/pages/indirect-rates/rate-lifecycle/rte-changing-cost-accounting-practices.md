@@ -42,7 +42,7 @@ There are three kinds of change, plus noncompliance. A required change is one ne
 
 Synthetic example. The numbers are made up.
 
-A contractor moves its G&A allocation from total cost input to value-added input after new low-material work arrives. It gives the CFAO notice more than 60 days before the change and submits a GDM proposal. Estimated cost to complete rises by 50,000 on flexibly-priced contracts and falls by 30,000 on fixed-price contracts; under the section's tests both are increased cost to the Government [@CL-RTE-0614; @CL-RTE-0615], so the increase is 80,000 before any effect on incentives, fees and profits.
+A contractor moves its G&A allocation from total cost input to value-added input after new low-material work arrives. It gives the CFAO notice more than 60 days before the change [@CL-RTE-0711] and submits a GDM proposal. Estimated cost to complete rises by 50,000 on flexibly-priced contracts and falls by 30,000 on fixed-price contracts; under the section's tests both are increased cost to the Government [@CL-RTE-0614; @CL-RTE-0615], so the increase is 80,000 before any effect on incentives, fees and profits.
 
 ## Never confuse
 

@@ -47,7 +47,7 @@ Approval follows a fixed path. If the contracting officer finds one or more mate
 
 Synthetic example. The numbers are made up.
 
-A contractor wins a cost-plus contract valued at 60 million and another valued at 120 million. Under the Revision 1 thresholds the first needs a system that complies with the standard and the second needs one the cognizant agency has determined compliant.
+A contractor wins a cost-plus contract valued at 60 million and another valued at 120 million. Under the Revision 1 thresholds the first needs a system that complies with the standard and the second needs one the cognizant agency has determined compliant [@CL-PRG-0001; @CL-PRG-0002].
 
 ## Never confuse
 
