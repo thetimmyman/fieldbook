@@ -10,11 +10,13 @@ use std::collections::BTreeMap;
 
 use fieldbook_core::egress::LabelledView;
 use fieldbook_core::ids::ClaimId;
-use fieldbook_core::schema::{ClaimKind, Verification};
+use fieldbook_core::schema::{ClaimKind, Lifecycle, SourceRow, Verification};
 
-use crate::cite::OriginalAvailability;
+use crate::cite::{OriginalAvailability, located_original_href};
 use crate::inline::{CitationMarker, CitationTarget, find_claim, find_source};
-use crate::links::{escape_html, render_citation_chip_with, render_claim_mark};
+use crate::links::{
+    claim_href, escape_html, render_citation_chip_with, render_claim_mark, version_href,
+};
 use crate::site::PlannedPaths;
 
 /// 12×12 stroke check icon (`HANDOFF.md` §7).
@@ -63,11 +65,96 @@ pub fn render_verification_chips(ver: Verification, kind: ClaimKind) -> String {
     out
 }
 
+/// The register's own word for a claim's status, as the quiet `Status:` line of a Reference
+/// says it: no colour, icon or certification beyond what the register records.
+#[must_use]
+pub const fn status_word(ver: Verification) -> &'static str {
+    match ver {
+        Verification::PrimarySourceSupported => "Supported",
+        Verification::Unchecked => "Unchecked",
+        Verification::Stale => "Stale",
+        Verification::Unresolved => "Unresolved",
+        Verification::Contradicted => "Contradicted",
+    }
+}
+
+/// The source a Reference names: its title, the cited place, the effective date and the
+/// version id that the quiet line prints. Built from the same link rules as the citation chip.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReferenceSource {
+    /// Version identifier (`S-nnnn-v<k>`), printed only on the Reference's quiet line.
+    pub version_id: String,
+    /// Source identifier (`S-nnnn`), used to count the distinct sources of a page.
+    pub source_id: String,
+    /// Source title from `sources.csv`; the version id when the version is not in the view.
+    pub title: String,
+    /// The cited place (`§ 15.403-4`, `p. 23`) when the citation names one.
+    pub locator: Option<String>,
+    /// "effective 2025-01-01", or "as of 2025-01-01" when the source has no effective date.
+    pub date_text: Option<String>,
+    /// Where the title links: the shipped original at the cited page, or the source's page.
+    pub href: Option<String>,
+    /// `Metadata only` or `Held: <reason>` when the version has no readable original.
+    pub note: Option<String>,
+}
+
+/// Builds the [`ReferenceSource`] of `version_id` cited at `locator`.
+fn reference_source(
+    from_path: &str,
+    version_id: &str,
+    locator: Option<&str>,
+    source: Option<&SourceRow>,
+    planned: &PlannedPaths,
+    availability: &OriginalAvailability,
+) -> ReferenceSource {
+    let held = source.is_some_and(|s| s.lifecycle == Lifecycle::Quarantined);
+    let metadata_only = source.is_some_and(|s| s.location.starts_with("metadata-only:"));
+    let note = if held {
+        let reason = source
+            .and_then(|s| s.note.as_deref())
+            .filter(|n| !n.is_empty())
+            .unwrap_or("held");
+        Some(format!("Held: {reason}"))
+    } else if metadata_only {
+        Some("Metadata only".to_owned())
+    } else {
+        None
+    };
+    let href = if held {
+        None
+    } else {
+        located_original_href(from_path, version_id, locator, availability)
+            .or_else(|| version_href(from_path, version_id, false, planned))
+    };
+    let date_text = source.map(|s| match s.effective_from {
+        Some(date) => format!("effective {date}"),
+        None => format!("as of {}", s.as_of),
+    });
+    ReferenceSource {
+        version_id: version_id.to_owned(),
+        source_id: version_id
+            .rsplit_once("-v")
+            .map_or(version_id, |(sid, _)| sid)
+            .to_owned(),
+        title: source.map_or_else(|| version_id.to_owned(), |s| s.title.clone()),
+        locator: locator.filter(|l| !l.is_empty()).map(str::to_owned),
+        date_text,
+        href,
+        note,
+    }
+}
+
 /// A rendered claim row inside Part 7 (`Sources`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ClaimSourceRow {
+    /// The register's status word for the claim (`Supported`, `Unchecked`, ...).
+    pub status_word: &'static str,
+    /// The cited source, or `None` when the claim names none yet.
+    pub reference: Option<ReferenceSource>,
     /// Claim identifier (`CL-...`).
     pub claim_id: String,
+    /// Link of the claim in the claims register, when that page is built.
+    pub claim_href: Option<String>,
     /// Rendered `ClaimMark` HTML (`<a>` if the claim's part page `claims/<AREA>-<part>.html` is planned, `<span>` otherwise).
     pub claim_mark_html: String,
     /// Rendered verification `StatusChip` HTML.
@@ -90,6 +177,8 @@ pub struct ClaimSourceRow {
 /// without inventing a claim, verification status, or quote.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DirectVersionSourceRow {
+    /// The cited source version.
+    pub reference: ReferenceSource,
     /// Rendered `CitationChip` HTML (`S-nnnn-v<k>` and optional locator).
     pub citation_chip_html: String,
     /// Source title from `sources.csv` when present in the view.
@@ -210,7 +299,16 @@ pub fn build_sources_rows(
                     planned,
                     availability,
                 );
+                let reference = reference_source(
+                    from_path,
+                    version_id.as_str(),
+                    locator.as_deref(),
+                    source_row,
+                    planned,
+                    availability,
+                );
                 SourceRowKind::Version(DirectVersionSourceRow {
+                    reference,
                     citation_chip_html,
                     title: source_row.map(|s| s.title.clone()),
                     publisher: source_row.map(|s| s.publisher.clone()),
@@ -271,9 +369,29 @@ fn build_claim_row(
     let status_chip_html = render_verification_chips(ver, claim_kind);
 
     let citation_chip_html = claim_citation_chip(from_path, claim, view, planned, availability);
+    let reference = claim
+        .and_then(|c| {
+            c.source_id
+                .as_ref()
+                .zip(c.version)
+                .map(|zipped| (c, zipped))
+        })
+        .map(|(c, (sid, ver_num))| {
+            reference_source(
+                from_path,
+                &format!("{sid}-v{ver_num}"),
+                c.locator.as_deref(),
+                find_source(view, sid, ver_num),
+                planned,
+                availability,
+            )
+        });
 
     ClaimSourceRow {
+        status_word: status_word(ver),
+        reference,
         claim_id: claim_id.to_string(),
+        claim_href: claim_href(from_path, claim_id, planned),
         claim_mark_html,
         status_chip_html,
         citation_chip_html,

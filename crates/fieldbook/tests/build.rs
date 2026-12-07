@@ -169,8 +169,9 @@ mod build {
             index_html.contains("id=\"areas\""),
             "the home page has its area index"
         );
-        assert!(index_html.contains("<nav aria-label=\"Sections\">"));
-        assert!(index_html.contains("<details class=\"fold nav-more\">"));
+        assert!(index_html.contains("<aside class=\"wk-side\""));
+        assert!(index_html.contains("<header class=\"wk-top\">"));
+        assert!(!index_html.contains("<nav aria-label=\"Sections\">"));
         assert!(!index_html.contains("class=\"not-available\""));
     }
 
@@ -1206,17 +1207,15 @@ mod build {
             );
         }
         for (page, permitted_rows) in [
-            ("claims.html", "5 rows"),
-            ("sources.html", "4 rows"),
-            ("questions.html", "2 rows"),
-            ("conflicts.html", "1 row"),
-            ("glossary.html", "4 rows"),
+            ("claims.html", "5 claims"),
+            ("sources.html", "4 sources"),
+            ("questions.html", "2 questions"),
+            ("conflicts.html", "1 conflict"),
+            ("glossary.html", "4 terms"),
         ] {
             let html = String::from_utf8_lossy(&plan_mixed.site.files()[page]).into_owned();
             assert!(
-                html.contains(&format!(
-                    "<span class=\"chip mono\">{permitted_rows}</span>"
-                )),
+                html.contains(&format!("<p class=\"muted\">{permitted_rows}</p>")),
                 "`{page}` must show its permitted count `{permitted_rows}`, never the unrestricted model count"
             );
         }
@@ -1270,18 +1269,17 @@ mod build {
         );
         assert_eq!(outcome.code, 0, "stderr: {}", outcome.stderr);
         for (page, permitted_rows) in [
-            ("claims.html", "5 rows"),
-            ("sources.html", "4 rows"),
-            ("questions.html", "2 rows"),
-            ("conflicts.html", "1 row"),
-            ("glossary.html", "4 rows"),
+            ("claims.html", "5 claims"),
+            ("sources.html", "4 sources"),
+            ("questions.html", "2 questions"),
+            ("conflicts.html", "1 conflict"),
+            ("glossary.html", "4 terms"),
         ] {
             let delivered = std::fs::read(handler_out.join("edition").join(page))
                 .unwrap_or_else(|e| panic!("handler must deliver `{page}`: {e}"));
             assert!(
-                String::from_utf8_lossy(&delivered).contains(&format!(
-                    "<span class=\"chip mono\">{permitted_rows}</span>"
-                )),
+                String::from_utf8_lossy(&delivered)
+                    .contains(&format!("<p class=\"muted\">{permitted_rows}</p>")),
                 "the delivered `{page}` must show `{permitted_rows}`"
             );
             assert_eq!(
@@ -1770,13 +1768,13 @@ mod build {
             delivered.contains("href=\"../../originals/S-0004-v1.pdf#page=14\""),
             "single-page citation must link to the shipped PDF at its page:\n{delivered}"
         );
-        assert!(delivered.contains("<span class=\"loc\">p. 14</span>"));
+        assert!(delivered.contains(", p. 14,"));
         // A range: the first page, never the last.
         assert!(
             delivered.contains("href=\"../../originals/S-0004-v1.pdf#page=30\""),
             "a pp. citation must link to the first page of the range:\n{delivered}"
         );
-        assert!(delivered.contains("<span class=\"loc\">pp. 30-31</span>"));
+        assert!(delivered.contains(", pp. 30-31,"));
         assert!(!delivered.contains("#page=31"));
         // A metadata-only version keeps its source page and its lock.
         assert!(
@@ -1786,7 +1784,7 @@ mod build {
         assert!(!delivered.contains("originals/S-0001"));
         // A held version is plain text with its escaped reason, and has no href of either kind.
         assert!(
-            delivered.contains("Held: Held &lt;for&gt; review &amp; test."),
+            delivered.contains("Held: Held &#60;for&#62; review &#38; test."),
             "a held citation shows its escaped reason:\n{delivered}"
         );
         assert!(!delivered.contains("S-0005-v1.html") && !delivered.contains("originals/S-0005"));
@@ -1805,7 +1803,7 @@ mod build {
             claim_only.contains("href=\"../../originals/S-0004-v1.pdf#page=20\""),
             "the claim's own locator must route its Sources row:\n{claim_only}"
         );
-        assert!(claim_only.contains("<span class=\"loc\">pp. 20-21</span>"));
+        assert!(claim_only.contains(", pp. 20-21,"));
         assert!(!claim_only.contains("#page=21"));
     }
 
@@ -2084,10 +2082,7 @@ mod build {
         for shown in [
             "5 pages",
             "4 pages",
-            "1 of 2 supported",
-            "0 of 3 supported",
-            "Q-001",
-            "XC-01",
+            "How does a provisional billing rate get set?",
             "href=\"a/cmp.html\"",
             "href=\"a/est.html\"",
             "p/est-rate-window-brief.html",
@@ -2096,26 +2091,11 @@ mod build {
             assert!(index.contains(shown), "index.html must show `{shown}`");
         }
         let cmp = read("a/cmp.html");
-        assert!(cmp.contains(
-            "aria-label=\"1 of 2 supported: 1 supported, 1 unchecked, 0 contradicted, 0 stale, 0 unresolved\""
-        ));
-        assert!(cmp.contains("<span class=\"count\">5</span>"), "cmp pages");
-        assert!(cmp.contains("<tr id=\"cmp-system-review\""));
-        assert!(cmp.contains("Q-001"));
+        assert!(cmp.contains("5 pages in 1 subarea."), "cmp pages");
+        assert!(cmp.contains("<a class=\"plink\" href=\"../p/cmp-system-review.html\""));
         let est = read("a/est.html");
-        assert!(est.contains(
-            "aria-label=\"0 of 3 supported: 0 supported, 3 unchecked, 0 contradicted, 0 stale, 0 unresolved\""
-        ));
-        assert!(est.contains("<span class=\"count\">4</span>"), "est pages");
-        assert!(est.contains("<tr id=\"est-rate-window-brief\""));
-        assert!(
-            est.contains("Not established: none of the 3 claims here has been checked yet."),
-            "no canary change, and no claim of est has been checked"
-        );
-        assert!(
-            !est.contains("Nothing upstream has moved."),
-            "an unchecked area states no result"
-        );
+        assert!(est.contains("4 pages in 1 subarea."), "est pages");
+        assert!(est.contains("<a class=\"plink\" href=\"../p/est-rate-window-brief.html\""));
     }
 
     /// Records whose own handling is public but which name a record the ledger leaves out, so the
@@ -2522,15 +2502,12 @@ mod build {
         let about = std::fs::read_to_string(edition.join("about.html"))
             .unwrap_or_else(|e| panic!("the handler must deliver about.html: {e}"));
         for shown in [
-            "<dt>Pages</dt><dd class=\"mono\">9</dd>",
-            "<dt>Claims</dt><dd class=\"mono\">5</dd>",
-            "<dt>Pages draft</dt><dd class=\"mono\">9</dd>",
-            "<dt>Pages stable</dt><dd class=\"mono\">0</dd>",
-            "<dt>Originals</dt><dd class=\"mono\">2</dd>",
-            "<dt>Claims unchecked</dt><dd class=\"mono\">4</dd>",
+            "<dt>Pages</dt><dd>9</dd>",
+            "<dt>Claims</dt><dd>5</dd>",
+            "<dt>Originals</dt><dd>2</dd>",
+            "<dt>Unchecked</dt><dd><a href=\"claims.html\">4</a></dd>",
             "This edition holds public only.",
             "silent build",
-            "CL-CMP-0002",
         ] {
             assert!(about.contains(shown), "about.html must show `{shown}`");
         }
@@ -2923,6 +2900,15 @@ mod build {
         out
     }
 
+    /// Every `id` attribute of the page: a part's anchor is its heading, the lead, References or
+    /// Page history.
+    fn element_ids(html: &str) -> Vec<String> {
+        html.split(" id=\"")
+            .skip(1)
+            .map(|rest| rest.split('"').next().unwrap_or_default().to_owned())
+            .collect()
+    }
+
     /// Every section fragment of the delivered index equals a heading id of the delivered page,
     /// with a repeated heading and a non-ASCII heading on the page; and a two-sentence Purpose
     /// gives the lead its first paragraph while summaries use its first sentence.
@@ -2962,10 +2948,10 @@ mod build {
             sections += 1;
             let html = std::fs::read_to_string(edition.join(format!("p/{page_id}.html")))
                 .unwrap_or_else(|e| panic!("p/{page_id}.html: {e}"));
-            let headings = heading_ids(&html);
+            let headings = element_ids(&html);
             assert!(
                 headings.iter().any(|h| h == fragment),
-                "section {id} must link to a rendered heading of p/{page_id}.html: {headings:?}"
+                "section {id} must link to a rendered anchor of p/{page_id}.html: {headings:?}"
             );
         }
         assert!(sections > 0, "the index holds section units");

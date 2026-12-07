@@ -163,7 +163,7 @@
 
   function pal() { return $('fb:palette'); }
   function keys() { return $('fb:keys'); }
-  function trigger() { return $('fb:searchBtn'); }
+  function trigger() { return $('fb:find'); }
   function inside(dlg) { return dlg.open && dlg.contains(document.activeElement); }
 
   // Opens the palette with Ctrl K, types `text` and waits for the rows.
@@ -210,13 +210,16 @@
   }
 
   async function shortcutCases() {
-    await guarded('trigger_is_a_button_showing_ctrl_k', async function (check) {
+    await guarded('find_field_shows_ctrl_k_and_opens_the_palette_with_its_text', async function (check) {
       var t = trigger();
-      check(t.tagName === 'BUTTON', 'the trigger is ' + t.tagName);
-      check(t.getAttribute('aria-label') === 'Search the library (Control K)', 'its name');
-      check(t.querySelector('kbd') && t.querySelector('kbd').textContent === 'Ctrl K', 'Ctrl K');
-      t.click();
-      check(pal().open && document.activeElement === $('fb:palIn'), 'a click opens the palette');
+      check(t.tagName === 'INPUT' && t.form && t.form.classList.contains('wk-find'), 'the trigger is the top bar search field');
+      check(t.getAttribute('aria-label') === 'Search the library', 'its name');
+      check(t.form.querySelector('kbd') && t.form.querySelector('kbd').textContent === 'Ctrl K', 'Ctrl K');
+      t.focus();
+      t.value = 'ga';
+      t.dispatchEvent(new Event('input', { bubbles: true }));
+      check(pal().open && document.activeElement === $('fb:palIn'), 'typing opens the palette');
+      check($('fb:palIn').value === 'ga' && t.value === '', 'the text moves into the palette');
     });
 
     await guarded('ctrl_k_opens', async function (check) {
@@ -256,7 +259,7 @@
         await new Promise(function (resolve) { window.setTimeout(resolve, 25); });
       }
       check(!pal().open, 'the palette is closed');
-      check(document.activeElement === trigger(), 'focus is back on the trigger, not ' +
+      check(document.activeElement === trigger(), 'focus is back on the search field, not ' +
         (document.activeElement && (document.activeElement.id || document.activeElement.tagName)));
     });
 
@@ -272,14 +275,6 @@
       key('Escape');
       await tick();
       check(!keys().open, 'Esc closes it');
-      var link = $('fb:keysBtn');
-      check(!link.hidden, 'the Keyboard shortcuts link is shown');
-      link.focus();
-      link.click();
-      check(keys().open, 'the link opens it');
-      key('Escape');
-      await tick();
-      check(document.activeElement === link, 'Esc returns focus to the link');
     });
 
     await guarded('shortcuts_dialog_has_an_accessible_name', async function (check) {
@@ -333,7 +328,7 @@
       key('k', { ctrlKey: true }, document.body);
       check(pal().open, 'Ctrl K still opens the palette');
       await closeAll();
-      $('fb:keysBtn').click();
+      key('?', { shiftKey: true }, document.body);
       sw.click();
       check(sw.getAttribute('aria-pressed') === 'true', 'the switch turns on again');
       try {
@@ -576,28 +571,23 @@
     });
   }
 
-  // The sidebar's slide is decoration: where the browser's animation clock stops (a remote or
-  // GPU-less session can), an open sidebar must not stay off-screen behind the scrim, nor a
-  // closed one stay on screen. The paused animation stands in for a slide that never ends.
+  // The drawer is a checkbox, so it opens without script; the script closes it on Esc and on a
+  // followed link, and hands focus to the checkbox, which the CSS outlines on the menu label.
   async function frameCases() {
-    await guarded('menu_opens_even_when_the_slide_stalls', async function (check) {
-      var side = $('fb:sidebar');
-      var stalled = function () {
-        var slide = side.animate([{ transform: 'translateX(-100%)' }, { transform: 'none' }], 60000);
-        slide.pause();
-        return slide;
-      };
-      $('fb:menuBtn').click();
-      check(side.classList.contains('open'), 'the menu button opens the sidebar');
-      check(!$('fb:scrim').hidden, 'the scrim shows');
-      var opening = stalled();
-      await new Promise(function (resolve) { window.setTimeout(resolve, 600); });
-      check(opening.playState === 'finished', differ('opening slide', 'finished', opening.playState));
-      $('fb:sidebarCloseBtn').click();
-      check(!side.classList.contains('open'), 'the close button closes the sidebar');
-      var closing = stalled();
-      await new Promise(function (resolve) { window.setTimeout(resolve, 600); });
-      check(closing.playState === 'finished', differ('closing slide', 'finished', closing.playState));
+    await guarded('drawer_closes_on_esc_and_on_a_followed_link', async function (check) {
+      var nav = $('fb:nav');
+      nav.checked = true;
+      key('Escape', {}, document.body);
+      check(!nav.checked, 'Esc closes the drawer');
+      check(document.activeElement === nav, 'focus goes to the drawer checkbox');
+      nav.checked = true;
+      $('fb:sidebar').querySelector('a').click();
+      check(!nav.checked, 'a followed sidebar link closes the drawer');
+      nav.checked = true;
+      key('k', { ctrlKey: true }, document.body);
+      key('Escape', {}, $('fb:palIn'));
+      check(nav.checked, 'Esc with a dialog open leaves the drawer to the dialog');
+      nav.checked = false;
     });
   }
 

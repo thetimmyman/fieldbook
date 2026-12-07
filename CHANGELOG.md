@@ -4,6 +4,15 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Changed: pages read as wiki articles with a lead, At a glance, contents, numbered citations and References; record ids appear only in References and Page history.
+- Changed: every page uses the wiki frame, a sidebar of the areas and a top bar of search, Ask and theme.
+- Changed: an area page is a category page: a lead, a jump box, the overview articles first, then one group per subarea with eight rows and the rest folded to titles, each group reachable at `#wk-<subarea>`; the workspace sections, the charts and the "Not built yet" disclosure are gone.
+- Changed: the home page is the title, a one-line description, search, the Ask box with starter questions, one card per area and Start here; the panels of work in progress, the template list and the empty-state lines are gone.
+- Changed: no page carries warning chrome (an unreleased banner, a review-overdue banner, "Not built yet", "not available" or "Never verified"), a section or panel whose object has not landed is left out, a site lint fails the build on the removed text, and the Day chip sits in the header of the 90-day plan.
+- Fixed: the search forms submit by navigation, because the page policy forbids form submission; the sidebar runs the full page height; the home Ask box says it searches while no model is connected and starts from ordinary finance questions; the raw context pack no longer ends reader pages; counts carry thousands separators.
+- Fixed: the search, register, ID list and source pages use the wiki header with no chip row; a result row names the page type and the as-of date; subarea labels write WBS, EAC, EVMS, KPI, CAS and WIP in capitals; a view over no page is not built; the glossary definition column is wide.
+- Changed: the glossary is an A to Z list with letter links, "Also called", "Not to be confused with", the area by name and the pages that use each term, with the term id kept as the anchor; register pages use plain column headers and name what they count ("154 terms").
+- Changed: the edition's `search-index.js` leaves a section entry's `parent` empty (the page title was repeated on every section) and `search.js` reads it from the page lead, cutting the index by about 0.9 MB; result rows are unchanged.
 - Fixed: `audit export` publishes files without replacing existing sink files or exposing empty names, reconciles partial pairs without deleting files, advances the default cursor and freshness only for contiguous coverage, checks both the configured sink and selected folder against the data root, rejects malformed stored line boundaries, and leaves both the sink and journal unchanged on empty ranges; `audit verify --export` rejects reversed ranges and non-UTF-8 manifests, checks the final event sequence against the manifest, and emits JSON when the companion segment is missing.
 - Added: the Review pages. `review.html` lists the pages that cite a claim in review order; `r/<page-id>.html` shows each source passage beside the claims drawn from it, with each quote marked, whether the build found the quote, and the one command that records the page; a reader page with an unchecked claim links to its review page.
 - Added: verify takes several claim ids, or `--page PAGE-ID` (repeatable) with `--except CLAIM-ID...` for a page's unchecked claims; it lists the claims, asks once and records them in one audited write.
@@ -15,7 +24,6 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 - Added: a price change bridge sheet in templates/decision-package.xlsx.
 - Added: templates/decision-package.xlsx, a synthetic decision package workbook labelled preview.
 
-- Changed: on an area or view page, the sections whose object has not landed fold into one closed "Not built yet" disclosure after the last built section, and the jump list links it in place of each of them.
 - Changed: an empty Changes to review panel says what was observed (no claims, none checked, some checked, or all checked) in place of "Nothing upstream has moved." over claims nobody has checked.
 - Changed: each of the six briefs prints on one Letter sheet.
 - Changed: the tag checks write `release-identity.toml` (the tag and commit they verified) with the evidence, and `archive-release` and `verify-archive` refuse evidence from another tag or commit. Evidence and archives made before this file existed are refused; repeat the tag run rather than writing an identity by hand.

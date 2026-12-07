@@ -877,7 +877,7 @@ const SHORTCUT_PAGES: [(&str, &[&str]); 2] = [
     (
         "shortcuts",
         &[
-            "trigger_is_a_button_showing_ctrl_k",
+            "find_field_shows_ctrl_k_and_opens_the_palette_with_its_text",
             "ctrl_k_opens",
             "slash_opens",
             "slash_in_a_text_field_types",
@@ -897,7 +897,7 @@ const SHORTCUT_PAGES: [(&str, &[&str]); 2] = [
             "palette_final_search_row",
             "palette_roles_follow_the_design",
             "palette_arrow_keys_move_the_active_option",
-            "menu_opens_even_when_the_slide_stalls",
+            "drawer_closes_on_esc_and_on_a_followed_link",
         ],
     ),
     ("storage-throws", &["storage_throwing_page_still_works"]),

@@ -1,0 +1,9 @@
+{% for item in &article.change_entries %}
+{% match item %}
+{% when crate::page::ChangeNoteLine::Structured with { date, sentence, .. } %}
+<p class="wk-meta"><time datetime="{{ date }}">{{ date }}</time> · {{ item.class_label() }}: {{ sentence }}</p>
+{% when crate::page::ChangeNoteLine::Plain with (line) %}
+<p class="wk-meta">{{ line }}</p>
+{% endmatch %}
+{% endfor %}
+<p class="wk-meta">Page <code>{{ article.page_id }}</code></p>

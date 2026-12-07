@@ -17,7 +17,7 @@ use fieldbook_core::search::{Index, unit_href, utf16_cmp};
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::ids;
 use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 
 /// Site-relative output path of the search page.
@@ -79,7 +79,10 @@ fn meta_line(
     effective_from: &str,
     verified_on: &str,
 ) -> String {
-    let mut parts = vec![kind.to_owned()];
+    let mut parts = Vec::new();
+    if kind == "term" {
+        parts.push("glossary term".to_owned());
+    }
     if !status.is_empty() {
         parts.push(status.to_owned());
     }
@@ -95,7 +98,7 @@ fn meta_line(
     parts.join(" \u{b7} ")
 }
 
-/// The page leads (kind `page` or `clause`, no parent) with the latest `as_of` as written, latest
+/// The page leads (kind `page` or `clause`, no `#` in the id) with the latest `as_of` as written, latest
 /// first, ties in unit order, which is natural id order. A lead with no `as_of` is left out.
 #[must_use]
 pub fn latest_pages(index: &Index) -> Vec<LatestRow> {
@@ -104,7 +107,7 @@ pub fn latest_pages(index: &Index) -> Vec<LatestRow> {
         .iter()
         .filter(|d| {
             matches!(d.kind.as_str(), "page" | "clause")
-                && d.parent.is_empty()
+                && !d.id.contains('#')
                 && !d.as_of.is_empty()
         })
         .collect();
@@ -163,10 +166,7 @@ pub fn render_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let library = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let library = Crumb::linked("Home", "index.html", planned);
     let crumbs = [library, Crumb::current(PAGE_TITLE)];
     render_frame_page(&FrameInput {
         output_path: OUTPUT_PATH,

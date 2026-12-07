@@ -47,6 +47,72 @@ mod site_lints {
         assert!(diags.is_empty(), "expected clean site, got {diags:?}");
     }
 
+    /// The warning chrome the wiki design removed fails the build wherever it shows.
+    #[test]
+    fn removed_warning_chrome_is_fb0604() {
+        for needle in fieldbook_render::lint::REMOVED_CHROME {
+            let markup = if fieldbook_render::lint::REMOVED_CHROME_MARKUP.contains(&needle) {
+                format!("<div id=\"{needle}\" {needle}=\"x\"></div>")
+            } else {
+                format!("<span class=\"chip\">{needle}</span>")
+            };
+            let mut site = clean_site();
+            site.insert("p/x.html", valid_page_with_prefix("../", &markup));
+            let diags = lint(&site, &OriginalNames::default());
+            assert_eq!(diags.len(), 1, "`{needle}`: {diags:?}");
+            assert_eq!(diags[0].code, Code::Fb0604, "`{needle}`");
+            assert_eq!(diags[0].path, "p/x.html", "`{needle}`");
+        }
+    }
+
+    /// Corpus prose, claim statements, source titles and quotes may mention the old wording.
+    #[test]
+    fn prose_may_mention_the_removed_wording() {
+        for needle in fieldbook_render::lint::REMOVED_CHROME {
+            let mut site = clean_site();
+            site.insert(
+                "p/x.html",
+                valid_page_with_prefix(
+                    "../",
+                    &format!("<p>A claim says {needle} here.</p><blockquote>{needle}</blockquote>"),
+                ),
+            );
+            let diags = lint(&site, &OriginalNames::default());
+            assert!(diags.is_empty(), "`{needle}` in prose: {diags:?}");
+        }
+    }
+
+    #[test]
+    fn the_review_banner_markup_is_fb0604() {
+        let mut site = clean_site();
+        site.insert(
+            "p/x.html",
+            valid_page_with_prefix(
+                "../",
+                "<div class=\"banner warn\" id=\"fb:overdueBanner\" data-review-by=\"2026-01-01\" hidden></div>",
+            ),
+        );
+        let diags = lint(&site, &OriginalNames::default());
+        assert_eq!(diags.len(), 2, "{diags:?}");
+        assert!(diags.iter().all(|d| d.code == Code::Fb0604));
+    }
+
+    /// Only pages are read: the script that carries the frozen strings is not a page.
+    #[test]
+    fn the_strings_script_may_hold_the_old_lines() {
+        let mut site = Site::new();
+        site.insert("index.html", valid_page("<h1 id=\"top\">Fieldbook</h1>"));
+        site.insert(
+            "assets/app.css",
+            b"body { color: var(--color-fg); }\n".to_vec(),
+        );
+        site.insert(
+            "assets/strings.js",
+            b"var FB_STRINGS = {\"not_available\": \"x is not available until y.\"};\n".to_vec(),
+        );
+        assert!(lint(&site, &OriginalNames::default()).is_empty());
+    }
+
     #[test]
     fn dead_link_is_fb0603() {
         let mut site = clean_site();

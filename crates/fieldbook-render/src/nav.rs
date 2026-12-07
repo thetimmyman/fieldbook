@@ -3,7 +3,6 @@
 use fieldbook_core::egress::LabelledView;
 use fieldbook_core::strings;
 
-use crate::meta::BuildStatus;
 use crate::site::PlannedPaths;
 
 /// `index.html#areas` is built (`build-home-and-areas`): All areas and Browse are aliases to it.
@@ -397,15 +396,176 @@ pub struct UnbuiltSection {
     pub lines: Vec<UnbuiltLine>,
 }
 
+/// One subarea line under the current area in the sidebar.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubareaNav {
+    /// Slug of the subarea as the Corpus writes it (`pricing`, `cost-accounting-standards`).
+    pub slug: String,
+    /// Display label, made from the slug by [`subarea_label`] (or a view's name).
+    pub label: String,
+    /// Link from the edition root: the page of a view over the subarea, else the subarea's group on
+    /// the area page (`a/est.html#wk-pricing`).
+    pub href: String,
+    /// The view page (`a/cpy.html`) when a view filters exactly this subarea.
+    pub view_stem: Option<String>,
+    /// Pages in the subarea.
+    pub count: usize,
+}
+
+/// One area of the sidebar's "Subject areas" list.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AreaNav {
+    /// Lowercase area code (`fnd`, `mkt`).
+    pub code: String,
+    /// Plain display name from the Corpus (`Foundation`).
+    pub label: String,
+    /// Link from the edition root (`a/fnd.html`).
+    pub href: String,
+    /// Pages in the area.
+    pub count: usize,
+    /// Non-empty subareas, largest first, shown while this area is current.
+    pub subareas: Vec<SubareaNav>,
+}
+
+/// The wiki sidebar: Home, Ask, About and the areas with counts (design revision 29).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WikiNav {
+    /// Where the Ask link goes: the assistant page when built, else the home page (the Ask box takes it over there).
+    pub ask_href: String,
+    /// The About page, when built.
+    pub about_href: Option<String>,
+    /// The claim review index, when built, with the number of pages that have claims to check.
+    pub review: Option<(String, usize)>,
+    /// The areas whose pages are built, in Corpus order.
+    pub areas: Vec<AreaNav>,
+}
+
+/// Slugs whose label is not the plain spacing of the slug.
+const SUBAREA_LABELS: [(&str, &str); 4] = [
+    ("inventory-wip", "Inventory and WIP"),
+    ("pools-bases", "Pools and bases"),
+    ("risk-opportunity", "Risk and opportunity"),
+    ("billing-payment", "Billing and payment"),
+];
+
+/// Words of a slug that are acronyms.
+const ACRONYMS: [&str; 6] = ["cas", "eac", "evms", "kpi", "wbs", "wip"];
+
+/// The display label of a subarea slug: hyphens to spaces, first letter capital, acronyms in
+/// capitals, and a few slugs spelled out ([`SUBAREA_LABELS`]).
+#[must_use]
+pub fn subarea_label(slug: &str) -> String {
+    if let Some((_, label)) = SUBAREA_LABELS.iter().find(|(s, _)| *s == slug) {
+        return (*label).to_owned();
+    }
+    let words: Vec<String> = slug
+        .split('-')
+        .enumerate()
+        .map(|(i, w)| {
+            if ACRONYMS.contains(&w) {
+                w.to_uppercase()
+            } else if i == 0 {
+                let mut chars = w.chars();
+                chars.next().map_or_else(String::new, |first| {
+                    first.to_uppercase().chain(chars).collect()
+                })
+            } else {
+                w.to_owned()
+            }
+        })
+        .collect();
+    words.join(" ")
+}
+
+fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {
+    let assistant_html = strings::paths()[4];
+    let ask_href = if planned.contains(assistant_html) {
+        assistant_html.to_owned()
+    } else {
+        "index.html#ask".to_owned()
+    };
+    let about_href = planned
+        .contains(crate::about::OUTPUT_PATH)
+        .then(|| crate::about::OUTPUT_PATH.to_owned());
+    let review = planned.contains(crate::review::OUTPUT_PATH).then(|| {
+        (
+            crate::review::OUTPUT_PATH.to_owned(),
+            crate::review::open_page_count(view),
+        )
+    });
+    let mut areas = Vec::new();
+    if let Some(corpus) = view.corpus() {
+        for area in &corpus.area {
+            let code = area.code.to_ascii_lowercase();
+            let href = format!("a/{code}.html");
+            if !planned.contains(&href) {
+                continue;
+            }
+            let mut counts: Vec<(String, usize)> = Vec::new();
+            let mut count = 0;
+            for page in view
+                .pages()
+                .iter()
+                .filter(|p| p.meta.area.as_str().eq_ignore_ascii_case(&area.code))
+            {
+                count += 1;
+                let sub = page.meta.subarea.to_ascii_lowercase();
+                match counts.iter_mut().find(|(slug, _)| *slug == sub) {
+                    Some((_, n)) => *n += 1,
+                    None => counts.push((sub, 1)),
+                }
+            }
+            counts.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+            let subareas = counts
+                .into_iter()
+                .filter(|(slug, _)| !slug.is_empty())
+                .map(|(slug, n)| {
+                    let found = corpus.view.iter().find(|v| {
+                        v.filter.area.eq_ignore_ascii_case(&area.code)
+                            && v.filter.subarea.eq_ignore_ascii_case(&slug)
+                    });
+                    let view_path = found
+                        .map(|v| format!("a/{}.html", v.code.to_ascii_lowercase()))
+                        .filter(|path| planned.contains(path));
+                    SubareaNav {
+                        label: found
+                            .filter(|_| view_path.is_some())
+                            .map_or_else(|| subarea_label(&slug), |v| v.name.clone()),
+                        href: view_path.clone().unwrap_or_else(|| {
+                            format!("{href}#{}", crate::area::subarea_anchor(&slug))
+                        }),
+                        view_stem: view_path,
+                        slug,
+                        count: n,
+                    }
+                })
+                .collect();
+            areas.push(AreaNav {
+                code,
+                label: area.name.clone(),
+                href,
+                count,
+                subareas,
+            });
+        }
+    }
+    WikiNav {
+        ask_href,
+        about_href,
+        review,
+        areas,
+    }
+}
+
 /// Complete navigation data for a build, constructed from [`LabelledView`] and [`PlannedPaths`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Navigation {
+    /// The wiki sidebar, which the frame draws.
+    pub wiki: WikiNav,
     /// The six top-bar section tabs in order.
     pub tabs: Vec<SectionTab>,
     /// The six sidebar section groups in order.
     pub groups: Vec<SectionGroup>,
-    /// Build-time claim counts for the unreleased build status banner.
-    pub build_status: crate::meta::BuildStatus,
 }
 
 impl Navigation {
@@ -816,8 +976,8 @@ pub fn build(view: &LabelledView, planned: &PlannedPaths) -> Navigation {
         .collect();
 
     Navigation {
+        wiki: wiki_nav(view, planned),
         tabs,
         groups,
-        build_status: BuildStatus::from_view(view),
     }
 }

@@ -20,6 +20,7 @@ use fieldbook_core::schema::vocab::Lifecycle;
 use fieldbook_core::schema::{ClaimRow, ConflictRow, GlossaryRow, QuestionRow, SourceRow};
 use fieldbook_core::search::units::kept_glossary;
 use fieldbook_core::search::{Glossary, Index, Unit, build_corpus_units_with, labels_of};
+use fieldbook_core::strings;
 
 /// Site-relative output path of the search index.
 pub const OUTPUT_PATH: &str = "assets/search-index.js";
@@ -100,7 +101,8 @@ pub fn cut_section_snippet(id: &str, snippet: &str) -> String {
 /// Builds the edition's [`Index`] over the page, section and term units of `view` alone. Section
 /// snippets are cut to [`SECTION_SNIPPET_MAX`] code points ([`cut_section_snippet`]). A term's
 /// entry carries its aliases as written, joined with `|`, in the `parent` position, which is empty
-/// for a term otherwise. The URL schemes are removed last from every display string
+/// for every other unit: a section's page title is the title of the entry named by its id before
+/// the `#`. The URL schemes are removed last from every display string
 /// ([`strip_url_schemes`]).
 #[must_use]
 pub fn build(view: &LabelledView) -> Index {
@@ -111,8 +113,24 @@ pub fn build(view: &LabelledView) -> Index {
         .iter()
         .map(|t| (t.value.term_id.as_str(), t.value.aliases.join("|")))
         .collect();
+    let type_names: BTreeMap<String, &str> = view
+        .pages()
+        .iter()
+        .map(|p| (p.id.to_string(), strings::page_type_name(p.meta.r#type)))
+        .collect();
     for doc in &mut index.docs {
-        doc.snippet = cut_section_snippet(&doc.id, &doc.snippet);
+        if matches!(doc.kind.as_str(), "page" | "clause")
+            && let Some(name) = type_names.get(doc.id.split('#').next().unwrap_or(""))
+        {
+            // The result row shows the plain type name where the status was, never "draft".
+            doc.status = (*name).to_owned();
+        }
+        if doc.kind != "term" && doc.id.contains('#') {
+            // A section's parent is its page's title, which the page lead's own entry already
+            // holds; `search.js` reads it from there.
+            doc.parent.clear();
+        }
+        doc.snippet = strip_citation_markers(&cut_section_snippet(&doc.id, &doc.snippet));
         if doc.kind == "term"
             && let Some(joined) = aliases.get(doc.id.as_str())
         {
@@ -134,6 +152,28 @@ pub fn build(view: &LabelledView) -> Index {
         }
     }
     index
+}
+
+/// Removes the citation markers `[@CL-...; @CL-...]` from a snippet, with the space before each, and
+/// a marker the cut left open at the end, so a result row never shows a record id.
+#[must_use]
+pub fn strip_citation_markers(s: &str) -> String {
+    let mut out = s.to_owned();
+    while let Some(at) = out.find("[@") {
+        let start = out[..at].trim_end_matches(' ').len();
+        match out[at..].find(']') {
+            Some(close) => out.replace_range(start..at + close + 1, ""),
+            None => {
+                let tail = if out.ends_with('\u{2026}') {
+                    "\u{2026}"
+                } else {
+                    ""
+                };
+                out.replace_range(start.., tail);
+            }
+        }
+    }
+    out
 }
 
 /// Removes every `http://` and `https://` (ASCII case-insensitive) from `s`, so
@@ -231,7 +271,7 @@ fn push_json_str(out: &mut String, s: &str) {
 mod tests {
     use fieldbook_core::search::{DocEntry, Index};
 
-    use super::{cut_section_snippet, strip_url_schemes, write};
+    use super::{cut_section_snippet, strip_citation_markers, strip_url_schemes, write};
 
     #[test]
     fn cut_leaves_page_lead_whole() {
@@ -293,6 +333,22 @@ mod tests {
         let snippet = "\u{e9}".repeat(100);
         assert_eq!(snippet.len(), 200);
         assert_eq!(cut_section_snippet("p-1#a", &snippet), snippet);
+    }
+
+    #[test]
+    fn citation_markers_leave_no_record_id_in_a_snippet() {
+        assert_eq!(
+            strip_citation_markers("A rate is settled [@CL-RTE-0300; @CL-RTE-9071]. A forward"),
+            "A rate is settled. A forward"
+        );
+        assert_eq!(
+            strip_citation_markers("A rate is settled [@CL-RTE-03\u{2026}"),
+            "A rate is settled\u{2026}"
+        );
+        assert_eq!(
+            strip_citation_markers("no marker [a] here"),
+            "no marker [a] here"
+        );
     }
 
     #[test]

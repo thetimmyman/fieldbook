@@ -251,7 +251,7 @@ mod print {
         let final_block = &css[last_print_idx..];
         assert!(final_block.contains("break-before: page"));
         assert!(final_block.contains(".cite-back"));
-        assert!(final_block.contains(".sidebar"));
+        assert!(final_block.contains(".wk-side"));
         assert!(!final_block.contains("file:"));
 
         assert!(!css.contains("file:"));
@@ -627,7 +627,10 @@ mod print {
             a[calib..sources].contains("Q-001"),
             "calibration cites Q-001"
         );
-        assert!(a.contains("<span>Draft</span>"), "status word");
+        assert!(
+            !a.contains("<span>Draft</span>") && !a.contains("Stage "),
+            "no status or stage chip"
+        );
         let site = site::render(&view, &BuildInfo::default()).unwrap();
         let page_html = std::str::from_utf8(
             site.files()
@@ -635,17 +638,11 @@ mod print {
                 .expect("p/cmp-system-review.html in site files"),
         )
         .unwrap();
-        let review_by = page_html
-            .split("Review by <time datetime=\"")
-            .nth(1)
-            .and_then(|s| s.split('"').next())
-            .expect("review-by date on the standalone page");
         assert!(
-            a.contains(&format!(
-                "Review by <time datetime=\"{review_by}\">{review_by}</time>"
-            )),
-            "binder article prints the review-by date {review_by} the page shows"
+            !page_html.contains("Review by"),
+            "the standalone page shows no review-by line"
         );
+        assert!(a.contains("Review by <time datetime=\""), "binder keeps it");
         assert!(a.contains("SYNTHETIC-NOW."), "readiness notice");
         let never = a.find(&h3(strings::parts()[4])).unwrap();
         assert!(
@@ -668,7 +665,7 @@ mod print {
         let mut expected: Vec<&str> = strings::brief_parts().to_vec();
         expected.push(strings::parts()[6]);
         assert_eq!(headings(a), expected);
-        assert!(a.contains("<span>Draft</span>"));
+        assert!(!a.contains("<span>Draft</span>"));
         assert!(!a.contains(&h3(strings::parts()[7])));
     }
 
@@ -734,7 +731,7 @@ mod print {
     }
 
     #[test]
-    fn released_binder_articles_carry_the_hidden_overdue_banner() {
+    fn released_binder_articles_carry_no_overdue_banner() {
         let mut tree = fixture_tree();
         tree.insert_bytes(
             "corpus/changes.md",
@@ -750,35 +747,17 @@ mod print {
 
         for id in ["cmp-system-review", "est-rate-window-brief"] {
             let a = article(&html, id);
-            let banner_id_attr = format!("id=\"b-{id}-fb:overdueBanner\"");
-            assert!(a.contains(&banner_id_attr));
-            assert!(a.contains("Review overdue."));
-            assert!(a.contains("data-review-by=\""));
-
-            let banner_id_pos = a.find(&banner_id_attr).unwrap();
-            let div_start = a[..banner_id_pos].rfind("<div").unwrap();
-            let gt_pos = a[banner_id_pos..].find('>').unwrap() + banner_id_pos;
-            let banner_tag = &a[div_start..=gt_pos];
-            assert!(banner_tag.contains(" hidden"));
-
-            let drb_marker = "data-review-by=\"";
-            let drb_start = banner_tag.find(drb_marker).unwrap() + drb_marker.len();
-            let drb_end = banner_tag[drb_start..].find('"').unwrap() + drb_start;
-            let banner_review_by = &banner_tag[drb_start..drb_end];
-
+            assert!(!a.contains("fb:overdueBanner"), "{id}");
+            assert!(!a.contains("Review overdue"), "{id}");
+            assert!(!a.contains("data-review-by"), "{id}");
             let page_path = format!("p/{id}.html");
             let page_bytes = site
                 .files()
                 .get(&page_path)
                 .unwrap_or_else(|| panic!("{page_path} not found in site files"));
             let page_html = std::str::from_utf8(page_bytes).unwrap();
-            let time_marker = "Review by <time datetime=\"";
-            let time_start = page_html.find(time_marker).unwrap() + time_marker.len();
-            let time_end = page_html[time_start..].find('"').unwrap() + time_start;
-            let page_review_by = &page_html[time_start..time_end];
-
-            assert_eq!(banner_review_by, page_review_by);
-            assert_eq!(a.contains("due-claims"), page_html.contains("due-claims"));
+            assert!(!page_html.contains("fb:overdueBanner"), "{page_path}");
+            assert!(!a.contains("due-claims") && !page_html.contains("due-claims"));
         }
 
         let ids: Vec<&str> = html

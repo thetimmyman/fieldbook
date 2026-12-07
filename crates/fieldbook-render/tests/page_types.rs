@@ -204,15 +204,21 @@ mod page_types {
     }
 
     fn company_section(html: &str) -> &str {
-        const START_TAG: &str = "<section class=\"part\" aria-labelledby=\"company-calibration\">";
-        const END_TAG: &str = "</section>";
-        let start = html.find(START_TAG).unwrap_or_else(|| {
-            panic!("company-calibration section `{START_TAG}` not found in html")
-        });
-        let end_rel = html[start..].find(END_TAG).unwrap_or_else(|| {
-            panic!("closing `{END_TAG}` for company-calibration section not found")
-        });
-        &html[start..start + end_rel + END_TAG.len()]
+        const FOLD: &str = "<details class=\"fold company-fold\" id=\"company-calibration\">";
+        const OPEN: &str = "<section class=\"part\" aria-labelledby=\"company-calibration\">";
+        let (start, end_tag) = html.find(FOLD).map_or_else(
+            || {
+                let at = html
+                    .find(OPEN)
+                    .unwrap_or_else(|| panic!("company-calibration part not found in html"));
+                (at, "</section>")
+            },
+            |at| (at, "</details>"),
+        );
+        let end_rel = html[start..]
+            .find(end_tag)
+            .unwrap_or_else(|| panic!("closing `{end_tag}` for company-calibration not found"));
+        &html[start..start + end_rel + end_tag.len()]
     }
 
     #[test]
@@ -230,11 +236,10 @@ mod page_types {
             "brief must render inside a BriefSheet (.sheet)"
         );
         let rendered_headings = extract_part_headings(&html);
-        let mut expected: Vec<String> = strings::brief_parts()
+        let expected: Vec<String> = strings::brief_parts()
             .iter()
             .map(|&s| s.to_owned())
             .collect();
-        expected.push(strings::parts()[6].to_owned());
 
         for exp in &expected {
             assert!(
@@ -244,7 +249,11 @@ mod page_types {
         }
         assert_eq!(
             rendered_headings, expected,
-            "brief parts must appear in exact brief_parts order followed by Sources"
+            "brief parts must appear in exact brief_parts order"
+        );
+        assert!(
+            html.contains("<h2>References</h2>"),
+            "the brief closes with References"
         );
     }
 
@@ -588,6 +597,61 @@ mod page_types {
     }
 
     #[test]
+    fn wording_switch_appears_wherever_precise_wording_does() {
+        let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
+        let render = |md: String| {
+            let mut tree = fixture_tree();
+            tree.insert_bytes(
+                "corpus/pages/compliance/business-systems/cmp-withhold-case.md",
+                md.into_bytes(),
+            );
+            let (_m, view) = load_view(tree);
+            let page = view
+                .pages()
+                .iter()
+                .find(|p| p.id.as_str() == "cmp-withhold-case")
+                .unwrap();
+            render_main(page, &view, &planned)
+        };
+        let switch = "id=\"fb:wordingSeg\"";
+        assert!(
+            !render(CMP_WITHHOLD_CASE_MD.to_owned()).contains(switch),
+            "a page with no precise wording has no wording switch"
+        );
+        for (place, from, to) in [
+            (
+                "the lead",
+                "Examine a synthetic case separating public-record findings from analyst inference.",
+                "Examine a synthetic case.\n\n> Precise: Synthetic verbatim purpose [@CL-CMP-0001].",
+            ),
+            (
+                "the calibration part",
+                "Confirm who tracks synthetic pre-review findings [@Q-001].",
+                "Confirm who tracks synthetic pre-review findings [@Q-001].\n\n> Precise: Synthetic verbatim calibration [@CL-CMP-0001].",
+            ),
+            (
+                "Public record",
+                "The synthetic review board recorded a 30 days cycle [@CL-CMP-0001] and a 5 percent billing withhold threshold [@CL-CMP-0002].",
+                "> Precise: Synthetic verbatim record [@CL-CMP-0001].\n\nThe synthetic review board recorded a 30 days cycle [@CL-CMP-0001] and a 5 percent billing withhold threshold [@CL-CMP-0002].",
+            ),
+        ] {
+            assert!(
+                CMP_WITHHOLD_CASE_MD.contains(from),
+                "{place}: anchor text moved"
+            );
+            let html = render(CMP_WITHHOLD_CASE_MD.replace(from, to));
+            assert!(
+                html.contains("class=\"precise\""),
+                "{place}: the precise block renders"
+            );
+            assert!(
+                html.contains(switch),
+                "{place}: a precise block there needs the wording switch"
+            );
+        }
+    }
+
+    #[test]
     fn case_keeps_record_and_inference_apart() {
         let (_model, view) = load_view(fixture_tree());
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
@@ -723,9 +787,9 @@ mod page_types {
             .find(|p| p.id.as_str() == "mkt-peer-alpha")
             .unwrap();
         let html = render_page(page, &view, &ctx, &nav, &planned);
-        assert!(html.contains("<h1>Synthetic peer alpha profile</h1>"));
-        assert!(html.contains("<span class=\"chip\">peers</span>"));
-        assert!(html.contains("MKT"));
+        assert!(html.contains("<h1 class=\"wk-h1\">Synthetic peer alpha profile</h1>"));
+        assert!(html.contains("<dt>Subarea</dt>"));
+        assert!(html.contains("<dd>Peers</dd>"), "{html}");
     }
 
     fn render_fixture_golden(page_id: &str) -> String {
@@ -772,6 +836,54 @@ mod page_types {
     }
 
     #[test]
+    fn page_tag_shows_the_plain_name_not_the_type_id() {
+        let html = render_fixture_golden("cmp-clause-9900-101");
+        assert!(html.contains("<dd>Rule summary</dd>"));
+        assert!(!html.contains("<dd>clause-card</dd>"));
+        let html = render_fixture_golden("est-calc-01");
+        assert!(html.contains("<dd>Worked calculation</dd>"));
+    }
+
+    /// The plain names live only in `fieldbook_core::strings`: a literal elsewhere in the
+    /// build's sources or templates would drift from the shared group.
+    #[test]
+    #[expect(
+        clippy::disallowed_methods,
+        reason = "test scans the render crate's own sources on disk"
+    )]
+    fn plain_names_are_not_literals_in_the_render_crate() {
+        fn scan(dir: &Path, hits: &mut Vec<String>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    scan(&path, hits);
+                } else if path
+                    .extension()
+                    .is_some_and(|e| e == "rs" || e == "html" || e == "js")
+                {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    for (_, name) in strings::PAGE_TYPE_NAMES {
+                        // A one-word name (Overview, Reference) is also an ordinary label elsewhere,
+                        // so only the names that mean a page type alone are scanned.
+                        if name.contains(' ') && text.contains(&format!("\"{name}\"")) {
+                            hits.push(format!("{}: \"{name}\"", path.display()));
+                        }
+                    }
+                }
+            }
+        }
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let mut hits = Vec::new();
+        scan(&root.join("src"), &mut hits);
+        scan(&root.join("templates"), &mut hits);
+        scan(&root.join("assets"), &mut hits);
+        assert!(
+            hits.is_empty(),
+            "page-type name literals outside strings: {hits:?}"
+        );
+    }
+
+    #[test]
     fn calc_page_renders() {
         let html = render_fixture_golden("est-calc-01");
         insta::assert_snapshot!("calc_page_renders", html);
@@ -793,48 +905,27 @@ mod page_types {
             let html = render_main(page, &view, &planned);
             let sec = company_section(&html);
 
-            assert_eq!(
-                sec.matches("<details class=\"fold company-fold\">").count(),
-                1,
-                "page `{page_id}` company section must contain exactly one <details class=\"fold company-fold\">"
+            assert!(
+                sec.starts_with("<details class=\"fold company-fold\" id=\"company-calibration\">"),
+                "page `{page_id}` company part is a closed fold: {sec}"
             );
             assert!(
-                !sec.contains("<details class=\"fold company-fold\" open"),
-                "page `{page_id}` company fold must not carry open attribute"
+                !sec.contains(" open"),
+                "page `{page_id}` fold must start closed"
             );
             assert!(
-                !sec.contains(" open>"),
-                "page `{page_id}` details element must not contain open>"
+                !sec.contains("<h2"),
+                "page `{page_id}` the fold takes no heading of its own"
             );
             assert!(
                 sec.contains("<summary><b>Company questions</b>"),
                 "page `{page_id}` company section must contain <summary><b>Company questions</b>"
             );
-
-            let h2_pos = sec
-                .find("<h2 id=\"company-calibration\">Company calibration</h2>")
-                .unwrap_or_else(|| {
-                    panic!("page `{page_id}` missing <h2 id=\"company-calibration\"> heading")
-                });
-            let details_pos = sec
-                .find("<details")
-                .unwrap_or_else(|| panic!("page `{page_id}` missing <details in company section"));
+            let summary_start = sec.find("<summary>").unwrap();
+            let summary_end = sec.find("</summary>").unwrap() + "</summary>".len();
             assert!(
-                h2_pos < details_pos,
-                "page `{page_id}` <h2 id=\"company-calibration\"> heading must come before <details in company section"
-            );
-
-            let summary_start = sec
-                .find("<summary>")
-                .unwrap_or_else(|| panic!("page `{page_id}` missing <summary> in company section"));
-            let summary_end = sec.find("</summary>").unwrap_or_else(|| {
-                panic!("page `{page_id}` missing </summary> in company section")
-            }) + "</summary>".len();
-            let heading_len = "<h2 id=\"company-calibration\">Company calibration</h2>".len();
-            let summary_len = summary_end - summary_start;
-            assert!(
-                sec.len() > heading_len + summary_len || sec.contains(strings::empty_part()),
-                "page `{page_id}` company section must contain part 6 text (longer than heading+summary or empty_part)"
+                sec.len() > summary_end - summary_start || sec.contains(strings::empty_part()),
+                "page `{page_id}` company fold must contain part 6 text"
             );
 
             if page_id == "cmp-system-review" {
@@ -858,7 +949,11 @@ mod page_types {
     fn company_calibration_keeps_part_order() {
         let (_model, view) = load_view(fixture_tree());
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
-        let expected_parts: Vec<String> = strings::parts().iter().map(|&s| s.to_owned()).collect();
+        // Purpose is the lead, Company calibration a closed fold, Sources `References`.
+        let expected_parts: Vec<String> = strings::parts()[1..5]
+            .iter()
+            .map(|&s| s.to_owned())
+            .collect();
 
         for page_id in COMPANY_PART_PAGES {
             let page = find_page(&view, page_id);
@@ -870,27 +965,19 @@ mod page_types {
                 "page `{page_id}` parts must match frozen strings::parts() order"
             );
 
-            assert!(
-                html.contains("<a href=\"#company-calibration\">Company calibration</a>"),
-                "page `{page_id}` table of contents must link to #company-calibration"
-            );
-
             let pos_never_confuse = html
                 .find("<h2 id=\"never-confuse\">")
                 .unwrap_or_else(|| panic!("page `{page_id}` missing <h2 id=\"never-confuse\">"));
             let pos_company_calibration = html
-                .find("<h2 id=\"company-calibration\">")
-                .unwrap_or_else(|| {
-                    panic!("page `{page_id}` missing <h2 id=\"company-calibration\">")
-                });
+                .find("id=\"company-calibration\"")
+                .unwrap_or_else(|| panic!("page `{page_id}` missing company-calibration"));
             let pos_sources = html
-                .find("<h2 id=\"sources\">")
-                .unwrap_or_else(|| panic!("page `{page_id}` missing <h2 id=\"sources\">"));
-
+                .find("<h2>References</h2>")
+                .unwrap_or_else(|| panic!("page `{page_id}` missing References"));
             assert!(
                 pos_company_calibration > pos_never_confuse
                     && pos_company_calibration < pos_sources,
-                "page `{page_id}`: byte position of <h2 id=\"company-calibration\"> ({pos_company_calibration}) must be greater than <h2 id=\"never-confuse\"> ({pos_never_confuse}) and less than <h2 id=\"sources\"> ({pos_sources})"
+                "page `{page_id}`: Company calibration sits between Never confuse and References"
             );
         }
     }
@@ -905,7 +992,7 @@ mod page_types {
 
         for page_id in COMPANY_PART_PAGES {
             let page = find_page(&view, page_id);
-            let company_html = render_main_in(page, &view, &store, &planned, true);
+            let company_html = render_main_in(page, &view, &store, &planned);
 
             assert!(
                 !company_html.contains("company-fold"),

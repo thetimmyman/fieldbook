@@ -7,12 +7,12 @@
     window.setTimeout(function () {
       var result;
       try {
-        var header = document.querySelector('header.topbar');
+        var header = document.querySelector('header.wk-top');
         var topbar = header ? {
           scrollWidth: header.scrollWidth,
           clientWidth: header.clientWidth
         } : null;
-        var nodes = document.querySelectorAll('header.topbar button, header.topbar a');
+        var nodes = document.querySelectorAll('header.wk-top button, header.wk-top a, header.wk-top label, header.wk-top input');
         var controls = [];
         for (var i = 0; i < nodes.length; i++) {
           var el = nodes[i];
@@ -33,7 +33,7 @@
           controls.push({
             name: name,
             tag: el.tagName.toLowerCase(),
-            icon: el.classList.contains('icon-btn'),
+            icon: el.classList.contains('icon') || el.classList.contains('wk-menu'),
             // a link around a chip has the design's 24px --target-min floor, every other control 32px.
             floor: (el.tagName === 'A' && !!el.querySelector('.chip')) ? 24 : 32,
             width: Math.round(rect.width * 100) / 100,

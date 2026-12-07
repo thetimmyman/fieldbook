@@ -1,0 +1,7 @@
+<h2>At a glance</h2>
+<dl>
+  {% for row in &article.glance %}
+  <dt>{{ row.label }}</dt>
+  <dd>{% if let Some(href) = &row.href %}<a href="{{ href }}">{{ row.text }}</a>{% else %}{{ row.text }}{% endif %}</dd>
+  {% endfor %}
+</dl>

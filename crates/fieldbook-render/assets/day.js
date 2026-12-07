@@ -16,8 +16,7 @@ function init() {
     return e;
   };
   const prompt = byId('startPrompt');
-  const bar = $(document, '.topbar-end');
-  const chip = make('button', 'chip solid day-chip', null, { id: 'fb:dayBtn', type: 'button', 'aria-haspopup': 'dialog' });
+  const chips = [];
   const field = make('input', '', null, { id: 'fb:dayIn', type: 'date' });
   const close = make('button', 'btn ghost sm', 'Close', { type: 'button' });
   const label = make('label', '', str('set_start_date'), { id: 'fb:dayL', for: 'fb:dayIn' });
@@ -25,8 +24,12 @@ function init() {
   const plans = [...document.querySelectorAll('.plan-panel')].map(p => {
     const line = make('span', 'tl-now', null, { 'aria-hidden': 'true' });
     const head = $(p, '.meta'), track = $(p, '.tl90');
+    const chip = make('button', 'chip solid day-chip', null, { type: 'button', 'aria-haspopup': 'dialog' });
+    chips.length || chip.setAttribute('id', 'fb:dayBtn');
+    chips.push(chip);
+    head.before(chip);
     $(track, '.tl-axis-row').appendChild(line);
-    return { head, line, max: track.dataset.axisMax, unset: head.textContent };
+    return { head, line, chip, max: track.dataset.axisMax, unset: head.textContent };
   });
   let start, opener, typed, day;
   try {
@@ -51,10 +54,10 @@ function init() {
     const t = /^\d{4}-\d\d-\d\d$/.test(start) ? Date.parse(start) : NaN;
     const say = k => str(k).replace('N', day);
     day = t === t && new Date(t).toISOString().slice(0, 10) === start ? (Date.parse(localIso()) - t) / 864e5 + 1 : NaN;
-    chip.hidden = !(day > 0);
-    chip.textContent = day > 0 ? say('day_n_of_90') : '';
     prompt && (prompt.hidden = false, prompt.toggleAttribute('data-day', day > 0));
     plans.forEach(p => {
+      p.chip.hidden = !(day > 0);
+      p.chip.textContent = day > 0 ? say('day_n_of_90') : '';
       p.head.textContent = day > 0 ? say(day > 90 ? 'day_n_of_90' : 'day_n_today') : p.unset;
       p.line.hidden = !(day > 0 && day < 91);
       p.line.style.left = Math.min(day / p.max, 1) * 100 + '%';
@@ -72,7 +75,7 @@ function init() {
   // Focus returns to the opener, else the chip, else main: the first that shows.
   function shut() {
     dlg.close();
-    [opener, chip, $(document, 'main'), document.body].find(e => e && e.getClientRects().length).focus();
+    [opener, ...chips, $(document, 'main'), document.body].find(e => e && e.getClientRects().length).focus();
   }
 
   function save() {
@@ -86,9 +89,8 @@ function init() {
     shut();
   }
 
-  bar && bar.insertBefore(chip, $(bar, ':scope > .build-date-link'));
   document.body.append(dlg);
-  chip.onclick = open;
+  chips.forEach(c => c.onclick = open);
   prompt && ($(prompt, 'button').onclick = open);
   dlg.onclick = ev => (ev.target === dlg || ev.target === close) && shut();
   // Chromium sends change at the first digit typed, so after a key press only Enter saves.

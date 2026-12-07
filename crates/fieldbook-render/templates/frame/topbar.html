@@ -1,21 +1,12 @@
-<header class="topbar">
-  <button class="btn ghost icon-btn menu-btn" id="fb:menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fb:sidebar">
-    <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+<header class="wk-top">
+  <label class="wk-menu" for="fb:nav" aria-label="Open navigation"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></label>
+  <form class="wk-find" role="search" action="{{ root_prefix }}search.html" method="get">
+    <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="fb:find" type="search" name="q" placeholder="Search the library" aria-label="Search the library" autocomplete="off">
+  </form>
+  <a class="wk-btn primary" href="{{ root_prefix }}{{ ask_href }}"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
+  <button class="wk-btn icon wk-theme" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
+    <svg class="wk-ic wk-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
+    <svg class="wk-ic wk-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/></svg>
   </button>
-  <nav aria-label="Sections">
-    {% for tab in tabs %}
-    <a href="{{ root_prefix }}{{ tab.href }}" data-sec="{{ tab.key }}"{% if tab.is_current %} aria-current="true"{% endif %}>{{ tab.label }}</a>
-    {% endfor %}
-  </nav>
-  <div class="topbar-end">
-    <a class="searchbox" id="fb:searchBtn" href="{{ root_prefix }}ids.html"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg><span>Search the library</span></a>
-    <a class="build-date-link" href="{{ root_prefix }}{{ about_path }}"><span class="sr-only">{{ about_title }}: </span>{% if let Some(date) = built_date %}<span class="chip build-date">{{ edition_label }} · <time datetime="{{ date }}">{{ date }}</time></span>{% else %}<span class="chip">{{ unreleased_build }}</span>{% endif %}</a>
-    <span class="build-chip" id="fb:frameChip" title="{{ store_chip_title }}">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-      <span>{{ store_chip_label }}</span>
-    </span>
-    <button class="btn ghost icon-btn" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
-    </button>
-  </div>
 </header>
