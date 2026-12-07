@@ -32,7 +32,7 @@ Certification is the point most often misread. Contracting officers shall not re
 
 Under the RFO text, DoD contracting officers must use the RFO FAR part 15 text in place of the codified text under Class Deviation 2026-O0048, whose Revision 1 took effect immediately and supersedes the March 5, 2026 version [@CL-EST-3176; @CL-EST-3177]; the certification-use page records the differences in wording.
 
-Wrap rates sit on top of these rates but are different: a wrap rate is a contractor calculation combining individual rates into a burdened labor price [@CL-RTE-9255]. See [Wrap rate: how a fully burdened labor rate is built](../pools-bases/rte-wrap-rate-build-up.md).
+Wrap rates sit on top of these rates but are different: as an assumption about contractor practice (evidence grade G, no source), a wrap rate is a contractor calculation combining individual rates into a burdened labor price [@CL-RTE-9255]. See [Wrap rate: how a fully burdened labor rate is built](../pools-bases/rte-wrap-rate-build-up.md).
 
 ## Worked example
 
@@ -42,7 +42,7 @@ A contractor and the administrative contracting officer agree an overhead rate o
 
 ## Never confuse
 
-Forward pricing rates are not billing rates, which are temporary reimbursement rates [@CL-RTE-0300], and not final rates, which reflect settled actual costs [@CL-RTE-9071; @CL-RTE-9255]. A recommendation is unilateral, an agreement is bilateral [@CL-RTE-9077; @CL-RTE-0342]. See [From provisional billing rates to final rates](rte-billing-to-final-rate-cycle.md), [how indirect rates are billed and settled](rte-how-final-indirect-rates-are-settled.md) and [Billing rates in contract finance](../../contract-finance/billing-payment/ctf-billing-rates.md).
+Forward pricing rates are not billing rates, which are temporary reimbursement rates [@CL-RTE-0300], and not final rates, which reflect settled actual costs [@CL-RTE-9071]; that a wrap rate differs from each of these is an assumption about contractor practice [@CL-RTE-9255]. A recommendation is unilateral, an agreement is bilateral [@CL-RTE-9077; @CL-RTE-0342]. See [From provisional billing rates to final rates](rte-billing-to-final-rate-cycle.md), [how indirect rates are billed and settled](rte-how-final-indirect-rates-are-settled.md) and [Billing rates in contract finance](../../contract-finance/billing-payment/ctf-billing-rates.md).
 
 What to check first: whether an agreement or only a recommendation is in force; whether its period covers the proposal's performance period; and whether the pools and bases behind the proposed rates are built as described in [How indirect rates are built](../pools-bases/rte-how-indirect-rates-are-built.md) and [Fringe, overhead and G&A pools and their bases](../pools-bases/rte-pool-and-base-structure.md).
 
@@ -54,4 +54,5 @@ Which approved indirect-rate sets are authorized for pricing across estimating, 
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Labelled source-free assumptions and restored qualifiers from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for forward pricing rates, assembled from existing claims and linking the detailed pages in this area.
