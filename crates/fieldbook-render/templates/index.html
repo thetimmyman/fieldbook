@@ -1,105 +1,51 @@
-<div class="home-view page-w">
-  <section class="hero">
-    <h1>What do you need to decide, check or learn today?</h1>
-  </section>
-
-  {{ three_up_html|safe }}
-
-  <div class="split">
-    <section class="panel" id="day-one">
-      <div class="panel-head">
-        <h2 class="panel-title">Day-one questions</h2>
-        <span class="panel-sub mono">{% if day_one.is_empty() %}None recorded{% else %}{{ day_one.len() }}{% endif %}</span>
+<div class="wk-home">
+  <section class="wk-hero">
+    <h1>{{ title }}</h1>
+    <p class="wk-tagline">{{ description }}</p>
+    <form class="wk-big" role="search" action="search.html" method="get">
+      <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+      <input type="search" name="q" placeholder="{{ search_placeholder }}" aria-label="Search the library" autocomplete="off">
+      <button class="wk-btn primary" type="submit">Search</button>
+    </form>
+    <form class="wk-ask" id="ask" action="{{ ask_action }}" method="get">
+      <label for="ask-q">Ask the library</label>
+      <div class="wk-ask-row">
+        <textarea id="ask-q" name="q" rows="2" placeholder="Ask a question in plain words"></textarea>
+        <button class="wk-btn primary" type="submit">Ask</button>
       </div>
-      <ul class="tu-list">
-        <li class="tu-item" id="fb:startPrompt" hidden><button class="btn sm" type="button">{{ start_prompt }}</button></li>
-        {% for q in &day_one %}
-        <li class="tu-item">
-          <span>{{ q.chip_html|safe }} {{ q.question }}</span>
-          {% if let Some(role) = &q.owner_role %}<span class="meta">Ask {{ role }}</span>{% endif %}
-        </li>
+      {% if !starters.is_empty() %}
+      <ul class="wk-starters" aria-label="Example questions">
+        {% for s in &starters %}
+        <li><a class="wk-starter" href="{{ s.href }}">{{ s.question }}</a></li>
         {% endfor %}
       </ul>
-      {% if day_one.is_empty() %}
-      <p class="muted">None recorded</p>
       {% endif %}
-    </section>
-
-    <div class="home-side">
-      <section class="panel" id="briefs">
-        <div class="panel-head">
-          <h2 class="panel-title">Briefs</h2>
-          <span class="panel-sub mono">{% if briefs.is_empty() %}None recorded{% else %}{{ briefs.len() }}{% endif %}</span>
-        </div>
-        {% if briefs.is_empty() %}
-        <p class="muted">None recorded</p>
-        {% else %}
-        <ul class="tu-list">
-          {% for b in &briefs %}
-          <li class="tu-item">{{ b.link_html|safe }}<span class="meta">{{ b.why }}</span></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </section>
-      <section class="panel" id="templates">
-        <div class="panel-head"><h2 class="panel-title">Templates</h2></div>
-        <ul class="tu-list">
-          <li class="tu-item">
-            {% if let Some(href) = &binder_href %}
-            <a href="{{ href }}">Day-one binder</a>
-            {% else %}
-            <span>Day-one binder</span>
-            {% endif %}
-            <span class="meta">The briefs and the pages of stages 1 and 2, ready to print.</span>
-          </li>
-          <li class="tu-item">
-            {% if let Some(href) = &registers_href %}
-            <a href="{{ href }}">Registers workbook</a>
-            <span class="meta">One workbook with a sheet for each register, as text only.</span>
-            {% else %}
-            <span class="meta">{{ registers_line }}</span>
-            {% endif %}
-          </li>
-          <li class="tu-item">
-            {% if let Some(href) = &decision_href %}
-            <a href="{{ href }}">Decision package (preview)</a>
-            <span class="meta">A synthetic example decision package workbook with cached formulas.</span>
-            {% else %}
-            <span class="meta">{{ decision_line }}</span>
-            {% endif %}
-          </li>
-        </ul>
-      </section>
-      {% if !next_up.is_empty() %}
-      <section class="panel" id="next-up">
-        <div class="panel-head"><h2 class="panel-title">Next up</h2></div>
-        <ul class="tu-list">
-          {% for b in &next_up %}
-          <li class="tu-item">{{ b.link_html|safe }}<span class="meta">{{ b.why }}</span></li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endif %}
-    </div>
-  </div>
-
-  <section class="areas" id="areas">
-    <div class="panel-h">
-      <h2 class="panel-title">Areas</h2>
-      <span class="meta">{{ legend_html|safe }}</span>
-    </div>
-    <div class="area-index">
-      {% for t in &tiles %}
-      {% if let Some(href) = &t.href %}<a class="area-tile" href="{{ href }}">{% else %}<div class="area-tile">{% endif %}
-        <span class="top"><span class="code">{{ t.code }}</span><b>{{ t.name }}</b></span>
-        <span class="desc">{{ t.summary }}</span>
-        {{ t.bar_html|safe }}
-        <span class="foot">
-          <span>{% if t.pages == 0 %}Pages: None recorded{% else if t.pages == 1 %}1 page{% else %}{{ t.pages }} pages{% endif %}</span>
-          <span>{{ t.coverage }}</span>
-        </span>
-      {% if t.href.is_some() %}</a>{% else %}</div>{% endif %}
-      {% endfor %}
-    </div>
+    </form>
   </section>
+
+  {% if !tiles.is_empty() %}
+  <section id="areas" aria-labelledby="areas-h">
+    <h2 id="areas-h">Subject areas</h2>
+    <ul class="wk-areas">
+      {% for t in &tiles %}
+      <li>{% if let Some(href) = &t.href %}<a class="wk-tile" href="{{ href }}">{% else %}<div class="wk-tile">{% endif %}<b>{{ t.name }}</b><span>{{ t.summary }}</span><em>{{ t.pages_text }}</em>{% if t.href.is_some() %}</a>{% else %}</div>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if !briefs.is_empty() %}
+  <section id="start-here" aria-labelledby="start-h">
+    <h2 id="start-h">Start here</h2>
+    <ul class="wk-list">
+      {% for b in &briefs %}
+      <li>{{ b.link_html|safe }}<span>{{ b.why }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if let Some(line) = &colophon %}
+  <p class="wk-meta wk-colophon">{{ line }}</p>
+  {% endif %}
 </div>

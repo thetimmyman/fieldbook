@@ -749,7 +749,7 @@ mod frame {
             "<form class=\"wk-find\" role=\"search\" action=\"../search.html\" method=\"get\">"
         ));
         assert!(top.contains("name=\"q\""));
-        assert!(top.contains("class=\"wk-btn primary\" href=\"../index.html\""));
+        assert!(top.contains("class=\"wk-btn primary\" href=\"../index.html#ask\""));
         assert!(top.contains("id=\"fb:themeBtn\""));
         for gone in [
             "<nav",
@@ -778,7 +778,7 @@ mod frame {
             fieldbook_core::strings::paths()[4]
         );
         let without = nav::build(&view, &PlannedPaths::of(&["index.html"]));
-        assert_eq!(without.wiki.ask_href, "index.html");
+        assert_eq!(without.wiki.ask_href, "index.html#ask");
     }
 
     #[test]

@@ -25,7 +25,7 @@ expression: html
   <a class="wk-brand" href="index.html"><i aria-hidden="true">F</i><span><b>Fieldbook</b><small>Finance knowledge book</small></span></a>
   <ul>
     <li><a href="index.html">Home</a></li>
-    <li><a href="index.html">Ask the library</a></li>
+    <li><a href="index.html#ask">Ask the library</a></li>
   </ul>
   <div class="wk-side-h" id="fb:areasHead">Subject areas</div>
   <ul aria-labelledby="fb:areasHead">
@@ -42,7 +42,7 @@ expression: html
     <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
     <input id="fb:find" type="search" name="q" placeholder="Search the library" aria-label="Search the library" autocomplete="off">
   </form>
-  <a class="wk-btn primary" href="index.html"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
+  <a class="wk-btn primary" href="index.html#ask"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
   <button class="wk-btn icon wk-theme" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
     <svg class="wk-ic wk-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
     <svg class="wk-ic wk-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/></svg>

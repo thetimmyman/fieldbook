@@ -308,9 +308,6 @@ mod home {
                 .collect::<Vec<_>>(),
             ["s-ok", "s-un", "s-bad", "s-stale", "s-unres"]
         );
-        let index = page(&site, "index.html");
-        assert!(index.contains("1 of 5 supported"), "the tile repeats it");
-        assert!(index.contains("0 of 3 supported"), "est is counted alone");
         // Flags by exception: unchecked claims are not changes; stale and contradicted ones are.
         let changes = section(&cmp, "overview");
         assert!(changes.contains("CL-CMP-0091"));
@@ -402,30 +399,95 @@ mod home {
     }
 
     #[test]
-    fn index_lists_day_one_questions_and_briefs() {
+    fn home_is_title_search_ask_areas_and_start_here() {
         let site = built(fixture_tree());
         let html = page(&site, "index.html");
         let main = main_of(&html);
         assert_eq!(main.matches("<h1").count(), 1);
-        assert!(main.contains("Q-001"), "the day-one question");
-        assert!(!main.contains("Q-002"), "a question not marked day one");
+        assert!(main.contains("<h1>Fieldbook</h1>"), "{main}");
+        assert!(main.contains("class=\"wk-tagline\""), "the description");
+        // Search: a GET form to the search page.
+        assert!(
+            main.contains(
+                "<form class=\"wk-big\" role=\"search\" action=\"search.html\" method=\"get\">"
+            ),
+            "{main}"
+        );
+        assert!(main.contains("name=\"q\""));
+        // The Ask box carries id="ask" and its starters are the day-one questions.
+        assert_eq!(main.matches("id=\"ask\"").count(), 1, "{main}");
+        let ask = &main[main.find("id=\"ask\"").unwrap()..];
+        let ask = &ask[..ask.find("</form>").unwrap()];
+        assert_eq!(ask.matches("class=\"wk-starter\"").count(), 1, "{ask}");
+        assert!(
+            ask.contains("Which synthetic business-system control owner"),
+            "{ask}"
+        );
+        assert!(!ask.contains("Q-001"), "a starter is a question, not an id");
+        assert!(
+            !ask.contains("Which synthetic escalation index"),
+            "not a day-one question"
+        );
+        // Area cards: one per area, each a link with its page count.
+        assert!(main.contains("id=\"areas\""));
+        assert_eq!(main.matches("class=\"wk-tile\"").count(), 3);
+        for code in ["cmp", "est", "mna"] {
+            assert!(main.contains(&format!("href=\"a/{code}.html\"")), "{code}");
+        }
+        assert!(
+            main.contains("No pages yet"),
+            "the empty area says so plainly"
+        );
+        // Start here lists the brief.
+        assert!(main.contains("id=\"start-here\""));
         assert!(
             main.contains("p/est-rate-window-brief.html"),
             "the fixture's brief"
         );
-        assert!(main.contains("id=\"areas\""));
-        assert_eq!(main.matches("class=\"area-tile\"").count(), 3);
-        assert_eq!(main.matches("role=\"img\"").count(), 3, "one bar per tile");
-        for code in ["cmp", "est", "mna"] {
-            assert!(main.contains(&format!("href=\"a/{code}.html\"")), "{code}");
+        // Nothing of the earlier home remains.
+        for gone in [
+            "class=\"panel\"",
+            "Continue working",
+            "Ready to reuse",
+            "Changes to review",
+            "Day-one questions",
+            "not available",
+            "None recorded",
+            "id=\"fb:startPrompt\"",
+            "area-tile",
+            "ADR 0001",
+        ] {
+            assert!(!main.contains(gone), "{gone}: {main}");
         }
-        assert!(!main.contains("Next up is not available"));
-        assert!(!main.contains("ADR 0001"));
-        assert!(!main.contains("id=\"next-up\""));
-        assert!(main.contains("XC-01"), "an open conflict is a change");
+    }
+
+    #[test]
+    fn colophon_names_the_build_only_when_unreleased() {
+        let site = built(fixture_tree());
+        let html = page(&site, "index.html");
+        let main = main_of(&html);
+        assert_eq!(
+            main.matches("<p class=\"wk-meta wk-colophon\">unreleased build</p>")
+                .count(),
+            1,
+            "{main}"
+        );
+        for path in ["a/cmp.html", "about.html"] {
+            if let Some(other) = site.files().get(path) {
+                let text = String::from_utf8_lossy(other);
+                assert!(!text.contains("wk-colophon"), "{path}");
+            }
+        }
+    }
+
+    #[test]
+    fn top_bar_ask_reaches_the_ask_box_when_there_is_no_assistant_page() {
+        let site = built(fixture_tree());
+        let html = page(&site, "index.html");
+        assert!(html.contains("href=\"index.html#ask\""), "the top-bar Ask");
         assert!(
-            main.contains("p/est-baseline-template.html"),
-            "a template page is ready to reuse"
+            html.contains("action=\"search.html\" method=\"get\">\n      <label for=\"ask-q\">"),
+            "the Ask box submits to search while no assistant page is built"
         );
     }
 
@@ -436,48 +498,6 @@ mod home {
             .map(|chunk| chunk.split("</li>").next().unwrap())
             .filter(|row| row.contains("<span class=\"k\">Source update</span>"))
             .collect()
-    }
-
-    /// `fixture_tree` with the lifecycle of one version in `sources.csv` set to quarantined.
-    fn with_quarantined(marker: &str) -> Tree {
-        quarantined(fixture_tree(), marker)
-    }
-
-    /// `tree` with the lifecycle of one version in `sources.csv` set to quarantined.
-    fn quarantined(mut tree: Tree, marker: &str) -> Tree {
-        let path = "corpus/registers/sources.csv";
-        let sources = String::from_utf8(tree.get_bytes(path).unwrap().to_vec()).unwrap();
-        let edited: Vec<String> = sources
-            .lines()
-            .map(|line| {
-                if line.starts_with(marker) {
-                    line.replace(",active,", ",quarantined,")
-                } else {
-                    line.to_owned()
-                }
-            })
-            .collect();
-        assert_ne!(edited.join("\n") + "\n", sources, "{marker} must be edited");
-        tree.insert_bytes(path, edited.join("\n") + "\n");
-        tree
-    }
-
-    #[test]
-    fn superseded_source_version_is_a_change_on_the_home_page() {
-        let site = built(fixture_tree());
-        let html = page(&site, "index.html");
-        // S-0002-v2 supersedes S-0002-v1 in the fixture; only the older version is listed.
-        let rows = source_updates(main_of(&html));
-        assert_eq!(rows.len(), 1, "{rows:?}");
-        let row = rows[0];
-        assert!(row.contains("Synthetic Pricing Guide v1"), "{row}");
-        assert!(row.contains("v1 superseded"), "{row}");
-        assert!(
-            row.contains("Re-check<span class=\"sr-only\"> S-0002-v1</span>"),
-            "the button is named with its item: {row}"
-        );
-        assert!(row.contains("href=\"s/S-0002-v1.html\""), "{row}");
-        assert!(!row.contains("S-0002-v2"), "{row}");
     }
 
     #[test]
@@ -508,20 +528,6 @@ mod home {
     }
 
     #[test]
-    fn held_source_versions_make_no_source_update() {
-        // A held older version is not listed, and a held newer version supersedes nothing.
-        for marker in ["S-0002,1,", "S-0002,2,"] {
-            let site = built(with_quarantined(marker));
-            let html = page(&site, "index.html");
-            assert_eq!(
-                source_updates(main_of(&html)),
-                Vec::<&str>::new(),
-                "{marker}"
-            );
-        }
-    }
-
-    #[test]
     fn a_rare_state_stays_visible_in_the_bar() {
         // One contradicted claim among thousands: the size of the real areas.
         let segs = segments(&coverage_bar(&counts(0, 9_484, 1, 0, 0)));
@@ -536,7 +542,7 @@ mod home {
     #[test]
     fn three_up_sections_are_named_by_their_headings() {
         let site = built(fixture_tree());
-        for (path, heading) in [("index.html", "h2"), ("a/cmp.html", "h3")] {
+        for (path, heading) in [("a/cmp.html", "h3")] {
             let html = page(&site, path);
             for (id, title) in [
                 ("tu-continue-working", "Continue working"),
@@ -576,8 +582,8 @@ mod home {
         );
         let site = built(tree);
         assert!(
-            !main_of(&page(&site, "index.html")).contains("Q-001"),
-            "a withdrawn question is no longer asked on the home page"
+            !main_of(&page(&site, "index.html")).contains("Which synthetic business-system"),
+            "a withdrawn question is no longer a starter on the home page"
         );
         assert!(
             !section(&page(&site, "a/cmp.html"), "questions").contains("Q-001"),
@@ -611,7 +617,7 @@ mod home {
             }
             (format!("{toml}{NEW_AREA}"), out)
         }));
-        let index = page(&site, "index.html");
+        let index = page(&site, "a/cmp.html");
         let at = |id: &str| {
             index
                 .find(id)
@@ -641,23 +647,6 @@ mod home {
             "{library}"
         );
         assert!(!library.contains("[@"), "{library}");
-    }
-
-    #[test]
-    fn day_one_list_offers_start_prompt_hidden_until_script() {
-        let site = built(fixture_tree());
-        let html = page(&site, "index.html");
-        let main = main_of(&html);
-        let button = format!(
-            "<li class=\"tu-item\" id=\"fb:startPrompt\" hidden><button class=\"btn sm\" type=\"button\">{}</button></li>",
-            fieldbook_core::strings::set_start_date()
-        );
-        assert_eq!(main.matches(&button).count(), 1, "{main}");
-        let at = main.find(&button).unwrap();
-        assert!(
-            main[..at].trim_end().ends_with("<ul class=\"tu-list\">"),
-            "the prompt is the first row of the day-one list"
-        );
     }
 
     #[test]
@@ -703,7 +692,7 @@ mod home {
     /// The empty line of Changes to review is chosen by what was observed (the check state of the
     /// claims in scope), not by the absence of changes alone.
     mod empty_changes {
-        use super::{NEW_AREA, Tree, built, fixture_tree, page, quarantined, tree_with};
+        use super::{NEW_AREA, built, fixture_tree, page, tree_with};
 
         /// The `Changes to review` panel of a built page, header and body.
         fn changes_panel(html: &str) -> &str {
@@ -746,26 +735,6 @@ mod home {
                 (format!("{toml}{NEW_AREA}"), out)
             }));
             page(&site, "a/mna.html")
-        }
-
-        /// Today with no change to list (no open conflict, no superseded source in use), whose
-        /// claims register is `claims_edit` of the fixture's.
-        fn quiet_today(claims_edit: impl Fn(&str) -> String) -> String {
-            let mut tree: Tree =
-                tree_with(|toml, claims| (format!("{toml}{NEW_AREA}"), claims_edit(claims)));
-            let header = String::from_utf8(
-                tree.get_bytes("corpus/registers/conflicts.csv")
-                    .unwrap()
-                    .to_vec(),
-            )
-            .unwrap()
-            .lines()
-            .next()
-            .unwrap()
-            .to_owned();
-            tree.insert_bytes("corpus/registers/conflicts.csv", format!("{header}\n"));
-            let site = built(quarantined(tree, "S-0002,1,"));
-            page(&site, "index.html")
         }
 
         #[test]
@@ -880,55 +849,15 @@ mod home {
         }
 
         #[test]
-        fn today_counts_every_claim_in_the_permitted_view() {
-            // No claims at all.
-            let html = quiet_today(|claims| claims.lines().next().unwrap().to_owned() + "\n");
-            assert!(
-                changes_panel(&html).contains(&line("No claims here yet.")),
-                "{}",
-                changes_panel(&html)
-            );
-            // Five claims, none checked.
-            let html =
-                quiet_today(|claims| claims.replace(",primary_source_supported,", ",unchecked,"));
-            assert!(
-                changes_panel(&html).contains(&line(
-                    "Not established: none of the 5 claims here has been checked yet."
-                )),
-                "{}",
-                changes_panel(&html)
-            );
-            // The fixture: one of five checked.
-            let html = quiet_today(str::to_owned);
-            assert!(
-                changes_panel(&html).contains(&line(
-                    "The one checked claim here has not moved; 4 are unchecked."
-                )),
-                "{}",
-                changes_panel(&html)
-            );
-            // Every claim checked.
-            let html =
-                quiet_today(|claims| claims.replace(",unchecked,", ",primary_source_supported,"));
-            assert!(
-                changes_panel(&html).contains(&line("Nothing upstream has moved.")),
-                "{}",
-                changes_panel(&html)
-            );
-        }
-
-        #[test]
         fn a_filled_panel_is_unchanged() {
             let site = built(fixture_tree());
-            for (path, item) in [("index.html", "XC-01"), ("a/cmp.html", "XC-01")] {
-                let html = page(&site, path);
-                let panel = changes_panel(&html);
-                assert!(panel.contains(item), "{path}: {panel}");
-                assert!(!panel.contains("<p class=\"muted\">"), "{path}: {panel}");
-                assert!(!panel.contains("Not established"), "{path}: {panel}");
-                assert!(!panel.contains("checked claim"), "{path}: {panel}");
-                assert!(!panel.contains(NONE_RECORDED), "{path}: {panel}");
-            }
+            let html = page(&site, "a/cmp.html");
+            let panel = changes_panel(&html);
+            assert!(panel.contains("XC-01"), "{panel}");
+            assert!(!panel.contains("<p class=\"muted\">"), "{panel}");
+            assert!(!panel.contains("Not established"), "{panel}");
+            assert!(!panel.contains("checked claim"), "{panel}");
+            assert!(!panel.contains(NONE_RECORDED), "{panel}");
         }
     }
 }

@@ -33,9 +33,8 @@ use fieldbook_render::decision::{
     SHEET_README, SHEET_SUMMARY, Version, bridge, cost_build, decision_workbook, save_workbook,
     synthetic_example,
 };
-use fieldbook_render::home;
 use fieldbook_render::meta::DEFAULT_WORKBOOK_EPOCH;
-use fieldbook_render::site::{self, PlannedPaths};
+use fieldbook_render::site;
 use zip::ZipArchive;
 
 const ALLOWED_FUNCTIONS: &[&str] = &["INDEX", "MATCH", "ROUND", "SUM", "IF"];
@@ -1294,41 +1293,6 @@ fn site_plans_and_builds_the_template() {
         let site_keys: Vec<&str> = rendered.files().keys().map(String::as_str).collect();
         let planned_keys: Vec<&str> = planned.iter().collect();
         assert_eq!(site_keys, planned_keys);
-    });
-}
-
-#[test]
-fn home_links_the_decision_package() {
-    fixture_view_with(|view| {
-        let rendered = site::render(view, &BuildInfo::default()).unwrap();
-        let index_html = std::str::from_utf8(rendered.files().get("index.html").unwrap()).unwrap();
-        let templates_pos = index_html
-            .find("id=\"templates\"")
-            .expect("index.html must contain templates panel");
-        let templates_panel = &index_html[templates_pos..];
-        let templates_end = templates_panel.find("</section>").unwrap();
-        let templates_panel = &templates_panel[..templates_end];
-
-        assert!(
-            templates_panel.contains(&format!(
-                "<a href=\"{OUTPUT_PATH}\">Decision package (preview)</a>"
-            )),
-            "Templates panel must link `{OUTPUT_PATH}` as Decision package (preview): {templates_panel}"
-        );
-        assert!(
-            templates_panel.to_ascii_lowercase().contains("synthetic"),
-            "Decision package row must say it is a synthetic example: {templates_panel}"
-        );
-
-        let unplanned = home::render_main(view, &PlannedPaths::default());
-        assert!(
-            !unplanned.contains(&format!("href=\"{OUTPUT_PATH}\"")),
-            "unplanned home page must not link `{OUTPUT_PATH}`"
-        );
-        assert!(
-            unplanned.contains(&format!("{OUTPUT_PATH} is not available until")),
-            "unplanned home page must show the frozen not_available line for `{OUTPUT_PATH}`"
-        );
     });
 }
 
