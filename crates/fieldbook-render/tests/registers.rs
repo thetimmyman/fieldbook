@@ -366,7 +366,7 @@ mod registers {
 
         let glossary_html = render_main(Register::Glossary, &view, &planned);
         for g in view.glossary() {
-            let needle = format!("<tr id=\"{}\"", g.value.term_id);
+            let needle = format!("<article class=\"gl-entry\" id=\"{}\"", g.value.term_id);
             assert!(
                 glossary_html.contains(&needle),
                 "register `glossary.html` missing row anchor `{needle}`"
@@ -1237,6 +1237,9 @@ mod registers {
         let planned = PlannedPaths::of(FIXED_PLANNED_PATHS);
         for reg in Register::ALL {
             let html = render_main(reg, &view, &planned);
+            if reg == Register::Glossary {
+                continue; // an A to Z list, not a table
+            }
             if reg == Register::Claims {
                 assert!(
                     html.contains("class=\"register-view\""),
@@ -1322,6 +1325,15 @@ mod registers {
                         "`{route}` must mark the initial sorted column header with `aria-sort=\"ascending\"`"
                     );
                 }
+            } else if reg == Register::Glossary {
+                assert!(
+                    html.contains("class=\"gl-letters\"") && html.contains("class=\"gl-entry\""),
+                    "`glossary.html` reads as an A to Z list with letter links"
+                );
+                assert!(
+                    !html.contains("term_id") && !html.contains("boundary_rule"),
+                    "`glossary.html` shows no snake_case column names"
+                );
             } else {
                 assert!(
                     html.contains("<div class=\"table-wrap\">"),
@@ -1483,8 +1495,8 @@ mod registers {
 
         let glossary_html = render_main(Register::Glossary, &view, &planned);
         assert!(
-            glossary_html.contains("<span class=\"muted\">Not replaced</span>"),
-            "glossary.html must render empty-cell meaning `Not replaced` for `superseded_by`"
+            glossary_html.contains("Not to be confused with:"),
+            "glossary.html must label the boundary rule for readers"
         );
     }
 
@@ -1631,6 +1643,9 @@ mod registers {
         let planned = PlannedPaths::of(FIXED_PLANNED_PATHS);
         for reg in Register::ALL {
             let html = render_main(reg, &view, &planned);
+            if reg == Register::Glossary {
+                continue; // an A to Z list, not a table
+            }
             if reg == Register::Claims {
                 assert!(
                     html.contains("class=\"register-view\""),
@@ -1746,10 +1761,12 @@ mod registers {
             assert_eq!(
                 ids.iter().filter(|i| i.as_str() == term).count(),
                 1,
-                "`glossary.html#{term}` must be the term row alone"
+                "`glossary.html#{term}` must be the term entry alone"
             );
             assert!(
-                glossary.1.contains(&format!("<tr id=\"{term}\"")),
+                glossary
+                    .1
+                    .contains(&format!("<article class=\"gl-entry\" id=\"{term}\"")),
                 "term `{term}` keeps its row anchor"
             );
         }
@@ -1761,7 +1778,8 @@ mod registers {
         // also carries its part anchors, which sit on pages that have no register rows.
         for (name, html) in docs.iter().filter(|(n, _)| !n.starts_with("p/")) {
             for id in id_attributes(html) {
-                let is_row = html.contains(&format!("<tr id=\"{id}\""));
+                let is_row = html.contains(&format!("<tr id=\"{id}\""))
+                    || html.contains(&format!("<article class=\"gl-entry\" id=\"{id}\""));
                 assert!(
                     is_row || id.starts_with("fb:"),
                     "`{name}` has the unnamespaced control id `{id}`"

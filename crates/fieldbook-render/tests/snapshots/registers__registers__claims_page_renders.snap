@@ -67,8 +67,8 @@ expression: html
 <main id="fb:main" tabindex="-1"><div class="register-view" data-register="claims">
   <header class="page-head">
     <h1>Claims</h1>
-    <p class="muted">Every load-bearing statement with separate verification, applicability, and adoption statuses.</p>
-    <p class="muted">5 rows</p>
+    <p class="muted">Every statement the library relies on, and whether a primary source supports it.</p>
+    <p class="muted">5 claims</p>
   </header>
 
   

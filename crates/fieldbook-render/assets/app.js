@@ -449,7 +449,7 @@ function initRegister() {
     if (!colName || th.querySelector('[data-sort-col]')) {
       return;
     }
-    const btn = make('button', '', colName, { type: 'button', 'data-sort-col': colName });
+    const btn = make('button', '', th.textContent.trim() || colName, { type: 'button', 'data-sort-col': colName });
     const arrow = make('span', 'sort-arrow', null);
     btn.className = 'th-sort';
     arrow.setAttribute('aria-hidden', 'true');

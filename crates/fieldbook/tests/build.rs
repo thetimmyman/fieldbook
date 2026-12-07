@@ -1207,11 +1207,11 @@ mod build {
             );
         }
         for (page, permitted_rows) in [
-            ("claims.html", "5 rows"),
-            ("sources.html", "4 rows"),
-            ("questions.html", "2 rows"),
-            ("conflicts.html", "1 row"),
-            ("glossary.html", "4 rows"),
+            ("claims.html", "5 claims"),
+            ("sources.html", "4 sources"),
+            ("questions.html", "2 questions"),
+            ("conflicts.html", "1 conflict"),
+            ("glossary.html", "4 terms"),
         ] {
             let html = String::from_utf8_lossy(&plan_mixed.site.files()[page]).into_owned();
             assert!(
@@ -1269,11 +1269,11 @@ mod build {
         );
         assert_eq!(outcome.code, 0, "stderr: {}", outcome.stderr);
         for (page, permitted_rows) in [
-            ("claims.html", "5 rows"),
-            ("sources.html", "4 rows"),
-            ("questions.html", "2 rows"),
-            ("conflicts.html", "1 row"),
-            ("glossary.html", "4 rows"),
+            ("claims.html", "5 claims"),
+            ("sources.html", "4 sources"),
+            ("questions.html", "2 questions"),
+            ("conflicts.html", "1 conflict"),
+            ("glossary.html", "4 terms"),
         ] {
             let delivered = std::fs::read(handler_out.join("edition").join(page))
                 .unwrap_or_else(|e| panic!("handler must deliver `{page}`: {e}"));

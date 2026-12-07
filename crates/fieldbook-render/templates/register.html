@@ -114,14 +114,40 @@
   </nav>
   {% endif %}
 
-  {% if !view.rows.is_empty() %}
+  {% if let Some(gl) = &view.glossary %}
+  <nav class="gl-letters" aria-label="Jump to a letter">
+    {%- for g in gl.groups %}
+    <a href="#fb:letter-{{ g.letter|lower }}">{{ g.letter }}</a>
+    {%- endfor %}
+  </nav>
+  {% for g in gl.groups %}
+  <section class="gl-group" aria-labelledby="fb:letter-{{ g.letter|lower }}">
+    <h2 class="gl-letter" id="fb:letter-{{ g.letter|lower }}">{{ g.letter }}</h2>
+    {% for e in g.entries %}
+    <article class="gl-entry" id="{{ e.anchor }}">
+      <h3 class="gl-term">{{ e.label }}</h3>
+      {% if let Some(a) = &e.aliases %}<p class="gl-also muted">Also called: {{ a }}</p>{% endif %}
+      <p class="gl-def">{{ e.definition }}</p>
+      {% if !e.boundary.is_empty() %}<p class="gl-not"><b>Not to be confused with:</b> {{ e.boundary }}</p>{% endif %}
+      {% if let Some((label, href)) = &e.replaced_by %}<p class="gl-not"><b>Replaced by:</b> {% if let Some(h) = href %}<a href="{{ h }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</p>{% endif %}
+      <p class="gl-meta muted">
+        {%- if let Some((name, href)) = &e.area %}{% if let Some(h) = href %}<a href="{{ h }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% endif -%}
+        {%- if !e.used_in.is_empty() %}{% if e.area.is_some() %} · {% endif %}Used in
+        {% for (title, href) in e.used_in %}{% if !loop.first %}, {% endif %}<a href="{{ href }}">{{ title }}</a>{% endfor %}
+        {%- if e.used_more > 0 %} and {{ e.used_more }} more{% endif %}{% endif -%}
+      </p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  {% else if !view.rows.is_empty() %}
   <div class="table-wrap">
     <table class="reg-table" id="fb:registerTable">
       <caption>{{ view.caption }}</caption>
       <thead>
         <tr>
           {%- for col in view.columns %}
-          <th scope="col" data-col="{{ col }}"{% if loop.first %} aria-sort="ascending"{% endif %}>{{ col }}</th>
+          <th scope="col" data-col="{{ col }}"{% if loop.first %} aria-sort="ascending"{% endif %}>{{ view.column_labels[loop.index0] }}</th>
           {%- endfor %}
         </tr>
       </thead>

@@ -71,7 +71,7 @@ expression: html
 <main id="fb:main" tabindex="-1"><div class="register-view" data-register="claims">
   <header class="page-head">
     <h1>Claims: Compliance, part 1 of 1</h1>
-    <p class="muted">Every load-bearing statement with separate verification, applicability, and adoption statuses.</p>
+    <p class="muted">Every statement the library relies on, and whether a primary source supports it.</p>
     <p class="muted">2 rows</p>
   </header>
 
@@ -113,41 +113,41 @@ expression: html
       <caption>Claims register</caption>
       <thead>
         <tr>
-          <th scope="col" data-col="claim_id" aria-sort="ascending">claim_id</th>
-          <th scope="col" data-col="area">area</th>
-          <th scope="col" data-col="kind">kind</th>
-          <th scope="col" data-col="statement">statement</th>
-          <th scope="col" data-col="as_of">as_of</th>
-          <th scope="col" data-col="source_id">source_id</th>
-          <th scope="col" data-col="version">version</th>
-          <th scope="col" data-col="locator_kind">locator_kind</th>
-          <th scope="col" data-col="locator">locator</th>
-          <th scope="col" data-col="quote">quote</th>
-          <th scope="col" data-col="consequential">consequential</th>
-          <th scope="col" data-col="drafted_by">drafted_by</th>
-          <th scope="col" data-col="verification">verification</th>
-          <th scope="col" data-col="applicability">applicability</th>
-          <th scope="col" data-col="adoption">adoption</th>
-          <th scope="col" data-col="data_origin">data_origin</th>
-          <th scope="col" data-col="volatility">volatility</th>
-          <th scope="col" data-col="value">value</th>
-          <th scope="col" data-col="unit">unit</th>
-          <th scope="col" data-col="effective_from">effective_from</th>
-          <th scope="col" data-col="effective_to">effective_to</th>
-          <th scope="col" data-col="instrument">instrument</th>
-          <th scope="col" data-col="citation_codified">citation_codified</th>
-          <th scope="col" data-col="citation_rfo">citation_rfo</th>
-          <th scope="col" data-col="edition_date">edition_date</th>
-          <th scope="col" data-col="text_status">text_status</th>
-          <th scope="col" data-col="applies_to">applies_to</th>
-          <th scope="col" data-col="evidence_grade">evidence_grade</th>
-          <th scope="col" data-col="verified_on">verified_on</th>
-          <th scope="col" data-col="verified_by_role">verified_by_role</th>
-          <th scope="col" data-col="supersedes">supersedes</th>
-          <th scope="col" data-col="superseded_by">superseded_by</th>
-          <th scope="col" data-col="conflict_id">conflict_id</th>
-          <th scope="col" data-col="question_id">question_id</th>
-          <th scope="col" data-col="note">note</th>
+          <th scope="col" data-col="claim_id" aria-sort="ascending">Claim ID</th>
+          <th scope="col" data-col="area">Area</th>
+          <th scope="col" data-col="kind">Kind</th>
+          <th scope="col" data-col="statement">Statement</th>
+          <th scope="col" data-col="as_of">As of</th>
+          <th scope="col" data-col="source_id">Source ID</th>
+          <th scope="col" data-col="version">Version</th>
+          <th scope="col" data-col="locator_kind">Locator kind</th>
+          <th scope="col" data-col="locator">Locator</th>
+          <th scope="col" data-col="quote">Quote</th>
+          <th scope="col" data-col="consequential">Consequential</th>
+          <th scope="col" data-col="drafted_by">Drafted by</th>
+          <th scope="col" data-col="verification">Verification</th>
+          <th scope="col" data-col="applicability">Applicability</th>
+          <th scope="col" data-col="adoption">Adoption</th>
+          <th scope="col" data-col="data_origin">Data origin</th>
+          <th scope="col" data-col="volatility">Volatility</th>
+          <th scope="col" data-col="value">Value</th>
+          <th scope="col" data-col="unit">Unit</th>
+          <th scope="col" data-col="effective_from">Effective from</th>
+          <th scope="col" data-col="effective_to">Effective to</th>
+          <th scope="col" data-col="instrument">Instrument</th>
+          <th scope="col" data-col="citation_codified">Citation codified</th>
+          <th scope="col" data-col="citation_rfo">Citation rfo</th>
+          <th scope="col" data-col="edition_date">Edition date</th>
+          <th scope="col" data-col="text_status">Text status</th>
+          <th scope="col" data-col="applies_to">Applies to</th>
+          <th scope="col" data-col="evidence_grade">Evidence grade</th>
+          <th scope="col" data-col="verified_on">Verified on</th>
+          <th scope="col" data-col="verified_by_role">Verified by role</th>
+          <th scope="col" data-col="supersedes">Supersedes</th>
+          <th scope="col" data-col="superseded_by">Superseded by</th>
+          <th scope="col" data-col="conflict_id">Conflict ID</th>
+          <th scope="col" data-col="question_id">Question ID</th>
+          <th scope="col" data-col="note">Note</th>
         </tr>
       </thead>
       <tbody>
