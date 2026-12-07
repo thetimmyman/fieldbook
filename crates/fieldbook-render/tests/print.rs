@@ -251,7 +251,7 @@ mod print {
         let final_block = &css[last_print_idx..];
         assert!(final_block.contains("break-before: page"));
         assert!(final_block.contains(".cite-back"));
-        assert!(final_block.contains(".sidebar"));
+        assert!(final_block.contains(".wk-side"));
         assert!(!final_block.contains("file:"));
 
         assert!(!css.contains("file:"));

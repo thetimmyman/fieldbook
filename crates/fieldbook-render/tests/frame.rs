@@ -3,7 +3,7 @@
 #![expect(clippy::unwrap_used, reason = "integration test helpers")]
 
 mod frame {
-    use std::collections::{BTreeMap, BTreeSet};
+    use std::collections::BTreeSet;
 
     use fieldbook_core::audit::{LabelId, LabelSet, Now};
     use fieldbook_core::authz::ReadableStores;
@@ -171,53 +171,6 @@ mod frame {
         (model, view)
     }
 
-    fn parse_js_route_sections(js: &str) -> BTreeMap<String, (String, String)> {
-        let marker = "const ROUTE_SECTIONS = {";
-        let Some(start) = js.find(marker) else {
-            panic!("missing `const ROUTE_SECTIONS = {{` in app.js");
-        };
-        let after = &js[start + marker.len()..];
-        let Some(end) = after.find("};") else {
-            panic!("missing closing `}};` for ROUTE_SECTIONS in app.js");
-        };
-        let body = &after[..end];
-        let mut out = BTreeMap::new();
-        for raw_line in body.lines() {
-            let line = raw_line.trim().trim_end_matches(',');
-            if line.is_empty() || line.starts_with("//") {
-                continue;
-            }
-            let Some((key_part, val_part)) = line.split_once(':') else {
-                continue;
-            };
-            let route = key_part
-                .trim()
-                .trim_matches(|c| c == '\'' || c == '"')
-                .to_owned();
-            let mut section = None;
-            let mut item = None;
-            let inner = val_part
-                .trim()
-                .trim_start_matches('{')
-                .trim_end_matches('}');
-            for field in inner.split(',') {
-                if let Some((fk, fv)) = field.split_once(':') {
-                    let k = fk.trim().trim_matches(|c| c == '\'' || c == '"');
-                    let v = fv.trim().trim_matches(|c| c == '\'' || c == '"').to_owned();
-                    match k {
-                        "section" => section = Some(v),
-                        "item" => item = Some(v),
-                        _ => {}
-                    }
-                }
-            }
-            let sec = section.unwrap_or_else(|| panic!("missing section for route `{route}`"));
-            let it = item.unwrap_or_else(|| panic!("missing item for route `{route}`"));
-            out.insert(route, (sec, it));
-        }
-        out
-    }
-
     fn extract_anchor_hrefs(html: &str) -> Vec<String> {
         let mut out = Vec::new();
         let mut rest = html;
@@ -274,36 +227,6 @@ mod frame {
             .unwrap_or_else(|| panic!("closing > of div.app in page"))
             + start;
         &html[start..=end]
-    }
-
-    #[test]
-    fn section_map_matches_nav_rs() {
-        let js_map = parse_js_route_sections(APP_JS);
-        let rust_rows = nav::route_sections();
-
-        let mut rust_map = BTreeMap::new();
-        for row in &rust_rows {
-            rust_map.insert(
-                row.route.to_owned(),
-                (row.section.key().to_owned(), row.item.to_owned()),
-            );
-        }
-
-        for (route, expected) in &rust_map {
-            let actual = js_map.get(route).unwrap_or_else(|| {
-                panic!("route `{route}` present in nav.rs is missing from ROUTE_SECTIONS in app.js")
-            });
-            assert_eq!(
-                actual, expected,
-                "route `{route}` in app.js has {actual:?}, expected {expected:?} from nav.rs"
-            );
-        }
-        for route in js_map.keys() {
-            assert!(
-                rust_map.contains_key(route),
-                "route `{route}` in app.js is missing from nav.rs"
-            );
-        }
     }
 
     #[test]
@@ -689,12 +612,6 @@ mod frame {
         assert_eq!(alias_rows.len(), 1, "one canonical section for the alias");
         assert_eq!(alias_rows[0].section, SectionId::Today);
         assert_eq!(alias_rows[0].item, "today");
-        let js_map = parse_js_route_sections(APP_JS);
-        assert_eq!(
-            js_map.get("index.html#areas"),
-            Some(&("today".to_owned(), "today".to_owned())),
-            "app.js must map the alias to Today"
-        );
         for id in ["areas", "browse"] {
             let target = &navigation.entry(id).unwrap().target;
             assert!(

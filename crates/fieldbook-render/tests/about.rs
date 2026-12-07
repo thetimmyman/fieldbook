@@ -664,28 +664,6 @@ mod about {
         assert!(about_main(&main).contains(COMMIT));
     }
 
-    /// `app.js` writes the age inside a `try`, whose `catch` writes nothing.
-    #[test]
-    fn header_age_script_keeps_the_date_text_on_error() {
-        let start = APP_JS.find("function initBuildAge()").unwrap();
-        let body = &APP_JS[start..];
-        let body = &body[..body.find("function selectChipText").unwrap()];
-        let try_at = body.find("try {").unwrap();
-        let write_at = body.find("stamp.textContent =").unwrap();
-        let catch_at = body.find("} catch (_err) {").unwrap();
-        assert!(try_at < write_at && write_at < catch_at);
-        assert_eq!(body.matches("textContent").count(), 1);
-        assert_eq!(
-            APP_JS.matches("stamp.textContent").count(),
-            1,
-            "no other code writes the date text"
-        );
-        assert!(
-            !body[catch_at..].contains('='),
-            "the catch leaves the text as the build wrote it"
-        );
-    }
-
     #[test]
     fn every_page_has_the_csp_meta_and_no_style_attribute() {
         let site = built(fixture_tree(), &BuildInfo::default());

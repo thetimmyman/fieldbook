@@ -4,30 +4,8 @@
 const THEME_KEY = 'fieldbook.theme';
 const WORDING_KEY = 'fieldbook.wording';
 
-const ROUTE_SECTIONS = {
-  'index.html': { section: 'today', item: 'today' },
-  'index.html#areas': { section: 'today', item: 'today' },
-  'map.html': { section: 'today', item: 'map' },
-  'about.html': { section: 'today', item: 'today' },
-  'changes.html': { section: 'today', item: 'today' },
-  'assistant.html': { section: 'assistant', item: 'assistant' },
-  'a/<area>.html': { section: 'areas', item: 'area-<area>' },
-  'p/<page-id>.html': { section: 'areas', item: 'area-<area>' },
-  'day-one.html': { section: 'library', item: 'templates' },
-  'claims.html': { section: 'library', item: 'claims' },
-  'questions.html': { section: 'library', item: 'questions' },
-  'conflicts.html': { section: 'library', item: 'conflicts' },
-  'glossary.html': { section: 'library', item: 'glossary' },
-  'sources.html': { section: 'library', item: 'sources' },
-  's/<version-id>.html': { section: 'library', item: 'sources' },
-  'ids.html': { section: 'library', item: 'browse' },
-  'search.html': { section: 'library', item: 'browse' }
-};
-
 let sessionTheme = null;
 let toastTimer = null;
-let lastTrigger = null;
-let slideTimer = null;
 
 // The frame element with id `fb:<name>`, or null.
 function fb(name) {
@@ -104,50 +82,10 @@ function toggleTheme() {
   }
 }
 
-function selectSidebarSection(secKey) {
-  document.querySelectorAll('.sidebar .nav-group[data-sec]').forEach(function (group) {
-    group.hidden = group.getAttribute('data-sec') !== secKey;
-  });
-  document.querySelectorAll('#fb\\:secSwitch [data-secpick]').forEach(function (btn) {
-    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-secpick') === secKey));
-  });
-}
-
-function isOverlayOpen() {
-  const sidebar = fb('sidebar');
-  return !!sidebar && sidebar.classList.contains('open');
-}
-
-// Opens or closes the overlay sidebar (below 960px), its scrim and the menu button.
-function setSidebar(open, restoreFocus) {
-  const sidebar = fb('sidebar');
-  const scrim = fb('scrim');
-  const menuBtn = fb('menuBtn');
-  if (!sidebar || open === isOverlayOpen()) {
-    return;
-  }
-  if (open) {
-    lastTrigger = document.activeElement;
-  }
-  sidebar.classList.toggle('open', open);
-  // The slide is decoration: where the animation clock stops, end it so the sidebar shows.
-  clearTimeout(slideTimer);
-  slideTimer = setTimeout(function () {
-    sidebar.getAnimations().forEach(function (a) { a.finish(); });
-  }, 400);
-  if (scrim) {
-    scrim.hidden = !open;
-    scrim.classList.toggle('open', open);
-  }
-  if (menuBtn) {
-    menuBtn.setAttribute('aria-expanded', String(open));
-  }
-  const target = open
-    ? sidebar.querySelector('button:not([hidden]), a[href]:not([hidden]), [tabindex]:not([tabindex="-1"])')
-    : restoreFocus && (lastTrigger || menuBtn);
-  if (target) {
-    target.focus();
-  }
+// The drawer below 860px is a checkbox, a label and a scrim, so it works without this script.
+// The script only adds the keys and the close on a followed link.
+function navToggle() {
+  return fb('nav');
 }
 
 function initFrame() {
@@ -158,55 +96,26 @@ function initFrame() {
     themeBtn.addEventListener('click', toggleTheme);
   }
 
-  const menuBtn = fb('menuBtn');
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      setSidebar(!isOverlayOpen(), true);
+  const nav = navToggle();
+  const side = fb('sidebar');
+  if (nav && side) {
+    side.addEventListener('click', function (ev) {
+      if (closest(ev, 'a[href]')) {
+        nav.checked = false;
+      }
     });
-  }
-  [fb('sidebarCloseBtn'), fb('scrim')].forEach(function (el) {
-    if (el) {
-      el.addEventListener('click', function () {
-        setSidebar(false, true);
-      });
-    }
-  });
-
-  const secSwitch = fb('secSwitch');
-  if (secSwitch) {
-    secSwitch.addEventListener('click', function (ev) {
-      const btn = closest(ev, '[data-secpick]');
-      if (btn) {
-        selectSidebarSection(btn.getAttribute('data-secpick'));
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && nav.checked && !document.querySelector('dialog[open]')) {
+        ev.preventDefault();
+        nav.checked = false;
+        const menu = document.querySelector('.wk-menu');
+        if (menu) {
+          menu.focus();
+        }
       }
     });
   }
 
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && isOverlayOpen() && !document.querySelector('dialog[open]')) {
-      ev.preventDefault();
-      setSidebar(false, true);
-    }
-  });
-
-  if (window.matchMedia) {
-    matchMedia('(min-width: 960px)').addEventListener('change', function (e) {
-      if (e.matches) {
-        setSidebar(false, false);
-      }
-    });
-  }
-
-  const appRoot = document.querySelector('.app[data-route]');
-  if (appRoot) {
-    const route = appRoot.getAttribute('data-route') || 'index.html';
-    const mapped = ROUTE_SECTIONS[route];
-    if (mapped && !appRoot.getAttribute('data-section')) {
-      selectSidebarSection(mapped.section);
-    }
-  }
-
-  initBuildAge();
   initCommandChips();
   initPageReader();
   initRegister();
@@ -255,44 +164,6 @@ function hidePopover() {
   const pop = fb('popover');
   if (pop) {
     pop.hidden = true;
-  }
-}
-
-function editionAge(iso, now) {
-  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!parts) {
-    throw new Error('no build date');
-  }
-  const built = Date.UTC(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3]));
-  const days = Math.floor((now.getTime() - built) / 86400000);
-  if (!Number.isFinite(days)) {
-    throw new Error('no build date');
-  }
-  if (days <= 0) {
-    return 'today';
-  }
-  if (days === 1) {
-    return '1 day ago';
-  }
-  if (days < 60) {
-    return days + ' days ago';
-  }
-  return days < 730
-    ? Math.round(days / 30.4) + ' months ago'
-    : Math.round(days / 365) + ' years ago';
-}
-
-function initBuildAge() {
-  const stamp = document.querySelector('.build-date time[datetime]');
-  if (!stamp) {
-    return;
-  }
-  try {
-    const iso = stamp.getAttribute('datetime') || '';
-    stamp.textContent = editionAge(iso, new Date());
-    stamp.title = iso;
-  } catch (_err) {
-    // The date the build wrote stays as the text.
   }
 }
 
@@ -840,7 +711,9 @@ function paint() {
   });
 }
 
-function openPalette() {
+// `text` is what the reader had typed in the top bar's field; it carries over and the caret
+// follows it, so the next key adds to it.
+function openPalette(text) {
   const dlg = fb('palette');
   const input = fb('palIn');
   const keys = fb('keys');
@@ -851,7 +724,12 @@ function openPalette() {
     dlg.showModal();
   }
   input.focus();
-  input.select();
+  if (text) {
+    input.value = text;
+    input.setSelectionRange(text.length, text.length);
+  } else {
+    input.select();
+  }
   paint();
 }
 
@@ -865,11 +743,10 @@ function openKeys() {
 }
 
 function initPalette() {
-  const link = fb('searchBtn');
+  const find = fb('find');
   const pal = fb('palette');
   const keys = fb('keys');
-  const keysBtn = fb('keysBtn');
-  if (!link || !pal || !keys || !window.FB_SEARCH) {
+  if (!find || !pal || !keys || !window.FB_SEARCH) {
     return;
   }
   let failed = '';
@@ -878,18 +755,25 @@ function initPalette() {
   } catch (_err) {
     failed = str('not_remembered');
   }
-  root = link.getAttribute('href').replace(/ids\.html$/, '');
+  const form = find.form;
+  root = form ? form.getAttribute('action').replace(/search\.html$/, '') : '';
   const kbd = function (k) {
     return make('kbd', '', k);
   };
-  const trigger = make('button', link.className, [].slice.call(link.childNodes).concat(kbd('Ctrl K')),
-    { type: 'button', id: link.id, 'aria-label': 'Search the library (Control K)' });
-  link.replaceWith(trigger);
-  trigger.addEventListener('click', openPalette);
+  // Without this script the field is a plain GET form to search.html. With it, the first key
+  // typed in the field opens the palette, which holds the text and answers as the reader types.
+  find.addEventListener('input', function () {
+    const text = find.value;
+    find.value = '';
+    openPalette(text);
+  });
+  if (form) {
+    form.append(kbd('Ctrl K'));
+  }
   // Closes a dialog and returns focus at once: the close event is queued and may come late.
   const shut = function (d) {
     d.close();
-    (d === pal ? trigger : keysOpener || trigger).focus();
+    (d === pal ? find : keysOpener || find).focus();
   };
 
   const input = make('input', '', null, {
@@ -963,11 +847,6 @@ function initPalette() {
       saved.textContent = str('not_remembered');
     }
   });
-  if (keysBtn) {
-    keysBtn.hidden = false;
-    keysBtn.addEventListener('click', openKeys);
-  }
-
   document.addEventListener('keydown', function (ev) {
     const t = ev.target;
     const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
