@@ -181,6 +181,8 @@ pub struct GlossaryEntryView {
     pub boundary: String,
     /// The definition's status in plain words (`pending company calibration`).
     pub status: String,
+    /// The source versions that support the definition, as links; empty when it cites none.
+    pub sources_html: String,
     /// Plain area name and link.
     pub area: Option<(String, Option<String>)>,
     /// Pages that use the term: title and link.
@@ -1248,6 +1250,7 @@ fn build_glossary_view(view: &LabelledView, planned: &PlannedPaths) -> GlossaryV
             definition: r.definition.clone(),
             boundary: r.boundary_rule.clone(),
             status: r.definition_status.as_str().replace('_', " "),
+            sources_html: render_ref_id_list(from_path, &r.source_ref, view, planned),
             area: area_title(view, &r.owner_area).map(|n| {
                 (
                     n.to_owned(),
