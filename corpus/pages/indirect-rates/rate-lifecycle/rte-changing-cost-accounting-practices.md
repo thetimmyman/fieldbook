@@ -48,7 +48,7 @@ A contractor moves its G&A allocation from total cost input to value-added input
 
 A change in an estimate is not a change in method [@CL-RTE-0833]. A required change is not a unilateral change, and their impacts are not combined [@CL-RTE-0623]. A desirable change is a unilateral change until the CFAO says otherwise [@CL-RTE-0610]. A GDM proposal gives the CFAO an estimate of overall impact [@CL-RTE-0713]; a DCI proposal shows the estimated increase or decrease for each affected contract unless the CFAO and contractor agree otherwise [@CL-RTE-0714; @CL-RTE-9154].
 
-What to check first: whether the change alters a disclosed or established practice or merely an estimate; the 60-day notice date; which fiscal years are still open, since the calculation reaches closed contracts too; and how the G&A or overhead base was built; see [How indirect rates are built](../pools-bases/rte-how-indirect-rates-are-built.md).
+What to check first: whether the change alters a disclosed or established practice or merely an estimate; the 60-day notice date [@CL-RTE-0711]; which fiscal years are still open, since the calculation reaches closed contracts too; and how the G&A or overhead base was built; see [How indirect rates are built](../pools-bases/rte-how-indirect-rates-are-built.md).
 
 ## Company calibration
 

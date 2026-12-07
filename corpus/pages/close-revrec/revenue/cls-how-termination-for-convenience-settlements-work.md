@@ -49,7 +49,7 @@ A fixed-price contract worth 1,000 is terminated. The contractor submits a propo
 
 Termination for convenience is not termination for default, where the Government is not liable for the contractor's costs on undelivered work [@CL-CLS-0942]; see [Termination for default and its alternatives](cls-termination-for-default-and-alternatives.md). A partial payment is not the settlement: payments may not exceed what will in the TCO's opinion become due [@CL-CLS-0936].
 
-What to check first: the effective date, since the one-year proposal period and the 120-day schedule period run from it; which clause is in the contract; and whether the contract has partial payment authority.
+What to check first: the effective date, since the one-year proposal period and the 120-day schedule period run from it [@CL-CLS-1001; @CL-CLS-0522]; which clause is in the contract; and whether the contract has partial payment authority.
 
 ## Company calibration
 

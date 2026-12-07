@@ -51,7 +51,7 @@ A fully funded contract has funds obligated to cover the price or target price o
 
 Synthetic example. The numbers are made up.
 
-A cost-reimbursement contract has an estimated cost of $4,000,000 under the Limitation of Cost clause with the printed 60-day and 75 percent terms [@CL-CTF-2919]. Costs incurred to date are $2,700,000 and the contractor expects $500,000 more in the next 60 days. The total of $3,200,000 exceeds 75 percent of $4,000,000, which is $3,000,000, so written notice with a revised total-cost estimate is due. Costs above $4,000,000 are not reimbursable unless the contracting officer increases the estimate in writing.
+A cost-reimbursement contract has an estimated cost of $4,000,000 under the Limitation of Cost clause with the printed 60-day and 75 percent terms [@CL-CTF-2919]. Costs incurred to date are $2,700,000 and the contractor expects $500,000 more in the next 60 days. The total of $3,200,000 exceeds 75 percent of $4,000,000 [@CL-CTF-2919], which is $3,000,000, so written notice with a revised total-cost estimate is due. Costs above $4,000,000 are not reimbursable unless the contracting officer increases the estimate in writing.
 
 ## Never confuse
 

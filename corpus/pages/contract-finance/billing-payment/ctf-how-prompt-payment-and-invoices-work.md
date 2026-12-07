@@ -56,7 +56,7 @@ FAR subpart 32.9 prescribes the policies, procedures and clauses for implementin
 
 Synthetic example. The numbers are made up.
 
-A supplier delivers parts on day 0 and the Government has no disagreement over quantity or quality. Acceptance is deemed on day 7. The billing office receives a proper invoice on day 3. The later of day 33 and day 37 is day 37, so payment is due on day 37 and interest accrues from day 38 if payment is late.
+A supplier delivers parts on day 0 and the Government has no disagreement over quantity or quality. Acceptance is deemed on day 7 [@CL-CTF-1340]. The billing office receives a proper invoice on day 3. The later of day 33 and day 37 is day 37 [@CL-CTF-1338], so payment is due on day 37 and interest accrues from day 38 if payment is late.
 
 ## Never confuse
 
