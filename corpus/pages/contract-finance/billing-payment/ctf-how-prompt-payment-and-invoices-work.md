@@ -36,7 +36,7 @@ FAR subpart 32.9 prescribes the policies, procedures and clauses for implementin
 | Standard due date | later of 30th day after proper invoice and 30th day after acceptance [@CL-CTF-1338] |
 | Constructive acceptance | 7th day after delivery or performance [@CL-CTF-1340] |
 | Shortest agency-set payment period | a period shorter than 30 days, but not less than 7 days, if agency policies authorize amending the clause [@CL-CTF-1391] |
-| Interim payments, cost-reimbursement services | due 30 days after a proper invoice for computing penalties [@CL-CTF-1341]; the standard clause date is generally 14 days when Alternate I is used [@CL-CTF-0921] |
+| Interim payments, cost-reimbursement services | due 30 days after a proper invoice for computing penalties [@CL-CTF-1341]; for DoD contracts the standard due date the contracting officer inserts is generally 14 days when Alternate I is used [@CL-CTF-0921]; for other agencies use the contract's own payment terms |
 | Fast payment procedure | 15 days after the invoice is received [@CL-CTF-0135] |
 | Construction progress payments | 14 days after the designated billing office receives the payment request, as listed in the clause [@CL-CTF-1382] |
 | Additional penalty | only if the Government owes an interest penalty of $1 or more, the interest penalty is not paid within 10 days after the invoice amount is paid, and the contractor makes a written demand [@CL-CTF-9523; @CL-CTF-9524; @CL-CTF-0134] |
@@ -70,4 +70,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Scoped the 14-day standard due date to DoD.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for prompt payment and proper invoices, assembled from existing claims and linking the detailed pages in this area.
