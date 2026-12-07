@@ -36,7 +36,7 @@ A fully funded contract has funds obligated to cover the price or target price o
 | Allowed variation | 30 to 90 days; 75 to 85 percent [@CL-CTF-2917] |
 | Limitation of Funds request | 60 days before the end of the period in the Schedule, as printed, which may be varied [@CL-CTF-0119] |
 | Termination contracting officer funds recommendation | within 30 days after receiving the termination notice [@CL-CTF-3113] |
-| Funds reinstatement after a shortage | within 30 days [@CL-CTF-3115] |
+| Funds reinstatement after a shortage in funds needed to settle a terminated contract | within 30 days after the termination contracting officer informs the contracting officer; not a deadline for funding an ongoing contract [@CL-CTF-3115] |
 
 ### What to check first
 
@@ -65,4 +65,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and scope from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for contract funding and cost limits, assembled from existing claims and linking the detailed pages in this area.

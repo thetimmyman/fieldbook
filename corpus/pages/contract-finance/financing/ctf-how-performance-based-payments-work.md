@@ -14,7 +14,7 @@ links = ["ctf-financing-overview", "ctf-performance-based-payments", "ctf-pbp-cr
 
 ## Purpose
 
-Performance-based payments pay the contractor when defined events or measurable results are achieved, not when costs are incurred. A finance director cares because they are the preferred Government financing method where practical, they depend on the contractor's financial statements being GAAP-compliant, and they turn billing into an event-tracking exercise.
+Performance-based payments pay the contractor when defined events or measurable results are achieved, not when costs are incurred. A finance director cares because they are the preferred Government financing method where practical, for DoD contracts they depend on the contractor's financial statements being GAAP-compliant, and they turn billing into an event-tracking exercise.
 
 ## The rule
 
@@ -38,7 +38,7 @@ Performance-based payments are contract financing payments made on the basis of 
 
 ### What to check first
 
-- **GAAP-compliant financial statements.** The contractor's financial statements must comply with Generally Accepted Accounting Principles to receive payments, and the statute cited does not give the Defense Contract Audit Agency authority to audit compliance with them [@CL-CTF-3836; @CL-CTF-3837]. Offerors represent whether their statements are or are not compliant [@CL-CTF-1817]. See [Performance-based payments representation](../billing-payment/ctf-dfars-pbp-representation.md) and [DoD criteria for using performance-based payments](ctf-performance-based-payment-criteria.md).
+- **GAAP-compliant financial statements (DoD requirement).** Under the DFARS the contractor's financial statements must comply with Generally Accepted Accounting Principles to receive payments, and the statute cited does not give the Defense Contract Audit Agency authority to audit compliance with them [@CL-CTF-3836; @CL-CTF-3837]. DoD offerors represent whether their statements are or are not compliant [@CL-CTF-1817]. See [Performance-based payments representation](../billing-payment/ctf-dfars-pbp-representation.md) and [DoD criteria for using performance-based payments](ctf-performance-based-payment-criteria.md).
 - **Eligibility for inclusion.** DoD includes the performance-based payments clauses only when, among other listed conditions, the offeror gave a positive representation, proposed an arrangement under the FAR invitation to propose, and the parties agreed on all aspects [@CL-CTF-1735; @CL-CTF-1736; @CL-CTF-1737]. If the clauses are not included, the progress payments clause in the solicitation is included instead [@CL-CTF-1738].
 - **Title and security.** Title to the described property is the preferred security [@CL-CTF-1730], although the clause paragraph on title does not apply to the extent the contractor and contracting officer agree on alternative forms of security [@CL-CTF-1776]. The contracting officer must ensure Government title is not compromised by other encumbrances [@CL-CTF-0978]. See [Performance-based payments title and risk of loss](ctf-pbp-title-and-risk-of-loss.md).
 - **Risk of loss.** Except for normal spoilage, the contractor bears the risk of loss for Government property under the clause unless the Government has expressly assumed it [@CL-CTF-0980]. If a loss occurs for property the contractor is at risk for and the property is needed for performance, the contractor must repay the related payments [@CL-CTF-0981].
@@ -63,4 +63,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and scope from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for performance-based payments, assembled from existing claims and linking the detailed pages in this area.

@@ -34,7 +34,7 @@ A firm-fixed-price contract provides for a price that is not subject to any adju
 | Fixed fee reserve | withheld reserve not to exceed 15 percent of total fixed fee or $100,000, whichever is less [@CL-CTF-0264] |
 | Incentive fee reserve | not to exceed 15 percent of total incentive fee or $100,000, whichever is less [@CL-CTF-0269] |
 | Fee withhold release after final indirect rate proposal | 75 percent, once an adequate certified final indirect cost rate proposal for the year of physical completion is received and other conditions are met; up to 90 percent based on past performance on final rate submission and settlement [@CL-CTF-0265; @CL-CTF-0281; @CL-CTF-0266] |
-| Time-and-materials withhold | may be 5 percent of amounts due, with total withheld for the contract not above $50,000 [@CL-CTF-0405; @CL-CTF-0406] |
+| Time-and-materials withhold | may be 5 percent of the amounts due under paragraph (a) of the clause (not the whole invoice), with total withheld for the contract not above $50,000 [@CL-CTF-0405; @CL-CTF-0406] |
 | Time-and-materials ceiling notice | when payments and costs accruing in the next 30 days plus all previous would exceed 85 percent of the ceiling price [@CL-CTF-0606; @CL-CTF-0408] |
 | Completion voucher | as promptly as practicable and no later than 120 days after completion, unless the contracting officer approves longer in writing [@CL-CTF-0409] |
 
@@ -65,4 +65,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and scope from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for contract types, assembled from existing claims and linking the detailed pages in this area.
