@@ -9,6 +9,7 @@ use fieldbook_core::strings;
 use crate::about::{self, NETWORK_POSTURE_SHORT};
 use crate::area;
 use crate::day_one;
+use crate::decision;
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::home;
 use crate::ids;
@@ -199,6 +200,11 @@ fn build_outputs_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
         }
     }
     specs.extend([
+        PillSpec {
+            code: None,
+            label: "Decision package (preview)".to_owned(),
+            target: decision::OUTPUT_PATH.to_owned(),
+        },
         PillSpec {
             code: None,
             label: "Changes".to_owned(),

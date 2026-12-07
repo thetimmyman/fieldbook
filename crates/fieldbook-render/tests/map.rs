@@ -376,6 +376,21 @@ mod map {
         }
     }
 
+    /// The decision package preview is reachable from the site map, in the Outputs band.
+    #[test]
+    fn the_outputs_band_links_the_decision_package_preview() {
+        let site = built(fixture_tree(), BuildProfile::Silent);
+        let html = map_html(&site);
+        let main = main_of(&html);
+        let outputs = band_sections(main)[0];
+        assert!(
+            outputs.contains(
+                "href=\"templates/decision-package.xlsx\">Decision package (preview)</a>"
+            ),
+            "{outputs}"
+        );
+    }
+
     #[test]
     fn an_unplanned_pill_is_left_out_with_no_placeholder() {
         let (_model, view) = load_view(fixture_tree());
