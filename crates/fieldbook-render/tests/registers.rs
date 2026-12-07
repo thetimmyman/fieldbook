@@ -1450,7 +1450,7 @@ mod registers {
             "<span class=\"muted\">Not a regulatory claim</span>",
             "<span class=\"muted\">No such test</span>",
             "<span class=\"muted\">The claim is not an input to a calculation</span>",
-            "<span class=\"unver\">Never verified</span>",
+            "<span class=\"muted\">Unchecked</span>",
             "<span class=\"muted\">Not checked</span>",
             "<span class=\"muted\">Replaces nothing</span>",
             "<span class=\"muted\">Not replaced</span>",

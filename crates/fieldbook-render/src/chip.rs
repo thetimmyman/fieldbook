@@ -11,21 +11,12 @@ use fieldbook_core::ids::{AreaCode, ClaimId, SourceId, VersionId};
 use fieldbook_core::schema::PageType;
 use fieldbook_core::strings::{self, ReleaseFrom};
 
-use crate::source::render_unavailable;
-
 /// The chip key (the verb map's intent) of the command that records a claim's check.
 pub const KEY_VERIFY: &str = "Record that the owner verified a claim";
 
-/// Whether the `verify` command exists. Until it does, a page shows its landing line, not a chip a
-/// reader could copy and fail to run. `verify-status-fmt` flips this one value, and a test in
-/// `crates/fieldbook/tests/chips.rs` fails while it disagrees with the command line.
+/// Whether the `verify` command exists. A test in `crates/fieldbook/tests/chips.rs` fails while this
+/// value disagrees with the command line.
 pub const VERIFY_LANDED: bool = true;
-
-/// The thing the `verify` landing line names.
-pub const VERIFY_THING: &str = "The verify command";
-
-/// The release the `verify` landing line names.
-pub const VERIFY_UNTIL: &str = "Day 30";
 
 const ICON_COPY: &str = r#"<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>"#;
 
@@ -167,13 +158,6 @@ pub fn render(chip: &ChipCommand) -> String {
         "command",
         "command",
     )
-}
-
-/// Renders the chip, or the `not_available` line for `thing` and `until` where the object it
-/// acts on does not exist in the edition.
-#[must_use]
-pub fn render_or_landing(chip: Option<&ChipCommand>, thing: &str, until: &str) -> String {
-    chip.map_or_else(|| render_unavailable(thing, until), render)
 }
 
 /// Renders an external address as text with a Copy button, in the same part with no command tag.

@@ -39,16 +39,15 @@ pub fn fixture_id(body: &str) -> Option<&str> {
     None
 }
 
-/// Renders the HTML of the CalcTable for a calc page whose Markdown body is `body`.
+/// Renders the HTML of the CalcTable for a calc page whose Markdown body is `body`, or nothing
+/// when the page names no case or the case does not run.
 #[must_use]
 pub fn calc_table(body: &str) -> String {
-    let unavailable =
-        || crate::source::render_unavailable("The calculation table", "the calculation case runs");
     let Some(id) = fixture_id(body) else {
-        return unavailable();
+        return String::new();
     };
     let Some(Ok(outcome)) = fieldbook_core::cases::run(id) else {
-        return unavailable();
+        return String::new();
     };
 
     let rows: Vec<CalcTableRow> = outcome

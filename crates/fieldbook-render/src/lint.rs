@@ -1,4 +1,5 @@
 //! Site lints (`FB0603`, `FB0604`, `FB0605`) over rendered [`Site`] files (`build-site-lints`).
+//! `FB0604` also fails a page that carries warning chrome the wiki design removed.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -31,6 +32,20 @@ pub const SEARCH_INDEX: u64 = 15_000_000;
 /// Shipped filenames that `originals/` will contain (an HTML or SVG original is `<version-id>.<ext>.txt`).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct OriginalNames(pub BTreeSet<String>);
+
+/// Text and markup that no built page may carry: the unreleased and unchecked banner, the
+/// review-overdue banner, and the "not available" and "not built yet" placeholders. A page states
+/// its status through its citations, its sources and its as-of date, never through these.
+pub const REMOVED_CHROME: [&str; 8] = [
+    "AI-drafted",
+    "not available until",
+    "Not built yet",
+    "Never verified",
+    "unreleased build, not an edition",
+    "Review overdue",
+    "fb:overdueBanner",
+    "data-review-by",
+];
 
 /// Parsed HTML attribute inside a tag.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -443,6 +458,20 @@ pub fn lint(site: &Site, originals: &OriginalNames) -> Vec<Diagnostic> {
 
     // 1. Per-HTML-file checks (FB0603 & FB0604)
     for (page_path, text, tags) in &scanned_pages {
+        let line_starts = compute_line_starts(text);
+        for needle in REMOVED_CHROME {
+            if let Some(at) = text.find(needle) {
+                let (line, col) = line_col_at(text, &line_starts, at);
+                diags.push(Diagnostic::new(
+                    Code::Fb0604,
+                    false,
+                    page_path.clone(),
+                    line,
+                    col,
+                    format!("removed warning chrome `{needle}` is forbidden in `{page_path}`"),
+                ));
+            }
+        }
         let mut csp_metas: Vec<(usize, usize, String)> = Vec::new();
         let mut open_script: Option<(usize, usize, Option<String>, usize)> = None;
 

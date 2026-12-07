@@ -18,8 +18,8 @@ use crate::meta::{BuildInfo, MetadataError, RenderContext};
 use crate::nav::{Navigation, SectionId};
 use crate::page::{
     build_conflict_boxes, build_meta_row, build_part_by_name, collect_distinct_cited_claims,
-    collect_distinct_conflicts, render_change_note, render_conflict_boxes, render_due_claims,
-    render_meta_row, render_page_status_chip, render_superseded_by,
+    collect_distinct_conflicts, render_change_note, render_conflict_boxes, render_meta_row,
+    render_page_status_chip, render_superseded_by,
 };
 use crate::site::PlannedPaths;
 use crate::sources_block::NumberedSourceRow;
@@ -63,12 +63,6 @@ pub struct BinderPageView {
     pub superseded_by_html: String,
     /// `true` when `page_type == PageType::Brief`.
     pub is_brief: bool,
-    /// `true` when the page writes the hidden review-overdue banner.
-    pub overdue_banner: bool,
-    /// Target review date string (`YYYY-MM-DD`).
-    pub review_by: String,
-    /// Rendered due claims list HTML with binder-prefixed IDs.
-    pub due_claims_html: String,
     /// Ordered rendered parts for the page.
     pub parts: Vec<BinderPartView>,
     /// Change note part HTML.
@@ -127,6 +121,8 @@ struct DayOneTemplate<'a> {
     product: &'a str,
     edition_label: String,
     print_check: &'a str,
+    /// The start-prompt button (`set_start_date`); the page script shows its row.
+    start_prompt: &'a str,
     empty_part_text: &'a str,
     sources_heading: &'a str,
     change_note_heading: &'a str,
@@ -173,7 +169,6 @@ pub fn binder_pages(view: &LabelledView) -> Vec<&PageEntry> {
 pub fn render_main(view: &LabelledView, edition: &EditionInfo, planned: &PlannedPaths) -> String {
     let pages_to_render = binder_pages(view);
     let availability = OriginalAvailability::from_view(view);
-    let overdue_banner = crate::edition::built_date(edition).is_some();
     let edition_label = match crate::edition::built_date(edition) {
         Some(date) => format!("{} · {date}", crate::edition::header_label(edition)),
         None => strings::unreleased_build().to_owned(),
@@ -301,27 +296,9 @@ pub fn render_main(view: &LabelledView, edition: &EditionInfo, planned: &Planned
         );
 
         let distinct_claims = collect_distinct_cited_claims(page, view, &inline);
-        let due_claims_html = if overdue_banner {
-            render_due_claims(
-                OUTPUT_PATH,
-                &distinct_claims,
-                view,
-                planned,
-                crate::chip::VERIFY_LANDED,
-            )
-        } else {
-            String::new()
-        };
-        let meta_row = build_meta_row(
-            page,
-            view,
-            &distinct_claims,
-            due_claims_html,
-            overdue_banner,
-        );
+        let meta_row = build_meta_row(page, view, &distinct_claims);
         let raw_meta_row = render_meta_row(&meta_row);
         let meta_row_html = prefix_ids(&raw_meta_row, page.id.as_str());
-        let due_claims_html = prefix_ids(&meta_row.due_claims_html, page.id.as_str());
 
         let markers = inline.into_markers();
         let sources_rows = crate::sources_block::build_sources_rows(
@@ -348,9 +325,6 @@ pub fn render_main(view: &LabelledView, edition: &EditionInfo, planned: &Planned
             is_synthetic_now,
             superseded_by_html,
             is_brief,
-            overdue_banner: meta_row.overdue_banner,
-            review_by: meta_row.review_by,
-            due_claims_html,
             parts,
             change_note_html,
             sources_rows,
@@ -362,6 +336,7 @@ pub fn render_main(view: &LabelledView, edition: &EditionInfo, planned: &Planned
         product: crate::frame::PRODUCT_TITLE,
         edition_label,
         print_check: strings::print_check(),
+        start_prompt: strings::set_start_date(),
         empty_part_text: strings::empty_part(),
         sources_heading: strings::parts()[6],
         change_note_heading: strings::parts()[7],

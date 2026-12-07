@@ -590,11 +590,7 @@ fn build_claim_row_view(
 
     let verified_on_cell = match row.verified_on {
         Some(d) => mono_cell(cols[28].name, &d.to_string()),
-        None => RegisterCellView {
-            col_name: cols[28].name,
-            sort_key: String::new(),
-            html: "<span class=\"unver\">Never verified</span>".to_owned(),
-        },
+        None => empty_cell(cols[28].name, "Unchecked"),
     };
 
     let claim_list_cell = |col: usize, ids: &[ClaimId], empty_means: &str| {

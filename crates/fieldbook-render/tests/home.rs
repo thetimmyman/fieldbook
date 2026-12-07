@@ -103,7 +103,7 @@ mod home {
     }
 
     /// The text of the `<section id="id">` of an area page, up to the next workspace section (a built
-    /// one or the "Not built yet" disclosure).
+    /// one).
     fn section<'a>(html: &'a str, id: &str) -> &'a str {
         let marker = format!("<section class=\"ws-section\" id=\"{id}\">");
         let start = html
@@ -178,25 +178,15 @@ mod home {
             assert!(main.contains(&format!("<h1>{}</h1>", area.name.replace('&', "&#38;"))));
             assert!(main.contains(&area.summary), "{} summary", area.code);
             let mut last = 0;
-            let mut last_folded = 0;
             for id in SECTIONS {
                 // Processes, Procedures and Module have not landed, and only est holds a template
-                // page: those sections fold, in table order, and have no jump link.
-                let folded = ["processes", "procedures", "module"].contains(&id)
+                // page: those sections are left out, with no heading, no jump link and no line.
+                let left_out = ["processes", "procedures", "module"].contains(&id)
                     || (id == "templates" && area.code != "est");
-                if folded {
-                    let at = main
-                        .find(&format!("<p class=\"ws-sub\" id=\"{id}\">"))
-                        .unwrap_or_else(|| panic!("{} must fold section {id}", area.code));
+                if left_out {
                     assert!(
-                        at > last_folded,
-                        "{} folded section {id} is out of order",
-                        area.code
-                    );
-                    last_folded = at;
-                    assert!(
-                        !main.contains(&format!("<section class=\"ws-section\" id=\"{id}\">")),
-                        "{} must not place the unbuilt section {id}",
+                        !main.contains(&format!("id=\"{id}\"")),
+                        "{} must not draw the unbuilt section {id}",
                         area.code
                     );
                     assert!(
@@ -218,8 +208,8 @@ mod home {
                 );
             }
             assert!(
-                main.find("id=\"not-built\"").unwrap() > last,
-                "{} closes with the disclosure",
+                !main.contains("not-built"),
+                "{} has no disclosure",
                 area.code
             );
         }
@@ -339,39 +329,13 @@ mod home {
     fn empty_sections_show_their_line() {
         let site = built(fixture_tree());
         let html = page(&site, "a/mna.html");
-        let unavailable = [
-            (
-                "processes",
-                "The process list is not available until Release 3.",
-            ),
-            (
-                "procedures",
-                "The procedure list is not available until Release 3.",
-            ),
-            ("templates", "The template list is not available until E1."),
-            (
-                "module",
-                "The module card is not available until Release 3.",
-            ),
-        ];
-        let fold = &html[html
-            .find("<section class=\"ws-section ws-unbuilt\" id=\"not-built\"")
-            .unwrap()..];
-        let fold = &fold[..fold.find("</section>").unwrap()];
-        for (id, line) in unavailable {
-            let at = fold
-                .find(&format!("<p class=\"ws-sub\" id=\"{id}\">"))
-                .unwrap_or_else(|| panic!("{id} must be listed in the disclosure: {fold}"));
-            assert!(
-                fold[at..].contains(&format!("<p class=\"ws-line\">{line}</p>")),
-                "{id} must say {line}: {fold}"
-            );
-            assert!(
-                !html.contains(&format!("<section class=\"ws-section\" id=\"{id}\">")),
-                "{id} has no place in the section sequence"
-            );
+        // A section that has not landed leaves no heading, no disclosure and no placeholder.
+        for id in ["processes", "procedures", "templates", "module"] {
+            assert!(!html.contains(&format!("id=\"{id}\"")), "{id} is not drawn");
         }
-        assert!(!fold.contains("class=\"unavailable\""), "{fold}");
+        for text in ["Not built yet", "not available", "class=\"unavailable\""] {
+            assert!(!html.contains(text), "{text}");
+        }
         let history = section(&html, "history");
         assert!(
             history.contains("Nothing recorded yet. History fills as pages and registers change."),
@@ -394,7 +358,7 @@ mod home {
         assert!(overview.contains("Nothing approved or proven here yet."));
         assert!(overview.contains("No claims here yet."));
         assert!(!overview.contains("Nothing upstream has moved."));
-        assert!(overview.contains("Continue working is not available until"));
+        assert!(!overview.contains("Continue working"));
         assert!(overview.contains("aria-label=\"No claims\""));
     }
 
@@ -545,7 +509,6 @@ mod home {
         for (path, heading) in [("a/cmp.html", "h3")] {
             let html = page(&site, path);
             for (id, title) in [
-                ("tu-continue-working", "Continue working"),
                 ("tu-ready-to-reuse", "Ready to reuse"),
                 ("tu-changes-to-review", "Changes to review"),
             ] {

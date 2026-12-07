@@ -122,14 +122,6 @@ function initFrame() {
   initPalette();
 }
 
-function localIsoDate() {
-  const now = new Date();
-  const pad = function (n) {
-    return String(n).padStart(2, '0');
-  };
-  return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
-}
-
 function applyWording(mode) {
   const reader = fb('reader') || document.body;
   reader.classList.toggle('hide-precise', mode === 'plain');
@@ -214,36 +206,6 @@ function initCommandChips() {
 }
 
 function initPageReader() {
-  const today = localIsoDate();
-  document.querySelectorAll('[data-review-by]').forEach(function (banner) {
-    const reviewBy = banner.getAttribute('data-review-by') || '';
-    const pageDue = Boolean(reviewBy && today > reviewBy);
-    const rows = banner.querySelectorAll('[data-claim-review-by]');
-    const dueBlock = banner.querySelector('.due-claims');
-    const dueCount = banner.querySelector('.due-count');
-    const pageLine = banner.querySelector('.body');
-    let dueRows = 0;
-    for (let j = 0; j < rows.length; j += 1) {
-      const claimBy = rows[j].getAttribute('data-claim-review-by') || '';
-      if (claimBy && today > claimBy) {
-        rows[j].hidden = false;
-        dueRows += 1;
-      }
-    }
-    if (dueBlock) {
-      dueBlock.hidden = dueRows === 0;
-    }
-    if (dueCount) {
-      dueCount.textContent = String(dueRows);
-    }
-    if (pageLine) {
-      pageLine.hidden = !pageDue;
-    }
-    if (pageDue || dueRows > 0) {
-      banner.hidden = false;
-    }
-  });
-
   const wordingSeg = fb('wordingSeg');
   if (wordingSeg) {
     let storedWording = null;

@@ -9,9 +9,6 @@
       <section class="{{ band.section_class }}">
         <h2>{{ band.title }}<small>{{ band.subtitle }}</small></h2>
         <div class="layer-body">
-          {% if let Some(unavailable) = &band.unavailable_html %}
-          {{ unavailable|safe }}
-          {% else %}
           {% if !band.pills.is_empty() %}
           <ul class="links">
             {% for pill in &band.pills %}
@@ -19,19 +16,8 @@
             {% endfor %}
           </ul>
           {% endif %}
-          {% if !band.unbuilt.is_empty() %}
-          <details class="fold nav-more">
-            <summary><b>Not built yet</b></summary>
-            <div class="fold-b">
-              {% for line in &band.unbuilt %}
-              <p class="nav-line">{% if let Some(code) = &line.code %}<code>{{ code }}</code> {% endif %}{{ line.text }}</p>
-              {% endfor %}
-            </div>
-          </details>
-          {% endif %}
           {% if let Some(note) = &band.note %}
           <p class="note">{{ note }}</p>
-          {% endif %}
           {% endif %}
         </div>
       </section>

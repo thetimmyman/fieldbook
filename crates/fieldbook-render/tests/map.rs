@@ -87,13 +87,7 @@ mod map {
         while let Some(pos) = rest.find("<section class=\"layer") {
             let from = &rest[pos..];
             let end = from.find("</section>").unwrap() + "</section>".len();
-            // Include any nested `<section class="unavailable"` inside the Modules band.
-            let slice = if from[1..end].contains("<section") {
-                let second = from[end..].find("</section>").unwrap() + end + "</section>".len();
-                &from[..second]
-            } else {
-                &from[..end]
-            };
+            let slice = &from[..end];
             out.push(slice);
             rest = &from[slice.len()..];
         }
@@ -132,7 +126,7 @@ mod map {
     }
 
     #[test]
-    fn map_page_has_five_bands_in_order() {
+    fn map_page_has_four_bands_in_order_and_draws_no_modules_band() {
         let site = built(fixture_tree(), BuildProfile::Silent);
         let html = map_html(&site);
         let main = main_of(&html);
@@ -145,17 +139,17 @@ mod map {
         ));
 
         let bands = band_sections(main);
-        assert_eq!(bands.len(), 5, "expected 5 section.layer bands");
+        assert_eq!(bands.len(), 4, "expected 4 section.layer bands");
+        assert!(!main.contains("<h2>Modules<small>"), "no band for modules");
         assert!(bands[0].contains("<h2>Outputs<small>"));
         assert!(
             bands[1].starts_with("<section class=\"layer core\">")
                 && bands[1].contains("<h2>Work core<small>")
         );
         assert!(bands[2].contains("<h2>Workspaces<small>"));
-        assert!(bands[3].contains("<h2>Modules<small>"));
         assert!(
-            bands[4].starts_with("<section class=\"layer found\">")
-                && bands[4].contains("<h2>Library<small>")
+            bands[3].starts_with("<section class=\"layer found\">")
+                && bands[3].contains("<h2>Library<small>")
         );
 
         let pos_bands = main.find("<div class=\"layers\">").unwrap();
@@ -187,7 +181,6 @@ mod map {
                 "Workspaces",
                 "Processes, procedures, templates, module and history per area",
             ),
-            ("Modules", "FM0 to FM14, each gated on a named question"),
             (
                 "Library",
                 "Foundation layer: cited rules, market evidence, definitions",
@@ -208,7 +201,7 @@ mod map {
         ));
 
         // Outputs, Work core, Workspaces, and Library render pills inside `ul.links`.
-        for idx in [0, 1, 2, 4] {
+        for idx in [0, 1, 2, 3] {
             assert!(
                 bands[idx].contains("<ul class=\"links\">")
                     && bands[idx].contains("class=\"pill\""),
@@ -384,50 +377,23 @@ mod map {
     }
 
     #[test]
-    fn an_unplanned_pill_is_in_the_not_built_fold() {
+    fn an_unplanned_pill_is_left_out_with_no_placeholder() {
         let (_model, view) = load_view(fixture_tree());
         let ctx = site::render_context(&view, &BuildInfo::default()).unwrap();
         let partial = PlannedPaths::of(&["index.html", "a/cmp.html", "claims.html"]);
         let main = map::render_main(&view, &ctx, BuildProfile::Silent, &partial);
         let bands = band_sections(&main);
 
-        // Outputs has `day-one.html` unplanned -> closed Not built yet fold with landing line.
         assert!(!bands[0].contains("href=\"day-one.html\""));
-        assert!(bands[0].contains("<details class=\"fold nav-more\">"));
-        assert!(bands[0].contains("<summary><b>Not built yet</b></summary>"));
-        assert!(bands[0].contains("The day-one binder is not available until Day 1."));
-
-        // Workspaces has CMP planned (`a/cmp.html`) and EST unplanned (`a/est.html`).
         assert!(bands[2].contains("href=\"a/cmp.html\""));
         assert!(!bands[2].contains("href=\"a/est.html\""));
-        let fold_pos = bands[2].find("<details class=\"fold nav-more\">").unwrap();
-        let fold = &bands[2][fold_pos..];
-        let open_tag = &fold[..fold.find('>').unwrap() + 1];
-        assert!(
-            !open_tag.contains(" open") && !open_tag.contains("open="),
-            "Not built yet fold must be closed by default: `{open_tag}`"
-        );
-        assert!(!fold.contains("<a "), "Not built yet fold holds no link");
-        assert!(
-            fold.contains("<code>EST</code> Estimating is not available until Day 1."),
-            "unplanned area pill must appear with its landing line in fold:\n{fold}"
-        );
-    }
-
-    #[test]
-    fn modules_band_is_unavailable() {
-        let site = built(fixture_tree(), BuildProfile::Silent);
-        let html = map_html(&site);
-        let main = main_of(&html);
-        let modules = band_sections(main)[3];
-
-        assert!(modules.contains(
-            "<h2>Modules<small>FM0 to FM14, each gated on a named question</small></h2>"
-        ));
-        assert!(modules.contains("class=\"unavailable\""));
-        assert!(modules.contains("<b>Modules are not available until R3.</b>"));
-        assert!(!modules.contains("class=\"pill\""));
-        assert!(!modules.contains("<a "));
+        for band in &bands {
+            assert!(!band.contains("<details"), "no Not built yet fold: {band}");
+        }
+        for text in ["Not built yet", "not available", "Estimating"] {
+            assert!(!bands[2].contains(text), "{text}: {}", bands[2]);
+        }
+        assert!(!main.contains("class=\"unavailable\""));
     }
 
     #[test]

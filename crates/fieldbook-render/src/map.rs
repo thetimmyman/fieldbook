@@ -14,11 +14,10 @@ use crate::home;
 use crate::ids;
 use crate::links::{escape_html, href_if_planned};
 use crate::meta::{BuildProfile, RenderContext};
-use crate::nav::{self, Navigation, SectionId};
+use crate::nav::{Navigation, SectionId};
 use crate::register;
 use crate::search_page;
 use crate::site::PlannedPaths;
-use crate::source::render_unavailable;
 
 /// Site-relative output path of `map.html`.
 pub const OUTPUT_PATH: &str = strings::paths()[5];
@@ -91,8 +90,6 @@ struct PillSpec {
     code: Option<String>,
     label: String,
     target: String,
-    thing: String,
-    until: &'static str,
 }
 
 struct PillView {
@@ -101,18 +98,11 @@ struct PillView {
     href: String,
 }
 
-struct UnbuiltView {
-    code: Option<String>,
-    text: String,
-}
-
 struct BandView {
     section_class: &'static str,
     title: &'static str,
     subtitle: &'static str,
     pills: Vec<PillView>,
-    unbuilt: Vec<UnbuiltView>,
-    unavailable_html: Option<String>,
     note: Option<&'static str>,
 }
 
@@ -169,37 +159,28 @@ fn posture_html(line: &str) -> String {
     out
 }
 
-const fn register_pill(reg: Register) -> (&'static str, &'static str) {
+const fn register_pill(reg: Register) -> &'static str {
     match reg {
-        Register::Claims => ("Claims", "The claims register"),
-        Register::Questions => ("Questions", "The questions register"),
-        Register::Conflicts => ("Conflicts", "The conflicts register"),
-        Register::Glossary => ("Glossary", "The glossary"),
-        Register::Sources => (strings::parts()[6], "The sources register"),
+        Register::Claims => "Claims",
+        Register::Questions => "Questions",
+        Register::Conflicts => "Conflicts",
+        Register::Glossary => "Glossary",
+        Register::Sources => strings::parts()[6],
     }
 }
 
-fn partition_pills(
-    specs: Vec<PillSpec>,
-    planned: &PlannedPaths,
-) -> (Vec<PillView>, Vec<UnbuiltView>) {
-    let mut pills = Vec::new();
-    let mut unbuilt = Vec::new();
-    for spec in specs {
-        if let Some(href) = href_if_planned(OUTPUT_PATH, &spec.target, planned) {
-            pills.push(PillView {
+/// The pills whose target page the build holds; a pill to a page it does not hold is left out.
+fn partition_pills(specs: Vec<PillSpec>, planned: &PlannedPaths) -> Vec<PillView> {
+    specs
+        .into_iter()
+        .filter_map(|spec| {
+            href_if_planned(OUTPUT_PATH, &spec.target, planned).map(|href| PillView {
                 code: spec.code,
                 label: spec.label,
                 href,
-            });
-        } else {
-            unbuilt.push(UnbuiltView {
-                code: spec.code,
-                text: nav::format_not_available(&spec.thing, spec.until),
-            });
-        }
-    }
-    (pills, unbuilt)
+            })
+        })
+        .collect()
 }
 
 fn build_outputs_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
@@ -207,8 +188,6 @@ fn build_outputs_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
         code: None,
         label: day_one::PAGE_TITLE.to_owned(),
         target: day_one::OUTPUT_PATH.to_owned(),
-        thing: "The day-one binder".to_owned(),
-        until: "Day 1",
     }];
     for page in view.pages() {
         if page.meta.r#type == PageType::Brief {
@@ -216,8 +195,6 @@ fn build_outputs_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
                 code: Some(page.meta.area.as_str().to_ascii_uppercase()),
                 label: page.meta.title.clone(),
                 target: format!("p/{}.html", page.id),
-                thing: page.meta.title.clone(),
-                until: "Day 1",
             });
         }
     }
@@ -226,39 +203,29 @@ fn build_outputs_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
             code: None,
             label: "Changes".to_owned(),
             target: "changes.html".to_owned(),
-            thing: "Changes".to_owned(),
-            until: "edition-002",
         },
         PillSpec {
             code: Some("ORG".to_owned()),
             label: "Decision packages".to_owned(),
             target: "decisions.html".to_owned(),
-            thing: "Decision packages".to_owned(),
-            until: "Release 2",
         },
         PillSpec {
             code: Some("ORG".to_owned()),
             label: "Monthly project reviews".to_owned(),
             target: "projects.html".to_owned(),
-            thing: "Monthly project reviews".to_owned(),
-            until: "the ORG overlay, Release 2 or later",
         },
         PillSpec {
             code: Some("FM7".to_owned()),
             label: "Leadership reports".to_owned(),
             target: "reports.html".to_owned(),
-            thing: "Leadership reports".to_owned(),
-            until: "Release 3",
         },
     ]);
-    let (pills, unbuilt) = partition_pills(specs, planned);
+    let pills = partition_pills(specs, planned);
     BandView {
         section_class: "layer",
         title: "Outputs",
         subtitle: "What you hand on",
         pills,
-        unbuilt,
-        unavailable_html: None,
         note: Some(OUTPUTS_NOTE),
     }
 }
@@ -268,17 +235,13 @@ fn build_work_core_band(view: &LabelledView, planned: &PlannedPaths) -> BandView
         code: None,
         label: "Today".to_owned(),
         target: home::OUTPUT_PATH.to_owned(),
-        thing: "Today".to_owned(),
-        until: "Day 1",
     }];
     for reg in Register::ALL {
-        let (label, thing) = register_pill(reg);
+        let label = register_pill(reg);
         specs.push(PillSpec {
             code: None,
             label: label.to_owned(),
             target: register::output_path(reg).to_owned(),
-            thing: thing.to_owned(),
-            until: "Day 1",
         });
     }
     for page in view.pages() {
@@ -287,8 +250,6 @@ fn build_work_core_band(view: &LabelledView, planned: &PlannedPaths) -> BandView
                 code: Some(page.meta.area.as_str().to_ascii_uppercase()),
                 label: page.meta.title.clone(),
                 target: format!("p/{}.html", page.id),
-                thing: page.meta.title.clone(),
-                until: "Day 1",
             });
         }
     }
@@ -297,60 +258,44 @@ fn build_work_core_band(view: &LabelledView, planned: &PlannedPaths) -> BandView
             code: None,
             label: "Bids & proposals".to_owned(),
             target: "bids.html".to_owned(),
-            thing: "Bids".to_owned(),
-            until: "the ORG overlay, Release 2 or later",
         },
         PillSpec {
             code: None,
             label: "Estimates".to_owned(),
             target: "estimates.html".to_owned(),
-            thing: "Estimates".to_owned(),
-            until: "Release 2",
         },
         PillSpec {
             code: None,
             label: "Decisions".to_owned(),
             target: "decisions.html".to_owned(),
-            thing: "Decisions".to_owned(),
-            until: "Release 2",
         },
         PillSpec {
             code: None,
             label: "Projects".to_owned(),
             target: "projects.html".to_owned(),
-            thing: "Projects".to_owned(),
-            until: "the ORG overlay, Release 2 or later",
         },
         PillSpec {
             code: None,
             label: "Assumptions".to_owned(),
             target: "assumptions.html".to_owned(),
-            thing: "Assumptions".to_owned(),
-            until: "Release 2",
         },
         PillSpec {
             code: None,
             label: "Discovery".to_owned(),
             target: "discovery.html".to_owned(),
-            thing: "Discovery".to_owned(),
-            until: "Release 2",
         },
         PillSpec {
             code: None,
             label: "Audit & requests".to_owned(),
             target: "audit.html".to_owned(),
-            thing: "Audit requests".to_owned(),
-            until: "Release 2",
         },
     ]);
-    let (pills, unbuilt) = partition_pills(specs, planned);
+    let pills = partition_pills(specs, planned);
     BandView {
         section_class: "layer core",
         title: "Work core",
         subtitle: "Bids, estimates, decisions and projects on one assumption register, inside the 90-day plan",
         pills,
-        unbuilt,
-        unavailable_html: None,
         note: None,
     }
 }
@@ -363,8 +308,6 @@ fn build_workspaces_band(view: &LabelledView, planned: &PlannedPaths) -> BandVie
                 code: Some(def.code.to_ascii_uppercase()),
                 label: def.name.clone(),
                 target: area::page_path(&def.code),
-                thing: def.name.clone(),
-                until: "Day 1",
             });
         }
         for wanted in MKT_VIEW_CODES {
@@ -379,37 +322,17 @@ fn build_workspaces_band(view: &LabelledView, planned: &PlannedPaths) -> BandVie
                         code: Some(v.code.to_ascii_uppercase()),
                         label: v.name.clone(),
                         target: path,
-                        thing: v.name.clone(),
-                        until: "Day 30",
                     });
                 }
             }
         }
     }
-    let (pills, unbuilt) = partition_pills(specs, planned);
+    let pills = partition_pills(specs, planned);
     BandView {
         section_class: "layer",
         title: "Workspaces",
         subtitle: "Processes, procedures, templates, module and history per area",
         pills,
-        unbuilt,
-        unavailable_html: None,
-        note: None,
-    }
-}
-
-fn build_modules_band() -> BandView {
-    let unavailable = render_unavailable("Modules", "R3").replace(
-        "Modules is not available until R3.",
-        "Modules are not available until R3.",
-    );
-    BandView {
-        section_class: "layer",
-        title: "Modules",
-        subtitle: "FM0 to FM14, each gated on a named question",
-        pills: Vec::new(),
-        unbuilt: Vec::new(),
-        unavailable_html: Some(unavailable),
         note: None,
     }
 }
@@ -420,25 +343,19 @@ fn build_library_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
             code: None,
             label: "All IDs".to_owned(),
             target: ids::OUTPUT_PATH.to_owned(),
-            thing: "All IDs".to_owned(),
-            until: "Day 1",
         },
         PillSpec {
             code: None,
             label: "Search".to_owned(),
             target: search_page::OUTPUT_PATH.to_owned(),
-            thing: "Search".to_owned(),
-            until: "Day 1",
         },
     ];
     for reg in Register::ALL {
-        let (label, thing) = register_pill(reg);
+        let label = register_pill(reg);
         specs.push(PillSpec {
             code: None,
             label: label.to_owned(),
             target: register::output_path(reg).to_owned(),
-            thing: thing.to_owned(),
-            until: "Day 1",
         });
     }
     for page in view.pages() {
@@ -447,8 +364,6 @@ fn build_library_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
                 code: Some(page.meta.area.as_str().to_ascii_uppercase()),
                 label: page.meta.title.clone(),
                 target: format!("p/{}.html", page.id),
-                thing: page.meta.title.clone(),
-                until: "Day 1",
             });
         }
     }
@@ -456,17 +371,13 @@ fn build_library_band(view: &LabelledView, planned: &PlannedPaths) -> BandView {
         code: None,
         label: "Feeds".to_owned(),
         target: "feeds.html".to_owned(),
-        thing: "Feeds".to_owned(),
-        until: "the first admitted feed",
     });
-    let (pills, unbuilt) = partition_pills(specs, planned);
+    let pills = partition_pills(specs, planned);
     BandView {
         section_class: "layer found",
         title: "Library",
         subtitle: "Foundation layer: cited rules, market evidence, definitions",
         pills,
-        unbuilt,
-        unavailable_html: None,
         note: None,
     }
 }
@@ -484,7 +395,6 @@ pub fn render_main(
         build_outputs_band(view, planned),
         build_work_core_band(view, planned),
         build_workspaces_band(view, planned),
-        build_modules_band(),
         build_library_band(view, planned),
     ];
     let adapter_rows = ADAPTER_ROWS

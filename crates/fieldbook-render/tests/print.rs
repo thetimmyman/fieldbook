@@ -728,7 +728,7 @@ mod print {
     }
 
     #[test]
-    fn released_binder_articles_carry_the_hidden_overdue_banner() {
+    fn released_binder_articles_carry_no_overdue_banner() {
         let mut tree = fixture_tree();
         tree.insert_bytes(
             "corpus/changes.md",
@@ -744,29 +744,17 @@ mod print {
 
         for id in ["cmp-system-review", "est-rate-window-brief"] {
             let a = article(&html, id);
-            let banner_id_attr = format!("id=\"b-{id}-fb:overdueBanner\"");
-            assert!(a.contains(&banner_id_attr));
-            assert!(a.contains("Review overdue."));
-            assert!(a.contains("data-review-by=\""));
-
-            let banner_id_pos = a.find(&banner_id_attr).unwrap();
-            let div_start = a[..banner_id_pos].rfind("<div").unwrap();
-            let gt_pos = a[banner_id_pos..].find('>').unwrap() + banner_id_pos;
-            let banner_tag = &a[div_start..=gt_pos];
-            assert!(banner_tag.contains(" hidden"));
-
-            let drb_marker = "data-review-by=\"";
-            let drb_start = banner_tag.find(drb_marker).unwrap() + drb_marker.len();
-            let drb_end = banner_tag[drb_start..].find('"').unwrap() + drb_start;
-            let banner_review_by = &banner_tag[drb_start..drb_end];
-
-            assert!(banner_review_by.len() == 10, "a review-by date");
+            assert!(!a.contains("fb:overdueBanner"), "{id}");
+            assert!(!a.contains("Review overdue"), "{id}");
+            assert!(!a.contains("data-review-by"), "{id}");
             let page_path = format!("p/{id}.html");
-            let page_html = std::str::from_utf8(site.files().get(&page_path).unwrap()).unwrap();
-            assert!(
-                !page_html.contains("fb:overdueBanner"),
-                "page has no banner"
-            );
+            let page_bytes = site
+                .files()
+                .get(&page_path)
+                .unwrap_or_else(|| panic!("{page_path} not found in site files"));
+            let page_html = std::str::from_utf8(page_bytes).unwrap();
+            assert!(!page_html.contains("fb:overdueBanner"), "{page_path}");
+            assert!(!a.contains("due-claims") && !page_html.contains("due-claims"));
         }
 
         let ids: Vec<&str> = html

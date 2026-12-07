@@ -176,23 +176,17 @@ mod charts {
     }
 
     #[test]
-    fn est_shows_unavailable() {
-        let est = area_charts("est");
-        assert_eq!(est.matches("class=\"unavailable\"").count(), 2);
-        assert!(!est.contains("<svg class=\"plot\"") && !est.contains("<svg class=\"track\""));
-        assert!(!est.contains("bar1"));
-        assert!(est.contains("The escalation index is not available until"));
-        assert!(est.contains("Bid history is not available until Release 2."));
-        assert_eq!(area_charts("EST"), est);
+    fn est_has_no_chart_to_draw_and_no_placeholder() {
+        assert_eq!(area_charts("est"), "");
+        assert_eq!(area_charts("EST"), "");
     }
 
     #[test]
-    fn rte_has_one_waterfall_and_unavailable_history() {
+    fn rte_has_one_waterfall_and_no_placeholder_for_history() {
         let rte = area_charts("rte");
-        assert!(
-            rte.contains("Price build-up") && rte.matches("class=\"unavailable\"").count() == 1
-        );
-        assert!(rte.contains("Rate history is not available until Release 2."));
+        assert!(rte.contains("Price build-up"));
+        assert!(!rte.contains("unavailable") && !rte.contains("Rate history"));
+        assert_eq!(rte.matches("<figure").count(), 1);
         for tag in ["<details class=\"fold\">", "<caption>", "<table>"] {
             assert!(rte.contains(tag));
         }
@@ -268,7 +262,7 @@ mod charts {
     }
 
     #[test]
-    fn calc_table_is_unavailable_for_a_refused_case() {
+    fn calc_table_is_left_out_for_a_refused_case() {
         let tree = {
             let mut tree = fixture_tree();
             let path = "corpus/pages/estimating/pricing/est-calc-01.md";
@@ -277,7 +271,7 @@ mod charts {
             tree
         };
         let html = page(&built(tree), "p/est-calc-01.html");
-        assert!(html.contains("class=\"unavailable\"") && html.contains("The calculation table"));
+        assert!(!html.contains("class=\"unavailable\"") && !html.contains("not available"));
         assert!(!html.contains("class=\"panel calc\""));
     }
 
