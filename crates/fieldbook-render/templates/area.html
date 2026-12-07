@@ -10,9 +10,6 @@
     {% for s in &sections %}
     <a href="#{{ s.id }}">{{ s.label }}{% if let Some(n) = s.count %} <span class="count">{{ n }}</span>{% endif %}</a>
     {% endfor %}
-    {% if !unbuilt.is_empty() %}
-    <a href="#not-built">Not built yet <span class="count">{{ unbuilt.len() }}</span></a>
-    {% endif %}
   </nav>
   {% for s in &sections %}
 
@@ -115,18 +112,4 @@
     {% endmatch %}
   </section>
   {% endfor %}
-  {% if !unbuilt.is_empty() %}
-
-  <section class="ws-section ws-unbuilt" id="not-built" aria-label="Not built yet">
-    <details class="fold">
-      <summary><b>Not built yet</b> <span class="meta">· {{ unbuilt.len() }}</span></summary>
-      <div class="fold-b">
-        {% for u in &unbuilt %}
-        <p class="ws-sub" id="{{ u.id }}">{{ u.label }}</p>
-        <p class="ws-line">{{ u.line }}</p>
-        {% endfor %}
-      </div>
-    </details>
-  </section>
-  {% endif %}
 </div>

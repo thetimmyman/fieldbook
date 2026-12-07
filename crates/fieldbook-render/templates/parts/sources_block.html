@@ -23,7 +23,7 @@
         {% if let Some(vdate) = &c.verified_on %}
         <span>Verified <time datetime="{{ vdate }}">{{ vdate }}</time>{% if let Some(role) = &c.verified_by_role %} ({{ role }}){% endif %}</span>
         {% else %}
-        <span class="unver">Never verified</span>
+        <span class="muted">Unchecked</span>
         {% endif %}
       </div>
     {% when crate::sources_block::SourceRowKind::Version with (v) %}

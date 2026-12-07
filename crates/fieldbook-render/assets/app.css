@@ -1783,11 +1783,6 @@ kbd {
   color: var(--color-border-strong);
 }
 
-.unver {
-  color: var(--color-warn);
-  font-weight: var(--weight-semibold);
-}
-
 .mono {
   font-family: var(--font-mono);
   font-size: var(--text-code);
@@ -2825,7 +2820,7 @@ th[aria-sort="descending"] .sort-arrow::after {
 
 .three-up {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin: var(--space-4) 0;
 }
@@ -3506,7 +3501,7 @@ svg .bar1.tot {
   }
 }
 
-/* CommandChip (`parts/chip.html`) and the per-claim rows of the overdue banner. */
+/* CommandChip (`parts/chip.html`). */
 .cmd {
   display: inline-flex;
   align-items: center;
@@ -3538,29 +3533,6 @@ svg .bar1.tot {
   padding-right: var(--space-1-5);
   border-right: var(--border-w) solid var(--color-border);
   white-space: nowrap;
-}
-
-.banner:has(> .due-claims) {
-  flex-direction: column;
-}
-
-.due-claims .fold {
-  margin-top: 0;
-  border-top: 0;
-}
-
-.due-claims ul {
-  list-style: none;
-  margin: var(--space-2) 0 0;
-  padding: 0;
-}
-
-.due-claim {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1-5);
-  margin-top: var(--space-1-5);
 }
 
 /* About page facts: label and value in two aligned columns. */

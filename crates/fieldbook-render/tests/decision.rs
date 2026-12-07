@@ -1326,8 +1326,8 @@ fn home_links_the_decision_package() {
             "unplanned home page must not link `{OUTPUT_PATH}`"
         );
         assert!(
-            unplanned.contains(&format!("{OUTPUT_PATH} is not available until")),
-            "unplanned home page must show the frozen not_available line for `{OUTPUT_PATH}`"
+            !unplanned.contains("not available"),
+            "unplanned home page must show no placeholder for `{OUTPUT_PATH}`"
         );
     });
 }

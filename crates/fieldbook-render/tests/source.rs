@@ -17,7 +17,6 @@ mod source {
     use fieldbook_render::links::{render_version_chip, source_version_href};
     use fieldbook_render::lint::{OriginalNames, lint};
     use fieldbook_render::meta::BuildInfo;
-    use fieldbook_render::nav::format_not_available;
     use fieldbook_render::site::{self, PlannedPaths, Site};
     use fieldbook_render::source::{
         held_versions, original_names, page_path, page_versions, shipped_name, shipped_originals,
@@ -297,42 +296,20 @@ mod source {
     }
 
     #[test]
-    fn missing_parts_show_unavailable() {
+    fn missing_parts_leave_no_placeholder() {
         let (_model, view) = load_view(tree_with("", &[]));
         let site = render_site(&view);
-        let excerpt = format_not_available("Excerpt", "this version is extracted");
-        let locator = format_not_available("Locator view", "this version is extracted");
-        let vid = "S-0002-v2";
-        let html = page_text(&site, vid);
-        assert!(html.contains("<section class=\"unavailable\""), "{vid}");
-        assert!(
-            html.contains(&excerpt),
-            "{vid} must say the excerpt is not available"
-        );
-        assert!(
-            html.contains(&locator),
-            "{vid} must say the locator view is not available"
-        );
+        for vid in ["S-0002-v2", "S-0002-v1", "S-0003-v1", "S-0001-v1"] {
+            let html = page_text(&site, vid);
+            assert!(!html.contains("class=\"unavailable\""), "{vid}");
+            assert!(!html.contains("not available"), "{vid}");
+        }
         // A metadata-only version stores no bytes, so nothing can be extracted: its banner
         // stands in for the excerpt and the locator view (HANDOFF sections 5 and 11).
         for vid in ["S-0002-v1", "S-0003-v1"] {
-            let html = page_text(&site, vid);
-            assert!(html.contains("Metadata only."), "{vid}");
-            assert!(!html.contains(&excerpt), "{vid} must show no excerpt line");
-            assert!(!html.contains(&locator), "{vid} must show no locator line");
-            assert!(!html.contains("until this version is extracted"), "{vid}");
+            assert!(page_text(&site, vid).contains("Metadata only."), "{vid}");
         }
-        let answer = format_not_available("Answer metadata", "a claim cites this version");
-        assert!(
-            page_text(&site, "S-0003-v1").contains(&answer),
-            "a version no claim cites has no answer metadata"
-        );
-        assert!(
-            !page_text(&site, "S-0001-v1").contains(&answer),
-            "a version a claim cites shows that claim instead"
-        );
     }
-
     #[test]
     fn every_page_has_the_csp_meta_and_no_style_attribute() {
         let (_model, view) = load_view(tree_with("", &[]));
@@ -697,7 +674,8 @@ mod source {
         );
         let unverified = meta("CL-EST-0002");
         assert!(unverified.contains("No effective date"), "{unverified}");
-        assert!(unverified.contains("Never verified"), "{unverified}");
+        assert!(unverified.contains("Unchecked"), "{unverified}");
+        assert!(!unverified.contains("Never verified"), "{unverified}");
 
         let css = include_str!("../assets/app.css");
         assert!(css.contains(".ans-meta {"), "the row class needs a rule");
@@ -731,16 +709,7 @@ mod source {
         );
 
         let s0002_html = page_text(&site, "S-0002-v2");
-        let excerpt = format_not_available("Excerpt", "this version is extracted");
-        let locator = format_not_available("Locator view", "this version is extracted");
-        assert!(
-            s0002_html.contains(&excerpt),
-            "S-0002-v2 must say excerpt is not available"
-        );
-        assert!(
-            s0002_html.contains(&locator),
-            "S-0002-v2 must say locator view is not available"
-        );
+        assert!(!s0002_html.contains("not available"), "no placeholder");
 
         // Second tree: page text containing markup is escaped
         let script_p0001 = b"Section 1: <script>x</script> Synthetic compliance reviews occur every 30 days.\nSection 2: Synthetic withholding threshold is 5 percent.\n";

@@ -134,6 +134,39 @@ mod day_n {
         assert!(css.contains(".day-chip[hidden],"));
     }
 
+    /// The chip belongs to the plan page's header, not to the top bar, and the day-one page
+    /// carries the start prompt that works below 1280px where the chip is hidden.
+    #[test]
+    fn the_chip_sits_in_the_plan_header_and_the_top_bar_holds_none() {
+        assert!(
+            DAY_SCRIPT.contains("head.before(chip)"),
+            "chip goes before the header text"
+        );
+        assert!(!DAY_SCRIPT.contains("topbar"), "no top-bar slot");
+        let site = built();
+        for (path, bytes) in site.files() {
+            if !path.ends_with(".html") {
+                continue;
+            }
+            let html = std::str::from_utf8(bytes).unwrap();
+            let top = &html[html.find("<header class=\"wk-top\">").unwrap()..];
+            let top = &top[..top.find("</header>").unwrap()];
+            assert!(
+                !top.contains("day"),
+                "{path}: the top bar holds no Day chip"
+            );
+        }
+        let binder = std::str::from_utf8(&site.files()["day-one.html"]).unwrap();
+        assert!(binder.contains(&format!(
+            "<li class=\"tu-item\" id=\"fb:startPrompt\" hidden><button class=\"btn sm\" type=\"button\">{}</button></li>",
+            strings::set_start_date()
+        )));
+        assert!(
+            binder.contains("id=\"fb:plan-timeline-head\"")
+                || binder.contains("fb:plan-timeline-head")
+        );
+    }
+
     #[test]
     fn day_js_keeps_storage_inside_try() {
         let mut uses = 0;

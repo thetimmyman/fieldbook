@@ -71,7 +71,6 @@ expression: html
 <main id="fb:main" tabindex="-1"><div class="reader" id="fb:reader">
   <article class="prose">
     
-    
     <div class="banner" role="region" aria-label="Readiness notice">
       <div class="body"><b>SYNTHETIC-NOW.</b> Uses synthetic example figures; replace with company records before operational use.</div>
     </div>
@@ -96,8 +95,8 @@ expression: html
   <span>Review by <time datetime="2026-07-31">2026-07-31</time></span>
   <span class="sep" aria-hidden="true">·</span>
   <span><b>1 of 2</b> claims supported</span>
-  <span class="sep" aria-hidden="true">·</span>
   
+  <span class="sep" aria-hidden="true">·</span>
   <span>Last verified <time datetime="2026-02-10">2026-02-10</time></span>
   
   <span class="sep" aria-hidden="true">·</span>
@@ -240,7 +239,7 @@ expression: html
       
       <div class="source-meta">
         
-        <span class="unver">Never verified</span>
+        <span class="muted">Unchecked</span>
         
       </div>
     
@@ -425,7 +424,7 @@ Some records were omitted.
     </div>
     <div class="ev-row">
       
-      <span class="unver">Never verified</span>
+      <span class="muted">Unchecked</span>
       
       
       <span>Waits on <span class="cite neutral" data-pv="q:Q-001" data-pv-title="Q-001" data-pv-body="Which synthetic business-system control owner approves the monthly compliance review?">Q-001</span></span>

@@ -56,16 +56,12 @@
             {% if let Some(href) = &registers_href %}
             <a href="{{ href }}">Registers workbook</a>
             <span class="meta">One workbook with a sheet for each register, as text only.</span>
-            {% else %}
-            <span class="meta">{{ registers_line }}</span>
             {% endif %}
           </li>
           <li class="tu-item">
             {% if let Some(href) = &decision_href %}
             <a href="{{ href }}">Decision package (preview)</a>
             <span class="meta">A synthetic example decision package workbook with cached formulas.</span>
-            {% else %}
-            <span class="meta">{{ decision_line }}</span>
             {% endif %}
           </li>
         </ul>

@@ -343,10 +343,6 @@ mod about {
             strings::binary()
         )));
 
-        let landing = chip::render_or_landing(None, "The queue", "R2");
-        assert!(landing.contains("The queue is not available until R2."));
-        assert!(!landing.contains("<code>"));
-
         let address = chip::render_address("Source address", "https://example.invalid/a?b=1&c=2");
         assert!(address.contains("data-copy-chip=\"address\""));
         assert!(address.contains("https://example.invalid/a?b=1&#38;c=2"));

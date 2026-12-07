@@ -1,7 +1,8 @@
 //! Charts on the area pages (`build-charts`).
 //!
-//! **Responsibility.** ChartPanel (title, headline figure in HTML, plot, ChartFoot, TableFold)
-//! or an Unavailable panel; figures come from the calc core only; no text inside the SVG.
+//! **Responsibility.** ChartPanel (title, headline figure in HTML, plot, ChartFoot, TableFold);
+//! a chart with no data to draw is left out; figures come from the calc core only; no text inside
+//! the SVG.
 
 use std::cmp::Ordering;
 
@@ -10,17 +11,6 @@ use fieldbook_calc::{Dec, Outcome, Value, sub_dec};
 
 /// Identifier of the calculation case used for the waterfall chart.
 pub const WATERFALL_CASE: &str = "CALC-02";
-
-const NO_SERIES: &str =
-    "No Corpus file format stores a data series yet, so the build draws no line and no sample one.";
-const BID_DATA: &str =
-    "Past bids, prices and win rates are company data. They arrive with the company overlay.";
-const RTE_DATA: &str =
-    "Actual and provisional rates are company data. They arrive with the company overlay.";
-const CASE_RUNS: &str = "the calculation case runs";
-const NO_SAMPLE: &str =
-    "The calc core did not produce the case, so the build draws no bars and no sample.";
-const DATA_SERIES: &str = "the Corpus holds a data series";
 
 /// One step or total bar in a waterfall chart.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -149,11 +139,6 @@ struct TableFold {
     head: Vec<&'static str>,
     rows: Vec<Vec<String>>,
 }
-struct Unavailable {
-    html: String,
-    why: String,
-}
-
 #[derive(Default, Template)]
 #[template(path = "parts/chart_panel.html")]
 struct ChartPanel {
@@ -164,23 +149,6 @@ struct ChartPanel {
     as_of: Option<String>,
     origin: String,
     table: Option<TableFold>,
-    unavailable: Option<Unavailable>,
-}
-
-/// Renders an unavailable chart panel with a reason.
-#[must_use]
-pub fn unavailable_panel(title: &str, thing: &str, until: &str, why: &str) -> String {
-    let unavailable = Some(Unavailable {
-        html: crate::source::render_unavailable(thing, until),
-        why: why.to_owned(),
-    });
-    ChartPanel {
-        title: title.to_owned(),
-        unavailable,
-        ..Default::default()
-    }
-    .render()
-    .unwrap_or_else(|e| unreachable!("chart_panel.html is infallible: {e}"))
 }
 
 fn bar_row(i: usize, b: &Bar, max: Dec) -> String {
@@ -219,16 +187,14 @@ fn waterfall_table(bars: &[Bar]) -> TableFold {
 /// Renders the price build-up waterfall chart panel.
 #[must_use]
 pub fn rate_build_up_panel() -> String {
-    let unavail =
-        || unavailable_panel("Price build-up", "The price build-up", CASE_RUNS, NO_SAMPLE);
     let Some((outcome, bars)) = fieldbook_core::cases::run(WATERFALL_CASE)
         .and_then(Result::ok)
         .and_then(|o| waterfall_bars(&o).map(|b| (o, b)))
     else {
-        return unavail();
+        return String::new();
     };
     let Some(last) = bars.last() else {
-        return unavail();
+        return String::new();
     };
 
     let find = |name| outcome.outputs.iter().find(|o| o.name == name);
@@ -274,25 +240,15 @@ pub fn rate_build_up_panel() -> String {
     .unwrap_or_else(|e| unreachable!("chart_panel.html is infallible: {e}"))
 }
 
-/// Renders the charts section for an area page by area code.
+/// Renders the charts section for an area page by area code. A chart that has no data to draw
+/// is left out; the page shows no placeholder for it.
 #[must_use]
 pub fn area_charts(area_code: &str) -> String {
-    let un = unavailable_panel;
-    let r2 = |t, w| un(t, t, "Release 2", w);
-    if area_code.eq_ignore_ascii_case("est") {
-        let p1 = un(
-            "Escalation index",
-            "The escalation index",
-            DATA_SERIES,
-            NO_SERIES,
-        );
-        let p2 = r2("Bid history", BID_DATA);
-        format!("<div class=\"chart-row\">{p1}{p2}</div>")
-    } else if area_code.eq_ignore_ascii_case("rte") {
-        let p1 = rate_build_up_panel();
-        let p2 = r2("Rate history", RTE_DATA);
-        format!("<div class=\"chart-row\">{p1}{p2}</div>")
-    } else {
-        String::new()
+    if area_code.eq_ignore_ascii_case("rte") {
+        let panel = rate_build_up_panel();
+        if !panel.is_empty() {
+            return format!("<div class=\"chart-row\">{panel}</div>");
+        }
     }
+    String::new()
 }

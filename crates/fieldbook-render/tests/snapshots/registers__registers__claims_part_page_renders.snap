@@ -223,7 +223,7 @@ expression: html
           <td><span class="muted">Not regulatory</span></td>
           <td><span class="muted">No such test</span></td>
           <td><span class="muted">The claim is not an input to a calculation</span></td>
-          <td><span class="unver">Never verified</span></td>
+          <td><span class="muted">Unchecked</span></td>
           <td><span class="muted">Not checked</span></td>
           <td><span class="muted">Replaces nothing</span></td>
           <td><span class="muted">Not replaced</span></td>

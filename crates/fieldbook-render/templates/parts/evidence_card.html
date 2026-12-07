@@ -20,7 +20,7 @@
       {% if let Some(vdate) = &card.verified_on %}
       <span>Verified <time datetime="{{ vdate }}">{{ vdate }}</time>{% if let Some(role) = &card.verified_by_role %} ({{ role }}){% endif %}</span>
       {% else %}
-      <span class="unver">Never verified</span>
+      <span class="muted">Unchecked</span>
       {% endif %}
       {% if let Some(qhtml) = &card.question_chip_html %}
       <span>Waits on {{ qhtml|safe }}</span>

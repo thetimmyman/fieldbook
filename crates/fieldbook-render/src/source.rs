@@ -33,7 +33,7 @@ use crate::links::{
 };
 use crate::lint::OriginalNames;
 use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId, format_not_available};
+use crate::nav::{Navigation, SectionId};
 use crate::site::PlannedPaths;
 use crate::sources_block::{ICON_CLOCK, render_verification_chips};
 
@@ -355,27 +355,6 @@ fn original_href(from_path: &str, shipped: &str) -> String {
     format!("{}../originals/{shipped}", root_prefix_for_path(from_path))
 }
 
-/// Inputs and text of the `Unavailable` panel (`parts/unavailable.html`).
-#[derive(Template)]
-#[template(path = "parts/unavailable.html")]
-struct UnavailableTemplate<'a> {
-    line: &'a str,
-    lock_icon: &'a str,
-}
-
-/// Renders the `Unavailable` panel: a dashed panel with a lock and the frozen
-/// `not_available` line for `thing` and `until`. `build-charts` reuses it.
-#[must_use]
-pub fn render_unavailable(thing: &str, until: &str) -> String {
-    let line = format_not_available(thing, until);
-    UnavailableTemplate {
-        line: &line,
-        lock_icon: ICON_LOCK,
-    }
-    .render()
-    .unwrap_or_else(|e| unreachable!("unavailable.html is infallible: {e}"))
-}
-
 /// Inputs and text of the `Supplied` provenance note (`parts/supplied-note.html`).
 #[derive(Template)]
 #[template(path = "parts/supplied-note.html")]
@@ -694,7 +673,6 @@ struct SourcePageView {
     excerpt_html: String,
     locator_view_html: String,
     supplied_note_html: String,
-    answer_meta_html: String,
     lock_icon: &'static str,
     clock_icon: &'static str,
     ext_icon: &'static str,
@@ -1007,17 +985,8 @@ fn build_view(
         } else if metadata_only {
             (String::new(), String::new(), String::new())
         } else {
-            (
-                render_unavailable("Excerpt", "this version is extracted"),
-                render_unavailable("Locator view", "this version is extracted"),
-                String::new(),
-            )
+            (String::new(), String::new(), String::new())
         };
-    let answer_meta_html = if claims.is_empty() {
-        render_unavailable("Answer metadata", "a claim cites this version")
-    } else {
-        String::new()
-    };
 
     Some(SourcePageView {
         version_id: vid_str,
@@ -1036,7 +1005,6 @@ fn build_view(
         excerpt_html,
         locator_view_html,
         supplied_note_html,
-        answer_meta_html,
         lock_icon: ICON_LOCK,
         clock_icon: ICON_CLOCK,
         ext_icon: ICON_EXT,

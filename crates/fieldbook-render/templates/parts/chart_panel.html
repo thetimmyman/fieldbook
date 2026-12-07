@@ -1,10 +1,6 @@
 <figure class="panel chart">
   <figcaption><b>{{ title }}</b></figcaption>
   {% if let Some(f) = &figure %}<p class="chart-fig"><b>{{ f.value }}</b><span class="meta">{{ f.meaning }}</span></p>{% endif %}
-  {% if let Some(u) = &unavailable %}
-  {{ u.html|safe }}
-  <p class="meta">{{ u.why }}</p>
-  {% else %}
   {{ plot_html|safe }}
   <div class="chart-foot"><span class="meta">{{ source }}</span>{% if let Some(d) = &as_of %}<span class="meta">As of <time datetime="{{ d }}">{{ d }}</time></span>{% endif %}<span class="meta">{{ origin }}</span></div>
   {% if let Some(t) = &table %}
@@ -14,6 +10,5 @@
       <tbody>{% for row in &t.rows %}<tr>{% for cell in row %}<td{% if !loop.first %} class="num"{% endif %}>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
   </details>
-  {% endif %}
   {% endif %}
 </figure>

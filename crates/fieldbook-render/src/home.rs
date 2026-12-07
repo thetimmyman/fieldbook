@@ -20,7 +20,7 @@ use crate::links::{
     claim_href, conflict_href, escape_html, href_if_planned, render_page_link, render_question_chip,
 };
 use crate::meta::{RenderContext, no_changes_line};
-use crate::nav::{Navigation, format_not_available};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 use crate::source::{is_held, page_path};
 use crate::svg::{CoverageCounts, coverage_bar, coverage_legend};
@@ -33,7 +33,6 @@ pub const OUTPUT_PATH: &str = "index.html";
 const THREE_UP_SHOWN: usize = 3;
 
 /// The release that brings the overlay records of Continue working (section 2, AD-09).
-const CONTINUE_UNTIL: &str = "the ORG overlay, Release 2 or later";
 
 /// Counts each permitted claim of `area` once (all areas when `area` is `None`).
 pub(crate) fn coverage_of(view: &LabelledView, area: Option<&str>) -> CoverageCounts {
@@ -260,10 +259,8 @@ pub(crate) fn render_three_up(
     let reuse = reuse_items(from_path, view, planned, area);
     let changes = change_items(from_path, view, planned, area);
     let claims = coverage_of(view, area);
-    let continue_line = format_not_available("Continue working", CONTINUE_UNTIL);
     format!(
-        "<div class=\"three-up\">{}{}{}</div>",
-        panel(heading, "Continue working", None, &[], &continue_line),
+        "<div class=\"three-up\">{}{}</div>",
         panel(
             heading,
             "Ready to reuse",
@@ -312,9 +309,7 @@ struct HomeTemplate {
     briefs: Vec<BriefRow>,
     binder_href: Option<String>,
     registers_href: Option<String>,
-    registers_line: String,
     decision_href: Option<String>,
-    decision_line: String,
     next_up: Vec<BriefRow>,
     legend_html: String,
     tiles: Vec<AreaTile>,
@@ -403,9 +398,7 @@ pub fn render_main(view: &LabelledView, planned: &PlannedPaths) -> String {
         briefs: brief_rows(view, planned),
         binder_href: href_if_planned(OUTPUT_PATH, crate::day_one::OUTPUT_PATH, planned),
         registers_href: href_if_planned(OUTPUT_PATH, xlsx::OUTPUT_PATH, planned),
-        registers_line: format_not_available(strings::paths()[0], "a later build"),
         decision_href: href_if_planned(OUTPUT_PATH, crate::decision::OUTPUT_PATH, planned),
-        decision_line: format_not_available(crate::decision::OUTPUT_PATH, "a later build"),
         next_up: next_up_rows(view, planned),
         legend_html: coverage_legend(None),
         tiles: area_tiles(view, planned),

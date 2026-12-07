@@ -31,7 +31,7 @@ use crate::links::{
     escape_html, href_if_planned, render_page_link, render_question_chip, render_source_id_chip,
 };
 use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId, format_not_available};
+use crate::nav::{Navigation, SectionId};
 use crate::site::PlannedPaths;
 use crate::svg::{coverage_bar, coverage_legend};
 
@@ -56,9 +56,6 @@ pub fn view_page_paths(view: &LabelledView) -> Vec<String> {
         corpus.view.iter().map(|v| page_path(&v.code)).collect()
     })
 }
-
-/// The release the view sections wait for: the Corpus has no format for their data yet.
-const LATER: &str = "a later release";
 
 const HISTORY_EMPTY: &str =
     "<p class=\"muted\">Nothing recorded yet. History fills as pages and registers change.</p>";
@@ -89,19 +86,11 @@ struct Section {
     body: Body,
 }
 
-/// A section whose object has not landed: its id and tab label, and its landing line ("<Thing> is
-/// not available until <release or trigger>."). It has no place in the section sequence and no
-/// jump link; the "Not built yet" disclosure holds it.
-struct Unbuilt {
-    id: &'static str,
-    label: &'static str,
-    line: String,
-}
-
-/// One entry of a workspace in table order: a section that is built, or one that is not.
+/// One entry of a workspace in table order: a section that is built, or one the build leaves out
+/// until it lands. A left-out section leaves no tab, no heading and no placeholder.
 enum Entry {
     Built(Section),
-    Unbuilt(Unbuilt),
+    Held,
 }
 
 impl Entry {
@@ -122,27 +111,17 @@ impl Entry {
             body,
         })
     }
-
-    fn unbuilt(id: &'static str, label: &'static str, thing: &str, until: &str) -> Self {
-        Self::Unbuilt(Unbuilt {
-            id,
-            label,
-            line: format_not_available(thing, until),
-        })
-    }
 }
 
-/// Splits a workspace into its built sections and its unbuilt ones, each in table order.
-fn split(entries: Vec<Entry>) -> (Vec<Section>, Vec<Unbuilt>) {
-    let mut built = Vec::new();
-    let mut unbuilt = Vec::new();
-    for entry in entries {
-        match entry {
-            Entry::Built(section) => built.push(section),
-            Entry::Unbuilt(section) => unbuilt.push(section),
-        }
-    }
-    (built, unbuilt)
+/// Keeps the built sections of a workspace, in table order.
+fn split(entries: Vec<Entry>) -> Vec<Section> {
+    entries
+        .into_iter()
+        .filter_map(|entry| match entry {
+            Entry::Built(section) => Some(section),
+            Entry::Held => None,
+        })
+        .collect()
 }
 
 struct SourceView {
@@ -175,7 +154,6 @@ struct AreaTemplate {
     summary: Option<String>,
     note: Option<String>,
     sections: Vec<Section>,
-    unbuilt: Vec<Unbuilt>,
     three_up_html: String,
     charts_html: String,
     bar_html: String,
@@ -313,20 +291,15 @@ fn question_view(
 
 /// The Processes, Procedures, Module and History sections, the same on an area and a view.
 fn processes() -> Entry {
-    Entry::unbuilt("processes", "Processes", "The process list", "Release 3")
+    Entry::Held
 }
 
 fn procedures() -> Entry {
-    Entry::unbuilt(
-        "procedures",
-        "Procedures",
-        "The procedure list",
-        "Release 3",
-    )
+    Entry::Held
 }
 
 fn module() -> Entry {
-    Entry::unbuilt("module", "Module", "The module card", "Release 3")
+    Entry::Held
 }
 
 fn history() -> Entry {
@@ -337,7 +310,7 @@ fn history() -> Entry {
 /// template list lands (E1) when it holds none.
 fn templates_entry(rows: usize) -> Entry {
     if rows == 0 {
-        Entry::unbuilt("templates", "Templates", "The template list", "E1")
+        Entry::Held
     } else {
         Entry::counted("templates", "Templates", rows, Body::Templates)
     }
@@ -361,7 +334,7 @@ fn render_main(area: &AreaDef, view: &LabelledView, planned: &PlannedPaths) -> S
         })
         .map(|q| question_view(q, &from_path, planned))
         .collect();
-    let (sections, unbuilt) = split(vec![
+    let sections = split(vec![
         Entry::built("overview", "Overview", Body::Overview),
         processes(),
         procedures(),
@@ -379,7 +352,6 @@ fn render_main(area: &AreaDef, view: &LabelledView, planned: &PlannedPaths) -> S
         summary: Some(area.summary.clone()),
         note: None,
         sections,
-        unbuilt,
         three_up_html: render_three_up(&from_path, view, planned, Some(&area.code), "h3"),
         charts_html: area_charts(&area.code),
         bar_html: coverage_bar(&counts),
@@ -445,38 +417,28 @@ fn render_view_main(def: &ViewDef, view: &LabelledView, planned: &PlannedPaths) 
     let code = def.code.to_ascii_uppercase();
     let entries = match code.as_str() {
         "CPY" => vec![
-            Entry::unbuilt("background", "Background", "The company background", LATER),
-            Entry::unbuilt(
-                "organization",
-                "Organization",
-                "The organization chart",
-                LATER,
-            ),
+            Entry::Held,
+            Entry::Held,
             processes(),
             procedures(),
             templates_section,
-            Entry::unbuilt("systems", "Systems", "The systems list", LATER),
+            Entry::Held,
             history(),
             questions_section,
         ],
         "CPT" => vec![
-            Entry::unbuilt("compare", "Compare", "The comparison matrix", LATER),
+            Entry::Held,
             Entry::counted("profiles", "Profiles", profiles.len(), Body::Profiles),
-            Entry::unbuilt("moves", "Moves", "The moves list", LATER),
-            Entry::unbuilt("watch-process", "Watch process", "The watch process", LATER),
+            Entry::Held,
+            Entry::Held,
             templates_section,
             library,
             Entry::counted("sources", strings::parts()[6], sources.len(), Body::Sources),
             questions_section,
         ],
         _ => {
-            let table = if code == "PGM" {
-                "The programs table"
-            } else {
-                "The overview table"
-            };
             vec![
-                Entry::unbuilt("overview", "Overview", table, LATER),
+                Entry::Held,
                 processes(),
                 procedures(),
                 templates_section,
@@ -487,7 +449,7 @@ fn render_view_main(def: &ViewDef, view: &LabelledView, planned: &PlannedPaths) 
             ]
         }
     };
-    let (sections, unbuilt) = split(entries);
+    let sections = split(entries);
     let area_code = def.filter.area.to_ascii_uppercase();
     AreaTemplate {
         eyebrow: format!("View over {area_code}"),
@@ -499,7 +461,6 @@ fn render_view_main(def: &ViewDef, view: &LabelledView, planned: &PlannedPaths) 
             def.filter.subarea
         )),
         sections,
-        unbuilt,
         three_up_html: String::new(),
         charts_html: String::new(),
         bar_html: String::new(),
@@ -591,7 +552,7 @@ mod tests {
 
     /// The workspace template over `entries`: no header text, panels or rows of its own.
     fn render_entries(entries: Vec<Entry>) -> String {
-        let (sections, unbuilt) = split(entries);
+        let sections = split(entries);
         AreaTemplate {
             code: "TST".to_owned(),
             eyebrow: String::new(),
@@ -599,7 +560,6 @@ mod tests {
             summary: None,
             note: None,
             sections,
-            unbuilt,
             three_up_html: String::new(),
             charts_html: String::new(),
             bar_html: String::new(),
@@ -635,25 +595,19 @@ mod tests {
     }
 
     #[test]
-    fn a_workspace_with_nothing_unbuilt_has_no_disclosure_and_no_jump_entry() {
-        let landed = Entry::built(
-            "processes",
-            "Processes",
-            Body::Html("<p>Rows.</p>".to_owned()),
-        );
-        let html = render_entries(table(landed));
+    fn a_held_section_leaves_no_disclosure_no_placeholder_and_no_jump_entry() {
+        let html = render_entries(table(Entry::Held));
         assert!(!html.contains("not-built"), "{html}");
         assert!(!html.contains("Not built yet"), "{html}");
+        assert!(!html.contains("not available"), "{html}");
         assert!(!html.contains("<details"), "{html}");
-        assert_eq!(html.matches("<a href=\"#").count(), 4, "{html}");
+        assert_eq!(html.matches("<a href=\"#").count(), 3, "{html}");
     }
 
     #[test]
     fn a_section_that_lands_returns_to_its_place_in_the_table_order() {
-        let unbuilt = Entry::unbuilt("processes", "Processes", "The process list", "Release 3");
-        let before = render_entries(table(unbuilt));
+        let before = render_entries(table(Entry::Held));
         assert_eq!(section_ids(&before), ["overview", "history", "questions"]);
-        assert!(before.contains("<p class=\"ws-sub\" id=\"processes\">Processes</p>"));
 
         let landed = Entry::built(
             "processes",
@@ -665,6 +619,5 @@ mod tests {
             section_ids(&after),
             ["overview", "processes", "history", "questions"]
         );
-        assert!(!after.contains("ws-sub"), "{after}");
     }
 }

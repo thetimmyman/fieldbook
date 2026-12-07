@@ -66,9 +66,7 @@
     </section>
     {% endif %}
 
-    {% if v.claims.is_empty() %}
-    {{ v.answer_meta_html|safe }}
-    {% else %}
+    {% if !v.claims.is_empty() %}
     <section class="panel src-claims">
       <div class="panel-head"><h2 class="panel-title">Cited by</h2><span class="panel-sub mono">{{ v.claims.len() }}</span></div>
       <ul class="src-list">
@@ -85,7 +83,7 @@
             {% if let Some(date) = &c.verified_on %}
             <span>Verified <time datetime="{{ date }}">{{ date }}</time>{% if let Some(role) = &c.verified_role %} · {{ role }}{% endif %}</span>
             {% else %}
-            <span class="unver">Never verified</span>
+            <span class="muted">Unchecked</span>
             {% endif %}
           </div>
         </li>
