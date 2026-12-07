@@ -32,7 +32,7 @@ Service contract labor standards. The contracting officer inserts the Service Co
 
 Synthetic example. The numbers are made up.
 
-A cost-reimbursement contract expected to exceed the simplified acquisition threshold includes the overtime premiums clause with an approved total of 120,000. By mid-year the contractor expects to need 150,000 of premium. It sends the request for the extra 30,000 to the office administering the contract, which reviews it and, if it approves, forwards it to the contracting officer, before the contractor commits to the additional premium cost.
+A cost-reimbursement contract expected to exceed the simplified acquisition threshold, and not within the clause's listed exceptions, includes the overtime premiums clause [@CL-OPM-0086; @CL-OPM-0087] with an approved total of 120,000. By mid-year the contractor expects to need 150,000 of premium. It sends the request for the extra 30,000 to the office administering the contract, which reviews it and, if it approves, forwards it to the contracting officer, before the contractor commits to the additional premium cost.
 
 ## Never confuse
 
@@ -48,4 +48,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added the clause-inclusion citation from the existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article on overtime and labor standards, assembled from existing claims and linking the detailed talent pages.
