@@ -1079,6 +1079,21 @@ svg .now{stroke:var(--color-accent);stroke-width:2;stroke-dasharray:4 3;vector-e
   .tu-item.chg{flex-wrap:wrap}
 }
 .s-stale{fill:var(--color-warn);background:var(--color-warn)}
+/* Claim review (revision 28): a source passage beside the claims drawn from it, and the command that records the review */
+.rv-passage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--space-5);padding:var(--space-4);border-top:var(--border-w) solid var(--color-border)}
+.rv-passage:first-child{border-top:0}
+.rv-src h3,.rv-claims h3{font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--color-muted);margin-bottom:var(--space-2)}
+.rv-src blockquote{margin:0;padding:var(--space-3);border-left:var(--border-w-strong) solid var(--color-border-strong);background:var(--color-bg);border-radius:var(--radius-sm);font-size:var(--text-sm);line-height:var(--leading-normal);max-width:var(--measure)}
+.rv-src mark{background:var(--color-mark);color:var(--color-fg);padding:0 var(--space-0-5);border-radius:var(--radius-xs)}
+.rv-claim{padding:var(--space-3) 0;border-top:var(--border-w) solid var(--color-border)}
+.rv-claim:first-of-type{border-top:0;padding-top:0}
+.rv-claim p{max-width:var(--measure);margin:var(--space-1-5) 0}
+.rv-claim .chips{display:flex;flex-wrap:wrap;gap:var(--space-1-5);align-items:center}
+.rv-bar{position:sticky;bottom:0;z-index:var(--z-raised);margin-top:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--color-surface);border:var(--border-w) solid var(--color-border-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-raise)}
+.rv-bar .cmd-wrap{display:block;margin-top:var(--space-2)}
+.rv-pick{inline-size:var(--space-4);block-size:var(--space-4);accent-color:var(--color-accent)}
+@media (max-width:1023px){.rv-passage{grid-template-columns:minmax(0,1fr);gap:var(--space-3)} .rv-bar{position:static} .rv-claim .seg{display:flex;flex-wrap:wrap;height:auto}}
+@media print{.rv-bar{position:static;box-shadow:none} .rv-claim .seg,.rv-pick{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1163,6 +1178,7 @@ svg .now{stroke:var(--color-accent);stroke-width:2;stroke-dasharray:4 3;vector-e
         <a href="#browse" data-nav="browse"><svg class="i"><use href="#i-grid"/></svg>Browse</a>
         <a href="#learn" data-nav="learn"><svg class="i"><use href="#i-route"/></svg>Learn path<span class="count">3 / 8</span></a>
         <a href="#templates" data-nav="templates"><svg class="i"><use href="#i-file"/></svg>Briefs &amp; templates</a>
+        <a href="#review" data-nav="review"><svg class="i"><use href="#i-flag"/></svg>Review<span class="count" id="nReview"></span></a>
         <a href="#claims" data-nav="claims"><svg class="i"><use href="#i-check"/></svg>Claims<span class="count" id="nClaims"></span></a>
         <a href="#questions" data-nav="questions"><svg class="i"><use href="#i-q"/></svg>Questions<span class="count" id="nQs"></span></a>
         <a href="#conflicts" data-nav="conflicts"><svg class="i"><use href="#i-alert"/></svg>Conflicts<span class="count" id="nXc"></span></a>
@@ -1767,7 +1783,7 @@ const pageHtml=id=>{
  <div class="reader-main">
   <div class="chips"><a class="chip accent" href="#area-${a.code.toLowerCase()}">${a.code} · ${esc(a.name)}</a><span class="chip">${p.type}</span><span class="chip">Stage ${p.stage}</span>${statusChip(p.status)}<span class="chip" title="Handling tag">PUB</span></div>
   <h1>${esc(p.title)}</h1>
-  <div class="meta-row"><span>As of <b>${p.asOf}</b></span><span>Review by <b>${p.reviewBy}</b></span><span>${sup} of ${claims.length} claims supported</span><span>${lv?`Last verified <b><time datetime="${lv}">${lv}</time></b> <span class="age">(${ageText(lv)})</span>`:'Never verified'}</span><span>Readiness <b>${p.readiness}</b></span><span class="mono" style="font-size:var(--text-xs)">${id}</span></div>
+  <div class="meta-row"><span>As of <b>${p.asOf}</b></span><span>Review by <b>${p.reviewBy}</b></span><span>${sup} of ${claims.length} claims supported</span>${sup<claims.length?'<span><a href="#review">Review these claims</a></span>':''}<span>${lv?`Last verified <b><time datetime="${lv}">${lv}</time></b> <span class="age">(${ageText(lv)})</span>`:'Never verified'}</span><span>Readiness <b>${p.readiness}</b></span><span class="mono" style="font-size:var(--text-xs)">${id}</span></div>
   ${p.readiness==='SYNTHETIC-NOW'?`<div class="banner neutral">${icon('flag')}<div><b>Synthetic numbers.</b> The worked example uses invented figures from known-answer fixture CLS-KA-01. No company data.</div></div>`:''}
   <div class="page-actions">
    <button class="btn primary" data-ask-scope="page:${id}">${icon('spark')}Ask about this page</button>
@@ -2921,7 +2937,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.ctrlKey||e.metaK
  if(el.matches&&el.matches('.chat-foot .composer textarea')){e.preventDefault();e.stopImmediatePropagation();const b=el.closest('.chat-foot').querySelector('[data-r="send"] [data-chat="send"],[data-r="send"] [data-chat="copy"]');if(b&&!b.disabled)b.click()}});
 
 /* ======================= router ======================= */
-const TITLES={today:'Today',browse:'Browse library',learn:'Learn path',claims:'Claims',questions:'Company questions',glossary:'Glossary',sources:'Sources',brief:'Brief',states:'States gallery',conflicts:'Conflicts',templates:'Briefs & templates',assistant:'Assistant',bids:'Bids & proposals',estimates:'Estimates',projects:'Projects',decisions:'Decisions',assumptions:'Assumptions',plan:'90-day plan',discovery:'Discovery',cycles:'Cycles',audit:'Audit & requests',modules:'Modules',feeds:'Feeds',map:'App map',areas:'Area workspaces',queue:'Proposal queue'};
+const TITLES={today:'Today',browse:'Browse library',learn:'Learn path',claims:'Claims',questions:'Company questions',glossary:'Glossary',sources:'Sources',brief:'Brief',states:'States gallery',conflicts:'Conflicts',templates:'Briefs & templates',assistant:'Assistant',bids:'Bids & proposals',estimates:'Estimates',projects:'Projects',decisions:'Decisions',assumptions:'Assumptions',plan:'90-day plan',discovery:'Discovery',cycles:'Cycles',audit:'Audit & requests',modules:'Modules',feeds:'Feeds',map:'App map',areas:'Area workspaces',queue:'Proposal queue',review:'Review'};
 /* The print footer names the selected sample edition, the page as the build names it, and the check line (section 12).
    The edition is illustrative here; a real build takes it from edition.toml. */
 const PRINT_EDITION='edition-007 · sample';
@@ -2930,7 +2946,7 @@ const SECTIONS=[['today','Today','#today','home'],['assistant','Assistant','#ass
 const QUEUE_SAMPLE=[{id:'P-0001',kind:'New source',state:'Waiting',why:'Original and extraction match'},{id:'P-0002',kind:'New version',state:'Stale',why:'Propose it again.'},{id:'P-0003',kind:'Note',state:'Refused',why:'Unverified origin · FB0917'},{id:'P-0006',kind:'New source',state:'Accepted',why:'Recorded acceptance'}];
 V.queue=()=>`<div class="page-w"><div class="h-page"><div><h1>Proposal queue</h1><p>Review here. Accept or reject in the terminal.</p></div></div><section class="panel"><div class="panel-h"><h2>Waiting, then completed</h2></div><div class="panel-b"><div class="table-wrap"><table><caption>Proposals · synthetic sample</caption><thead><tr><th>Proposal</th><th>Kind</th><th>State</th><th>Pre-check</th></tr></thead><tbody>${QUEUE_SAMPLE.map(p=>`<tr><td><a href="#queue/${p.id}">${p.id}</a></td><td>${p.kind}</td><td><span class="chip ${p.state==='Refused'?'bad':p.state==='Stale'?'warn':''}">${p.state}</span></td><td>${p.why}</td></tr>`).join('')}</tbody></table></div>${QUEUE_SAMPLE.length?'':'<p>No proposals waiting.</p>'}</div></section></div>`;
 V.queueDetail=id=>{const p=QUEUE_SAMPLE.find(x=>x.id===id);if(!p)return notFound();return `<div class="page-w"><div class="h-page"><div><p><a href="#queue">Proposal queue</a></p><h1>${p.id} · ${p.kind}</h1><p>${p.state} · ${p.why}</p></div></div><section class="panel"><div class="panel-h"><h2>Origin and pre-checks</h2></div><div class="panel-b"><dl class="facts"><dt>Labels</dt><dd>public</dd><dt>Origin</dt><dd>${p.state==='Refused'?'Unverified call':'rules@1'}</dd><dt>Original hash</dt><dd>${p.state==='Stale'?'Changed':'Matches'}</dd><dt>Extraction</dt><dd>Available</dd><dt>Plan</dt><dd>Original, extraction, register row last</dd></dl></div></section>${p.state==='Waiting'?cmdPanel([['Review in the terminal','fieldbook queue review'],['Accept after recheck and confirmation','fieldbook queue accept '+id],['Reject in the terminal','fieldbook queue reject '+id]]):'<p class="note">No acceptance command for this state.</p>'}</div>`};
-const SEC_OF={map:'today',states:'today',bids:'work',estimates:'work',projects:'work',decisions:'work',assumptions:'work',plan:'plan',discovery:'plan',cycles:'plan',audit:'plan',modules:'plan',areas:'today',browse:'today',queue:'today',learn:'library',templates:'library',claims:'library',questions:'library',conflicts:'library',glossary:'library',sources:'library',feeds:'library',assistant:'assistant'};
+const SEC_OF={map:'today',states:'today',bids:'work',estimates:'work',projects:'work',decisions:'work',assumptions:'work',plan:'plan',discovery:'plan',cycles:'plan',audit:'plan',modules:'plan',areas:'today',browse:'today',queue:'today',learn:'library',templates:'library',review:'library',claims:'library',questions:'library',conflicts:'library',glossary:'library',sources:'library',feeds:'library',assistant:'assistant'};
 const DESK_SAMPLE={
  import:{title:'Import report',source:'reports/last-add.json',summary:'2 files · 1 added · 1 refused',heads:['File','Result','Reference','Reason'],rows:[['quote.csv','Added','S-0001-v1','Hash recorded'],['notes.txt','Refused','Unavailable','Marking found']],commands:[['Add a public file','fieldbook add <path> --confirm-public']],empty:'No add has run'},
  activity:{title:'Activity log',source:'audit show · audit verify',summary:'Verification failed at sequence 8 · readable events are unverified',heads:['Sequence','UTC time','Role','Kind','Affected ids','Outcome'],rows:[['8','2000-01-01 12:00','owner','write.end','S-0001-v1','Recorded · unverified'],['7','2000-01-01 11:59','owner','write.begin','S-0001-v1','Recorded · unverified']],commands:[['Show events','fieldbook audit show'],['Verify journal','fieldbook audit verify']],empty:'None recorded'},
@@ -2984,6 +3000,58 @@ function paintFrameContext(kind){
 }
 const secOf=n=>n.startsWith('area-')?'areas':SEC_OF[n]||'today';
 /* The sidebar shows one section. In the narrow drawer the switch swaps the list without navigating. */
+/* ======================= claim review (revision 28) =======================
+   Synthetic sample. A review page groups a page's claims by the source place they cite, shows the stored text of that place
+   beside them, and prints the one command that records the review. The page writes nothing: the terminal lists the claims,
+   asks once and records each one. "Quote found" is the build's own match of the quote against the stored text; it is not a
+   person's check and never changes a status. */
+const REVIEW_PAGES=[
+ {id:'brief-sample-thresholds',title:'Which pricing-data threshold applies',type:'Brief',area:'EST',passages:[
+  {src:'S-0042-v2',loc:'(a)(1)',text:'(a)(1) The threshold for obtaining certified cost or pricing data is the sample figure A for prime contracts awarded on or after the sample date, and the sample figure B for prime contracts awarded before that date. (Synthetic text.)',claims:[
+   {id:'CL-EST-0101',text:'Two thresholds apply; the award date of the prime contract decides which one.',quote:'the sample figure A for prime contracts awarded on or after the sample date',found:'found',ver:'unchecked'},
+   {id:'CL-EST-0102',text:'The earlier threshold applies to prime contracts awarded before the sample date.',quote:'the sample figure B for prime contracts awarded before that date',found:'found',ver:'unchecked'}]},
+  {src:'S-0042-v2',loc:'(a)(2)',text:'(a)(2) Unless an exception applies, certified cost or pricing data are required before modifying any contract when the price adjustment is expected to exceed the threshold. (Synthetic text.)',claims:[
+   {id:'CL-EST-0103',text:'A modification needs certified data when its price adjustment is expected to exceed the threshold.',quote:'before modifying any contract when the price adjustment is expected to exceed the threshold',found:'found',ver:'unchecked'},
+   {id:'CL-EST-0104',text:'Every modification needs certified data.',quote:'certified cost or pricing data are required for every modification',found:'missing',ver:'unchecked'}]}]},
+ {id:'cmp-sample-definitions',title:'Sample clause card: definitions and what the order requires',type:'Clause card',area:'CMP',passages:[
+  {src:'S-0107-v1',loc:'(b)',text:'(b) Applicability. This clause applies to covered contracts that are subject to the Cost Accounting Standards. (Synthetic text.)',claims:[
+   {id:'CL-CMP-0201',text:'The clause applies to covered contracts that are subject to the Cost Accounting Standards.',quote:'applies to covered contracts that are subject to the Cost Accounting Standards',found:'found',ver:'primary_source_supported',verified_on:'2026-10-21',role:'owner'},
+   {id:'CL-CMP-0202',text:'A contract outside the Cost Accounting Standards is outside the clause.',quote:'covered contracts that are subject to the Cost Accounting Standards',found:'found',ver:'unchecked'}]},
+  {src:'S-0108-v1',loc:'p. 14',text:null,claims:[
+   {id:'CL-CMP-0203',text:'The companion clause is triggered by contract type and payment method.',quote:'contract type and payment method',found:'unchecked',ver:'unchecked'}]}]},
+ {id:'cls-sample-over-time',title:'Sample concept page: recognising revenue over time',type:'Concept',area:'CLS',passages:[
+  {src:'S-0118-v1',loc:'606-10-25-27',text:'25-27 An entity transfers control of a good or service over time if one of the following criteria is met. (Synthetic text.)',claims:[
+   {id:'CL-CLS-0301',text:'Over-time recognition requires one of three criteria.',quote:'if one of the following criteria is met',found:'found',ver:'unchecked'}]}]}
+];
+const FOUND={found:['ok','check','Quote found'],missing:['bad','x','Quote not found'],unchecked:['','circle','Quote not checked']};
+const rvClaims=p=>p.passages.flatMap(x=>x.claims);
+const rvOpen=p=>rvClaims(p).filter(c=>c.ver==='unchecked');
+const rvToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const rvState={calls:{},pages:{}};
+const rvCall=c=>rvState.calls[c.id]||(c.found==='found'?'supported':'leave');
+function rvMark(text,quotes){let t=esc(text);quotes.forEach(x=>{const q=esc(x),i=t.indexOf(q);if(i>=0)t=t.slice(0,i)+'<mark>'+q+'</mark>'+t.slice(i+q.length)});return t}
+function rvCommands(p){const open=rvOpen(p),sup=open.filter(c=>rvCall(c)==='supported'),con=open.filter(c=>rvCall(c)==='contradicted'),on=rvToday(),out=[];
+ if(sup.length&&sup.length===open.length)out.push(`fieldbook verify --page ${p.id} --on ${on}`);
+ else if(sup.length&&open.length-sup.length<=sup.length)out.push(`fieldbook verify --page ${p.id} --except ${open.filter(c=>rvCall(c)!=='supported').map(c=>c.id).join(' ')} --on ${on}`);
+ else if(sup.length)out.push(`fieldbook verify ${sup.map(c=>c.id).join(' ')} --on ${on}`);
+ con.forEach(c=>out.push(`fieldbook verify ${c.id} --contradicted --on ${on}`));
+ return {out,sup:sup.length,con:con.length,left:open.length-sup.length-con.length,open:open.length}}
+function rvBar(p){const r=rvCommands(p);
+ if(!r.open)return `<div class="rv-bar" id="rvBar"><b>Every claim on this page has been checked.</b> <span class="meta">Nothing to record.</span></div>`;
+ return `<div class="rv-bar" id="rvBar" role="region" aria-label="Record this review"><b>Record this review.</b> <span class="meta">${r.sup} supported · ${r.con} contradicted · ${r.left} left unchecked. The terminal lists the claims and asks once; this page writes nothing.</span>${r.out.length?r.out.map(c=>cmd(c,'Record the review')).join(''):'<p class="note" style="margin-top:var(--space-2)">Nothing to record: every open claim is left unchecked.</p>'}</div>`}
+V.reviewPage=id=>{const p=REVIEW_PAGES.find(x=>x.id===id);if(!p)return notFound();
+ const all=rvClaims(p),done=all.length-rvOpen(p).length,i=REVIEW_PAGES.indexOf(p),next=REVIEW_PAGES[i+1];
+ return `<div class="page-w"><div class="h-page"><div><div class="chips" style="margin-bottom:var(--space-2)"><span class="chip accent">${p.area}</span><span class="chip">${p.type}</span></div><h1>Review: ${esc(p.title)}</h1><p>Read each source passage once, then say whether it supports the claims drawn from it. ${done} of ${all.length} claims checked.</p></div><div class="actions"><a class="btn" href="#review">${icon('left')}All pages</a>${next?`<a class="btn" href="#review/${next.id}">Next page${icon('arrow')}</a>`:''}</div></div>
+ <section class="panel" aria-label="Passages">${p.passages.map((x,n)=>`<div class="rv-passage"><div class="rv-src"><h3>Passage ${n+1} of ${p.passages.length} · <button class="cite" data-toast="Opens the source at this place">${esc(x.src+', '+x.loc)}</button></h3>${x.text?`<blockquote>${rvMark(x.text,x.claims.map(c=>c.quote))}</blockquote>`:`<p class="note">The text of this place is not held. Open the original and read it there.</p>`}</div>
+  <div class="rv-claims"><h3>${x.claims.length} ${x.claims.length===1?'claim':'claims'} from this passage</h3>${x.claims.map(c=>{const f=FOUND[c.found],call=rvCall(c),openC=c.ver==='unchecked';
+   return `<div class="rv-claim"><div class="chips"><span class="mono" style="font-size:var(--text-xs)">${c.id}</span>${verChip(c.ver)}<span class="chip ${f[0]}" title="The build matched the quote against the stored text. Not a person's check.">${icon(f[1])}${f[2]}</span>${c.verified_on?`<span class="meta" style="font-size:var(--text-xs)">Verified ${c.verified_on} · ${c.role}</span>`:''}</div><p>${esc(c.text)}</p><p class="excerpt">“${esc(c.quote)}”</p>${openC?`<div class="seg" role="group" aria-label="Your call on ${c.id}">${[['supported','Supported'],['leave','Leave unchecked'],['contradicted','Contradicted']].map(([k,l])=>`<button aria-pressed="${call===k}" data-rv-call="${c.id}:${k}" data-rv-page="${p.id}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}</div></div>`).join('')}</section>
+ ${rvBar(p)}</div>`};
+function rvIndexCmd(){const ids=REVIEW_PAGES.filter(p=>rvState.pages[p.id]&&rvOpen(p).length).map(p=>p.id);return ids.length?cmd(`fieldbook verify ${ids.map(i=>'--page '+i).join(' ')} --on ${rvToday()}`,'Record the selected pages'):'<p class="note" style="margin-top:var(--space-2)">Tick pages to record several at once, or open one to review it passage by passage.</p>'}
+V.review=()=>{const all=REVIEW_PAGES.flatMap(rvClaims),open=all.filter(c=>c.ver==='unchecked').length,found=all.filter(c=>c.found==='found').length,n=Object.values(rvState.pages).filter(Boolean).length;
+ return `<div class="page-w"><div class="h-page"><div><h1>Review</h1><p>Check the library against its sources, a page at a time. ${all.length-open} of ${all.length} claims have been checked by a person; the build found the quote of ${found} of ${all.length} at its cited place.</p></div></div>
+ <section class="panel"><div class="panel-h"><h2>Pages to review</h2><span class="meta">Briefs first, then checklists, procedures and concept pages, then clause cards by area</span></div><div class="panel-b"><div class="table-wrap"><table><caption class="sr-only">Pages to review · synthetic sample</caption><thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Page</th><th scope="col">Type</th><th scope="col">Area</th><th scope="col" class="num">Passages</th><th scope="col" class="num">Checked</th><th scope="col" class="num">Quote found</th></tr></thead><tbody>
+ ${REVIEW_PAGES.map(p=>{const c=rvClaims(p),o=rvOpen(p).length;return `<tr><td>${o?`<input type="checkbox" class="rv-pick" data-rv-pick="${p.id}" aria-label="Select ${esc(p.title)}"${rvState.pages[p.id]?' checked':''}>`:icon('check')}</td><td data-wide style="min-width:260px"><a href="#review/${p.id}">${esc(p.title)}</a></td><td>${p.type}</td><td>${p.area}</td><td class="num">${p.passages.length}</td><td class="num">${c.length-o} of ${c.length}</td><td class="num">${c.filter(x=>x.found==='found').length} of ${c.length}</td></tr>`}).join('')}
+ </tbody></table></div><div class="rv-bar" id="rvIndexBar" role="region" aria-label="Record the selected pages"><b>${n?n+(n===1?' page':' pages')+' selected.':'Record whole pages.'}</b> <span class="meta">Selecting a page records every unchecked claim on it as supported. The terminal lists them and asks once.</span>${rvIndexCmd()}</div></div></section></div>`};
 function showSec(sec){$$('.sidebar [data-sec]').forEach(g=>g.hidden=g.dataset.sec!==sec);$$('#secSwitch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.secpick===sec));if(sec==='assistant')setHtml($('#navAsst'),asstNav())}
 function route(){
  const h=(location.hash||'#today').slice(1)||'today';
@@ -2994,6 +3062,7 @@ function route(){
  else if(h==='areas'||h==='browse'){html=V.today();nav='today';title='Today';focusId='areas'}
  else if(h.startsWith('source/')||h.startsWith('s/')){const id=h.split('/')[1]||'S-0107';html=V.sources();nav='sources';title='Sources';setTimeout(()=>openSource(id),0)}
  else if(h.startsWith('desk/')){const [,kind,mode]=h.split('/');html=V.desk(kind,mode);nav='states';title=DESK_SAMPLE[kind]?.title||'Desk';crumb=[[null,title]]}
+ else if(h.startsWith('review/')){const id=h.slice(7),p=REVIEW_PAGES.find(x=>x.id===id);html=V.reviewPage(id);nav='review';if(p){title='Review: '+p.title;crumb=[['#review','Review'],[null,p.title]]}else crumb=[[null,'Not found']]}
  else if(h.startsWith('queue/')){const id=h.split('/')[1],found=QUEUE_SAMPLE.some(p=>p.id===id);html=V.queueDetail(id);nav='queue';if(found)title='Proposal detail';else crumb=[[null,'Not found']]}
  else if(h.startsWith('page-')){const id=h.slice(5);html=V.page(id);const p=pageBy(id);if(p){const a=areaBy(p.area);crumb=[[`#area-${a.code.toLowerCase()}`,a.name],[null,p.title]];title=p.title;nav='area-'+a.code.toLowerCase()}}
  else if(h.startsWith('area-')){const [code,tab]=h.slice(5).split('/');html=V.area(code,tab);const a=areaBy(code.toUpperCase());const tl=a&&tab&&(tabsFor(a.code).find(t=>t[0]===tab)||[])[1];crumb=a?(tl?[[`#area-${code}`,a.name],[null,tl]]:[[null,a.name]]):[[null,'Unknown']];title=a&&(tl?a.name+' · '+tl:a.name);nav='area-'+code}
@@ -3345,6 +3414,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.copyLoc)return copy(t.dataset.copyLoc,'Location copied');
  if(t.dataset.toast){e.preventDefault();return toast(t.dataset.toast)}
  if(t.dataset.claimGo){const c=claimBy(t.dataset.claimGo);location.hash='#page-'+c.page;return}
+ if(t.dataset.rvCall){const [cid,k]=t.dataset.rvCall.split(':');rvState.calls[cid]=k;const y=scrollY;$('#main').innerHTML=V.reviewPage(t.dataset.rvPage);window.scrollTo(0,y);const nb=$('[data-rv-call="'+cid+':'+k+'"]');if(nb)nb.focus({preventScroll:true});return say(cid+' '+k.replace('leave','left unchecked'))}
  if(t.dataset.cf){state.claimFilter=t.dataset.cf;$('#main').innerHTML=V.claims();return}
  if(t.dataset.sort){const k=t.dataset.sort;if(state.claimSort===k)state.claimDir=-state.claimDir;else{state.claimSort=k;state.claimDir=1}const m=$('#main');m.innerHTML=V.claims();const nb=m.querySelector('[data-sort="'+k+'"]');if(nb)nb.focus();return}
  if(t.dataset.xf){state.xcFilter=t.dataset.xf;$('#main').innerHTML=V.conflicts();return}
@@ -3427,6 +3497,7 @@ function openDay(){const o=document.activeElement;dayKeyed=false;openDlg('',`<la
 function saveDay(){const i=$('#dayIn');if(!i||i.validity.badInput)return;const v=i.value||'';START=v||null;const ok=store.set('fieldbook.start',v);setDayChip();if(/^#?(plan|today)?$/.test(location.hash))rerenderMain();if(!ok)toast('Not remembered in this browser');closeDlg()}
 /* Chromium and Edge fire change at the first digit typed in a year or a day (0002-11-13), so a typed date saves on Enter and a change saves only when no key was pressed in the field since the dialog opened (the date picker set it). */
 let dayKeyed=false;
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.rvPick)return;rvState.pages[el.dataset.rvPick]=el.checked;const y=scrollY;$('#main').innerHTML=V.review();window.scrollTo(0,y);const nb=$('[data-rv-pick="'+el.dataset.rvPick+'"]');if(nb)nb.focus({preventScroll:true})});
 document.addEventListener('change',e=>{if(e.target.id==='dayIn'&&!dayKeyed)saveDay()});
 document.addEventListener('keydown',e=>{if(e.target.id!=='dayIn')return;if(e.key==='Enter'){e.preventDefault();saveDay()}else if(e.key!=='Escape'&&e.key!=='Tab')dayKeyed=true});
 $('#miniDlg').addEventListener('click',e=>{if(e.target.id==='miniDlg')closeDlg()});
@@ -3438,7 +3509,7 @@ $('#sections').innerHTML=SECTIONS.map(([k,l,h])=>`<a href="${h}" data-sec="${k}"
 $('#secSwitch').innerHTML=SECTIONS.map(([k,l,,ic])=>`<button type="button" data-secpick="${k}" aria-pressed="false">${icon(ic)}${l}</button>`).join('');
 setDayChip();
 $('#nXc').textContent=Object.keys(D.conflicts).length;
-$('#nClaims').textContent='186';$('#nQs').textContent='24';$('#nTerms').textContent='150';$('#nSrc').textContent=Object.keys(D.sources).length;
+$('#nClaims').textContent='186';$('#nReview').textContent=REVIEW_PAGES.filter(p=>rvOpen(p).length).length;$('#nQs').textContent='24';$('#nTerms').textContent='150';$('#nSrc').textContent=Object.keys(D.sources).length;
 addEventListener('hashchange',route);
 seedThreads();
 route();

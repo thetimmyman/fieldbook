@@ -4,12 +4,16 @@ The interface design for Fieldbook: the handoff spec, a clickable mockup of the 
 
 | File | What it is |
 |---|---|
-| `HANDOFF.md` | The spec: routes, layout, tokens, components, states, AI integration, search, edge cases, evidence and acceptance checklist (revision 27) |
+| `HANDOFF.md` | The spec: routes, layout, tokens, components, states, AI integration, search, edge cases, evidence and acceptance checklist (revision 28) |
 | `mockup/index.html` | A single self-contained HTML file. No network requests, synthetic data only |
 | `MAP.md` | Each mockup route and component, its AD-12 output path, its section in `HANDOFF.md` and the card that builds it, by slug |
 | `MANIFEST.txt` | SHA-256 of every file in this folder |
 
-## Current revision 27
+## Current revision 28
+
+Claim review. The Library gains a Review index (`review.html`) and a review page for each page that cites a claim (`r/<page-id>.html`): each source passage sits beside the claims drawn from it, every claim shows whether the build found its quote at the cited place, the reader makes one call per claim, and the page prints the one `fieldbook verify` command that records the review. The page writes nothing; the terminal lists the claims and asks once. "Quote found" is the build's fact and never counts as a person's check. One new layout family with one study of three candidates (`HANDOFF.md` section 13); the mockup carries it on `#review`. The build cards are `verify-many`, `verify-contradicted`, `quote-found-fact` and `claim-review-pages`.
+
+## Revision 27 (historical)
 
 The claims copy for Excel follows what `claims-csv-parts` merged: the build writes one CSV per claims part, `data/claims-<AREA>-<part>.csv`, and no single claims CSV, and the set of part CSVs equals the set of part pages. The Paths row of Frozen strings names the part files beside the other register copies as the build must hold them, and section 5 (`RegisterTable`) of `HANDOFF.md` specifies the `Copy for Excel:` line: the claims index links no part CSV and each part page links its own, each link named by the file name it points at, wrapping at narrow width and printing as ordinary text. This is a wording-only revision: no layout family, token or component geometry changes, so no study is needed (section 13 of `HANDOFF.md`). The mockup changes only its claims landing note to the new wording with synthetic part names, and MANIFEST.txt lists the new hashes.
 
