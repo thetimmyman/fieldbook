@@ -627,7 +627,10 @@ mod print {
             a[calib..sources].contains("Q-001"),
             "calibration cites Q-001"
         );
-        assert!(a.contains("<span>Draft</span>"), "status word");
+        assert!(
+            !a.contains("<span>Draft</span>") && !a.contains("Stage "),
+            "no status or stage chip"
+        );
         let site = site::render(&view, &BuildInfo::default()).unwrap();
         let page_html = std::str::from_utf8(
             site.files()
@@ -662,7 +665,7 @@ mod print {
         let mut expected: Vec<&str> = strings::brief_parts().to_vec();
         expected.push(strings::parts()[6]);
         assert_eq!(headings(a), expected);
-        assert!(a.contains("<span>Draft</span>"));
+        assert!(!a.contains("<span>Draft</span>"));
         assert!(!a.contains(&h3(strings::parts()[7])));
     }
 

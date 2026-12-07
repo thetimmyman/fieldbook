@@ -211,7 +211,7 @@ function render(hits, text, list) {
     if (h.snippet) li.appendChild(el('p', 'sr-snip', h.snippet));
     li.appendChild(el('div', 'sr-meta', h.kind === 'term'
       ? 'glossary term' + (h.status ? ' \u00b7 ' + h.status.replace(/_/g, ' ') : '')
-      : [h.kind, h.status, h.as_of && 'as of ' + h.as_of,
+      : [h.status, h.as_of && 'as of ' + h.as_of,
         h.effective_from && 'effective ' + h.effective_from,
         h.verified_on && 'verified ' + h.verified_on].filter(Boolean).join(' \u00b7 ')));
     list.appendChild(li);

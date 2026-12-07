@@ -17,7 +17,7 @@ use fieldbook_core::search::{Index, unit_href, utf16_cmp};
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::ids;
 use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 
 /// Site-relative output path of the search page.
@@ -79,7 +79,10 @@ fn meta_line(
     effective_from: &str,
     verified_on: &str,
 ) -> String {
-    let mut parts = vec![kind.to_owned()];
+    let mut parts = Vec::new();
+    if kind == "term" {
+        parts.push("glossary term".to_owned());
+    }
     if !status.is_empty() {
         parts.push(status.to_owned());
     }
@@ -163,10 +166,7 @@ pub fn render_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let library = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let library = Crumb::linked("Home", "index.html", planned);
     let crumbs = [library, Crumb::current(PAGE_TITLE)];
     render_frame_page(&FrameInput {
         output_path: OUTPUT_PATH,

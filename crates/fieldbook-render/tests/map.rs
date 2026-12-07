@@ -251,15 +251,16 @@ mod map {
             &planned_with_views,
         );
         let ws_built = band_sections(&main_built_views)[2];
+        // A view over no page is not built, so it has no pill.
         for (code, href) in [
             ("CPY", "a/cpy.html"),
             ("CPT", "a/cpt.html"),
             ("PGM", "a/pgm.html"),
         ] {
             assert!(
-                ws_built.contains(&format!("<span class=\"code\">{code}</span>"))
-                    && ws_built.contains(&format!("href=\"{href}\"")),
-                "planned view {code} must appear as a pill in Workspaces:\n{ws_built}"
+                !ws_built.contains(&format!("<span class=\"code\">{code}</span>"))
+                    && !ws_built.contains(&format!("href=\"{href}\"")),
+                "view {code} has no pages and must have no pill:\n{ws_built}"
             );
         }
     }

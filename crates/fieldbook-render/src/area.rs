@@ -40,11 +40,26 @@ pub fn page_paths(view: &LabelledView) -> Vec<String> {
     })
 }
 
-/// The output paths of every view page, in `corpus.toml` order.
+/// Whether any page of `view` is in the area and subarea that `def` filters. A view over no page
+/// is not built, so no link leads to a page with only a title.
+#[must_use]
+pub fn view_has_pages(view: &LabelledView, def: &ViewDef) -> bool {
+    view.pages().iter().any(|p| {
+        p.meta.area.as_str().eq_ignore_ascii_case(&def.filter.area)
+            && p.meta.subarea.eq_ignore_ascii_case(&def.filter.subarea)
+    })
+}
+
+/// The output paths of every view page that has pages, in `corpus.toml` order.
 #[must_use]
 pub fn view_page_paths(view: &LabelledView) -> Vec<String> {
     view.corpus().map_or_else(Vec::new, |corpus| {
-        corpus.view.iter().map(|v| page_path(&v.code)).collect()
+        corpus
+            .view
+            .iter()
+            .filter(|v| view_has_pages(view, v))
+            .map(|v| page_path(&v.code))
+            .collect()
     })
 }
 

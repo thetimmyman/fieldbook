@@ -1215,9 +1215,7 @@ mod build {
         ] {
             let html = String::from_utf8_lossy(&plan_mixed.site.files()[page]).into_owned();
             assert!(
-                html.contains(&format!(
-                    "<span class=\"chip mono\">{permitted_rows}</span>"
-                )),
+                html.contains(&format!("<p class=\"muted\">{permitted_rows}</p>")),
                 "`{page}` must show its permitted count `{permitted_rows}`, never the unrestricted model count"
             );
         }
@@ -1280,9 +1278,8 @@ mod build {
             let delivered = std::fs::read(handler_out.join("edition").join(page))
                 .unwrap_or_else(|e| panic!("handler must deliver `{page}`: {e}"));
             assert!(
-                String::from_utf8_lossy(&delivered).contains(&format!(
-                    "<span class=\"chip mono\">{permitted_rows}</span>"
-                )),
+                String::from_utf8_lossy(&delivered)
+                    .contains(&format!("<p class=\"muted\">{permitted_rows}</p>")),
                 "the delivered `{page}` must show `{permitted_rows}`"
             );
             assert_eq!(

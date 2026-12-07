@@ -25,7 +25,7 @@ use crate::links::{
     render_question_chip, render_source_id_chip, render_term_chip, render_version_chip,
 };
 use crate::meta::{RenderContext, format_comma_separated};
-use crate::nav::{Navigation, SectionId};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 use crate::status_chip::{
     ICON_ALERT, ICON_CHECK, render_adoption_chip, render_applicability_chip, render_handling_chips,
@@ -1515,10 +1515,7 @@ pub fn render_claims_part_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let lib_crumb = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let lib_crumb = Crumb::linked("Home", "index.html", planned);
     let claims_crumb = Crumb::linked("Claims", output_path(Register::Claims), planned);
     let current_crumb_label = format!("{}, part {} of {}", part.area_name, part.ordinal, part.of);
     let crumbs = [
@@ -1563,10 +1560,7 @@ pub fn render_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let lib_crumb = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let lib_crumb = Crumb::linked("Home", "index.html", planned);
     let crumbs = [lib_crumb, Crumb::current(title)];
     render_frame_page(&FrameInput {
         output_path: path,

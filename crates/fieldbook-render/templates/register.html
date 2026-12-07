@@ -1,14 +1,8 @@
 <div class="register-view" data-register="{{ view.slug }}">
   <header class="page-head">
-    <div class="eyebrow">
-      <span class="chip accent">Register</span>
-      <span class="chip mono">{{ view.file_name }}</span>
-      {% if !view.rows.is_empty() || view.claims_index.is_some() %}
-      <span class="chip mono">{{ view.row_count_label }}</span>
-      {% endif %}
-    </div>
     <h1>{{ view.title }}</h1>
     <p class="muted">{{ view.subtitle }}</p>
+    {% if !view.rows.is_empty() || view.claims_index.is_some() %}<p class="muted">{{ view.row_count_label }}</p>{% endif %}
   </header>
 
   {%- if view.csv_href.is_some() || view.workbook_href.is_some() %}

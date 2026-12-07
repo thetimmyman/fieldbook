@@ -4450,3 +4450,12 @@ dialog.dlg .note:empty {
     break-inside: avoid;
   }
 }
+
+/* The glossary register: the definition and boundary columns read in lines, not in slivers. */
+.register-view[data-register="glossary"] td:nth-child(3) {
+  min-width: 360px;
+}
+
+.register-view[data-register="glossary"] td:nth-child(4) {
+  min-width: 240px;
+}

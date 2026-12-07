@@ -2478,7 +2478,7 @@ const compareDecimal = function (x, y) {
             .find(|p| p.path == "ids/claims-CMP-2.html")
             .unwrap();
         let html = ids::render_list_page(page, &ctx, &nav, &planned);
-        assert!(html.contains("<span class=\"chip mono\">1 ID</span>"));
+        assert!(html.contains("<p class=\"muted\">1 ID</p>"));
         assert!(!html.contains("1 IDs"));
         assert!(!html.contains("1 claims"));
         assert!(!html.contains("class=\"muted\">The "));

@@ -33,7 +33,7 @@ use crate::links::{
 };
 use crate::lint::OriginalNames;
 use crate::meta::RenderContext;
-use crate::nav::{Navigation, SectionId};
+use crate::nav::Navigation;
 use crate::site::PlannedPaths;
 use crate::sources_block::{ICON_CLOCK, render_verification_chips};
 
@@ -1096,10 +1096,7 @@ pub fn render_page(
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };
-    let library = match SectionId::Library.first_path() {
-        Some(first) => Crumb::linked("Library", first, planned),
-        None => Crumb::current("Library"),
-    };
+    let library = Crumb::linked("Home", "index.html", planned);
     let sources = Crumb::linked("Sources register", "sources.html", planned);
     let crumbs = [library, sources, Crumb::current(vid.as_str())];
     Some(render_frame_page(&FrameInput {

@@ -1,14 +1,10 @@
 <div class="ids-view">
   <header class="page-head">
-    <div class="eyebrow">
-      <span class="chip accent">Library</span>
-      <span class="chip mono">{{ view.file_name }}</span>
-      <span class="chip mono">{{ view.count_chip }}</span>
-    </div>
     <h1>{{ view.title }}</h1>
     {%- if let Some(subtitle) = &view.subtitle %}
     <p class="muted">{{ subtitle }}</p>
     {%- endif %}
+    <p class="muted">{{ view.count_chip }}</p>
   </header>
 
   {% if let Some(index) = &view.index %}

@@ -54,7 +54,7 @@ expression: html
   <ol>
     
     
-    <li><span aria-current="page">Library</span></li>
+    <li><span aria-current="page">Home</span></li>
     
     
     
@@ -66,13 +66,9 @@ expression: html
 
 <main id="fb:main" tabindex="-1"><div class="ids-view">
   <header class="page-head">
-    <div class="eyebrow">
-      <span class="chip accent">Library</span>
-      <span class="chip mono">ids.html</span>
-      <span class="chip mono">28 IDs</span>
-    </div>
     <h1>All IDs</h1>
     <p class="muted">Every permitted page, source, version, claim, question, conflict, and glossary term identifier in this edition.</p>
+    <p class="muted">28 IDs</p>
   </header>
 
   

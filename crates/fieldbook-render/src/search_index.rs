@@ -20,6 +20,7 @@ use fieldbook_core::schema::vocab::Lifecycle;
 use fieldbook_core::schema::{ClaimRow, ConflictRow, GlossaryRow, QuestionRow, SourceRow};
 use fieldbook_core::search::units::kept_glossary;
 use fieldbook_core::search::{Glossary, Index, Unit, build_corpus_units_with, labels_of};
+use fieldbook_core::strings;
 
 /// Site-relative output path of the search index.
 pub const OUTPUT_PATH: &str = "assets/search-index.js";
@@ -111,7 +112,18 @@ pub fn build(view: &LabelledView) -> Index {
         .iter()
         .map(|t| (t.value.term_id.as_str(), t.value.aliases.join("|")))
         .collect();
+    let type_names: BTreeMap<String, &str> = view
+        .pages()
+        .iter()
+        .map(|p| (p.id.to_string(), strings::page_type_name(p.meta.r#type)))
+        .collect();
     for doc in &mut index.docs {
+        if matches!(doc.kind.as_str(), "page" | "clause")
+            && let Some(name) = type_names.get(doc.id.split('#').next().unwrap_or(""))
+        {
+            // The result row shows the plain type name where the status was, never "draft".
+            doc.status = (*name).to_owned();
+        }
         doc.snippet = strip_citation_markers(&cut_section_snippet(&doc.id, &doc.snippet));
         if doc.kind == "term"
             && let Some(joined) = aliases.get(doc.id.as_str())

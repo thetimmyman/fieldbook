@@ -1,15 +1,13 @@
 <div class="src-view" data-version="{{ v.version_id }}">
   <header class="page-head">
-    <div class="eyebrow">
-      <span class="chip accent">Source</span>
-      <span class="chip mono">{{ v.version_id }}</span>
+    {% if v.is_metadata_only || v.is_superseded %}<div class="eyebrow">
       {% if v.is_metadata_only %}
       <span class="chip warn">{{ v.lock_icon|safe }}<span>Metadata only</span></span>
       {% endif %}
       {% if v.is_superseded %}
       <span class="chip warn">{{ v.clock_icon|safe }}<span>v{{ v.version }} superseded</span></span>
       {% endif %}
-    </div>
+    </div>{% endif %}
     <h1>{{ v.title }}</h1>
     <p class="muted">{{ v.publisher }}</p>
     {% if !v.supplied_note_html.is_empty() %}

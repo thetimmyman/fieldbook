@@ -429,14 +429,41 @@ pub struct WikiNav {
     pub areas: Vec<AreaNav>,
 }
 
-/// The display label of a subarea slug: hyphens to spaces, first letter capital.
+/// Slugs whose label is not the plain spacing of the slug.
+const SUBAREA_LABELS: [(&str, &str); 4] = [
+    ("inventory-wip", "Inventory and WIP"),
+    ("pools-bases", "Pools and bases"),
+    ("risk-opportunity", "Risk and opportunity"),
+    ("billing-payment", "Billing and payment"),
+];
+
+/// Words of a slug that are acronyms.
+const ACRONYMS: [&str; 6] = ["cas", "eac", "evms", "kpi", "wbs", "wip"];
+
+/// The display label of a subarea slug: hyphens to spaces, first letter capital, acronyms in
+/// capitals, and a few slugs spelled out ([`SUBAREA_LABELS`]).
 #[must_use]
 pub fn subarea_label(slug: &str) -> String {
-    let spaced = slug.replace('-', " ");
-    let mut chars = spaced.chars();
-    chars.next().map_or_else(String::new, |first| {
-        first.to_uppercase().chain(chars).collect()
-    })
+    if let Some((_, label)) = SUBAREA_LABELS.iter().find(|(s, _)| *s == slug) {
+        return (*label).to_owned();
+    }
+    let words: Vec<String> = slug
+        .split('-')
+        .enumerate()
+        .map(|(i, w)| {
+            if ACRONYMS.contains(&w) {
+                w.to_uppercase()
+            } else if i == 0 {
+                let mut chars = w.chars();
+                chars.next().map_or_else(String::new, |first| {
+                    first.to_uppercase().chain(chars).collect()
+                })
+            } else {
+                w.to_owned()
+            }
+        })
+        .collect();
+    words.join(" ")
 }
 
 fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {

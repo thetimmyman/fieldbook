@@ -804,27 +804,27 @@ fn run_edition_surface() {
 
     assert!(
         claims_part_disk.contains("<tr id=\"CL-CMP-0001\"")
-            && claims_disk.contains("<span class=\"chip mono\">5 rows</span>"),
+            && claims_disk.contains("<p class=\"muted\">5 rows</p>"),
         "permitted claim rows must reach claims/CMP-1.html and the count claims.html"
     );
     assert!(
         sources_disk.contains("<tr id=\"S-0002-v2\"")
-            && sources_disk.contains("<span class=\"chip mono\">4 rows</span>"),
+            && sources_disk.contains("<p class=\"muted\">4 rows</p>"),
         "permitted source rows and count must reach sources.html"
     );
     assert!(
         questions_disk.contains("<tr id=\"Q-001\"")
-            && questions_disk.contains("<span class=\"chip mono\">2 rows</span>"),
+            && questions_disk.contains("<p class=\"muted\">2 rows</p>"),
         "permitted question rows and count must reach questions.html"
     );
     assert!(
         conflicts_disk.contains("<tr id=\"XC-01\"")
-            && conflicts_disk.contains("<span class=\"chip mono\">1 row</span>"),
+            && conflicts_disk.contains("<p class=\"muted\">1 row</p>"),
         "permitted conflict rows and count must reach conflicts.html"
     );
     assert!(
         glossary_disk.contains("<tr id=\"system_review\"")
-            && glossary_disk.contains("<span class=\"chip mono\">4 rows</span>"),
+            && glossary_disk.contains("<p class=\"muted\">4 rows</p>"),
         "permitted glossary rows and count must reach glossary.html"
     );
     assert!(

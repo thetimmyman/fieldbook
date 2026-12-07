@@ -198,7 +198,11 @@ mod search_page {
         for row in &rows {
             assert!(!row.id.contains('#'), "a lead, not a section: {}", row.id);
             assert_eq!(Some(row.href.clone()), unit_href(&row.kind, &row.id));
-            assert!(row.meta.starts_with(&row.kind));
+            assert!(
+                row.meta.contains("as of ") && !row.meta.contains("draft"),
+                "{}",
+                row.meta
+            );
         }
         let html = page();
         for row in &rows {

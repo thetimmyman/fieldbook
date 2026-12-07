@@ -248,7 +248,7 @@ pub fn render_with_previous(
             let html = area::render_page(def, view, ctx, &navigation, &planned);
             site.insert(&area::page_path(&def.code), html.into_bytes());
         }
-        for def in &corpus.view {
+        for def in corpus.view.iter().filter(|v| area::view_has_pages(view, v)) {
             let html = area::render_view_page(def, view, ctx, &navigation, &planned);
             site.insert(&area::page_path(&def.code), html.into_bytes());
         }
