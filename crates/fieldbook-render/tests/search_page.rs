@@ -245,6 +245,17 @@ mod search_page {
         assert!(script.contains("window.FB_SEARCH"));
     }
 
+    // control: the hash read alone would leave `search.html?q=` empty
+    #[test]
+    fn search_js_reads_q_from_the_query_string_after_the_hash() {
+        let script = include_str!("../assets/search.js");
+        assert!(script.contains("location.hash || location.search"));
+        assert!(
+            script.contains("replace(/\\+/g, ' ')"),
+            "a form GET sends + for space"
+        );
+    }
+
     #[test]
     fn search_js_claim_link_matches_the_rust_route() {
         let script = include_str!("../assets/search.js");
