@@ -15,9 +15,9 @@ mod about {
     use fieldbook_core::date::CivilDate;
     use fieldbook_core::egress::{Decision, Dest, LabelledView, Shipped, check};
     use fieldbook_core::policy::EffectivePolicy;
-    use fieldbook_core::schema::{PageStatus, Verification};
+    use fieldbook_core::schema::Verification;
     use fieldbook_core::strings;
-    use fieldbook_render::about::{self, CLAIM_LIST_SHOWN, NETWORK_POSTURE_SHORT};
+    use fieldbook_render::about::{self, NETWORK_POSTURE_SHORT};
     use fieldbook_render::chip::{self, ChipError};
     use fieldbook_render::csp::CSP_STATIC;
     use fieldbook_render::frame::root_prefix_for_path;
@@ -146,28 +146,7 @@ mod about {
         })
     }
 
-    /// The fixture with `extra` more consequential, unchecked claims in the register.
-    fn tree_with_unreviewed_claims(extra: usize) -> Tree {
-        tree_with_register("claims", |csv| {
-            let model = csv
-                .lines()
-                .find(|line| line.starts_with("CL-CMP-0002,"))
-                .unwrap();
-            let mut lines: Vec<String> = Vec::new();
-            for line in csv.lines() {
-                lines.push(line.to_owned());
-                if line == model {
-                    for n in 0..extra {
-                        lines
-                            .push(model.replace("CL-CMP-0002", &format!("CL-CMP-{:04}", 1000 + n)));
-                    }
-                }
-            }
-            lines.join("\n") + "\n"
-        })
-    }
-
-    /// The rows of one panel of the About page.
+    /// The body of one section of the About page.
     fn panel<'a>(main: &'a str, id: &str) -> &'a str {
         let body = main.split(&format!("id=\"{id}\"")).nth(1).unwrap();
         body.split("</section>").next().unwrap()
@@ -387,13 +366,13 @@ mod about {
         let html = text(&site, about::OUTPUT_PATH);
         let main = about_main(&html);
         assert!(NETWORK_POSTURE_SHORT.contains("silent build"));
-        assert!(main.contains("<span class=\"panel-sub mono\">silent build</span>"));
+        assert!(main.contains("This build (silent build)"));
         assert!(
             main.contains(&short_form_on_the_page()),
             "the page quotes the Short form:\n{main}"
         );
         assert!(
-            !panel(main, "about-profile").contains('`'),
+            !panel(main, "about-build").contains('`'),
             "a code span shows as code, not as backticks"
         );
         assert!(main.contains("The silent build is the only build in this edition."));
@@ -403,13 +382,13 @@ mod about {
         let (_model, view) = load_view(fixture_tree());
         let ctx = site::render_context(&view, &BuildInfo::default()).unwrap();
         let ai = about::render_main(&view, &ctx, BuildProfile::Ai, &site::planned_paths(&view));
-        assert!(ai.contains("<span class=\"panel-sub mono\">AI build</span>"));
+        assert!(ai.contains("This build (AI build)"));
         assert!(!ai.contains("only build in this edition"));
         assert!(
             !ai.contains("The AI build is not in this edition."),
             "an AI build's page must not deny the AI build:\n{ai}"
         );
-        assert!(panel(&ai, "about-ai").contains("This is the AI build."));
+        assert!(panel(&ai, "about-build").contains("This is the AI build."));
     }
 
     #[test]
@@ -427,14 +406,47 @@ mod about {
         ] {
             assert!(!main.contains(control), "About must not hold `{control}`");
         }
-        // The AI position is text: the only links in the main part are claim chips.
-        let section = main.split("id=\"about-ai\"").nth(1).unwrap();
-        let section = section.split("</section>").next().unwrap();
-        assert!(!section.contains("<a "));
+        // The build section is text: the only links on the page are the register links.
+        assert!(!panel(main, "about-build").contains("<a "));
+    }
+
+    /// The status of every record is stated once, as a plain number that links to the register,
+    /// and the page names no label of its own for a record.
+    #[test]
+    fn about_states_record_status_counts_plainly() {
+        let (_model, view) = load_view(fixture_tree());
+        let site = built(fixture_tree(), &BuildInfo::default());
+        let html = text(&site, about::OUTPUT_PATH);
+        let main = about_main(&html);
+        let status = panel(main, "about-status");
+        let mut total = 0;
+        for (verification, word) in [
+            (Verification::PrimarySourceSupported, "Supported"),
+            (Verification::Contradicted, "Contradicted"),
+            (Verification::Stale, "Stale"),
+            (Verification::Unresolved, "Unresolved"),
+            (Verification::Unchecked, "Unchecked"),
+        ] {
+            let n = view
+                .claims()
+                .iter()
+                .filter(|claim| claim.value.verification == verification)
+                .count();
+            total += n;
+            let row = format!("<dt>{word}</dt><dd><a href=\"claims.html\">{n}</a></dd>");
+            assert!(status.contains(&row), "{row}\n{status}");
+        }
+        assert_eq!(total, view.claims().len());
+        assert!(status.contains("<a href=\"claims.html\">Open the claims register</a>"));
+        assert!(
+            !main.contains("primary_source_supported"),
+            "a status count reads as a word, not a raw vocabulary value"
+        );
+        assert!(main.contains("No record is certified by this page"));
     }
 
     #[test]
-    fn about_lists_show_counts_items_and_empty_lines() {
+    fn about_counts_the_contents_and_has_no_warning_chrome() {
         let site = built(fixture_tree(), &BuildInfo::default());
         let html = text(&site, about::OUTPUT_PATH);
         let main = about_main(&html);
@@ -442,140 +454,36 @@ mod about {
         let ctx = site::render_context(&view, &BuildInfo::default()).unwrap();
         let counts = ctx.edition_info().counts;
         assert!(counts.pages > 0 && counts.claims > 0);
-        assert!(main.contains(&format!(
-            "<dt>Claims</dt><dd class=\"mono\">{}</dd>",
-            counts.claims
-        )));
-        let unchecked = view
-            .claims()
-            .iter()
-            .filter(|c| c.value.verification == fieldbook_core::schema::Verification::Unchecked)
-            .count();
-        assert!(main.contains(&format!(
-            "<dt>Claims unchecked</dt><dd class=\"mono\">{unchecked}</dd>"
-        )));
-        for claim in view.claims() {
-            let c = &claim.value;
-            let expected = c.consequential
-                && c.verification == fieldbook_core::schema::Verification::Unchecked;
-            let panel = main
-                .split("id=\"tu-unreviewed-consequential-claims\"")
-                .nth(1)
-                .unwrap();
-            assert_eq!(
-                panel.contains(c.claim_id.as_str()),
-                expected,
-                "{}",
-                c.claim_id
-            );
-        }
-        let stale = main.split("id=\"tu-stale-items\"").nth(1).unwrap();
-        let stale = stale.split("</section>").next().unwrap();
-        assert!(
-            stale.contains("<p class=\"muted\">None recorded</p>"),
-            "an empty list shows its empty line: {stale}"
-        );
-    }
-
-    #[test]
-    fn about_status_counts_match_the_view() {
-        let (_model, view) = load_view(fixture_tree());
-        let site = built(fixture_tree(), &BuildInfo::default());
-        let html = text(&site, about::OUTPUT_PATH);
-        let main = about_main(&html);
-        for status in PageStatus::ALL {
-            let n = view
-                .pages()
-                .iter()
-                .filter(|page| page.meta.status == status)
-                .count();
-            let row = format!(
-                "<dt>Pages {}</dt><dd class=\"mono\">{n}</dd>",
-                status.as_str()
-            );
-            assert!(main.contains(&row), "{row}\n{main}");
-        }
-        for (verification, word) in [
-            (Verification::PrimarySourceSupported, "supported"),
-            (Verification::Contradicted, "contradicted"),
-            (Verification::Stale, "stale"),
-            (Verification::Unresolved, "unresolved"),
-            (Verification::Unchecked, "unchecked"),
+        assert!(main.contains(&format!("<dt>Claims</dt><dd>{}</dd>", counts.claims)));
+        assert!(main.contains(&format!("<dt>Pages</dt><dd>{}</dd>", counts.pages)));
+        for banned in [
+            "Unreviewed consequential claims",
+            "Stale items",
+            "None recorded",
+            "not yet checked",
+            "Never verified",
+            "AI-drafted",
+            "not available until",
+            "class=\"banner",
+            "class=\"panel\"",
         ] {
-            let n = view
-                .claims()
-                .iter()
-                .filter(|claim| claim.value.verification == verification)
-                .count();
-            let row = format!("<dt>Claims {word}</dt><dd class=\"mono\">{n}</dd>");
-            assert!(main.contains(&row), "{row}\n{main}");
+            assert!(!main.contains(banned), "About must not hold `{banned}`");
         }
+        assert!(main.contains("class=\"wk-area\""));
         assert!(
-            !main.contains("primary_source_supported"),
-            "a status count reads as a word, not a raw vocabulary value"
+            !html.contains("class=\"wk-crumbs\"")
+                || html.contains("<li><a href=\"index.html\">Home</a></li>")
         );
     }
 
     #[test]
-    fn about_lists_a_stale_claim() {
+    fn about_counts_a_stale_claim() {
         let site = built(tree_with_stale_claim(), &BuildInfo::default());
         let html = text(&site, about::OUTPUT_PATH);
-        let main = about_main(&html);
-        let stale = panel(main, "tu-stale-items");
-        assert!(stale.contains("CL-CMP-0002"), "{stale}");
+        let status = panel(about_main(&html), "about-status");
         assert!(
-            stale.contains("<span class=\"panel-sub mono\">1</span>"),
-            "{stale}"
-        );
-        assert!(!stale.contains("None recorded"));
-        assert!(!stale.contains("CL-CMP-0001"));
-        let unreviewed = panel(main, "tu-unreviewed-consequential-claims");
-        assert!(
-            !unreviewed.contains("CL-CMP-0002"),
-            "a stale claim is not an unchecked one: {unreviewed}"
-        );
-        assert!(main.contains("<dt>Claims stale</dt><dd class=\"mono\">1</dd>"));
-    }
-
-    /// The panels write a bounded list and the true count, so the page does not grow with the
-    /// Corpus; the claims register holds the rest.
-    #[test]
-    fn about_claim_lists_are_bounded_and_count_every_claim() {
-        let small = text(
-            &built(tree_with_unreviewed_claims(100), &BuildInfo::default()),
-            about::OUTPUT_PATH,
-        );
-        let large = text(
-            &built(tree_with_unreviewed_claims(900), &BuildInfo::default()),
-            about::OUTPUT_PATH,
-        );
-        let (_model, view) = load_view(tree_with_unreviewed_claims(900));
-        let total = view
-            .claims()
-            .iter()
-            .filter(|c| c.value.consequential && c.value.verification == Verification::Unchecked)
-            .count();
-        assert!(total > 900);
-        let main = about_main(&large);
-        let unreviewed = panel(main, "tu-unreviewed-consequential-claims");
-        assert_eq!(
-            unreviewed.matches("class=\"tu-item\"").count(),
-            CLAIM_LIST_SHOWN
-        );
-        assert!(unreviewed.contains(&format!("<span class=\"panel-sub mono\">{total}</span>")));
-        assert!(
-            unreviewed.contains(&format!(
-                "<a href=\"claims.html\">{} more in the claims register</a>",
-                total - CLAIM_LIST_SHOWN
-            )),
-            "{unreviewed}"
-        );
-        // Only the digits of the counts and the register's own sidebar count differ.
-        assert!(
-            large.len().abs_diff(small.len()) < 64,
-            "the page grew with the Corpus: {} and {} bytes",
-            small.len(),
-            large.len()
+            status.contains("<dt>Stale</dt><dd><a href=\"claims.html\">1</a></dd>"),
+            "{status}"
         );
     }
 
@@ -601,7 +509,7 @@ mod about {
         );
         let html = text(&site, about::OUTPUT_PATH);
         assert!(
-            about_main(&html).contains("<dt>Originals</dt><dd class=\"mono\">2</dd>"),
+            about_main(&html).contains("<dt>Originals</dt><dd>2</dd>"),
             "{html}"
         );
         assert!(text(&site, "edition.toml").contains("\noriginals = 2\n"));
