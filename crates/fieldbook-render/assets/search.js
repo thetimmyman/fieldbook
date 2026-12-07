@@ -4,7 +4,6 @@
 var SKELETON_DELAY_MS = 300;
 var WORD = /[\p{Alphabetic}\p{N}]/uy;
 var WORDS = /[\p{Alphabetic}\p{N}]+/gu;
-// Lexer shapes 1-11; shape 10 drops commas.
 var SHAPES = [/s-[0-9]{4}-v[0-9]+/y, /s-[0-9]{4}/y, /cl-[a-z]{3}-[0-9]{4}/y, /q-[0-9]{3}/y,
   /xc-[0-9]+/y, /cl-x[a-z]{2}-[0-9]{6,10}/y, /[a-z]{2}-[0-9]{6,10}-v[0-9]+/y,
   /[a-z]{2}-[0-9]{6,10}/y, /[0-9]{1,4}\.[0-9]{3}(?:-[0-9]+)?(?:\([a-z0-9]{1,4}\))*/y,
@@ -25,6 +24,7 @@ function norm(t) {
     .replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00ad\p{M}*/gu, '');
   return t;
 }
+function stem(w) { return w.replace(/s$/, ''); }
 function trim(t) { return t.replace(TRIM, ''); }
 function wordAt(s, i) { WORD.lastIndex = i; return i < s.length && WORD.test(s); }
 
@@ -43,7 +43,6 @@ function lex(s) {
   return out;
 }
 
-// Query side: at most 12, no duplicates.
 function tokens(text) {
   var out = [];
   lex(trim(norm(text))).forEach(function (t) {
@@ -52,7 +51,6 @@ function tokens(text) {
   return out;
 }
 
-// Lower bound in UTF-16 order.
 function lowerBound(terms, t) {
   var lo = 0, hi = terms.length, mid;
   while (lo < hi) {
@@ -76,7 +74,6 @@ function hit(d, u, matched, score, exact) {
   return h;
 }
 
-// Exact, matched, sum, unit.
 function rank(ix, text, limit) {
   var s = trim(norm(text)), toks = tokens(text), terms = ix.terms, n = ix.docs.length;
   var matched = new Array(n).fill(0), sum = new Array(n).fill(0), hits = [];
@@ -100,12 +97,17 @@ function rank(ix, text, limit) {
     });
   });
   ix.docs.forEach(function (d, u) {
-    var exact = isExact(d, s);
-    if (exact || matched[u]) hits.push(hit(d, u, matched[u], sum[u] + (d[1] == 'page') * 1500, exact));
+    var exact = isExact(d, s), w = lex(norm(d[2])).map(stem), t = 0, h;
+    if (!exact && !matched[u]) return;
+    toks.forEach(function (k) { if (w.indexOf(stem(k)) >= 0) t += 1; });
+    h = hit(d, u, matched[u], sum[u], exact);
+    h.t = t;
+    h.p = d[1] == 'page';
+    hits.push(h);
   });
   hits.sort(function (a, b) {
-    return (b.exact - a.exact) || (a.exact ? 0 : (b.matched - a.matched) ||
-      (b.score - a.score)) || (a.unit - b.unit);
+    return (b.exact - a.exact) || (a.exact ? 0 : (b.t - a.t) || (b.p - a.p) ||
+      (b.matched - a.matched) || (b.score - a.score)) || (a.unit - b.unit);
   });
   return { hits: limit == null ? hits : hits.slice(0, limit), total: hits.length };
 }
@@ -113,7 +115,6 @@ function rank(ix, text, limit) {
 function groups(kind) { return kind === 'page' || kind === 'clause'; }
 function pageOf(id) { return id.split('#')[0]; }
 
-// Page view: exact rows, a row per page, others.
 function view(ix, hits) {
   var leads = new Map(), seen = new Set(), at = new Map();
   var v = { exact: [], pages: [], other: [], absorbed: 0 };
@@ -144,7 +145,6 @@ function view(ix, hits) {
   return v;
 }
 
-// '' for a kind with no link form.
 function link(kind, id) {
   var base = LINK.get(kind), i = id.indexOf('#');
   if (!base) return '';
@@ -162,7 +162,6 @@ function el(tag, cls, text) {
   return e;
 }
 
-// Holds up to cap term rows within limit.
 function hold(rows, limit, cap) {
   var t = [], r = [];
   rows.forEach(x => { (x.kind === 'term' && t.length < cap && t.length < limit ? t : r).push(x); });
@@ -172,7 +171,6 @@ function hold(rows, limit, cap) {
 
 function has(w, words) { return words.some(q => norm(w).startsWith(q)); }
 
-// Appends str with query words in marks.
 function marks(node, str, words) {
   var from = 0, s = str || '';
   s.replace(WORDS, (w, at) => {
@@ -185,7 +183,6 @@ function marks(node, str, words) {
   node.appendChild(el('span', '', s.slice(from)));
 }
 
-// Renders hits by textContent only.
 function render(hits, text, list) {
   var words = tokens(text).join(' ').match(WORDS) || [];
   list.textContent = '';
@@ -218,7 +215,6 @@ function render(hits, text, list) {
   });
 }
 
-// Renders first rows; returns count.
 function run(text, limit, list) {
   var ix = window.FB_INDEX, v = view(ix, rank(ix, text).hits);
   var all = v.exact.concat(v.pages, v.other);
@@ -230,7 +226,6 @@ function usable(ix) {
   return ix && ix.v === 1 ? Promise.resolve(ix) : Promise.reject(ix ? 'version' : 'failed');
 }
 
-// Adds the index script once; Skeleton after SKELETON_DELAY_MS.
 function load() {
   if (pending) return pending;
   if (window.FB_INDEX) return (pending = usable(window.FB_INDEX));
@@ -258,7 +253,6 @@ function load() {
 window.FB_SEARCH = { hold: hold, load: load, rank: rank, render: render, run: run,
   tokens: tokens, view: view };
 
-// The search page, search.html#q=.
 var input = $('q');
 if (!input) return;
 function $(id) { return document.getElementById('fb:search-' + id); }
@@ -284,7 +278,6 @@ function paint() {
   });
 }
 
-// #q= wins over ?q= (+ is a space there). A bad escape is ''; no q= is null.
 function fromHash() {
   var h = location.hash || location.search.replace(/\+/g, ' ').replace('?', '#');
   if (!/^(#q=|$)/.test(h)) return null;
