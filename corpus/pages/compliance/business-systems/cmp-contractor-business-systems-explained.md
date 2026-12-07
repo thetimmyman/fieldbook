@@ -45,7 +45,7 @@ A material weakness is a deficiency or combination of deficiencies in the intern
 
 Synthetic example. The numbers are made up.
 
-A contractor's accounting system is found to have a material weakness in how it reconciles subsidiary ledgers to the general ledger. It is the only business system with a weakness, and the contract includes the business systems clause. After the final determination with a notice to withhold, the contractor has 45 days to correct the weakness or submit an acceptable corrective action plan. If the contractor bills 2,000,000 on a progress payment and no plan is accepted, the withhold is 5 percent, 100,000. If an acceptable plan is submitted on time and the contracting officer finds it effectively implemented, the codified clause reduces the withhold on the portion tied to the plan to 2 percent, 40,000.
+A contractor's accounting system is found to have a material weakness in how it reconciles subsidiary ledgers to the general ledger. It is the only business system with a weakness, and the contract includes the business systems clause. After the final determination with a notice to withhold, the contractor has 45 days to correct the weakness or submit an acceptable corrective action plan [@CL-CMP-0185; @CL-CMP-0704]. If the contractor bills 2,000,000 on a progress payment and no plan is accepted, the withhold is 5 percent, 100,000 [@CL-CMP-0004]. If an acceptable plan is submitted on time and the contracting officer finds it effectively implemented, the codified clause reduces the withhold on the portion tied to the plan to 2 percent, 40,000 [@CL-CMP-0905].
 
 ## Never confuse
 
@@ -58,4 +58,5 @@ Not established.
 ## Sources
 
 ## Change note
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and added citations from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Drafted the topic-level article on contractor business systems, assembled from existing claims, linking the detailed clause and audit pages.

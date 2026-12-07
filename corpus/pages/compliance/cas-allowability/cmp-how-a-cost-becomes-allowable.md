@@ -51,7 +51,7 @@ Put another way, costs are allowable to the extent they are reasonable, allocabl
 
 Synthetic example. The numbers are made up.
 
-A contractor's indirect pool includes 40,000 of an expressly unallowable cost that an earlier written determination had already found unallowable for that contractor. The final indirect cost rate proposal, on a covered contract over $1 million, still includes it, and 15,000 of the 40,000 is allocated to covered contracts. Because the cost was already determined unallowable before the proposal was submitted, the penalty is two times the disallowed amount allocated to covered contracts, 30,000, rather than that amount plus interest only.
+A contractor's indirect pool includes 40,000 of an expressly unallowable cost that an earlier written determination had already found unallowable for that contractor. The final indirect cost rate proposal, on a covered contract over $1 million [@CL-CMP-0005], still includes it, and 15,000 of the 40,000 is allocated to covered contracts. Because the cost was already determined unallowable before the proposal was submitted, the penalty is two times the disallowed amount allocated to covered contracts [@CL-CMP-1860], 30,000, rather than that amount plus interest only.
 
 ## Never confuse
 
@@ -64,4 +64,5 @@ Not established.
 ## Sources
 
 ## Change note
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and added citations from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Drafted the topic-level article on what makes a cost allowable, assembled from existing claims, linking the detailed cost-principle pages.

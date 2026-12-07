@@ -16,7 +16,7 @@ links = ["cmp-cas-applicability", "cmp-cost-accounting-standards", "cmp-disclosu
 
 ## Purpose
 
-Contractors with Cost Accounting Standards coverage must describe their cost accounting practices in a Disclosure Statement and then follow them consistently, and a change to a practice has to be negotiated rather than simply made. A finance director cares because an unapproved change, or a departure from what was disclosed, can produce a price adjustment with interest.
+Contractors required to file a Disclosure Statement (separate filing triggers apply, so CAS coverage alone does not always require one [@CL-CMP-0003]) must describe their cost accounting practices in a Disclosure Statement and then follow them consistently, and a change to a practice has to be negotiated rather than simply made. A finance director cares because an unapproved change, or a departure from what was disclosed, can produce a price adjustment with interest.
 
 ## The rule
 
@@ -57,4 +57,5 @@ Which business units have full coverage, modified coverage or neither, and wheth
 ## Sources
 
 ## Change note
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and added citations from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Drafted the topic-level article on Disclosure Statements, consistency and practice changes, assembled from existing claims, linking the detailed pages.

@@ -50,7 +50,7 @@ A defense contractor that handles Federal Contract Information or Controlled Unc
 
 Synthetic example. The numbers are made up.
 
-A contractor self-assesses its Level 2 environment against 110 requirements and has 9 NOT MET, all valued at 1 point. The score is 101 divided by 110, about 0.92, which is at least 0.8, and no POA&M item is worth more than 1, so, if the other listed conditions are also met, a Conditional Level 2 (Self) status is possible. It must close out within 180 days of the Conditional status date and post the results, or the Conditional status expires.
+A contractor self-assesses its Level 2 environment against 110 requirements and has 9 NOT MET, all valued at 1 point. The score is 101 divided by 110, about 0.92, which is at least 0.8 [@CL-CMP-2081], and no POA&M item is worth more than 1 [@CL-CMP-2082], so, if the other listed conditions are also met, a Conditional Level 2 (Self) status is possible. It must close out within 180 days of the Conditional status date [@CL-CMP-2087] and post the results, or the Conditional status expires.
 
 ## Never confuse
 
@@ -63,4 +63,5 @@ Not established.
 ## Sources
 
 ## Change note
+- COMPATIBLE_EXTENSION, 2026-12-06: Restored conditions and added citations from existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Drafted the topic-level article on CMMC and the DFARS cybersecurity requirements, assembled from existing claims, linking the detailed pages.
