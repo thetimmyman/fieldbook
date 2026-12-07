@@ -25,7 +25,7 @@ expression: html
   <a class="wk-brand" href="../index.html"><i aria-hidden="true">F</i><span><b>Fieldbook</b><small>Finance knowledge book</small></span></a>
   <ul>
     <li><a href="../index.html">Home</a></li>
-    <li><a href="../index.html">Ask the library</a></li>
+    <li><a href="../index.html#ask">Ask the library</a></li>
   </ul>
   <div class="wk-side-h" id="fb:areasHead">Subject areas</div>
   <ul aria-labelledby="fb:areasHead">
@@ -42,7 +42,7 @@ expression: html
     <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
     <input id="fb:find" type="search" name="q" placeholder="Search the library" aria-label="Search the library" autocomplete="off">
   </form>
-  <a class="wk-btn primary" href="../index.html"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
+  <a class="wk-btn primary" href="../index.html#ask"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
   <button class="wk-btn icon wk-theme" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
     <svg class="wk-ic wk-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
     <svg class="wk-ic wk-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/></svg>
@@ -54,11 +54,15 @@ expression: html
   <ol>
     
     
-    <li><span aria-current="page">Areas</span></li>
+    <li><span aria-current="page">Home</span></li>
     
     
     
-    <li><span aria-current="page">EST · Estimating</span></li>
+    <li><span aria-current="page">Estimating</span></li>
+    
+    
+    
+    <li><span aria-current="page">Pricing</span></li>
     
     
     
@@ -68,77 +72,63 @@ expression: html
   </ol>
 </nav>
 
-<main id="fb:main" tabindex="-1"><div class="reader" id="fb:reader">
-  <article class="prose">
-    
-    <div class="banner" role="region" aria-label="Readiness notice">
-      <div class="body"><b>SYNTHETIC-NOW.</b> Uses synthetic example figures; replace with company records before operational use.</div>
-    </div>
+<main id="fb:main" tabindex="-1"><div class="wk-art" id="fb:reader">
+  <article class="wk-text">
+    <h1 class="wk-h1">Synthetic landed cost and overhead build-up calculation</h1>
     
     
-
-    <header class="page-head">
-      <div class="eyebrow">
-        <span class="chip accent">EST · Estimating</span>
-        <span class="chip">pricing</span>
-        <span class="chip">calc</span>
-        <span class="chip">Stage 3</span>
-        <span class="chip"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Draft</span></span>
-        
-        <span class="chip">public</span>
-        
-      </div>
-      <h1>Synthetic landed cost and overhead build-up calculation</h1>
-      <div class="meta-row">
-  <span>As of <time datetime="2026-02-01">2026-02-01</time></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span>Review by <time datetime="2027-02-01">2027-02-01</time></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span><b>0 of 0</b> claims supported</span>
-  
-  <span class="sep" aria-hidden="true">·</span>
-  <span>Readiness <b>SYNTHETIC-NOW</b></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span class="mono">est-calc-01</span>
-</div>
-      <div class="page-actions">
-        <button type="button" class="btn sm" id="fb:copyLinkBtn" data-copy-link="est-calc-01">Copy link</button>
-        <div class="seg" id="fb:wordingSeg" role="group" aria-label="Wording">
-          <button type="button" data-wording="both" aria-pressed="true">Both</button>
-          <button type="button" data-wording="plain" aria-pressed="false">Plain</button>
-        </div>
-      </div>
-    </header>
-
-    
-    <section class="part" aria-labelledby="purpose">
-      <h2 id="purpose">Purpose</h2>
-      
+    <div class="wk-lead" id="purpose">
       <p>Explain the synthetic landed cost and overhead build-up calculation.</p>
 
-      
-    </section>
+    </div>
+    
+    <aside class="wk-glance wk-inline" aria-label="At a glance">
+      <h2>At a glance</h2>
+<dl>
+  
+  <dt>Area</dt>
+  <dd>Estimating</dd>
+  
+  <dt>Subarea</dt>
+  <dd>Pricing</dd>
+  
+  <dt>Type</dt>
+  <dd>Worked calculation</dd>
+  
+  <dt>As of</dt>
+  <dd>2026-02-01</dd>
+  
+</dl>
+    </aside>
+    
 
-    <section class="part" aria-labelledby="the-rule">
-      <h2 id="the-rule">The rule</h2>
+    <div class="wk-prose prose">
       
-      <p>Landed cost sums the line extension, freight, duty and setup before applying overhead on the cost base and markup at the final price stage.</p>
 
-      
-    </section>
 
-    <section class="part" aria-labelledby="how-it-works">
-      <h2 id="how-it-works">How it works</h2>
-      
-      <p>Each stage rounds half away from zero to cents at the named stage boundaries, and totals sum the rounded extensions.</p>
+<section class="part" aria-labelledby="the-rule">
+  <h2 id="the-rule">The rule</h2>
+  
+  <p>Landed cost sums the line extension, freight, duty and setup before applying overhead on the cost base and markup at the final price stage.</p>
 
-      
-    </section>
+  
+</section>
 
-    <section class="part" aria-labelledby="worked-example">
-      <h2 id="worked-example">Worked example</h2>
-      
-      <p>Synthetic example. The numbers are made up.</p>
+
+
+<section class="part" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How it works</h2>
+  
+  <p>Each stage rounds half away from zero to cents at the named stage boundaries, and totals sum the rounded extensions.</p>
+
+  
+</section>
+
+
+<section class="part" aria-labelledby="worked-example">
+  <h2 id="worked-example">Worked example</h2>
+  
+  <p>Synthetic example. The numbers are made up.</p>
 <p>Fixture: CALC-01</p>
 <figure class="panel calc">
   <div class="table-wrap">
@@ -208,53 +198,49 @@ expression: html
     <span class="ok">Fixture CALC-01: pass</span>
   </p>
 </figure>
-      
-    </section>
+  
+</section>
 
-    <section class="part" aria-labelledby="never-confuse">
-      <h2 id="never-confuse">Never confuse</h2>
-      
-      <p>Do not confuse a <span class="term" data-pv="term:cost_baseline" data-pv-title="cost baseline" data-pv-body="Synthetic time-phased budget basis used to measure synthetic estimating variance.">cost baseline</span> build-up with margin pricing on selling price.</p>
+<section class="part" aria-labelledby="never-confuse">
+  <h2 id="never-confuse">Never confuse</h2>
+  
+  <p>Do not confuse a <span class="term" data-pv="term:cost_baseline" data-pv-title="cost baseline" data-pv-body="Synthetic time-phased budget basis used to measure synthetic estimating variance.">cost baseline</span> build-up with margin pricing on selling price.</p>
 
-      
-      
-    </section>
+  
+  
+</section>
 
-    <section class="part" aria-labelledby="company-calibration">
-      <h2 id="company-calibration">Company calibration</h2>
-      
-      <details class="fold company-fold">
-        <summary><b>Company questions</b> <span class="meta">1 to settle with company data</span></summary>
-      
-      
-      <p>Confirm the rate structure and escalation basis for the cost baseline <span class="cite neutral" data-pv="q:Q-002" data-pv-title="Q-002" data-pv-body="Which synthetic escalation index applies to multi-year pricing workbooks?">Q-002</span>.</p>
 
-      
-      
-      </details>
-      
-    </section>
 
-    <section class="part" aria-labelledby="sources">
-      <h2 id="sources">Sources</h2>
+<details class="fold company-fold" id="company-calibration">
+  <summary><b>Company questions</b> <span class="meta">1 to settle with company data</span></summary>
+  
+  <p>Confirm the rate structure and escalation basis for the cost baseline <span class="cite neutral" data-pv="q:Q-002" data-pv-title="Q-002" data-pv-body="Which synthetic escalation index applies to multi-year pricing workbooks?">Q-002</span>.</p>
+
+  
+</details>
+
+
+
+    </div>
+
+    <section class="wk-refs" id="sources">
+      <h2>References</h2>
       
 <p class="empty-part">Not established.</p>
 
     </section>
-
-    <section class="part" aria-labelledby="change-note">
-      <h2 id="change-note">Change note</h2>
-      
-<div class="change-list">
-
-
-<p class="change"><span class="chip">NEW_KNOWLEDGE</span> <time datetime="2026-02-01">2026-02-01</time> Added the synthetic landed cost calculation fixture page.</p>
-
-
-</div>
-
-    </section>
     
+    
+    <details class="wk-more wk-history" id="change-note">
+      <summary>Page history</summary>
+      
+
+<p class="wk-meta"><time datetime="2026-02-01">2026-02-01</time> · New knowledge: Added the synthetic landed cost calculation fixture page.</p>
+
+
+<p class="wk-meta">Page <code>est-calc-01</code></p>
+    </details>
     <details class="context-pack"><summary>context pack</summary><pre>rules_version = 1
 
 Synthetic assistant rules for the mini Corpus fixture.
@@ -322,40 +308,42 @@ Some records were omitted.
 </pre></details>
   </article>
 
-  <aside class="rail" aria-label="Evidence and connections">
-    <nav class="rail-sec" aria-label="On this page">
-      <div class="rail-head">On this page</div>
-      <ul class="toc">
+  <div class="wk-rail">
+    <aside class="wk-glance" aria-label="At a glance">
+      <h2>At a glance</h2>
+<dl>
+  
+  <dt>Area</dt>
+  <dd>Estimating</dd>
+  
+  <dt>Subarea</dt>
+  <dd>Pricing</dd>
+  
+  <dt>Type</dt>
+  <dd>Worked calculation</dd>
+  
+  <dt>As of</dt>
+  <dd>2026-02-01</dd>
+  
+</dl>
+    </aside>
+    <nav class="wk-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
         
-        <li class="toc-item"><a href="#purpose">Purpose</a></li>
+        <li><a href="#the-rule">The rule</a></li>
         
-        <li class="toc-item"><a href="#the-rule">The rule</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
         
-        <li class="toc-item"><a href="#how-it-works">How it works</a></li>
+        <li><a href="#worked-example">Worked example</a></li>
         
-        <li class="toc-item"><a href="#worked-example">Worked example</a></li>
+        <li><a href="#never-confuse">Never confuse</a></li>
         
-        <li class="toc-item"><a href="#never-confuse">Never confuse</a></li>
+        <li><a href="#sources">References</a></li>
         
-        <li class="toc-item"><a href="#company-calibration">Company calibration</a></li>
-        
-        <li class="toc-item"><a href="#sources">Sources</a></li>
-        
-        <li class="toc-item"><a href="#change-note">Change note</a></li>
-        
-      </ul>
+      </ol>
     </nav>
-
-    <section class="rail-sec rail-list" aria-label="Related"><div class="rail-head">Related</div><p class="rail-empty">No related pages listed.</p></section>
-<section class="rail-sec rail-list" aria-label="Linked from"><div class="rail-head">Linked from</div><p class="rail-empty">No page links here.</p></section>
-
-    <section class="rail-sec" aria-label="Cited claims">
-      <div class="rail-head">Cited claims (0)</div>
-      
-      <p class="rail-empty">No claims cited on this page.</p>
-      
-    </section>
-  </aside>
+  </div>
   <div class="popover" id="fb:popover" role="tooltip" hidden></div>
 </div></main>
 </div>

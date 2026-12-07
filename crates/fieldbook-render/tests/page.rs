@@ -13,7 +13,6 @@ mod page {
     use fieldbook_core::review::{newest_change_note_date, page_review_by};
     use fieldbook_core::schema::ClaimRow;
     use fieldbook_core::strings;
-    use fieldbook_render::chip;
     use fieldbook_render::day_one;
     use fieldbook_render::inline::first_sentence_of_purpose;
     use fieldbook_render::links::{

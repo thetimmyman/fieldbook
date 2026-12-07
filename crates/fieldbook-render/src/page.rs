@@ -28,7 +28,7 @@ use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_
 use crate::inline::{
     CitationTarget, InlineRenderer, find_claim, find_conflict, find_page, first_sentence_of_purpose,
 };
-use crate::links::{area_href, escape_html, render_claim_chip, render_page_link};
+use crate::links::{area_href, escape_html, render_page_link};
 use crate::meta::RenderContext;
 use crate::nav::{Navigation, subarea_label};
 use crate::site::PlannedPaths;

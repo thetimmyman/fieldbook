@@ -783,10 +783,10 @@ mod page_types {
     #[test]
     fn page_tag_shows_the_plain_name_not_the_type_id() {
         let html = render_fixture_golden("cmp-clause-9900-101");
-        assert!(html.contains("<span class=\"chip\">Rule summary</span>"));
-        assert!(!html.contains("<span class=\"chip\">clause-card</span>"));
+        assert!(html.contains("<dd>Rule summary</dd>"));
+        assert!(!html.contains("<dd>clause-card</dd>"));
         let html = render_fixture_golden("est-calc-01");
-        assert!(html.contains("<span class=\"chip\">Worked calculation</span>"));
+        assert!(html.contains("<dd>Worked calculation</dd>"));
     }
 
     /// The plain names live only in `fieldbook_core::strings`: a literal elsewhere in the

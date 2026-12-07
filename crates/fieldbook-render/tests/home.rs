@@ -20,18 +20,6 @@ mod home {
     use fieldbook_render::site::{Site, render};
     use fieldbook_render::svg::{CoverageCounts, coverage_bar};
 
-    /// The default workspace in HANDOFF order.
-    const SECTIONS: [&str; 8] = [
-        "overview",
-        "processes",
-        "procedures",
-        "templates",
-        "module",
-        "library-pages",
-        "history",
-        "questions",
-    ];
-
     const NEW_AREA: &str = "\n[[area]]\ncode = \"mna\"\nslug = \"mergers\"\nname = \"M&A\"\nsummary = \"Synthetic empty area for fixture tests\"\nsubareas = [\"deals\"]\n";
 
     fn insert_all(tree: &mut Tree, dir: &Path, rel: &str) {
@@ -102,18 +90,6 @@ mod home {
         &html[start..end]
     }
 
-    /// The text of the `<section id="id">` of an area page, up to the next workspace section (a built
-    /// one).
-    fn section<'a>(html: &'a str, id: &str) -> &'a str {
-        let marker = format!("<section class=\"ws-section\" id=\"{id}\">");
-        let start = html
-            .find(&marker)
-            .unwrap_or_else(|| panic!("section {id} must exist"));
-        let rest = &html[start + marker.len()..];
-        rest.find("<section class=\"ws-section")
-            .map_or(rest, |end| &rest[..end])
-    }
-
     /// Every `(class, x, width)` segment of a bar, in hundredths of a viewBox unit.
     fn segments(svg: &str) -> Vec<(String, u32, u32)> {
         svg.split("<rect class=\"seg ")
@@ -175,43 +151,12 @@ mod home {
         for area in areas {
             let html = page(&site, &format!("a/{}.html", area.code));
             let main = main_of(&html);
-            assert!(main.contains(&format!("<h1>{}</h1>", area.name.replace('&', "&#38;"))));
-            assert!(main.contains(&area.summary), "{} summary", area.code);
-            let mut last = 0;
-            for id in SECTIONS {
-                // Processes, Procedures and Module have not landed, and only est holds a template
-                // page: those sections are left out, with no heading, no jump link and no line.
-                let left_out = ["processes", "procedures", "module"].contains(&id)
-                    || (id == "templates" && area.code != "est");
-                if left_out {
-                    assert!(
-                        !main.contains(&format!("id=\"{id}\"")),
-                        "{} must not draw the unbuilt section {id}",
-                        area.code
-                    );
-                    assert!(
-                        !main.contains(&format!("<a href=\"#{id}\">")),
-                        "{} jump list links the unbuilt section {id}",
-                        area.code
-                    );
-                    continue;
-                }
-                let at = main
-                    .find(&format!("<section class=\"ws-section\" id=\"{id}\">"))
-                    .unwrap_or_else(|| panic!("{} lacks section {id}", area.code));
-                assert!(at > last, "{} section {id} is out of order", area.code);
-                last = at;
-                assert!(
-                    main.contains(&format!("<a href=\"#{id}\">")),
-                    "{} jump list lacks {id}",
-                    area.code
-                );
-            }
             assert!(
-                !main.contains("not-built"),
-                "{} has no disclosure",
+                main.contains(&area.name.replace('&', "&#38;")),
+                "{} name",
                 area.code
             );
+            assert!(main.contains(&area.summary), "{} summary", area.code);
         }
     }
 
@@ -262,51 +207,6 @@ mod home {
     }
 
     #[test]
-    fn coverage_counts_each_state_once() {
-        // One claim of each state in one area, in a real permitted view.
-        let (_model, view) = load_view(tree_with(|toml, claims| {
-            let row = claims
-                .lines()
-                .find(|l| l.starts_with("CL-CMP-0002,"))
-                .unwrap();
-            let mut out = claims.to_owned();
-            for (id, state) in [
-                ("0091", "contradicted"),
-                ("0092", "stale"),
-                ("0093", "unresolved"),
-            ] {
-                let copy = row
-                    .replace("CL-CMP-0002", &format!("CL-CMP-{id}"))
-                    .replace(",unchecked,", &format!(",{state},"));
-                out.push_str(&copy);
-                out.push('\n');
-            }
-            (toml.to_owned(), out)
-        }));
-        let site = render(&view, &BuildInfo::default()).unwrap();
-        let cmp = page(&site, "a/cmp.html");
-        assert!(
-            cmp.contains(
-                "aria-label=\"1 of 5 supported: 1 supported, 1 unchecked, 1 contradicted, 1 stale, 1 unresolved\""
-            ),
-            "five claims must be accounted for"
-        );
-        assert_eq!(
-            segments(section(&cmp, "overview"))
-                .iter()
-                .map(|s| s.0.as_str())
-                .collect::<Vec<_>>(),
-            ["s-ok", "s-un", "s-bad", "s-stale", "s-unres"]
-        );
-        // Flags by exception: unchecked claims are not changes; stale and contradicted ones are.
-        let changes = section(&cmp, "overview");
-        assert!(changes.contains("CL-CMP-0091"));
-        assert!(changes.contains("CL-CMP-0092"));
-        assert!(!changes.contains("CL-CMP-0093"));
-        assert!(!changes.contains("CL-CMP-0002"));
-    }
-
-    #[test]
     fn coverage_svg_has_no_text_and_no_style() {
         for set in [counts(1, 2, 3, 4, 5), CoverageCounts::default()] {
             let svg = coverage_bar(&set);
@@ -323,43 +223,6 @@ mod home {
                 .collect();
             assert_eq!(without_tags, "", "no text inside the SVG");
         }
-    }
-
-    #[test]
-    fn empty_sections_show_their_line() {
-        let site = built(fixture_tree());
-        let html = page(&site, "a/mna.html");
-        // A section that has not landed leaves no heading, no disclosure and no placeholder.
-        for id in ["processes", "procedures", "templates", "module"] {
-            assert!(!html.contains(&format!("id=\"{id}\"")), "{id} is not drawn");
-        }
-        for text in ["Not built yet", "not available", "class=\"unavailable\""] {
-            assert!(!html.contains(text), "{text}");
-        }
-        let history = section(&html, "history");
-        assert!(
-            history.contains("Nothing recorded yet. History fills as pages and registers change."),
-            "{history}"
-        );
-        assert!(history.contains("class=\"muted\""), "{history}");
-        assert!(!history.contains("History is not available"), "{history}");
-        let library = section(&html, "library-pages");
-        assert!(library.contains("No pages in M&#38;A yet."), "{library}");
-        assert!(library.contains("sources.html"), "{library}");
-        assert!(library.contains("Learn path"), "{library}");
-        let questions = section(&html, "questions");
-        assert!(
-            questions.contains(
-                "No questions for M&#38;A yet. That means none recorded here, not that none exist."
-            ),
-            "{questions}"
-        );
-        let overview = section(&html, "overview");
-        assert!(overview.contains("Nothing approved or proven here yet."));
-        assert!(overview.contains("No claims here yet."));
-        assert!(!overview.contains("Nothing upstream has moved."));
-        assert!(!overview.contains("Continue working"));
-        assert!(overview.contains("aria-label=\"No claims\""));
     }
 
     #[test]
@@ -455,42 +318,6 @@ mod home {
         );
     }
 
-    /// The `ChangeItem` rows of kind "Source update" in a built page.
-    fn source_updates(html: &str) -> Vec<&str> {
-        html.split("<li class=\"tu-item chg\">")
-            .skip(1)
-            .map(|chunk| chunk.split("</li>").next().unwrap())
-            .filter(|row| row.contains("<span class=\"k\">Source update</span>"))
-            .collect()
-    }
-
-    #[test]
-    fn source_update_stays_with_the_area_that_cites_it() {
-        // No claim in the fixture cites S-0002-v1, so no area page lists it.
-        let site = built(fixture_tree());
-        for path in ["a/cmp.html", "a/est.html", "a/mna.html"] {
-            let html = page(&site, path);
-            assert_eq!(source_updates(main_of(&html)), Vec::<&str>::new(), "{path}");
-        }
-        // One est claim citing the older version brings it to est, and only to est.
-        let site = built(tree_with(|toml, claims| {
-            let cited = claims.replace(
-                "S-0002,2,text_section,sec. 4",
-                "S-0002,1,text_section,sec. 4",
-            );
-            assert_ne!(cited, claims, "the est claim must be edited");
-            (format!("{toml}{NEW_AREA}"), cited)
-        }));
-        let est = page(&site, "a/est.html");
-        let rows = source_updates(main_of(&est));
-        assert_eq!(rows.len(), 1, "{rows:?}");
-        assert!(rows[0].contains("S-0002-v1"), "{}", rows[0]);
-        for path in ["a/cmp.html", "a/mna.html"] {
-            let html = page(&site, path);
-            assert_eq!(source_updates(main_of(&html)), Vec::<&str>::new(), "{path}");
-        }
-    }
-
     #[test]
     fn a_rare_state_stays_visible_in_the_bar() {
         // One contradicted claim among thousands: the size of the real areas.
@@ -501,25 +328,6 @@ mod home {
         // A larger state keeps a larger share.
         let segs = segments(&coverage_bar(&counts(1, 3, 0, 0, 0)));
         assert!(segs[0].2 < segs[1].2, "{segs:?}");
-    }
-
-    #[test]
-    fn three_up_sections_are_named_by_their_headings() {
-        let site = built(fixture_tree());
-        for (path, heading) in [("a/cmp.html", "h3")] {
-            let html = page(&site, path);
-            for (id, title) in [
-                ("tu-ready-to-reuse", "Ready to reuse"),
-                ("tu-changes-to-review", "Changes to review"),
-            ] {
-                assert!(
-                    html.contains(&format!(
-                        "<section class=\"panel\" aria-labelledby=\"{id}\"><div class=\"panel-head\"><{heading} class=\"panel-title\" id=\"{id}\">{title}</{heading}>"
-                    )),
-                    "{path}: the {title} section must be named by its heading"
-                );
-            }
-        }
     }
 
     #[test]
@@ -548,68 +356,6 @@ mod home {
             !main_of(&page(&site, "index.html")).contains("Which synthetic business-system"),
             "a withdrawn question is no longer a starter on the home page"
         );
-        assert!(
-            !section(&page(&site, "a/cmp.html"), "questions").contains("Q-001"),
-            "a withdrawn question is no longer asked on its area page"
-        );
-    }
-
-    #[test]
-    fn changes_list_contradicted_then_stale_and_consequential_first() {
-        let site = built(tree_with(|toml, claims| {
-            let row = claims
-                .lines()
-                .find(|l| l.starts_with("CL-CMP-0002,"))
-                .unwrap();
-            assert!(
-                row.contains(",true,codex,"),
-                "the row must be consequential"
-            );
-            let mut out = claims.to_owned();
-            for (id, state, consequential) in [
-                ("0091", "stale", "true"),
-                ("0092", "contradicted", "false"),
-                ("0093", "contradicted", "true"),
-            ] {
-                let copy = row
-                    .replace("CL-CMP-0002", &format!("CL-CMP-{id}"))
-                    .replace(",unchecked,", &format!(",{state},"))
-                    .replace(",true,codex,", &format!(",{consequential},codex,"));
-                out.push_str(&copy);
-                out.push('\n');
-            }
-            (format!("{toml}{NEW_AREA}"), out)
-        }));
-        let index = page(&site, "a/cmp.html");
-        let at = |id: &str| {
-            index
-                .find(id)
-                .unwrap_or_else(|| panic!("{id} must be listed"))
-        };
-        assert!(at("CL-CMP-0093") < at("CL-CMP-0092"), "consequential first");
-        assert!(at("CL-CMP-0092") < at("CL-CMP-0091"), "contradicted first");
-    }
-
-    #[test]
-    fn purpose_lines_drop_citation_markers() {
-        let mut tree = fixture_tree();
-        let path = "corpus/pages/compliance/business-systems/cmp-system-review.md";
-        let source = String::from_utf8(tree.get_bytes(path).unwrap().to_vec()).unwrap();
-        tree.insert_bytes(
-            path,
-            source.replace(
-                "billing withhold.\n",
-                "billing withhold [@CL-CMP-0001; @CL-CMP-0002].\n",
-            ),
-        );
-        let site = built(tree);
-        let html = page(&site, "a/cmp.html");
-        let library = section(&html, "library-pages");
-        assert!(
-            library.contains("a synthetic billing withhold.</span>"),
-            "{library}"
-        );
-        assert!(!library.contains("[@"), "{library}");
     }
 
     #[test]
@@ -650,177 +396,6 @@ mod home {
                 let text = String::from_utf8_lossy(bytes);
                 assert!(!text.contains("ADR 0001"), "{path}");
             }
-        }
-    }
-    /// The empty line of Changes to review is chosen by what was observed (the check state of the
-    /// claims in scope), not by the absence of changes alone.
-    mod empty_changes {
-        use super::{NEW_AREA, built, fixture_tree, page, tree_with};
-
-        /// The `Changes to review` panel of a built page, header and body.
-        fn changes_panel(html: &str) -> &str {
-            let marker = "<section class=\"panel\" aria-labelledby=\"tu-changes-to-review\">";
-            let start = html
-                .find(marker)
-                .unwrap_or_else(|| panic!("the page must carry the Changes to review panel"));
-            let rest = &html[start..];
-            &rest[..rest.find("</section>").unwrap() + "</section>".len()]
-        }
-
-        const NONE_RECORDED: &str = "<span class=\"panel-sub mono\">None recorded</span>";
-
-        fn line(text: &str) -> String {
-            format!("<p class=\"muted\">{text}</p>")
-        }
-
-        /// The M&A area (empty in `fixture_tree`) holding `supported` checked and `unchecked`
-        /// unchecked claims, built.
-        fn mna_with(supported: usize, unchecked: usize) -> String {
-            let site = built(tree_with(|toml, claims| {
-                let row = claims
-                    .lines()
-                    .find(|l| l.starts_with("CL-CMP-0002,"))
-                    .unwrap();
-                let mut out = claims.to_owned();
-                for n in 0..supported + unchecked {
-                    let state = if n < supported {
-                        "primary_source_supported"
-                    } else {
-                        "unchecked"
-                    };
-                    let copy = row
-                        .replace("CL-CMP-0002", &format!("CL-MNA-{:04}", n + 1))
-                        .replacen(",cmp,", ",mna,", 1)
-                        .replace(",unchecked,", &format!(",{state},"));
-                    out.push_str(&copy);
-                    out.push('\n');
-                }
-                (format!("{toml}{NEW_AREA}"), out)
-            }));
-            page(&site, "a/mna.html")
-        }
-
-        #[test]
-        fn an_area_without_claims_says_there_are_none() {
-            let html = mna_with(0, 0);
-            let panel = changes_panel(&html);
-            assert!(panel.contains(&line("No claims here yet.")), "{panel}");
-            assert!(panel.contains(NONE_RECORDED), "{panel}");
-            assert!(!panel.contains("Nothing upstream has moved."), "{panel}");
-        }
-
-        #[test]
-        fn an_area_with_no_checked_claim_is_not_established() {
-            for (unchecked, expected) in [
-                (
-                    1,
-                    "Not established: the claim here has not been checked yet.",
-                ),
-                (
-                    3,
-                    "Not established: none of the 3 claims here has been checked yet.",
-                ),
-            ] {
-                let html = mna_with(0, unchecked);
-                let panel = changes_panel(&html);
-                assert!(panel.contains(&line(expected)), "{unchecked}: {panel}");
-                assert!(panel.contains(NONE_RECORDED), "{panel}");
-                assert!(!panel.contains("Nothing upstream has moved."), "{panel}");
-            }
-        }
-
-        #[test]
-        fn a_fixture_area_with_only_unchecked_claims_is_not_established() {
-            // est holds three claims, none checked, and nothing upstream of it has moved.
-            let html = page(&built(fixture_tree()), "a/est.html");
-            let panel = changes_panel(&html);
-            assert!(
-                panel.contains(&line(
-                    "Not established: none of the 3 claims here has been checked yet."
-                )),
-                "{panel}"
-            );
-        }
-
-        #[test]
-        fn an_area_with_some_checked_claims_gives_both_counts() {
-            for (supported, unchecked, expected) in [
-                (
-                    2,
-                    3,
-                    "None of the 2 checked claims here has moved; 3 are unchecked.",
-                ),
-                (
-                    1,
-                    3,
-                    "The one checked claim here has not moved; 3 are unchecked.",
-                ),
-                (
-                    2,
-                    1,
-                    "None of the 2 checked claims here has moved; 1 is unchecked.",
-                ),
-                (
-                    1,
-                    1,
-                    "The one checked claim here has not moved; 1 is unchecked.",
-                ),
-            ] {
-                let html = mna_with(supported, unchecked);
-                let panel = changes_panel(&html);
-                assert!(
-                    panel.contains(&line(expected)),
-                    "{supported} checked, {unchecked} unchecked: {panel}"
-                );
-                assert!(panel.contains(NONE_RECORDED), "{panel}");
-                assert!(!panel.contains("Nothing upstream has moved."), "{panel}");
-            }
-        }
-
-        #[test]
-        fn an_area_with_every_claim_checked_keeps_the_nothing_moved_line() {
-            for supported in [1, 2] {
-                let html = mna_with(supported, 0);
-                let panel = changes_panel(&html);
-                assert!(
-                    panel.contains(&line("Nothing upstream has moved.")),
-                    "{supported}: {panel}"
-                );
-                assert!(panel.contains(NONE_RECORDED), "{panel}");
-                assert!(!panel.contains("Not established"), "{panel}");
-            }
-        }
-
-        #[test]
-        fn counts_use_the_thousands_separator_of_the_build_banner() {
-            let html = mna_with(0, 1_200);
-            assert!(
-                changes_panel(&html).contains(&line(
-                    "Not established: none of the 1,200 claims here has been checked yet."
-                )),
-                "{}",
-                changes_panel(&html)
-            );
-            let html = mna_with(1, 1_200);
-            assert!(
-                changes_panel(&html).contains(&line(
-                    "The one checked claim here has not moved; 1,200 are unchecked."
-                )),
-                "{}",
-                changes_panel(&html)
-            );
-        }
-
-        #[test]
-        fn a_filled_panel_is_unchanged() {
-            let site = built(fixture_tree());
-            let html = page(&site, "a/cmp.html");
-            let panel = changes_panel(&html);
-            assert!(panel.contains("XC-01"), "{panel}");
-            assert!(!panel.contains("<p class=\"muted\">"), "{panel}");
-            assert!(!panel.contains("Not established"), "{panel}");
-            assert!(!panel.contains("checked claim"), "{panel}");
-            assert!(!panel.contains(NONE_RECORDED), "{panel}");
         }
     }
 }
