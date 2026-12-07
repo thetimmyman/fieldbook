@@ -1061,6 +1061,14 @@ fn check_site_profile_path(path: &str) -> Result<(), AllowlistViolation> {
     {
         return Ok(());
     }
+    // The claim review pages: the index and one page per page that cites a claim.
+    if path == "review.html"
+        || path
+            .strip_prefix("r/")
+            .is_some_and(|rest| !rest.contains('/') && rest.ends_with(".html"))
+    {
+        return Ok(());
+    }
     if is_claims_part_page(path) {
         return Ok(());
     }

@@ -37,6 +37,9 @@ pub fn role_message() -> String {
     )
 }
 
+/// Repository-relative path of the register this command rewrites.
+pub const CLAIMS_PATH: &str = "corpus/registers/claims.csv";
+
 /// The only verification status written by this command.
 pub const STATUS: &str = "primary_source_supported";
 
@@ -352,6 +355,35 @@ pub fn plan(
     on: CivilDate,
     role: Role,
 ) -> Result<VerifyPlan, Refusal> {
+    let (shown, consequential) = eligible(model, claim_id, on, role)?;
+    let bytes = after_bytes(model, claim_id, on, role)?;
+    let evidence_sha = evidence_sha256(model, claim_id)?;
+
+    Ok(VerifyPlan {
+        shown,
+        consequential,
+        on,
+        role,
+        path: CLAIMS_PATH.to_owned(),
+        bytes,
+        evidence_sha256: evidence_sha,
+    })
+}
+
+/// Decide whether one claim may be verified, without planning any bytes.
+///
+/// Returns what the reviewer is shown and whether the claim is consequential. The rules are
+/// those of [`plan`]; [`crate::verify_many`] applies them to each claim of a selection.
+///
+/// # Errors
+///
+/// Returns the [`Refusal`] that [`plan`] documents for an ineligible claim.
+pub fn eligible(
+    model: &Model,
+    claim_id: &str,
+    on: CivilDate,
+    role: Role,
+) -> Result<(Shown, bool), Refusal> {
     if role == Role::Agent {
         return Err(Refusal::NoRole);
     }
@@ -421,18 +453,7 @@ pub fn plan(
         });
     }
 
-    let bytes = after_bytes(model, claim_id, on, role)?;
-    let evidence_sha = evidence_sha256(model, claim_id)?;
-
-    Ok(VerifyPlan {
-        shown,
-        consequential: claim.consequential,
-        on,
-        role,
-        path: "corpus/registers/claims.csv".to_owned(),
-        bytes,
-        evidence_sha256: evidence_sha,
-    })
+    Ok((shown, claim.consequential))
 }
 
 /// Compute the updated bytes of `claims.csv` in normal form with verification fields set.
@@ -448,6 +469,20 @@ pub fn after_bytes(
     on: CivilDate,
     role: Role,
 ) -> Result<Vec<u8>, Refusal> {
+    after_bytes_of(model, &[claim_id], on, role)
+}
+
+/// [`after_bytes`] for several claims in one rewrite of `claims.csv`.
+///
+/// # Errors
+///
+/// As [`after_bytes`]; [`Refusal::UnknownClaim`] names the first id that is not present.
+pub fn after_bytes_of(
+    model: &Model,
+    claim_ids: &[&str],
+    on: CivilDate,
+    role: Role,
+) -> Result<Vec<u8>, Refusal> {
     let role_word = match role {
         Role::Owner => "owner",
         Role::Lead => "lead",
@@ -459,12 +494,6 @@ pub fn after_bytes(
     };
     let mut table = table_ref.clone();
 
-    let row = table
-        .rows
-        .iter_mut()
-        .find(|r| r.cells.first().is_some_and(|id| id == claim_id))
-        .ok_or_else(|| Refusal::UnknownClaim(claim_id.to_owned()))?;
-
     let verif_col = column(Register::Claims, "verification")
         .ok_or_else(|| Refusal::Unplannable("missing verification column".to_owned()))?;
     let verif_on_col = column(Register::Claims, "verified_on")
@@ -472,18 +501,32 @@ pub fn after_bytes(
     let verif_role_col = column(Register::Claims, "verified_by_role")
         .ok_or_else(|| Refusal::Unplannable("missing verified_by_role column".to_owned()))?;
 
-    if row.cells.len() <= verif_col
-        || row.cells.len() <= verif_on_col
-        || row.cells.len() <= verif_role_col
-    {
-        return Err(Refusal::Unplannable(
-            "claims.csv row has insufficient cells".to_owned(),
-        ));
+    let wanted: std::collections::BTreeSet<&str> = claim_ids.iter().copied().collect();
+    let mut found: std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+    for row in &mut table.rows {
+        let Some(id) = row
+            .cells
+            .first()
+            .and_then(|id| wanted.get(id.as_str()).copied())
+        else {
+            continue;
+        };
+        if row.cells.len() <= verif_col
+            || row.cells.len() <= verif_on_col
+            || row.cells.len() <= verif_role_col
+        {
+            return Err(Refusal::Unplannable(
+                "claims.csv row has insufficient cells".to_owned(),
+            ));
+        }
+        row.cells[verif_col] = STATUS.to_owned();
+        row.cells[verif_on_col] = on.to_string();
+        row.cells[verif_role_col] = role_word.to_owned();
+        found.insert(id);
     }
-
-    row.cells[verif_col] = STATUS.to_owned();
-    row.cells[verif_on_col] = on.to_string();
-    row.cells[verif_role_col] = role_word.to_owned();
+    if let Some(missing) = claim_ids.iter().find(|id| !found.contains(**id)) {
+        return Err(Refusal::UnknownClaim((*missing).to_owned()));
+    }
 
     let csv_text = write_csv(&table);
     let bytes = normalize_register(Register::Claims, csv_text.as_bytes())

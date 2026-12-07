@@ -1,5 +1,8 @@
 //! `fieldbook verify`: record that the owner (or lead) verified a claim, at a terminal.
 //!
+//! This file holds the single-claim form; a selection of several claims, or of a page's
+//! claims, is [`crate::verify_many`].
+//!
 //! **Responsibility.** Advances the verification of one claim in `claims.csv` to
 //! `primary_source_supported`, stamping the specified date and verifying role.
 //!
@@ -43,6 +46,26 @@ const CLAIMS_PATH: &str = "corpus/registers/claims.csv";
 /// Run `fieldbook verify`: interactive terminal verification of a claim.
 #[must_use]
 pub fn run(args: &VerifyArgs, world: &dyn World) -> Outcome {
+    if let ([claim], true, true) = (
+        args.claims.as_slice(),
+        args.pages.is_empty(),
+        args.except.is_empty(),
+    ) {
+        return run_one(&One { claim, on: args.on }, world);
+    }
+    crate::verify_many::run(args, world)
+}
+
+/// One claim and its date: the request of the single-claim form.
+struct One<'a> {
+    /// The claim to verify (`CL-AAA-nnnn`).
+    claim: &'a str,
+    /// The calendar date the original was read at the locator.
+    on: CivilDate,
+}
+
+/// The single-claim form: one claim, its full evidence shown, one confirmation.
+fn run_one(args: &One<'_>, world: &dyn World) -> Outcome {
     // A. Refuse non-terminal standard input before touching state or journal.
     if !world.stdin_is_terminal() {
         return Outcome {
@@ -70,8 +93,8 @@ pub fn run(args: &VerifyArgs, world: &dyn World) -> Outcome {
     }
 
     // C. The claim reference, operation key and request hash.
-    let Ok(id) = Id::parse(&args.claim) else {
-        return findings_err(Refusal::UnknownClaim(args.claim.clone()));
+    let Ok(id) = Id::parse(args.claim) else {
+        return findings_err(Refusal::UnknownClaim(args.claim.to_owned()));
     };
     let claim_ref = RecordRef::new(StoreId::Corpus, id.clone());
     let key = match operation_key(&claim_ref) {
@@ -86,7 +109,7 @@ pub fn run(args: &VerifyArgs, world: &dyn World) -> Outcome {
     };
 
     // E. Plan verification under the loaded model.
-    let plan = match fieldbook_core::verify::plan(&model, &args.claim, args.on, role) {
+    let plan = match fieldbook_core::verify::plan(&model, args.claim, args.on, role) {
         Ok(p) => p,
         Err(refusal) => return findings_err(refusal),
     };
@@ -173,7 +196,7 @@ fn make_writes(path: &str, bytes: &[u8], claim_ref: &RecordRef) -> WriteSet {
 fn inspect_pending(
     world: &dyn World,
     journal: &mut Journal<'_>,
-    args: &VerifyArgs,
+    args: &One<'_>,
     role: Role,
     id: &Id,
     claim_ref: &RecordRef,
@@ -186,10 +209,9 @@ fn inspect_pending(
         &check::Options::new(false),
     );
 
-    let shown =
-        fieldbook_core::verify::shown(&model, &args.claim, args.on).map_err(findings_err)?;
+    let shown = fieldbook_core::verify::shown(&model, args.claim, args.on).map_err(findings_err)?;
     let evidence =
-        fieldbook_core::verify::evidence_sha256(&model, &args.claim).map_err(findings_err)?;
+        fieldbook_core::verify::evidence_sha256(&model, args.claim).map_err(findings_err)?;
     let request = request_hash(
         claim_ref,
         role,
@@ -227,7 +249,7 @@ fn inspect_pending(
                     });
                 if is_after_state {
                     let bytes =
-                        fieldbook_core::verify::after_bytes(&model, &args.claim, args.on, role)
+                        fieldbook_core::verify::after_bytes(&model, args.claim, args.on, role)
                             .map_err(findings_err)?;
                     let writes = make_writes(CLAIMS_PATH, &bytes, claim_ref);
                     let recovery = journal
@@ -261,7 +283,7 @@ fn inspect_pending(
 fn commit_verification(
     world: &dyn World,
     journal: &mut Journal<'_>,
-    args: &VerifyArgs,
+    args: &One<'_>,
     role: Role,
     claim_ref: &RecordRef,
     key: &OperationKey,
@@ -285,7 +307,7 @@ fn commit_verification(
     }
 
     let Ok(fresh_plan) =
-        fieldbook_core::verify::plan(&fresh_model, &args.claim, args.on, fresh_role)
+        fieldbook_core::verify::plan(&fresh_model, args.claim, args.on, fresh_role)
     else {
         return Err(Outcome {
             stdout: String::new(),
@@ -381,7 +403,7 @@ fn success_outcome(id: &Id, on: CivilDate, role: Role) -> Outcome {
 }
 
 /// Format an error finding for standard error with exit code 1.
-fn findings_err(err: impl std::fmt::Display) -> Outcome {
+pub(crate) fn findings_err(err: impl std::fmt::Display) -> Outcome {
     Outcome {
         stdout: String::new(),
         stderr: format!("{err}\n"),
@@ -390,7 +412,7 @@ fn findings_err(err: impl std::fmt::Display) -> Outcome {
 }
 
 /// Format a usage error for standard error with exit code 2.
-fn usage_err(err: impl std::fmt::Display) -> Outcome {
+pub(crate) fn usage_err(err: impl std::fmt::Display) -> Outcome {
     Outcome {
         stdout: String::new(),
         stderr: format!("{err}\n"),
@@ -399,7 +421,7 @@ fn usage_err(err: impl std::fmt::Display) -> Outcome {
 }
 
 /// Map a [`JournalError`] to its exit code and message.
-fn journal_err(err: &JournalError) -> Outcome {
+pub(crate) fn journal_err(err: &JournalError) -> Outcome {
     Outcome {
         stdout: String::new(),
         stderr: format!("{err}\n"),
@@ -412,7 +434,7 @@ fn journal_err(err: &JournalError) -> Outcome {
     clippy::needless_pass_by_value,
     reason = "Result::map_err passes the owned WorldError"
 )]
-fn io_err(err: WorldError) -> Outcome {
+pub(crate) fn io_err(err: WorldError) -> Outcome {
     Outcome {
         stdout: String::new(),
         stderr: format!("{err}\n"),

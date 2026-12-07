@@ -32,6 +32,7 @@ pub mod since;
 pub mod status;
 pub mod verbs;
 pub mod verify;
+pub mod verify_many;
 
 pub use backup::render_backup_list_json;
 pub use cli::Cli;
