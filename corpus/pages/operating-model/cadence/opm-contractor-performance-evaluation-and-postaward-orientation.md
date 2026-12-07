@@ -32,7 +32,7 @@ Production oversight sits between the two touchpoints: see [Production surveilla
 
 Synthetic example. The numbers are made up.
 
-An evaluation is published for comment on a Monday. The contractor has up to 14 calendar days to respond, so it files a rebutting statement in the first week. If the evaluation is already available to source selection officials, the response is shown with it, because the evaluation including contractor-submitted information is available to them no later than 14 days after notification.
+An evaluation is published for comment on a Monday. The contractor has up to 14 calendar days from notification of availability to respond [@CL-OPM-0046], so it files a rebutting statement in the first week. If the evaluation is already available to source selection officials, the response is shown with it, because the evaluation including contractor-submitted information is available to them not later than 14 days after the contractor is notified of availability [@CL-OPM-0048].
 
 ## Never confuse
 
@@ -48,4 +48,5 @@ Not established.
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Cited the two 14-day regulatory deadlines in the worked example.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article on past performance evaluations and the postaward conference, assembled from existing claims and linking the detailed cadence pages.
