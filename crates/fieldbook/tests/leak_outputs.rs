@@ -487,9 +487,9 @@ fn build_about_counts_use_the_permitted_view(edition: &Path) {
     let about = std::fs::read_to_string(edition.join("about.html"))
         .unwrap_or_else(|e| panic!("about.html: {e}"));
     for shown in [
-        "<dt>Pages</dt><dd class=\"mono\">9</dd>",
-        "<dt>Claims</dt><dd class=\"mono\">5</dd>",
-        "<dt>Originals</dt><dd class=\"mono\">2</dd>",
+        "<dt>Pages</dt><dd>9</dd>",
+        "<dt>Claims</dt><dd>5</dd>",
+        "<dt>Originals</dt><dd>2</dd>",
         "This edition holds public only.",
     ] {
         assert!(about.contains(shown), "about.html must show `{shown}`");

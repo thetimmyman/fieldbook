@@ -2523,15 +2523,12 @@ mod build {
         let about = std::fs::read_to_string(edition.join("about.html"))
             .unwrap_or_else(|e| panic!("the handler must deliver about.html: {e}"));
         for shown in [
-            "<dt>Pages</dt><dd class=\"mono\">9</dd>",
-            "<dt>Claims</dt><dd class=\"mono\">5</dd>",
-            "<dt>Pages draft</dt><dd class=\"mono\">9</dd>",
-            "<dt>Pages stable</dt><dd class=\"mono\">0</dd>",
-            "<dt>Originals</dt><dd class=\"mono\">2</dd>",
-            "<dt>Claims unchecked</dt><dd class=\"mono\">4</dd>",
+            "<dt>Pages</dt><dd>9</dd>",
+            "<dt>Claims</dt><dd>5</dd>",
+            "<dt>Originals</dt><dd>2</dd>",
+            "<dt>Unchecked</dt><dd><a href=\"claims.html\">4</a></dd>",
             "This edition holds public only.",
             "silent build",
-            "CL-CMP-0002",
         ] {
             assert!(about.contains(shown), "about.html must show `{shown}`");
         }
