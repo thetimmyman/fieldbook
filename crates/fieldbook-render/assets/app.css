@@ -1271,6 +1271,10 @@ a:hover {
   min-width: 0;
 }
 
+.desk-shell {
+  grid-column: 1 / -1;
+}
+
 .topbar {
   position: sticky;
   top: 0;
