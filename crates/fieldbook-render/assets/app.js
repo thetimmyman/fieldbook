@@ -108,10 +108,8 @@ function initFrame() {
       if (ev.key === 'Escape' && nav.checked && !document.querySelector('dialog[open]')) {
         ev.preventDefault();
         nav.checked = false;
-        const menu = document.querySelector('.wk-menu');
-        if (menu) {
-          menu.focus();
-        }
+        // The checkbox takes focus; its :focus-visible rule outlines the menu label.
+        nav.focus();
       }
     });
   }

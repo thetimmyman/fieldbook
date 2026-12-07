@@ -801,6 +801,22 @@ mod frame {
         assert_eq!(without.wiki.ask_href, "index.html#ask");
     }
 
+    /// Escape closes the drawer and puts focus on the checkbox: the `.wk-menu` label has no
+    /// `tabindex`, so focusing it does nothing and the focused link would be left hidden.
+    #[test]
+    fn escape_returns_focus_to_the_navigation_checkbox() {
+        let handler = APP_JS
+            .find("ev.key === 'Escape' && nav.checked")
+            .expect("the drawer Escape handler");
+        let body = &APP_JS[handler..APP_JS.len().min(handler + 400)];
+        assert!(body.contains("nav.checked = false;"));
+        assert!(body.contains("nav.focus();"), "focus goes to the checkbox");
+        assert!(
+            !body.contains(".wk-menu"),
+            "the menu label cannot take focus"
+        );
+    }
+
     #[test]
     fn the_drawer_is_a_checkbox_a_label_and_a_scrim_with_no_script() {
         let (_model, view) = build_public_view();
