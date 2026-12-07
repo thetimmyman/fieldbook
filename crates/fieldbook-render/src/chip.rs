@@ -1,21 +1,24 @@
 //! `CommandChip`: the one quoting function behind every command the site shows (`build-about`).
 //!
 //! **Rules.** A chip is one row of `strings::chips`, exactly as written, with `fieldbook` first.
-//! Only an id, a lowercase area code or a page type may fill a placeholder; a text placeholder
+//! Only an id (a page id included), a lowercase area code or a page type may fill a placeholder; a text placeholder
 //! stays for the owner to type, so text from a page, a register or an answer never enters a command.
 
 use std::fmt;
 
 use askama::Template;
-use fieldbook_core::ids::{AreaCode, ClaimId, SourceId, VersionId};
+use fieldbook_core::ids::{AreaCode, ClaimId, PageId, SourceId, VersionId};
 use fieldbook_core::schema::PageType;
 use fieldbook_core::strings::{self, ReleaseFrom};
 
 /// The chip key (the verb map's intent) of the command that records a claim's check.
 pub const KEY_VERIFY: &str = "Record that the owner verified a claim";
 
-/// Whether the `verify` command exists. A test in `crates/fieldbook/tests/chips.rs` fails while this
-/// value disagrees with the command line.
+/// The chip key of the command that records the check of a page's unchecked claims.
+pub const KEY_VERIFY_PAGE: &str = "Record that the owner verified a page's unchecked claims";
+
+/// Whether the `verify` command exists. A test in
+/// `crates/fieldbook/tests/chips.rs` fails while it disagrees with the command line.
 pub const VERIFY_LANDED: bool = true;
 
 const ICON_COPY: &str = r#"<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>"#;
@@ -74,6 +77,7 @@ fn is_proposal_id(value: &str) -> bool {
 fn accepts(placeholder: &str, value: &str) -> Option<bool> {
     Some(match placeholder {
         "claim-id" => ClaimId::parse(value).is_ok(),
+        "page-id" => PageId::parse(value).is_ok(),
         "source-id" => SourceId::parse(value).is_ok(),
         "version-id" => VersionId::parse(value).is_ok(),
         "proposal-id" => is_proposal_id(value),

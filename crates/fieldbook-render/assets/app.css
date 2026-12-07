@@ -4131,6 +4131,112 @@ dialog.dlg .note:empty {
   margin: var(--space-1) 0;
 }
 
+
+/* Claim review pages (HANDOFF revision 28): ReviewPassage, ReviewClaim, ReviewBar. */
+.rv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.rv-passage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border-top: var(--border-w) solid var(--color-border);
+}
+
+.rv-passage:first-child {
+  border-top: 0;
+}
+
+.rv-src h2,
+.rv-claims h2 {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  margin-bottom: var(--space-2);
+}
+
+.rv-src blockquote {
+  margin: 0;
+  padding: var(--space-3);
+  border-left: var(--border-w-strong) solid var(--color-border-strong);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-read);
+  max-width: var(--measure);
+}
+
+.rv-src blockquote p + p {
+  margin-top: var(--space-2);
+}
+
+.rv-src mark {
+  background: var(--color-mark);
+  color: var(--color-fg);
+  padding: 0 var(--space-0-5);
+  border-radius: var(--radius-xs);
+}
+
+.rv-claim {
+  padding: var(--space-3) 0;
+  border-top: var(--border-w) solid var(--color-border);
+}
+
+.rv-claim:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.rv-claim p,
+.rv-claim .excerpt {
+  max-width: var(--measure);
+  margin: var(--space-1-5) 0;
+}
+
+.rv-claim .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  align-items: center;
+}
+
+.rv-id {
+  font-size: var(--text-xs);
+}
+
+.rv-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-raised);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raise);
+}
+
+.rv-bar .cmd {
+  display: flex;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 1023px) {
+  .rv-passage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .rv-bar {
+    position: static;
+  }
+}
+
 @media print {
   @page { size: Letter; margin: 0; }
   .wk-art {
@@ -4453,6 +4559,11 @@ dialog.dlg .note:empty {
 
   .appmap-panels .panel {
     break-inside: avoid;
+  }
+
+  .rv-bar {
+    position: static;
+    box-shadow: none;
   }
 }
 

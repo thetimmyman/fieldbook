@@ -278,7 +278,7 @@ The edition as a usable reference for the owner without company data: search tha
 - changes-empty-by-check: the empty Changes to review line follows the check state of the claims in scope
 - workspace-unbuilt-fold: unbuilt workspace sections fold into one closed "Not built yet" disclosure on the area and view pages
 - design-claim-review: design revision 28: the Review index and the review page, with each source passage beside its claims, a Quote found fact apart from verification, and the one `fieldbook verify` command the page prints (owner review)
-- verify-many: `fieldbook verify` takes several claim ids, `--page PAGE-ID` more than once and `--except CLAIM-ID...`, lists the claims and asks once, and records each claim as its own journal event; an AD-17 amendment (owner review)
+- verify-many: `fieldbook verify` takes several claim ids, `--page PAGE-ID` more than once and `--except CLAIM-ID...`, lists the claims and asks once, and records them in one audited write that names each claim; an AD-17 amendment (owner review)
 - verify-contradicted: `fieldbook verify <claim-id> --contradicted --on YYYY-MM-DD` asks for the conflicting text and records the claim as contradicted with its conflict row (owner review)
 - quote-found-fact: the build states for each claim whether its quote was found at the cited place, with the shared quote matcher, as a fact the pages can show and no status reads
 - claim-review-pages: `review.html` and `r/<page-id>.html` as revision 28 specifies them, the Library sidebar entry and the reader page's link (owner review if the page script needs an AD-15 budget change)
@@ -292,6 +292,8 @@ The edition as a usable reference for the owner without company data: search tha
 - search-query-param: `search.html?q=` read like `#q=`, and the glossary page listing its terms, inside the `search.js` budget or with an owner-gated AD-15 change (owner review if the budget changes)
 - wiki-about-status: the About page with the plain record-status counts and the Edition row
 - wiki-quiet-chrome: the unavailable part and its users deleted, the Day chip moved to the plan page, and a site lint that fails on the removed banner, warning and placeholder strings
+- source-text-for-review: the extractor records the section labels of the stored HTML sources and the library commits its extracted text, so a review page shows each passage and the build checks each quote
+- claim-review-script: the review page script of revision 28: the three-way calls, the exception and id-list commands, the viewer's date and the selection of pages on the index (owner review: the AD-15 budget)
 
 ## P4
 

@@ -355,6 +355,7 @@ One Rust tokenizer defines how text is split and folded. BM25F ranking with inte
 | `p/<page-id>.html` | Page in the frozen part order, Sources built from citations; its page context pack in `<details><pre>` (Could) | Day 1 |
 | `s/<version-id>.html` | Source version: metadata, hash, the original at its locator, section anchors, citing claims, extraction status | Day 1 |
 | `claims.html`, `claims/<AREA>-<part>.html` | The claims index, one entry per area part with its id range and count; and one register page per area part of 500 claim numbers, with an anchor per row | Day 1 |
+| `review.html`, `r/<page-id>.html` | Claim review: the pages that cite a claim in review order with their checked counts; and one page per such page, each cited source passage beside the claims drawn from it, with the command that records the page | Day 30 |
 | `sources.html`, `questions.html`, `conflicts.html`, `glossary.html` | Registers, from one generic template, with an anchor per row | Day 1 |
 | `ids.html`, `ids/<slug>.html`, `ids/claims-<AREA>-<part>.html` | The id index: the seven id groups with their counts. One page per group but claims (`<slug>` is `pages`, `sources`, `versions`, `questions`, `conflicts` or `terms`), each holding every id of the group with its link; the claims group in one page per area part of 500 claim numbers, by the claims register's part rule, so no id-list page is over 3 MB | Day 1 |
 | `search.html` | Results for `#q=` | Day 1 |
@@ -476,7 +477,7 @@ default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; c
 | Day 1 | `add <file\|dir> [--source S-0042] [--metadata-only] [--recursive] [--confirm-public] [--json]`: byte-exact copy, hash, version row; idempotent. `--confirm-public` is the person's typed statement that the file is public; without it the file is `unlabelled` and `add` stops with FB0410. A folder prints one line per file in name order: `added`, `present` (the same bytes are already a version) or `refused <code>`, then a count line; it exits 1 if any file is refused |
 | Day 1 | `audit verify [--expect-head HEX] [--expect-seq N] [--repair] [--json]`; `audit show [--last N] [--kind K] [--id ID] [--head] [--json]`. `--repair` is the only mode of `audit` that writes: it moves a broken journal to `journal.broken-<seq>` (the sequence number of the first bad line), starts a new chain whose first events are `journal.open` and `journal.recover` (the reason, and the old file's last good sequence number and hash), reports FB0804 as a warning and exits 1. Backups continue meanwhile |
 | Day 1 | `backup [--target ID \| --to DIR] [--dry-run]`; `backup verify [--target ID \| --in DIR] [--snapshot N] [--raw PATH]`; `backup list [--target ID \| --in DIR] [--json]`; `restore --snapshot N (--to DIR \| --drill) [--target ID \| --from DIR]`, never in place |
-| Day 1 | `check [--strict] [--today YYYY-MM-DD] [--json] [paths]`; `fmt [--check]`; `build [--out DIR] [--since EDITION]`; `search <query>`; `status [--page]`; `verify <claim-id> --on YYYY-MM-DD` (owner, interactive) |
+| Day 1 | `check [--strict] [--today YYYY-MM-DD] [--json] [paths]`; `fmt [--check]`; `build [--out DIR] [--since EDITION]`; `search <query>`; `status [--page]`; `verify [<claim-id>...] [--page PAGE-ID]... [--except CLAIM-ID...] --on YYYY-MM-DD` (owner, interactive; one claim shows its full evidence, and several claims or a page's unchecked claims are listed and confirmed once, then recorded in one audited write that names each claim) |
 | Day 30 | `context "<question>" [--scope area:<code>\|page:<id>] [--budget N] [--include tier-d,superseded,contradicted] [--json]` |
 | Day 30 | `cite-check <file\|-> [--json]`; `new note --ai-drafted --area <a> --from <file\|-> [--subarea <s>] [--question "<text>"]`; `build --watch` (500 ms polling) |
 | Day 30 | `add <file\|dir> --propose` writes proposals and no Corpus file; `queue list [--all] [--json]`; `queue show <id> [--json]`; `queue review`; `queue accept <id>` and `queue reject <id> --reason <word>` (owner or lead, at a terminal); `queue ingest <id> --from FILE`; `queue flag [<asked-id>]`; `queue pin <asked-id>` |
@@ -946,6 +947,7 @@ fieldbook-edition-NNN.zip            -> %LOCALAPPDATA%\Fieldbook\edition\
     claims/<AREA>-<part>.html
     ids/<slug>.html  ids/claims-<AREA>-<part>.html
     a/<area>.html  p/<page-id>.html  s/<version-id>.html
+    review.html  r/<page-id>.html (Day 30)
     assets/  app.css app.js search.js search-index.js strings.js
              (assist.js and assist-data.js from Day 30)
     data/registers.xlsx  data/*.csv  read-only copies (BOM, CRLF)

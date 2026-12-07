@@ -94,7 +94,9 @@ Record that the owner (or lead) verified a claim, at a terminal
 
 | Argument / flag | Value | Default | Help |
 |---|---|---|---|
-| `<CLAIM-ID>` | `CLAIM-ID` | - | The claim to verify (`CL-AAA-nnnn`) |
+| `<CLAIM-ID>` | `CLAIM-ID` | - | The claims to verify (`CL-AAA-nnnn`), one or several |
+| `--page` | `PAGE-ID` | - | A page whose unchecked claims are verified; repeat it for several pages |
+| `--except` | `CLAIM-ID` | - | Claims of the named pages to leave unchecked |
 | `--on` | `YYYY-MM-DD` | - | The calendar date (YYYY-MM-DD) the original was read at the locator |
 
 ### `fieldbook backup`

@@ -149,7 +149,7 @@ pub const KEY_TABLE: [KeyRow; 13] = [
 ];
 
 /// The verb map (`chips`), in document order.
-pub const CHIPS: [ChipRow; 35] = [
+pub const CHIPS: [ChipRow; 36] = [
     ChipRow {
         intent: "Start a page",
         chip: "fieldbook new page --confirm-public <area>-<slug> --type <type> --subarea <subarea>",
@@ -218,6 +218,11 @@ pub const CHIPS: [ChipRow; 35] = [
     ChipRow {
         intent: "Record that the owner verified a claim",
         chip: "fieldbook verify <claim-id> --on YYYY-MM-DD",
+        from: ReleaseFrom::Day1,
+    },
+    ChipRow {
+        intent: "Record that the owner verified a page's unchecked claims",
+        chip: "fieldbook verify --page <page-id> --on YYYY-MM-DD",
         from: ReleaseFrom::Day1,
     },
     ChipRow {
@@ -583,7 +588,7 @@ pub const fn binary() -> &'static str {
 
 /// The verb map (`chips`), in document order.
 #[must_use]
-pub const fn chips() -> &'static [ChipRow; 35] {
+pub const fn chips() -> &'static [ChipRow; 36] {
     &CHIPS
 }
 
@@ -991,7 +996,7 @@ mod tests {
         );
         assert_eq!(origin_labels(), &["Quoted", "Computed", "Judgment"]);
         assert_eq!(binary(), "fieldbook");
-        assert_eq!(chips().len(), 35);
+        assert_eq!(chips().len(), 36);
         assert_eq!(cite_statuses().len(), 9);
         assert_eq!(verified_text(), "Citation resolves at this locator");
         assert_eq!(non_canonical(), "non-canonical");

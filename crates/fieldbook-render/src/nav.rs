@@ -242,6 +242,15 @@ pub fn resolve_route(path: &str, page_area: Option<&str>) -> Option<(SectionId, 
             .to_ascii_lowercase();
         return Some((SectionId::Areas, format!("area-{area}")));
     }
+    // The review pages; like a claims part page, `app.js` keeps no map row for them.
+    if clean == crate::review::OUTPUT_PATH
+        || clean
+            .strip_prefix("r/")
+            .and_then(|s| s.strip_suffix(".html"))
+            .is_some_and(|stem| !stem.is_empty() && !stem.contains('/'))
+    {
+        return Some((SectionId::Library, "review".to_owned()));
+    }
     if let Some(ver) = clean
         .strip_prefix("s/")
         .and_then(|s| s.strip_suffix(".html"))
@@ -425,6 +434,8 @@ pub struct WikiNav {
     pub ask_href: String,
     /// The About page, when built.
     pub about_href: Option<String>,
+    /// The claim review index, when built, with the number of pages that have claims to check.
+    pub review: Option<(String, usize)>,
     /// The areas whose pages are built, in Corpus order.
     pub areas: Vec<AreaNav>,
 }
@@ -476,6 +487,12 @@ fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {
     let about_href = planned
         .contains(crate::about::OUTPUT_PATH)
         .then(|| crate::about::OUTPUT_PATH.to_owned());
+    let review = planned.contains(crate::review::OUTPUT_PATH).then(|| {
+        (
+            crate::review::OUTPUT_PATH.to_owned(),
+            crate::review::open_page_count(view),
+        )
+    });
     let mut areas = Vec::new();
     if let Some(corpus) = view.corpus() {
         for area in &corpus.area {
@@ -535,6 +552,7 @@ fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {
     WikiNav {
         ask_href,
         about_href,
+        review,
         areas,
     }
 }
@@ -823,6 +841,19 @@ pub fn build(view: &LabelledView, planned: &PlannedPaths) -> Navigation {
                 planned,
             ),
             count: None,
+        },
+        NavEntry {
+            id: "review".to_owned(),
+            code: None,
+            label: "Review".to_owned(),
+            sub_group: None,
+            target: NavTarget::from_candidate(
+                Some(crate::review::OUTPUT_PATH),
+                "Claim review",
+                "Day 30",
+                planned,
+            ),
+            count: Some(crate::review::open_page_count(view)),
         },
         NavEntry {
             id: "claims".to_owned(),

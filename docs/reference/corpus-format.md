@@ -195,6 +195,7 @@ locator  = "p. " , digits
 | See what needs work | `fieldbook status` | Day 1 |
 | Write the desk pages | `fieldbook status --page` | Day 1 |
 | Record that the owner verified a claim | `fieldbook verify <claim-id> --on YYYY-MM-DD` | Day 1 |
+| Record that the owner verified a page's unchecked claims | `fieldbook verify --page <page-id> --on YYYY-MM-DD` | Day 1 |
 | Add every file in a folder | `fieldbook add <folder>` | Day 1 |
 | Verify the audit journal | `fieldbook audit verify` | Day 1 |
 | Show recent activity | `fieldbook audit show` | Day 1 |
@@ -1571,6 +1572,7 @@ One HTML file per page. A `#` is used only for anchors and for `search.html#q=`.
 | `p/<page-id>.html` | Page in the frozen part order, with Sources built from the citations. A reader's page carries no raw context pack; Copy context pack is a page action | Day 1 |
 | `s/<version-id>.html` | Source version: row, hash, the original at its locator, section anchors, citing claims, extraction status | Day 1 |
 | `claims.html`, `claims/<AREA>-<part>.html` | The claims index, one entry per area part with its id range and count; and one register page per area part of 500 claim numbers, with an anchor per row | Day 1 |
+| `review.html`, `r/<page-id>.html` | Claim review: the pages that cite a claim in review order with their checked counts; and one page per such page, each cited source passage beside the claims drawn from it, with the command that records the page | Day 30 |
 | `sources.html`, `questions.html`, `conflicts.html`, `glossary.html` | Registers, from one generic template, with an anchor per row | Day 1 |
 | `ids.html`, `ids/<slug>.html`, `ids/claims-<AREA>-<part>.html` | The id index: the seven id groups with their counts. One page per group but claims (`<slug>` is `pages`, `sources`, `versions`, `questions`, `conflicts` or `terms`), each holding every id of the group with its link; the claims group in one page per area part of 500 claim numbers, by the claims register's part rule, so no id-list page is over 3 MB | Day 1 |
 | `search.html` | Results for `#q=` | Day 1 |

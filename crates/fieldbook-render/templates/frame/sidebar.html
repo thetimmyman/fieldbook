@@ -19,6 +19,11 @@
     </li>
     {% endfor %}
   </ul>
+  {% if let Some((href, open)) = review %}
+  <ul>
+    <li><a href="{{ root_prefix }}{{ href }}"{% if review_current %} aria-current="page"{% endif %}>Review <em>{{ open }}</em></a></li>
+  </ul>
+  {% endif %}
   {% if let Some(href) = about_href %}
   <ul>
     <li><a href="{{ root_prefix }}{{ href }}"{% if about_current %} aria-current="page"{% endif %}>About this book</a></li>

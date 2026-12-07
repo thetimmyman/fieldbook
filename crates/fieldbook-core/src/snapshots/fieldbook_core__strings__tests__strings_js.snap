@@ -55,6 +55,7 @@ window.FB_STRINGS = {
     {"intent": "See what needs work", "chip": "fieldbook status", "from": "Day 1"},
     {"intent": "Write the desk pages", "chip": "fieldbook status --page", "from": "Day 1"},
     {"intent": "Record that the owner verified a claim", "chip": "fieldbook verify <claim-id> --on YYYY-MM-DD", "from": "Day 1"},
+    {"intent": "Record that the owner verified a page's unchecked claims", "chip": "fieldbook verify --page <page-id> --on YYYY-MM-DD", "from": "Day 1"},
     {"intent": "Add every file in a folder", "chip": "fieldbook add <folder>", "from": "Day 1"},
     {"intent": "Verify the audit journal", "chip": "fieldbook audit verify", "from": "Day 1"},
     {"intent": "Show recent activity", "chip": "fieldbook audit show", "from": "Day 1"},

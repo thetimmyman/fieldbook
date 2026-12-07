@@ -597,6 +597,22 @@ fn build_glance(
             href: None,
         });
     }
+    // A cited claim nobody has checked yet: the glance links the page's review page.
+    if crate::review::cited_claims(view, page)
+        .iter()
+        .any(|c| crate::review::is_open(c))
+        && let Some(href) = crate::links::href_if_planned(
+            from_path,
+            &crate::review::page_path(page.id.as_str()),
+            planned,
+        )
+    {
+        rows.push(GlanceRow {
+            label: "Review",
+            text: "Review these claims".to_owned(),
+            href: Some(href),
+        });
+    }
     rows
 }
 

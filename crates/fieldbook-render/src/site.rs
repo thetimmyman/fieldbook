@@ -16,7 +16,7 @@ use crate::cite::OriginalAvailability;
 use crate::meta::{BuildInfo, BuildProfile, MetadataError, RenderContext};
 use crate::{
     about, area, changes, csv_copy, day_one, decision, edition, home, ids, map, nav, register,
-    search_index, search_page, source, templates_xlsx, xlsx,
+    review, search_index, search_page, source, templates_xlsx, xlsx,
 };
 
 const APP_CSS_TEXT: &str = include_str!("../assets/app.css");
@@ -223,6 +223,8 @@ pub fn planned_paths(view: &LabelledView) -> PlannedPaths {
     for vid in source::page_versions(view) {
         paths.push(source::page_path(vid.as_str()));
     }
+    paths.push(review::OUTPUT_PATH.to_owned());
+    paths.extend(review::page_paths(view));
     PlannedPaths::from_owned(paths)
 }
 
@@ -293,6 +295,26 @@ pub fn render_with_previous(
         {
             site.insert(&source::page_path(vid.as_str()), html.into_bytes());
         }
+    }
+    let reviewed = review::Review::build(view);
+    site.insert(
+        review::OUTPUT_PATH,
+        review::render_index(&reviewed, view, ctx, &navigation, &planned).into_bytes(),
+    );
+    for (i, entry) in reviewed.entries.iter().enumerate() {
+        let html = review::render_page(
+            &reviewed,
+            i,
+            view,
+            ctx,
+            &navigation,
+            &planned,
+            &availability,
+        );
+        site.insert(
+            &review::page_path(entry.page.id.as_str()),
+            html.into_bytes(),
+        );
     }
     let search = search_index::build(view);
     let search_html = search_page::render_page(&search, ctx, &navigation, &planned);

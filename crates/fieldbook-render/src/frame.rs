@@ -207,6 +207,8 @@ struct BaseTemplate<'a> {
     ask_href: &'a str,
     about_href: Option<&'a str>,
     about_current: bool,
+    review: Option<(&'a str, usize)>,
+    review_current: bool,
     areas: Vec<AreaView<'a>>,
     store_foot: Option<String>,
     store_banner: Option<StoreBannerView>,
@@ -276,6 +278,13 @@ pub fn render_page(input: &FrameInput<'_>) -> String {
         ask_href: &input.nav.wiki.ask_href,
         about_href: input.nav.wiki.about_href.as_deref(),
         about_current: route == about::OUTPUT_PATH,
+        review: input
+            .nav
+            .wiki
+            .review
+            .as_ref()
+            .map(|(h, n)| (h.as_str(), *n)),
+        review_current: route == crate::review::OUTPUT_PATH || route.starts_with("r/"),
         areas,
         store_foot: store_pres.foot,
         store_banner: store_pres.banner,
