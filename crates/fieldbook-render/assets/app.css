@@ -310,6 +310,15 @@ a:hover {
   color: var(--color-fg);
 }
 
+/* The sidebar's column runs the full height of the page: the aside sticks, this fills behind it. */
+.wk::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1;
+  background-color: var(--color-bg);
+  border-right: var(--border-w) solid var(--color-border);
+}
+
 .wk-nav-toggle {
   position: absolute;
   opacity: 0;
@@ -323,6 +332,7 @@ a:hover {
 /* Sidebar */
 .wk-side {
   grid-column: 1;
+  grid-row: 1;
   position: sticky;
   top: 0;
   align-self: start;
@@ -381,7 +391,7 @@ a:hover {
   color: inherit;
 }
 
-.wk-brand {
+.wk-side a.wk-brand {
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -1181,6 +1191,10 @@ a:hover {
 @media (max-width: 860px) {
   .wk {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wk::before {
+    display: none;
   }
 
   .wk-col {
@@ -4325,6 +4339,7 @@ dialog.dlg .note:empty {
   }
 
   /* Navigation, search, dialogs and every button act on a screen only. */
+  .wk::before,
   .wk-side,
   .wk-top,
   .wk-scrim,
