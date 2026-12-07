@@ -15,7 +15,7 @@ Every page is drawn in the wiki frame: a sidebar of the areas with counts that o
 
 ## Scope
 
-- Files: `crates/fieldbook-render/templates/base.html`, `crates/fieldbook-render/templates/frame/sidebar.html`, `crates/fieldbook-render/templates/frame/topbar.html`, `crates/fieldbook-render/templates/frame/crumbs.html`, `crates/fieldbook-render/src/nav.rs`, `crates/fieldbook-render/src/frame.rs`, `crates/fieldbook-render/tests/frame.rs`, `crates/fieldbook-render/tests/palette.rs`, `crates/fieldbook-render/tests/about.rs`, `crates/fieldbook-render/tests/home.rs`, `crates/fieldbook-render/tests/site.rs`, `crates/fieldbook-render/tests/views.rs`, `crates/fieldbook-render/tests/snapshots/`, `CHANGELOG.md`.
+- Files: `crates/fieldbook-render/templates/base.html`, `crates/fieldbook-render/templates/frame/sidebar.html`, `crates/fieldbook-render/templates/frame/topbar.html`, `crates/fieldbook-render/templates/frame/crumbs.html`, `crates/fieldbook-render/src/nav.rs`, `crates/fieldbook-render/src/frame.rs`, `crates/fieldbook-render/tests/frame.rs`, `crates/fieldbook-render/tests/palette.rs`, `crates/fieldbook-render/tests/about.rs`, `crates/fieldbook-render/tests/home.rs`, `crates/fieldbook-render/tests/site.rs`, `crates/fieldbook-render/tests/views.rs`, `crates/fieldbook/tests/build.rs`, `crates/fieldbook/tests/leak_outputs.rs`, `crates/fieldbook-render/tests/snapshots/`, `CHANGELOG.md`.
 - Registration lines: the tests above that asserted the removed tabs, build-date link, build status banner or `data-section` markup are rewritten or removed, and the snapshots are regenerated.
 - Docs to update: `CHANGELOG.md` (`- Changed: every page uses the wiki frame, a sidebar of the areas and a top bar of search, Ask and theme.`).
 
