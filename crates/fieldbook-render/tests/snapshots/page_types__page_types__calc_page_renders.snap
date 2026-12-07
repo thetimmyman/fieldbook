@@ -34,7 +34,7 @@ expression: html
   
   
   <details class="fold nav-more">
-    <summary><b>Not built yet</b> <span class="fold-d">28</span></summary>
+    <summary><b>Not built yet</b> <span class="fold-d">29</span></summary>
     <div class="fold-b">
       
       <div class="nav-sub" role="presentation">Today</div>
@@ -99,6 +99,8 @@ expression: html
       <p class="nav-line">The library is not available until Day 1.</p>
       
       <p class="nav-line">The day-one binder is not available until Day 1.</p>
+      
+      <p class="nav-line">Claim review is not available until Day 30.</p>
       
       <p class="nav-line">The claims register is not available until Day 1.</p>
       
@@ -210,6 +212,7 @@ expression: html
   <span>Readiness <b>SYNTHETIC-NOW</b></span>
   <span class="sep" aria-hidden="true">·</span>
   <span class="mono">est-calc-01</span>
+  
 </div>
       <div class="page-actions">
         <button type="button" class="btn sm" id="fb:copyLinkBtn" data-copy-link="est-calc-01">Copy link</button>
