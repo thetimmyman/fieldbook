@@ -179,6 +179,8 @@ pub struct GlossaryEntryView {
     pub definition: String,
     /// What the term is not to be confused with.
     pub boundary: String,
+    /// The definition's status in plain words (`pending company calibration`).
+    pub status: String,
     /// Plain area name and link.
     pub area: Option<(String, Option<String>)>,
     /// Pages that use the term: title and link.
@@ -1245,6 +1247,7 @@ fn build_glossary_view(view: &LabelledView, planned: &PlannedPaths) -> GlossaryV
             aliases: (!r.aliases.is_empty()).then(|| r.aliases.join("; ")),
             definition: r.definition.clone(),
             boundary: r.boundary_rule.clone(),
+            status: r.definition_status.as_str().replace('_', " "),
             area: area_title(view, &r.owner_area).map(|n| {
                 (
                     n.to_owned(),

@@ -129,6 +129,7 @@
       {% if let Some(a) = &e.aliases %}<p class="gl-also muted">Also called: {{ a }}</p>{% endif %}
       <p class="gl-def">{{ e.definition }}</p>
       {% if !e.boundary.is_empty() %}<p class="gl-not"><b>Not to be confused with:</b> {{ e.boundary }}</p>{% endif %}
+      <p class="gl-not"><b>Status:</b> {{ e.status }}</p>
       {% if let Some((label, href)) = &e.replaced_by %}<p class="gl-not"><b>Replaced by:</b> {% if let Some(h) = href %}<a href="{{ h }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</p>{% endif %}
       <p class="gl-meta muted">
         {%- if let Some((name, href)) = &e.area %}{% if let Some(h) = href %}<a href="{{ h }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% endif -%}
