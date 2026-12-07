@@ -431,10 +431,7 @@ pub fn render_main(view: &LabelledView, planned: &PlannedPaths, unreleased: bool
     HomeTemplate {
         title: PRODUCT_TITLE,
         description: DESCRIPTION,
-        search_placeholder: format!(
-            "Search {} pages, rules and terms",
-            grouped(view.pages().len())
-        ),
+        search_placeholder: format!("Search {} pages and terms", grouped(view.pages().len())),
         ask_action: action,
         starters: starter_rows(view, action),
         briefs: brief_rows(view, planned),
