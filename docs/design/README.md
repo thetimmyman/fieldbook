@@ -4,12 +4,16 @@ The interface design for Fieldbook: the handoff spec, a clickable mockup of the 
 
 | File | What it is |
 |---|---|
-| `HANDOFF.md` | The spec: routes, layout, tokens, components, states, AI integration, search, edge cases, evidence and acceptance checklist (revision 28) |
+| `HANDOFF.md` | The spec: routes, layout, tokens, components, states, AI integration, search, edge cases, evidence and acceptance checklist (revision 29) |
 | `mockup/index.html` | A single self-contained HTML file. No network requests, synthetic data only |
 | `MAP.md` | Each mockup route and component, its AD-12 output path, its section in `HANDOFF.md` and the card that builds it, by slug |
 | `MANIFEST.txt` | SHA-256 of every file in this folder |
 
-## Current revision 28
+## Current revision 29
+
+The wiki structure. The built site reads like a normal, trustworthy knowledge book: a persistent sidebar of the 13 areas with page counts that expands to the current area's subareas, a top bar of search, Ask and theme (the six section tabs are gone), a home that opens on search and the Ask box with the area cards, area pages written as wiki categories with the overview articles first, and articles with a lead, an At a glance box, contents, numbered citations, References, Related pages and What links here. Search reads `?q=` as well as `#q=`. The trust presentation changes: no unreleased banner, no repeated "not yet checked" line, no overdue banner and no "not available" placeholder; trust is carried by the citations, the quoted passages, the sources and the as-of date, each record's status stays in its Reference and on the About page, and the design invents no certification label. NFR-U-07 and the frozen strings are reworded (HANDOFF section 0); the ADR 0001 row, the hosted-edition notice of ADR 0007 and two reference bullets are the owner's (section 15). The build cards are `wiki-css`, `wiki-frame`, `wiki-page-type-names`, `wiki-article`, `wiki-home`, `wiki-area`, `search-query-param`, `wiki-about-status` and `wiki-quiet-chrome`, in section 13 and PLAN.md. The mockup carries the revision on `#wiki`, `#wiki/area`, `#wiki/page`, `#wiki/ask` and `#wiki/about` as a self-contained set of specimens; routes it does not cover keep the earlier frame.
+
+## Revision 28 (historical)
 
 Claim review. The Library gains a Review index (`review.html`) and a review page for each page that cites a claim (`r/<page-id>.html`): each source passage sits beside the claims drawn from it, every claim shows whether the build found its quote at the cited place, the reader makes one call per claim, and the page prints the one `fieldbook verify` command that records the review. The page writes nothing; the terminal lists the claims and asks once. "Quote found" is the build's fact and never counts as a person's check. One new layout family with one study of three candidates (`HANDOFF.md` section 13); the mockup carries it on `#review`. The build cards are `verify-many`, `verify-contradicted`, `quote-found-fact` and `claim-review-pages`.
 

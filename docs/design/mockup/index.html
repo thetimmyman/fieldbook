@@ -1094,6 +1094,120 @@ svg .now{stroke:var(--color-accent);stroke-width:2;stroke-dasharray:4 3;vector-e
 .rv-pick{inline-size:var(--space-4);block-size:var(--space-4);accent-color:var(--color-accent)}
 @media (max-width:1023px){.rv-passage{grid-template-columns:minmax(0,1fr);gap:var(--space-3)} .rv-bar{position:static} .rv-claim .seg{display:flex;flex-wrap:wrap;height:auto}}
 @media print{.rv-bar{position:static;box-shadow:none} .rv-claim .seg,.rv-pick{display:none}}
+/* Revision 29: the wiki structure. A self-contained specimen family on #wiki, #wiki/area, #wiki/page, #wiki/ask and #wiki/about. Every class is wk-prefixed; tokens only. */
+.wk{display:none}
+body.wk-on .app{display:none}
+body.wk-on .wk{display:grid;position:fixed;inset:0;z-index:var(--z-raised);grid-template-columns:var(--sidebar-w) minmax(0,1fr);grid-template-rows:var(--topbar-h) minmax(0,1fr);background:var(--color-surface);color:var(--color-fg)}
+.wk-nav-toggle{position:absolute;opacity:0;pointer-events:none}
+.wk-scrim{display:none}
+.wk-side{grid-row:1/3;grid-column:1;overflow-y:auto;padding:var(--space-4) var(--space-3);background:var(--color-bg);border-right:var(--border-w) solid var(--color-border)}
+.wk-side ul{list-style:none;margin:0;padding:0}
+.wk-side a{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:5px var(--space-2);border-radius:var(--radius-md);color:var(--color-fg);font-size:var(--text-dense)}
+.wk-side a:hover{background:var(--color-surface-2);text-decoration:none}
+.wk-side a[aria-current="page"]{background:var(--color-accent-soft);color:var(--color-accent);font-weight:var(--weight-semibold)}
+.wk-side em{font-style:normal;font-size:var(--text-xs);color:var(--color-muted);font-variant-numeric:tabular-nums}
+.wk-brand{display:flex;align-items:center;gap:var(--space-2-5);padding:var(--space-1) var(--space-2) var(--space-4)}
+.wk-brand i{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--radius-md);background:var(--color-accent);color:var(--color-accent-fg);font-style:normal;font-weight:var(--weight-bold)}
+.wk-brand b{display:block;line-height:1.2}
+.wk-brand small{display:block;font-size:var(--text-xs);color:var(--color-muted)}
+.wk-side-h{padding:var(--space-3) var(--space-2) var(--space-1);font-size:var(--text-xs);font-weight:var(--weight-semibold);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--color-muted)}
+.wk-subs{margin:2px 0 var(--space-2) var(--space-3);padding-left:var(--space-2);border-left:var(--border-w) solid var(--color-border-strong)}
+.wk-subs a{font-size:var(--text-sm);color:var(--color-muted);padding:3px var(--space-2)}
+.wk-top{grid-column:2;grid-row:1;display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-6);background:var(--color-surface);border-bottom:var(--border-w) solid var(--color-border)}
+.wk-menu{display:none;cursor:pointer;padding:var(--space-1-5);border-radius:var(--radius-md);color:var(--color-muted)}
+.wk-find{position:relative;flex:1;max-width:560px;display:flex;align-items:center}
+.wk-find svg{position:absolute;left:var(--space-3);color:var(--color-muted)}
+.wk-find input,.wk-big input{width:100%;border:var(--border-w) solid var(--color-border-strong);background:var(--color-bg);color:var(--color-fg)}
+.wk-find input{height:var(--control-h);padding:0 var(--space-3) 0 36px;border-radius:var(--radius-md);font-size:var(--text-dense)}
+.wk-btn{display:inline-flex;align-items:center;gap:var(--space-1-5);height:var(--control-h);padding:0 var(--space-3);border:var(--border-w) solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-fg);font-size:var(--text-dense);font-weight:var(--weight-medium);cursor:pointer}
+.wk-btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-fg)}
+.wk-btn:hover{text-decoration:none}
+.wk-main{grid-column:2;grid-row:2;overflow-y:auto;min-width:0}
+.wk-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wk-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-1) 0;font-size:var(--text-sm);color:var(--color-muted)}
+.wk-crumbs li+li::before{content:"\203A";margin:0 var(--space-2);color:var(--color-border-strong)}
+.wk-crumbs [aria-current]{color:var(--color-fg)}
+.wk-home{max-width:1040px;margin:0 auto;padding:var(--space-10) var(--space-8) var(--space-12)}
+.wk-hero h1{font:var(--weight-semibold) 40px/var(--leading-tight) var(--font-display);letter-spacing:-.02em}
+.wk-tagline{margin:var(--space-2) 0 var(--space-6);font-size:var(--text-lg);color:var(--color-muted);max-width:60ch}
+.wk-big{display:flex;align-items:center;gap:var(--space-2);height:52px;padding:0 var(--space-2) 0 var(--space-4);border:var(--border-w-strong) solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-surface)}
+.wk-big input{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:var(--text-lg)}
+.wk-ask{margin-top:var(--space-4);padding:var(--space-4);border:var(--border-w) solid var(--color-border);border-top:var(--border-w-strong) solid var(--color-accent);border-radius:var(--radius-lg);background:var(--color-bg)}
+.wk-ask label{display:block;margin-bottom:var(--space-2);font-weight:var(--weight-semibold)}
+.wk-ask-row{display:flex;gap:var(--space-2);align-items:stretch}
+.wk-ask-row textarea{flex:1;min-width:0;padding:var(--space-2-5) var(--space-3);border:var(--border-w) solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface);resize:vertical}
+.wk-starters{list-style:none;margin:var(--space-3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.wk-starter{display:block;padding:4px var(--space-3);border:var(--border-w) solid var(--color-border-strong);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-fg);font-size:var(--text-sm)}
+.wk-home h2{font:var(--weight-semibold) var(--text-xl)/var(--leading-tight) var(--font-display);margin:var(--space-8) 0 var(--space-3)}
+.wk-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--space-3)}
+.wk-tile{display:flex;flex-direction:column;gap:var(--space-1);height:100%;padding:var(--space-3) var(--space-4);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--color-fg)}
+.wk-tile:hover{border-color:var(--color-accent);text-decoration:none}
+.wk-tile b{font-size:var(--text-read);color:var(--color-accent)}
+.wk-tile span,.wk-tile em{font-size:var(--text-sm);color:var(--color-muted);line-height:var(--leading-snug);font-style:normal}
+.wk-tile em{margin-top:auto;padding-top:var(--space-1-5);font-size:var(--text-xs)}
+.wk-pad{padding:var(--space-6) var(--space-8) var(--space-12)}
+.wk-area{max-width:880px}
+.wk-h1{font:var(--weight-semibold) var(--text-3xl)/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-tight);margin:var(--space-3) 0 0}
+.wk-lead{margin:var(--space-2) 0 var(--space-5);font-size:var(--text-lg);line-height:var(--leading-snug);max-width:66ch}
+.wk-jump{margin:var(--space-4) 0 var(--space-6);padding:var(--space-3) var(--space-4);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.wk-jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);font-size:var(--text-sm)}
+.wk-cat{margin-top:var(--space-8)}
+.wk-cat h2{font:var(--weight-semibold) var(--text-xl)/var(--leading-tight) var(--font-display);padding-bottom:var(--space-2);border-bottom:var(--border-w) solid var(--color-border-strong)}
+.wk-list{list-style:none;margin:0;padding:0}
+.wk-list li{padding:var(--space-2-5) 0;border-top:var(--border-w) solid var(--color-border)}
+.wk-list li:first-child{border-top:0}
+.wk-list a{font-weight:var(--weight-medium)}
+.wk-list li>span:not(.wk-tag){display:block;font-size:var(--text-sm);color:var(--color-muted);margin-top:2px;max-width:78ch}
+.wk-tag{display:inline-block;margin-left:var(--space-2);padding:0 var(--space-2);border:var(--border-w) solid var(--color-border-strong);border-radius:var(--radius-pill);font-size:var(--text-2xs);color:var(--color-muted)}
+.wk-more>summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-accent);padding:var(--space-1) 0}
+.wk-titles{list-style:none;margin:0;padding:var(--space-2) 0 0;columns:2 320px;column-gap:var(--space-8);font-size:var(--text-sm)}
+.wk-titles li{break-inside:avoid;padding:3px 0}
+.wk-art{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:var(--space-10);max-width:1180px}
+.wk-text{min-width:0;max-width:780px}
+.wk-prose{font-size:var(--text-read);line-height:var(--leading-read);max-width:var(--measure)}
+.wk-prose h2,.wk-refs h2{font:var(--weight-semibold) var(--text-xl)/var(--leading-tight) var(--font-display);margin:var(--space-8) 0 var(--space-3);padding-bottom:var(--space-1-5);border-bottom:var(--border-w) solid var(--color-border)}
+.wk-prose p{margin:0 0 var(--space-4)}
+.wk-cite{line-height:0;font-size:0;vertical-align:baseline}
+.wk-cite a{display:inline-block;min-width:18px;padding:1px 4px;border-radius:var(--radius-sm);background:var(--color-accent-soft);color:var(--color-accent);font-size:11px;line-height:14px;font-weight:var(--weight-semibold);text-align:center;vertical-align:5px}
+.wk-rail{position:sticky;top:var(--space-1);align-self:start;display:flex;flex-direction:column;gap:var(--space-4)}
+.wk-glance{border:var(--border-w) solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg);overflow:hidden}
+.wk-glance h2{margin:0;padding:var(--space-2) var(--space-3);font-size:var(--text-sm);background:var(--color-accent-soft);color:var(--color-accent);border-bottom:var(--border-w) solid var(--color-border-strong)}
+.wk-glance dl{margin:0;padding:var(--space-2) var(--space-3);display:grid;grid-template-columns:70px 1fr;gap:var(--space-2);font-size:var(--text-sm)}
+.wk-glance dt{color:var(--color-muted)}.wk-glance dd{margin:0;min-width:0}
+.wk-toc h2{margin:0 0 var(--space-2);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--color-muted)}
+.wk-toc ol{list-style:none;margin:0;padding:0;border-left:var(--border-w) solid var(--color-border);font-size:var(--text-sm)}
+.wk-toc a{display:block;padding:3px var(--space-3);color:var(--color-muted)}
+.wk-inline{display:none;margin:0 0 var(--space-4);max-width:420px}
+.wk-refs ol{list-style:none;counter-reset:wkref;margin:var(--space-3) 0 0;padding:0}
+.wk-refs li{counter-increment:wkref;position:relative;padding:var(--space-3) 0 var(--space-3) 36px;border-top:var(--border-w) solid var(--color-border);font-size:var(--text-dense)}
+.wk-refs li::before{content:counter(wkref);position:absolute;left:0;top:var(--space-3);min-width:24px;padding:1px 5px;border-radius:var(--radius-sm);background:var(--color-accent-soft);color:var(--color-accent);font-size:11px;font-weight:var(--weight-semibold);text-align:center}
+.wk-refs li:target{background:var(--color-mark)}
+.wk-refs p{margin:0}
+.wk-refs blockquote{margin:var(--space-2) 0;padding:2px 0 2px var(--space-3);border-left:var(--bar-w) solid var(--color-border-strong);color:var(--color-muted);font-size:var(--text-sm)}
+.wk-refs small{display:block;margin-top:2px;font-size:var(--text-xs);color:var(--color-muted)}
+.wk-refs code{font-size:var(--text-2xs)}
+.wk-meta{margin:var(--space-2) 0 var(--space-4);font-size:var(--text-sm);color:var(--color-muted)}
+.wk-aq{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--space-8);align-items:start}
+.wk-quotes{padding:var(--space-3) var(--space-4);border:var(--border-w) solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-bg)}
+.wk-quotes h2{font-size:var(--text-md);margin:0}
+.wk-dl{display:grid;grid-template-columns:150px 1fr;gap:var(--space-1) var(--space-4);margin:var(--space-3) 0;font-size:var(--text-dense)}
+.wk-dl dt{color:var(--color-muted)}.wk-dl dd{margin:0}
+@media (max-width:1180px){.wk-art,.wk-aq{grid-template-columns:minmax(0,1fr);gap:0}.wk-rail{display:none}.wk-inline{display:block}}
+@media (max-width:860px){
+ body.wk-on .wk{grid-template-columns:minmax(0,1fr)}
+ .wk-top{grid-column:1;padding:0 var(--space-3);gap:var(--space-2)}.wk-main{grid-column:1}
+ .wk-menu{display:inline-flex}
+ .wk-side{position:fixed;z-index:var(--z-sidebar);top:0;left:0;bottom:0;width:var(--sidebar-w);transform:translateX(-100%);visibility:hidden;transition:transform var(--dur-med) var(--ease-out),visibility var(--dur-med)}
+ .wk-nav-toggle:checked~.wk-side{transform:none;visibility:visible;box-shadow:var(--shadow-pop)}
+ .wk-nav-toggle:checked~.wk-scrim{display:block;position:fixed;inset:0;z-index:var(--z-scrim);background:var(--color-scrim)}
+ .wk-nav-toggle:focus-visible~.wk-top .wk-menu{outline:var(--focus-w) solid var(--color-focus)}
+ .wk-home{padding:var(--space-6) var(--space-4) var(--space-10)}.wk-hero h1{font-size:32px}
+ .wk-pad{padding:var(--space-4) var(--space-4) var(--space-10)}
+ .wk-ask-row{flex-direction:column}.wk-big .wk-btn{display:none}
+ .wk-btn span{display:none}.wk-dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.wk-side{transition:none}}
+@media print{body.wk-on .wk{position:static;display:block}.wk-side,.wk-top,.wk-rail,.wk-scrim,.wk-ask{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1148,7 +1262,7 @@ svg .now{stroke:var(--color-accent);stroke-width:2;stroke-dasharray:4 3;vector-e
         <a href="#map" data-nav="map"><svg class="i"><use href="#i-map"/></svg>App map</a>
       </nav>
       <div class="nav-label nav-label-sub">Prototype</div>
-      <nav class="nav" aria-label="Prototype"><a href="#queue" data-nav="queue">Proposal queue</a><a href="#desk/import">Desk snapshots</a><a href="#frame/company-marked">Company frame</a><a href="#states" data-nav="states"><svg class="i"><use href="#i-alert"/></svg>States gallery</a></nav>
+      <nav class="nav" aria-label="Prototype"><a href="#queue" data-nav="queue">Proposal queue</a><a href="#desk/import">Desk snapshots</a><a href="#frame/company-marked">Company frame</a><a href="#wiki">Wiki structure (revision 29)</a><a href="#states" data-nav="states"><svg class="i"><use href="#i-alert"/></svg>States gallery</a></nav>
     </div>
     <div class="nav-group" data-sec="assistant" id="navAsst" hidden></div>
     <div class="nav-group" data-sec="work" hidden><div class="nav-label">Work</div>
@@ -1249,6 +1363,7 @@ svg .now{stroke:var(--color-accent);stroke-width:2;stroke-dasharray:4 3;vector-e
   </div>
 </div>
 
+<div class="wk" id="wk" aria-label="Wiki structure specimens"></div>
 <div class="pop" id="pop" role="tooltip"></div>
 <div class="sel-bar" id="selBar" role="toolbar" aria-label="Selected text" hidden><button data-sel="ask"><svg class="i"><use href="#i-spark"/></svg>Ask about this</button><button data-sel="cite"><svg class="i"><use href="#i-copy"/></svg>Copy with citation</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3053,8 +3168,63 @@ V.review=()=>{const all=REVIEW_PAGES.flatMap(rvClaims),open=all.filter(c=>c.ver=
  ${REVIEW_PAGES.map(p=>{const c=rvClaims(p),o=rvOpen(p).length;return `<tr><td>${o?`<input type="checkbox" class="rv-pick" data-rv-pick="${p.id}" aria-label="Select ${esc(p.title)}"${rvState.pages[p.id]?' checked':''}>`:icon('check')}</td><td data-wide style="min-width:260px"><a href="#review/${p.id}">${esc(p.title)}</a></td><td>${p.type}</td><td>${p.area}</td><td class="num">${p.passages.length}</td><td class="num">${c.length-o} of ${c.length}</td><td class="num">${c.filter(x=>x.found==='found').length} of ${c.length}</td></tr>`}).join('')}
  </tbody></table></div><div class="rv-bar" id="rvIndexBar" role="region" aria-label="Record the selected pages"><b>${n?n+(n===1?' page':' pages')+' selected.':'Record whole pages.'}</b> <span class="meta">Selecting a page records every unchecked claim on it as supported. The terminal lists them and asks once.</span>${rvIndexCmd()}</div></div></section></div>`};
 function showSec(sec){$$('.sidebar [data-sec]').forEach(g=>g.hidden=g.dataset.sec!==sec);$$('#secSwitch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.secpick===sec));if(sec==='assistant')setHtml($('#navAsst'),asstNav())}
+/* Revision 29: the wiki structure specimens (#wiki, #wiki/area, #wiki/page, #wiki/ask, #wiki/about). Synthetic content; the page counts are illustrative. */
+const WK_AREAS=[['foundation','Foundation',8,'Evidence, vocabulary, questions and the method for onboarding'],['market','Markets',162,'Market, programs, industrial base and public data feeds'],['estimating','Estimating',193,'Estimating, pricing, proposals and the estimating system'],['supply-chain','Supply chain',204,'Supply-chain information and sourcing evidence'],['indirect-rates','Indirect rates',39,'Indirect rates and manufacturing cost structure'],['program-finance','Program finance',57,'Baseline, estimate at completion and earned value'],['fpa','FP&A',42,'Planning, forecasting, backlog to revenue and reporting'],['contract-finance','Contract finance',225,'Funding, billing, payment and cash on contracts'],['compliance','Compliance',599,'Government-contract compliance and accounting controls'],['close-revrec','Close and revenue',90,'Close, revenue recognition, inventory, work in process and group reporting'],['mna','M&A',79,'Mergers, acquisitions and corporate development'],['operating-model','Operating model',14,'Finance operating model and decision governance'],['industrialization','Industrialization',32,'Capital investment, capacity and production ramp']];
+const WK_SUBS=[['Pricing',31],['WBS and analogy',22],['Estimating system',18],['Escalation',9]];
+const WK_ICON={search:'<svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>',menu:'<svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>',theme:'<svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6"/></svg>'};
+function wikiShell(sub,main){
+ const cur=a=>a?' aria-current="page"':'';
+ const areas=WK_AREAS.map(a=>{const here=sub==='area'&&a[0]==='estimating'||sub==='page'&&a[0]==='estimating';return `<li><a href="#wiki/area"${cur(here&&sub==='area')}><span>${esc(a[1])}</span><em>${a[2]}</em></a>${here?`<ul class="wk-subs">${WK_SUBS.map(s=>`<li><a href="#wiki/area"><span>${s[0]}</span><em>${s[1]}</em></a></li>`).join('')}</ul>`:''}</li>`}).join('');
+ return `<input type="checkbox" id="wk-nav" class="wk-nav-toggle" aria-label="Show the navigation">
+<aside class="wk-side" aria-label="Navigation"><a class="wk-brand" href="#wiki"><i aria-hidden="true">F</i><span><b>Fieldbook</b><small>Finance knowledge book</small></span></a>
+<ul><li><a href="#wiki"${cur(sub==='home')}><span>Home</span></a></li><li><a href="#wiki/ask"${cur(sub==='ask')}><span>Ask the library</span></a></li></ul>
+<div class="wk-side-h">Subject areas</div><ul>${areas}</ul>
+<div class="wk-side-h">More</div><ul><li><a href="#wiki/about"${cur(sub==='about')}><span>About this book</span></a></li></ul></aside>
+<header class="wk-top"><label class="wk-menu" for="wk-nav" aria-label="Open navigation">${WK_ICON.menu}</label>
+<form class="wk-find" role="search" action="search.html" method="get" id="wkFind">${WK_ICON.search}<input type="search" name="q" placeholder="Search the library" aria-label="Search the library"></form>
+<a class="wk-btn primary" href="#wiki/ask">Ask</a><button class="wk-btn" type="button" id="wkTheme" aria-label="Switch between light and dark theme">${WK_ICON.theme}</button></header>
+<label class="wk-scrim" for="wk-nav"></label><div class="wk-main" role="main" id="wk-main" tabindex="-1">${main}</div>`}
+const WK_CRUMB=l=>`<nav class="wk-crumbs" aria-label="Breadcrumb"><ol>${l.map((x,i)=>i===l.length-1?`<li aria-current="page">${esc(x[1])}</li>`:`<li><a href="${x[0]}">${esc(x[1])}</a></li>`).join('')}</ol></nav>`;
+const WK_STARTS=['How does a provisional billing rate get set?','What counts as an allowable cost?','When does a rate adjustment apply to open contracts?'];
+function wikiHome(){return `<div class="wk-home"><section class="wk-hero"><h1>Fieldbook</h1><p class="wk-tagline">A reference library for government-contract finance, written from public sources and cited line by line.</p>
+<form class="wk-big" role="search" action="search.html" method="get">${WK_ICON.search}<input type="search" name="q" placeholder="Search 1,744 pages, rules and terms" aria-label="Search the library"><button class="wk-btn primary" type="submit">Search</button></form>
+<div class="wk-ask"><label for="wkq">Ask the library</label><div class="wk-ask-row"><textarea id="wkq" rows="2" placeholder="Ask a question in plain words"></textarea><a class="wk-btn primary" href="#wiki/ask">Ask</a></div>
+<ul class="wk-starters">${WK_STARTS.map(s=>`<li><a class="wk-starter" href="#wiki/ask">${esc(s)}</a></li>`).join('')}</ul></div></section>
+<h2>Subject areas</h2><ul class="wk-areas">${WK_AREAS.map(a=>`<li><a class="wk-tile" href="#wiki/area"><b>${esc(a[1])}</b><span>${esc(a[3])}</span><em>${a[2]} pages</em></a></li>`).join('')}</ul></div>`}
+function wikiArea(){const ov=[['Provisional billing rates','How a contractor bills before final rates are set, and what a later adjustment does.'],['Pricing basis','The difference between cost-based and price-based estimates, and when each is used.']];
+ const det=[['Rate build-up worksheet','Checklist','Steps to assemble a rate from pools and bases.'],['Analogy adjustment rules','Rule summary','When a past program may stand in for a new one.'],['Escalation index selection','Procedure','Choosing an index and a base month.'],['Learning-curve table','Reference','Unit-cost multipliers by lot size.']];
+ return `<div class="wk-pad"><div class="wk-area">${WK_CRUMB([['#wiki','Home'],[null,'Estimating']])}<h1 class="wk-h1">Estimating</h1>
+<p class="wk-lead">193 pages in four subareas, from pricing basics to escalation. Start with the overview articles, then open the detailed pages.</p>
+<nav class="wk-jump" aria-label="In this area"><ul>${WK_SUBS.map(s=>`<li><a href="#wk-${s[0].split(' ')[0].toLowerCase()}">${s[0]}</a> <span class="wk-meta">${s[1]}</span></li>`).join('')}</ul></nav>
+<section class="wk-cat" id="wk-overview"><h2>Overview articles</h2><ul class="wk-list">${ov.map(o=>`<li><a href="#wiki/page">${esc(o[0])}</a><span class="wk-tag">Overview</span><span>${esc(o[1])}</span></li>`).join('')}</ul></section>
+${WK_SUBS.slice(0,2).map(s=>`<section class="wk-cat" id="wk-${s[0].split(' ')[0].toLowerCase()}"><h2>${s[0]} <span class="wk-meta">${s[1]} pages</span></h2><ul class="wk-list">${det.slice(0,3).map(d=>`<li><a href="#wiki/page">${esc(d[0])}</a><span class="wk-tag">${d[1]}</span><span>${esc(d[2])}</span></li>`).join('')}</ul>
+<details class="wk-more"><summary>Show the other ${s[1]-3} pages</summary><ul class="wk-titles">${det.map(d=>`<li><a href="#wiki/page">${esc(d[0])}</a></li>`).join('')}</ul></details></section>`).join('')}</div></div>`}
+function wikiPage(){return `<div class="wk-pad"><div class="wk-art"><article class="wk-text">${WK_CRUMB([['#wiki','Home'],['#wiki/area','Estimating'],['#wiki/area','Pricing'],[null,'Provisional billing rates']])}<h1 class="wk-h1">Provisional billing rates</h1>
+<p class="wk-lead">A provisional billing rate lets a contractor bill indirect costs before the final rate for the year is known. It is later trued up to the final rate.</p>
+<aside class="wk-glance wk-inline" aria-label="At a glance"><h2>At a glance</h2><dl><dt>Area</dt><dd>Estimating</dd><dt>Type</dt><dd>Overview</dd><dt>As of</dt><dd>2026-11-02</dd><dt>Sources</dt><dd>2</dd><dt>Claims</dt><dd>3 cited</dd></dl></aside>
+<div class="wk-prose"><section><h2 id="wk-rule">The rule</h2><p>A contractor may bill at a provisional rate until final rates are agreed<sup class="wk-cite"><a href="#wk-ref-1" aria-label="Reference 1">1</a></sup>. When final rates differ, the difference is settled on the next billing<sup class="wk-cite"><a href="#wk-ref-2" aria-label="Reference 2">2</a></sup>.</p></section>
+<section><h2 id="wk-how">How it works</h2><p>The rate is set from the planned pools and bases for the year. It is reviewed during the year and revised when the plan changes<sup class="wk-cite"><a href="#wk-ref-2" aria-label="Reference 2">2</a></sup>.</p></section></div>
+<section class="wk-refs" id="wk-references"><h2>References</h2><ol>
+<li id="wk-ref-1"><p>Provisional rates may be used for billing until final rates are established.</p><blockquote>Billing rates may be established on a provisional basis.</blockquote><p><b>Example regulation, section 1.2</b>, effective 2025-01-01.</p><small>Status: Unchecked. <code>CLM-0001</code> · <code>S-0001</code></small></li>
+<li id="wk-ref-2"><p>A difference between provisional and final rates is settled on the next billing.</p><blockquote>Adjustments to final rates are made in the next voucher.</blockquote><p><b>Example guidance note, para. 4</b>, effective 2024-06-01.</p><small>Status: Supported. <code>CLM-0002</code> · <code>S-0002</code></small></li></ol></section>
+<section class="wk-cat"><h2>Related pages</h2><ul class="wk-list"><li><a href="#wiki/page">Final indirect rate settlement</a><span class="wk-tag">Rule summary</span></li><li><a href="#wiki/page">Rate build-up worksheet</a><span class="wk-tag">Checklist</span></li></ul></section>
+<section class="wk-cat"><h2>What links here</h2><ul class="wk-list"><li><a href="#wiki/page">Pricing basis</a><span class="wk-tag">Overview</span></li></ul></section>
+<details class="wk-more"><summary>Page history</summary><p class="wk-meta">2026-11-02 · Revised: sources and wording.</p></details></article>
+<div class="wk-rail"><aside class="wk-glance" aria-label="At a glance"><h2>At a glance</h2><dl><dt>Area</dt><dd>Estimating</dd><dt>Subarea</dt><dd>Pricing</dd><dt>Type</dt><dd>Overview</dd><dt>As of</dt><dd>2026-11-02</dd><dt>Sources</dt><dd>2</dd><dt>Claims</dt><dd>3 cited</dd></dl></aside>
+<nav class="wk-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#wk-rule">The rule</a></li><li><a href="#wk-how">How it works</a></li><li><a href="#wk-references">References</a></li></ol></nav></div></div></div>`}
+function wikiAsk(){return `<div class="wk-pad"><h1 class="wk-h1">Ask the library</h1><div class="wk-ask"><div class="wk-ask-row"><textarea rows="2" aria-label="Your question">How does a provisional billing rate get set?</textarea><button class="wk-btn primary" type="button">Ask</button></div></div>
+<div class="wk-aq"><div class="wk-prose"><h2>Answer</h2><p>The rate is set from the planned pools and bases for the year<sup class="wk-cite"><a href="#wk-ref-1" aria-label="Passage 1">1</a></sup> and revised during the year when the plan changes<sup class="wk-cite"><a href="#wk-ref-2" aria-label="Passage 2">2</a></sup>.</p></div>
+<aside class="wk-quotes wk-refs" aria-label="Cited passages"><h2>Cited passages</h2><ol><li id="wk-ref-1"><blockquote>Billing rates may be established on a provisional basis.</blockquote><p><b>Example regulation, section 1.2</b></p><small>Status: Unchecked. <code>S-0001</code></small></li><li id="wk-ref-2"><blockquote>Adjustments to final rates are made in the next voucher.</blockquote><p><b>Example guidance note, para. 4</b></p><small>Status: Supported. <code>S-0002</code></small></li></ol></aside></div></div>`}
+function wikiAbout(){return `<div class="wk-pad"><div class="wk-area">${WK_CRUMB([['#wiki','Home'],[null,'About this book']])}<h1 class="wk-h1">About this book</h1>
+<p class="wk-lead">Fieldbook is a reference library of public sources for government-contract finance. Every statement cites a passage of a named source, and each page carries its as-of date.</p>
+<div class="wk-prose"><h2>How the records are kept</h2><p>Each cited statement is a record with a status. The registers hold the statuses and this page counts them. Pages never change a status.</p></div>
+<h2 class="wk-h1">Record status</h2><dl class="wk-dl"><dt>Supported</dt><dd>0</dd><dt>Contradicted</dt><dd>0</dd><dt>Stale</dt><dd>0</dd><dt>Unresolved</dt><dd>0</dd><dt>Unchecked</dt><dd>1,000</dd></dl><p><a href="#claims">Open the claims register</a></p>
+<h2 class="wk-h1">Edition</h2><dl class="wk-dl"><dt>Edition</dt><dd>unreleased build</dd><dt>Built</dt><dd>2026-11-02</dd></dl></div></div>`}
+function wikiRoute(h){const sub=h.split('/')[1]||'home';const fn={home:wikiHome,area:wikiArea,page:wikiPage,ask:wikiAsk,about:wikiAbout}[sub]||wikiHome;const key=fn===wikiHome?'home':sub;$('#wk').innerHTML=wikiShell(key,fn());document.title=({home:'Fieldbook',area:'Estimating',page:'Provisional billing rates',ask:'Ask the library',about:'About this book'}[key]||'Fieldbook')+' · Fieldbook';const t=$('#wkTheme');if(t)t.onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};const f=$('#wkFind');if(f)f.onsubmit=e=>{e.preventDefault()};$$('#wk form.wk-big').forEach(x=>x.onsubmit=e=>e.preventDefault())}
 function route(){
  const h=(location.hash||'#today').slice(1)||'today';
+ const wkOn=h==='wiki'||h.startsWith('wiki/');document.body.classList.toggle('wk-on',wkOn);
+ if(wkOn){wikiRoute(h);route.first=false;return}
  let html,crumb=[],nav=h,title,focusId;
  if(h==='frame/unbuilt'||h==='frameUnbuilt'){html=V.frameUnbuilt();nav='states';title='Frame · unbuilt sections'}
  else if(h==='workspace/unbuilt'||h==='workspaceUnbuilt'){html=V.workspaceUnbuilt();nav='states';title='Workspace · unbuilt sections'}

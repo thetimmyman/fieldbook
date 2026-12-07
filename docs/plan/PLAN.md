@@ -282,6 +282,16 @@ The edition as a usable reference for the owner without company data: search tha
 - verify-contradicted: `fieldbook verify <claim-id> --contradicted --on YYYY-MM-DD` asks for the conflicting text and records the claim as contradicted with its conflict row (owner review)
 - quote-found-fact: the build states for each claim whether its quote was found at the cited place, with the shared quote matcher, as a fact the pages can show and no status reads
 - claim-review-pages: `review.html` and `r/<page-id>.html` as revision 28 specifies them, the Library sidebar entry and the reader page's link (owner review if the page script needs an AD-15 budget change)
+- design-wiki-structure: design revision 29: the sidebar and top bar frame, the home, area category pages and article layout, plain page-type names, `?q=` search, and a trust presentation with no banner, repeated warning or invented certification (owner review)
+- wiki-css: the stylesheet and `app.js` for revision 29: rules for the new roots, the removed frame rules gone, `app.js` smaller
+- wiki-frame: the sidebar of 13 areas with counts, the top bar of search, Ask and theme, the no-script drawer, and no build banner, chip or Not built yet disclosure
+- wiki-page-type-names: the nine plain page-type names as an unfrozen shared string group
+- wiki-article: the article layout with At a glance, On this page, numbered citations, References with the `Status:` line, Related pages and What links here, and no overdue banner
+- wiki-home: Home as title, description, search, Ask box with starters, area cards and Start here, with the colophon line
+- wiki-area: area pages as wiki categories, overview articles first, then each subarea with the other pages folded
+- search-query-param: `search.html?q=` read like `#q=`, and the glossary page listing its terms, inside the `search.js` budget or with an owner-gated AD-15 change (owner review if the budget changes)
+- wiki-about-status: the About page with the plain record-status counts and the Edition row
+- wiki-quiet-chrome: the unavailable part and its users deleted, the Day chip moved to the plan page, and a site lint that fails on the removed banner, warning and placeholder strings
 
 ## P4
 
