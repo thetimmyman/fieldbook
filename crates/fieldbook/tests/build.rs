@@ -2085,10 +2085,7 @@ mod build {
         for shown in [
             "5 pages",
             "4 pages",
-            "1 of 2 supported",
-            "0 of 3 supported",
-            "Q-001",
-            "XC-01",
+            "Which synthetic business-system control owner",
             "href=\"a/cmp.html\"",
             "href=\"a/est.html\"",
             "p/est-rate-window-brief.html",

@@ -1,9 +1,11 @@
 //! The home page `index.html`, and the `ThreeUp` panels it shares with the area pages
 //! (`build-home-and-areas`).
 //!
-//! **Responsibility.** Hero, the three panels for the whole library, the day-one questions, the
-//! briefs, the `Unavailable` next-up row and `AreaIndex` with one `AreaTile` and `CoverageBar` per
-//! area. Every count, link and line comes from the permitted [`LabelledView`].
+//! **Responsibility.** The wiki home: title, one-line description, the search form, the Ask box
+//! (`id="ask"`) with up to three starter questions, one card per area with its page count, "Start
+//! here" (the briefs) and, on an unreleased build only, the colophon line. A part with nothing to
+//! show is not drawn. Every count, link and line comes from the permitted [`LabelledView`]. The
+//! `ThreeUp` panels stay here for the area pages until `wiki-area` removes them.
 
 use std::collections::BTreeSet;
 
@@ -16,15 +18,12 @@ use fieldbook_core::strings;
 
 use crate::frame::{FrameInput, PRODUCT_TITLE, StoreContext, render_page as render_frame_page};
 use crate::inline::first_sentence_of_purpose;
-use crate::links::{
-    claim_href, conflict_href, escape_html, href_if_planned, render_page_link, render_question_chip,
-};
+use crate::links::{claim_href, conflict_href, escape_html, href_if_planned, render_page_link};
 use crate::meta::{RenderContext, no_changes_line};
 use crate::nav::{Navigation, format_not_available};
 use crate::site::PlannedPaths;
 use crate::source::{is_held, page_path};
-use crate::svg::{CoverageCounts, coverage_bar, coverage_legend};
-use crate::xlsx;
+use crate::svg::CoverageCounts;
 
 /// Site-relative output path of the home page.
 pub const OUTPUT_PATH: &str = "index.html";
@@ -281,10 +280,9 @@ pub(crate) fn render_three_up(
     )
 }
 
-struct DayOneRow {
-    chip_html: String,
+struct Starter {
     question: String,
-    owner_role: Option<String>,
+    href: String,
 }
 
 struct BriefRow {
@@ -293,47 +291,72 @@ struct BriefRow {
 }
 
 struct AreaTile {
-    code: String,
     name: String,
     summary: String,
     href: Option<String>,
-    pages: usize,
-    bar_html: String,
-    coverage: String,
+    pages_text: String,
 }
 
 #[derive(Template)]
 #[template(path = "index.html")]
 struct HomeTemplate {
-    three_up_html: String,
-    /// The start-prompt button (`set_start_date`); the page script shows its row.
-    start_prompt: &'static str,
-    day_one: Vec<DayOneRow>,
+    title: &'static str,
+    description: &'static str,
+    search_placeholder: String,
+    ask_action: &'static str,
+    starters: Vec<Starter>,
     briefs: Vec<BriefRow>,
-    binder_href: Option<String>,
-    registers_href: Option<String>,
-    registers_line: String,
-    decision_href: Option<String>,
-    decision_line: String,
-    next_up: Vec<BriefRow>,
-    legend_html: String,
     tiles: Vec<AreaTile>,
+    colophon: Option<&'static str>,
 }
 
-fn day_one_rows(view: &LabelledView, planned: &PlannedPaths) -> Vec<DayOneRow> {
+/// The one-line description under the title.
+const DESCRIPTION: &str = "A reference library for government-contract finance, written from public sources and cited line by line.";
+
+/// The search page, where the Ask box and its starters go while no Assistant page is built.
+const SEARCH_PATH: &str = "search.html";
+
+/// How many starter questions the Ask box offers.
+const STARTERS_SHOWN: usize = 3;
+
+/// Percent-escapes `text` for a query value.
+fn query_escape(text: &str) -> String {
+    let mut out = String::new();
+    for b in text.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            out.push(char::from(b));
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+/// Where the Ask box goes: the Assistant page when it is built, otherwise the search page.
+fn ask_action(planned: &PlannedPaths) -> &'static str {
+    let assistant = strings::paths()[4];
+    if planned.contains(assistant) {
+        assistant
+    } else {
+        SEARCH_PATH
+    }
+}
+
+/// Starter questions: the first open day-one questions of the library, each a link that asks it
+/// (a search while no Assistant page is built).
+fn starter_rows(view: &LabelledView, action: &str) -> Vec<Starter> {
     view.questions()
         .iter()
         .map(|q| &q.value)
         .filter(|q| q.day_one && q.status == QuestionStatus::Open)
-        .map(|q| DayOneRow {
-            chip_html: render_question_chip(
-                OUTPUT_PATH,
-                &q.question_id,
-                Some(&q.question),
-                planned,
-            ),
+        .take(STARTERS_SHOWN)
+        .map(|q| Starter {
+            href: if action == SEARCH_PATH {
+                format!("{SEARCH_PATH}#q={}", query_escape(&q.question))
+            } else {
+                action.to_owned()
+            },
             question: q.question.clone(),
-            owner_role: q.owner_role.clone(),
         })
         .collect()
 }
@@ -360,12 +383,6 @@ fn brief_rows(view: &LabelledView, planned: &PlannedPaths) -> Vec<BriefRow> {
         .collect()
 }
 
-/// The "Next up" list is omitted while it has no rows. The order rule can be added here later
-/// without changing the template.
-const fn next_up_rows(_view: &LabelledView, _planned: &PlannedPaths) -> Vec<BriefRow> {
-    Vec::new()
-}
-
 fn area_tiles(view: &LabelledView, planned: &PlannedPaths) -> Vec<AreaTile> {
     let Some(corpus) = view.corpus() else {
         return Vec::new();
@@ -375,40 +392,51 @@ fn area_tiles(view: &LabelledView, planned: &PlannedPaths) -> Vec<AreaTile> {
         .iter()
         .map(|area| {
             let code = area.code.to_ascii_lowercase();
-            let counts = coverage_of(view, Some(&area.code));
+            let pages = view
+                .pages()
+                .iter()
+                .filter(|p| p.meta.area.as_str().eq_ignore_ascii_case(&area.code))
+                .count();
             AreaTile {
-                code: area.code.to_ascii_uppercase(),
                 name: area.name.clone(),
                 summary: area.summary.clone(),
                 href: href_if_planned(OUTPUT_PATH, &format!("a/{code}.html"), planned),
-                pages: view
-                    .pages()
-                    .iter()
-                    .filter(|p| p.meta.area.as_str().eq_ignore_ascii_case(&area.code))
-                    .count(),
-                bar_html: coverage_bar(&counts),
-                coverage: counts.summary(),
+                pages_text: match pages {
+                    0 => "No pages yet".to_owned(),
+                    1 => "1 page".to_owned(),
+                    n => format!("{} pages", grouped(n)),
+                },
             }
         })
         .collect()
 }
 
-/// Renders the inner `<main>` content of `index.html`.
+/// `n` with a comma between thousands.
+fn grouped(n: usize) -> String {
+    let digits = n.to_string();
+    let mut out = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// Renders the inner `<main>` content of `index.html`; `unreleased` adds the colophon line.
 #[must_use]
-pub fn render_main(view: &LabelledView, planned: &PlannedPaths) -> String {
+pub fn render_main(view: &LabelledView, planned: &PlannedPaths, unreleased: bool) -> String {
+    let action = ask_action(planned);
     HomeTemplate {
-        three_up_html: render_three_up(OUTPUT_PATH, view, planned, None, "h2"),
-        start_prompt: strings::set_start_date(),
-        day_one: day_one_rows(view, planned),
+        title: PRODUCT_TITLE,
+        description: DESCRIPTION,
+        search_placeholder: format!("Search {} pages and terms", grouped(view.pages().len())),
+        ask_action: action,
+        starters: starter_rows(view, action),
         briefs: brief_rows(view, planned),
-        binder_href: href_if_planned(OUTPUT_PATH, crate::day_one::OUTPUT_PATH, planned),
-        registers_href: href_if_planned(OUTPUT_PATH, xlsx::OUTPUT_PATH, planned),
-        registers_line: format_not_available(strings::paths()[0], "a later build"),
-        decision_href: href_if_planned(OUTPUT_PATH, crate::decision::OUTPUT_PATH, planned),
-        decision_line: format_not_available(crate::decision::OUTPUT_PATH, "a later build"),
-        next_up: next_up_rows(view, planned),
-        legend_html: coverage_legend(None),
         tiles: area_tiles(view, planned),
+        colophon: unreleased.then_some(strings::unreleased_build()),
     }
     .render()
     .unwrap_or_else(|e| unreachable!("index.html is infallible: {e}"))
@@ -422,8 +450,8 @@ pub fn render_page(
     nav: &Navigation,
     planned: &PlannedPaths,
 ) -> String {
-    let main_html = render_main(view, planned);
     let edition = ctx.edition_info();
+    let main_html = render_main(view, planned, crate::edition::built_date(edition).is_none());
     let store = match ctx {
         RenderContext::Public(_) => StoreContext::Public,
     };

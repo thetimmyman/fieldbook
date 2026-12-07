@@ -464,9 +464,7 @@ fn build_home_and_areas_counts_use_the_permitted_view(edition: &Path) {
     for shown in [
         "5 pages",
         "4 pages",
-        "1 of 2 supported",
-        "0 of 3 supported",
-        "Q-001",
+        "Which synthetic business-system control owner",
         "href=\"a/cmp.html\"",
         "href=\"a/est.html\"",
         "id=\"areas\"",

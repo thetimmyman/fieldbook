@@ -445,7 +445,7 @@ fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {
     let ask_href = if planned.contains(assistant_html) {
         assistant_html.to_owned()
     } else {
-        "index.html".to_owned()
+        "index.html#ask".to_owned()
     };
     let about_href = planned
         .contains(crate::about::OUTPUT_PATH)
