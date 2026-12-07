@@ -890,9 +890,9 @@ impl<'a> InlineRenderer<'a> {
                     return escape_html(&cite.key);
                 };
                 let claim_row = find_claim(self.view, &claim_id);
-                let pv_title = format!("{claim_id}");
                 let pv_body = claim_row.map(|c| c.statement.as_str()).unwrap_or("");
                 let (n, k) = self.record_marker(CitationTarget::Claim(claim_id));
+                let pv_title = format!("Source {n}");
                 format!(
                     "<a id=\"cite-ref-{n}-{k}\" class=\"cite-n\" href=\"#cite-{n}\" data-pv=\"cite:{n}\" data-pv-title=\"{}\" data-pv-body=\"{}\" aria-label=\"Source {n}\">{n}</a>",
                     escape_html(&pv_title),
@@ -905,15 +905,12 @@ impl<'a> InlineRenderer<'a> {
                 };
                 let source_row = find_source(self.view, &version_id.source(), version_id.version());
                 let locator_text = cite.locator.as_ref().map(|loc| loc.text.clone());
-                let pv_title = match &locator_text {
-                    Some(loc) => format!("{version_id} {loc}"),
-                    None => version_id.to_string(),
-                };
                 let pv_body = source_row.map(|s| s.title.as_str()).unwrap_or("");
                 let (n, k) = self.record_marker(CitationTarget::Version {
                     version_id,
-                    locator: locator_text,
+                    locator: locator_text.clone(),
                 });
+                let pv_title = locator_text.unwrap_or_else(|| format!("Source {n}"));
                 format!(
                     "<a id=\"cite-ref-{n}-{k}\" class=\"cite-n\" href=\"#cite-{n}\" data-pv=\"cite:{n}\" data-pv-title=\"{}\" data-pv-body=\"{}\" aria-label=\"Source {n}\">{n}</a>",
                     escape_html(&pv_title),

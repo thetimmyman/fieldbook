@@ -1,0 +1,53 @@
+<div class="wk-art" id="fb:reader">
+  <article class="wk-text">
+    <h1 class="wk-h1">{{ article.title }}</h1>
+    {% if !article.superseded_by_html.is_empty() %}
+    <p class="wk-note" role="note">This page is superseded. It is replaced by {{ article.superseded_by_html|safe }}.</p>
+    {% endif %}
+    {% if !article.lead_html.is_empty() %}
+    <div class="wk-lead" id="{{ article.lead_anchor }}">
+      {{ article.lead_html|safe }}
+    </div>
+    {% endif %}
+    <aside class="wk-glance wk-inline" aria-label="At a glance">
+      {% include "parts/glance.html" %}
+    </aside>
+    {% if article.has_precise %}
+    <div class="seg wk-wording" id="fb:wordingSeg" role="group" aria-label="Wording">
+      <button type="button" data-wording="both" aria-pressed="true">Both</button>
+      <button type="button" data-wording="plain" aria-pressed="false">Plain</button>
+    </div>
+    {% endif %}
+
+    <div class="wk-prose prose">
+      {% block parts %}{% endblock %}
+    </div>
+
+    <section class="wk-refs" id="{{ article.sources_anchor }}">
+      <h2>References</h2>
+      {% include "parts/sources_block.html" %}
+    </section>
+    {{ article.related_html|safe }}
+    {{ article.linked_from_html|safe }}
+    <details class="wk-more wk-history" id="{{ article.history_anchor }}">
+      <summary>Page history</summary>
+      {% include "parts/page_history.html" %}
+    </details>
+    <details class="context-pack"><summary>context pack</summary><pre>{{ article.context_pack }}</pre></details>
+  </article>
+
+  <div class="wk-rail">
+    <aside class="wk-glance" aria-label="At a glance">
+      {% include "parts/glance.html" %}
+    </aside>
+    <nav class="wk-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        {% for item in &article.toc_items %}
+        <li><a href="#{{ item.anchor }}">{{ item.heading }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </div>
+  <div class="popover" id="fb:popover" role="tooltip" hidden></div>
+</div>

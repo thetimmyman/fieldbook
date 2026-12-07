@@ -31,12 +31,9 @@ use pulldown_cmark::{Event, HeadingLevel, Options, Parser, Tag, TagEnd};
 
 use crate::inline::{InlineRenderer, find_claim, find_question};
 use crate::links::{escape_html, render_question_chip};
-use crate::page::{
-    ChangeNoteLine, ConflictBoxView, EvidenceCardView, MetaRowView, RenderedPart, TocItem,
-};
+use crate::page::{ArticleView, RenderedPart};
 use crate::plan::{PlanTimelineView, build_plan_timeline};
 use crate::site::PlannedPaths;
-use crate::sources_block::NumberedSourceRow;
 
 /// Split view of `How it works` on a `case` page (`### Public record` vs `### Inference`).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -55,30 +52,12 @@ pub struct CaseSplitView {
     pub inference_html: String,
 }
 
-/// Common page-header, rail, and part inputs shared by all typed page templates.
+/// What every page type's template needs: the article around the parts and the prose parts.
+/// `Purpose` is the article's lead, `Sources` is `References` and `Change note` is `Page history`,
+/// so none of the three is a part here.
 pub struct TypedPageCommon {
-    /// Rendered area chip HTML.
-    pub area_chip_html: String,
-    /// Page `subarea` string.
-    pub subarea: String,
-    /// Canonical `PageType` string.
-    pub page_type: String,
-    /// Curriculum `stage` (`1..=8`).
-    pub stage: u8,
-    /// Rendered page status chip HTML.
-    pub status_chip_html: String,
-    /// Handling label strings.
-    pub handling_chips: Vec<String>,
-    /// Page title.
-    pub title: String,
-    /// Metadata row below the `h1`.
-    pub meta_row: MetaRowView,
-    /// `true` when `readiness == Readiness::SyntheticNow`.
-    pub is_synthetic_now: bool,
-    /// Rendered `superseded_by` links HTML.
-    pub superseded_by_html: String,
-    /// Part 1 (`Purpose`).
-    pub purpose: RenderedPart,
+    /// The article around the parts: title, lead, `At a glance`, contents, References and lists.
+    pub article: ArticleView,
     /// Part 2 (`The rule`).
     pub the_rule: RenderedPart,
     /// Part 3 (`How it works`).
@@ -89,181 +68,93 @@ pub struct TypedPageCommon {
     pub never_confuse: RenderedPart,
     /// Part 6 (`Company calibration`).
     pub company_calibration: RenderedPart,
-    /// Part 7 (`Sources`).
-    pub sources_part: RenderedPart,
-    /// Part 8 (`Change note`).
-    pub change_note_part: RenderedPart,
-    /// Frozen empty-part text (`strings::empty_part()`).
-    pub empty_part_text: &'static str,
-    /// Numbered rows in Part 7 (`Sources`).
-    pub sources_rows: Vec<NumberedSourceRow>,
-    /// Conflict boxes in Part 5 (`Never confuse`).
-    pub conflict_boxes: Vec<ConflictBoxView>,
-    /// Structured change-note lines in Part 8 (`Change note`).
-    pub change_entries: Vec<ChangeNoteLine>,
-    /// Right-rail table of contents items.
-    pub toc_items: Vec<TocItem>,
-    /// Right-rail cited claim cards.
-    pub evidence_cards: Vec<EvidenceCardView>,
-    /// Right-rail related and linked-from HTML sections.
-    pub rail_lists_html: String,
-    /// Serialized context pack plain text for the page.
-    pub context_pack: String,
+}
+
+/// The base article of the eight-part page types without an extra block (`concept`, `procedure`,
+/// `calc`, `template`).
+#[derive(Template)]
+#[template(path = "page.html")]
+struct StandardTemplate {
+    article: ArticleView,
+    the_rule: RenderedPart,
+    how_it_works: RenderedPart,
+    worked_example: RenderedPart,
+    never_confuse: RenderedPart,
+    company_calibration: RenderedPart,
 }
 
 #[derive(Template)]
 #[template(path = "types/brief.html")]
 struct BriefTemplate {
-    area_chip_html: String,
-    subarea: String,
-    page_type: String,
-    stage: u8,
-    status_chip_html: String,
-    handling_chips: Vec<String>,
-    title: String,
-    meta_row: MetaRowView,
-    is_synthetic_now: bool,
-    superseded_by_html: String,
+    article: ArticleView,
     question: RenderedPart,
     recommendation: RenderedPart,
     evidence: RenderedPart,
     options: RenderedPart,
     unknowns: RenderedPart,
     next_action: RenderedPart,
-    sources_part: RenderedPart,
-    empty_part_text: &'static str,
-    sources_rows: Vec<NumberedSourceRow>,
-    toc_items: Vec<TocItem>,
-    evidence_cards: Vec<EvidenceCardView>,
-    rail_lists_html: String,
-    context_pack: String,
 }
 
 #[derive(Template)]
 #[template(path = "types/checklist.html")]
 struct ChecklistTemplate {
-    area_chip_html: String,
-    subarea: String,
-    page_type: String,
-    stage: u8,
-    status_chip_html: String,
-    handling_chips: Vec<String>,
-    title: String,
-    meta_row: MetaRowView,
-    is_synthetic_now: bool,
-    superseded_by_html: String,
-    purpose: RenderedPart,
+    article: ArticleView,
     the_rule: RenderedPart,
     how_it_works: RenderedPart,
     worked_example: RenderedPart,
     never_confuse: RenderedPart,
     company_calibration: RenderedPart,
-    sources_part: RenderedPart,
-    change_note_part: RenderedPart,
-    empty_part_text: &'static str,
     plan_timeline: PlanTimelineView,
-    sources_rows: Vec<NumberedSourceRow>,
-    conflict_boxes: Vec<ConflictBoxView>,
-    change_entries: Vec<ChangeNoteLine>,
-    toc_items: Vec<TocItem>,
-    evidence_cards: Vec<EvidenceCardView>,
-    rail_lists_html: String,
-    context_pack: String,
 }
 
 #[derive(Template)]
 #[template(path = "types/reference.html")]
 struct ReferenceTemplate {
-    area_chip_html: String,
-    subarea: String,
-    page_type: String,
-    stage: u8,
-    status_chip_html: String,
-    handling_chips: Vec<String>,
-    title: String,
-    meta_row: MetaRowView,
-    is_synthetic_now: bool,
-    superseded_by_html: String,
-    purpose: RenderedPart,
+    article: ArticleView,
     the_rule: RenderedPart,
     how_it_works: RenderedPart,
     worked_example: RenderedPart,
     never_confuse: RenderedPart,
     company_calibration: RenderedPart,
-    sources_part: RenderedPart,
-    change_note_part: RenderedPart,
-    empty_part_text: &'static str,
-    sources_rows: Vec<NumberedSourceRow>,
-    conflict_boxes: Vec<ConflictBoxView>,
-    change_entries: Vec<ChangeNoteLine>,
-    toc_items: Vec<TocItem>,
-    evidence_cards: Vec<EvidenceCardView>,
-    rail_lists_html: String,
-    context_pack: String,
 }
 
 #[derive(Template)]
 #[template(path = "types/case.html")]
 struct CaseTemplate {
-    area_chip_html: String,
-    subarea: String,
-    page_type: String,
-    stage: u8,
-    status_chip_html: String,
-    handling_chips: Vec<String>,
-    title: String,
-    meta_row: MetaRowView,
-    is_synthetic_now: bool,
-    superseded_by_html: String,
-    purpose: RenderedPart,
+    article: ArticleView,
     the_rule: RenderedPart,
     how_it_works: RenderedPart,
     worked_example: RenderedPart,
     never_confuse: RenderedPart,
     company_calibration: RenderedPart,
-    sources_part: RenderedPart,
-    change_note_part: RenderedPart,
-    empty_part_text: &'static str,
     case_split: CaseSplitView,
-    sources_rows: Vec<NumberedSourceRow>,
-    conflict_boxes: Vec<ConflictBoxView>,
-    change_entries: Vec<ChangeNoteLine>,
-    toc_items: Vec<TocItem>,
-    evidence_cards: Vec<EvidenceCardView>,
-    rail_lists_html: String,
-    context_pack: String,
 }
 
 #[derive(Template)]
 #[template(path = "types/clause_card.html")]
 struct ClauseCardTemplate {
-    area_chip_html: String,
-    subarea: String,
-    page_type: String,
-    stage: u8,
-    status_chip_html: String,
-    handling_chips: Vec<String>,
-    title: String,
-    meta_row: MetaRowView,
-    is_synthetic_now: bool,
-    superseded_by_html: String,
-    purpose: RenderedPart,
+    article: ArticleView,
     the_rule: RenderedPart,
     how_it_works: RenderedPart,
     worked_example: RenderedPart,
     never_confuse: RenderedPart,
     company_calibration: RenderedPart,
-    sources_part: RenderedPart,
-    change_note_part: RenderedPart,
-    empty_part_text: &'static str,
     calibration_question_chips: Vec<String>,
-    sources_rows: Vec<NumberedSourceRow>,
-    conflict_boxes: Vec<ConflictBoxView>,
-    change_entries: Vec<ChangeNoteLine>,
-    toc_items: Vec<TocItem>,
-    evidence_cards: Vec<EvidenceCardView>,
-    rail_lists_html: String,
-    context_pack: String,
+}
+
+/// Render the base article (`templates/page.html`) for a page type with no extra block.
+#[must_use]
+pub fn render_standard(common: TypedPageCommon) -> String {
+    StandardTemplate {
+        article: common.article,
+        the_rule: common.the_rule,
+        how_it_works: common.how_it_works,
+        worked_example: common.worked_example,
+        never_confuse: common.never_confuse,
+        company_calibration: common.company_calibration,
+    }
+    .render()
+    .unwrap_or_else(|e| unreachable!("page.html is infallible: {e}"))
 }
 
 /// Convert task lists inside `How it works` on a `checklist` page into numbered steps (`<ol class="steps">`).
@@ -750,33 +641,17 @@ pub fn render_brief(common: TypedPageCommon, mut brief_parts: Vec<RenderedPart>)
     let unknowns = next_part(&mut drain, bnames[4], "unknowns");
     let next_action = next_part(&mut drain, bnames[5], "next-action");
 
-    let tpl = BriefTemplate {
-        area_chip_html: common.area_chip_html,
-        subarea: common.subarea,
-        page_type: common.page_type,
-        stage: common.stage,
-        status_chip_html: common.status_chip_html,
-        handling_chips: common.handling_chips,
-        title: common.title,
-        meta_row: common.meta_row,
-        is_synthetic_now: common.is_synthetic_now,
-        superseded_by_html: common.superseded_by_html,
+    BriefTemplate {
+        article: common.article,
         question,
         recommendation,
         evidence,
         options,
         unknowns,
         next_action,
-        sources_part: common.sources_part,
-        empty_part_text: common.empty_part_text,
-        sources_rows: common.sources_rows,
-        toc_items: common.toc_items,
-        evidence_cards: common.evidence_cards,
-        rail_lists_html: common.rail_lists_html,
-        context_pack: common.context_pack,
-    };
-    tpl.render()
-        .unwrap_or_else(|e| unreachable!("types/brief.html is infallible: {e}"))
+    }
+    .render()
+    .unwrap_or_else(|e| unreachable!("types/brief.html is infallible: {e}"))
 }
 
 /// Render a typed eight-part page (`checklist`, `reference`, `case`, `clause-card`), or return
@@ -794,157 +669,88 @@ pub fn render_typed_eight_part(
     case_split: CaseSplitView,
 ) -> Result<String, Box<TypedPageCommon>> {
     let from_path = format!("p/{}.html", page.id);
+    let TypedPageCommon {
+        article,
+        the_rule,
+        mut how_it_works,
+        mut worked_example,
+        never_confuse,
+        company_calibration,
+    } = *common;
     match page.meta.r#type {
         PageType::Checklist => {
             let plan_timeline = build_plan_timeline(page);
-            let mut how_it_works = common.how_it_works;
             how_it_works.body_html = number_checklist_task_lists(&how_it_works.body_html);
-            let tpl = ChecklistTemplate {
-                area_chip_html: common.area_chip_html,
-                subarea: common.subarea,
-                page_type: common.page_type,
-                stage: common.stage,
-                status_chip_html: common.status_chip_html,
-                handling_chips: common.handling_chips,
-                title: common.title,
-                meta_row: common.meta_row,
-                is_synthetic_now: common.is_synthetic_now,
-                superseded_by_html: common.superseded_by_html,
-                purpose: common.purpose,
-                the_rule: common.the_rule,
+            Ok(ChecklistTemplate {
+                article,
+                the_rule,
                 how_it_works,
-                worked_example: common.worked_example,
-                never_confuse: common.never_confuse,
-                company_calibration: common.company_calibration,
-                sources_part: common.sources_part,
-                change_note_part: common.change_note_part,
-                empty_part_text: common.empty_part_text,
+                worked_example,
+                never_confuse,
+                company_calibration,
                 plan_timeline,
-                sources_rows: common.sources_rows,
-                conflict_boxes: common.conflict_boxes,
-                change_entries: common.change_entries,
-                toc_items: common.toc_items,
-                evidence_cards: common.evidence_cards,
-                rail_lists_html: common.rail_lists_html,
-                context_pack: common.context_pack,
-            };
-            Ok(tpl
-                .render()
-                .unwrap_or_else(|e| unreachable!("types/checklist.html is infallible: {e}")))
+            }
+            .render()
+            .unwrap_or_else(|e| unreachable!("types/checklist.html is infallible: {e}")))
         }
-        PageType::Reference => {
-            let tpl = ReferenceTemplate {
-                area_chip_html: common.area_chip_html,
-                subarea: common.subarea,
-                page_type: common.page_type,
-                stage: common.stage,
-                status_chip_html: common.status_chip_html,
-                handling_chips: common.handling_chips,
-                title: common.title,
-                meta_row: common.meta_row,
-                is_synthetic_now: common.is_synthetic_now,
-                superseded_by_html: common.superseded_by_html,
-                purpose: common.purpose,
-                the_rule: common.the_rule,
-                how_it_works: common.how_it_works,
-                worked_example: common.worked_example,
-                never_confuse: common.never_confuse,
-                company_calibration: common.company_calibration,
-                sources_part: common.sources_part,
-                change_note_part: common.change_note_part,
-                empty_part_text: common.empty_part_text,
-                sources_rows: common.sources_rows,
-                conflict_boxes: common.conflict_boxes,
-                change_entries: common.change_entries,
-                toc_items: common.toc_items,
-                evidence_cards: common.evidence_cards,
-                rail_lists_html: common.rail_lists_html,
-                context_pack: common.context_pack,
-            };
-            Ok(tpl
-                .render()
-                .unwrap_or_else(|e| unreachable!("types/reference.html is infallible: {e}")))
+        PageType::Reference => Ok(ReferenceTemplate {
+            article,
+            the_rule,
+            how_it_works,
+            worked_example,
+            never_confuse,
+            company_calibration,
         }
-        PageType::Case => {
-            let tpl = CaseTemplate {
-                area_chip_html: common.area_chip_html,
-                subarea: common.subarea,
-                page_type: common.page_type,
-                stage: common.stage,
-                status_chip_html: common.status_chip_html,
-                handling_chips: common.handling_chips,
-                title: common.title,
-                meta_row: common.meta_row,
-                is_synthetic_now: common.is_synthetic_now,
-                superseded_by_html: common.superseded_by_html,
-                purpose: common.purpose,
-                the_rule: common.the_rule,
-                how_it_works: common.how_it_works,
-                worked_example: common.worked_example,
-                never_confuse: common.never_confuse,
-                company_calibration: common.company_calibration,
-                sources_part: common.sources_part,
-                change_note_part: common.change_note_part,
-                empty_part_text: common.empty_part_text,
-                case_split,
-                sources_rows: common.sources_rows,
-                conflict_boxes: common.conflict_boxes,
-                change_entries: common.change_entries,
-                toc_items: common.toc_items,
-                evidence_cards: common.evidence_cards,
-                rail_lists_html: common.rail_lists_html,
-                context_pack: common.context_pack,
-            };
-            Ok(tpl
-                .render()
-                .unwrap_or_else(|e| unreachable!("types/case.html is infallible: {e}")))
+        .render()
+        .unwrap_or_else(|e| unreachable!("types/reference.html is infallible: {e}"))),
+        PageType::Case => Ok(CaseTemplate {
+            article,
+            the_rule,
+            how_it_works,
+            worked_example,
+            never_confuse,
+            company_calibration,
+            case_split,
         }
+        .render()
+        .unwrap_or_else(|e| unreachable!("types/case.html is infallible: {e}"))),
         PageType::ClauseCard => {
             let calibration_question_chips =
                 build_clause_calibration_questions(&from_path, page, view, planned);
-            let tpl = ClauseCardTemplate {
-                area_chip_html: common.area_chip_html,
-                subarea: common.subarea,
-                page_type: common.page_type,
-                stage: common.stage,
-                status_chip_html: common.status_chip_html,
-                handling_chips: common.handling_chips,
-                title: common.title,
-                meta_row: common.meta_row,
-                is_synthetic_now: common.is_synthetic_now,
-                superseded_by_html: common.superseded_by_html,
-                purpose: common.purpose,
-                the_rule: common.the_rule,
-                how_it_works: common.how_it_works,
-                worked_example: common.worked_example,
-                never_confuse: common.never_confuse,
-                company_calibration: common.company_calibration,
-                sources_part: common.sources_part,
-                change_note_part: common.change_note_part,
-                empty_part_text: common.empty_part_text,
+            Ok(ClauseCardTemplate {
+                article,
+                the_rule,
+                how_it_works,
+                worked_example,
+                never_confuse,
+                company_calibration,
                 calibration_question_chips,
-                sources_rows: common.sources_rows,
-                conflict_boxes: common.conflict_boxes,
-                change_entries: common.change_entries,
-                toc_items: common.toc_items,
-                evidence_cards: common.evidence_cards,
-                rail_lists_html: common.rail_lists_html,
-                context_pack: common.context_pack,
-            };
-            Ok(tpl
-                .render()
-                .unwrap_or_else(|e| unreachable!("types/clause_card.html is infallible: {e}")))
+            }
+            .render()
+            .unwrap_or_else(|e| unreachable!("types/clause_card.html is infallible: {e}")))
         }
         PageType::Calc => {
-            let mut common = common;
-            common
-                .worked_example
+            worked_example
                 .body_html
                 .push_str(&crate::calc_table::calc_table(&page.body));
-            Err(common)
+            Err(Box::new(TypedPageCommon {
+                article,
+                the_rule,
+                how_it_works,
+                worked_example,
+                never_confuse,
+                company_calibration,
+            }))
         }
         PageType::Concept | PageType::Procedure | PageType::Template | PageType::Brief => {
-            Err(common)
+            Err(Box::new(TypedPageCommon {
+                article,
+                the_rule,
+                how_it_works,
+                worked_example,
+                never_confuse,
+                company_calibration,
+            }))
         }
     }
 }

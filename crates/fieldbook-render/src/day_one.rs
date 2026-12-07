@@ -267,7 +267,7 @@ pub fn render_main(view: &LabelledView, edition: &EditionInfo, planned: &Planned
             };
 
             let conflict_ids = collect_distinct_conflicts(page, view);
-            let conflict_boxes = build_conflict_boxes(OUTPUT_PATH, &conflict_ids, view, planned);
+            let conflict_boxes = build_conflict_boxes(&conflict_ids, view);
             let mut conflict_boxes_html =
                 prefix_ids(&render_conflict_boxes(conflict_boxes), page.id.as_str());
 

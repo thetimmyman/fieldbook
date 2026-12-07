@@ -4,6 +4,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Changed: pages read as wiki articles with a lead, At a glance, contents, numbered citations and References; record ids appear only in References and Page history.
 - Changed: every page uses the wiki frame, a sidebar of the areas and a top bar of search, Ask and theme.
 - Changed: an area page is a category page: a lead, a jump box, the overview articles first, then one group per subarea with eight rows and the rest folded to titles, each group reachable at `#wk-<subarea>`; the workspace sections, the charts and the "Not built yet" disclosure are gone.
 - Fixed: `audit export` publishes files without replacing existing sink files or exposing empty names, reconciles partial pairs without deleting files, advances the default cursor and freshness only for contiguous coverage, checks both the configured sink and selected folder against the data root, rejects malformed stored line boundaries, and leaves both the sink and journal unchanged on empty ranges; `audit verify --export` rejects reversed ranges and non-UTF-8 manifests, checks the final event sequence against the manifest, and emits JSON when the companion segment is missing.

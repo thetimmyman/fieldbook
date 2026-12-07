@@ -1,0 +1,10 @@
+<div class="clause-calibration">
+  {% if company_calibration.is_empty %}
+  <p class="empty-part">{{ article.empty_part_text }}</p>
+  {% else %}
+  {{ company_calibration.body_html|safe }}
+  {% endif %}
+  {% if !calibration_question_chips.is_empty() %}
+  {% include "parts/clause_questions.html" %}
+  {% endif %}
+</div>

@@ -4257,8 +4257,82 @@ dialog.dlg .note:empty {
   }
 }
 
+/* Wiki article: the parts of a page read as one prose column. */
+.wk-prose.prose h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  padding-bottom: var(--space-1-5);
+  border-bottom: var(--border-w) solid var(--color-border);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  font-family: var(--font-display);
+}
+
+.wk-prose.prose h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.wk-prose .sheet > .part:first-child h2 {
+  margin-top: 0;
+}
+
+.wk-lead > :last-child {
+  margin-bottom: 0;
+}
+
+.wk-lead p {
+  margin: 0 0 var(--space-3);
+}
+
+.wk-note {
+  margin: var(--space-2) 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.wk-wording {
+  margin: 0 0 var(--space-4);
+}
+
+.wk-refs .ref-src {
+  color: var(--color-fg);
+}
+
+.wk-refs .cite-back {
+  display: inline;
+  margin: 0;
+}
+
+.wk-refs .cite-back a {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  color: var(--color-accent);
+}
+
+.wk-prose .cite-n {
+  margin: 0 0 0 var(--space-0-5);
+}
+
+.wk-history {
+  margin-top: var(--space-6);
+}
+
+.wk-history .wk-meta {
+  margin: var(--space-1) 0;
+}
+
 @media print {
   @page { size: Letter; margin: 0; }
+  .wk-art {
+    display: block;
+  }
+
+  .wk-inline,
+  .wk-wording {
+    display: none;
+  }
 
   html,
   body {
