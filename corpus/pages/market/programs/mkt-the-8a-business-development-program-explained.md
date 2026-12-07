@@ -43,7 +43,7 @@ Contracts may be awarded to the SBA for performance by eligible 8(a) participant
 
 Synthetic example. The numbers are made up.
 
-An invented agency offers a manufacturing requirement with an anticipated total value, including options, of 9 million dollars. The manufacturing competitive threshold is 8.5 million dollars, so the value exceeds it; if the contracting office expects at least two eligible and responsible participants to offer at a fair market price, the acquisition is competed among participants only. A participant that wins must perform at least 50 percent of the cost of manufacturing, not counting materials, with its own resources. If its follow-on requirement later comes up, the follow-on stays in the program unless SBA releases it.
+An invented agency offers a manufacturing requirement with an anticipated total value, including options, of 9 million dollars. The manufacturing competitive threshold is 8.5 million dollars [@CL-MKT-0509], so the value exceeds it; if the contracting office expects at least two eligible and responsible participants to offer at a fair market price, the acquisition is competed among participants only. A participant that wins must perform at least 50 percent of the cost of manufacturing, not counting materials, for supplies other than a nonmanufacturer procurement [@CL-MKT-0573]. If its follow-on requirement later comes up, the follow-on stays in the program unless SBA releases it.
 
 ## Never confuse
 
@@ -59,4 +59,5 @@ Which product families and customer groups define the company's commercial scope
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations, scope and exemption qualifiers to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for the 8(a) program, assembled from existing claims and linking the detailed pages in this area.

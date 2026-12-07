@@ -37,7 +37,7 @@ Executive agencies shall use FPDS to maintain publicly available information abo
 
 Synthetic example. The numbers are made up.
 
-An invented contractor receives a definitive contract award on a Monday. The contracting officer confirms the contract action report for accuracy before releasing the award, and the report must be completed in FPDS within three business days, by Thursday. If instead the same award used the urgent and compelling authority at FAR 6.302-2, the report would be due within 30 days after award.
+An invented contractor receives a definitive contract award on a Monday. The contracting officer confirms the contract action report for accuracy before releasing the award, and the report must be completed in FPDS within three business days [@CL-MKT-0009], by Thursday. If instead the same award used the urgent and compelling authority at FAR 6.302-2, the report would be due within 30 days after award [@CL-MKT-0010].
 
 ## Never confuse
 
@@ -53,4 +53,5 @@ Where the executed contracts and modifications are kept, and who confirms their 
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations, scope and exemption qualifiers to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for FPDS reporting, SAM registration and entity identifiers, assembled from existing claims and linking the detailed pages in this area.

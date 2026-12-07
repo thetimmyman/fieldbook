@@ -43,7 +43,7 @@ The standard that governs a given buy comes from the solicitation. A concern mus
 
 Synthetic example. The numbers are made up.
 
-An invented machine shop plans to bid on a solicitation that names a manufacturing code with a standard of 1,000 employees. On the day it submits its initial offer, including price, it has 640 employees and an affiliate with 300, so the combined count of 940 is under the standard and it self-certifies as small. Three months after the contract starts it is acquired by a larger company without a novation. It must rerepresent within 30 days after the acquisition, and if it now counts as other than small, the contract terms do not change, but the contracting officer may ask for a subcontracting plan.
+An invented machine shop plans to bid on a solicitation that names a manufacturing code with a standard of 1,000 employees. On the day it submits its initial offer, including price, it has 640 employees and an affiliate with 300 (treat these invented figures as the counts that the size rules measure, not as a single day's headcount; the claims on this page do not state the averaging method) [@CL-MKT-0383], so the combined count of 940 is under the standard [@CL-MKT-2161] and it self-certifies as small. Three months after the contract starts it is acquired by a larger company without a novation. It must rerepresent within 30 days after the acquisition [@CL-MKT-0216], and if it now counts as other than small, the contract terms do not change, but the contracting officer may ask for a subcontracting plan.
 
 ## Never confuse
 
@@ -59,4 +59,5 @@ Which product families and customer groups define the company's commercial scope
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-06: Added citations, scope and exemption qualifiers to match existing claims.
 - NEW_KNOWLEDGE, 2026-12-06: Overview article for how size standards, NAICS codes, measurement dates, rerepresentation and size protests fit together, assembled from existing claims and linking the detailed pages in this area.
