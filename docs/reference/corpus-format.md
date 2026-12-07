@@ -248,6 +248,8 @@ These verbs have no chip, and `NO_CHIP` in `crates/fieldbook/tests/chips.rs` lis
 
 <!-- strings:end -->
 
+**Unfrozen: plain page-type names.** `strings.js` also carries `page_type_names`, which maps each `type` value to the name the reader shows (`clause-card` shows as "Rule summary"). The group is shared by the build and the page scripts but sits outside the frozen tables, so renaming one changes no front matter and crosses no format gate.
+
 **Fixed wording outside `strings`.** Two more pieces of fixed wording are not `strings` keys: the synthetic label (`Synthetic example. The numbers are made up.`) and the six row names of a `clause-card` (see [Page files](#page-files)). Each is one constant in the check code, pinned by a test of its text. Changing one is a content change that needs a card and updated goldens.
 
 `verified_text` says that a citation resolves: the id exists and the locator is in the source. It does not say that the answer is right, and the wording of the answer is not checked.

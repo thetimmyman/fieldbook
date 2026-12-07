@@ -82,7 +82,7 @@ expression: html
       <div class="eyebrow">
         <span class="chip accent">EST · Estimating</span>
         <span class="chip">pricing</span>
-        <span class="chip">reference</span>
+        <span class="chip">Reference</span>
         <span class="chip">Stage 2</span>
         <span class="chip"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Draft</span></span>
         

@@ -897,7 +897,7 @@ pub fn render_main_with_packs(
     let common = crate::types::TypedPageCommon {
         area_chip_html,
         subarea: page.meta.subarea.clone(),
-        page_type: page.meta.r#type.as_str().to_owned(),
+        page_type: strings::page_type_name(page.meta.r#type).to_owned(),
         stage: page.meta.stage,
         status_chip_html,
         handling_chips: page.meta.handling.clone(),

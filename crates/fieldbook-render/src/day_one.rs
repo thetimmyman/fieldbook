@@ -341,7 +341,7 @@ pub fn render_main(view: &LabelledView, edition: &EditionInfo, planned: &Planned
         rendered_pages.push(BinderPageView {
             id: page.id.to_string(),
             title: page.meta.title.clone(),
-            page_type: page.meta.r#type.as_str().to_owned(),
+            page_type: strings::page_type_name(page.meta.r#type).to_owned(),
             stage: page.meta.stage,
             status_chip_html,
             meta_row_html,

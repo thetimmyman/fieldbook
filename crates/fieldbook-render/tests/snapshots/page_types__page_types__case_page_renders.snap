@@ -82,7 +82,7 @@ expression: html
       <div class="eyebrow">
         <span class="chip accent">CMP · Compliance</span>
         <span class="chip">business-systems</span>
-        <span class="chip">case</span>
+        <span class="chip">Case study</span>
         <span class="chip">Stage 4</span>
         <span class="chip"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Draft</span></span>
         
