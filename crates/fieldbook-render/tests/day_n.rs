@@ -156,7 +156,7 @@ mod day_n {
                 "{path}: the top bar holds no Day chip"
             );
         }
-        let binder = std::str::from_utf8(&site.files()["day-one.html"]).unwrap();
+        let binder = std::str::from_utf8(&site.files()[strings::paths()[3]]).unwrap();
         assert!(binder.contains(&format!(
             "<li class=\"tu-item\" id=\"fb:startPrompt\" hidden><button class=\"btn sm\" type=\"button\">{}</button></li>",
             strings::set_start_date()

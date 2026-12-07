@@ -234,7 +234,6 @@ pub fn rate_build_up_panel() -> String {
         as_of: case_as_of(WATERFALL_CASE),
         origin,
         table: Some(waterfall_table(&bars)),
-        ..Default::default()
     }
     .render()
     .unwrap_or_else(|e| unreachable!("chart_panel.html is infallible: {e}"))

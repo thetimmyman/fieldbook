@@ -982,8 +982,6 @@ fn build_view(
                 render_locator_view(&vid_str, record, pages, &merged_passages),
                 supplied_note,
             )
-        } else if metadata_only {
-            (String::new(), String::new(), String::new())
         } else {
             (String::new(), String::new(), String::new())
         };

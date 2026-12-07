@@ -32,8 +32,6 @@ pub const OUTPUT_PATH: &str = "index.html";
 /// Items a `ThreeUp` panel shows before the rest fold under "N more".
 const THREE_UP_SHOWN: usize = 3;
 
-/// The release that brings the overlay records of Continue working (section 2, AD-09).
-
 /// Counts each permitted claim of `area` once (all areas when `area` is `None`).
 pub(crate) fn coverage_of(view: &LabelledView, area: Option<&str>) -> CoverageCounts {
     let mut seen = BTreeSet::new();

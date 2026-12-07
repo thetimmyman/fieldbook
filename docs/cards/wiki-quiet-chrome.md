@@ -10,12 +10,12 @@ No built page carries warning chrome. The build status banner's counts, the revi
 
 ## Why
 
-- Design revision 29 (HANDOFF section 13, card 9) removes trust theater: trust is carried by citations, sources and the as-of date.
+- Design revision 29 (HANDOFF section 13) removes trust theater: trust is carried by citations, sources and the as-of date.
 - Design: the [MAP](../design/MAP.md) rows for the edition line and the DayChip.
 
 ## Scope
 
-- Files: `crates/fieldbook-render/src/lint.rs`, `crates/fieldbook-render/tests/site_lints.rs`, `crates/fieldbook-render/templates/parts/unavailable.html`, `crates/fieldbook-render/templates/day-one.html`, `crates/fieldbook-render/src/day_one.rs`, `crates/fieldbook-render/tests/day_n.rs`, `crates/fieldbook-render/assets/day.js`, and the users of the removed pieces: `src/{charts,calc_table,chip,map,meta,nav,page,register,source,area,home}.rs`, `templates/{page,area,index,map,source}.html`, `templates/types/*.html`, `templates/parts/{chart_panel,evidence_card,meta_row,sources_block}.html`, `assets/{app.js,app.css}`, their tests and snapshots, `docs/reference/corpus-format.md`, `CHANGELOG.md`.
+- Files: `crates/fieldbook-render/src/lint.rs`, `crates/fieldbook-render/tests/site_lints.rs`, `crates/fieldbook-render/templates/parts/unavailable.html`, `crates/fieldbook-render/templates/day-one.html`, `crates/fieldbook-render/src/day_one.rs`, `crates/fieldbook-render/tests/day_n.rs`, `crates/fieldbook-render/assets/day.js`, and the users of the removed pieces: `src/{charts,calc_table,chip,map,meta,nav,page,register,source,area,home}.rs`, `templates/{page,area,index,map,source}.html`, `templates/types/`, `templates/parts/{chart_panel,evidence_card,meta_row,sources_block}.html`, `assets/{app.js,app.css}`, their tests and snapshots, `docs/reference/corpus-format.md`, `CHANGELOG.md`.
 - Docs to update: the `FB0604` row of `corpus-format.md`; `CHANGELOG.md`.
 
 ## Out of scope
