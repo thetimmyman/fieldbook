@@ -15,7 +15,7 @@ mod frame {
     use fieldbook_render::edition::{EditionCounts, EditionIds, EditionInfo};
     use fieldbook_render::frame::{Crumb, FrameInput, PRODUCT_TITLE, StoreContext, render_page};
     use fieldbook_render::meta::{BuildInfo, BuildProfile};
-    use fieldbook_render::nav::{self, NavTarget, SectionId};
+    use fieldbook_render::nav::{self, NavTarget};
     use fieldbook_render::site::{self, PlannedPaths};
 
     const APP_JS: &str = include_str!("../assets/app.js");
@@ -192,31 +192,6 @@ mod frame {
     }
 
     /// The opening `<a ...>` tag that carries `marker`, if the marker sits inside an anchor.
-    fn anchor_tag_of<'a>(html: &'a str, marker: &str) -> Option<&'a str> {
-        let at = html.find(marker)?;
-        let start = html[..at].rfind('<')?;
-        let tag = &html[start..];
-        let end = tag.find('>')?;
-        let tag = &tag[..=end];
-        tag.starts_with("<a ").then_some(tag)
-    }
-
-    fn split_disclosure(html: &str) -> (&str, &str, &str) {
-        let marker = "<details class=\"fold nav-more\"";
-        let start = html.find(marker).unwrap();
-        let before = &html[..start];
-        let rest = &html[start..];
-        let end_marker = "</details>";
-        let end = rest.find(end_marker).unwrap();
-        let disclosure = &rest[..end + end_marker.len()];
-        let after = &rest[end + end_marker.len()..];
-        (before, disclosure, after)
-    }
-
-    fn disclosure(html: &str) -> &str {
-        split_disclosure(html).1
-    }
-
     /// The opening `<div class="app" ...>` tag of a rendered page.
     fn frame_tag(html: &str) -> &str {
         let start = html
@@ -284,486 +259,6 @@ mod frame {
                 "rendered link href `{href}` points to unbuilt path `{target}` not in PlannedPaths"
             );
         }
-    }
-
-    #[test]
-    fn unbuilt_entries_follow_revision_22() {
-        let (_model, view) = build_public_view();
-        let planned = site::planned_paths(&view);
-        let navigation = nav::build(&view, &planned);
-        let html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &navigation,
-        });
-
-        assert!(
-            !html.contains("class=\"not-available\""),
-            "page must not contain class=\"not-available\""
-        );
-
-        for chunk in html.split("title=\"").skip(1) {
-            let title_val = chunk.split('"').next().unwrap();
-            assert!(
-                !title_val.contains("is not available until"),
-                "title attribute must not carry a landing line: `{title_val}`"
-            );
-        }
-
-        let (before, disc, after) = split_disclosure(&html);
-        assert!(
-            !before.contains("is not available until"),
-            "substring 'is not available until' must not appear before the disclosure"
-        );
-        assert!(
-            !after.contains("is not available until"),
-            "substring 'is not available until' must not appear after the disclosure"
-        );
-        assert!(
-            disc.contains("is not available until"),
-            "substring 'is not available until' must appear inside the disclosure"
-        );
-
-        let open_tag = &disc[..disc.find('>').unwrap() + 1];
-        assert!(
-            !open_tag.contains(" open") && !open_tag.contains("open="),
-            "disclosure opening tag must not have open attribute: `{open_tag}`"
-        );
-        assert!(
-            disc.contains("<summary><b>Not built yet</b>"),
-            "disclosure must contain `<summary><b>Not built yet</b>`"
-        );
-        assert!(
-            !disc.contains("<a "),
-            "disclosure must contain no `<a>` tag"
-        );
-
-        let summary_start = disc.find("<summary>").unwrap();
-        let summary_end = disc.find("</summary>").unwrap();
-        let summary_content = &disc[summary_start..summary_end];
-        let badge_prefix = "<span class=\"fold-d\">";
-        let badge_start = summary_content.find(badge_prefix).unwrap() + badge_prefix.len();
-        let badge_end = summary_content[badge_start..].find("</span>").unwrap();
-        let summary_count: usize = summary_content[badge_start..badge_start + badge_end]
-            .trim()
-            .parse()
-            .unwrap();
-        let expected_unbuilt = navigation.unbuilt_count();
-        let nav_line_count = disc.matches("<p class=\"nav-line\">").count();
-        assert_eq!(
-            summary_count, expected_unbuilt,
-            "summary count must equal navigation.unbuilt_count()"
-        );
-        assert_eq!(
-            summary_count, nav_line_count,
-            "summary count must equal number of `<p class=\"nav-line\">` in disclosure"
-        );
-
-        for tab in &navigation.tabs {
-            if let NavTarget::Unbuilt { landing_line } = &tab.target {
-                let amp = landing_line.replace('&', "&amp;");
-                let num = landing_line.replace('&', "&#38;");
-                assert!(
-                    disc.contains(landing_line) || disc.contains(&amp) || disc.contains(&num),
-                    "unbuilt tab `{}` landing line `{landing_line}` must appear inside disclosure",
-                    tab.label
-                );
-            }
-        }
-        for group in &navigation.groups {
-            for entry in &group.entries {
-                if let NavTarget::Unbuilt { landing_line } = &entry.target {
-                    let amp = landing_line.replace('&', "&amp;");
-                    let num = landing_line.replace('&', "&#38;");
-                    assert!(
-                        disc.contains(landing_line) || disc.contains(&amp) || disc.contains(&num),
-                        "unbuilt entry `{}` landing line `{landing_line}` must appear inside disclosure",
-                        entry.id
-                    );
-                }
-            }
-        }
-
-        let map_path = fieldbook_core::strings::paths()[5];
-        let map_link_exists = extract_anchor_hrefs(&html)
-            .iter()
-            .any(|href| href.ends_with(map_path));
-        assert!(
-            map_link_exists,
-            "App map entry must appear as an `<a ` link whose href ends with `{map_path}`"
-        );
-        assert!(
-            !html.contains("The app map is not available until Day 30."),
-            "app map landing line must not appear anywhere in html when map is built"
-        );
-
-        let planned_without_map = PlannedPaths::of(&["index.html"]);
-        let nav_without_map = nav::build(&view, &planned_without_map);
-        let html_without_map = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &nav_without_map,
-        });
-        for href in extract_anchor_hrefs(&html_without_map) {
-            let clean = href.split('#').next().unwrap_or(&href);
-            assert!(
-                !clean.ends_with(map_path) && clean != map_path,
-                "map.html must not be a link target when unplanned, found `{href}`"
-            );
-        }
-        let (_, disc_without_map, _) = split_disclosure(&html_without_map);
-        assert!(
-            disc_without_map.contains("The app map is not available until Day 30."),
-            "app map landing line must be inside disclosure when map.html is unplanned"
-        );
-    }
-
-    #[test]
-    fn built_entries_still_link() {
-        let (_model, view) = build_public_view();
-        let planned = site::planned_paths(&view);
-        let navigation = nav::build(&view, &planned);
-        let html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &navigation,
-        });
-
-        let anchor_hrefs = extract_anchor_hrefs(&html);
-
-        let top_bar = &html[html.find("<nav aria-label=\"Sections\">").unwrap()..];
-        for tab in &navigation.tabs {
-            if let NavTarget::Built { href } = &tab.target {
-                assert!(
-                    anchor_hrefs.contains(href),
-                    "built tab `{}` href `{href}` must appear in anchor hrefs",
-                    tab.label
-                );
-                let marker = format!("data-sec=\"{}\"", tab.key);
-                assert!(
-                    anchor_tag_of(top_bar, &marker)
-                        .is_some_and(|tag| tag.contains(&format!("href=\"{href}\""))),
-                    "built tab `{}` must be an <a> carrying href `{href}`",
-                    tab.label
-                );
-            }
-        }
-
-        let side_bar = &html[html.find("<aside class=\"sidebar\"").unwrap()..];
-        for group in &navigation.groups {
-            for entry in &group.entries {
-                if let NavTarget::Built { href } = &entry.target {
-                    assert!(
-                        anchor_hrefs.contains(href),
-                        "built entry `{}` href `{href}` must appear in anchor hrefs",
-                        entry.id
-                    );
-                    let expected_data_item = format!("data-item=\"{}\"", entry.id);
-                    assert!(
-                        anchor_tag_of(side_bar, &expected_data_item)
-                            .is_some_and(|tag| tag.contains(&format!("href=\"{href}\""))),
-                        "built entry `{}` must be an <a> carrying href `{href}`",
-                        entry.id
-                    );
-                    assert!(
-                        html.contains(&entry.label.replace('&', "&#38;")),
-                        "built entry `{}` label `{}` must appear in html",
-                        entry.id,
-                        entry.label
-                    );
-                }
-            }
-        }
-
-        for sec in [SectionId::Today, SectionId::Areas, SectionId::Library] {
-            let group = navigation
-                .group(sec)
-                .unwrap_or_else(|| panic!("group `{sec:?}` must exist"));
-            let built_count = group
-                .entries
-                .iter()
-                .filter(|e| matches!(e.target, NavTarget::Built { .. }))
-                .count();
-            assert!(
-                built_count >= 1,
-                "tested group `{sec:?}` must have at least one built entry, found {built_count}"
-            );
-        }
-    }
-
-    #[test]
-    fn unbuilt_tab_follows_revision_22() {
-        let (_model, view) = build_public_view();
-        let planned = PlannedPaths::of(&["index.html", "a/cmp.html", "claims.html"]);
-        let navigation = nav::build(&view, &planned);
-        let html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &navigation,
-        });
-
-        let topbar_start = html
-            .find("<nav aria-label=\"Sections\">")
-            .expect("top bar sections nav must exist");
-        let topbar_end = html[topbar_start..]
-            .find("</nav>")
-            .expect("closing top bar nav must exist");
-        let topbar_nav = &html[topbar_start..topbar_start + topbar_end + "</nav>".len()];
-
-        assert!(
-            topbar_nav.contains("data-sec=\"today\""),
-            "top bar sections nav must contain data-sec=\"today\""
-        );
-        assert!(
-            !topbar_nav.contains("data-sec=\"assistant\""),
-            "top bar sections nav must not contain unbuilt data-sec=\"assistant\""
-        );
-        assert!(
-            !topbar_nav.contains("data-sec=\"work\""),
-            "top bar sections nav must not contain unbuilt data-sec=\"work\""
-        );
-        assert!(
-            !topbar_nav.contains("data-sec=\"plan\""),
-            "top bar sections nav must not contain unbuilt data-sec=\"plan\""
-        );
-
-        let switch_start = html
-            .find("id=\"fb:secSwitch\"")
-            .expect("secSwitch element must exist");
-        let switch_end = html[switch_start..]
-            .find("</div>")
-            .expect("closing secSwitch div must exist");
-        let sec_switch = &html[switch_start..switch_start + switch_end + "</div>".len()];
-
-        assert!(
-            sec_switch.contains("data-secpick=\"today\""),
-            "#fb:secSwitch must contain data-secpick=\"today\""
-        );
-        assert!(
-            !sec_switch.contains("data-secpick=\"assistant\""),
-            "#fb:secSwitch must not contain data-secpick=\"assistant\""
-        );
-        assert!(
-            !sec_switch.contains("data-secpick=\"work\""),
-            "#fb:secSwitch must not contain data-secpick=\"work\""
-        );
-        assert!(
-            !sec_switch.contains("data-secpick=\"plan\""),
-            "#fb:secSwitch must not contain data-secpick=\"plan\""
-        );
-
-        let disc = disclosure(&html);
-        assert!(
-            disc.contains("The assistant is not available until Day 30."),
-            "assistant tab landing line must appear inside disclosure"
-        );
-        assert!(
-            disc.contains("The 90-day plan is not available until Day 1."),
-            "plan tab landing line must appear inside disclosure"
-        );
-
-        assert!(
-            !html.contains("<div class=\"nav-group\" data-sec=\"work\""),
-            "no nav-group with data-sec=\"work\" must be rendered"
-        );
-    }
-
-    #[test]
-    fn current_tab_and_item_are_marked() {
-        let (_model, view) = build_public_view();
-        let planned = PlannedPaths::of(&["index.html", "a/cmp.html", "claims.html"]);
-        let navigation = nav::build(&view, &planned);
-
-        // 1. Canonical Today state on index.html (Step 8) + Public StoreContext (Step 9).
-        assert_eq!(
-            nav::resolve_route("index.html", None),
-            Some((SectionId::Today, "today".to_owned()))
-        );
-        // All areas and Browse are aliases to the anchor build-home-and-areas creates; the alias
-        // destination keeps the canonical Today frame, in Rust and in the app.js map.
-        assert_eq!(
-            nav::resolve_route("index.html#areas", None),
-            Some((SectionId::Today, "today".to_owned()))
-        );
-        let alias_rows: Vec<_> = nav::route_sections()
-            .into_iter()
-            .filter(|row| row.route == "index.html#areas")
-            .collect();
-        assert_eq!(alias_rows.len(), 1, "one canonical section for the alias");
-        assert_eq!(alias_rows[0].section, SectionId::Today);
-        assert_eq!(alias_rows[0].item, "today");
-        for id in ["areas", "browse"] {
-            let target = &navigation.entry(id).unwrap().target;
-            assert!(
-                matches!(target, NavTarget::Built { href } if href == "index.html#areas"),
-                "{id} must be an alias to index.html#areas, got {target:?}"
-            );
-        }
-        // Fragments never enter PlannedPaths: without index.html the alias is suppressed.
-        let without_index = PlannedPaths::of(&["a/cmp.html"]);
-        let suppressed = nav::build(&view, &without_index);
-        assert!(
-            matches!(
-                suppressed.entry("areas").unwrap().target,
-                NavTarget::Unbuilt { .. }
-            ),
-            "the alias keeps the index.html PlannedPaths check"
-        );
-
-        let index_html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &navigation,
-        });
-        assert!(
-            index_html.contains("data-sec=\"today\" aria-current=\"true\""),
-            "Today tab must have aria-current=\"true\" on index.html"
-        );
-        assert!(
-            index_html.contains("<div class=\"nav-group\" data-sec=\"today\">"),
-            "Today nav-group must be visible without scripts on index.html"
-        );
-        assert!(
-            index_html.contains("<div class=\"nav-group\" data-sec=\"areas\" hidden>"),
-            "non-current nav-groups must carry `hidden` on index.html"
-        );
-        assert!(
-            index_html.contains("data-item=\"today\" aria-current=\"page\""),
-            "Today sidebar item must have aria-current=\"page\" on index.html"
-        );
-        assert!(
-            index_html.contains("href=\"index.html#areas\""),
-            "the aliases must link to the #areas anchor without scripts"
-        );
-        assert!(
-            !index_html.contains("data-item=\"areas\" aria-current"),
-            "All areas is an alias: Today stays the current item on index.html"
-        );
-        assert!(
-            !index_html.contains("data-item=\"browse\" aria-current"),
-            "Browse is an alias: Today stays the current item on index.html"
-        );
-        assert!(index_html.contains("Public data only"));
-        assert!(index_html.contains("Company data is not connected."));
-        assert!(!index_html.contains("aria-label=\"Handling notice\""));
-
-        // 2. Area page (a/cmp.html) + Company StoreContext (Step 9).
-        let bid3 = LabelId::parse("bid-0003").unwrap();
-        let np7 = LabelId::parse("np-0007").unwrap();
-        let company_store = StoreContext::Company {
-            effective_labels: LabelSet::from_ids([bid3, np7]),
-        };
-        let area_html = render_page(&FrameInput {
-            output_path: "a/cmp.html",
-            title: "Compliance",
-            page_area: None,
-            edition: &edition_info("2026-03-01", 1),
-            store: &company_store,
-            crumbs: &[],
-            main_html: "",
-            nav: &navigation,
-        });
-        assert!(
-            area_html.contains("data-sec=\"areas\" aria-current=\"true\""),
-            "Areas tab must have aria-current=\"true\" on a/cmp.html"
-        );
-        assert!(
-            area_html.contains("<div class=\"nav-group\" data-sec=\"areas\">"),
-            "Areas nav-group must be visible without scripts on a/cmp.html"
-        );
-        assert!(
-            area_html.contains("<div class=\"nav-group\" data-sec=\"today\" hidden>"),
-            "Today nav-group must carry `hidden` on a/cmp.html"
-        );
-        assert!(
-            area_html.contains("data-item=\"area-cmp\" aria-current=\"page\""),
-            "area-cmp sidebar item must have aria-current=\"page\" on a/cmp.html"
-        );
-        assert!(area_html.contains("Company storage"));
-        assert!(area_html.contains("Handling: bid-0003, np-0007."));
-        assert!(area_html.contains("Local view; no outward permission is implied."));
-    }
-
-    #[test]
-    fn crumbs_only_with_two_levels() {
-        let (_model, view) = build_public_view();
-        let planned = PlannedPaths::of(&["index.html", "a/cmp.html"]);
-        let navigation = nav::build(&view, &planned);
-
-        let zero_html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &navigation,
-        });
-        assert!(
-            !zero_html.contains("aria-label=\"Breadcrumb\""),
-            "0 crumbs must not render CrumbsRow"
-        );
-
-        let one_html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[Crumb::current("Today")],
-            main_html: "",
-            nav: &navigation,
-        });
-        assert!(
-            !one_html.contains("aria-label=\"Breadcrumb\""),
-            "1 crumb must not render CrumbsRow"
-        );
-
-        let two_html = render_page(&FrameInput {
-            output_path: "a/cmp.html",
-            title: "Compliance",
-            page_area: None,
-            edition: &edition_info("", 0),
-            store: &StoreContext::Public,
-            crumbs: &[
-                Crumb::linked("Today", "index.html", &planned),
-                Crumb::current("Compliance"),
-            ],
-            main_html: "",
-            nav: &navigation,
-        });
-        assert!(
-            two_html.contains("<nav class=\"crumbs\" id=\"fb:crumbs\" aria-label=\"Breadcrumb\">"),
-            "2 crumbs must render CrumbsRow"
-        );
-        assert!(two_html.contains("<a href=\"../index.html\">Today</a>"));
-        assert!(two_html.contains("<span aria-current=\"page\">Compliance</span>"));
     }
 
     #[test]
@@ -1088,80 +583,357 @@ mod frame {
         assert_eq!(built_dests_mixed, built_dests_perm);
     }
 
-    #[test]
-    fn unreleased_banner_ai_drafted_and_unchecked_counts() {
-        // 1. fixture with 4 claims: 2 `ai`, 1 `codex`, 1 `lead`, all unchecked
-        // => html contains "This is an unreleased build, not an edition.",
-        //    "3 of 4 claims are AI-drafted", "4 of 4 are unchecked",
-        //    and does NOT contain "checked and found supported".
-        let rows = vec![
-            make_claim_row("CL-CMP-0001", "ai", "unchecked"),
-            make_claim_row("CL-CMP-0002", "ai", "unchecked"),
-            make_claim_row("CL-CMP-0003", "codex", "unchecked"),
-            make_claim_row("CL-CMP-0004", "lead", "unchecked"),
-        ];
-        let (_model, view) = build_public_view_with_claims(&rows);
-        assert_eq!(view.claims().len(), 4);
+    fn render_at(
+        view: &LabelledView,
+        planned: &PlannedPaths,
+        output_path: &str,
+        page_area: Option<&str>,
+        store: &StoreContext,
+        edition: &EditionInfo,
+        crumbs: &[Crumb],
+    ) -> String {
+        let navigation = nav::build(view, planned);
+        render_page(&FrameInput {
+            output_path,
+            title: PRODUCT_TITLE,
+            page_area,
+            edition,
+            store,
+            crumbs,
+            main_html: "",
+            nav: &navigation,
+        })
+    }
 
-        let info = BuildInfo::new(None, None, BuildProfile::Silent, None);
-        let site = site::render(&view, &info).unwrap();
-        let html = std::str::from_utf8(&site.files()["index.html"]).unwrap();
+    fn built_site_paths(view: &LabelledView) -> PlannedPaths {
+        site::planned_paths(view)
+    }
 
-        assert!(html.contains("This is an unreleased build, not an edition."));
-        assert!(html.contains("3 of 4 claims are AI-drafted"));
-        assert!(html.contains("4 of 4 are unchecked"));
-        assert!(!html.contains("checked and found supported"));
+    /// The mini corpus with two public pages in estimating, in the subarea a view filters.
+    fn view_with_pricing_pages() -> (Model, LabelledView) {
+        let mut tree = base_tree();
+        for id in ["est-one", "est-two"] {
+            tree.insert_bytes(
+                format!("corpus/pages/estimating/pricing/{id}.md"),
+                sample_page_md(id, "A pricing page", "est", "pricing", "\"public\"").into_bytes(),
+            );
+        }
+        build_public_view_from_tree(tree)
     }
 
     #[test]
-    fn unreleased_banner_supported_count_rendered_when_some_checked() {
-        // 2. fixture where exactly one claim is `primary_source_supported` and the others unchecked
-        //    (e.g. 3 claims: 1 supported, 2 unchecked)
-        // => contains "1 of 3 has been checked and found supported." and "2 of 3 are unchecked".
-        let rows = vec![
-            make_claim_row("CL-CMP-0001", "codex", "primary_source_supported"),
-            make_claim_row("CL-CMP-0002", "codex", "unchecked"),
-            make_claim_row("CL-CMP-0003", "ai", "unchecked"),
-        ];
-        let (_model, view) = build_public_view_with_claims(&rows);
-        assert_eq!(view.claims().len(), 3);
+    fn sidebar_lists_the_areas_with_counts_and_expands_only_the_current_one() {
+        let (_model, view) = view_with_pricing_pages();
+        let planned = built_site_paths(&view);
+        let navigation = nav::build(&view, &planned);
+        let areas = &navigation.wiki.areas;
+        assert!(!areas.is_empty());
+        let home = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        for area in areas {
+            let link = format!(
+                "<a href=\"{}\">{} <em>{}</em></a>",
+                area.href, area.label, area.count
+            );
+            assert!(home.contains(&link), "sidebar lacks `{link}`");
+        }
+        assert!(
+            !home.contains("class=\"wk-subs\""),
+            "no area is current on home"
+        );
+        assert!(home.contains("<a href=\"index.html\" aria-current=\"page\">Home</a>"));
 
-        let info = BuildInfo::new(None, None, BuildProfile::Silent, None);
-        let site = site::render(&view, &info).unwrap();
-        let html = std::str::from_utf8(&site.files()["index.html"]).unwrap();
-
-        assert!(html.contains("1 of 3 has been checked and found supported."));
-        assert!(html.contains("2 of 3 are unchecked"));
+        let est = areas.iter().find(|a| a.code == "est").unwrap();
+        assert!(!est.subareas.is_empty());
+        let on_area = render_at(
+            &view,
+            &planned,
+            &est.href,
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        assert!(on_area.contains(&format!(
+            "<a href=\"../{}\" aria-current=\"page\">{} <em>{}</em></a>",
+            est.href, est.label, est.count
+        )));
+        assert_eq!(on_area.matches("class=\"wk-subs\"").count(), 1);
+        for sub in &est.subareas {
+            assert!(on_area.contains(&format!("{} <em>{}</em>", sub.label, sub.count)));
+        }
+        let on_page = render_at(
+            &view,
+            &planned,
+            "p/x.html",
+            Some("est"),
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        assert!(on_page.contains(&format!(
+            "<a href=\"../{}\" aria-current=\"true\">",
+            est.href
+        )));
+        assert_eq!(on_page.matches("class=\"wk-subs\"").count(), 1);
     }
 
     #[test]
-    fn unreleased_banner_no_claims_recorded() {
-        // 3. fixture with no claims => contains "No claims recorded." and not "found supported" and not " of 0".
-        let (_model, view) = build_public_view_with_claims(&[]);
-        assert_eq!(view.claims().len(), 0);
-
-        let info = BuildInfo::new(None, None, BuildProfile::Silent, None);
-        let site = site::render(&view, &info).unwrap();
-        let html = std::str::from_utf8(&site.files()["index.html"]).unwrap();
-
-        assert!(html.contains("No claims recorded."));
-        assert!(!html.contains("found supported"));
-        assert!(!html.contains(" of 0"));
+    fn a_view_page_marks_its_subarea_current() {
+        let (_model, view) = view_with_pricing_pages();
+        let planned = built_site_paths(&view);
+        let navigation = nav::build(&view, &planned);
+        let (area, sub) = navigation
+            .wiki
+            .areas
+            .iter()
+            .find_map(|a| {
+                a.subareas
+                    .iter()
+                    .find(|s| s.view_stem.is_some())
+                    .map(|s| (a, s))
+            })
+            .expect("the mini corpus has a view over a subarea");
+        let html = render_at(
+            &view,
+            &planned,
+            sub.view_stem.as_deref().unwrap(),
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        assert!(html.contains(&format!(
+            "<a href=\"../{}\" aria-current=\"page\">{} <em>{}</em></a>",
+            sub.href, sub.label, sub.count
+        )));
+        assert!(html.contains(&format!(
+            "<a href=\"../{}\" aria-current=\"true\">",
+            area.href
+        )));
     }
 
     #[test]
-    fn unreleased_banner_singular_noun_for_single_claim() {
-        // 4. fixture with exactly one claim (unchecked, codex)
-        // => contains "1 of 1 claim is AI-drafted; 1 of 1 is unchecked." (singular noun).
-        let rows = vec![make_claim_row("CL-CMP-0001", "codex", "unchecked")];
-        let (_model, view) = build_public_view_with_claims(&rows);
-        assert_eq!(view.claims().len(), 1);
+    fn subarea_labels_come_from_the_slug() {
+        assert_eq!(nav::subarea_label("pricing"), "Pricing");
+        assert_eq!(
+            nav::subarea_label("cost-accounting-standards"),
+            "Cost accounting standards"
+        );
+        assert_eq!(nav::subarea_label(""), "");
+    }
 
-        let info = BuildInfo::new(None, None, BuildProfile::Silent, None);
-        let site = site::render(&view, &info).unwrap();
-        let html = std::str::from_utf8(&site.files()["index.html"]).unwrap();
+    #[test]
+    fn top_bar_is_search_ask_and_theme_with_no_tabs() {
+        let (_model, view) = build_public_view();
+        let planned = built_site_paths(&view);
+        let html = render_at(
+            &view,
+            &planned,
+            "a/est.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        let top = &html[html.find("<header class=\"wk-top\">").unwrap()..];
+        let top = &top[..top.find("</header>").unwrap()];
+        assert!(top.contains(
+            "<form class=\"wk-find\" role=\"search\" action=\"../search.html\" method=\"get\">"
+        ));
+        assert!(top.contains("name=\"q\""));
+        assert!(top.contains("class=\"wk-btn primary\" href=\"../index.html\""));
+        assert!(top.contains("id=\"fb:themeBtn\""));
+        for gone in [
+            "<nav",
+            "build-chip",
+            "build-date-link",
+            "fb:searchBtn",
+            "fb:menuBtn",
+            "fb:keysBtn",
+            "searchbox",
+        ] {
+            assert!(!html.contains(gone), "the frame still holds `{gone}`");
+        }
+        assert!(!html.contains("sec-switch"));
+        assert!(!html.contains("data-section"));
+    }
 
-        assert!(html.contains("1 of 1 claim is AI-drafted; 1 of 1 is unchecked."));
+    #[test]
+    fn the_ask_link_goes_to_the_assistant_page_when_it_is_built() {
+        let (_model, view) = build_public_view();
+        let mut built: Vec<&str> = vec!["index.html", fieldbook_core::strings::paths()[4]];
+        built.extend(["a/est.html"]);
+        let planned = PlannedPaths::of(&built);
+        let navigation = nav::build(&view, &planned);
+        assert_eq!(
+            navigation.wiki.ask_href,
+            fieldbook_core::strings::paths()[4]
+        );
+        let without = nav::build(&view, &PlannedPaths::of(&["index.html"]));
+        assert_eq!(without.wiki.ask_href, "index.html");
+    }
+
+    #[test]
+    fn the_drawer_is_a_checkbox_a_label_and_a_scrim_with_no_script() {
+        let (_model, view) = build_public_view();
+        let planned = built_site_paths(&view);
+        let html = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        let toggle = html
+            .find("<input class=\"wk-nav-toggle\" type=\"checkbox\" id=\"fb:nav\"")
+            .expect("the checkbox");
+        let side = html.find("<aside class=\"wk-side\"").unwrap();
+        let scrim = html
+            .find("<label class=\"wk-scrim\" for=\"fb:nav\"></label>")
+            .expect("the scrim");
+        let menu = html
+            .find("<label class=\"wk-menu\" for=\"fb:nav\"")
+            .expect("the menu label");
+        assert!(toggle < side && side < scrim && scrim < menu);
+        assert!(!html.contains("fb:scrim"));
+    }
+
+    #[test]
+    fn a_public_edition_has_no_banner_foot_or_chip() {
+        let (_model, view) = build_public_view();
+        let planned = built_site_paths(&view);
+        for edition in [edition_info("", 0), edition_info("2026-03-01", 1)] {
+            let html = render_at(
+                &view,
+                &planned,
+                "index.html",
+                None,
+                &StoreContext::Public,
+                &edition,
+                &[],
+            );
+            for gone in [
+                "wk-banners",
+                "wk-foot",
+                "Public data only",
+                "Build status",
+                "build-status",
+                "This is an unreleased build",
+                "A personal working tool",
+            ] {
+                assert!(!html.contains(gone), "a public page holds `{gone}`");
+            }
+        }
+    }
+
+    #[test]
+    fn edition_rides_on_the_frame_for_the_print_footer() {
+        let (_model, view) = build_public_view();
+        let planned = built_site_paths(&view);
+        let released = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("2026-03-01", 7),
+            &[],
+        );
+        assert!(frame_tag(&released).contains("data-edition=\"edition 007\""));
+        let unreleased = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        assert!(frame_tag(&unreleased).contains(&format!(
+            "data-edition=\"{}\"",
+            fieldbook_core::strings::unreleased_build()
+        )));
+    }
+
+    #[test]
+    fn a_company_view_keeps_the_handling_notice_and_names_its_labels_in_the_foot() {
+        let (_model, view) = build_public_view();
+        let planned = built_site_paths(&view);
+        let store = StoreContext::Company {
+            effective_labels: LabelSet::from_ids([
+                LabelId::parse("bid-0003").unwrap(),
+                LabelId::parse("np-0007").unwrap(),
+            ]),
+        };
+        let html = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &store,
+            &edition_info("", 0),
+            &[],
+        );
+        assert!(html.contains("aria-label=\"Handling notice\""));
+        assert!(
+            html.contains("<p class=\"wk-foot\">Company storage. Handling: bid-0003, np-0007.</p>")
+        );
+        let banner = html.find("aria-label=\"Handling notice\"").unwrap();
+        let main = html.find("<main id=\"fb:main\"").unwrap();
+        assert!(banner < main);
+    }
+
+    #[test]
+    fn crumbs_only_with_two_levels() {
+        let (_model, view) = build_public_view();
+        let planned = PlannedPaths::of(&["index.html", "a/cmp.html"]);
+        let zero = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[],
+        );
+        assert!(!zero.contains("aria-label=\"Breadcrumb\""));
+        let one = render_at(
+            &view,
+            &planned,
+            "index.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[Crumb::current("Home")],
+        );
+        assert!(!one.contains("aria-label=\"Breadcrumb\""));
+        let two = render_at(
+            &view,
+            &planned,
+            "a/cmp.html",
+            None,
+            &StoreContext::Public,
+            &edition_info("", 0),
+            &[
+                Crumb::linked("Home", "index.html", &planned),
+                Crumb::current("Compliance"),
+            ],
+        );
+        assert!(
+            two.contains("<nav class=\"wk-crumbs\" id=\"fb:crumbs\" aria-label=\"Breadcrumb\">")
+        );
+        assert!(two.contains("<li><a href=\"../index.html\">Home</a></li>"));
+        assert!(two.contains("<li><span aria-current=\"page\">Compliance</span></li>"));
     }
 
     #[test]
@@ -1189,190 +961,5 @@ mod frame {
         assert!(!html.contains("Build status"));
         assert!(!html.contains("build-status"));
         assert!(!html.contains("This is an unreleased build"));
-    }
-
-    #[test]
-    fn build_status_banner_slot_position_and_company_ordering() {
-        // 6. the banner is the first item of the banners slot and a region named "Build status":
-        // in the unreleased html, `html.find("aria-label=\"Build status\"")` is Some
-        // and comes after `id="fb:banners"` and before `<main id="fb:main"`;
-        // and for a StoreContext::Company view, assert the "Handling notice" region comes AFTER the "Build status" region.
-        let rows = vec![make_claim_row("CL-CMP-0001", "codex", "unchecked")];
-        let (_model, view) = build_public_view_with_claims(&rows);
-        assert_eq!(view.claims().len(), 1);
-
-        let planned = PlannedPaths::of(&["index.html", "claims.html"]);
-        let nav = nav::build(&view, &planned);
-        let unreleased = edition_info("", 0);
-
-        let html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &unreleased,
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &nav,
-        });
-
-        let banner_pos = html
-            .find("aria-label=\"Build status\"")
-            .expect("Build status region must exist");
-        let banners_pos = html
-            .find("id=\"fb:banners\"")
-            .expect("banners slot must exist");
-        let main_pos = html
-            .find("<main id=\"fb:main\"")
-            .expect("main element must exist");
-        assert!(
-            banner_pos > banners_pos,
-            "Build status region must come after id=\"fb:banners\""
-        );
-        assert!(
-            banner_pos < main_pos,
-            "Build status region must come before main element"
-        );
-
-        let bid3 = LabelId::parse("bid-0003").unwrap();
-        let np7 = LabelId::parse("np-0007").unwrap();
-        let company_store = StoreContext::Company {
-            effective_labels: LabelSet::from_ids([bid3, np7]),
-        };
-        let company_html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &unreleased,
-            store: &company_store,
-            crumbs: &[],
-            main_html: "",
-            nav: &nav,
-        });
-        let company_banner_pos = company_html
-            .find("aria-label=\"Build status\"")
-            .expect("Build status region must exist in company view");
-        let handling_pos = company_html
-            .find("aria-label=\"Handling notice\"")
-            .expect("Handling notice region must exist in company view");
-        assert!(
-            handling_pos > company_banner_pos,
-            "Handling notice region must come after Build status region"
-        );
-    }
-
-    #[test]
-    fn unreleased_banner_claims_link_relative_prefix_at_depths() {
-        // 7. the banner link is `<a href="claims.html">` at the root and `href="../claims.html"`
-        //    for a page one level down (e.g. render_page with output_path "p/fnd-0001.html").
-        let rows = vec![make_claim_row("CL-CMP-0001", "codex", "unchecked")];
-        let (_model, view) = build_public_view_with_claims(&rows);
-        assert_eq!(view.claims().len(), 1);
-
-        let planned = PlannedPaths::of(&["index.html", "claims.html", "p/fnd-0001.html"]);
-        let nav = nav::build(&view, &planned);
-        let unreleased = edition_info("", 0);
-
-        let root_html = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &unreleased,
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &nav,
-        });
-        assert!(
-            root_html.contains("<a href=\"claims.html\">the claims register</a>"),
-            "root page must link to claims.html directly"
-        );
-
-        let nested_html = render_page(&FrameInput {
-            output_path: "p/fnd-0001.html",
-            title: PRODUCT_TITLE,
-            page_area: Some("fnd"),
-            edition: &unreleased,
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &nav,
-        });
-        assert!(
-            nested_html.contains("<a href=\"../claims.html\">the claims register</a>"),
-            "nested page must link to ../claims.html"
-        );
-    }
-
-    #[test]
-    fn build_status_banner_states_review_rule() {
-        const REVIEW_RULE: &str = "Each page shows its review date; none is flagged as overdue.";
-
-        // Unreleased build with checked claims:
-        let rows = vec![
-            make_claim_row("CL-CMP-0001", "codex", "primary_source_supported"),
-            make_claim_row("CL-CMP-0002", "codex", "primary_source_supported"),
-            make_claim_row("CL-CMP-0003", "ai", "unchecked"),
-        ];
-        let (_model, view) = build_public_view_with_claims(&rows);
-        assert_eq!(view.claims().len(), 3);
-
-        let info = BuildInfo::new(None, None, BuildProfile::Silent, None);
-        let site = site::render(&view, &info).unwrap();
-        let html = std::str::from_utf8(&site.files()["index.html"]).unwrap();
-
-        assert_eq!(html.matches(REVIEW_RULE).count(), 1);
-        let supported_pos = html
-            .find("have been checked and found supported")
-            .expect("must contain have been checked and found supported");
-        let rule_pos = html.find(REVIEW_RULE).expect("must contain review rule");
-        let see_pos = html
-            .find("the claims register")
-            .expect("must contain the claims register");
-        assert!(
-            supported_pos < rule_pos,
-            "review rule must appear after 'have been checked and found supported'"
-        );
-        assert!(
-            rule_pos < see_pos,
-            "review rule must appear before the claims register link"
-        );
-
-        // Unreleased build with no claims recorded:
-        let (_model, view_empty) = build_public_view_with_claims(&[]);
-        assert_eq!(view_empty.claims().len(), 0);
-
-        let site_empty = site::render(&view_empty, &info).unwrap();
-        let html_empty = std::str::from_utf8(&site_empty.files()["index.html"]).unwrap();
-
-        assert!(html_empty.contains("No claims recorded."));
-        assert_eq!(html_empty.matches(REVIEW_RULE).count(), 1);
-        let no_claims_pos = html_empty
-            .find("No claims recorded.")
-            .expect("must contain No claims recorded.");
-        let rule_empty_pos = html_empty
-            .find(REVIEW_RULE)
-            .expect("must contain review rule");
-        let see_empty_pos = html_empty
-            .find("the claims register")
-            .expect("must contain the claims register");
-        assert!(no_claims_pos < rule_empty_pos);
-        assert!(rule_empty_pos < see_empty_pos);
-
-        // Released build: review rule is absent:
-        let planned = PlannedPaths::of(&["index.html", "claims.html"]);
-        let nav = nav::build(&view, &planned);
-        let released = edition_info("2026-03-01", 1);
-        let html_released = render_page(&FrameInput {
-            output_path: "index.html",
-            title: PRODUCT_TITLE,
-            page_area: None,
-            edition: &released,
-            store: &StoreContext::Public,
-            crumbs: &[],
-            main_html: "",
-            nav: &nav,
-        });
-        assert!(!html_released.contains(REVIEW_RULE));
     }
 }

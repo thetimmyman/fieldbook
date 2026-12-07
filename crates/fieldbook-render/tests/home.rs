@@ -427,10 +427,6 @@ mod home {
             main.contains("p/est-baseline-template.html"),
             "a template page is ready to reuse"
         );
-        assert!(
-            html.contains("href=\"index.html#areas\""),
-            "the aliases reach the anchor"
-        );
     }
 
     /// The `ChangeItem` rows of kind "Source update" in a built page.

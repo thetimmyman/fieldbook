@@ -169,8 +169,9 @@ mod build {
             index_html.contains("id=\"areas\""),
             "the home page has its area index"
         );
-        assert!(index_html.contains("<nav aria-label=\"Sections\">"));
-        assert!(index_html.contains("<details class=\"fold nav-more\">"));
+        assert!(index_html.contains("<aside class=\"wk-side\""));
+        assert!(index_html.contains("<header class=\"wk-top\">"));
+        assert!(!index_html.contains("<nav aria-label=\"Sections\">"));
         assert!(!index_html.contains("class=\"not-available\""));
     }
 

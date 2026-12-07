@@ -18,162 +18,56 @@ expression: html
 </head>
 <body>
 <a class="skip" href="#fb:main">Skip to content</a>
-<div class="app" data-route="p/cmp-withhold-case.html" data-page-id="cmp-withhold-case" data-section="areas" data-item="area-cmp">
-<aside class="sidebar" id="fb:sidebar" aria-label="Navigation">
-  <div class="brand">
-    <img class="brand-mark" src="data:image/svg+xml,%3C%73%76%67%20%78%6D%6C%6E%73%3D%22%68%74%74%70%3A%2F%2F%77%77%77%2E%77%33%2E%6F%72%67%2F%32%30%30%30%2F%73%76%67%22%20%76%69%65%77%42%6F%78%3D%22%30%20%30%20%36%34%20%36%34%22%20%72%6F%6C%65%3D%22%69%6D%67%22%20%61%72%69%61%2D%6C%61%62%65%6C%3D%22%46%69%65%6C%64%62%6F%6F%6B%22%3E%3C%64%65%66%73%3E%3C%6C%69%6E%65%61%72%47%72%61%64%69%65%6E%74%20%69%64%3D%22%74%2D%66%69%65%6C%64%62%6F%6F%6B%22%20%78%31%3D%22%30%22%20%79%31%3D%22%30%22%20%78%32%3D%22%30%22%20%79%32%3D%22%31%22%3E%3C%73%74%6F%70%20%6F%66%66%73%65%74%3D%22%30%22%20%73%74%6F%70%2D%63%6F%6C%6F%72%3D%22%23%31%62%32%32%32%33%22%2F%3E%3C%73%74%6F%70%20%6F%66%66%73%65%74%3D%22%31%22%20%73%74%6F%70%2D%63%6F%6C%6F%72%3D%22%23%30%65%31%32%31%33%22%2F%3E%3C%2F%6C%69%6E%65%61%72%47%72%61%64%69%65%6E%74%3E%3C%2F%64%65%66%73%3E%3C%67%3E%3C%72%65%63%74%20%78%3D%22%30%2E%35%22%20%79%3D%22%30%2E%35%22%20%77%69%64%74%68%3D%22%36%33%22%20%68%65%69%67%68%74%3D%22%36%33%22%20%72%78%3D%22%31%35%2E%35%22%20%66%69%6C%6C%3D%22%75%72%6C%28%23%74%2D%66%69%65%6C%64%62%6F%6F%6B%29%22%2F%3E%3C%72%65%63%74%20%78%3D%22%30%2E%35%22%20%79%3D%22%30%2E%35%22%20%77%69%64%74%68%3D%22%36%33%22%20%68%65%69%67%68%74%3D%22%36%33%22%20%72%78%3D%22%31%35%2E%35%22%20%66%69%6C%6C%3D%22%6E%6F%6E%65%22%20%73%74%72%6F%6B%65%3D%22%23%36%65%61%38%66%65%22%20%73%74%72%6F%6B%65%2D%6F%70%61%63%69%74%79%3D%22%30%2E%33%38%22%2F%3E%3C%67%20%74%72%61%6E%73%66%6F%72%6D%3D%22%74%72%61%6E%73%6C%61%74%65%28%38%20%38%29%20%73%63%61%6C%65%28%32%29%22%3E%3C%67%20%66%69%6C%6C%3D%22%6E%6F%6E%65%22%20%73%74%72%6F%6B%65%2D%77%69%64%74%68%3D%22%31%2E%38%22%20%73%74%72%6F%6B%65%2D%6C%69%6E%65%63%61%70%3D%22%72%6F%75%6E%64%22%20%73%74%72%6F%6B%65%2D%6C%69%6E%65%6A%6F%69%6E%3D%22%72%6F%75%6E%64%22%20%73%74%72%6F%6B%65%3D%22%23%65%64%66%30%65%39%22%3E%3C%70%61%74%68%20%64%3D%22%4D%31%32%20%36%2E%37%43%31%30%2E%31%20%35%2E%33%20%37%20%34%2E%38%20%33%2E%34%20%35%2E%35%76%31%32%2E%39%63%33%2E%36%2D%2E%37%20%36%2E%37%2D%2E%32%20%38%2E%36%20%31%2E%32%20%31%2E%39%2D%31%2E%34%20%35%2D%31%2E%39%20%38%2E%36%2D%31%2E%32%56%35%2E%35%43%31%37%20%34%2E%38%20%31%33%2E%39%20%35%2E%33%20%31%32%20%36%2E%37%5A%22%2F%3E%3C%70%61%74%68%20%64%3D%22%4D%31%32%20%36%2E%37%76%31%32%2E%39%22%2F%3E%3C%70%61%74%68%20%64%3D%22%4D%36%2E%32%20%31%30%2E%32%68%32%2E%39%22%2F%3E%3C%70%61%74%68%20%64%3D%22%4D%36%2E%32%20%31%33%2E%34%68%32%2E%39%22%2F%3E%3C%2F%67%3E%3C%67%20%66%69%6C%6C%3D%22%23%36%65%61%38%66%65%22%3E%3C%63%69%72%63%6C%65%20%63%78%3D%22%31%36%2E%34%22%20%63%79%3D%22%31%31%2E%31%22%20%72%3D%22%32%2E%31%22%2F%3E%3C%2F%67%3E%3C%2F%67%3E%3C%2F%67%3E%3C%2F%73%76%67%3E%0A" width="28" height="28" alt="" aria-hidden="true">
-    <div class="brand-text">
-      <div class="brand-title">Fieldbook</div>
-      <div class="brand-sub">Finance role workbench</div>
-    </div>
-    <button class="btn ghost icon-btn sidebar-close" id="fb:sidebarCloseBtn" type="button" aria-label="Close navigation">&times;</button>
-  </div>
-  <div class="sec-switch" id="fb:secSwitch" role="group" aria-label="Sections">
+<div class="app" data-route="p/cmp-withhold-case.html" data-page-id="cmp-withhold-case" data-edition="unreleased build">
+<div class="wk">
+<input class="wk-nav-toggle" type="checkbox" id="fb:nav" aria-label="Show the navigation">
+<aside class="wk-side" id="fb:sidebar" aria-label="Navigation">
+  <a class="wk-brand" href="../index.html"><i aria-hidden="true">F</i><span><b>Fieldbook</b><small>Finance knowledge book</small></span></a>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html">Ask the library</a></li>
+  </ul>
+  <div class="wk-side-h" id="fb:areasHead">Subject areas</div>
+  <ul aria-labelledby="fb:areasHead">
     
-  </div>
+  </ul>
   
   
-  <details class="fold nav-more">
-    <summary><b>Not built yet</b> <span class="fold-d">28</span></summary>
-    <div class="fold-b">
-      
-      <div class="nav-sub" role="presentation">Today</div>
-      
-      <p class="nav-line">Today is not available until Day 1.</p>
-      
-      <p class="nav-line">The app map is not available until Day 30.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Assistant</div>
-      
-      <p class="nav-line">The assistant is not available until Day 30.</p>
-      
-      <p class="nav-line">Handoff packs is not available until Day 30.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Work</div>
-      
-      <p class="nav-line">Bids is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Programs is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Close &#38; forecast is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Rates &#38; pools is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Suppliers &#38; make/buy is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Systems &#38; compliance is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">M&#38;A &#38; cases is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Actions &#38; calendar is not available until the ORG overlay, Release 2 or later.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Plan</div>
-      
-      <p class="nav-line">The 90-day plan is not available until Day 1.</p>
-      
-      <p class="nav-line">The curriculum is not available until Day 1.</p>
-      
-      <p class="nav-line">Stakeholders is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">Systems is not available until the ORG overlay, Release 2 or later.</p>
-      
-      <p class="nav-line">The artifact log is not available until the ORG overlay, Release 2 or later.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Areas</div>
-      
-      <p class="nav-line">Areas is not available until Day 1.</p>
-      
-      <p class="nav-line"><code>CMP</code> Compliance is not available until Day 1.</p>
-      
-      <p class="nav-line"><code>EST</code> Estimating is not available until Day 1.</p>
-      
-      <p class="nav-line"><code>PRC</code> Pricing is not available until Day 30.</p>
-      
-      
-      <div class="nav-sub" role="presentation">Library</div>
-      
-      <p class="nav-line">The library is not available until Day 1.</p>
-      
-      <p class="nav-line">The day-one binder is not available until Day 1.</p>
-      
-      <p class="nav-line">The claims register is not available until Day 1.</p>
-      
-      <p class="nav-line">The questions register is not available until Day 1.</p>
-      
-      <p class="nav-line">The conflicts register is not available until Day 1.</p>
-      
-      <p class="nav-line">The glossary is not available until Day 1.</p>
-      
-      <p class="nav-line">The sources register is not available until Day 1.</p>
-      
-      
-    </div>
-  </details>
-  
-  <div class="side-foot">
-    <div class="build-note" id="fb:sideFootNote">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-      <span><b>Public data only.</b> Company data is not connected.</span>
-    </div>
-    <button class="btn ghost sm keys-link" id="fb:keysBtn" type="button" hidden>Keyboard shortcuts <kbd>?</kbd></button>
-    <div class="byline">
-      <span>A personal working tool. Not an official company product.</span>
-    </div>
-  </div>
 </aside>
-<div class="shell">
-<header class="topbar">
-  <button class="btn ghost icon-btn menu-btn" id="fb:menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fb:sidebar">
-    <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+<label class="wk-scrim" for="fb:nav"></label>
+<div class="wk-col">
+<header class="wk-top">
+  <label class="wk-menu" for="fb:nav" aria-label="Open navigation"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></label>
+  <form class="wk-find" role="search" action="../search.html" method="get">
+    <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="fb:find" type="search" name="q" placeholder="Search the library" aria-label="Search the library" autocomplete="off">
+  </form>
+  <a class="wk-btn primary" href="../index.html"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg><span>Ask</span></a>
+  <button class="wk-btn icon wk-theme" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
+    <svg class="wk-ic wk-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
+    <svg class="wk-ic wk-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/></svg>
   </button>
-  <nav aria-label="Sections">
-    
-  </nav>
-  <div class="topbar-end">
-    <a class="searchbox" id="fb:searchBtn" href="../ids.html"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg><span>Search the library</span></a>
-    <a class="build-date-link" href="../about.html"><span class="sr-only">About this edition: </span><span class="chip">unreleased build</span></a>
-    <span class="build-chip" id="fb:frameChip" title="This build reads the public library only. Company data is not connected.">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-      <span>Public data only</span>
-    </span>
-    <button class="btn ghost icon-btn" id="fb:themeBtn" type="button" aria-label="Switch between light and dark theme" aria-pressed="false" title="Switch theme">
-      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
-    </button>
-  </div>
 </header>
 
-<nav class="crumbs" id="fb:crumbs" aria-label="Breadcrumb">
-  
-  
-  
-  <span aria-current="page">Areas</span>
-  
-  
-  <span class="sep" aria-hidden="true">/</span>
-  
-  <span aria-current="page">CMP · Compliance</span>
-  
-  
-  <span class="sep" aria-hidden="true">/</span>
-  
-  <span aria-current="page">Synthetic case study on business-system review and billing withhold</span>
-  
-  
+
+<nav class="wk-crumbs" id="fb:crumbs" aria-label="Breadcrumb">
+  <ol>
+    
+    
+    <li><span aria-current="page">Areas</span></li>
+    
+    
+    
+    <li><span aria-current="page">CMP · Compliance</span></li>
+    
+    
+    
+    <li><span aria-current="page">Synthetic case study on business-system review and billing withhold</span></li>
+    
+    
+  </ol>
 </nav>
 
-<div class="banners" id="fb:banners">
-
-<div class="banner warn build-status" role="region" aria-label="Build status">
-  <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2L8 2.5Z"/><path d="M8 6.5v3"/><circle cx="8" cy="11.2" r="0.6"/></svg>
-  <div class="body"><b>This is an unreleased build, not an edition.</b> 5 of 5 claims are AI-drafted; 4 of 5 are unchecked. 1 of 5 has been checked and found supported. Each page shows its review date; none is flagged as overdue. See the claims register.</div>
-</div>
-
-
-</div>
 <main id="fb:main" tabindex="-1"><div class="reader" id="fb:reader">
   <article class="prose">
     
@@ -548,7 +442,7 @@ Some records were omitted.
 </div></main>
 </div>
 </div>
-<div class="scrim" id="fb:scrim" hidden></div>
+</div>
 <dialog class="palette" id="fb:palette" aria-label="Search the library"></dialog>
 <dialog class="dlg" id="fb:keys" aria-labelledby="fb:keysTitle"></dialog>
 <div class="toast" id="fb:toast" role="status" aria-live="polite" hidden></div>

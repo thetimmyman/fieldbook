@@ -193,10 +193,7 @@ mod about {
         let site = built(fixture_tree(), &BuildInfo::default());
         let html = text(&site, about::OUTPUT_PATH);
         assert!(about_main(&html).contains(strings::unreleased_build()));
-        assert!(html.contains(&format!(
-            "<span class=\"chip\">{}</span>",
-            strings::unreleased_build()
-        )));
+        assert!(html.contains(&format!("data-edition=\"{}\"", strings::unreleased_build())));
         let toml = text(&site, "edition.toml");
         assert!(toml.starts_with("edition = \"unreleased\"\nnumber = 0\nbuilt = \"\"\n"));
         assert!(toml.contains("commit = \"\"\n"));
@@ -626,7 +623,7 @@ mod about {
         assert!(text(&site, "edition.toml").contains("\noriginals = 0\n"));
     }
 
-    /// The build-date element is the way to About from every page, in both of its forms.
+    /// The sidebar is the way to About from every page, in both of its forms.
     #[test]
     fn every_page_links_to_about() {
         for (tree, info) in [
@@ -642,7 +639,7 @@ mod about {
                 pages += 1;
                 let html = std::str::from_utf8(bytes).unwrap();
                 let link = format!(
-                    "<a class=\"build-date-link\" href=\"{}{}\">",
+                    "href=\"{}{}\"",
                     root_prefix_for_path(path),
                     about::OUTPUT_PATH
                 );
@@ -653,10 +650,10 @@ mod about {
     }
 
     #[test]
-    fn header_shows_edition_and_build_date_without_scripts() {
+    fn frame_carries_the_edition_for_the_print_footer() {
         let site = built(released_tree(), &released_info());
         let html = text(&site, "index.html");
-        let element = "<span class=\"chip build-date\">edition 007 · <time datetime=\"2026-03-01\">2026-03-01</time></span>";
+        let element = "data-edition=\"edition 007\"";
         assert!(html.contains(element), "{html}");
         assert!(text(&site, about::OUTPUT_PATH).contains(element));
         let main = text(&site, about::OUTPUT_PATH);

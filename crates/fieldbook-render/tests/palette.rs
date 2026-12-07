@@ -84,19 +84,28 @@ mod palette {
     }
 
     #[test]
-    fn every_page_has_the_trigger_as_a_link_to_the_id_list() {
+    fn every_page_has_the_search_form_as_a_get_to_the_search_page() {
         let site = built();
         assert!(
-            site.files().contains_key("ids.html"),
-            "the trigger's target is built"
+            site.files().contains_key("search.html"),
+            "the form's target is built"
         );
         for (path, html) in pages(&site) {
-            assert_eq!(html.matches("id=\"fb:searchBtn\"").count(), 1, "{path}");
-            let tag = tag_with(&html, "id=\"fb:searchBtn\"");
-            let href = format!("href=\"{}ids.html\"", prefix(&path));
+            assert_eq!(html.matches("id=\"fb:find\"").count(), 1, "{path}");
+            let input = tag_with(&html, "id=\"fb:find\"");
             assert!(
-                tag.starts_with("<a ") && tag.contains(&href),
-                "{path}: without scripts the trigger is a plain link, {href}: {tag}"
+                input.starts_with("<input ")
+                    && input.contains("type=\"search\"")
+                    && input.contains("name=\"q\""),
+                "{path}: the field is named q: {input}"
+            );
+            let form = tag_with(&html, "class=\"wk-find\"");
+            let action = format!("action=\"{}search.html\"", prefix(&path));
+            assert!(
+                form.starts_with("<form ")
+                    && form.contains(&action)
+                    && form.contains("method=\"get\""),
+                "{path}: without scripts the field is a plain GET form, {action}: {form}"
             );
         }
     }
@@ -115,11 +124,6 @@ mod palette {
                     "{path}: {id} is a native dialog"
                 );
             }
-            let keys = tag_with(&html, "id=\"fb:keysBtn\"");
-            assert!(
-                keys.starts_with("<button ") && keys.ends_with(" hidden>"),
-                "{path}: the Keyboard shortcuts link waits for the script: {keys}"
-            );
         }
     }
 

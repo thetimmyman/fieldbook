@@ -506,29 +506,18 @@ mod views {
         let site = built(tree_with(str::to_owned));
         let prc = page(&site, "a/prc.html");
         assert!(
-            prc.contains("<a href=\"../a/prc.html\" data-item=\"view-prc\" aria-current=\"page\">"),
+            prc.contains("<a href=\"../a/prc.html\" aria-current=\"page\">Pricing <em>"),
             "the view entry links to its page and is current on it"
         );
-        assert!(prc.contains("data-section=\"areas\" data-item=\"view-prc\""));
-        assert!(!prc.contains("data-item=\"area-prc\""));
-        assert_eq!(
-            prc.matches("aria-current=\"page\">").count(),
-            2,
-            "entry and crumb"
-        );
-        assert!(prc.contains("<div class=\"nav-sub\">Views over EST</div>"));
+        assert!(!prc.contains("data-section"));
         assert!(!prc.contains("Pricing is not available until"));
 
         let est = page(&site, "a/est.html");
         assert!(
-            est.contains("<a href=\"../a/prc.html\" data-item=\"view-prc\">"),
+            est.contains("<a href=\"../a/prc.html\">Pricing <em>"),
             "the view entry links from an area page and is not current there"
         );
-        assert!(est.contains("data-item=\"area-est\" aria-current=\"page\""));
-        assert!(est.contains("data-section=\"areas\" data-item=\"area-est\""));
-
-        let index = page(&site, "index.html");
-        assert!(index.contains("<a href=\"a/prc.html\" data-item=\"view-prc\">"));
+        assert!(est.contains("<a href=\"../a/est.html\" aria-current=\"page\">"));
     }
 
     #[test]
