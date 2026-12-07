@@ -383,6 +383,7 @@ a:hover {
 
 .wk-brand {
   display: flex;
+  justify-content: flex-start;
   align-items: center;
   gap: var(--space-2-5);
   padding: var(--space-1) var(--space-2) var(--space-4);
@@ -624,7 +625,7 @@ a:hover {
   color: var(--color-fg);
 }
 
-.wk-crumbs li + li::before {
+.wk-crumbs li:not(:last-child)::after {
   content: "\203A";
   margin: 0 var(--space-2);
   color: var(--color-border-strong);
