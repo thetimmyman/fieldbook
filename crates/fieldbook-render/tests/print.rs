@@ -635,17 +635,11 @@ mod print {
                 .expect("p/cmp-system-review.html in site files"),
         )
         .unwrap();
-        let review_by = page_html
-            .split("Review by <time datetime=\"")
-            .nth(1)
-            .and_then(|s| s.split('"').next())
-            .expect("review-by date on the standalone page");
         assert!(
-            a.contains(&format!(
-                "Review by <time datetime=\"{review_by}\">{review_by}</time>"
-            )),
-            "binder article prints the review-by date {review_by} the page shows"
+            !page_html.contains("Review by"),
+            "the standalone page shows no review-by line"
         );
+        assert!(a.contains("Review by <time datetime=\""), "binder keeps it");
         assert!(a.contains("SYNTHETIC-NOW."), "readiness notice");
         let never = a.find(&h3(strings::parts()[4])).unwrap();
         assert!(
@@ -766,19 +760,13 @@ mod print {
             let drb_end = banner_tag[drb_start..].find('"').unwrap() + drb_start;
             let banner_review_by = &banner_tag[drb_start..drb_end];
 
+            assert!(banner_review_by.len() == 10, "a review-by date");
             let page_path = format!("p/{id}.html");
-            let page_bytes = site
-                .files()
-                .get(&page_path)
-                .unwrap_or_else(|| panic!("{page_path} not found in site files"));
-            let page_html = std::str::from_utf8(page_bytes).unwrap();
-            let time_marker = "Review by <time datetime=\"";
-            let time_start = page_html.find(time_marker).unwrap() + time_marker.len();
-            let time_end = page_html[time_start..].find('"').unwrap() + time_start;
-            let page_review_by = &page_html[time_start..time_end];
-
-            assert_eq!(banner_review_by, page_review_by);
-            assert_eq!(a.contains("due-claims"), page_html.contains("due-claims"));
+            let page_html = std::str::from_utf8(site.files().get(&page_path).unwrap()).unwrap();
+            assert!(
+                !page_html.contains("fb:overdueBanner"),
+                "page has no banner"
+            );
         }
 
         let ids: Vec<&str> = html

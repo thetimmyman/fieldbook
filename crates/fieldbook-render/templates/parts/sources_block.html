@@ -1,7 +1,7 @@
 {% if article.sources_rows.is_empty() %}
 <p class="empty-part">{{ article.empty_part_text }}</p>
 {% else %}
-<ol>
+<ol aria-label="Sources cited on this page">
 {% for row in &article.sources_rows %}
   <li id="cite-{{ row.number }}">
     {% match &row.kind %}
@@ -14,10 +14,10 @@
     {% endif %}
     {% if let Some(r) = &c.reference %}
     {% include "parts/ref_source.html" %}
-    <small>Status: {{ c.status_word }}. <code>{{ c.claim_id }}</code> · <code>{{ r.version_id }}</code>
+    <small>Status: {{ c.status_word }}. {% if let Some(h) = &c.claim_href %}<a href="{{ h }}"><code>{{ c.claim_id }}</code></a>{% else %}<code>{{ c.claim_id }}</code>{% endif %} · <code>{{ r.version_id }}</code>
     {% else %}
     <p class="ref-src">No source yet.</p>
-    <small>Status: {{ c.status_word }}. <code>{{ c.claim_id }}</code>
+    <small>Status: {{ c.status_word }}. {% if let Some(h) = &c.claim_href %}<a href="{{ h }}"><code>{{ c.claim_id }}</code></a>{% else %}<code>{{ c.claim_id }}</code>{% endif %}
     {% endif %}
     {% when crate::sources_block::SourceRowKind::Version with (v) %}
     {% let r = &v.reference %}

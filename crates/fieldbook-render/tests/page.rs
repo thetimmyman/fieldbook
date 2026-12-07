@@ -14,6 +14,7 @@ mod page {
     use fieldbook_core::schema::ClaimRow;
     use fieldbook_core::strings;
     use fieldbook_render::chip;
+    use fieldbook_render::day_one;
     use fieldbook_render::inline::first_sentence_of_purpose;
     use fieldbook_render::links::{
         render_area_chip, render_citation_chip, render_claim_chip, render_conflict_chip,
@@ -158,7 +159,26 @@ mod page {
             .unwrap();
         let html = render_main(page, &view, &planned);
         let rendered_headings = extract_part_headings(&html);
-        let expected: Vec<String> = strings::parts().iter().map(|&s| s.to_owned()).collect();
+        // Purpose is the lead (no heading), Company calibration is a closed fold on a public
+        // build, Sources is `References` and Change note is `Page history`.
+        let expected: Vec<String> = strings::parts()[1..5]
+            .iter()
+            .map(|&s| s.to_owned())
+            .collect();
+        assert!(
+            html.contains("<div class=\"wk-lead\""),
+            "the Purpose is the lead"
+        );
+        assert!(html.contains("<h2>References</h2>"));
+        assert!(html.contains("<summary>Page history</summary>"));
+        let lead = html.find("<div class=\"wk-lead\"").unwrap();
+        let rule = html.find("<section class=\"part\"").unwrap();
+        let refs = html.find("<h2>References</h2>").unwrap();
+        let history = html.find("<summary>Page history</summary>").unwrap();
+        assert!(
+            lead < rule && rule < refs && refs < history,
+            "article order"
+        );
         if rendered_headings != expected {
             for (idx, (got, exp)) in rendered_headings.iter().zip(expected.iter()).enumerate() {
                 if got != exp {
@@ -431,8 +451,8 @@ mod page {
             "row 1 must contain CL-CMP-0001"
         );
         assert!(
-            row1_slice.contains("data-claim="),
-            "row 1 claim row must have data-claim="
+            row1_slice.contains("Status: "),
+            "row 1 claim row must carry its status line"
         );
 
         // Row 2 is the version with locator sec. 1: no data-claim=, back to text lists two links a and b.
@@ -445,7 +465,7 @@ mod page {
             "row 2 must contain locator sec. 1"
         );
         assert!(
-            !row2_slice.contains("data-claim="),
+            !row2_slice.contains("Status: "),
             "direct source-version row must not invent a claim"
         );
         assert!(
@@ -661,18 +681,19 @@ mod page {
         );
     }
 
+    /// The `wk-cat` section of a page list by its heading (`Related pages`, `What links here`).
     fn rail_section(html: &str, label: &str) -> String {
-        let start_tag = format!("<section class=\"rail-sec rail-list\" aria-label=\"{label}\">");
+        let anchor = match label {
+            "Related" => "related-pages",
+            _ => "what-links-here",
+        };
+        let start_tag = format!("<section class=\"wk-cat\" id=\"{anchor}\">");
         let Some(start_idx) = html.find(&start_tag) else {
-            panic!("missing rail section with label `{label}` in html:\n{html}");
+            panic!("missing list section `{anchor}` in html:\n{html}");
         };
         let rest = &html[start_idx..];
         let end_tag = "</section>";
-        let Some(end_idx) = rest.find(end_tag) else {
-            panic!(
-                "missing closing tag `{end_tag}` for rail section with label `{label}` in html:\n{html}"
-            );
-        };
+        let end_idx = rest.find(end_tag).expect("closing tag");
         rest[..end_idx + end_tag.len()].to_owned()
     }
 
@@ -696,9 +717,10 @@ mod page {
             sec.contains(&format!(">{expected_title}</a>")),
             "expected link text to be full title of cmp-system-review, got:\n{sec}"
         );
+        assert!(sec.contains("<h2>Related pages</h2>"), "{sec}");
         assert!(
-            sec.contains("(1)"),
-            "expected count (1) in Related section, got:\n{sec}"
+            sec.contains("<span class=\"wk-tag\">"),
+            "plain type tag: {sec}"
         );
     }
 
@@ -744,10 +766,8 @@ mod page {
             "decision brief must precede procedure in title order"
         );
 
-        assert!(
-            sec.contains("(2)"),
-            "expected count (2) in Linked from, got:\n{sec}"
-        );
+        assert!(sec.contains("<h2>What links here</h2>"), "{sec}");
+        assert_eq!(sec.matches("<li>").count(), 2, "{sec}");
 
         assert!(
             !sec.contains("cmp-system-review.html"),
@@ -791,44 +811,15 @@ mod page {
         let html = render_main(page, &view, &planned);
         let sec = rail_section(&html, "Linked from");
 
+        let fold_split: Vec<&str> = sec.split("<details class=\"wk-more\">").collect();
+        assert_eq!(fold_split.len(), 2, "one fold of the rest: {sec}");
+        assert_eq!(fold_split[0].matches("<li>").count(), 8, "{sec}");
         assert!(
-            sec.contains("(14)"),
-            "expected count (14) in Linked from, got:\n{sec}"
+            fold_split[1].starts_with("<summary>Show the other 6 pages</summary>"),
+            "{sec}"
         );
-
-        let fold_split: Vec<&str> = sec.split("<details class=\"fold\">").collect();
-        assert_eq!(
-            fold_split.len(),
-            2,
-            "expected exactly one <details class=\"fold\"> in Linked from section, got:\n{sec}"
-        );
-        let outside = fold_split[0];
-        let inside = fold_split[1];
-
-        assert_eq!(
-            outside.matches("<li>").count(),
-            10,
-            "expected exactly 10 <li> rows outside the fold, got:\n{outside}"
-        );
-
-        assert!(
-            inside.starts_with("<summary><b>4 more</b></summary>"),
-            "expected summary <b>4 more</b> at start of fold, got:\n{inside}"
-        );
-        assert_eq!(
-            inside.matches("<li>").count(),
-            4,
-            "expected exactly 4 <li> rows inside the fold, got:\n{inside}"
-        );
-
-        let details_start = sec.find("<details").expect("<details element");
-        let details_end = sec[details_start..].find('>').expect("details tag end");
-        let details_tag = &sec[details_start..details_start + details_end + 1];
-        assert_eq!(details_tag, "<details class=\"fold\">");
-        assert!(
-            !details_tag.contains("open"),
-            "<details> must not have an open attribute, got: {details_tag}"
-        );
+        assert_eq!(fold_split[1].matches("<li>").count(), 6, "{sec}");
+        assert!(!sec.contains(" open"), "the fold starts closed");
     }
 
     #[test]
@@ -873,29 +864,11 @@ mod page {
             .unwrap();
         let html = render_main(page, &view, &planned);
 
-        let related_sec = rail_section(&html, "Related");
         assert!(
-            related_sec.contains("No related pages listed."),
-            "Related empty state text missing, got:\n{related_sec}"
+            !html.contains("related-pages") && !html.contains("what-links-here"),
+            "an empty list draws no group"
         );
-        assert!(
-            !related_sec.contains("<ul>"),
-            "Related empty state must not contain <ul>, got:\n{related_sec}"
-        );
-        assert!(
-            !related_sec.contains('('),
-            "Related empty state must not contain '(' count, got:\n{related_sec}"
-        );
-
-        let linked_from_sec = rail_section(&html, "Linked from");
-        assert!(
-            linked_from_sec.contains("No page links here."),
-            "Linked from empty state text missing, got:\n{linked_from_sec}"
-        );
-        assert!(
-            !linked_from_sec.contains("<ul>"),
-            "Linked from empty state must not contain <ul>, got:\n{linked_from_sec}"
-        );
+        assert!(!html.contains("No related pages listed."));
     }
 
     #[test]
@@ -1008,7 +981,8 @@ mod page {
             .iter()
             .find(|p| p.id.as_str() == "cmp-system-review")
             .unwrap();
-        let html = render_main(page, &view, &planned);
+        assert!(!render_main(page, &view, &planned).contains("Review by"));
+        let html = day_one::render(&view, &BuildInfo::default()).unwrap();
         assert!(
             html.contains("Review by <time datetime=\"2027-02-28\">2027-02-28</time>"),
             "expected review_by counted from the newest Change note entry, got:\n{html}"
@@ -1029,16 +1003,13 @@ mod page {
             page_review_by(&page.meta, newest_change_note_date(&page.body), &all_claims)
                 .to_string();
 
-        let html = render_main(page, &view, &planned);
+        assert!(!render_main(page, &view, &planned).contains("Review by"));
+        let html = day_one::render(&view, &BuildInfo::default()).unwrap();
         let expected_tag =
             format!("Review by <time datetime=\"{expected_date}\">{expected_date}</time>");
         assert!(
             html.contains(&expected_tag),
             "expected computed review_by `{expected_tag}`, got:\n{html}"
-        );
-        assert!(
-            html.contains(&format!("data-review-by=\"{expected_date}\" hidden")),
-            "expected overdue review banner with data-review-by=\"{expected_date}\" and hidden"
         );
     }
 
@@ -1048,14 +1019,18 @@ mod page {
     fn overdue_claim_uses_verify_command_chip() {
         const APP_JS: &str = include_str!("../assets/app.js");
         let row = "data-claim-review-by=";
-        let (_model, view) = load_view(fixture_tree());
+        let mut tree = fixture_tree();
+        tree.insert_bytes(
+            "corpus/changes.md",
+            b"# Changes\n\nSynthetic changes log.\n\n## edition-001\n\n- Added: initial.\n",
+        );
+        let (_model, view) = load_view(tree);
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
         let page = view
             .pages()
             .iter()
             .find(|p| p.id.as_str() == "cmp-system-review")
             .unwrap();
-        let html = render_main(page, &view, &planned);
         let claim = view
             .claims()
             .iter()
@@ -1068,11 +1043,6 @@ mod page {
             .max(claim.value.verified_on)
             .unwrap();
         let date = fieldbook_core::date::review_by(base, claim.value.volatility);
-        assert!(
-            html.contains(&format!("{row}\"{date}\" hidden")),
-            "the row must carry the computed date and start hidden:\n{html}"
-        );
-
         // Neither branch changes the rows: the due ids, their dates and the hidden start.
         let from_path = "p/cmp-system-review.html";
         let ids = [
@@ -1123,26 +1093,22 @@ mod page {
             "{landed}"
         );
 
-        // The page takes its branch from the one value.
+        // The day-one binder takes its branch from the one value; the page shows no such rows.
+        let html = day_one::render(&view, &released_build()).unwrap();
         assert_eq!(html.contains("fieldbook verify"), chip::VERIFY_LANDED);
         assert_eq!(html.contains(landing), !chip::VERIFY_LANDED);
-
         assert!(html.contains("<div class=\"due-claims\" hidden><details class=\"fold\"><summary><b>Claims due for a check</b> <span class=\"due-count mono\"></span></summary>"));
-        assert!(
-            html.find("<details class=\"fold\"><summary><b>Claims due")
-                .unwrap()
-                < html.find(row).unwrap()
-                && html.find(row).unwrap() < html.find("</details></div>").unwrap(),
-            "the fold holds the rows, closed by default"
-        );
-        let banner_end = html.find("<header class=\"page-head\">").unwrap();
-        assert!(
-            html.find(row).unwrap() < banner_end,
-            "the rows sit in the overdue banner"
-        );
 
         // A claim with neither `as_of` nor `verified_on` has an unknown date: no row, no chip.
+        let known_rows = day_one::render(&view, &released_build())
+            .unwrap()
+            .matches(row)
+            .count();
         let mut tree = fixture_tree();
+        tree.insert_bytes(
+            "corpus/changes.md",
+            b"# Changes\n\nSynthetic changes log.\n\n## edition-001\n\n- Added: initial.\n",
+        );
         let claims = tree.get_bytes("corpus/registers/claims.csv").unwrap();
         let claims = std::str::from_utf8(claims).unwrap();
         let mut rows = csv_rows(claims);
@@ -1165,17 +1131,24 @@ mod page {
             .iter()
             .find(|p| p.id.as_str() == "cmp-system-review")
             .unwrap();
-        let unknown = render_main(page, &view, &planned);
+        let unknown = day_one::render(&view, &released_build()).unwrap();
         assert!(
-            !unknown.contains(row) && !unknown.contains("due-claims") && !unknown.contains(landing),
+            unknown.matches(row).count() < known_rows,
             "an unknown review date is never overdue:\n{unknown}"
         );
+        let _ = page;
 
         // The viewer's own date decides, in the page script; the build reads no clock.
         assert!(APP_JS.contains("rows[j].getAttribute('data-claim-review-by')"));
         assert!(APP_JS.contains("claimBy && today > claimBy"));
         assert!(APP_JS.contains("rows[j].hidden = false"));
         assert!(APP_JS.contains("dueCount.textContent = String(dueRows)"));
+    }
+
+    fn released_build() -> BuildInfo {
+        let date = CivilDate::parse("2026-03-01").unwrap();
+        let sha = "0123456789abcdef0123456789abcdef01234567".to_owned();
+        BuildInfo::new(Some(date), Some(sha), BuildProfile::Silent, None)
     }
 
     fn csv_rows(text: &str) -> Vec<Vec<String>> {
@@ -1207,13 +1180,14 @@ mod page {
             .unwrap();
         let html = render_main(page, &view, &planned);
         assert!(
-            html.contains("<span class=\"unver\">Never verified</span>"),
-            "unverified claim must show `<span class=\"unver\">Never verified</span>`, got:\n{html}"
+            !html.contains("Never verified"),
+            "no warning theater:\n{html}"
         );
         assert!(
-            APP_CSS.contains(".unver") && APP_CSS.contains("color: var(--color-warn);"),
-            ".unver in app.css must be styled with var(--color-warn)"
+            html.contains("Status: Unchecked."),
+            "an unchecked claim reads as one quiet status line:\n{html}"
         );
+        assert!(!html.contains("class=\"unver\""));
     }
 
     #[test]
@@ -1228,10 +1202,11 @@ mod page {
         let html = render_main(page, &view, &planned);
         assert!(
             html.contains(
-                "<p class=\"change\"><span class=\"chip\">NEW_KNOWLEDGE</span> <time datetime=\"2026-02-01\">2026-02-01</time> Added the synthetic business-system review concept page.</p>"
+                "<p class=\"wk-meta\"><time datetime=\"2026-02-01\">2026-02-01</time> · New knowledge: Added the synthetic business-system review concept page.</p>"
             ),
-            "expected structured change note chip, <time>, and sentence, got:\n{html}"
+            "expected the dated change in Page history, got:\n{html}"
         );
+        assert!(html.contains("Page <code>cmp-system-review</code>"));
     }
 
     #[test]
@@ -1244,12 +1219,14 @@ mod page {
             .find(|p| p.id.as_str() == "cmp-system-review")
             .unwrap();
         let html = render_main(page, &view, &planned);
-        let headings = extract_part_headings(&html);
-        assert_eq!(headings.len(), 8);
-        assert_eq!(
-            headings.last().map(String::as_str),
-            Some(strings::parts()[7])
+        let refs = html.find("<h2>References</h2>").unwrap();
+        let history = html.find("<summary>Page history</summary>").unwrap();
+        assert!(refs < history, "Page history closes the article");
+        assert!(
+            html.contains("<details class=\"wk-more wk-history\""),
+            "Page history is a closed details"
         );
+        assert!(!html[history - 80..history].contains(" open"));
     }
 
     #[test]
@@ -1380,7 +1357,7 @@ mod page {
         let html = render_main(page, &view, &planned);
 
         assert!(
-            html.contains("Held: Held &lt;for&gt; review &amp; test."),
+            html.contains("Held: Held &#60;for&#62; review &#38; test."),
             "the escaped hold reason must show beside the held citation: {html}"
         );
         assert!(
@@ -1398,38 +1375,47 @@ mod page {
     }
 
     #[test]
-    fn unreleased_page_has_no_overdue_banner() {
-        let (_model, view) = load_view(fixture_tree());
-        let ctx = site::render_context(&view, &BuildInfo::default()).unwrap();
-        let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
-        let navigation = nav::build(&view, &planned);
-        let page = view
-            .pages()
-            .iter()
-            .find(|p| p.id.as_str() == "cmp-system-review")
-            .unwrap();
-        let html = render_page(page, &view, &ctx, &navigation, &planned);
-
-        assert!(!html.contains("fb:overdueBanner"));
-        assert!(!html.contains("Review overdue"));
-        assert!(!html.contains("due-claims"));
-        assert!(!html.contains("data-claim-review-by"));
-        assert!(html.contains("Review by <time datetime="));
-    }
-
-    #[test]
-    fn released_page_keeps_overdue_banner() {
+    fn pages_carry_no_warning_chrome_released_or_not() {
         let mut tree = fixture_tree();
         tree.insert_bytes(
             "corpus/changes.md",
             b"# Changes\n\nSynthetic changes log.\n\n## edition-001\n\n- Added: initial.\n",
         );
-        let (_model, view) = load_view(tree);
         let date = CivilDate::parse("2026-03-01").unwrap();
         let sha = "0123456789abcdef0123456789abcdef01234567".to_owned();
-        let released_info = BuildInfo::new(Some(date), Some(sha), BuildProfile::Silent, None);
-        let ctx = site::render_context(&view, &released_info).unwrap();
+        let released = BuildInfo::new(Some(date), Some(sha), BuildProfile::Silent, None);
+        for (tree, info) in [(fixture_tree(), BuildInfo::default()), (tree, released)] {
+            let (_model, view) = load_view(tree);
+            let ctx = site::render_context(&view, &info).unwrap();
+            let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
+            let navigation = nav::build(&view, &planned);
+            let page = view
+                .pages()
+                .iter()
+                .find(|p| p.id.as_str() == "cmp-system-review")
+                .unwrap();
+            let html = render_page(page, &view, &ctx, &navigation, &planned);
+            for gone in [
+                "fb:overdueBanner",
+                "Review overdue",
+                "Review by",
+                "Never verified",
+                "due-claims",
+                "data-claim-review-by",
+                "SYNTHETIC-NOW",
+                "chip-row",
+                "Copy link",
+            ] {
+                assert!(!html.contains(gone), "`{gone}` must not appear");
+            }
+        }
+    }
+
+    #[test]
+    fn article_has_the_wiki_layout() {
+        let (_model, view) = load_view(fixture_tree());
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
+        let ctx = site::render_context(&view, &BuildInfo::default()).unwrap();
         let navigation = nav::build(&view, &planned);
         let page = view
             .pages()
@@ -1437,14 +1423,33 @@ mod page {
             .find(|p| p.id.as_str() == "cmp-system-review")
             .unwrap();
         let html = render_page(page, &view, &ctx, &navigation, &planned);
-
-        assert!(html.contains("id=\"fb:overdueBanner\""));
-        assert!(html.contains("data-review-by=\""));
-        let banner_start = html.find("id=\"fb:overdueBanner\"").unwrap();
-        let banner_tag_end = html[banner_start..].find('>').unwrap();
-        let banner_tag = &html[banner_start..banner_start + banner_tag_end];
-        assert!(banner_tag.contains("hidden"));
-        assert!(html.contains("Review overdue."));
-        assert!(!html.contains("This is an unreleased build"));
+        let h1 = html.find("<h1 class=\"wk-h1\">").unwrap();
+        let before_title = &html[..h1];
+        assert!(
+            !before_title.contains("CMP") || !before_title.contains("class=\"chip"),
+            "no chip row of codes above the title"
+        );
+        let glance = html.find("<h2>At a glance</h2>").unwrap();
+        for label in ["Area", "Subarea", "Type", "As of"] {
+            assert!(
+                html[glance..].contains(&format!("<dt>{label}</dt>")),
+                "{label}"
+            );
+        }
+        assert!(html.contains("Claims</dt>"));
+        assert!(html.contains(" cited</dd>"));
+        assert!(html.contains("<h2>On this page</h2>"));
+        assert!(html.contains("<li id=\"cite-1\">"));
+        let refs = html.find("<h2>References</h2>").unwrap();
+        let after = &html[refs..];
+        assert!(
+            after.contains("<code>CL-CMP-0001</code>"),
+            "ids sit in References"
+        );
+        let body = &html[h1..refs];
+        assert!(
+            !body.contains("CL-CMP-0001") && !body.contains("S-0001-v1"),
+            "record ids appear only in References and Page history"
+        );
     }
 }

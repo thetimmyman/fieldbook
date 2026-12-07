@@ -204,15 +204,21 @@ mod page_types {
     }
 
     fn company_section(html: &str) -> &str {
-        const START_TAG: &str = "<section class=\"part\" aria-labelledby=\"company-calibration\">";
-        const END_TAG: &str = "</section>";
-        let start = html.find(START_TAG).unwrap_or_else(|| {
-            panic!("company-calibration section `{START_TAG}` not found in html")
-        });
-        let end_rel = html[start..].find(END_TAG).unwrap_or_else(|| {
-            panic!("closing `{END_TAG}` for company-calibration section not found")
-        });
-        &html[start..start + end_rel + END_TAG.len()]
+        const FOLD: &str = "<details class=\"fold company-fold\" id=\"company-calibration\">";
+        const OPEN: &str = "<section class=\"part\" aria-labelledby=\"company-calibration\">";
+        let (start, end_tag) = html.find(FOLD).map_or_else(
+            || {
+                let at = html
+                    .find(OPEN)
+                    .unwrap_or_else(|| panic!("company-calibration part not found in html"));
+                (at, "</section>")
+            },
+            |at| (at, "</details>"),
+        );
+        let end_rel = html[start..]
+            .find(end_tag)
+            .unwrap_or_else(|| panic!("closing `{end_tag}` for company-calibration not found"));
+        &html[start..start + end_rel + end_tag.len()]
     }
 
     #[test]
@@ -234,7 +240,6 @@ mod page_types {
             .iter()
             .map(|&s| s.to_owned())
             .collect();
-        expected.push(strings::parts()[6].to_owned());
 
         for exp in &expected {
             assert!(
@@ -244,7 +249,11 @@ mod page_types {
         }
         assert_eq!(
             rendered_headings, expected,
-            "brief parts must appear in exact brief_parts order followed by Sources"
+            "brief parts must appear in exact brief_parts order"
+        );
+        assert!(
+            html.contains("<h2>References</h2>"),
+            "the brief closes with References"
         );
     }
 
@@ -723,9 +732,9 @@ mod page_types {
             .find(|p| p.id.as_str() == "mkt-peer-alpha")
             .unwrap();
         let html = render_page(page, &view, &ctx, &nav, &planned);
-        assert!(html.contains("<h1>Synthetic peer alpha profile</h1>"));
-        assert!(html.contains("<span class=\"chip\">peers</span>"));
-        assert!(html.contains("MKT"));
+        assert!(html.contains("<h1 class=\"wk-h1\">Synthetic peer alpha profile</h1>"));
+        assert!(html.contains("<dt>Subarea</dt>"));
+        assert!(html.contains("<dd>Peers</dd>"), "{html}");
     }
 
     fn render_fixture_golden(page_id: &str) -> String {
@@ -793,48 +802,27 @@ mod page_types {
             let html = render_main(page, &view, &planned);
             let sec = company_section(&html);
 
-            assert_eq!(
-                sec.matches("<details class=\"fold company-fold\">").count(),
-                1,
-                "page `{page_id}` company section must contain exactly one <details class=\"fold company-fold\">"
+            assert!(
+                sec.starts_with("<details class=\"fold company-fold\" id=\"company-calibration\">"),
+                "page `{page_id}` company part is a closed fold: {sec}"
             );
             assert!(
-                !sec.contains("<details class=\"fold company-fold\" open"),
-                "page `{page_id}` company fold must not carry open attribute"
+                !sec.contains(" open"),
+                "page `{page_id}` fold must start closed"
             );
             assert!(
-                !sec.contains(" open>"),
-                "page `{page_id}` details element must not contain open>"
+                !sec.contains("<h2"),
+                "page `{page_id}` the fold takes no heading of its own"
             );
             assert!(
                 sec.contains("<summary><b>Company questions</b>"),
                 "page `{page_id}` company section must contain <summary><b>Company questions</b>"
             );
-
-            let h2_pos = sec
-                .find("<h2 id=\"company-calibration\">Company calibration</h2>")
-                .unwrap_or_else(|| {
-                    panic!("page `{page_id}` missing <h2 id=\"company-calibration\"> heading")
-                });
-            let details_pos = sec
-                .find("<details")
-                .unwrap_or_else(|| panic!("page `{page_id}` missing <details in company section"));
+            let summary_start = sec.find("<summary>").unwrap();
+            let summary_end = sec.find("</summary>").unwrap() + "</summary>".len();
             assert!(
-                h2_pos < details_pos,
-                "page `{page_id}` <h2 id=\"company-calibration\"> heading must come before <details in company section"
-            );
-
-            let summary_start = sec
-                .find("<summary>")
-                .unwrap_or_else(|| panic!("page `{page_id}` missing <summary> in company section"));
-            let summary_end = sec.find("</summary>").unwrap_or_else(|| {
-                panic!("page `{page_id}` missing </summary> in company section")
-            }) + "</summary>".len();
-            let heading_len = "<h2 id=\"company-calibration\">Company calibration</h2>".len();
-            let summary_len = summary_end - summary_start;
-            assert!(
-                sec.len() > heading_len + summary_len || sec.contains(strings::empty_part()),
-                "page `{page_id}` company section must contain part 6 text (longer than heading+summary or empty_part)"
+                sec.len() > summary_end - summary_start || sec.contains(strings::empty_part()),
+                "page `{page_id}` company fold must contain part 6 text"
             );
 
             if page_id == "cmp-system-review" {
@@ -858,7 +846,11 @@ mod page_types {
     fn company_calibration_keeps_part_order() {
         let (_model, view) = load_view(fixture_tree());
         let planned = PlannedPaths::of(SNAPSHOT_PLANNED);
-        let expected_parts: Vec<String> = strings::parts().iter().map(|&s| s.to_owned()).collect();
+        // Purpose is the lead, Company calibration a closed fold, Sources `References`.
+        let expected_parts: Vec<String> = strings::parts()[1..5]
+            .iter()
+            .map(|&s| s.to_owned())
+            .collect();
 
         for page_id in COMPANY_PART_PAGES {
             let page = find_page(&view, page_id);
@@ -870,27 +862,19 @@ mod page_types {
                 "page `{page_id}` parts must match frozen strings::parts() order"
             );
 
-            assert!(
-                html.contains("<a href=\"#company-calibration\">Company calibration</a>"),
-                "page `{page_id}` table of contents must link to #company-calibration"
-            );
-
             let pos_never_confuse = html
                 .find("<h2 id=\"never-confuse\">")
                 .unwrap_or_else(|| panic!("page `{page_id}` missing <h2 id=\"never-confuse\">"));
             let pos_company_calibration = html
-                .find("<h2 id=\"company-calibration\">")
-                .unwrap_or_else(|| {
-                    panic!("page `{page_id}` missing <h2 id=\"company-calibration\">")
-                });
+                .find("id=\"company-calibration\"")
+                .unwrap_or_else(|| panic!("page `{page_id}` missing company-calibration"));
             let pos_sources = html
-                .find("<h2 id=\"sources\">")
-                .unwrap_or_else(|| panic!("page `{page_id}` missing <h2 id=\"sources\">"));
-
+                .find("<h2>References</h2>")
+                .unwrap_or_else(|| panic!("page `{page_id}` missing References"));
             assert!(
                 pos_company_calibration > pos_never_confuse
                     && pos_company_calibration < pos_sources,
-                "page `{page_id}`: byte position of <h2 id=\"company-calibration\"> ({pos_company_calibration}) must be greater than <h2 id=\"never-confuse\"> ({pos_never_confuse}) and less than <h2 id=\"sources\"> ({pos_sources})"
+                "page `{page_id}`: Company calibration sits between Never confuse and References"
             );
         }
     }

@@ -54,11 +54,15 @@ expression: html
   <ol>
     
     
-    <li><span aria-current="page">Areas</span></li>
+    <li><span aria-current="page">Home</span></li>
     
     
     
-    <li><span aria-current="page">EST · Estimating</span></li>
+    <li><span aria-current="page">Estimating</span></li>
+    
+    
+    
+    <li><span aria-current="page">Pricing</span></li>
     
     
     
@@ -68,164 +72,143 @@ expression: html
   </ol>
 </nav>
 
-<main id="fb:main" tabindex="-1"><div class="reader" id="fb:reader">
-  <article class="prose">
+<main id="fb:main" tabindex="-1"><div class="wk-art" id="fb:reader">
+  <article class="wk-text">
+    <h1 class="wk-h1">Synthetic fill-in template for a cost baseline update note</h1>
     
     
-    <div class="banner" role="region" aria-label="Readiness notice">
-      <div class="body"><b>SYNTHETIC-NOW.</b> Uses synthetic example figures; replace with company records before operational use.</div>
-    </div>
+    <p class="wk-note" role="note">The figures on this page are synthetic examples. Replace them with company records before using them.</p>
     
     
-
-    <header class="page-head">
-      <div class="eyebrow">
-        <span class="chip accent">EST · Estimating</span>
-        <span class="chip">pricing</span>
-        <span class="chip">template</span>
-        <span class="chip">Stage 6</span>
-        <span class="chip"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Draft</span></span>
-        
-        <span class="chip">public</span>
-        
-      </div>
-      <h1>Synthetic fill-in template for a cost baseline update note</h1>
-      <div class="meta-row">
-  <span>As of <time datetime="2026-02-01">2026-02-01</time></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span>Review by <time datetime="2026-07-31">2026-07-31</time></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span><b>0 of 1</b> claims supported</span>
-  <span class="sep" aria-hidden="true">·</span>
-  
-  <span>Last verified <span class="unver">Never verified</span></span>
-  
-  <span class="sep" aria-hidden="true">·</span>
-  <span>Readiness <b>SYNTHETIC-NOW</b></span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span class="mono">est-baseline-template</span>
-</div>
-      <div class="page-actions">
-        <button type="button" class="btn sm" id="fb:copyLinkBtn" data-copy-link="est-baseline-template">Copy link</button>
-        <div class="seg" id="fb:wordingSeg" role="group" aria-label="Wording">
-          <button type="button" data-wording="both" aria-pressed="true">Both</button>
-          <button type="button" data-wording="plain" aria-pressed="false">Plain</button>
-        </div>
-      </div>
-    </header>
-
-    
-    <section class="part" aria-labelledby="purpose">
-      <h2 id="purpose">Purpose</h2>
-      
+    <div class="wk-lead" id="purpose">
       <p>Provide a blank text template for recording a synthetic <span class="term" data-pv="term:cost_baseline" data-pv-title="cost baseline" data-pv-body="Synthetic time-phased budget basis used to measure synthetic estimating variance.">cost baseline</span> update.</p>
 
-      
-    </section>
+    </div>
+    
+    <aside class="wk-glance wk-inline" aria-label="At a glance">
+      <h2>At a glance</h2>
+<dl>
+  
+  <dt>Area</dt>
+  <dd>Estimating</dd>
+  
+  <dt>Subarea</dt>
+  <dd>Pricing</dd>
+  
+  <dt>Type</dt>
+  <dd>Template</dd>
+  
+  <dt>As of</dt>
+  <dd>2026-02-01</dd>
+  
+  <dt>Sources</dt>
+  <dd>1</dd>
+  
+  <dt>Claims</dt>
+  <dd>1 cited</dd>
+  
+</dl>
+    </aside>
+    
 
-    <section class="part" aria-labelledby="the-rule">
-      <h2 id="the-rule">The rule</h2>
+    <div class="wk-prose prose">
       
-      <p>Submit the completed synthetic form within the 10 days <span class="term" data-pv="term:rate_window" data-pv-title="rate window" data-pv-body="Synthetic period allowed to complete a forward pricing rate check.">rate window</span> <a id="cite-ref-1-1" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="CL-EST-0003" data-pv-body="Synthetic rate review window is 10 days under current guidance." aria-label="Source 1">1</a>.</p>
+
+
+<section class="part" aria-labelledby="the-rule">
+  <h2 id="the-rule">The rule</h2>
+  
+  <p>Submit the completed synthetic form within the 10 days <span class="term" data-pv="term:rate_window" data-pv-title="rate window" data-pv-body="Synthetic period allowed to complete a forward pricing rate check.">rate window</span> <a id="cite-ref-1-1" class="cite-n" href="#cite-1" data-pv="cite:1" data-pv-title="Source 1" data-pv-body="Synthetic rate review window is 10 days under current guidance." aria-label="Source 1">1</a>.</p>
 <pre><code>Baseline ID: ____
 Rate window check: ____
 Escalation assumption: ____
 Reviewer role: ____
 </code></pre>
 
-      
-    </section>
+  
+</section>
 
-    <section class="part" aria-labelledby="how-it-works">
-      <h2 id="how-it-works">How it works</h2>
-      
-      <p>Copy the fenced text block into a working note and fill each line before the rate review.</p>
 
-      
-    </section>
 
-    <section class="part" aria-labelledby="worked-example">
-      <h2 id="worked-example">Worked example</h2>
-      
-      <p>Synthetic example. The numbers are made up.</p>
+<section class="part" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How it works</h2>
+  
+  <p>Copy the fenced text block into a working note and fill each line before the rate review.</p>
+
+  
+</section>
+
+
+<section class="part" aria-labelledby="worked-example">
+  <h2 id="worked-example">Worked example</h2>
+  
+  <p>Synthetic example. The numbers are made up.</p>
 <p>An estimator fills all 4 lines for baseline B-101 in 15 minutes before the review meeting.</p>
 
-      
-    </section>
+  
+</section>
 
-    <section class="part" aria-labelledby="never-confuse">
-      <h2 id="never-confuse">Never confuse</h2>
-      
-      <p>Do not confuse a blank synthetic text template with an approved decision package.</p>
+<section class="part" aria-labelledby="never-confuse">
+  <h2 id="never-confuse">Never confuse</h2>
+  
+  <p>Do not confuse a blank synthetic text template with an approved decision package.</p>
 
-      
-      
-    </section>
+  
+  
+</section>
 
-    <section class="part" aria-labelledby="company-calibration">
-      <h2 id="company-calibration">Company calibration</h2>
-      
-      <details class="fold company-fold">
-        <summary><b>Company questions</b> <span class="meta">1 to settle with company data</span></summary>
-      
-      
-      <p>Confirm where completed baseline notes are stored <span class="cite neutral" data-pv="q:Q-002" data-pv-title="Q-002" data-pv-body="Which synthetic escalation index applies to multi-year pricing workbooks?">Q-002</span>.</p>
 
-      
-      
-      </details>
-      
-    </section>
 
-    <section class="part" aria-labelledby="sources">
-      <h2 id="sources">Sources</h2>
-      
-<ol class="sources-list" aria-label="Sources cited on this page">
+<details class="fold company-fold" id="company-calibration">
+  <summary><b>Company questions</b> <span class="meta">1 to settle with company data</span></summary>
+  
+  <p>Confirm where completed baseline notes are stored <span class="cite neutral" data-pv="q:Q-002" data-pv-title="Q-002" data-pv-body="Which synthetic escalation index applies to multi-year pricing workbooks?">Q-002</span>.</p>
 
-  <li id="cite-1" class="source-row">
-    <span class="source-num">1.</span>
-    <div class="source-body">
-    
-      <div class="source-chips">
-        <span class="claim-mark warn" data-claim="CL-EST-0003" aria-label="Claim CL-EST-0003: Unchecked" title="CL-EST-0003 · Unchecked"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>CL-EST-0003</span></span>
-        <span class="chip warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Unchecked</span></span>
-        <span class="cite" data-pv="src:S-0002-v2" data-pv-title="Synthetic Pricing Guide v2, made up for tests" data-pv-body="Synthetic Pricing Institute"><span>S-0002-v2</span> <span class="loc">sec. 4</span></span>
-      </div>
-      
-      <p class="source-stmt">Synthetic rate review window is 10 days under current guidance.</p>
-      
-      
-      <blockquote class="source-quote">“Synthetic rate review window is 10 days.”</blockquote>
-      
-      <div class="source-meta">
-        
-        <span class="unver">Never verified</span>
-        
-      </div>
-    
-    
-      <div class="cite-back"><a href="#cite-ref-1-1" aria-label="Back to the citation in the text"><span aria-hidden="true">↑</span> Back to text</a></div>
-    
+  
+</details>
+
+
+
     </div>
+
+    <section class="wk-refs" id="sources">
+      <h2>References</h2>
+      
+<ol aria-label="Sources cited on this page">
+
+  <li id="cite-1">
+    
+    
+    <p>Synthetic rate review window is 10 days under current guidance.</p>
+    
+    
+    <blockquote>“Synthetic rate review window is 10 days.”</blockquote>
+    
+    
+    <p class="ref-src"><b>Synthetic Pricing Guide v2, made up for tests</b>, sec. 4, effective 2026-01-20.</p>
+    <small>Status: Unchecked. <code>CL-EST-0003</code> · <code>S-0002-v2</code>
+    
+    
+    
+      <span class="cite-back"> · <a href="#cite-ref-1-1" aria-label="Back to the citation in the text"><span aria-hidden="true">↑</span> Back to text</a></span>
+    
+    </small>
   </li>
 
 </ol>
 
     </section>
-
-    <section class="part" aria-labelledby="change-note">
-      <h2 id="change-note">Change note</h2>
-      
-<div class="change-list">
-
-
-<p class="change"><span class="chip">NEW_KNOWLEDGE</span> <time datetime="2026-02-01">2026-02-01</time> Added the synthetic cost baseline template page.</p>
-
-
-</div>
-
-    </section>
     
+    
+    <details class="wk-more wk-history" id="change-note">
+      <summary>Page history</summary>
+      
+
+<p class="wk-meta"><time datetime="2026-02-01">2026-02-01</time> · New knowledge: Added the synthetic cost baseline template page.</p>
+
+
+<p class="wk-meta">Page <code>est-baseline-template</code></p>
+    </details>
     <details class="context-pack"><summary>context pack</summary><pre>rules_version = 1
 
 Synthetic assistant rules for the mini Corpus fixture.
@@ -300,67 +283,48 @@ Some records were omitted.
 </pre></details>
   </article>
 
-  <aside class="rail" aria-label="Evidence and connections">
-    <nav class="rail-sec" aria-label="On this page">
-      <div class="rail-head">On this page</div>
-      <ul class="toc">
+  <div class="wk-rail">
+    <aside class="wk-glance" aria-label="At a glance">
+      <h2>At a glance</h2>
+<dl>
+  
+  <dt>Area</dt>
+  <dd>Estimating</dd>
+  
+  <dt>Subarea</dt>
+  <dd>Pricing</dd>
+  
+  <dt>Type</dt>
+  <dd>Template</dd>
+  
+  <dt>As of</dt>
+  <dd>2026-02-01</dd>
+  
+  <dt>Sources</dt>
+  <dd>1</dd>
+  
+  <dt>Claims</dt>
+  <dd>1 cited</dd>
+  
+</dl>
+    </aside>
+    <nav class="wk-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
         
-        <li class="toc-item"><a href="#purpose">Purpose</a></li>
+        <li><a href="#the-rule">The rule</a></li>
         
-        <li class="toc-item"><a href="#the-rule">The rule</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
         
-        <li class="toc-item"><a href="#how-it-works">How it works</a></li>
+        <li><a href="#worked-example">Worked example</a></li>
         
-        <li class="toc-item"><a href="#worked-example">Worked example</a></li>
+        <li><a href="#never-confuse">Never confuse</a></li>
         
-        <li class="toc-item"><a href="#never-confuse">Never confuse</a></li>
+        <li><a href="#sources">References</a></li>
         
-        <li class="toc-item"><a href="#company-calibration">Company calibration</a></li>
-        
-        <li class="toc-item"><a href="#sources">Sources</a></li>
-        
-        <li class="toc-item"><a href="#change-note">Change note</a></li>
-        
-      </ul>
+      </ol>
     </nav>
-
-    <section class="rail-sec rail-list" aria-label="Related"><div class="rail-head">Related</div><p class="rail-empty">No related pages listed.</p></section>
-<section class="rail-sec rail-list" aria-label="Linked from"><div class="rail-head">Linked from</div><p class="rail-empty">No page links here.</p></section>
-
-    <section class="rail-sec" aria-label="Cited claims">
-      <div class="rail-head">Cited claims (1)</div>
-      
-      
-<div class="ev-card" id="ev-CL-EST-0003" data-claim-card="CL-EST-0003">
-  <div class="ev-head">
-    <span class="cite neutral" data-claim="CL-EST-0003">CL-EST-0003</span>
-    <span class="chip warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.5 1.5"/></svg><span>Unchecked</span></span>
-    <span class="chip">fact</span>
   </div>
-  <p class="ev-stmt">Synthetic rate review window is 10 days under current guidance.</p>
-  
-  <blockquote class="ev-quote">“Synthetic rate review window is 10 days.”</blockquote>
-  
-  <div class="ev-meta">
-    <div class="ev-source"><span class="cite" data-pv="src:S-0002-v2" data-pv-title="Synthetic Pricing Guide v2, made up for tests" data-pv-body="Synthetic Pricing Institute"><span>S-0002-v2</span> <span class="loc">sec. 4</span></span></div>
-    <div class="ev-row">
-      <span>Applicability: <b>pending_company_confirmation</b></span>
-      <span>Adoption: <b>proposed</b></span>
-      <span>Volatility: <b>V2</b></span>
-    </div>
-    <div class="ev-row">
-      
-      <span class="unver">Never verified</span>
-      
-      
-      
-    </div>
-  </div>
-</div>
-
-      
-    </section>
-  </aside>
   <div class="popover" id="fb:popover" role="tooltip" hidden></div>
 </div></main>
 </div>

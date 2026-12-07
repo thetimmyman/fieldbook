@@ -14,7 +14,9 @@ use fieldbook_core::schema::{ClaimKind, Lifecycle, SourceRow, Verification};
 
 use crate::cite::{OriginalAvailability, located_original_href};
 use crate::inline::{CitationMarker, CitationTarget, find_claim, find_source};
-use crate::links::{escape_html, render_citation_chip_with, render_claim_mark, version_href};
+use crate::links::{
+    claim_href, escape_html, render_citation_chip_with, render_claim_mark, version_href,
+};
 use crate::site::PlannedPaths;
 
 /// 12×12 stroke check icon (`HANDOFF.md` §7).
@@ -151,6 +153,8 @@ pub struct ClaimSourceRow {
     pub reference: Option<ReferenceSource>,
     /// Claim identifier (`CL-...`).
     pub claim_id: String,
+    /// Link of the claim in the claims register, when that page is built.
+    pub claim_href: Option<String>,
     /// Rendered `ClaimMark` HTML (`<a>` if the claim's part page `claims/<AREA>-<part>.html` is planned, `<span>` otherwise).
     pub claim_mark_html: String,
     /// Rendered verification `StatusChip` HTML.
@@ -387,6 +391,7 @@ fn build_claim_row(
         status_word: status_word(ver),
         reference,
         claim_id: claim_id.to_string(),
+        claim_href: claim_href(from_path, claim_id, planned),
         claim_mark_html,
         status_chip_html,
         citation_chip_html,

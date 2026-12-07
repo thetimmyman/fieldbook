@@ -896,7 +896,8 @@ mod registers {
         let with_claims = PlannedPaths::of(FIXED_PLANNED_PATHS);
         let html_with = page::render_main(page_entry, &view, &with_claims);
         assert!(
-            html_with.contains("href=\"../claims/CMP-1.html#CL-CMP-0001\""),
+            html_with
+                .contains("<a href=\"../claims/CMP-1.html#CL-CMP-0001\"><code>CL-CMP-0001</code>"),
             "when `claims/CMP-1.html` is in PlannedPaths, page claim chips must link to `../claims/CMP-1.html#CL-CMP-0001`, got:\n{html_with}"
         );
 
@@ -909,7 +910,7 @@ mod registers {
         let html_without = page::render_main(page_entry, &view, &without_claims);
         assert!(
             !html_without.contains("claims/CMP-1.html#CL-CMP-0001")
-                && html_without.contains("<span class=\"claim-mark"),
+                && html_without.contains("<code>CL-CMP-0001</code>"),
             "when `claims/CMP-1.html` is omitted from PlannedPaths, page claim chips must stay plain text `<span>`, got:\n{html_without}"
         );
     }
