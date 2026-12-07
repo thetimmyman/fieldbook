@@ -51,15 +51,34 @@ mod site_lints {
     #[test]
     fn removed_warning_chrome_is_fb0604() {
         for needle in fieldbook_render::lint::REMOVED_CHROME {
+            let markup = if fieldbook_render::lint::REMOVED_CHROME_MARKUP.contains(&needle) {
+                format!("<div id=\"{needle}\" {needle}=\"x\"></div>")
+            } else {
+                format!("<span class=\"chip\">{needle}</span>")
+            };
             let mut site = clean_site();
-            site.insert(
-                "p/x.html",
-                valid_page_with_prefix("../", &format!("<p>{needle}</p>")),
-            );
+            site.insert("p/x.html", valid_page_with_prefix("../", &markup));
             let diags = lint(&site, &OriginalNames::default());
             assert_eq!(diags.len(), 1, "`{needle}`: {diags:?}");
             assert_eq!(diags[0].code, Code::Fb0604, "`{needle}`");
             assert_eq!(diags[0].path, "p/x.html", "`{needle}`");
+        }
+    }
+
+    /// Corpus prose, claim statements, source titles and quotes may mention the old wording.
+    #[test]
+    fn prose_may_mention_the_removed_wording() {
+        for needle in fieldbook_render::lint::REMOVED_CHROME {
+            let mut site = clean_site();
+            site.insert(
+                "p/x.html",
+                valid_page_with_prefix(
+                    "../",
+                    &format!("<p>A claim says {needle} here.</p><blockquote>{needle}</blockquote>"),
+                ),
+            );
+            let diags = lint(&site, &OriginalNames::default());
+            assert!(diags.is_empty(), "`{needle}` in prose: {diags:?}");
         }
     }
 

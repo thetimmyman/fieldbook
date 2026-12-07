@@ -33,9 +33,12 @@ pub const SEARCH_INDEX: u64 = 15_000_000;
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct OriginalNames(pub BTreeSet<String>);
 
-/// Text and markup that no built page may carry: the unreleased and unchecked banner, the
+/// Wording and markup of the removed warning components: the unreleased and unchecked banner, the
 /// review-overdue banner, and the "not available" and "not built yet" placeholders. A page states
-/// its status through its citations, its sources and its as-of date, never through these.
+/// its status through its citations, its sources and its as-of date, never through these. Wording
+/// is refused only inside a chip or banner element ([`CHROME_CLASSES`]), never in corpus prose,
+/// claim statements, source titles or quotes; the two markup entries ([`REMOVED_CHROME_MARKUP`])
+/// are refused as an id value or an attribute name.
 pub const REMOVED_CHROME: [&str; 8] = [
     "AI-drafted",
     "not available until",
@@ -46,6 +49,37 @@ pub const REMOVED_CHROME: [&str; 8] = [
     "fb:overdueBanner",
     "data-review-by",
 ];
+
+/// The entries of [`REMOVED_CHROME`] that are markup (an element id or an attribute), not wording.
+pub const REMOVED_CHROME_MARKUP: [&str; 2] = ["fb:overdueBanner", "data-review-by"];
+
+/// Class tokens of the elements that carried the removed warning wording.
+pub const CHROME_CLASSES: [&str; 2] = ["chip", "banner"];
+
+/// `true` when `tag` is a start tag whose own text, up to the next tag, holds `needle`, or whose
+/// markup is the removed component `needle`.
+fn carries_removed_chrome(text: &str, tag: &HtmlTag, needle: &str) -> bool {
+    if tag.is_closing {
+        return false;
+    }
+    if REMOVED_CHROME_MARKUP.contains(&needle) {
+        return tag
+            .attrs
+            .iter()
+            .any(|a| a.name == needle || (a.name == "id" && a.value == needle));
+    }
+    let chrome = tag.attrs.iter().any(|a| {
+        a.name == "class"
+            && a.value
+                .split_whitespace()
+                .any(|c| CHROME_CLASSES.contains(&c))
+    });
+    chrome
+        && text
+            .get(tag.end_byte..)
+            .and_then(|rest| rest.split('<').next())
+            .is_some_and(|own| own.contains(needle))
+}
 
 /// Parsed HTML attribute inside a tag.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -132,8 +166,8 @@ pub fn scan_html(input: &[u8]) -> Result<Vec<HtmlTag>, ScanError> {
 fn scan_html_str(text: &str, raw_len: usize) -> Result<Vec<HtmlTag>, ScanError> {
     let bytes = text.as_bytes();
     let len = bytes.len();
-    let line_starts = compute_line_starts(text);
     let mut tags = Vec::new();
+    let line_starts = compute_line_starts(text);
     let mut i = 0usize;
 
     while i < len {
@@ -458,16 +492,17 @@ pub fn lint(site: &Site, originals: &OriginalNames) -> Vec<Diagnostic> {
 
     // 1. Per-HTML-file checks (FB0603 & FB0604)
     for (page_path, text, tags) in &scanned_pages {
-        let line_starts = compute_line_starts(text);
         for needle in REMOVED_CHROME {
-            if let Some(at) = text.find(needle) {
-                let (line, col) = line_col_at(text, &line_starts, at);
+            if let Some(tag) = tags
+                .iter()
+                .find(|t| carries_removed_chrome(text, t, needle))
+            {
                 diags.push(Diagnostic::new(
                     Code::Fb0604,
                     false,
                     page_path.clone(),
-                    line,
-                    col,
+                    tag.line,
+                    tag.col,
                     format!("removed warning chrome `{needle}` is forbidden in `{page_path}`"),
                 ));
             }
