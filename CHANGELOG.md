@@ -4,6 +4,8 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Added: the cite-check command.
+
 - Changed: pages read as wiki articles with a lead, At a glance, contents, numbered citations and References; record ids appear only in References and Page history.
 - Changed: every page uses the wiki frame, a sidebar of the areas and a top bar of search, Ask and theme.
 - Changed: an area page is a category page: a lead, a jump box, the overview articles first, then one group per subarea with eight rows and the rest folded to titles, each group reachable at `#wk-<subarea>`; the workspace sections, the charts and the "Not built yet" disclosure are gone.

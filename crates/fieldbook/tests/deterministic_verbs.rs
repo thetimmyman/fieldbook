@@ -173,6 +173,12 @@ const ENTRIES: &[Entry] = &[
         fixture: "corpus-mini",
         builds: false,
     },
+    Entry {
+        verb: "cite-check",
+        args: &["@REPO/tests/fixtures/handoff/answer-abstains.txt"],
+        fixture: "corpus-mini",
+        builds: false,
+    },
 ];
 
 /// Built deterministic verbs with no runnable row, and the one-line reason.

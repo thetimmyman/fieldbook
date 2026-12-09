@@ -367,6 +367,29 @@ pub fn write_export(
     Ok(true)
 }
 
+/// Read at most `max_bytes + 1` bytes from a user-supplied input file (returns `Ok(None)` when absent).
+#[expect(
+    clippy::disallowed_types,
+    reason = "io module reads bounded user-supplied answer input for cite-check"
+)]
+pub(crate) fn read_input_file(
+    path: &Path,
+    max_bytes: usize,
+) -> Result<Option<Vec<u8>>, WorldError> {
+    use std::io::Read as _;
+    let file = match std::fs::File::open(path) {
+        Ok(f) => f,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(err) => return Err(WorldError::new(path, err.to_string())),
+    };
+    let mut buf = Vec::new();
+    let limit = (max_bytes as u64).saturating_add(1);
+    file.take(limit)
+        .read_to_end(&mut buf)
+        .map_err(|err| WorldError::new(path, err.to_string()))?;
+    Ok(Some(buf))
+}
+
 /// Return the sorted entry names inside `dir` without following symbolic links.
 pub(crate) fn list_dir_entry_names(dir: &Path) -> Result<Vec<String>, WorldError> {
     let mut names = Vec::new();

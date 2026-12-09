@@ -5,6 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 
+pub use crate::assist::{CiteStatus, CiteVerdict};
 use crate::labels::{LabelId, LabelSet};
 use crate::ports::Caps;
 

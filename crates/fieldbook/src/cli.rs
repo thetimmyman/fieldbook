@@ -93,6 +93,18 @@ pub enum Commands {
     Ai(AiArgs),
     /// Build a plain-text context pack for a question from the permitted view.
     Context(ContextArgs),
+    /// Check citations in an answer file (or `-` for standard input) against the permitted view.
+    CiteCheck(CiteCheckArgs),
+}
+
+/// Arguments for `fieldbook cite-check`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+pub struct CiteCheckArgs {
+    /// Answer file path, or `-` to read from standard input (UTF-8, at most 1 MiB).
+    pub input: String,
+    /// Print the report as a JSON object.
+    #[arg(long)]
+    pub json: bool,
 }
 
 /// Arguments for `fieldbook fmt`.

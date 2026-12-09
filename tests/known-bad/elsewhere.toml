@@ -163,37 +163,37 @@ test = "a_question_with_a_marking_the_request_does_not_cover_is_fb0700_and_appen
 [[elsewhere]]
 code = "FB0701"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0702"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0703"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0704"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0705"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0706"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0707"
 card = "handoff-cite-check"
-test = ""
+test = "seed_cases_pass"
 
 [[elsewhere]]
 code = "FB0708"
