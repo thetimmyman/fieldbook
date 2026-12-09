@@ -13,7 +13,7 @@
 use std::collections::BTreeMap;
 
 use crate::extraction::{
-    ExtractionToml, PageText, Unit, Values, methods, page_file_name, section_anchor,
+    ExtractionToml, PageText, Unit, Values, WorkbookFlag, methods, page_file_name, section_anchor,
     thin_page_numbers, weak_evidence,
 };
 use crate::ids::VersionId;
@@ -68,6 +68,9 @@ struct Folder<'a> {
     files: BTreeMap<String, &'a Entry>,
 }
 
+/// Extraction methods that use `unit = "window"`.
+const WINDOWED_METHODS: &[&str] = &[methods::CSV_ROWS, methods::XLSX_SHEETS];
+
 fn check_window_integrity(
     options: &Options,
     vid: &VersionId,
@@ -76,6 +79,10 @@ fn check_window_integrity(
     folder: &Folder<'_>,
     report: &mut Report,
 ) {
+    let method_name = rec.method.name();
+    let is_csv = method_name == methods::CSV_ROWS;
+    let is_xlsx = method_name == methods::XLSX_SHEETS;
+
     if rec.values_only_raw == Some(false) {
         report.push(Diagnostic::new(
             Code::Fb0212,
@@ -86,9 +93,7 @@ fn check_window_integrity(
             "`values_only` may only be written as `true`",
         ));
     }
-    if rec.values_only_raw.is_some()
-        && (rec.unit != Unit::Window || rec.method.name() != methods::CSV_ROWS)
-    {
+    if rec.values_only_raw.is_some() && (rec.unit != Unit::Window || !is_csv) {
         report.push(Diagnostic::new(
             Code::Fb0212,
             options.strict,
@@ -98,25 +103,64 @@ fn check_window_integrity(
             "`values_only` is only valid on a `csv-rows` window extraction",
         ));
     }
-
-    if rec.unit != Unit::Window {
-        return;
-    }
-
-    if rec.method.name() != methods::CSV_ROWS {
+    if !is_xlsx && (!rec.sheets.is_empty() || rec.extra.contains_key("sheets")) {
         report.push(Diagnostic::new(
             Code::Fb0212,
             options.strict,
             toml_path,
             1,
             1,
-            format!(
-                "`unit = \"window\"` is not allowed for method `{}`",
-                rec.method.name()
-            ),
+            "`[sheets]` is only valid on an `xlsx-sheets` extraction",
         ));
     }
-    if rec.values != Some(Values::AsWritten) {
+    if !is_xlsx && (!rec.flags.is_empty() || rec.extra.contains_key("flags")) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`flags` is only valid on an `xlsx-sheets` extraction",
+        ));
+    }
+    if !is_xlsx && rec.values == Some(Values::Cached) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`values = \"cached\"` is only valid on an `xlsx-sheets` extraction",
+        ));
+    }
+
+    if is_xlsx && rec.unit != Unit::Window {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`xlsx-sheets` extraction requires `unit = \"window\"`",
+        ));
+        return;
+    }
+
+    if rec.unit != Unit::Window {
+        return;
+    }
+
+    if !WINDOWED_METHODS.contains(&method_name) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            format!("`unit = \"window\"` is not allowed for method `{method_name}`"),
+        ));
+    }
+    if is_csv && rec.values != Some(Values::AsWritten) {
         report.push(Diagnostic::new(
             Code::Fb0212,
             options.strict,
@@ -124,6 +168,16 @@ fn check_window_integrity(
             1,
             1,
             "`csv-rows` window extraction requires `values = \"as-written\"`",
+        ));
+    }
+    if is_xlsx && rec.values != Some(Values::Cached) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`xlsx-sheets` window extraction requires `values = \"cached\"`",
         ));
     }
     if !rec.thin_pages.is_empty() {
@@ -160,6 +214,11 @@ fn check_window_integrity(
         return;
     };
 
+    if is_xlsx {
+        check_xlsx_sheets_integrity(options, vid, toml_path, rec, folder, wr, rc, report);
+        return;
+    }
+
     let expected_pages = if rc == 0 { 1 } else { rc.div_ceil(wr) };
     if rec.page_count != expected_pages {
         report.push(Diagnostic::new(
@@ -177,44 +236,223 @@ fn check_window_integrity(
     }
 
     for i in 1..=expected_pages {
-        let name = page_file_name(i);
-        let Some(entry) = folder.files.get(&name) else {
-            continue;
-        };
-        let Some(bytes) = entry.as_bytes() else {
-            continue;
-        };
-        let Ok(text) = std::str::from_utf8(bytes) else {
-            continue;
-        };
-        let file_path = format!("corpus/sources/text/{vid}/{name}");
-        if !text.ends_with('\n') {
-            report.push(Diagnostic::new(
-                Code::Fb0212,
-                options.strict,
-                &file_path,
-                1,
-                1,
-                "window text file must end in a single line feed",
-            ));
-            continue;
-        }
-        let body = &text[..text.len() - 1];
-        let actual_lines = body.split('\n').count();
         let expected_data = rc.saturating_sub((i - 1).saturating_mul(wr)).min(wr) as usize;
-        let expected_lines = 1 + expected_data;
-        if actual_lines != expected_lines {
+        check_window_file_lines(options, vid, folder, i, expected_data, report);
+    }
+}
+
+#[expect(
+    clippy::too_many_arguments,
+    reason = "window integrity helper passes extraction context and report"
+)]
+fn check_xlsx_sheets_integrity(
+    options: &Options,
+    vid: &VersionId,
+    toml_path: &str,
+    rec: &ExtractionToml,
+    folder: &Folder<'_>,
+    wr: u32,
+    rc: u32,
+    report: &mut Report,
+) {
+    // Check flag duplicates and dependencies.
+    let mut seen_flags = std::collections::BTreeSet::new();
+    for &flag in &rec.flags {
+        if !seen_flags.insert(flag.as_word()) {
             report.push(Diagnostic::new(
                 Code::Fb0212,
                 options.strict,
-                &file_path,
+                toml_path,
+                1,
+                1,
+                format!("duplicate workbook flag `{}` in `flags`", flag.as_word()),
+            ));
+        }
+    }
+    let has_formulas = rec.flags.contains(&WorkbookFlag::Formulas);
+    if !has_formulas && rec.flags.contains(&WorkbookFlag::CalcManual) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`calc-manual` flag requires `formulas` flag",
+        ));
+    }
+    if !has_formulas && rec.flags.contains(&WorkbookFlag::UncachedFormulas) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`uncached-formulas` flag requires `formulas` flag",
+        ));
+    }
+
+    if rec.sheets.is_empty() {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`xlsx-sheets` extraction requires at least one `[sheets.\"NAME\"]` entry",
+        ));
+        return;
+    }
+
+    let mut ordered: Vec<&crate::extraction::SheetMeta> = rec.sheets.values().collect();
+    ordered.sort_by_key(|s| (s.first, s.last, s.name.as_str()));
+
+    let mut expected_next_window: u32 = 1;
+    let mut sum_rows: u64 = 0;
+
+    for sheet in &ordered {
+        if sheet.first < expected_next_window {
+            report.push(Diagnostic::new(
+                Code::Fb0212,
+                options.strict,
+                toml_path,
                 1,
                 1,
                 format!(
-                    "window `{name}` has {actual_lines} lines, expected {expected_lines} (1 header + {expected_data} rows)"
+                    "sheet `{}` overlaps an earlier sheet at window {}",
+                    sheet.name, sheet.first
+                ),
+            ));
+        } else if sheet.first > expected_next_window {
+            report.push(Diagnostic::new(
+                Code::Fb0212,
+                options.strict,
+                toml_path,
+                1,
+                1,
+                format!(
+                    "gap in sheet windows before `{}` (expected window {expected_next_window}, got {})",
+                    sheet.name, sheet.first
                 ),
             ));
         }
+
+        if sheet.last < sheet.first {
+            report.push(Diagnostic::new(
+                Code::Fb0212,
+                options.strict,
+                toml_path,
+                1,
+                1,
+                format!(
+                    "sheet `{}` has `last` ({}) < `first` ({})",
+                    sheet.name, sheet.last, sheet.first
+                ),
+            ));
+        } else {
+            let span = sheet.last - sheet.first + 1;
+            let expected_span = if sheet.rows == 0 {
+                1
+            } else {
+                sheet.rows.div_ceil(wr)
+            };
+            if span != expected_span {
+                report.push(Diagnostic::new(
+                    Code::Fb0212,
+                    options.strict,
+                    toml_path,
+                    1,
+                    1,
+                    format!(
+                        "sheet `{}` spans {span} windows, expected {expected_span} for `rows = {}` and `window_rows = {wr}`",
+                        sheet.name, sheet.rows
+                    ),
+                ));
+            }
+            for j in 1..=span {
+                let win_num = sheet.first + j - 1;
+                let expected_data = sheet
+                    .rows
+                    .saturating_sub((j - 1).saturating_mul(wr))
+                    .min(wr) as usize;
+                check_window_file_lines(options, vid, folder, win_num, expected_data, report);
+            }
+            expected_next_window = sheet.last.saturating_add(1);
+        }
+
+        sum_rows = sum_rows.saturating_add(u64::from(sheet.rows));
+    }
+
+    if expected_next_window != rec.page_count.saturating_add(1) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            format!(
+                "`[sheets]` windows end at {}, expected `page_count = {}`",
+                expected_next_window.saturating_sub(1),
+                rec.page_count
+            ),
+        ));
+    }
+
+    if sum_rows != u64::from(rc) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            format!("`row_count` is {rc}, expected {sum_rows} (sum of sheet rows)"),
+        ));
+    }
+}
+
+fn check_window_file_lines(
+    options: &Options,
+    vid: &VersionId,
+    folder: &Folder<'_>,
+    window_num: u32,
+    expected_data: usize,
+    report: &mut Report,
+) {
+    let name = page_file_name(window_num);
+    let Some(entry) = folder.files.get(&name) else {
+        return;
+    };
+    let Some(bytes) = entry.as_bytes() else {
+        return;
+    };
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return;
+    };
+    let file_path = format!("corpus/sources/text/{vid}/{name}");
+    if !text.ends_with('\n') {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            &file_path,
+            1,
+            1,
+            "window text file must end in a single line feed",
+        ));
+        return;
+    }
+    let body = &text[..text.len() - 1];
+    let actual_lines = body.split('\n').count();
+    let expected_lines = 1 + expected_data;
+    if actual_lines != expected_lines {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            &file_path,
+            1,
+            1,
+            format!(
+                "window `{name}` has {actual_lines} lines, expected {expected_lines} (1 header + {expected_data} rows)"
+            ),
+        ));
     }
 }
 
@@ -1289,5 +1527,269 @@ mod tests {
             msgs.iter().any(|m| m.contains("values_only")),
             "expected FB0212 for values_only on a page extraction: {msgs:?}"
         );
+    }
+
+    fn mini_tree_with_workbook_extraction() -> (Tree, ExtractionToml) {
+        let mut tree = Tree::new();
+        tree.insert_bytes("corpus/corpus.toml", MINI_CORPUS_TOML.as_bytes());
+        tree.insert_bytes("corpus/ASSISTANT.md", MINI_ASSISTANT_MD.as_bytes());
+        tree.insert_bytes("corpus/changes.md", MINI_CHANGES_MD.as_bytes());
+        tree.insert_bytes("corpus/registers/claims.csv", MINI_CLAIMS_CSV.as_bytes());
+        tree.insert_bytes(
+            "corpus/registers/questions.csv",
+            MINI_QUESTIONS_CSV.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/registers/conflicts.csv",
+            MINI_CONFLICTS_CSV.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/registers/glossary.csv",
+            MINI_GLOSSARY_CSV.as_bytes(),
+        );
+
+        let orig = include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/original.xlsx");
+        let sha = sha256_hex(orig);
+        let sources = format!(
+            "{MINI_SOURCES_CSV}S-0098,1,synthetic-xlsx,\"Synthetic Workbook\",Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0098-v1.xlsx,{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        );
+        tree.insert_bytes("corpus/registers/sources.csv", sources.as_bytes());
+        tree.insert_bytes("corpus/sources/public/S-0098-v1.xlsx", orig);
+        tree.insert_dir("corpus/sources/text/S-0098-v1");
+
+        let toml_text =
+            include_str!("../../../../tests/fixtures/extract/xlsx-sheets/expected/extraction.toml");
+        let record = ExtractionToml::parse(toml_text).expect("parse expected xlsx extraction.toml");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            toml_text.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0001.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0001.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0002.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0002.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0003.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0003.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0004.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0004.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0005.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0005.txt"),
+        );
+        (tree, record)
+    }
+
+    #[test]
+    fn a_matching_workbook_extraction_passes() {
+        let (tree, _) = mini_tree_with_workbook_extraction();
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.is_empty(), "expected no FB0212: {msgs:?}");
+    }
+
+    #[test]
+    fn a_gap_between_two_sheets_windows_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.sheets.get_mut("Notes").unwrap().first = 5;
+        rec.sheets.get_mut("Notes").unwrap().last = 5;
+        rec.sheets.get_mut("Blank").unwrap().first = 6;
+        rec.sheets.get_mut("Blank").unwrap().last = 6;
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("gap")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn two_sheets_that_share_a_window_are_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.sheets.get_mut("Notes").unwrap().first = 3;
+        rec.sheets.get_mut("Notes").unwrap().last = 3;
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("overlaps")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn a_window_count_that_does_not_fit_rows_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.sheets.get_mut("Rates").unwrap().rows = 10;
+        rec.row_count = Some(13);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("spans")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn row_count_that_is_not_the_sum_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.row_count = Some(999);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("row_count")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn a_workbook_window_with_a_missing_row_line_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        let short_p4 = "Key\tValue\nN-1\tHidden note 1\n";
+        rec.pages
+            .insert("p0004".to_owned(), sha256_hex(short_p4.as_bytes()));
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0004.txt",
+            short_p4.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter()
+                .any(|m| m.contains("p0004.txt") && m.contains("lines")),
+            "got {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn a_workbook_window_with_an_extra_row_line_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        let orig_p4 =
+            include_str!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0004.txt");
+        let extra_p4 = format!("{orig_p4}N-4\tExtra\n");
+        rec.pages
+            .insert("p0004".to_owned(), sha256_hex(extra_p4.as_bytes()));
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0004.txt",
+            extra_p4.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter()
+                .any(|m| m.contains("p0004.txt") && m.contains("lines")),
+            "got {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn values_as_written_on_a_workbook_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.values = Some(crate::extraction::Values::AsWritten);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("cached")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn values_only_on_a_workbook_is_fb0212() {
+        let (mut tree, rec) = mini_tree_with_workbook_extraction();
+        let bad = rec
+            .render()
+            .replace("[pages]", "values_only = true\n[pages]");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            bad.as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("values_only")),
+            "got {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn calc_manual_without_formulas_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.flags = vec![crate::extraction::WorkbookFlag::CalcManual];
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("calc-manual")),
+            "got {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn a_repeated_flag_is_fb0212() {
+        let (mut tree, rec) = mini_tree_with_workbook_extraction();
+        let bad = rec.render().replace(
+            "flags = [\"formulas\"]",
+            "flags = [\"formulas\", \"formulas\"]",
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            bad.as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("duplicate")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn sheets_on_csv_rows_is_fb0212() {
+        let (mut tree, rec) = mini_tree_with_window_extraction(false);
+        let bad = format!(
+            "{}[sheets.\"S\"]\nfirst = 1\nlast = 3\nrows = 120\ncolumns = 4\n",
+            rec.render()
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            bad.as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("sheets")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn flags_on_a_page_extraction_is_fb0212() {
+        let (mut tree, rec, _) = mini_tree_with_extraction();
+        let bad = rec
+            .render()
+            .replace("[pages]", "flags = [\"formulas\"]\n[pages]");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0001-v1/extraction.toml",
+            bad.as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("flags")), "got {msgs:?}");
+    }
+
+    #[test]
+    fn an_empty_sheets_table_is_fb0212() {
+        let (mut tree, mut rec) = mini_tree_with_workbook_extraction();
+        rec.sheets.clear();
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.iter().any(|m| m.contains("sheets")), "got {msgs:?}");
     }
 }

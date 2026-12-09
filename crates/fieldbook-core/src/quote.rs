@@ -459,6 +459,20 @@ pub fn locator_resolves(
     extraction: &ExtractionToml,
     locator: &str,
 ) -> Result<Option<RangeInclusive<u32>>, Code> {
+    if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
+        let trimmed = locator.trim();
+        if let Some(body) = trimmed.strip_prefix("sheet ") {
+            crate::extraction::xlsx_sheets::locate::cells(extraction, body.trim())
+                .map_err(|_| Code::Fb0311)?;
+            return Ok(None);
+        }
+        if let Some(key) = trimmed.strip_prefix("rec ") {
+            crate::extraction::xlsx_sheets::locate::rec(extraction, key.trim())
+                .map_err(|_| Code::Fb0311)?;
+            return Ok(None);
+        }
+    }
+
     let Ok(parsed) = Locator::parse(locator) else {
         return Ok(None);
     };
@@ -496,13 +510,24 @@ pub fn locator_resolves(
             Err(Code::Fb0304)
         }
         Locator::Record(text) => {
+            let key = text.strip_prefix("rec ").unwrap_or(&text).trim();
             if extraction.method.name() == crate::extraction::methods::CSV_ROWS {
-                let key = text.strip_prefix("rec ").unwrap_or(&text).trim();
                 crate::extraction::csv_rows::resolve(extraction, key).map_err(|_| Code::Fb0311)?;
+            } else if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
+                crate::extraction::xlsx_sheets::locate::rec(extraction, key)
+                    .map_err(|_| Code::Fb0311)?;
             }
             Ok(None)
         }
-        Locator::Sheet(_) | Locator::Field(_) | Locator::Extension { .. } => Ok(None),
+        Locator::Sheet(text) => {
+            if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
+                let body = text.strip_prefix("sheet ").unwrap_or(&text).trim();
+                crate::extraction::xlsx_sheets::locate::cells(extraction, body)
+                    .map_err(|_| Code::Fb0311)?;
+            }
+            Ok(None)
+        }
+        Locator::Field(_) | Locator::Extension { .. } => Ok(None),
     }
 }
 

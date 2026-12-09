@@ -535,10 +535,6 @@ impl VerifiedExtraction {
             ),
         };
 
-        #[expect(
-            clippy::needless_update,
-            reason = "card requires ..TableMeta::default() so future fields edit extraction.rs only"
-        )]
         let table = if record.unit == crate::extraction::Unit::Window {
             Some(crate::extraction::TableMeta {
                 window_rows: record.window_rows.unwrap_or(0),

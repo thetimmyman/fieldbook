@@ -523,6 +523,58 @@ sha256 = "929e9c5115e762ec60f715d3081ebcd0e37b107846d50eb235403adee441cda9"
 
 [[binding]]
 kind = "adapter"
+port = "extractor"
+id = "xlsx-sheets@1"
+runner = "adapter"
+
+[[binding.files]]
+role = "contract"
+path = "compat/adapter/extractor/xlsx-sheets@1/contract.toml"
+sha256 = "4001485a61729deaaad379b0c3f8d4aff633912d0f4644b1bc8797521b5c6969"
+
+[[binding.files]]
+role = "expected"
+case = "c1"
+path = "compat/adapter/extractor/xlsx-sheets@1/c1.out.txt"
+sha256 = "081c2bb93a98f40d4d2d2f46e4baa9f549eeb1e0292c764ed1c0c2d20c78fbcf"
+
+[[binding.files]]
+role = "expected"
+case = "c2"
+path = "compat/adapter/extractor/xlsx-sheets@1/c2.out.txt"
+sha256 = "931a014872345d1aceeb6104a59d84e447bd0974cb87e7b78c79d978e276ca4e"
+
+[[binding.files]]
+role = "expected"
+case = "c3"
+path = "compat/adapter/extractor/xlsx-sheets@1/c3.out.txt"
+sha256 = "931a014872345d1aceeb6104a59d84e447bd0974cb87e7b78c79d978e276ca4e"
+
+[[binding.files]]
+role = "implementation"
+path = "crates/fieldbook-core/src/versions/xlsx_sheets_v1.rs"
+sha256 = "400cd203bb06ade21d456ba93e257cd3c585aa3db83c02957c5b311268846964"
+
+[[binding.files]]
+role = "input"
+case = "c1"
+path = "compat/adapter/extractor/xlsx-sheets@1/c1.in.toml"
+sha256 = "90b81f70f68b244a7e464ae6b0145d380d1d975add139ba8e168d729544a2fc0"
+
+[[binding.files]]
+role = "input"
+case = "c2"
+path = "compat/adapter/extractor/xlsx-sheets@1/c2.in.toml"
+sha256 = "2ad0ea40f3d67a411ae51b635f585a680f999e47aeeb19bbfc28885006398783"
+
+[[binding.files]]
+role = "input"
+case = "c3"
+path = "compat/adapter/extractor/xlsx-sheets@1/c3.in.toml"
+sha256 = "3c233586c8d5452d5764ad57c6bcfa7311eaee04d116dc8d92a188bc2a097953"
+
+[[binding]]
+kind = "adapter"
 port = "index"
 id = "bm25f@1"
 runner = "adapter"

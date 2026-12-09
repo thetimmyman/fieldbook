@@ -1035,4 +1035,143 @@ mod source {
             "window without values_only must not carry the note:\n{html}"
         );
     }
+
+    fn tree_with_workbook_extraction(
+        extra_flags: &[fieldbook_core::extraction::WorkbookFlag],
+    ) -> Tree {
+        let orig_bytes =
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/original.xlsx");
+        let orig_sha = fieldbook_core::hash::sha256_hex(orig_bytes);
+        let rows = format!(
+            "S-0005,1,rates-xlsx,Synthetic Workbook,Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0005-v1.xlsx,{orig_sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic workbook,,,,,\n"
+        );
+        let toml_text =
+            include_str!("../../../tests/fixtures/extract/xlsx-sheets/expected/extraction.toml");
+        let mut record = fieldbook_core::extraction::ExtractionToml::parse(toml_text)
+            .unwrap_or_else(|e| panic!("parse toml: {e}"));
+        for &f in extra_flags {
+            if !record.flags.contains(&f) {
+                record.flags.push(f);
+            }
+        }
+        let claims = format!(
+            "{CLAIMS_CSV}CL-EST-0098,est,fact,Synthetic rate is 41.2.,2026-02-01,S-0005,1,sheet_cells,sheet Rates!C2,41.2,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n"
+        );
+        let mut tree = tree_full(
+            &rows,
+            &[("S-0005-v1.xlsx", orig_bytes)],
+            &claims,
+            CMP_SYSTEM_REVIEW_MD,
+        );
+        for dir in ["corpus/sources/text", "corpus/sources/text/S-0005-v1"] {
+            tree.insert_dir(dir);
+        }
+        tree.insert_bytes(
+            "corpus/sources/text/S-0005-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0005-v1/p0001.txt",
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/expected/p0001.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0005-v1/p0002.txt",
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/expected/p0002.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0005-v1/p0003.txt",
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/expected/p0003.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0005-v1/p0004.txt",
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/expected/p0004.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0005-v1/p0005.txt",
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/expected/p0005.txt"),
+        );
+        tree
+    }
+
+    #[test]
+    fn a_workbook_window_is_labelled_by_sheet_and_rows() {
+        let (_model, view) = load_view(tree_with_workbook_extraction(&[]));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0005-v1");
+        assert!(
+            html.contains(
+                "<div class=\"loc-pageno mono\">Rates, rows 1 to 50; formula cells show the result last saved</div>"
+            ),
+            "Rates window 1 label missing:\n{html}"
+        );
+        assert!(
+            html.contains(
+                "<div class=\"loc-pageno mono\">Blank, header only; formula cells show the result last saved</div>"
+            ),
+            "Blank header-only label missing:\n{html}"
+        );
+        assert!(
+            html.contains("<mark>ITEM-001\tHR\t41.2\t2023-07-16\t412\tFirst row with break</mark>"),
+            "cited cell row must be marked:\n{html}"
+        );
+    }
+
+    #[test]
+    fn a_manual_calculation_label_carries_the_note() {
+        let (_model, view) = load_view(tree_with_workbook_extraction(&[
+            fieldbook_core::extraction::WorkbookFlag::CalcManual,
+        ]));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0005-v1");
+        assert!(
+            html.contains("calculation was manual when saved; formula results may be stale"),
+            "manual calc note missing:\n{html}"
+        );
+    }
+
+    #[test]
+    fn a_hidden_sheet_label_says_so() {
+        let (_model, view) = load_view(tree_with_workbook_extraction(&[]));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0005-v1");
+        assert!(
+            html.contains("Notes (hidden sheet), rows 1 to 3"),
+            "hidden sheet label missing:\n{html}"
+        );
+    }
+
+    #[test]
+    fn a_formula_workbook_label_says_results_are_as_last_saved() {
+        let (_model, view) = load_view(tree_with_workbook_extraction(&[]));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0005-v1");
+        assert!(
+            html.contains("formula cells show the result last saved"),
+            "formula note missing:\n{html}"
+        );
+    }
+
+    #[test]
+    fn csv_and_page_labels_are_unchanged() {
+        let (_model_c, view_c) = load_view(tree_with_csv_window_extraction(false, false));
+        let site_c = render_site(&view_c);
+        let html_c = page_text(&site_c, "S-0004-v1");
+        assert!(html_c.contains("<div class=\"loc-pageno mono\">rows 1 to 2</div>"));
+
+        let (_model_p, view_p) = load_view(tree_with_csv_window_extraction(false, true));
+        let site_p = render_site(&view_p);
+        let html_p = page_text(&site_p, "S-0004-v1");
+        assert!(html_p.contains("<div class=\"loc-pageno mono\">header only</div>"));
+
+        let p1 = include_bytes!(
+            "../../../tests/fixtures/corpus-mini/corpus/sources/text/S-0001-v1/p0001.txt"
+        );
+        let toml_text = include_str!(
+            "../../../tests/fixtures/corpus-mini/corpus/sources/text/S-0001-v1/extraction.toml"
+        );
+        let (_model_pg, view_pg) = load_view(tree_with_extraction("", &[], toml_text, p1));
+        let site_pg = render_site(&view_pg);
+        let html_pg = page_text(&site_pg, "S-0001-v1");
+        assert!(html_pg.contains("<div class=\"loc-pageno mono\">p. 1</div>"));
+    }
 }

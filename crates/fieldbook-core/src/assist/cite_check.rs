@@ -421,6 +421,15 @@ pub fn cite_facts(view: &LabelledView) -> Vec<CiteFact> {
                         rows,
                         columns: None,
                     }]
+                } else if ext.method.name() == crate::extraction::methods::XLSX_SHEETS {
+                    ext.sheets
+                        .values()
+                        .map(|s| TableFact {
+                            sheet: Some(s.name.clone()),
+                            rows: s.rows,
+                            columns: Some(s.columns),
+                        })
+                        .collect()
                 } else {
                     Vec::new()
                 };

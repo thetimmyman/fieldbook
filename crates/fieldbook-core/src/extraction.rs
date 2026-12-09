@@ -9,6 +9,7 @@
 
 pub mod csv_rows;
 pub mod methods;
+pub mod xlsx_sheets;
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -17,6 +18,7 @@ use unicode_normalization::UnicodeNormalization;
 
 pub use csv_rows::{CsvRows, RecAt, RecError};
 pub use methods::{ExtractionMethod, METHODS, Method};
+pub use xlsx_sheets::{WorkbookRefusal, XlsxSheets};
 
 /// Maximum original file size in bytes (32 MiB).
 pub const MAX_ORIGINAL_BYTES: u64 = 33_554_432;
@@ -29,7 +31,7 @@ pub const THIN_PAGE_CHARS: usize = 40;
 
 /// File extensions supported by pure built-in extractors via [`select`].
 pub const SELECT_TYPES: &[&str] = &[
-    "txt", "md", "markdown", "html", "htm", "xhtml", "svg", "csv",
+    "txt", "md", "markdown", "html", "htm", "xhtml", "svg", "csv", "xlsx", "xlsm", "xls", "xlsb",
 ];
 
 /// Tool name recorded for supplied text.
@@ -57,6 +59,8 @@ pub enum ExtractError {
     },
     /// Required extraction data (such as a staging folder) was not found.
     Missing(&'static str),
+    /// The input is not a readable OOXML workbook.
+    NotWorkbook(WorkbookRefusal),
 }
 
 impl fmt::Display for ExtractError {
@@ -72,6 +76,7 @@ impl fmt::Display for ExtractError {
             Self::ToolMissing(name) => write!(f, "{name} is not installed"),
             Self::ToolFailed { status } => write!(f, "the tool exited with status {status}"),
             Self::Missing(what) => write!(f, "missing {what}"),
+            Self::NotWorkbook(refusal) => write!(f, "{}", refusal.sentence()),
         }
     }
 }
@@ -129,6 +134,89 @@ impl Values {
     }
 }
 
+/// Workbook-level warning flags recorded in `extraction.toml`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum WorkbookFlag {
+    /// Calculation mode was `manual` when saved (set only when workbook has formulas).
+    CalcManual,
+    /// Workbook contains `xl/externalLinks/` parts (not followed).
+    ExternalLinks,
+    /// Workbook contains at least one formula cell.
+    Formulas,
+    /// At least one formula cell had no cached value.
+    UncachedFormulas,
+}
+
+/// Canonical `(flag, word, note)` table in display and serialization order.
+pub const WORKBOOK_FLAGS: &[(WorkbookFlag, &str, &str)] = &[
+    (
+        WorkbookFlag::Formulas,
+        "formulas",
+        "formula cells show the result last saved",
+    ),
+    (
+        WorkbookFlag::CalcManual,
+        "calc-manual",
+        "calculation was manual when saved; formula results may be stale",
+    ),
+    (
+        WorkbookFlag::UncachedFormulas,
+        "uncached-formulas",
+        "some formula cells had no saved result and are empty",
+    ),
+    (
+        WorkbookFlag::ExternalLinks,
+        "external-links",
+        "cells may hold results from other files; the links were not followed",
+    ),
+];
+
+impl WorkbookFlag {
+    /// Parses a canonical flag word from `WORKBOOK_FLAGS`.
+    #[must_use]
+    pub fn from_word(word: &str) -> Option<Self> {
+        WORKBOOK_FLAGS
+            .iter()
+            .find(|&&(_, w, _)| w == word)
+            .map(|&(flag, _, _)| flag)
+    }
+
+    /// Canonical TOML word for this flag.
+    #[must_use]
+    pub fn as_word(self) -> &'static str {
+        WORKBOOK_FLAGS
+            .iter()
+            .find(|&&(f, _, _)| f == self)
+            .map_or("", |&(_, w, _)| w)
+    }
+
+    /// Canonical user-facing note sentence for this flag.
+    #[must_use]
+    pub fn note(self) -> &'static str {
+        WORKBOOK_FLAGS
+            .iter()
+            .find(|&&(f, _, _)| f == self)
+            .map_or("", |&(_, _, n)| n)
+    }
+}
+
+/// Metadata for one extracted worksheet in an `xlsx-sheets` workbook.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SheetMeta {
+    /// Sheet tab name as stored in the workbook.
+    pub name: String,
+    /// 1-based first window number belonging to this sheet.
+    pub first: u32,
+    /// 1-based last window number belonging to this sheet (inclusive).
+    pub last: u32,
+    /// Number of data rows (excluding sheet row 1 header).
+    pub rows: u32,
+    /// Widest row in columns (1-based count; `0` for an empty sheet).
+    pub columns: u32,
+    /// Whether the sheet is hidden or very hidden.
+    pub hidden: bool,
+}
+
 /// Table metadata returned alongside a window extraction (`None` for page extractions).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct TableMeta {
@@ -138,6 +226,12 @@ pub struct TableMeta {
     pub row_count: u32,
     /// Whether the CSV was saved from a workbook (display values only).
     pub values_only: bool,
+    /// Value provenance (`as-written` for CSV, `cached` for workbooks).
+    pub values: Values,
+    /// Extracted worksheets in tab order (empty for `csv-rows`).
+    pub sheets: Vec<SheetMeta>,
+    /// Workbook flags in canonical [`WORKBOOK_FLAGS`] order (empty for `csv-rows`).
+    pub flags: Vec<WorkbookFlag>,
 }
 
 /// The single canonical note sentence for `values_only = true` extractions.
@@ -148,6 +242,75 @@ pub fn values_only_note(record: &ExtractionToml) -> Option<&'static str> {
     } else {
         None
     }
+}
+
+/// Returns all canonical extraction notes for `record`: the CSV `values_only` sentence
+/// (when it applies) followed by each workbook flag note in [`WORKBOOK_FLAGS`] order.
+#[must_use]
+pub fn extraction_notes(record: &ExtractionToml) -> Vec<&'static str> {
+    let mut notes = Vec::new();
+    if let Some(s) = values_only_note(record) {
+        notes.push(s);
+    }
+    for &(flag, _, note) in WORKBOOK_FLAGS {
+        if record.flags.contains(&flag) {
+            notes.push(note);
+        }
+    }
+    notes
+}
+
+/// Builds the canonical display label for one text file (`window`, 1-based) of an extraction.
+#[must_use]
+pub fn window_label(record: &ExtractionToml, window: u32) -> String {
+    let mut label = if record.unit == Unit::Page {
+        format!("p. {window}")
+    } else if record.method.name() == methods::XLSX_SHEETS || !record.sheets.is_empty() {
+        let found = record
+            .sheets
+            .values()
+            .find(|s| window >= s.first && window <= s.last);
+        if let Some(sheet) = found {
+            let hidden = if sheet.hidden { " (hidden sheet)" } else { "" };
+            if sheet.rows == 0 {
+                format!("{}{hidden}, header only", sheet.name)
+            } else {
+                let wr = record.window_rows.unwrap_or(1).max(1);
+                let a = (window - sheet.first).saturating_mul(wr).saturating_add(1);
+                let b = a.saturating_add(wr.saturating_sub(1)).min(sheet.rows);
+                format!("{}{hidden}, rows {a} to {b}", sheet.name)
+            }
+        } else {
+            format!("window {window}")
+        }
+    } else {
+        let wr = record.window_rows.unwrap_or(1).max(1);
+        let rc = record.row_count.unwrap_or(0);
+        if rc == 0 {
+            if window == 1 {
+                "header only".to_owned()
+            } else {
+                format!("window {window}")
+            }
+        } else {
+            let a = window
+                .saturating_sub(1)
+                .saturating_mul(wr)
+                .saturating_add(1);
+            if window == 0 || a > rc {
+                format!("window {window}")
+            } else {
+                let b = a.saturating_add(wr.saturating_sub(1)).min(rc);
+                format!("rows {a} to {b}")
+            }
+        }
+    };
+
+    for note in extraction_notes(record) {
+        label.push_str("; ");
+        label.push_str(note);
+    }
+    label
 }
 
 /// The result of extracting text from an original.
@@ -213,12 +376,13 @@ impl Extractor for HtmlStrip {
 static PLAIN: Plain = Plain;
 static HTML_STRIP: HtmlStrip = HtmlStrip;
 static CSV_ROWS: CsvRows = CsvRows::new(csv_rows::WINDOW_ROWS);
+static XLSX_SHEETS: XlsxSheets = XlsxSheets::new(xlsx_sheets::WINDOW_ROWS);
 
 /// Select an extractor by file extension and header bytes.
 ///
 /// The extension is compared in lowercase without a leading dot.
 pub fn select(ext: &str, head: &[u8]) -> Option<&'static dyn Extractor> {
-    let extractors: [&'static dyn Extractor; 3] = [&PLAIN, &HTML_STRIP, &CSV_ROWS];
+    let extractors: [&'static dyn Extractor; 4] = [&PLAIN, &HTML_STRIP, &CSV_ROWS, &XLSX_SHEETS];
     extractors.into_iter().find(|e| e.accepts(ext, head))
 }
 
@@ -563,6 +727,10 @@ pub struct ExtractionToml {
     pub values_only: bool,
     /// Raw `values_only` boolean key if explicitly present in TOML (so `values_only = false` can be rejected as `FB0212`).
     pub values_only_raw: Option<bool>,
+    /// Workbook flags (`xlsx-sheets` only).
+    pub flags: Vec<WorkbookFlag>,
+    /// Extracted worksheets keyed by tab name (`xlsx-sheets` only).
+    pub sheets: BTreeMap<String, SheetMeta>,
     /// Method-specific metadata table for unsupported/future methods.
     pub method_data: Option<toml::Table>,
     /// Additional root-level keys retained for unsupported/future methods.
@@ -644,14 +812,20 @@ pub fn build_record(
 ) -> ExtractionToml {
     let method = ExtractionMethod::parse(extraction.method);
     let page_count = u32::try_from(extraction.pages.len()).unwrap_or(u32::MAX);
-    let (unit, window_rows, row_count, values, values_only, thin_pages, locators) =
+    let (unit, window_rows, row_count, values, values_only, flags, sheets, thin_pages, locators) =
         if let Some(tbl) = &extraction.table {
+            let mut sheets_map = BTreeMap::new();
+            for s in &tbl.sheets {
+                sheets_map.insert(s.name.clone(), s.clone());
+            }
             (
                 Unit::Window,
                 Some(tbl.window_rows),
                 Some(tbl.row_count),
-                Some(Values::AsWritten),
+                Some(tbl.values),
                 tbl.values_only,
+                tbl.flags.clone(),
+                sheets_map,
                 Vec::new(),
                 kept_locators.clone(),
             )
@@ -666,6 +840,8 @@ pub fn build_record(
                 None,
                 None,
                 false,
+                Vec::new(),
+                BTreeMap::new(),
                 thin_page_numbers(&extraction.pages),
                 locs,
             )
@@ -693,6 +869,8 @@ pub fn build_record(
         values,
         values_only,
         values_only_raw: if values_only { Some(true) } else { None },
+        flags,
+        sheets,
         method_data: None,
         extra: BTreeMap::new(),
     }
@@ -1145,6 +1323,93 @@ impl ExtractionToml {
         };
         let values_only = values_only_raw.unwrap_or(false);
 
+        let mut flags = Vec::new();
+        if let Some(flags_val) = table.get("flags") {
+            let flags_line = find_key_line(text, "flags");
+            let arr = flags_val.as_array().ok_or_else(|| ExtractionParseError {
+                line: flags_line,
+                col: 1,
+                message: "flags must be an array of strings".to_owned(),
+            })?;
+            for item in arr {
+                let s = item.as_str().ok_or_else(|| ExtractionParseError {
+                    line: flags_line,
+                    col: 1,
+                    message: "flags elements must be strings".to_owned(),
+                })?;
+                let Some(flag) = WorkbookFlag::from_word(s) else {
+                    return Err(ExtractionParseError {
+                        line: flags_line,
+                        col: 1,
+                        message: format!("unknown workbook flag `{s}`"),
+                    });
+                };
+                flags.push(flag);
+            }
+        }
+
+        let mut sheets = BTreeMap::new();
+        if let Some(sheets_val) = table.get("sheets") {
+            let sheets_line = find_key_line(text, "sheets");
+            let sheets_tbl = sheets_val.as_table().ok_or_else(|| ExtractionParseError {
+                line: sheets_line,
+                col: 1,
+                message: "sheets must be a table".to_owned(),
+            })?;
+            for (name, val) in sheets_tbl {
+                let name_line = find_key_line(text, name);
+                let entry_tbl = val.as_table().ok_or_else(|| ExtractionParseError {
+                    line: name_line,
+                    col: 1,
+                    message: format!("sheet `{name}` must be a table"),
+                })?;
+                for k in entry_tbl.keys() {
+                    if !matches!(k.as_str(), "first" | "last" | "rows" | "columns" | "hidden") {
+                        return Err(ExtractionParseError {
+                            line: name_line,
+                            col: 1,
+                            message: format!("unknown key `{k}` in sheet `{name}`"),
+                        });
+                    }
+                }
+                let first = parse_sheet_u32(entry_tbl, "first", name, name_line, true)?;
+                let last = parse_sheet_u32(entry_tbl, "last", name, name_line, true)?;
+                let rows = parse_sheet_u32(entry_tbl, "rows", name, name_line, false)?;
+                let columns = parse_sheet_u32(entry_tbl, "columns", name, name_line, false)?;
+                let hidden = match entry_tbl.get("hidden") {
+                    None => false,
+                    Some(toml::Value::Boolean(true)) => true,
+                    Some(toml::Value::Boolean(false)) => {
+                        return Err(ExtractionParseError {
+                            line: name_line,
+                            col: 1,
+                            message: format!(
+                                "sheet `{name}` key `hidden` may only be written as `true`"
+                            ),
+                        });
+                    }
+                    Some(_) => {
+                        return Err(ExtractionParseError {
+                            line: name_line,
+                            col: 1,
+                            message: format!("sheet `{name}` key `hidden` must be a boolean"),
+                        });
+                    }
+                };
+                sheets.insert(
+                    name.clone(),
+                    SheetMeta {
+                        name: name.clone(),
+                        first,
+                        last,
+                        rows,
+                        columns,
+                        hidden,
+                    },
+                );
+            }
+        }
+
         Ok(Self {
             tool,
             tool_version,
@@ -1160,6 +1425,8 @@ impl ExtractionToml {
             values,
             values_only,
             values_only_raw,
+            flags,
+            sheets,
             method_data,
             extra,
         })
@@ -1230,6 +1497,16 @@ impl ExtractionToml {
             if self.values_only {
                 out.push_str("values_only = true\n");
             }
+            if !self.flags.is_empty() && self.method.name() == methods::XLSX_SHEETS {
+                let ordered: Vec<String> = WORKBOOK_FLAGS
+                    .iter()
+                    .filter(|&&(f, _, _)| self.flags.contains(&f))
+                    .map(|&(_, word, _)| toml::Value::String(word.to_owned()).to_string())
+                    .collect();
+                if !ordered.is_empty() {
+                    out.push_str(&format!("flags = [{}]\n", ordered.join(", ")));
+                }
+            }
         }
 
         for (k, v) in &self.extra {
@@ -1240,6 +1517,20 @@ impl ExtractionToml {
         out.push_str("[pages]\n");
         for (stem, hash) in &self.pages {
             out.push_str(&format!("{stem} = {}\n", toml::Value::String(hash.clone())));
+        }
+
+        if !self.sheets.is_empty() && self.method.name() == methods::XLSX_SHEETS {
+            for (name, sheet) in &self.sheets {
+                let quoted = toml::Value::String(name.clone()).to_string();
+                out.push_str(&format!("[sheets.{quoted}]\n"));
+                out.push_str(&format!("first = {}\n", sheet.first));
+                out.push_str(&format!("last = {}\n", sheet.last));
+                out.push_str(&format!("rows = {}\n", sheet.rows));
+                out.push_str(&format!("columns = {}\n", sheet.columns));
+                if sheet.hidden {
+                    out.push_str("hidden = true\n");
+                }
+            }
         }
 
         if !self.locators.is_empty() {
@@ -1270,6 +1561,45 @@ impl ExtractionToml {
         }
 
         out
+    }
+}
+
+fn parse_sheet_u32(
+    tbl: &toml::Table,
+    key: &str,
+    sheet_name: &str,
+    line: usize,
+    positive: bool,
+) -> Result<u32, ExtractionParseError> {
+    match tbl.get(key) {
+        Some(toml::Value::Integer(n)) => {
+            let min = if positive { 1 } else { 0 };
+            if *n >= min && *n <= i64::from(u32::MAX) {
+                u32::try_from(*n).map_err(|_| ExtractionParseError {
+                    line,
+                    col: 1,
+                    message: format!("sheet `{sheet_name}` key `{key}` exceeds u32::MAX"),
+                })
+            } else {
+                Err(ExtractionParseError {
+                    line,
+                    col: 1,
+                    message: format!(
+                        "sheet `{sheet_name}` key `{key}` must be an integer >= {min}"
+                    ),
+                })
+            }
+        }
+        Some(_) => Err(ExtractionParseError {
+            line,
+            col: 1,
+            message: format!("sheet `{sheet_name}` key `{key}` must be an integer"),
+        }),
+        None => Err(ExtractionParseError {
+            line,
+            col: 1,
+            message: format!("sheet `{sheet_name}` is missing required key `{key}`"),
+        }),
     }
 }
 
@@ -2174,6 +2504,8 @@ nested_field = \"nested_val\"
             values: None,
             values_only: false,
             values_only_raw: None,
+            flags: Vec::new(),
+            sheets: BTreeMap::new(),
             method_data: None,
             extra: BTreeMap::new(),
         };
@@ -2210,6 +2542,8 @@ nested_field = \"nested_val\"
             values: None,
             values_only: false,
             values_only_raw: None,
+            flags: Vec::new(),
+            sheets: BTreeMap::new(),
             method_data: None,
             extra: BTreeMap::new(),
         };
@@ -2254,6 +2588,8 @@ nested_field = \"nested_val\"
             values: Some(Values::AsWritten),
             values_only,
             values_only_raw: values_only.then_some(true),
+            flags: Vec::new(),
+            sheets: BTreeMap::new(),
             method_data: None,
             extra: BTreeMap::new(),
         }
@@ -2341,18 +2677,22 @@ nested_field = \"nested_val\"
 
     #[test]
     fn random_and_mutated_extraction_toml_never_panics() {
-        let sample =
-            include_bytes!("../../../tests/fixtures/extract/csv-rows/expected/extraction.toml");
-        for i in 0..sample.len() {
-            let mut flipped = sample.to_vec();
-            flipped[i] ^= 0xFF;
-            if let Ok(s) = std::str::from_utf8(&flipped) {
-                let _ = ExtractionToml::parse(s);
-            }
-            let mut deleted = sample.to_vec();
-            deleted.remove(i);
-            if let Ok(s) = std::str::from_utf8(&deleted) {
-                let _ = ExtractionToml::parse(s);
+        let samples: [&[u8]; 2] = [
+            include_bytes!("../../../tests/fixtures/extract/csv-rows/expected/extraction.toml"),
+            include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/expected/extraction.toml"),
+        ];
+        for sample in samples {
+            for i in 0..sample.len() {
+                let mut flipped = sample.to_vec();
+                flipped[i] ^= 0xFF;
+                if let Ok(s) = std::str::from_utf8(&flipped) {
+                    let _ = ExtractionToml::parse(s);
+                }
+                let mut deleted = sample.to_vec();
+                deleted.remove(i);
+                if let Ok(s) = std::str::from_utf8(&deleted) {
+                    let _ = ExtractionToml::parse(s);
+                }
             }
         }
         let mut r = csv_rows::rng::Rng::new(1);
@@ -2361,6 +2701,223 @@ nested_field = \"nested_val\"
             let bytes = r.bytes(len);
             let s = String::from_utf8_lossy(&bytes);
             let _ = ExtractionToml::parse(&s);
+        }
+    }
+
+    fn sample_workbook_record() -> ExtractionToml {
+        let mut pages = BTreeMap::new();
+        for i in 1u32..=5 {
+            pages.insert(page_stem(i), "a".repeat(64));
+        }
+        let mut sheets = BTreeMap::new();
+        sheets.insert(
+            "Rates".to_owned(),
+            SheetMeta {
+                name: "Rates".to_owned(),
+                first: 1,
+                last: 3,
+                rows: 120,
+                columns: 6,
+                hidden: false,
+            },
+        );
+        sheets.insert(
+            "Notes".to_owned(),
+            SheetMeta {
+                name: "Notes".to_owned(),
+                first: 4,
+                last: 4,
+                rows: 3,
+                columns: 2,
+                hidden: true,
+            },
+        );
+        sheets.insert(
+            "Blank".to_owned(),
+            SheetMeta {
+                name: "Blank".to_owned(),
+                first: 5,
+                last: 5,
+                rows: 0,
+                columns: 0,
+                hidden: false,
+            },
+        );
+        ExtractionToml {
+            tool: "xlsx-sheets".to_owned(),
+            tool_version: "1".to_owned(),
+            method: ExtractionMethod::parse(methods::XLSX_SHEETS),
+            page_count: 5,
+            thin_pages: Vec::new(),
+            original_sha256: "b".repeat(64),
+            pages,
+            locators: BTreeMap::new(),
+            unit: Unit::Window,
+            window_rows: Some(50),
+            row_count: Some(123),
+            values: Some(Values::Cached),
+            values_only: false,
+            values_only_raw: None,
+            flags: vec![WorkbookFlag::Formulas, WorkbookFlag::CalcManual],
+            sheets,
+            method_data: None,
+            extra: BTreeMap::new(),
+        }
+    }
+
+    #[test]
+    fn flags_and_sheets_round_trip() {
+        let rec = sample_workbook_record();
+        let rendered = rec.render();
+        let parsed = ExtractionToml::parse(&rendered).expect("parse workbook record");
+        assert_eq!(parsed.flags, rec.flags);
+        assert_eq!(parsed.sheets, rec.sheets);
+        assert_eq!(parsed.render(), rendered);
+    }
+
+    #[test]
+    fn a_sheet_name_with_quotes_spaces_and_unicode_round_trips() {
+        let mut rec = sample_workbook_record();
+        let weird = "Q1 \"Rates\" — Éclair".to_owned();
+        rec.sheets.clear();
+        rec.sheets.insert(
+            weird.clone(),
+            SheetMeta {
+                name: weird.clone(),
+                first: 1,
+                last: 1,
+                rows: 2,
+                columns: 2,
+                hidden: false,
+            },
+        );
+        rec.page_count = 1;
+        rec.row_count = Some(2);
+        let rendered = rec.render();
+        let parsed = ExtractionToml::parse(&rendered).expect("round-trip weird sheet name");
+        assert!(parsed.sheets.contains_key(&weird));
+        assert_eq!(parsed.render(), rendered);
+    }
+
+    #[test]
+    fn hidden_is_written_only_when_true() {
+        let rendered = sample_workbook_record().render();
+        assert!(rendered.contains("hidden = true\n"));
+        assert!(!rendered.contains("hidden = false"));
+    }
+
+    #[test]
+    fn a_page_or_csv_extraction_is_written_without_flags_or_sheets() {
+        let csv_rendered = sample_window_record(false).render();
+        assert!(!csv_rendered.contains("flags"));
+        assert!(!csv_rendered.contains("[sheets"));
+        let page_toml = include_str!(
+            "../../../tests/fixtures/corpus-mini/corpus/sources/text/S-0001-v1/extraction.toml"
+        );
+        let page_rendered = ExtractionToml::parse(page_toml)
+            .expect("parse page")
+            .render();
+        assert!(!page_rendered.contains("flags"));
+        assert!(!page_rendered.contains("[sheets"));
+    }
+
+    #[test]
+    fn an_unknown_flag_word_is_a_parse_error() {
+        let bad = sample_workbook_record()
+            .render()
+            .replace("\"formulas\"", "\"bogus-flag\"");
+        let err = ExtractionToml::parse(&bad).expect_err("must reject unknown flag");
+        assert!(err.line >= 1);
+        assert!(err.message.contains("bogus-flag"));
+    }
+
+    #[test]
+    fn extraction_notes_lists_the_csv_sentence_then_the_flags_in_order() {
+        let mut rec = sample_workbook_record();
+        rec.values_only = true;
+        // Put flags in reverse order in the struct to verify WORKBOOK_FLAGS canonical ordering.
+        rec.flags = vec![
+            WorkbookFlag::ExternalLinks,
+            WorkbookFlag::UncachedFormulas,
+            WorkbookFlag::CalcManual,
+            WorkbookFlag::Formulas,
+        ];
+        let notes = extraction_notes(&rec);
+        let mut expected = vec!["values only (saved from a workbook)"];
+        expected.extend(WORKBOOK_FLAGS.iter().map(|&(_, _, n)| n));
+        assert_eq!(notes, expected);
+    }
+
+    #[test]
+    fn window_label_for_a_page_a_csv_window_and_a_header_only_table_is_unchanged() {
+        let page_toml = include_str!(
+            "../../../tests/fixtures/corpus-mini/corpus/sources/text/S-0001-v1/extraction.toml"
+        );
+        let page_rec = ExtractionToml::parse(page_toml).expect("page");
+        assert_eq!(window_label(&page_rec, 2), "p. 2");
+
+        let csv_rec = sample_window_record(false);
+        assert_eq!(window_label(&csv_rec, 1), "rows 1 to 50");
+        assert_eq!(window_label(&csv_rec, 3), "rows 101 to 120");
+
+        let mut hdr_rec = sample_window_record(false);
+        hdr_rec.row_count = Some(0);
+        assert_eq!(window_label(&hdr_rec, 1), "header only");
+    }
+
+    #[test]
+    fn window_label_names_the_sheet_and_its_rows() {
+        let mut rec = sample_workbook_record();
+        rec.flags.clear();
+        assert_eq!(window_label(&rec, 1), "Rates, rows 1 to 50");
+        assert_eq!(window_label(&rec, 3), "Rates, rows 101 to 120");
+        assert_eq!(window_label(&rec, 5), "Blank, header only");
+    }
+
+    #[test]
+    fn window_label_of_a_hidden_sheet_says_so() {
+        let mut rec = sample_workbook_record();
+        rec.flags.clear();
+        assert_eq!(window_label(&rec, 4), "Notes (hidden sheet), rows 1 to 3");
+    }
+
+    #[test]
+    fn window_label_carries_every_note_after_semicolons() {
+        let mut rec = sample_workbook_record();
+        rec.flags = WORKBOOK_FLAGS.iter().map(|&(f, _, _)| f).collect();
+        let label = window_label(&rec, 1);
+        let expected = format!(
+            "Rates, rows 1 to 50; {}; {}; {}; {}",
+            WORKBOOK_FLAGS[0].2, WORKBOOK_FLAGS[1].2, WORKBOOK_FLAGS[2].2, WORKBOOK_FLAGS[3].2
+        );
+        assert_eq!(label, expected);
+    }
+
+    #[test]
+    fn an_unmapped_window_is_labelled_window_n() {
+        let mut rec = sample_workbook_record();
+        rec.flags.clear();
+        assert_eq!(window_label(&rec, 99), "window 99");
+    }
+
+    #[test]
+    fn workbook_flags_are_documented() {
+        let doc = include_str!("../../../docs/reference/corpus-format.md");
+        let start = doc
+            .find("| `flags` |")
+            .expect("corpus-format.md must document `flags` key");
+        let line = doc[start..].lines().next().expect("flags table row");
+        let mut last_pos = 0usize;
+        for &(_, word, _) in WORKBOOK_FLAGS {
+            let needle = format!("`{word}`");
+            let pos = line
+                .find(&needle)
+                .unwrap_or_else(|| panic!("corpus-format.md missing flag {needle} in row: {line}"));
+            assert!(
+                pos >= last_pos,
+                "flag {needle} is out of canonical order in corpus-format.md"
+            );
+            last_pos = pos;
         }
     }
 }
