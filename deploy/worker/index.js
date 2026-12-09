@@ -3,6 +3,7 @@
 // When neither the hosted edit layer nor the hosted Ask layer is configured,
 // every request is forwarded to static assets untouched and /api/* returns 404.
 
+import askWorker from "./ask.js";
 import { authenticateRequest, checkCsrf } from "./auth.js";
 import { parseCsv, rowsToCsv, updateCsvRows } from "./csv.js";
 import { getFile, getPrStatus, openPrWithFileUpdate } from "./github.js";
@@ -675,12 +676,17 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   const editOn = isEditEnabled(env);
 
-  // Off means ADR 0007: forward everything to static assets untouched, 404 on /api/*.
+  // Delegate /api/ask to the ADR 0008 Ask layer verbatim.
+  if (url.pathname === "/api/ask") {
+    return askWorker.fetch(request, env);
+  }
+
+  // Off means ADR 0007 (or ADR 0008 Ask only if its secrets are set).
   if (!editOn) {
     if (url.pathname.startsWith("/api/")) {
       return errorResponse(404, "Not found");
     }
-    return env.ASSETS.fetch(request);
+    return askWorker.fetch(request, env);
   }
 
   // API routes
@@ -745,7 +751,7 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
     assetReq = new Request(request.url, { method: request.method, headers: cleanHeaders });
   }
 
-  const assetResp = await env.ASSETS.fetch(assetReq);
+  const assetResp = await askWorker.fetch(assetReq, env);
   const contentType = assetResp.headers.get("Content-Type") || "";
   if (assetResp.ok && contentType.includes("text/html")) {
     return rewriteHtmlResponse(assetResp);

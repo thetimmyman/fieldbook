@@ -1,18 +1,22 @@
 {
-  // Cloudflare Workers configuration for the hosted edition (ADR 0007 + ADR 0009).
-  // The custom domain and D1 database_id stay out of this committed file;
-  // hosted.yml binds D1 at deploy time from the hosted environment secret.
+  // Cloudflare Workers configuration for the hosted edition (ADR 0007 + ADR 0008 + ADR 0009).
+  // Static assets plus one Worker entry point combining the Ask layer (ADR 0008)
+  // and the hosted Edit layer (ADR 0009). With neither layer's secrets/bindings set,
+  // every request forwards to static assets untouched.
+  // The custom domain and D1 database_id stay out of this committed file.
   "name": "fieldbook",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "../out/hosted",
-    "binding": "ASSETS",
-    "run_worker_first": true,
     // Explicit .html links are used throughout the edition, directory URLs
     // resolve to index.html, and no 404 page exists in the static site.
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    // The script runs for pages and /api/* only. Non-page static files are served
+    // directly by the assets service with _headers rules.
+    "run_worker_first": ["/*", "!/assets/*", "!/originals/*", "!/data/*", "!/_ask/*", "!/_edit/*", "!/robots.txt"]
   },
   // workers.dev and preview URLs are disabled and must stay disabled.
   // Cloudflare Access protects the custom domain in the owner's zone.
