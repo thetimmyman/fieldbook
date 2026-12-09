@@ -410,7 +410,7 @@ pub enum VerifiedMethodMetadata {
 ///
 /// fn forge(record: ExtractionToml) -> VerifiedExtraction {
 ///     VerifiedExtraction {
-///         extraction: Extraction { method: "plain", pages: Vec::new() },
+///         extraction: Extraction { method: "plain", pages: Vec::new(), table: None },
 ///         record,
 ///         page_bytes: BTreeMap::new(),
 ///         page_hashes: BTreeMap::new(),
@@ -492,7 +492,11 @@ impl VerifiedExtraction {
             verified_bytes.insert(stem, bytes);
         }
 
-        if thin_page_numbers(&pages) != record.thin_pages {
+        if record.unit == crate::extraction::Unit::Window {
+            if !record.thin_pages.is_empty() {
+                return Err(ExtractError::Missing("matching staging folder"));
+            }
+        } else if thin_page_numbers(&pages) != record.thin_pages {
             return Err(ExtractError::Missing("matching staging folder"));
         }
         // Same locator rules as the FB0212 check, so staged metadata that
@@ -531,9 +535,24 @@ impl VerifiedExtraction {
             ),
         };
 
+        #[expect(
+            clippy::needless_update,
+            reason = "card requires ..TableMeta::default() so future fields edit extraction.rs only"
+        )]
+        let table = if record.unit == crate::extraction::Unit::Window {
+            Some(crate::extraction::TableMeta {
+                window_rows: record.window_rows.unwrap_or(0),
+                row_count: record.row_count.unwrap_or(0),
+                values_only: record.values_only,
+                ..crate::extraction::TableMeta::default()
+            })
+        } else {
+            None
+        };
         let extraction = Extraction {
             method: method_name,
             pages,
+            table,
         };
         let tool = record.tool.clone();
         let tool_version = record.tool_version.clone();

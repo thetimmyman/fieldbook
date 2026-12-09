@@ -265,6 +265,57 @@ sha256 = "a043cb9da0ce0b530e8769575a0b3460885cd3af63cc946f0fd33aa430138ae7"
 [[binding]]
 kind = "adapter"
 port = "extractor"
+id = "csv-rows@1"
+runner = "adapter"
+
+[[binding.files]]
+role = "contract"
+path = "compat/adapter/extractor/csv-rows@1/contract.toml"
+sha256 = "001807b8f4890a15797efe3dd7bcf997a4034fd8f84015008975be271b3fcd90"
+
+[[binding.files]]
+role = "expected"
+case = "c1"
+path = "compat/adapter/extractor/csv-rows@1/c1.out.txt"
+sha256 = "092f8189f183e5e8d55719c842176ed6c63b104caa958830c16b1faa0269aa7c"
+
+[[binding.files]]
+role = "expected"
+case = "c2"
+path = "compat/adapter/extractor/csv-rows@1/c2.out.txt"
+sha256 = "e9297defa825baafdccd3eb5f602546a94dad1ea62a0216238d8ef739ac997db"
+
+[[binding.files]]
+role = "expected"
+case = "c3"
+path = "compat/adapter/extractor/csv-rows@1/c3.out.txt"
+sha256 = "6988fab479706f16be30823363186ff33f3d2eea3c784c4161a5a514e18b86f9"
+
+[[binding.files]]
+role = "implementation"
+path = "crates/fieldbook-core/src/versions/csv_rows_v1.rs"
+sha256 = "3b4e3d8e44c4fbe460e5da45f1fed649a1c1d02e949dbd85efcfc60baa46e19a"
+
+[[binding.files]]
+role = "input"
+case = "c1"
+path = "compat/adapter/extractor/csv-rows@1/c1.in.toml"
+sha256 = "a1c92eeac548a2f9ed3a2366200c3d15189d45022ef07624c716c6e3b8a851d3"
+
+[[binding.files]]
+role = "input"
+case = "c2"
+path = "compat/adapter/extractor/csv-rows@1/c2.in.toml"
+sha256 = "2ad0ea40f3d67a411ae51b635f585a680f999e47aeeb19bbfc28885006398783"
+
+[[binding.files]]
+role = "input"
+case = "c3"
+path = "compat/adapter/extractor/csv-rows@1/c3.in.toml"
+sha256 = "e94f1fe4f814b3ebc612c309ca47bb10d960a518d54da84045e2c31374f7b425"
+[[binding]]
+kind = "adapter"
+port = "extractor"
 id = "html-strip@1"
 runner = "adapter"
 
@@ -294,7 +345,7 @@ sha256 = "6988fab479706f16be30823363186ff33f3d2eea3c784c4161a5a514e18b86f9"
 [[binding.files]]
 role = "implementation"
 path = "crates/fieldbook-core/src/versions/html_strip_v1.rs"
-sha256 = "90b7b7c1c5c43cc599c28761c4293a400c41ec0733b4dafa5d01d65c05b2a93a"
+sha256 = "e3fc2a5a732857c2de985c3cff9567cc64eb240c7a51fa736c03f1c7d6b3d383"
 
 [[binding.files]]
 role = "input"
@@ -398,7 +449,7 @@ sha256 = "6988fab479706f16be30823363186ff33f3d2eea3c784c4161a5a514e18b86f9"
 [[binding.files]]
 role = "implementation"
 path = "crates/fieldbook-core/src/versions/plain_v1.rs"
-sha256 = "c4484c4816397d446ebabf8c262a9f73b3d6a1b6611c4bd1f07fd9a0cb95cafb"
+sha256 = "f2397353089f326e925ea82ba8a4d8ace410dbc606433038ad6d78bc99487e0e"
 
 [[binding.files]]
 role = "input"

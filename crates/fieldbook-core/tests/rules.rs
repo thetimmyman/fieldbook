@@ -68,6 +68,7 @@ fn candidate_with_pages(pages: Vec<&str>) -> Candidate {
                     text: text.to_owned(),
                 })
                 .collect(),
+            table: None,
         }),
     }
 }

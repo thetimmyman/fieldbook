@@ -1,0 +1,5 @@
+ok
+method csv-rows@1
+page 1
+sku	item
+A-1	Bolt

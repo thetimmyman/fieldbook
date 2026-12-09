@@ -1681,3 +1681,103 @@ fn new_claim_and_check_give_the_same_diagnostic() {
         );
     }
 }
+
+fn plant_csv_source_and_extraction(root: &Path) {
+    let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let csv_fix = repo_root.join("tests/fixtures/extract/csv-rows");
+    let orig_bytes = std::fs::read(csv_fix.join("original.csv")).expect("read original.csv");
+    let sha = fieldbook_core::hash::sha256_hex(&orig_bytes);
+
+    let sources_path = root.join("corpus/registers/sources.csv");
+    let mut sources = std::fs::read_to_string(&sources_path).expect("read sources.csv");
+    sources.push_str(&format!(
+        "S-0099,1,synthetic-csv,Synthetic CSV table,Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0099-v1.csv,{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+    ));
+    std::fs::write(&sources_path, sources).expect("write sources.csv");
+    std::fs::write(
+        root.join("corpus/sources/public/S-0099-v1.csv"),
+        &orig_bytes,
+    )
+    .expect("write S-0099-v1.csv");
+
+    let text_dir = root.join("corpus/sources/text/S-0099-v1");
+    std::fs::create_dir_all(&text_dir).expect("create text dir");
+    for name in ["extraction.toml", "p0001.txt", "p0002.txt", "p0003.txt"] {
+        let bytes = std::fs::read(csv_fix.join("expected").join(name)).expect("read expected");
+        std::fs::write(text_dir.join(name), bytes).expect("write expected");
+    }
+}
+
+#[test]
+fn new_claim_at_rec_matches_the_row() {
+    let tmp = temp_copy(&fixture_root());
+    plant_csv_source_and_extraction(tmp.path());
+    let world = TestWorld::new(tmp.path());
+    let out = run(
+        &world,
+        &[
+            "new",
+            "claim",
+            "--confirm-public",
+            "--area",
+            "cmp",
+            "--source",
+            "S-0099-v1",
+            "--at",
+            "rec 2",
+            "--quote",
+            "Washer, flat",
+        ],
+    );
+    assert_eq!(out.code, 0, "stdout: {} stderr: {}", out.stdout, out.stderr);
+    assert_eq!(out.stdout, "CL-CMP-0003\n");
+    // Fill the statement cell that `new claim` leaves blank so `check --strict` runs end-to-end.
+    let claims_path = tmp.path().join("corpus/registers/claims.csv");
+    let claims_text = std::fs::read_to_string(&claims_path).expect("read claims.csv");
+    std::fs::write(
+        &claims_path,
+        claims_text.replacen(
+            "CL-CMP-0003,cmp,fact,,",
+            "CL-CMP-0003,cmp,fact,Synthetic washer price is 10.50.,",
+            1,
+        ),
+    )
+    .expect("write claims.csv");
+    let check_out = run(&world, &["check", "--strict", "--today", "2026-05-01"]);
+    assert_eq!(
+        check_out.code, 0,
+        "check stdout: {} stderr: {}",
+        check_out.stdout, check_out.stderr
+    );
+}
+
+#[test]
+fn new_claim_refuses_a_rec_beyond_row_count() {
+    let tmp = temp_copy(&fixture_root());
+    plant_csv_source_and_extraction(tmp.path());
+    let world = TestWorld::new(tmp.path());
+    let before = corpus_files(tmp.path());
+    let out = run(
+        &world,
+        &[
+            "new",
+            "claim",
+            "--confirm-public",
+            "--area",
+            "cmp",
+            "--source",
+            "S-0099-v1",
+            "--at",
+            "rec 121",
+            "--quote",
+            "Part 120",
+        ],
+    );
+    assert_eq!(out.code, 1, "stdout: {} stderr: {}", out.stdout, out.stderr);
+    assert!(
+        out.stdout.contains("FB0311"),
+        "expected FB0311 in stdout: {}",
+        out.stdout
+    );
+    assert_eq!(corpus_files(tmp.path()), before);
+}

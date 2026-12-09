@@ -933,4 +933,106 @@ mod source {
             "S-0003-v1 metadata-only page must render no ext-link:\n{s3}"
         );
     }
+
+    fn tree_with_csv_window_extraction(values_only: bool, header_only: bool) -> Tree {
+        use fieldbook_core::extraction::Extractor;
+        let orig_bytes: &[u8] = if header_only {
+            b"sku,item,unit_price\n"
+        } else {
+            b"sku,item,unit_price\nITEM-001,Bolt,12.50\nITEM-002,Nut,3.25\nITEM-003,Washer,1.10\n"
+        };
+        let orig_sha = sha(orig_bytes);
+        let rows = row("0004", 1, "S-0004-v1.csv", &orig_sha, "active", "", "");
+        let extractor = fieldbook_core::extraction::csv_rows::CsvRows::new(2);
+        let mut extraction = extractor.extract(orig_bytes, "csv").unwrap();
+        if let Some(ref mut meta) = extraction.table {
+            meta.values_only = values_only;
+        }
+        let record = fieldbook_core::extraction::build_record(
+            &extraction,
+            "csv-rows",
+            "1",
+            &orig_sha,
+            &std::collections::BTreeMap::new(),
+        );
+        let claims = if header_only {
+            CLAIMS_CSV.to_owned()
+        } else {
+            format!(
+                "{CLAIMS_CSV}CL-EST-0099,est,fact,Synthetic bolt price is 12.50.,2026-02-01,S-0004,1,record_key,rec 1,Bolt,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n"
+            )
+        };
+        let mut tree = tree_full(
+            &rows,
+            &[("S-0004-v1.csv", orig_bytes)],
+            &claims,
+            CMP_SYSTEM_REVIEW_MD,
+        );
+        for dir in ["corpus/sources/text", "corpus/sources/text/S-0004-v1"] {
+            tree.insert_dir(dir);
+        }
+        tree.insert_bytes(
+            "corpus/sources/text/S-0004-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        for page in &extraction.pages {
+            let fname = fieldbook_core::extraction::page_file_name(page.number);
+            tree.insert_bytes(
+                format!("corpus/sources/text/S-0004-v1/{fname}"),
+                page.text.as_bytes(),
+            );
+        }
+        tree
+    }
+
+    #[test]
+    fn window_extraction_is_labelled_by_rows() {
+        let (_model, view) = load_view(tree_with_csv_window_extraction(false, false));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0004-v1");
+        assert!(
+            html.contains("<div class=\"loc-pageno mono\">rows 1 to 2</div>"),
+            "window 1 label missing:\n{html}"
+        );
+        assert!(
+            html.contains("<div class=\"loc-pageno mono\">rows 3 to 3</div>"),
+            "window 2 label missing:\n{html}"
+        );
+        assert!(
+            html.contains("<mark>ITEM-001\tBolt\t12.50</mark>"),
+            "cited row line must be marked:\n{html}"
+        );
+
+        let (_model_h, view_h) = load_view(tree_with_csv_window_extraction(false, true));
+        let site_h = render_site(&view_h);
+        let html_h = page_text(&site_h, "S-0004-v1");
+        assert!(
+            html_h.contains("<div class=\"loc-pageno mono\">header only</div>"),
+            "header-only window label missing:\n{html_h}"
+        );
+    }
+
+    #[test]
+    fn a_values_only_window_label_carries_the_note() {
+        let (_model, view) = load_view(tree_with_csv_window_extraction(true, false));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0004-v1");
+        assert!(
+            html.contains(
+                "<div class=\"loc-pageno mono\">rows 1 to 2; values only (saved from a workbook)</div>"
+            ),
+            "values_only note missing from window label:\n{html}"
+        );
+    }
+
+    #[test]
+    fn a_window_label_without_the_key_has_no_note() {
+        let (_model, view) = load_view(tree_with_csv_window_extraction(false, false));
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0004-v1");
+        assert!(
+            !html.contains("values only (saved from a workbook)"),
+            "window without values_only must not carry the note:\n{html}"
+        );
+    }
 }

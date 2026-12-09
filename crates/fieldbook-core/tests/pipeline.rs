@@ -191,6 +191,7 @@ fn a_label_hint_never_sets_the_proposal_labels() {
                 number: 1,
                 text: "Synthetic quote inside doc".to_owned(),
             }],
+            table: None,
         }),
         &MarkingRules::builtin(),
         &LabelContext::act(PublicAct::typed(false, true).unwrap()),
@@ -247,6 +248,7 @@ fn a_hint_for_public_unlabelled_or_marked_is_dropped() {
                 number: 1,
                 text: "Synthetic text".to_owned(),
             }],
+            table: None,
         }),
     };
     for builtin in [PUBLIC, UNLABELLED, MARKED, OWNER_SUPPLIED] {
@@ -281,6 +283,7 @@ fn a_hint_outside_the_label_table_is_dropped() {
                 number: 1,
                 text: "Synthetic text".to_owned(),
             }],
+            table: None,
         }),
     };
     let unknown_hint = LabelHint {
@@ -305,6 +308,7 @@ fn candidate_labels_come_from_the_labeller() {
             number: 1,
             text: "Clean public synthetic notice.".to_owned(),
         }],
+        table: None,
     };
     let pub_cand = Candidate::from_extraction(
         "clean.txt",
@@ -341,6 +345,7 @@ fn a_banner_in_an_inbox_file_makes_it_marked() {
             number: 1,
             text: body,
         }],
+        table: None,
     };
     let cand = Candidate::from_extraction(
         "marked.txt",
@@ -517,6 +522,7 @@ fn an_origin_value_needs_an_origin_support() {
                 number: 1,
                 text: "Synthetic quote".to_owned(),
             }],
+            table: None,
         }),
     };
 
@@ -708,6 +714,7 @@ fn validate_drops_a_value_outside_the_vocabulary() {
                 number: 1,
                 text: "Synthetic quote".to_owned(),
             }],
+            table: None,
         }),
     };
     let bad = Suggestion {
@@ -739,6 +746,7 @@ fn validate_drops_a_quote_that_is_not_on_the_page() {
                 number: 1,
                 text: "Actual page one text".to_owned(),
             }],
+            table: None,
         }),
     };
     let bad = Suggestion {
@@ -966,6 +974,7 @@ fn a_suggestion_for_a_field_the_vocabulary_does_not_offer_is_dropped() {
                 number: 1,
                 text: "contract agreement".to_owned(),
             }],
+            table: None,
         }),
     };
     let s = Suggestion {

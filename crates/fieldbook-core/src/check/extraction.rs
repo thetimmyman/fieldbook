@@ -13,7 +13,8 @@
 use std::collections::BTreeMap;
 
 use crate::extraction::{
-    ExtractionToml, PageText, section_anchor, thin_page_numbers, weak_evidence,
+    ExtractionToml, PageText, Unit, Values, methods, page_file_name, section_anchor,
+    thin_page_numbers, weak_evidence,
 };
 use crate::ids::VersionId;
 use crate::schema::Register;
@@ -65,6 +66,156 @@ pub fn check(model: &Model, options: &Options, report: &mut Report) {
 
 struct Folder<'a> {
     files: BTreeMap<String, &'a Entry>,
+}
+
+fn check_window_integrity(
+    options: &Options,
+    vid: &VersionId,
+    toml_path: &str,
+    rec: &ExtractionToml,
+    folder: &Folder<'_>,
+    report: &mut Report,
+) {
+    if rec.values_only_raw == Some(false) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`values_only` may only be written as `true`",
+        ));
+    }
+    if rec.values_only_raw.is_some()
+        && (rec.unit != Unit::Window || rec.method.name() != methods::CSV_ROWS)
+    {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`values_only` is only valid on a `csv-rows` window extraction",
+        ));
+    }
+
+    if rec.unit != Unit::Window {
+        return;
+    }
+
+    if rec.method.name() != methods::CSV_ROWS {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            format!(
+                "`unit = \"window\"` is not allowed for method `{}`",
+                rec.method.name()
+            ),
+        ));
+    }
+    if rec.values != Some(Values::AsWritten) {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`csv-rows` window extraction requires `values = \"as-written\"`",
+        ));
+    }
+    if !rec.thin_pages.is_empty() {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "`thin_pages` must be empty for a window extraction",
+        ));
+    }
+
+    let Some(wr) = rec.window_rows.filter(|&w| w >= 1) else {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "window extraction requires `window_rows >= 1`",
+        ));
+        return;
+    };
+    let Some(rc) = rec.row_count else {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            "window extraction requires `row_count`",
+        ));
+        return;
+    };
+
+    let expected_pages = if rc == 0 { 1 } else { rc.div_ceil(wr) };
+    if rec.page_count != expected_pages {
+        report.push(Diagnostic::new(
+            Code::Fb0212,
+            options.strict,
+            toml_path,
+            1,
+            1,
+            format!(
+                "`page_count` is {}, expected {expected_pages} for `row_count = {rc}` and `window_rows = {wr}`",
+                rec.page_count
+            ),
+        ));
+        return;
+    }
+
+    for i in 1..=expected_pages {
+        let name = page_file_name(i);
+        let Some(entry) = folder.files.get(&name) else {
+            continue;
+        };
+        let Some(bytes) = entry.as_bytes() else {
+            continue;
+        };
+        let Ok(text) = std::str::from_utf8(bytes) else {
+            continue;
+        };
+        let file_path = format!("corpus/sources/text/{vid}/{name}");
+        if !text.ends_with('\n') {
+            report.push(Diagnostic::new(
+                Code::Fb0212,
+                options.strict,
+                &file_path,
+                1,
+                1,
+                "window text file must end in a single line feed",
+            ));
+            continue;
+        }
+        let body = &text[..text.len() - 1];
+        let actual_lines = body.split('\n').count();
+        let expected_data = rc.saturating_sub((i - 1).saturating_mul(wr)).min(wr) as usize;
+        let expected_lines = 1 + expected_data;
+        if actual_lines != expected_lines {
+            report.push(Diagnostic::new(
+                Code::Fb0212,
+                options.strict,
+                &file_path,
+                1,
+                1,
+                format!(
+                    "window `{name}` has {actual_lines} lines, expected {expected_lines} (1 header + {expected_data} rows)"
+                ),
+            ));
+        }
+    }
 }
 
 fn check_folder(
@@ -137,6 +288,8 @@ fn check_folder(
             return;
         }
     };
+
+    check_window_integrity(options, vid, &toml_path, &rec, folder, report);
 
     // 4.a. Every key of rec.pages without a file <stem>.txt in the folder
     for stem in rec.pages.keys() {
@@ -269,7 +422,7 @@ fn check_folder(
         }
     }
 
-    if all_had_bytes_and_utf8 {
+    if all_had_bytes_and_utf8 && rec.unit != Unit::Window {
         pages.sort_by_key(|p| p.number);
         let actual_thin = thin_page_numbers(&pages);
         if actual_thin != rec.thin_pages {
@@ -923,5 +1076,218 @@ mod tests {
             .filter(|d| d.code == Code::Fb0223)
             .collect();
         assert!(fb0223.is_empty(), "expected no FB0223: {:?}", fb0223);
+    }
+
+    fn mini_tree_with_window_extraction(values_only: bool) -> (Tree, ExtractionToml) {
+        let orig_bytes: &[u8] =
+            include_bytes!("../../../../tests/fixtures/extract/csv-rows/original.csv");
+        let orig_sha = sha256_hex(orig_bytes);
+        let mut tree = mini_tree_with_originals();
+        let new_sources = format!(
+            "{MINI_SOURCES_CSV}S-0099,1,synthetic-csv,\"Synthetic CSV table\",Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0099-v1.csv,{orig_sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        );
+        tree.insert_bytes("corpus/registers/sources.csv", new_sources.as_bytes());
+        tree.insert_bytes("corpus/sources/public/S-0099-v1.csv", orig_bytes);
+        tree.insert_dir("corpus/sources/text/S-0099-v1");
+
+        let mut extraction = crate::extraction::csv_rows::CsvRows::default()
+            .extract(orig_bytes, "csv")
+            .expect("extract csv");
+        if let Some(ref mut meta) = extraction.table {
+            meta.values_only = values_only;
+        }
+        let record = build_record(&extraction, "csv-rows", "1", &orig_sha, &BTreeMap::new());
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        for page in &extraction.pages {
+            let fname = crate::extraction::page_file_name(page.number);
+            tree.insert_bytes(
+                format!("corpus/sources/text/S-0099-v1/{fname}"),
+                page.text.as_bytes(),
+            );
+        }
+        (tree, record)
+    }
+
+    fn fb0212_messages(tree: Tree) -> Vec<String> {
+        let report = run(&Host::new(tree, sample_today()), &Options::new(true));
+        report
+            .diagnostics
+            .into_iter()
+            .filter(|d| d.code == Code::Fb0212)
+            .map(|d| d.message)
+            .collect()
+    }
+
+    #[test]
+    fn a_matching_window_extraction_passes() {
+        let (tree, _) = mini_tree_with_window_extraction(false);
+        let msgs = fb0212_messages(tree);
+        assert!(msgs.is_empty(), "expected no FB0212, got: {msgs:?}");
+    }
+
+    #[test]
+    fn a_wrong_page_count_for_window_rows_is_fb0212() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        record.window_rows = Some(40);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            !msgs.is_empty(),
+            "expected FB0212 for wrong window_rows/page_count"
+        );
+    }
+
+    #[test]
+    fn a_window_with_a_missing_row_line_is_fb0212() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        let p1_bytes = b"sku\titem\tunit_price\tnotes\nITEM-001\tPart 001\t10.25\tbatch 1\n";
+        let new_hash = sha256_hex(p1_bytes);
+        record.pages.insert("p0001".to_owned(), new_hash);
+        tree.insert_bytes("corpus/sources/text/S-0099-v1/p0001.txt", p1_bytes);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter()
+                .any(|m| m.contains("p0001.txt") && m.contains("lines")),
+            "expected FB0212 for missing row line: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn a_window_with_an_extra_row_line_is_fb0212() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        let orig_p3 =
+            include_str!("../../../../tests/fixtures/extract/csv-rows/expected/p0003.txt");
+        let extra_p3 = format!("{orig_p3}EXTRA\trow\t0.00\textra\n");
+        let new_hash = sha256_hex(extra_p3.as_bytes());
+        record.pages.insert("p0003".to_owned(), new_hash);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/p0003.txt",
+            extra_p3.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter()
+                .any(|m| m.contains("p0003.txt") && m.contains("lines")),
+            "expected FB0212 for extra row line: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn thin_pages_must_be_empty_for_windows() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        record.thin_pages = vec![1];
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("thin_pages")),
+            "expected FB0212 for non-empty thin_pages: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn window_unit_with_another_method_is_fb0212() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        record.method = crate::extraction::ExtractionMethod::parse("plain");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter()
+                .any(|m| m.contains("plain") || m.contains("csv-rows")),
+            "expected FB0212 for window unit with plain method: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn values_cached_on_csv_rows_is_fb0212() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        record.values = Some(crate::extraction::Values::Cached);
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("as-written")),
+            "expected FB0212 for values = cached on csv-rows: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn a_missing_row_count_is_fb0212() {
+        let (mut tree, mut record) = mini_tree_with_window_extraction(false);
+        record.row_count = None;
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("row_count")),
+            "expected FB0212 for missing row_count: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn values_only_true_on_a_window_extraction_passes() {
+        let (tree, _) = mini_tree_with_window_extraction(true);
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.is_empty(),
+            "expected no FB0212 for values_only = true: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn values_only_false_is_fb0212() {
+        let (mut tree, record) = mini_tree_with_window_extraction(false);
+        let rendered = record
+            .render()
+            .replace("[pages]", "values_only = false\n[pages]");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            rendered.as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("values_only")),
+            "expected FB0212 for values_only = false: {msgs:?}"
+        );
+    }
+
+    #[test]
+    fn values_only_on_a_page_extraction_is_fb0212() {
+        let (mut tree, record, _) = mini_tree_with_extraction();
+        let rendered = record
+            .render()
+            .replace("[pages]", "values_only = true\n[pages]");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0001-v1/extraction.toml",
+            rendered.as_bytes(),
+        );
+        let msgs = fb0212_messages(tree);
+        assert!(
+            msgs.iter().any(|m| m.contains("values_only")),
+            "expected FB0212 for values_only on a page extraction: {msgs:?}"
+        );
     }
 }

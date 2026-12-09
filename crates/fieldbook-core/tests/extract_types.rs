@@ -58,7 +58,7 @@ fn select_returns_an_extractor_for_exactly_the_listed_types() {
         );
     }
 
-    for non_type in ["pdf", "csv", "docx", "", "exe"] {
+    for non_type in ["pdf", "docx", "", "exe"] {
         assert!(
             select(non_type, b"").is_none(),
             "select should return None for {non_type:?}"

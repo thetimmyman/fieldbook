@@ -33,6 +33,7 @@ pub fn extract(bytes: &[u8]) -> Result<Extraction, ExtractError> {
             number: 1,
             text: stripped,
         }],
+        table: None,
     })
 }
 

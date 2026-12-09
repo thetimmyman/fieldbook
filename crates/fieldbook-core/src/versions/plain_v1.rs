@@ -32,5 +32,6 @@ pub fn extract(bytes: &[u8]) -> Result<Extraction, ExtractError> {
             number: 1,
             text: text.to_owned(),
         }],
+        table: None,
     })
 }

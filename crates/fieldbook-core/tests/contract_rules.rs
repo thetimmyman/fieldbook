@@ -66,6 +66,7 @@ fn contract_classifier_rules_1() {
                 number: 1,
                 text: input,
             }],
+            table: None,
         }),
     };
     let suggestions = rules().classify(&cand, &vocab).unwrap().fields;
