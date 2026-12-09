@@ -87,6 +87,8 @@ fn check_script_scope(
             "csv.js",
             "github.js",
             "index.js",
+            "ptw.js",
+            "ptw.test.mjs",
             "worker.test.mjs",
         ]
     {
