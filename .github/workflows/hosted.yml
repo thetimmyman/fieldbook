@@ -115,6 +115,7 @@ jobs:
           # The pages link to originals/ one level above the edition folder; on the site that is the root.
           rm -rf out/hosted && mkdir -p out/hosted/_edit && cp -a out/edition/. out/hosted/ && cp -a out/originals out/hosted/originals && cp deploy/_headers deploy/robots.txt out/hosted/ && cp deploy/edit/editor.js deploy/edit/editor.css out/hosted/_edit/
           mkdir -p out/hosted/_ask && cp deploy/ask/ask.js deploy/ask/ask.css out/hosted/_ask/
+          mkdir -p out/hosted/_ptw && cp deploy/ptw/ptw.js deploy/ptw/ptw.css out/hosted/_ptw/
           node deploy/build-page-map.mjs corpus/pages out/hosted/_edit/page-map.json
           if [ ! -f out/hosted/assets/app.css ]; then
             echo "missing out/hosted/assets/app.css" >&2

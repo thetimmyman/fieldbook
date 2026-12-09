@@ -7,6 +7,7 @@ import askWorker from "./ask.js";
 import { authenticateRequest, checkCsrf } from "./auth.js";
 import { parseCsv, rowsToCsv, updateCsvRows } from "./csv.js";
 import { getFile, getPrStatus, openPrWithFileUpdate } from "./github.js";
+import { injectPtwAssets, isPtwEnabled, proxyPtwRequest } from "./ptw.js";
 
 export const CSP_STATIC_HEADER =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
@@ -675,6 +676,7 @@ async function handleDeletePending(env, actor, editId) {
 export async function handleRequest(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   const editOn = isEditEnabled(env);
+  const ptwOn = isPtwEnabled(env);
 
   // Delegate /api/ask to the ADR 0008 Ask layer verbatim.
   if (url.pathname === "/api/ask") {
@@ -682,7 +684,7 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   }
 
   // Off means ADR 0007 (or ADR 0008 Ask only if its secrets are set).
-  if (!editOn) {
+  if (!editOn && !ptwOn) {
     if (url.pathname.startsWith("/api/")) {
       return errorResponse(404, "Not found");
     }
@@ -698,6 +700,20 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
     const auth = await authenticateRequest(request, env, fetchImpl);
     if (!auth.ok) {
       return errorResponse(auth.status, auth.error);
+    }
+
+    if (url.pathname.startsWith("/api/ptw/")) {
+      return await proxyPtwRequest(
+        request,
+        env,
+        auth.actor,
+        BASE_SECURITY_HEADERS,
+        CSP_STATIC_HEADER,
+        fetchImpl
+      );
+    }
+    if (!editOn) {
+      return errorResponse(404, "Not found");
     }
 
     try {
@@ -754,7 +770,16 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   const assetResp = await askWorker.fetch(assetReq, env);
   const contentType = assetResp.headers.get("Content-Type") || "";
   if (assetResp.ok && contentType.includes("text/html")) {
-    return rewriteHtmlResponse(assetResp);
+    let resp = editOn ? await rewriteHtmlResponse(assetResp) : assetResp;
+    if (ptwOn) {
+      const html = injectPtwAssets(await resp.text());
+      const headers = new Headers(resp.headers);
+      headers.set("Content-Security-Policy", CSP_EDIT_HEADER);
+      headers.delete("Content-Length");
+      headers.delete("ETag");
+      resp = new Response(html, { status: resp.status, headers });
+    }
+    return resp;
   }
   return assetResp;
 }
