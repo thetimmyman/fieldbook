@@ -1,0 +1,347 @@
+/* Fieldbook Hosted Edit Layer — uses Fieldbook design tokens from app.css */
+
+.fb-ed-pill-dock {
+  position: fixed;
+  right: var(--space-4, 16px);
+  bottom: var(--space-4, 16px);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.fb-ed-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--color-border-strong, #c3cad6);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-fg, #18202c);
+  font-family: var(--font-ui, system-ui);
+  font-size: var(--text-xs, 12px);
+  font-weight: var(--weight-semibold, 600);
+  box-shadow: 0 2px 8px rgba(16, 22, 32, 0.12);
+  cursor: pointer;
+}
+
+.fb-ed-dock-btn:hover {
+  border-color: var(--color-accent, #1c4d8f);
+  color: var(--color-accent, #1c4d8f);
+}
+
+.fb-ed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-ok, #1d6f47);
+  display: inline-block;
+}
+
+.fb-ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-h-sm, 28px);
+  padding: 0 10px;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid var(--color-border-strong, #c3cad6);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-fg, #18202c);
+  font-family: var(--font-ui, system-ui);
+  font-size: var(--text-xs, 12px);
+  font-weight: var(--weight-medium, 500);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fb-ed-btn:hover:not(:disabled) {
+  background: var(--color-surface-2, #eef1f5);
+  border-color: var(--color-accent, #1c4d8f);
+}
+
+.fb-ed-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fb-ed-btn-primary {
+  background: var(--color-accent, #1c4d8f);
+  border-color: var(--color-accent, #1c4d8f);
+  color: var(--color-accent-fg, #ffffff);
+}
+
+.fb-ed-btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-hover, #163f76);
+  border-color: var(--color-accent-hover, #163f76);
+  color: var(--color-accent-fg, #ffffff);
+}
+
+.fb-ed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.fb-ed-pill-ok {
+  background: var(--color-ok-soft, #e3f2ea);
+  color: var(--color-ok, #1d6f47);
+}
+
+.fb-ed-pill-warn {
+  background: var(--color-warn-soft, #fbf0dc);
+  color: var(--color-warn, #8a5600);
+}
+
+.fb-ed-pill-info {
+  background: var(--color-info-soft, #eee9fb);
+  color: var(--color-info, #5b3cc4);
+}
+
+.fb-ed-pill-muted {
+  background: var(--color-surface-2, #eef1f5);
+  color: var(--color-muted, #566173);
+}
+
+/* Inline toolbar on Questions & Review pages */
+.fb-ed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  padding: var(--space-2-5, 10px) var(--space-3, 12px);
+  margin: var(--space-3, 12px) 0;
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface, #ffffff);
+}
+
+.fb-ed-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.fb-ed-rv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-2-5, 10px);
+  padding-top: var(--space-2-5, 10px);
+  border-top: 1px solid var(--color-border, #dbe0e8);
+}
+
+.fb-ed-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs, 12px);
+  font-weight: var(--weight-medium, 500);
+  color: var(--color-accent, #1c4d8f);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.fb-ed-date {
+  height: var(--control-h-sm, 28px);
+  padding: 0 8px;
+  border: 1px solid var(--color-border-strong, #c3cad6);
+  border-radius: var(--radius-sm, 4px);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-xs, 12px);
+  color: var(--color-fg, #18202c);
+  background: var(--color-surface, #ffffff);
+}
+
+.fb-ed-answer-preview {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-xs, 12px);
+  color: var(--color-fg, #18202c);
+  max-width: 34ch;
+  white-space: pre-wrap;
+}
+
+.fb-ed-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-2, 8px);
+}
+
+.fb-ed-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Slide-over drawer */
+.fb-ed-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim, rgba(16, 22, 32, 0.38));
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fb-ed-drawer {
+  width: min(100vw, var(--drawer-w, 460px));
+  height: 100vh;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-fg, #18202c);
+  border-left: 1px solid var(--color-border, #dbe0e8);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 24px rgba(16, 22, 32, 0.16);
+}
+
+.fb-ed-drawer.fb-ed-drawer-wide {
+  width: min(100vw, 720px);
+}
+
+.fb-ed-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  padding: var(--space-4, 16px);
+  border-bottom: 1px solid var(--color-border, #dbe0e8);
+}
+
+.fb-ed-drawer-head h2 {
+  margin: 0;
+  font-size: var(--text-lg, 18px);
+  line-height: var(--leading-tight, 1.25);
+}
+
+.fb-ed-drawer-sub {
+  margin: 4px 0 0;
+  font-size: var(--text-xs, 12px);
+  color: var(--color-muted, #566173);
+}
+
+.fb-ed-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+
+.fb-ed-drawer-foot {
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-top: 1px solid var(--color-border, #dbe0e8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  background: var(--color-bg, #f5f6f8);
+}
+
+.fb-ed-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fb-ed-field label {
+  font-size: var(--text-xs, 12px);
+  font-weight: var(--weight-semibold, 600);
+  color: var(--color-fg, #18202c);
+}
+
+.fb-ed-input,
+.fb-ed-select,
+.fb-ed-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-strong, #c3cad6);
+  border-radius: var(--radius-sm, 4px);
+  font-family: var(--font-ui, system-ui);
+  font-size: var(--text-sm, 13px);
+  color: var(--color-fg, #18202c);
+  background: var(--color-surface, #ffffff);
+}
+
+.fb-ed-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: var(--leading-ui, 1.5);
+}
+
+.fb-ed-textarea-code {
+  min-height: 52vh;
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-xs, 12px);
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+.fb-ed-notice {
+  padding: var(--space-2-5, 10px) var(--space-3, 12px);
+  border-radius: var(--radius-sm, 4px);
+  font-size: var(--text-xs, 12px);
+  line-height: 1.45;
+  border: 1px solid var(--color-border, #dbe0e8);
+  background: var(--color-surface-2, #eef1f5);
+  color: var(--color-fg, #18202c);
+}
+
+.fb-ed-notice-ok {
+  background: var(--color-ok-soft, #e3f2ea);
+  border-color: var(--color-ok, #1d6f47);
+  color: var(--color-ok, #1d6f47);
+}
+
+.fb-ed-notice-bad {
+  background: var(--color-bad-soft, #fbe9e7);
+  border-color: var(--color-bad, #b42318);
+  color: var(--color-bad, #b42318);
+}
+
+.fb-ed-card {
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fb-ed-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.fb-ed-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5, 20px);
+  transform: translateX(-50%);
+  z-index: 300;
+  padding: 8px 14px;
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-fg, #18202c);
+  color: #ffffff;
+  font-size: var(--text-xs, 12px);
+  box-shadow: 0 4px 16px rgba(16, 22, 32, 0.24);
+}

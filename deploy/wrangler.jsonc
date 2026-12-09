@@ -1,11 +1,11 @@
 {
-  // Cloudflare Workers static assets configuration for the hosted edition.
-  // Static assets plus one Worker script, the hosted Ask layer (docs/decisions/0008-hosted-ask.md).
-  // With the three Ask secrets unset the script only forwards to the assets.
-  // The custom domain is attached to the Worker in the Cloudflare dashboard and
-  // must stay out of this configuration file. A deploy without domain or path bindings preserves it.
+  // Cloudflare Workers configuration for the hosted edition (ADR 0007 + ADR 0008 + ADR 0009).
+  // Static assets plus one Worker entry point combining the Ask layer (ADR 0008)
+  // and the hosted Edit layer (ADR 0009). With neither layer's secrets/bindings set,
+  // every request forwards to static assets untouched.
+  // The custom domain and D1 database_id stay out of this committed file.
   "name": "fieldbook",
-  "main": "worker/ask.js",
+  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "../out/hosted",
@@ -14,9 +14,9 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     "binding": "ASSETS",
-    // The script runs for pages and /api/ask only. Files that are not pages (assets, originals, data,
-    // the Ask panel files, robots.txt) are served by the assets service with the _headers rules, as before.
-    "run_worker_first": ["/*", "!/assets/*", "!/originals/*", "!/data/*", "!/_ask/*", "!/robots.txt"]
+    // The script runs for pages and /api/* only. Non-page static files are served
+    // directly by the assets service with _headers rules.
+    "run_worker_first": ["/*", "!/assets/*", "!/originals/*", "!/data/*", "!/_ask/*", "!/_edit/*", "!/robots.txt"]
   },
   // workers.dev and preview URLs are disabled and must stay disabled.
   // Cloudflare Access protects the custom domain in the owner's zone.

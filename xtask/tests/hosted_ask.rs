@@ -52,9 +52,9 @@ fn check_script_scope(
     if stripped.matches("\"main\"").count() != 1 {
         return Err("wrangler configuration must name exactly one `\"main\"`".to_string());
     }
-    if !stripped.contains("\"main\": \"worker/ask.js\"") {
+    if !stripped.contains("\"main\": \"worker/index.js\"") {
         return Err(
-            "wrangler configuration must contain `\"main\": \"worker/ask.js\"`".to_string(),
+            "wrangler configuration must contain `\"main\": \"worker/index.js\"`".to_string(),
         );
     }
     if !stripped.contains("\"binding\": \"ASSETS\"") {
@@ -80,9 +80,18 @@ fn check_script_scope(
             ));
         }
     }
-    if worker_dir != ["ask.js"] {
+    if worker_dir
+        != [
+            "ask.js",
+            "auth.js",
+            "csv.js",
+            "github.js",
+            "index.js",
+            "worker.test.mjs",
+        ]
+    {
         return Err(format!(
-            "deploy/worker/ must hold ask.js alone, found {worker_dir:?}"
+            "deploy/worker/ must hold the pinned worker modules alone, found {worker_dir:?}"
         ));
     }
     if panel_dir != ["ask.css", "ask.js"] {
@@ -124,11 +133,11 @@ fn a_second_script_another_main_or_an_open_route_is_refused() {
     assert_ne!(second_main, wrangler);
     refuse(&second_main, &worker, "\"main\"");
     // Another main path.
-    let other_path = wrangler.replace("worker/ask.js", "worker/other.js");
+    let other_path = wrangler.replace("worker/index.js", "worker/other.js");
     assert_ne!(other_path, wrangler);
-    refuse(&other_path, &worker, "worker/ask.js");
+    refuse(&other_path, &worker, "worker/index.js");
     // No main at all.
-    let no_main = wrangler.replace("\"main\": \"worker/ask.js\",", "");
+    let no_main = wrangler.replace("\"main\": \"worker/index.js\",", "");
     assert_ne!(no_main, wrangler);
     refuse(&no_main, &worker, "\"main\"");
     // workers.dev enabled.
@@ -553,8 +562,8 @@ fn both_gate_probes_include_the_ask_post_and_the_panel_files_are_staged() {
 fn a_probe_without_the_ask_post_or_unstaged_panel_files_are_refused() {
     let yml = read(".github/workflows/hosted.yml");
     let before = yml.replacen(
-        " / /index.html /assets/app.css POST:/api/ask",
-        " / /index.html /assets/app.css",
+        " / /index.html /assets/app.css /api/state POST:/api/ask",
+        " / /index.html /assets/app.css /api/state",
         1,
     );
     assert_ne!(before, yml);

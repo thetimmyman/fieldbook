@@ -99,14 +99,23 @@ jobs:
         run: |
           set -euo pipefail
           SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" cargo run -q --locked -p fieldbook -- build --out out
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.23.4"
+          package-manager-cache: false
+      - name: Run Worker unit tests
+        if: inputs.rollback_to == ''
+        run: |
+          set -euo pipefail
+          node --test deploy/worker/worker.test.mjs
       - name: Stage hosted assets and check limits
         if: inputs.rollback_to == ''
         run: |
           set -euo pipefail
           # The pages link to originals/ one level above the edition folder; on the site that is the root.
-          rm -rf out/hosted && mkdir -p out/hosted && cp -a out/edition/. out/hosted/ && cp -a out/originals out/hosted/originals && cp deploy/_headers deploy/robots.txt out/hosted/
-          # The Ask layer's two panel files (ADR 0008); the Worker adds them to a page only while its secrets are set.
+          rm -rf out/hosted && mkdir -p out/hosted/_edit && cp -a out/edition/. out/hosted/ && cp -a out/originals out/hosted/originals && cp deploy/_headers deploy/robots.txt out/hosted/ && cp deploy/edit/editor.js deploy/edit/editor.css out/hosted/_edit/
           mkdir -p out/hosted/_ask && cp deploy/ask/ask.js deploy/ask/ask.css out/hosted/_ask/
+          node deploy/build-page-map.mjs corpus/pages out/hosted/_edit/page-map.json
           if [ ! -f out/hosted/assets/app.css ]; then
             echo "missing out/hosted/assets/app.css" >&2
             exit 1
@@ -117,10 +126,6 @@ jobs:
         run: |
           set -euo pipefail
           bash deploy/check-unreleased.sh
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "22.23.4"
-          package-manager-cache: false
       - name: Install the deploy tool
         working-directory: deploy
         run: |
@@ -136,17 +141,35 @@ jobs:
           FIELDBOOK_HOST: ${{ secrets.FIELDBOOK_HOST }}
         run: |
           set -euo pipefail
-          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css POST:/api/ask
+          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css /api/state POST:/api/ask
       - name: Deploy
         if: inputs.rollback_to == ''
         working-directory: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_EDIT_DB_ID: ${{ secrets.CLOUDFLARE_EDIT_DB_ID }}
         # wrangler is told not to load .env files so a local token file on the persistent runner cannot reach it.
         run: |
           set -euo pipefail
-          npx --no-install wrangler deploy --env-file=/dev/null --message "$GITHUB_SHA"
+          CONFIG="wrangler.jsonc"
+          if [ -n "${CLOUDFLARE_EDIT_DB_ID:-}" ]; then
+            node -e '
+              const fs = require("node:fs");
+              const raw = fs.readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "");
+              const cfg = JSON.parse(raw);
+              cfg.d1_databases = [{
+                binding: "FIELDBOOK_DB",
+                database_name: "fieldbook-edit",
+                database_id: process.env.CLOUDFLARE_EDIT_DB_ID,
+                migrations_dir: "migrations"
+              }];
+              fs.writeFileSync("wrangler.deploy.json", JSON.stringify(cfg, null, 2));
+            '
+            trap 'rm -f wrangler.deploy.json' EXIT
+            CONFIG="wrangler.deploy.json"
+          fi
+          npx --no-install wrangler deploy --env-file=/dev/null --config "$CONFIG" --message "$GITHUB_SHA"
       - name: Roll back
         if: inputs.rollback_to != ''
         working-directory: deploy
@@ -164,4 +187,4 @@ jobs:
           FIELDBOOK_HOST: ${{ secrets.FIELDBOOK_HOST }}
         run: |
           set -euo pipefail
-          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css POST:/api/ask
+          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css /api/state POST:/api/ask
