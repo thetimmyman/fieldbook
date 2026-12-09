@@ -233,7 +233,18 @@ fn check_wrangler(content: &str) -> Result<(), String> {
         return Err("wrangler configuration must contain `\"preview_urls\": false`".to_string());
     }
 
-    for forbidden in ["\"routes\"", "\"route\"", "\"account_id\"", "\"main\""] {
+    if !stripped.contains("\"main\": \"worker/index.js\"") {
+        return Err(
+            "wrangler configuration must contain `\"main\": \"worker/index.js\"`".to_string(),
+        );
+    }
+
+    for forbidden in [
+        "\"routes\"",
+        "\"route\"",
+        "\"account_id\"",
+        "\"database_id\"",
+    ] {
         if stripped.contains(forbidden) {
             return Err(format!(
                 "wrangler configuration must not contain `{forbidden}`"
@@ -303,12 +314,17 @@ fn a_planted_wrangler_violation_is_refused() {
     );
     assert_plant(&plant_account_id, "\"account_id\"");
 
-    // 5. a "main": "src/index.js", entry inserted likewise
+    // 5. a wrong "main": "src/index.js" or a committed "database_id" is refused
     let plant_main = content.replace(
-        "\"compatibility_date\"",
-        "\"main\": \"src/index.js\",\n  \"compatibility_date\"",
+        "\"main\": \"worker/index.js\"",
+        "\"main\": \"src/index.js\"",
     );
     assert_plant(&plant_main, "\"main\"");
+    let plant_db_id = content.replace(
+        "\"compatibility_date\"",
+        "\"database_id\": \"00000000-0000-0000-0000-000000000000\",\n  \"compatibility_date\"",
+    );
+    assert_plant(&plant_db_id, "\"database_id\"");
 
     // 6. the line containing "workers_dev": false deleted
     let plant_no_workers_dev = content
@@ -376,6 +392,12 @@ fn config_names_no_identifier() {
         "deploy/wrangler.jsonc",
         "deploy/_headers",
         "deploy/robots.txt",
+        "deploy/worker/index.js",
+        "deploy/worker/auth.js",
+        "deploy/worker/csv.js",
+        "deploy/worker/github.js",
+        "deploy/edit/editor.js",
+        "deploy/edit/editor.css",
     ];
 
     for rel in files {
