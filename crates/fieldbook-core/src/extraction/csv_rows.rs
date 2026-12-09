@@ -747,24 +747,11 @@ mod tests {
             }
         }
 
-        let dummy_ext = ExtractionToml {
-            tool: "csv-rows".to_owned(),
-            tool_version: "1".to_owned(),
-            method: methods::ExtractionMethod::parse(methods::CSV_ROWS),
-            page_count: 3,
-            thin_pages: Vec::new(),
-            original_sha256: "0".repeat(64),
-            pages: std::collections::BTreeMap::new(),
-            locators: std::collections::BTreeMap::new(),
-            unit: Unit::Window,
-            window_rows: Some(50),
-            row_count: Some(120),
-            values: Some(Values::AsWritten),
-            values_only: false,
-            values_only_raw: None,
-            method_data: None,
-            extra: std::collections::BTreeMap::new(),
-        };
+        let dummy_ext = ExtractionToml::parse(&format!(
+            "tool = \"csv-rows\"\ntool_version = \"1\"\nmethod = \"csv-rows\"\npage_count = 3\nthin_pages = []\noriginal_sha256 = \"{}\"\nunit = \"window\"\nwindow_rows = 50\nrow_count = 120\nvalues = \"as-written\"\n[pages]\n",
+            "0".repeat(64)
+        ))
+        .expect("dummy extraction.toml");
 
         for _ in 0..200 {
             let len = (r.next_u64() % 17) as usize;
