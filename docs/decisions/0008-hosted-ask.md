@@ -61,11 +61,17 @@ The card that builds the layer has Review `owner`. It adds these rows to [docs/c
 
 ## Owed by the owner
 
-No agent edits these. The layer goes on only after the owner has seen this list.
+The layer goes on only after the owner has seen this list and said so.
+
+Files that no agent edits:
 
 - `docs/intake/data-handling.md`: section 2 gains the answer service as a place public data rests, and section 3 the fact that a question typed into the hosted Ask panel leaves the browser for the owner's model. Any line that says text typed into a hosted page stays in the tab is narrowed to match.
 - `SECURITY.md`, if its scope statement is affected.
-- The three Worker secrets, the service token, the answer service's Access application and its tunnel route: made with the setup token, which stays in the owner's vault (ADR 0007, The setup token).
+
+Account setup, made with the setup token, which stays in the owner's vault (ADR 0007, The setup token), and only on the owner's word:
+
+- The service token, the answer service's Access application with its one Service Auth policy, and its tunnel route.
+- The three Worker secrets. Setting them turns the layer on; deleting them turns it off.
 
 ## Consequences
 
