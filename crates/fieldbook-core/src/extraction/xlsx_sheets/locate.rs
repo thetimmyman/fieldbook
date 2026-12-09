@@ -311,7 +311,7 @@ mod tests {
             },
         );
         ExtractionToml {
-            tool: "fieldbook".to_owned(),
+            tool: "xlsx-sheets".to_owned(),
             tool_version: "0.1.0".to_owned(),
             method: ExtractionMethod::parse(methods::XLSX_SHEETS),
             page_count: 3,
