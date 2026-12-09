@@ -1818,7 +1818,7 @@ Synthetic section text for the extraction tests, long enough that no page is thi
         let sources_path = dir.path().join("corpus/registers/sources.csv");
         let mut sources = std::fs::read_to_string(&sources_path).expect("read sources.csv");
         sources.push_str(&format!(
-            "S-0098,1,synthetic-xlsx,\"Synthetic Workbook\",Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,{file_name},{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+            "S-0098,1,synthetic-xlsx,Synthetic Workbook,Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,{file_name},{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
         ));
         std::fs::write(&sources_path, sources).expect("write sources.csv");
 
@@ -1862,8 +1862,8 @@ Synthetic section text for the extraction tests, long enough that no page is thi
         let fix = repo_root.join("tests/fixtures/extract/xlsx-sheets");
         let orig = std::fs::read(fix.join("original.xlsx")).expect("read original.xlsx");
         let claims_extra = "\
-CL-RTE-0098,rte,fact,Synthetic workbook rate is 41.2.,2026-02-01,S-0098,1,sheet_cells,sheet Rates!C2,41.2,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.
-CL-RTE-0099,rte,fact,Synthetic workbook row 1 has break note.,2026-02-01,S-0098,1,record_key,rec Rates!1,First row with break,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.
+CL-EST-0098,est,fact,Synthetic workbook rate is 41.2.,2026-02-01,S-0098,1,sheet_cells,sheet Rates!C2,41.2,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.
+CL-EST-0099,est,fact,Synthetic workbook row 1 has break note.,2026-02-01,S-0098,1,record_key,rec Rates!1,First row with break,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.
 ";
         let dir = corpus_mini_with_workbook(&orig, "xlsx", claims_extra);
 
