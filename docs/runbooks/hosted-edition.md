@@ -1,6 +1,6 @@
 # Hosted edition runbook
 
-How to deploy, verify, roll back and maintain the hosted public edition of Fieldbook. The decision behind it is [ADR 0007](../decisions/0007-hosted-edition.md), and the company boundary is [ADR 0004](../decisions/0004-company-boundary.md). The site serves public material only and sits behind Cloudflare Access for the reader group.
+How to deploy, verify, roll back and maintain the hosted public edition of Fieldbook. The decision behind it is [ADR 0007](../decisions/0007-hosted-edition.md), and the company boundary is [ADR 0004](../decisions/0004-company-boundary.md). The site serves public material only and sits behind Cloudflare Access for the reader group. An optional Ask layer, off by default, is [ADR 0008](../decisions/0008-hosted-ask.md); section 9 covers it.
 
 ## 1. What the hosted edition is
 
@@ -9,6 +9,7 @@ The hosted edition serves the public edition (the same static pages `just site` 
 | Component | Where it lives |
 |---|---|
 | Worker assets configuration | [`deploy/wrangler.jsonc`](../../deploy/wrangler.jsonc) |
+| Ask layer script and panel files (off until its secrets are set) | [`deploy/worker/ask.js`](../../deploy/worker/ask.js), [`deploy/ask/`](../../deploy/ask/) |
 | Hardened response headers | [`deploy/_headers`](../../deploy/_headers) |
 | Crawl disallow rules | [`deploy/robots.txt`](../../deploy/robots.txt) |
 | Login gate probe (before and after the upload) | [`deploy/check-login-gate.sh`](../../deploy/check-login-gate.sh) |
@@ -37,7 +38,7 @@ Workflow execution order:
 2. Validate configuration.
 3. Search the tree for the values of the host and account id: [`deploy/check-no-identifiers.sh`](../../deploy/check-no-identifiers.sh) searches case-insensitively, prints only the name of a variable that matched, and fails on an empty value or a search error.
 4. Build the edition static pages with the command of the `justfile`'s `site` recipe (the workflow runs it directly; a test keeps the two equal).
-5. Stage `out/hosted` (edition pages, `originals/` at root, [`deploy/_headers`](../../deploy/_headers) and [`deploy/robots.txt`](../../deploy/robots.txt)).
+5. Stage `out/hosted` (edition pages, `originals/` at root, [`deploy/_headers`](../../deploy/_headers), [`deploy/robots.txt`](../../deploy/robots.txt) and the two Ask panel files under `_ask/`).
 6. Check limits: `cargo --locked xtask hosted-limits out/hosted` (fails on any file over 25 MiB or total count over 20,000 files, and prints the five largest files; wrangler also refuses files over 25 MiB).
 7. Check the build is unreleased: [`deploy/check-unreleased.sh`](../../deploy/check-unreleased.sh) fails if `FIELDBOOK_GIT_SHA` is set (even empty), if `out/hosted/index.html` is missing, or if it does not say "unreleased build". The hosted edition is never a released build.
 8. Install the pinned deploy tool: `npm ci --ignore-scripts`.
@@ -129,7 +130,33 @@ Verify response headers locally without deploying and without credentials:
    Expected: every header of [`deploy/_headers`](../../deploy/_headers) appears; without the `_headers` file in the scratch directory none does.
 4. Local state folder: `deploy/.wrangler/` is the local state folder and is ignored in [`.gitignore`](../../.gitignore).
 
-## 9. What never to do
+## 9. Hosted Ask layer
+
+What it is: [ADR 0008](../decisions/0008-hosted-ask.md). One Worker script ([`deploy/worker/ask.js`](../../deploy/worker/ask.js)) and two static files ([`deploy/ask/ask.js`](../../deploy/ask/ask.js), [`deploy/ask/ask.css`](../../deploy/ask/ask.css)). While on, the script answers `POST /api/ask` by forwarding the question to the answer service the owner runs on the home side, and adds the Ask panel to each HTML page. The script runs for pages and `/api/ask` only (`run_worker_first` in `deploy/wrangler.jsonc`); `/assets/*`, `/originals/*`, `/data/*`, `/_ask/*` and `robots.txt` never reach it. Its `HEADERS` constant is the nine headers of `deploy/_headers`, and a test keeps the two equal. The layer is for the owner alone as reader; widening the reader group while it is on needs a new review of ADR 0008 first.
+
+Turn it on (the owner, with the setup token from the vault; never in CI, never in the `hosted` environment):
+1. In the cloud account make the answer service's own hostname through the tunnel, its Access application with one Service Auth policy for one new service token, and the token itself.
+2. From `deploy/`, with the setup token in the environment of each command only: `npx --no-install wrangler secret put ASK_UPSTREAM`, then `ASK_CLIENT_ID`, then `ASK_CLIENT_SECRET` (values read from the vault and piped in, never printed).
+3. `secret put` makes a new Worker version live at once; no deploy is needed. Run the owner checks below.
+
+Turn it off: delete the three secrets (`wrangler secret delete NAME`). The site is at once the site of ADR 0007 and `POST /api/ask` answers 404. To remove the layer, revert the card's commit, deploy from `main`, then delete the service token, the answer service's Access application and its tunnel route.
+
+Owner checks (ADR 0008, Controls and evidence), once after the first deploy and after any change to the script:
+1. Off is static: with the secrets unset, open a page signed in and compare the response body with the built file (`curl` with the session cookie, or save the page, then `cmp` against `out/hosted`); they must be byte-identical and carry the nine headers. `POST /api/ask` is 404.
+2. On: a page differs from the built file by the two elements before `</head>` and `connect-src 'self'` in the meta tag and the header, and by nothing else.
+3. Gate on Ask: an unsigned `POST /api/ask` to the custom host gets the login redirect, 401 or 403 (the deploy probe does this before and after every upload).
+4. Token isolation: the service token is in no policy of the reader application or the blocking application, and the answer service's application has one policy, Service Auth for that token; a request to the custom host with only the token's two headers gets the login.
+5. Home side off: stop the answer service; a page and the search page still load and the panel says "Ask is not available right now."
+
+Check locally without credentials (a stub stands in for the answer service):
+1. Stage a small built site with `_headers`, `robots.txt` and the two panel files under `_ask/` into `out/hosted` (or point a scratch copy of `deploy/wrangler.jsonc` at a scratch folder).
+2. Write `deploy/.dev.vars` (ignored by git; delete it afterwards) with `ASK_UPSTREAM` set to a loopback stub that returns a canned reply, and made-up values for the other two.
+3. `cd deploy && WRANGLER_SEND_METRICS=false npx --no-install wrangler dev --local --port 8792`. Do not pass `--env-file=/dev/null` here: it also stops `.dev.vars` from loading. Without `.dev.vars` the layer is off, which is the check for the off state.
+4. Compare `curl` output of a page against the staged file with and without the vars; ask through the page; stop the stub and expect 503 and the panel's unavailable line.
+
+What the local check showed about headers: a response read back through `env.ASSETS.fetch()` carries the `_headers` rules, but a response the script builds itself does not. The script therefore sets the nine headers on every response it makes and leaves the assets' responses alone, except the page policy of an HTML page it rewrites.
+
+## 10. What never to do
 
 - Never enable `workers_dev` or `preview_urls` in [`deploy/wrangler.jsonc`](../../deploy/wrangler.jsonc).
 - Never add `routes` or a custom domain, an account id or a host name to any file in the repository (the custom domain lives in the Cloudflare dashboard and a deploy without routes keeps it).
@@ -143,4 +170,7 @@ Verify response headers locally without deploying and without credentials:
 - Never run the setup token in CI.
 - Never cancel a running deploy.
 - Never use `wrangler` with a newer version than the one pinned without the update steps above.
-- Never edit headers so that the Content-Security-Policy differs from the pages' (a test enforces equality plus frame-ancestors).
+- Never edit headers so that the Content-Security-Policy differs from the pages' (a test enforces equality plus frame-ancestors). The one exception is the Ask layer's page policy, which differs in `connect-src 'self'` alone and only while its secrets are set.
+- Never add a second script, another `main`, an absolute URL, a host name or an address to `deploy/worker/` or `deploy/ask/`; the upstream address is the secret `ASK_UPSTREAM` alone.
+- Never put the three Ask secrets in the repository, in CI or in the `hosted` environment, and never put the Ask service token in any policy of the reader or blocking application.
+- Never let the panel call an answer checked, verified or approved, and never remove its public-library line.

@@ -233,7 +233,8 @@ fn check_wrangler(content: &str) -> Result<(), String> {
         return Err("wrangler configuration must contain `\"preview_urls\": false`".to_string());
     }
 
-    for forbidden in ["\"routes\"", "\"route\"", "\"account_id\"", "\"main\""] {
+    // `main` is allowed since ADR 0008: the one script is pinned by HO-10 (hosted_ask.rs).
+    for forbidden in ["\"routes\"", "\"route\"", "\"account_id\""] {
         if stripped.contains(forbidden) {
             return Err(format!(
                 "wrangler configuration must not contain `{forbidden}`"
@@ -303,14 +304,7 @@ fn a_planted_wrangler_violation_is_refused() {
     );
     assert_plant(&plant_account_id, "\"account_id\"");
 
-    // 5. a "main": "src/index.js", entry inserted likewise
-    let plant_main = content.replace(
-        "\"compatibility_date\"",
-        "\"main\": \"src/index.js\",\n  \"compatibility_date\"",
-    );
-    assert_plant(&plant_main, "\"main\"");
-
-    // 6. the line containing "workers_dev": false deleted
+    // 5. the line containing "workers_dev": false deleted
     let plant_no_workers_dev = content
         .lines()
         .filter(|l| !l.contains("\"workers_dev\": false"))
@@ -318,7 +312,7 @@ fn a_planted_wrangler_violation_is_refused() {
         .join("\n");
     assert_plant(&plant_no_workers_dev, "\"workers_dev\"");
 
-    // 7. the line containing "preview_urls": false deleted
+    // 6. the line containing "preview_urls": false deleted
     let plant_no_preview_urls = content
         .lines()
         .filter(|l| !l.contains("\"preview_urls\": false"))
@@ -326,7 +320,7 @@ fn a_planted_wrangler_violation_is_refused() {
         .join("\n");
     assert_plant(&plant_no_preview_urls, "\"preview_urls\"");
 
-    // 8. "directory": "../out/hosted" replaced by "directory": "../out/edition"
+    // 7. "directory": "../out/hosted" replaced by "directory": "../out/edition"
     let plant_directory = content.replace(
         "\"directory\": \"../out/hosted\"",
         "\"directory\": \"../out/edition\"",

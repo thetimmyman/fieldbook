@@ -1261,6 +1261,33 @@ fn a_planted_identifier_shape_is_refused() {
     assert!(check_identifiers(&near_miss).is_ok());
 }
 
+// control: HO-15
+#[test]
+fn the_identifier_checks_cover_the_worker_and_the_panel() {
+    let files = identifier_files();
+    for path in [
+        "deploy/worker/ask.js",
+        "deploy/ask/ask.js",
+        "deploy/ask/ask.css",
+    ] {
+        assert!(
+            files.iter().any(|(p, _)| p == path),
+            "{path} must be scanned"
+        );
+    }
+    // A host name planted in the script or the panel fails the check, as in any other file.
+    for path in ["deploy/worker/ask.js", "deploy/ask/ask.js"] {
+        let mut planted = files.clone();
+        let entry = planted
+            .iter_mut()
+            .find(|(p, _)| p == path)
+            .expect("scanned file");
+        entry.1.push_str("\nconst H = \"my-app.workers.dev\";\n");
+        let err = check_identifiers(&planted).expect_err(path);
+        assert!(err.contains(path), "error must name {path}: {err}");
+    }
+}
+
 #[test]
 fn the_deploy_workflow_probes_the_gate_before_and_after_the_upload() {
     let text = std::fs::read_to_string(repo_root().join(".github/workflows/hosted.yml"))
