@@ -105,6 +105,8 @@ jobs:
           set -euo pipefail
           # The pages link to originals/ one level above the edition folder; on the site that is the root.
           rm -rf out/hosted && mkdir -p out/hosted && cp -a out/edition/. out/hosted/ && cp -a out/originals out/hosted/originals && cp deploy/_headers deploy/robots.txt out/hosted/
+          # The Ask layer's two panel files (ADR 0008); the Worker adds them to a page only while its secrets are set.
+          mkdir -p out/hosted/_ask && cp deploy/ask/ask.js deploy/ask/ask.css out/hosted/_ask/
           if [ ! -f out/hosted/assets/app.css ]; then
             echo "missing out/hosted/assets/app.css" >&2
             exit 1
@@ -134,7 +136,7 @@ jobs:
           FIELDBOOK_HOST: ${{ secrets.FIELDBOOK_HOST }}
         run: |
           set -euo pipefail
-          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css
+          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css POST:/api/ask
       - name: Deploy
         if: inputs.rollback_to == ''
         working-directory: deploy
@@ -156,10 +158,10 @@ jobs:
           set -euo pipefail
           npx --no-install wrangler rollback "$ROLLBACK_TO" --env-file=/dev/null --message "rollback from $GITHUB_SHA" --yes
       # Guards against the login being removed; the three paths are the home
-      # page, the same page by file name and a real asset.
+      # page, the same page by file name and a real asset; the fourth is a POST to the Ask path.
       - name: Check the login gate after the upload
         env:
           FIELDBOOK_HOST: ${{ secrets.FIELDBOOK_HOST }}
         run: |
           set -euo pipefail
-          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css
+          bash deploy/check-login-gate.sh "https://${FIELDBOOK_HOST}" / /index.html /assets/app.css POST:/api/ask

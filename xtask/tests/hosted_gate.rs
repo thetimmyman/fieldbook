@@ -143,6 +143,33 @@ fn gate_script_all_paths_pass_on_302_to_access() {
     assert!(stdout.contains("ok /assets/app.css: 302 to the login"));
 }
 
+// control: HO-13
+#[test]
+fn gate_script_probes_a_post_path_and_fails_on_a_synthetic_200() {
+    require_tools();
+    let login = MockServer::start(|_path| {
+        "HTTP/1.1 302 Found\r\nLocation: https://example-team.cloudflareaccess.com/cdn-cgi/access/login/x\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".to_string()
+    });
+    let (status, stdout, stderr) = run_gate_script(&[&login.url(), "/", "POST:/api/ask"]);
+    assert!(status.success(), "stdout: {stdout}, stderr: {stderr}");
+    assert!(stdout.contains("ok /api/ask: 302 to the login"));
+
+    let answering = MockServer::start(|path| {
+        let body = if path == "/api/ask" {
+            "{\"answer\":\"x\"}"
+        } else {
+            ""
+        };
+        format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+            body.len()
+        )
+    });
+    let (status, stdout, stderr) = run_gate_script(&[&answering.url(), "POST:/api/ask"]);
+    assert_eq!(status.code(), Some(1), "stdout: {stdout}, stderr: {stderr}");
+    assert!(stdout.contains("FAIL /api/ask: status 200"));
+}
+
 #[test]
 fn gate_script_reads_a_lowercase_location_header() {
     require_tools();
