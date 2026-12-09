@@ -3,6 +3,7 @@ set -euo pipefail
 
 # Checks that all specified paths on the hosted edition require Cloudflare Access login.
 # Usage: check-login-gate.sh BASE_URL PATH...
+# A PATH written as POST:/path is requested with a POST and a small JSON body (the Ask layer's /api/ask).
 
 if [ "$#" -lt 2 ]; then
   echo "usage: check-login-gate.sh BASE_URL PATH..." >&2
@@ -18,6 +19,10 @@ trap 'rm -rf "$TMPDIR_GATE"' EXIT
 FAILED=0
 
 for P; do
+  METHOD_ARGS=()
+  case "$P" in
+    POST:*) P="${P#POST:}"; METHOD_ARGS=(--request POST --header 'Content-Type: application/json' --data '{"question":"x"}') ;;
+  esac
   case "$P" in
     /*) TARGET_URL="${BASE_URL%/}${P}" ;;
     *)  TARGET_URL="${BASE_URL%/}/${P}" ;;
@@ -28,7 +33,7 @@ for P; do
   rm -f "$BODYFILE" "$HEADERFILE"
 
   set +e
-  STATUS=$(curl --silent --show-error --max-redirs 0 --max-time 30 --output "$BODYFILE" --dump-header "$HEADERFILE" --write-out '%{http_code}' "$TARGET_URL" 2>/dev/null)
+  STATUS=$(curl --silent --show-error --max-redirs 0 --max-time 30 --output "$BODYFILE" --dump-header "$HEADERFILE" --write-out '%{http_code}' "${METHOD_ARGS[@]}" "$TARGET_URL" 2>/dev/null)
   CURL_EXIT=$?
   set -e
 
