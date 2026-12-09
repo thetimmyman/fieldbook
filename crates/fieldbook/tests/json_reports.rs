@@ -39,6 +39,7 @@ const REPORTS: &[(&str, ReportGenerator)] = &[
     ("policy-show", generate_policy_show_report),
     ("ai-status", generate_ai_status_report),
     ("context", generate_context_report),
+    ("cite-check", generate_cite_check_report),
 ];
 
 fn repo_root() -> PathBuf {
@@ -270,6 +271,25 @@ fn generate_context_report() -> String {
     ];
     let outcome = fieldbook::run(&args, &world);
     assert_eq!(outcome.code, 0, "context --json failed: {}", outcome.stderr);
+    outcome.stdout
+}
+
+fn generate_cite_check_report() -> String {
+    let root = repo_root();
+    let tmp = support::temp_copy(&root.join("tests/fixtures/corpus-mini"));
+    let world = TestWorld::new(tmp.path());
+    let answer = root.join("tests/fixtures/handoff/answer-mixed.txt");
+    let args = vec![
+        "cite-check".to_owned(),
+        answer.to_string_lossy().into_owned(),
+        "--json".to_owned(),
+    ];
+    let outcome = fieldbook::run(&args, &world);
+    assert_eq!(
+        outcome.code, 1,
+        "cite-check --json expected exit 1, got {}: {}",
+        outcome.code, outcome.stderr
+    );
     outcome.stdout
 }
 

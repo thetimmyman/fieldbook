@@ -147,6 +147,15 @@ Build a plain-text context pack for a question from the permitted view
 | `--include` | `CLASSES` | - | Comma-separated exclusion overrides (`tier-d`, `superseded`, `contradicted`) |
 | `--json` | - | - | Print the context report as a JSON object |
 
+### `fieldbook cite-check`
+
+Check citations in an answer file (or `-` for standard input) against the permitted view
+
+| Argument / flag | Value | Default | Help |
+|---|---|---|---|
+| `<INPUT>` | `INPUT` | - | Answer file path, or `-` to read from standard input (UTF-8, at most 1 MiB) |
+| `--json` | - | - | Print the report as a JSON object |
+
 ## Exit codes
 
 | Code | Meaning |
@@ -587,6 +596,41 @@ Build a plain-text context pack for a question from the permitted view
       "help": "Fix corpus/corpus.toml (or store.toml in a company store) so it is valid TOML at a supported schema_version with well-formed areas and views."
     }
   ]
+}
+```
+
+### `cite-check`
+
+```json
+{
+  "report_version": 1,
+  "verb": "cite-check",
+  "citations": [
+    {
+      "reference": "@CL-CMP-0001",
+      "status": "verified",
+      "source_exists": true,
+      "locator": "verified",
+      "quote": "not_applicable",
+      "excerpt": "Synthetic fixture original for automated tests. The numbers are made up. Section 1: Synthetic compliance reviews occur every 30 days. Section 2: Synthetic withholding threshold is 5 percent.",
+      "non_canonical": false
+    },
+    {
+      "reference": "@CL-CMP-9999",
+      "status": "broken",
+      "source_exists": false,
+      "locator": "not_applicable",
+      "quote": "not_applicable",
+      "code": "FB0701",
+      "non_canonical": false
+    }
+  ],
+  "neutral": [],
+  "uncited": [],
+  "abstentions": 0,
+  "unresolved": 1,
+  "total": 2,
+  "verdict": "unresolved"
 }
 ```
 

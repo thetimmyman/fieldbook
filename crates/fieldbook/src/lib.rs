@@ -16,6 +16,7 @@ pub mod asked;
 pub mod audit;
 pub mod backup;
 pub mod build;
+pub mod cite_check;
 pub mod cli;
 pub mod context;
 pub mod ctx;
@@ -143,6 +144,25 @@ pub trait World {
 
     /// Read one line from standard input, without its line ending; empty at end of input.
     fn read_line(&self) -> String;
+
+    /// Read at most `max_bytes + 1` bytes from standard input (used by `fieldbook cite-check -`).
+    ///
+    /// # Errors
+    ///
+    /// Returns [`WorldError`] on I/O failure.
+    fn read_stdin(&self, max_bytes: usize) -> Result<Vec<u8>, WorldError> {
+        use std::io::Read as _;
+        let mut buf = Vec::new();
+        let limit = (max_bytes as u64).saturating_add(1);
+        std::io::stdin()
+            .take(limit)
+            .read_to_end(&mut buf)
+            .map_err(|e| WorldError::Io {
+                path: PathBuf::from("-"),
+                message: e.to_string(),
+            })?;
+        Ok(buf)
+    }
 
     /// Write `<flag>: ` to standard error and flush it before the caller reads a line.
     ///
@@ -428,6 +448,7 @@ pub fn run(args: &[String], world: &dyn World) -> Outcome {
         }
         Commands::Ai(ai_args) => ai_status::run(&ai_args, &policy_ctx, &state_dir, &run_world),
         Commands::Context(context_args) => context::run(&context_args, &policy_ctx, &run_world),
+        Commands::CiteCheck(cc_args) => cite_check::run(&cc_args, &policy_ctx, &run_world),
     });
 
     if !is_closed_warn_exempt && let Some(warn_line) = policy_ctx.closed_warning_line() {
@@ -526,6 +547,10 @@ impl World for StateOverrideWorld<'_> {
 
     fn read_line(&self) -> String {
         self.inner.read_line()
+    }
+
+    fn read_stdin(&self, max_bytes: usize) -> Result<Vec<u8>, WorldError> {
+        self.inner.read_stdin(max_bytes)
     }
 
     fn prompt(&self, flag: &str) -> Result<(), WorldError> {
@@ -692,6 +717,10 @@ impl World for PolicyRunWorld<'_> {
 
     fn read_line(&self) -> String {
         self.inner.read_line()
+    }
+
+    fn read_stdin(&self, max_bytes: usize) -> Result<Vec<u8>, WorldError> {
+        self.inner.read_stdin(max_bytes)
     }
 
     fn prompt(&self, flag: &str) -> Result<(), WorldError> {

@@ -1,0 +1,315 @@
+{
+  "kind": "citation-facts",
+  "version": 1,
+  "cases": [
+    {
+      "id": "cf-01-valid-row",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": false,
+          "weak": false,
+          "locators": {
+            "available": true,
+            "pages": 0,
+            "labels": [],
+            "tables": [{ "sheet": null, "rows": 50, "columns": null }]
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {
+        "S-0100-v1|rec 12": "row 12 synthetic unit price 41.20 USD"
+      },
+      "answer": "Unit price is 41.20 [@S-0100-v1, rec 12].",
+      "context": null,
+      "expect": {
+        "status": "verified",
+        "source_exists": true,
+        "locator": "verified",
+        "quote": "not_applicable",
+        "code": null,
+        "non_canonical": false,
+        "unresolved": 0,
+        "exit": 0
+      }
+    },
+    {
+      "id": "cf-02-missing-table-facts",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": false,
+          "weak": false,
+          "locators": {
+            "available": true,
+            "pages": 1,
+            "labels": [],
+            "tables": []
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {},
+      "answer": "Row value is reported [@S-0100-v1, rec 99999].",
+      "context": null,
+      "expect": {
+        "status": "unchecked_locator",
+        "source_exists": true,
+        "locator": "unchecked",
+        "quote": "not_applicable",
+        "code": null,
+        "non_canonical": false,
+        "unresolved": 1,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-03-out-of-range-known-facts",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": false,
+          "weak": false,
+          "locators": {
+            "available": true,
+            "pages": 0,
+            "labels": [],
+            "tables": [{ "sheet": "Rates", "rows": 120, "columns": 6 }]
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {},
+      "answer": "Out of range cell [@S-0100-v1, sheet Rates!A1:G2].",
+      "context": null,
+      "expect": {
+        "status": "broken_locator",
+        "source_exists": true,
+        "locator": "mismatch",
+        "quote": "not_applicable",
+        "code": "FB0702",
+        "non_canonical": false,
+        "unresolved": 1,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-04-matched-quote",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": false,
+          "weak": false,
+          "locators": {
+            "available": true,
+            "pages": 2,
+            "labels": ["1"],
+            "tables": []
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {
+        "S-0100-v1|sec. 1": "Synthetic compliance reviews occur every thirty days under the synthetic rule."
+      },
+      "answer": "It states \"Synthetic compliance reviews occur every thirty days\" [@S-0100-v1, sec. 1].",
+      "context": null,
+      "expect": {
+        "status": "verified",
+        "source_exists": true,
+        "locator": "verified",
+        "quote": "verified",
+        "code": null,
+        "non_canonical": false,
+        "unresolved": 0,
+        "exit": 0
+      }
+    },
+    {
+      "id": "cf-05-mismatched-quote",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": false,
+          "weak": false,
+          "locators": {
+            "available": true,
+            "pages": 2,
+            "labels": ["1"],
+            "tables": []
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {
+        "S-0100-v1|sec. 1": "Synthetic compliance reviews occur every thirty days under the synthetic rule."
+      },
+      "answer": "It states \"Synthetic compliance reviews occur every ninety days\" [@S-0100-v1, sec. 1].",
+      "context": null,
+      "expect": {
+        "status": "quote_mismatch",
+        "source_exists": true,
+        "locator": "verified",
+        "quote": "mismatch",
+        "code": null,
+        "non_canonical": false,
+        "unresolved": 1,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-06-no-extraction",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": false,
+          "weak": false,
+          "locators": {
+            "available": false,
+            "pages": 0,
+            "labels": [],
+            "tables": []
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {},
+      "answer": "Cited section without extraction [@S-0100-v1, sec. 1].",
+      "context": null,
+      "expect": {
+        "status": "unchecked_locator",
+        "source_exists": true,
+        "locator": "unchecked",
+        "quote": "not_applicable",
+        "code": null,
+        "non_canonical": false,
+        "unresolved": 1,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-07-missing-quote-text-under-superseded",
+      "facts": [
+        {
+          "id": "S-0100-v1",
+          "kind": "version",
+          "superseded": true,
+          "weak": false,
+          "locators": {
+            "available": true,
+            "pages": 2,
+            "labels": ["1"],
+            "tables": []
+          },
+          "evidence": null
+        }
+      ],
+      "evidence": {},
+      "answer": "Prior guidance said \"Synthetic compliance reviews occur every thirty days\" [@S-0100-v1, sec. 1].",
+      "context": null,
+      "expect": {
+        "status": "superseded",
+        "source_exists": true,
+        "locator": "verified",
+        "quote": "unchecked",
+        "code": "FB0703",
+        "non_canonical": false,
+        "unresolved": 1,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-08-broken-noncanonical",
+      "facts": [],
+      "evidence": {},
+      "answer": "Rate is 9 percent [CL-CMP-9999].",
+      "context": null,
+      "expect": {
+        "status": "broken",
+        "source_exists": false,
+        "locator": "not_applicable",
+        "quote": "not_applicable",
+        "code": "FB0701",
+        "non_canonical": true,
+        "unresolved": 1,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-09-answer-note-in-context",
+      "facts": [
+        {
+          "id": "cmp-note-001",
+          "kind": "note",
+          "superseded": false,
+          "weak": true,
+          "locators": { "available": false, "pages": 0, "labels": [], "tables": [] },
+          "evidence": null
+        }
+      ],
+      "evidence": {},
+      "answer": "An AI note summarized this [@cmp-note-001].",
+      "context": ["cmp-note-001"],
+      "expect": {
+        "status": "weak",
+        "source_exists": true,
+        "locator": "not_applicable",
+        "quote": "not_applicable",
+        "code": "FB0704",
+        "non_canonical": false,
+        "unresolved": 0,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-10-answer-note-outside-context",
+      "facts": [
+        {
+          "id": "cmp-note-001",
+          "kind": "note",
+          "superseded": false,
+          "weak": true,
+          "locators": { "available": false, "pages": 0, "labels": [], "tables": [] },
+          "evidence": null
+        }
+      ],
+      "evidence": {},
+      "answer": "An AI note summarized this [@cmp-note-001].",
+      "context": ["S-0100-v1"],
+      "expect": {
+        "status": "outside_context",
+        "source_exists": true,
+        "locator": "not_applicable",
+        "quote": "not_applicable",
+        "code": null,
+        "non_canonical": false,
+        "unresolved": 0,
+        "exit": 1
+      }
+    },
+    {
+      "id": "cf-11-answer-note-absent",
+      "facts": [],
+      "evidence": {},
+      "answer": "Missing AI note [@cmp-note-999].",
+      "context": null,
+      "expect": {
+        "status": "broken",
+        "source_exists": false,
+        "locator": "not_applicable",
+        "quote": "not_applicable",
+        "code": "FB0701",
+        "non_canonical": false,
+        "unresolved": 1,
+        "exit": 1
+      }
+    }
+  ]
+}

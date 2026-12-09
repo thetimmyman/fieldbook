@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::assist::ContextPack;
+use crate::assist::{CiteReport, CiteStatus, ContextPack, FactVerdict};
 use crate::audit::chain::RawEventObject;
 use crate::check::{Diagnostic, Report};
 use crate::date::CivilDate;
@@ -823,6 +823,84 @@ impl ContextReport {
             verb: "context",
             pack,
             pack_text,
+        }
+    }
+}
+
+/// One checked citation entry in [`CiteCheckReport`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CiteCheckCitation {
+    /// Citation text inside `[...]` as written.
+    pub reference: String,
+    /// Precedence display status.
+    pub status: CiteStatus,
+    /// Whether the cited identifier exists in the view.
+    pub source_exists: bool,
+    /// Independent locator check verdict.
+    pub locator: FactVerdict,
+    /// Independent quotation check verdict.
+    pub quote: FactVerdict,
+    /// Primary diagnostic code (`FB0701`–`FB0704`), omitted when `None`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    /// Verified excerpt cut to 200 Unicode scalar characters, omitted when `None`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub excerpt: Option<String>,
+    /// Whether a tolerant non-canonical form was used (`FB0706`).
+    pub non_canonical: bool,
+}
+
+/// The `--json` report produced by `fieldbook cite-check` (`handoff-cite-check` step 7).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CiteCheckReport {
+    /// Report schema version (`1`).
+    pub report_version: u32,
+    /// Always `"cite-check"`.
+    pub verb: String,
+    /// Checked non-neutral citations in reading order.
+    pub citations: Vec<CiteCheckCitation>,
+    /// Neutral references (questions and conflicts) in reading order.
+    pub neutral: Vec<String>,
+    /// Sentences with no citation and no abstention phrase (`FB0705`).
+    pub uncited: Vec<String>,
+    /// Count of abstention sentences.
+    pub abstentions: usize,
+    /// Count of citations counted once as unresolved.
+    pub unresolved: usize,
+    /// Total non-neutral citations.
+    pub total: usize,
+    /// Closed verdict (`"ok"`, `"unresolved"`, or `"refused"`).
+    pub verdict: String,
+}
+
+impl CiteCheckReport {
+    /// Builds a [`CiteCheckReport`] from a [`CiteReport`].
+    #[must_use]
+    pub fn from_report(report: &CiteReport) -> Self {
+        let citations = report
+            .lines
+            .iter()
+            .map(|line| CiteCheckCitation {
+                reference: line.verdict.reference.clone(),
+                status: line.verdict.status,
+                source_exists: line.verdict.source_exists,
+                locator: line.verdict.locator,
+                quote: line.verdict.quote,
+                code: line.code.map(|c| c.id().to_owned()),
+                excerpt: line.excerpt.clone(),
+                non_canonical: line.non_canonical,
+            })
+            .collect();
+        Self {
+            report_version: REPORT_VERSION,
+            verb: "cite-check".to_owned(),
+            citations,
+            neutral: report.neutral.clone(),
+            uncited: report.uncited.clone(),
+            abstentions: report.abstentions,
+            unresolved: report.unresolved,
+            total: report.total,
+            verdict: report.verdict_str().to_owned(),
         }
     }
 }
