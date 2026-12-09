@@ -23,6 +23,7 @@ use fieldbook_core::egress::{self, Decision, Dest, LabelledView};
 use fieldbook_core::ids::VersionId;
 use fieldbook_core::policy::EffectivePolicy;
 use fieldbook_core::quote;
+use fieldbook_core::strings;
 use serde::Deserialize;
 
 #[path = "../../../tests/support/rng.rs"]
@@ -371,7 +372,7 @@ fn one_verified_citation_lifts_the_refusal() {
 #[test]
 fn an_answer_of_only_abstentions_exits_0() {
     let view = corpus_mini_view();
-    let r = cite_check(&view, "Not established in the library.", None);
+    let r = cite_check(&view, strings::abstention(), None);
     assert!(!r.nothing_verifies());
     assert_eq!(r.exit_code(), 0);
 }
@@ -383,7 +384,7 @@ fn nothing_verifies_is_fb0707_and_exit_1() {
     assert!(r.nothing_verifies());
     assert_eq!(r.exit_code(), 1);
     assert_eq!(r.verdict_str(), "refused");
-    assert!(r.to_text().contains("Do not use this answer."));
+    assert!(r.to_text().contains(strings::refusal()));
 }
 
 #[test]

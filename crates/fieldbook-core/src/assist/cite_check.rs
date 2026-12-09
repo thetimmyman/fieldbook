@@ -153,7 +153,7 @@ pub struct CiteReport {
 
 impl CiteReport {
     /// Returns `true` when the answer has no `verified` citation and is not made only of
-    /// abstentions (`FB0707`, refusal line `"Do not use this answer."`).
+    /// abstentions (`FB0707`, refusal line from [`strings::refusal`]).
     #[must_use]
     pub fn nothing_verifies(&self) -> bool {
         let has_verified = self

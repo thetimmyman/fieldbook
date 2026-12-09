@@ -34,7 +34,9 @@ impl CiteReport {
             out.push('\n');
 
             if line.verdict.status == CiteStatus::Verified {
-                out.push_str("  Citation resolves at this locator.\n");
+                out.push_str("  ");
+                out.push_str(strings::verified_text());
+                out.push_str(".\n");
                 if let Some(excerpt) = &line.excerpt
                     && !excerpt.is_empty()
                 {
@@ -58,12 +60,7 @@ impl CiteReport {
         }
 
         if self.nothing_verifies() {
-            // Pull the canonical refusal text from strings::KEY_TABLE ("Do not use this answer.").
-            let refusal = strings::KEY_TABLE
-                .iter()
-                .find(|r| r.key == Some("refusal"))
-                .map_or("Do not use this answer.", |r| r.value.trim_matches('"'));
-            out.push_str(refusal);
+            out.push_str(strings::refusal());
             out.push('\n');
         }
 

@@ -179,7 +179,7 @@ fn standard_input_dash_is_read() {
     let tmp = fixture_copy();
     let world = StdinWorld {
         inner: TestWorld::new(tmp.path()),
-        stdin_bytes: b"Not established in the library.\n".to_vec(),
+        stdin_bytes: format!("{}\n", fieldbook_core::strings::abstention()).into_bytes(),
     };
     let args = vec!["cite-check".to_owned(), "-".to_owned()];
     let out = fieldbook::run(&args, &world);
