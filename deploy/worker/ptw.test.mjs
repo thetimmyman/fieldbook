@@ -13,23 +13,23 @@ const SEC_HEADERS = { "X-Content-Type-Options": "nosniff" };
 const CSP = "default-src 'none'";
 
 test("resolvePtwRole fails closed to reader when PTW_OWNER_EMAILS is unset", () => {
-  assert.equal(resolvePtwRole("anyone@example.com", {}), "reader");
+  assert.equal(resolvePtwRole("actor-any", {}), "reader");
   assert.equal(resolvePtwRole("", {}), "reader");
   assert.equal(
-    resolvePtwRole("owner@example.com", { PTW_OWNER_EMAILS: "owner@example.com" }),
+    resolvePtwRole("actor-owner", { PTW_OWNER_EMAILS: "actor-owner" }),
     "owner"
   );
   assert.equal(
-    resolvePtwRole("lead@example.com", {
-      PTW_OWNER_EMAILS: "owner@example.com",
-      PTW_LEAD_EMAILS: "lead@example.com",
+    resolvePtwRole("actor-lead", {
+      PTW_OWNER_EMAILS: "actor-owner",
+      PTW_LEAD_EMAILS: "actor-lead",
     }),
     "lead"
   );
   assert.equal(
-    resolvePtwRole("other@example.com", {
-      PTW_OWNER_EMAILS: "owner@example.com",
-      PTW_LEAD_EMAILS: "lead@example.com",
+    resolvePtwRole("actor-other", {
+      PTW_OWNER_EMAILS: "actor-owner",
+      PTW_LEAD_EMAILS: "actor-lead",
     }),
     "reader"
   );
@@ -47,7 +47,7 @@ test("isAllowedPtwPath allows canonical routes and rejects traversal or unknown 
 
 test("authenticateRequest requires cryptographic Access JWT for /api/ptw/* when requireJwt is true", async () => {
   const req = new Request("https://fieldbook.example/api/ptw/hub", {
-    headers: { "Cf-Access-Authenticated-User-Email": "spoof@example.com" },
+    headers: { "Cf-Access-Authenticated-User-Email": "actor-spoof" },
   });
   const res = await authenticateRequest(req, {}, fetch, Date.now(), { requireJwt: true });
   assert.equal(res.ok, false);
@@ -56,14 +56,14 @@ test("authenticateRequest requires cryptographic Access JWT for /api/ptw/* when 
   // Non-PTW routes still permit the Access header fallback when JWT vars are unset.
   const resNonPtw = await authenticateRequest(req, {}, fetch, Date.now(), { requireJwt: false });
   assert.equal(resNonPtw.ok, true);
-  assert.equal(resNonPtw.actor, "spoof@example.com");
+  assert.equal(resNonPtw.actor, "actor-spoof");
 });
 
 test("proxyPtwRequest enforces 64KB body limit, manual redirects, and content-type allowlist", async () => {
   const env = {
     PTW_BROKER_URL: "https://broker.internal",
     PTW_BROKER_TOKEN: "secret-token",
-    PTW_OWNER_EMAILS: "owner@example.com",
+    PTW_OWNER_EMAILS: "actor-owner",
   };
   assert.equal(isPtwEnabled(env), true);
 
@@ -74,7 +74,7 @@ test("proxyPtwRequest enforces 64KB body limit, manual redirects, and content-ty
     headers: { "Content-Type": "application/json", "X-Fieldbook-Edit": "1" },
     body: JSON.stringify({ body: "x".repeat(70 * 1024) }),
   });
-  const bigResp = await proxyPtwRequest(bigReq, env, "owner@example.com", SEC_HEADERS, CSP, () => {
+  const bigResp = await proxyPtwRequest(bigReq, env, "actor-owner", SEC_HEADERS, CSP, () => {
     called = true;
     throw new Error("should not call upstream");
   });
@@ -87,7 +87,7 @@ test("proxyPtwRequest enforces 64KB body limit, manual redirects, and content-ty
   const redirResp = await proxyPtwRequest(
     redirReq,
     env,
-    "owner@example.com",
+    "actor-owner",
     SEC_HEADERS,
     CSP,
     async (_url, init) => {
@@ -102,7 +102,7 @@ test("proxyPtwRequest enforces 64KB body limit, manual redirects, and content-ty
   const htmlResp = await proxyPtwRequest(
     new Request("https://fieldbook.example/api/ptw/hub"),
     env,
-    "owner@example.com",
+    "actor-owner",
     SEC_HEADERS,
     CSP,
     async () => new Response("<html>Access Denied</html>", { status: 403, headers: { "Content-Type": "text/html" } })
@@ -113,12 +113,12 @@ test("proxyPtwRequest enforces 64KB body limit, manual redirects, and content-ty
   const okResp = await proxyPtwRequest(
     new Request("https://fieldbook.example/api/ptw/hub"),
     env,
-    "owner@example.com",
+    "actor-owner",
     SEC_HEADERS,
     CSP,
     async (_url, init) => {
       assert.equal(init.headers.get("X-Fieldbook-Role"), "owner");
-      assert.equal(init.headers.get("X-Fieldbook-Actor"), "owner@example.com");
+      assert.equal(init.headers.get("X-Fieldbook-Actor"), "actor-owner");
       return new Response(JSON.stringify({ ok: true }), {
         status: 200,
         headers: { "Content-Type": "application/json; charset=utf-8" },
