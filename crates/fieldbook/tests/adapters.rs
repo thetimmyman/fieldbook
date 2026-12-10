@@ -34,6 +34,7 @@ use fieldbook::adapters::registry::{ADAPTERS, Caps, Port, Row, State};
 use fieldbook::io::Disk;
 use fieldbook_core::audit::{Actor, Principal, Role, Sha256, Via};
 use fieldbook_core::authz::{Act, Authz, AuthzDecision, PolicyReaders, Scope};
+use fieldbook_core::extraction::csv_rows::CsvRows;
 use fieldbook_core::extraction::methods::{METHODS, Method};
 use fieldbook_core::extraction::{
     ExtractError, Extraction, Extractor, HtmlStrip, PageText, Plain, build_record,
@@ -173,6 +174,116 @@ fn contract_extractor_html_strip_1() {
             ))
         }
     });
+}
+
+#[test]
+fn contract_extractor_csv_rows_1() {
+    let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let fix_dir = repo_root.join("tests/fixtures/ports/extractor/csv-rows@1");
+    let input = std::fs::read(fix_dir.join("input.csv")).expect("read input.csv");
+    let expect_toml =
+        std::fs::read_to_string(fix_dir.join("expect.toml")).expect("read expect.toml");
+    let expect: toml::Table = toml::from_str(&expect_toml).expect("parse expect.toml");
+
+    let expected_method = expect
+        .get("method")
+        .and_then(toml::Value::as_str)
+        .expect("method");
+    let expected_pages = usize::try_from(
+        expect
+            .get("pages")
+            .and_then(toml::Value::as_integer)
+            .expect("pages"),
+    )
+    .expect("positive pages");
+
+    let extractor = CsvRows::default();
+    assert_eq!(extractor.id(), "csv-rows@1");
+    assert!(extractor.accepts("csv", &input));
+    assert!(extractor.accepts("CSV", &input));
+    assert!(!extractor.accepts("txt", &input));
+
+    let extraction = extractor.extract(&input, "csv").expect("extract csv-rows");
+    assert_eq!(extraction.method, expected_method);
+    assert_eq!(extraction.pages.len(), expected_pages);
+    assert_eq!(thin_page_numbers(&extraction.pages), Vec::<u32>::new());
+
+    let mut vectors =
+        extractor_suite::vectors_with_empty(extractor_suite::Expect::Refused("Missing"));
+    vectors.push(extractor_suite::Vector {
+        name: "unclosed quote is missing",
+        input: b"sku,item\nA-1,\"unclosed\n".to_vec(),
+        expect: extractor_suite::Expect::Refused("Missing"),
+    });
+    vectors.push(extractor_suite::Vector {
+        name: "valid csv produces one window",
+        input: b"sku,item,price\nA-1,Bolt,1.20\nA-2,Nut,0.50\n".to_vec(),
+        expect: extractor_suite::Expect::Pages {
+            pages: 1,
+            thin: vec![],
+        },
+    });
+    extractor_suite::extractor_contract(&extractor, "csv", &vectors, &|ext| {
+        if ext.method == fieldbook_core::extraction::methods::CSV_ROWS {
+            Ok(())
+        } else {
+            Err(format!(
+                "expected method {}, got {}",
+                fieldbook_core::extraction::methods::CSV_ROWS,
+                ext.method
+            ))
+        }
+    });
+
+    // Complete staged extraction round trip for csv-rows@1: text, locators, hashes and method metadata.
+    let tmp = tempfile::tempdir().expect("create tempdir");
+    let state_dir = tmp.path().join("state");
+    let sha = sha256_hex(&input);
+    let mut locators = BTreeMap::new();
+    locators.insert(
+        "Table 1".to_owned(),
+        fieldbook_core::extraction::LocatorPages { first: 1, last: 1 },
+    );
+    let record = build_record(&extraction, "csv-rows", "1", &sha, &locators);
+    let staging_dir = state_dir.join("staging").join(&sha);
+    std::fs::create_dir_all(&staging_dir).expect("create staging dir");
+    std::fs::write(staging_dir.join("extraction.toml"), record.render())
+        .expect("write extraction.toml");
+    for page in &extraction.pages {
+        let stem = fieldbook_core::extraction::page_stem(page.number);
+        std::fs::write(
+            staging_dir.join(format!("{stem}.txt")),
+            page.text.as_bytes(),
+        )
+        .expect("write window file");
+    }
+
+    let world = support::world::TestWorld::with_state(tmp.path(), &state_dir);
+    let staged = Staged::new(&world);
+    let verified = staged.verify(&input).expect("verify staged csv-rows");
+    assert_eq!(
+        verified.extraction().method,
+        fieldbook_core::extraction::methods::CSV_ROWS
+    );
+    assert_eq!(verified.extraction().table, extraction.table);
+    assert_eq!(verified.tool(), "csv-rows");
+    assert_eq!(verified.tool_version(), "1");
+    assert_eq!(verified.locators(), &locators);
+    assert_eq!(verified.extraction().pages.len(), extraction.pages.len());
+    for (got, want) in verified
+        .extraction()
+        .pages
+        .iter()
+        .zip(extraction.pages.iter())
+    {
+        assert_eq!(got.number, want.number);
+        assert_eq!(got.text, want.text);
+        let stem = fieldbook_core::extraction::page_stem(got.number);
+        assert_eq!(
+            verified.page_hashes().get(&stem).map(String::as_str),
+            Some(sha256_hex(want.text.as_bytes()).as_str())
+        );
+    }
 }
 
 fn copy_state_intake_into(root: &Path) -> PathBuf {
@@ -319,6 +430,7 @@ fn staged_replays_known_and_preserves_unsupported_metadata_as_unavailable() {
             number: 1,
             text: long_page.clone(),
         }],
+        table: None,
     };
     let record = build_record(
         &known_ext,

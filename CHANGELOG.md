@@ -4,6 +4,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Added: the csv-rows extraction method; rec locators on a table are resolved and their quotes checked.
 - Added: the cite-check command.
 
 - Changed: pages read as wiki articles with a lead, At a glance, contents, numbered citations and References; record ids appear only in References and Page history.

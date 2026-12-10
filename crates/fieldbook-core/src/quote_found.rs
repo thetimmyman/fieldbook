@@ -121,6 +121,7 @@ mod tests {
                 number: 1,
                 text: text.to_owned(),
             }],
+            table: None,
         };
         let mut locators = BTreeMap::new();
         locators.insert("1".to_owned(), LocatorPages { first: 1, last: 1 });

@@ -7,6 +7,7 @@
 //!
 //! **Rules.** Pure: no I/O. Input original size is capped at [`MAX_ORIGINAL_BYTES`].
 
+pub mod csv_rows;
 pub mod methods;
 
 use std::collections::BTreeMap;
@@ -14,6 +15,7 @@ use std::fmt;
 
 use unicode_normalization::UnicodeNormalization;
 
+pub use csv_rows::{CsvRows, RecAt, RecError};
 pub use methods::{ExtractionMethod, METHODS, Method};
 
 /// Maximum original file size in bytes (32 MiB).
@@ -26,7 +28,9 @@ pub const MAX_PAGES: usize = 9_999;
 pub const THIN_PAGE_CHARS: usize = 40;
 
 /// File extensions supported by pure built-in extractors via [`select`].
-pub const SELECT_TYPES: &[&str] = &["txt", "md", "markdown", "html", "htm", "xhtml", "svg"];
+pub const SELECT_TYPES: &[&str] = &[
+    "txt", "md", "markdown", "html", "htm", "xhtml", "svg", "csv",
+];
 
 /// Tool name recorded for supplied text.
 pub const SUPPLIED_TOOL: &str = "supplied";
@@ -83,13 +87,78 @@ pub struct PageText {
     pub text: String,
 }
 
+/// Extraction unit (`page` or `window`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Unit {
+    /// Page-oriented extraction (default when `unit` is absent).
+    #[default]
+    Page,
+    /// Fixed-size row-window extraction (`csv-rows`, `xlsx-sheets`).
+    Window,
+}
+
+impl Unit {
+    /// Canonical TOML spelling.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Page => "page",
+            Self::Window => "window",
+        }
+    }
+}
+
+/// How cell values were obtained for a table extraction.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Values {
+    /// Text as written in a CSV file.
+    #[default]
+    AsWritten,
+    /// Cached cell values read from a workbook.
+    Cached,
+}
+
+impl Values {
+    /// Canonical TOML spelling.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::AsWritten => "as-written",
+            Self::Cached => "cached",
+        }
+    }
+}
+
+/// Table metadata returned alongside a window extraction (`None` for page extractions).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct TableMeta {
+    /// Data rows per window file.
+    pub window_rows: u32,
+    /// Total data rows (excluding the header row).
+    pub row_count: u32,
+    /// Whether the CSV was saved from a workbook (display values only).
+    pub values_only: bool,
+}
+
+/// The single canonical note sentence for `values_only = true` extractions.
+#[must_use]
+pub fn values_only_note(record: &ExtractionToml) -> Option<&'static str> {
+    if record.values_only {
+        Some("values only (saved from a workbook)")
+    } else {
+        None
+    }
+}
+
 /// The result of extracting text from an original.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Extraction {
     /// The canonical extraction method name.
     pub method: &'static str,
-    /// Extracted pages in sequential order.
+    /// Extracted pages (or windows) in sequential order.
     pub pages: Vec<PageText>,
+    /// Table metadata for window extractions (`None` for page extractions).
+    pub table: Option<TableMeta>,
 }
 
 /// Common trait for text extractors.
@@ -143,12 +212,13 @@ impl Extractor for HtmlStrip {
 
 static PLAIN: Plain = Plain;
 static HTML_STRIP: HtmlStrip = HtmlStrip;
+static CSV_ROWS: CsvRows = CsvRows::new(csv_rows::WINDOW_ROWS);
 
 /// Select an extractor by file extension and header bytes.
 ///
 /// The extension is compared in lowercase without a leading dot.
 pub fn select(ext: &str, head: &[u8]) -> Option<&'static dyn Extractor> {
-    let extractors: [&'static dyn Extractor; 2] = [&PLAIN, &HTML_STRIP];
+    let extractors: [&'static dyn Extractor; 3] = [&PLAIN, &HTML_STRIP, &CSV_ROWS];
     extractors.into_iter().find(|e| e.accepts(ext, head))
 }
 
@@ -458,6 +528,7 @@ pub fn supplied_text(bytes: &[u8]) -> Result<Extraction, ExtractError> {
     Ok(Extraction {
         method: methods::SUPPLIED,
         pages,
+        table: None,
     })
 }
 
@@ -480,6 +551,18 @@ pub struct ExtractionToml {
     pub pages: BTreeMap<String, String>,
     /// Section locator label mappings.
     pub locators: BTreeMap<String, LocatorPages>,
+    /// Extraction unit (`Page` when omitted).
+    pub unit: Unit,
+    /// Data rows per window (for `unit = "window"`).
+    pub window_rows: Option<u32>,
+    /// Total data rows excluding header (for `unit = "window"`).
+    pub row_count: Option<u32>,
+    /// Value provenance (for `unit = "window"`).
+    pub values: Option<Values>,
+    /// Whether the CSV was saved from a workbook (`values_only = true`).
+    pub values_only: bool,
+    /// Raw `values_only` boolean key if explicitly present in TOML (so `values_only = false` can be rejected as `FB0212`).
+    pub values_only_raw: Option<bool>,
     /// Method-specific metadata table for unsupported/future methods.
     pub method_data: Option<toml::Table>,
     /// Additional root-level keys retained for unsupported/future methods.
@@ -561,18 +644,38 @@ pub fn build_record(
 ) -> ExtractionToml {
     let method = ExtractionMethod::parse(extraction.method);
     let page_count = u32::try_from(extraction.pages.len()).unwrap_or(u32::MAX);
-    let thin_pages = thin_page_numbers(&extraction.pages);
+    let (unit, window_rows, row_count, values, values_only, thin_pages, locators) =
+        if let Some(tbl) = &extraction.table {
+            (
+                Unit::Window,
+                Some(tbl.window_rows),
+                Some(tbl.row_count),
+                Some(Values::AsWritten),
+                tbl.values_only,
+                Vec::new(),
+                kept_locators.clone(),
+            )
+        } else {
+            let mut locs = recognise_locators(&extraction.pages);
+            for (label, loc) in kept_locators {
+                locs.insert(label.clone(), *loc);
+            }
+            (
+                Unit::Page,
+                None,
+                None,
+                None,
+                false,
+                thin_page_numbers(&extraction.pages),
+                locs,
+            )
+        };
 
     let mut pages = BTreeMap::new();
     for page in &extraction.pages {
         let stem = page_stem(page.number);
         let hash = crate::hash::sha256_hex(page.text.as_bytes());
         pages.insert(stem, hash);
-    }
-
-    let mut locators = recognise_locators(&extraction.pages);
-    for (label, loc) in kept_locators {
-        locators.insert(label.clone(), *loc);
     }
 
     ExtractionToml {
@@ -584,6 +687,12 @@ pub fn build_record(
         original_sha256: original_sha256.to_owned(),
         pages,
         locators,
+        unit,
+        window_rows,
+        row_count,
+        values,
+        values_only,
+        values_only_raw: if values_only { Some(true) } else { None },
         method_data: None,
         extra: BTreeMap::new(),
     }
@@ -969,6 +1078,73 @@ impl ExtractionToml {
             }
         }
 
+        let unit = match table.get("unit") {
+            None => Unit::Page,
+            Some(toml::Value::String(s)) if s == "page" => Unit::Page,
+            Some(toml::Value::String(s)) if s == "window" => Unit::Window,
+            Some(_) => {
+                return Err(ExtractionParseError {
+                    line: find_key_line(text, "unit"),
+                    col: 1,
+                    message: "unit must be \"page\" or \"window\"".to_owned(),
+                });
+            }
+        };
+
+        let window_rows = match table.get("window_rows") {
+            None => None,
+            Some(toml::Value::Integer(n)) if *n >= 0 && u32::try_from(*n).is_ok() => {
+                Some(u32::try_from(*n).unwrap_or(0))
+            }
+            Some(_) => {
+                return Err(ExtractionParseError {
+                    line: find_key_line(text, "window_rows"),
+                    col: 1,
+                    message: "window_rows must be a non-negative integer".to_owned(),
+                });
+            }
+        };
+
+        let row_count = match table.get("row_count") {
+            None => None,
+            Some(toml::Value::Integer(n)) if *n >= 0 && u32::try_from(*n).is_ok() => {
+                Some(u32::try_from(*n).unwrap_or(0))
+            }
+            Some(_) => {
+                return Err(ExtractionParseError {
+                    line: find_key_line(text, "row_count"),
+                    col: 1,
+                    message: "row_count must be a non-negative integer".to_owned(),
+                });
+            }
+        };
+
+        let values = match table.get("values") {
+            None => None,
+            Some(toml::Value::String(s)) if s == "as-written" => Some(Values::AsWritten),
+            Some(toml::Value::String(s)) if s == "cached" => Some(Values::Cached),
+            Some(_) => {
+                return Err(ExtractionParseError {
+                    line: find_key_line(text, "values"),
+                    col: 1,
+                    message: "values must be \"as-written\" or \"cached\"".to_owned(),
+                });
+            }
+        };
+
+        let values_only_raw = match table.get("values_only") {
+            None => None,
+            Some(toml::Value::Boolean(b)) => Some(*b),
+            Some(_) => {
+                return Err(ExtractionParseError {
+                    line: find_key_line(text, "values_only"),
+                    col: 1,
+                    message: "values_only must be a boolean".to_owned(),
+                });
+            }
+        };
+        let values_only = values_only_raw.unwrap_or(false);
+
         Ok(Self {
             tool,
             tool_version,
@@ -978,6 +1154,12 @@ impl ExtractionToml {
             original_sha256,
             pages,
             locators,
+            unit,
+            window_rows,
+            row_count,
+            values,
+            values_only,
+            values_only_raw,
             method_data,
             extra,
         })
@@ -1027,6 +1209,28 @@ impl ExtractionToml {
             "original_sha256 = {}\n",
             toml::Value::String(self.original_sha256.clone())
         ));
+
+        if self.unit == Unit::Window && self.method.is_supported() {
+            out.push_str(&format!(
+                "unit = {}\n",
+                toml::Value::String(self.unit.as_str().to_owned())
+            ));
+            if let Some(wr) = self.window_rows {
+                out.push_str(&format!("window_rows = {wr}\n"));
+            }
+            if let Some(rc) = self.row_count {
+                out.push_str(&format!("row_count = {rc}\n"));
+            }
+            if let Some(vals) = self.values {
+                out.push_str(&format!(
+                    "values = {}\n",
+                    toml::Value::String(vals.as_str().to_owned())
+                ));
+            }
+            if self.values_only {
+                out.push_str("values_only = true\n");
+            }
+        }
 
         for (k, v) in &self.extra {
             let key_str = format_toml_key(k);
@@ -1548,7 +1752,7 @@ mod tests {
                 "select should return Some for {ext}"
             );
         }
-        for &ext in &["pdf", "csv", "docx", "", "exe"] {
+        for &ext in &["pdf", "docx", "", "exe"] {
             assert!(
                 select(ext, &[]).is_none(),
                 "select should return None for {ext}"
@@ -1867,6 +2071,7 @@ nested_field = \"nested_val\"
         let extraction = Extraction {
             method: methods::PLAIN,
             pages,
+            table: None,
         };
 
         let mut kept = BTreeMap::new();
@@ -1936,6 +2141,7 @@ nested_field = \"nested_val\"
         let extraction = Extraction {
             method: methods::PLAIN,
             pages,
+            table: None,
         };
         let mut kept = BTreeMap::new();
         kept.insert("custom".to_string(), LocatorPages { first: 1, last: 2 });
@@ -1962,6 +2168,12 @@ nested_field = \"nested_val\"
             original_sha256: sha.to_string(),
             pages: pages_map.clone(),
             locators: BTreeMap::new(),
+            unit: Unit::Page,
+            window_rows: None,
+            row_count: None,
+            values: None,
+            values_only: false,
+            values_only_raw: None,
             method_data: None,
             extra: BTreeMap::new(),
         };
@@ -1992,6 +2204,12 @@ nested_field = \"nested_val\"
             original_sha256: sha.to_string(),
             pages: pages_map,
             locators: BTreeMap::new(),
+            unit: Unit::Page,
+            window_rows: None,
+            row_count: None,
+            values: None,
+            values_only: false,
+            values_only_raw: None,
             method_data: None,
             extra: BTreeMap::new(),
         };
@@ -2014,5 +2232,135 @@ nested_field = \"nested_val\"
             weak_evidence("metadata-only: missing file", None),
             Some(WeakEvidence::MetadataOnly)
         );
+    }
+
+    fn sample_window_record(values_only: bool) -> ExtractionToml {
+        let mut pages = BTreeMap::new();
+        pages.insert("p0001".to_owned(), "a".repeat(64));
+        pages.insert("p0002".to_owned(), "b".repeat(64));
+        pages.insert("p0003".to_owned(), "c".repeat(64));
+        ExtractionToml {
+            tool: "csv-rows".to_owned(),
+            tool_version: "1".to_owned(),
+            method: ExtractionMethod::parse(methods::CSV_ROWS),
+            page_count: 3,
+            thin_pages: Vec::new(),
+            original_sha256: "d".repeat(64),
+            pages,
+            locators: BTreeMap::new(),
+            unit: Unit::Window,
+            window_rows: Some(50),
+            row_count: Some(120),
+            values: Some(Values::AsWritten),
+            values_only,
+            values_only_raw: values_only.then_some(true),
+            method_data: None,
+            extra: BTreeMap::new(),
+        }
+    }
+
+    #[test]
+    fn window_keys_round_trip() {
+        let rec = sample_window_record(false);
+        let rendered = rec.render();
+        let parsed = ExtractionToml::parse(&rendered).expect("parse window extraction.toml");
+        assert_eq!(parsed.unit, Unit::Window);
+        assert_eq!(parsed.window_rows, Some(50));
+        assert_eq!(parsed.row_count, Some(120));
+        assert_eq!(parsed.values, Some(Values::AsWritten));
+        assert!(!parsed.values_only);
+        assert_eq!(parsed.values_only_raw, None);
+        assert_eq!(parsed.render(), rendered);
+    }
+
+    #[test]
+    fn unit_defaults_to_page() {
+        let toml_text = include_str!(
+            "../../../tests/fixtures/corpus-mini/corpus/sources/text/S-0001-v1/extraction.toml"
+        );
+        let parsed = ExtractionToml::parse(toml_text).expect("parse page extraction.toml");
+        assert_eq!(parsed.unit, Unit::Page);
+        assert_eq!(parsed.window_rows, None);
+        assert_eq!(parsed.row_count, None);
+        assert_eq!(parsed.values, None);
+        assert!(!parsed.values_only);
+    }
+
+    #[test]
+    fn values_only_round_trips() {
+        let rec = sample_window_record(true);
+        let rendered = rec.render();
+        assert!(rendered.contains("values_only = true\n"));
+        let parsed = ExtractionToml::parse(&rendered).expect("parse values_only record");
+        assert!(parsed.values_only);
+        assert_eq!(parsed.values_only_raw, Some(true));
+        assert_eq!(parsed.render(), rendered);
+    }
+
+    #[test]
+    fn values_only_is_written_only_when_true() {
+        let rec_false = sample_window_record(false);
+        let rendered_false = rec_false.render();
+        assert!(!rendered_false.contains("values_only"));
+
+        let rec_true = sample_window_record(true);
+        let rendered_true = rec_true.render();
+        assert!(rendered_true.contains("values_only = true\n"));
+        assert!(!rendered_true.contains("values_only = false"));
+    }
+
+    #[test]
+    fn values_only_note_has_one_sentence() {
+        let rec_true = sample_window_record(true);
+        assert_eq!(
+            values_only_note(&rec_true),
+            Some("values only (saved from a workbook)")
+        );
+        let rec_false = sample_window_record(false);
+        assert_eq!(values_only_note(&rec_false), None);
+    }
+
+    #[test]
+    fn a_page_extraction_is_written_without_the_new_keys() {
+        let toml_text = include_str!(
+            "../../../tests/fixtures/corpus-mini/corpus/sources/text/S-0001-v1/extraction.toml"
+        );
+        let parsed = ExtractionToml::parse(toml_text).expect("parse corpus-mini extraction.toml");
+        let rendered = parsed.render();
+        assert_eq!(rendered, toml_text);
+        for key in [
+            "unit =",
+            "window_rows =",
+            "row_count =",
+            "values =",
+            "values_only",
+        ] {
+            assert!(!rendered.contains(key), "page extraction must omit {key}");
+        }
+    }
+
+    #[test]
+    fn random_and_mutated_extraction_toml_never_panics() {
+        let sample =
+            include_bytes!("../../../tests/fixtures/extract/csv-rows/expected/extraction.toml");
+        for i in 0..sample.len() {
+            let mut flipped = sample.to_vec();
+            flipped[i] ^= 0xFF;
+            if let Ok(s) = std::str::from_utf8(&flipped) {
+                let _ = ExtractionToml::parse(s);
+            }
+            let mut deleted = sample.to_vec();
+            deleted.remove(i);
+            if let Ok(s) = std::str::from_utf8(&deleted) {
+                let _ = ExtractionToml::parse(s);
+            }
+        }
+        let mut r = csv_rows::rng::Rng::new(1);
+        for _ in 0..100 {
+            let len = usize::try_from(r.next_u64() % 257).unwrap_or(0);
+            let bytes = r.bytes(len);
+            let s = String::from_utf8_lossy(&bytes);
+            let _ = ExtractionToml::parse(&s);
+        }
     }
 }

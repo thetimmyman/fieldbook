@@ -495,11 +495,14 @@ pub fn locator_resolves(
             }
             Err(Code::Fb0304)
         }
-        // Table locators (sheet, rec, field) are accepted and not read yet (a later card adds
-        // arms that return Code::Fb0311). Extension locators resolve to unavailable (never a match).
-        Locator::Sheet(_) | Locator::Record(_) | Locator::Field(_) | Locator::Extension { .. } => {
+        Locator::Record(text) => {
+            if extraction.method.name() == crate::extraction::methods::CSV_ROWS {
+                let key = text.strip_prefix("rec ").unwrap_or(&text).trim();
+                crate::extraction::csv_rows::resolve(extraction, key).map_err(|_| Code::Fb0311)?;
+            }
             Ok(None)
         }
+        Locator::Sheet(_) | Locator::Field(_) | Locator::Extension { .. } => Ok(None),
     }
 }
 

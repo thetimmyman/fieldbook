@@ -37,6 +37,7 @@ fn synthetic_text_candidate() -> Candidate {
                 number: 1,
                 text: body.to_owned(),
             }],
+            table: None,
         }),
     }
 }
@@ -71,6 +72,7 @@ fn synthetic_noise_candidate() -> Candidate {
         extraction: Some(Extraction {
             method: "plain",
             pages: vec![PageText { number: 1, text }],
+            table: None,
         }),
     }
 }

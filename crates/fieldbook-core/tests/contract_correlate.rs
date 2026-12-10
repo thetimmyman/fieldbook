@@ -96,6 +96,7 @@ fn candidate_from_text(text: &str) -> Candidate {
                 number: 1,
                 text: text.to_owned(),
             }],
+            table: None,
         }),
     }
 }

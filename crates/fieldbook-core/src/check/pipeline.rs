@@ -78,6 +78,7 @@ fn synthetic_candidate(example: &str) -> Candidate {
                 number: 1,
                 text: example.to_owned(),
             }],
+            table: None,
         }),
     }
 }

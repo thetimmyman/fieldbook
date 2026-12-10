@@ -23,7 +23,7 @@ test = ""
 [[elsewhere]]
 code = "FB0311"
 card = "extract-csv-rows"
-test = ""
+test = "rec_beyond_row_count_is_fb0311"
 
 [[elsewhere]]
 code = "FB0380"
