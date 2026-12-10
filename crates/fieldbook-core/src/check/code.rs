@@ -573,13 +573,13 @@ define_codes! {
     (
         Fb0308,
         "FB0308",
-        "warning, error from Day 30",
+        "error on a consequential claim, warning on any other claim",
         "Copy the exact wording from the extracted text at the claim's locator."
     ),
     (
         Fb0309,
         "FB0309",
-        "warning, error from Day 30",
+        "error",
         "Add a [@CL-...] claim citation in the same sentence as the figure, or move the figure into an exempt block."
     ),
     (

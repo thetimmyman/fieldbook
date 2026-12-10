@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 use std::ops::RangeInclusive;
 
 use crate::check::registers::register_path;
-use crate::check::{Code, Diagnostic, Model, Options, Report, Tree};
+use crate::check::{Code, Diagnostic, Model, Options, Report, Severity, Tree};
 use crate::cite::KeyKind;
 use crate::extraction::ExtractionToml;
 use crate::ids::{ClaimId, VersionId};
@@ -89,6 +89,32 @@ fn claim_location(model: &Model, claim_id: &ClaimId, col_name: &str) -> (usize, 
     }
 }
 
+fn fb0308_diagnostic(
+    model: &Model,
+    claim: &ClaimRow,
+    vid: &VersionId,
+    locator: &str,
+) -> Diagnostic {
+    let (line, col) = claim_location(model, &claim.claim_id, "quote");
+    let message = format!(
+        "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
+        claim.claim_id
+    );
+    let diag = Diagnostic::new(
+        Code::Fb0308,
+        false,
+        register_path(Register::Claims),
+        line,
+        col,
+        message,
+    );
+    if claim.consequential {
+        diag
+    } else {
+        diag.with_severity(Severity::Warning)
+    }
+}
+
 /// The one diagnostic the pass raises for `claim`, or None.
 #[must_use]
 pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
@@ -158,19 +184,7 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 if quote::find(quote_str, &[row_line], 1..=1).is_some() {
                     return None;
                 }
-                let (line, col) = claim_location(model, &claim.claim_id, "quote");
-                let message = format!(
-                    "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
-                    claim.claim_id
-                );
-                return Some(Diagnostic::new(
-                    Code::Fb0308,
-                    false,
-                    register_path(Register::Claims),
-                    line,
-                    col,
-                    message,
-                ));
+                return Some(fb0308_diagnostic(model, claim, &vid, locator));
             }
             if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
                 let quote_str = match claim.quote.as_deref() {
@@ -206,19 +220,7 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                         return None;
                     }
                 }
-                let (line, col) = claim_location(model, &claim.claim_id, "quote");
-                let message = format!(
-                    "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
-                    claim.claim_id
-                );
-                return Some(Diagnostic::new(
-                    Code::Fb0308,
-                    false,
-                    register_path(Register::Claims),
-                    line,
-                    col,
-                    message,
-                ));
+                return Some(fb0308_diagnostic(model, claim, &vid, locator));
             }
             return None;
         }
@@ -240,19 +242,7 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
         return None;
     }
 
-    let (line, col) = claim_location(model, &claim.claim_id, "quote");
-    let message = format!(
-        "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
-        claim.claim_id
-    );
-    Some(Diagnostic::new(
-        Code::Fb0308,
-        false,
-        register_path(Register::Claims),
-        line,
-        col,
-        message,
-    ))
+    Some(fb0308_diagnostic(model, claim, &vid, locator))
 }
 
 /// Builds the space-joined text of the cells named by `cells` from extracted window files.
@@ -569,34 +559,74 @@ mod tests {
     }
 
     #[test]
-    fn quote_not_found_is_fb0308_warning() {
-        let mut tree = tree_with_extraction(
-            &["Synthetic compliance reviews occur every 30 days."],
-            &[("1", 1, 1)],
-        );
-        let claims = claims_csv_with_locator_and_quote(
-            "text_section",
-            "sec. 1",
-            "Synthetic compliance reviews occur every 45 days.",
-        );
-        tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
-        let (model, report) = load(&Host::new(tree, sample_today()), &Options::new(true));
-        let diags: Vec<_> = report
-            .diagnostics
-            .iter()
-            .filter(|d| d.code == Code::Fb0304 || d.code == Code::Fb0308)
-            .collect();
-        assert_eq!(diags.len(), 1);
-        assert_eq!(diags[0].code, Code::Fb0308);
-        assert_eq!(diags[0].severity, Severity::Warning);
-        assert_eq!(diags[0].path, "corpus/registers/claims.csv");
-        assert_eq!(diags[0].line, 2);
-        let expected_col = col_1based(&model, Register::Claims, 2, "quote");
-        assert_eq!(diags[0].col, expected_col);
-        assert_eq!(
-            diags[0].message,
-            "the quote of claim `CL-CMP-0001` is not found in the extracted text of `S-0001-v1` at `sec. 1`"
-        );
+    fn fb0308_is_an_error_on_a_consequential_claim() {
+        for strict in [false, true] {
+            let mut tree = tree_with_extraction(
+                &["Synthetic compliance reviews occur every 30 days."],
+                &[("1", 1, 1)],
+            );
+            let claims = claims_csv_with_locator_and_quote(
+                "text_section",
+                "sec. 1",
+                "Synthetic compliance reviews occur every 45 days.",
+            );
+            tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
+            let (model, report) = load(&Host::new(tree, sample_today()), &Options::new(strict));
+            let diags: Vec<_> = report
+                .diagnostics
+                .iter()
+                .filter(|d| d.code == Code::Fb0304 || d.code == Code::Fb0308)
+                .collect();
+            assert_eq!(diags.len(), 1);
+            assert_eq!(diags[0].code, Code::Fb0308);
+            assert_eq!(diags[0].severity, Severity::Error);
+            assert_eq!(report.errors(), 1);
+            assert!(!report.is_ok());
+            assert_eq!(diags[0].path, "corpus/registers/claims.csv");
+            assert_eq!(diags[0].line, 2);
+            let expected_col = col_1based(&model, Register::Claims, 2, "quote");
+            assert_eq!(diags[0].col, expected_col);
+            assert_eq!(
+                diags[0].message,
+                "the quote of claim `CL-CMP-0001` is not found in the extracted text of `S-0001-v1` at `sec. 1`"
+            );
+        }
+    }
+
+    #[test]
+    fn fb0308_stays_a_warning_on_another_claim() {
+        for strict in [false, true] {
+            let mut tree = tree_with_extraction(
+                &["Synthetic compliance reviews occur every 30 days."],
+                &[("1", 1, 1)],
+            );
+            let claims = claims_csv_with_cl_cmp_0001(
+                "text_section",
+                "sec. 1",
+                "Synthetic compliance reviews occur every 45 days.",
+                false,
+            );
+            tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
+            let (model, report) = load(&Host::new(tree, sample_today()), &Options::new(strict));
+            let diags: Vec<_> = report
+                .diagnostics
+                .iter()
+                .filter(|d| d.code == Code::Fb0304 || d.code == Code::Fb0308)
+                .collect();
+            assert_eq!(diags.len(), 1);
+            assert_eq!(diags[0].code, Code::Fb0308);
+            assert_eq!(diags[0].severity, Severity::Warning);
+            assert_eq!(report.errors(), 0);
+            assert!(report.is_ok());
+            assert_eq!(diags[0].path, "corpus/registers/claims.csv");
+            assert_eq!(diags[0].line, 2);
+            let expected_col = col_1based(&model, Register::Claims, 2, "quote");
+            assert_eq!(diags[0].col, expected_col);
+            assert_eq!(
+                diags[0].message,
+                "the quote of claim `CL-CMP-0001` is not found in the extracted text of `S-0001-v1` at `sec. 1`"
+            );
+        }
     }
 
     #[test]
