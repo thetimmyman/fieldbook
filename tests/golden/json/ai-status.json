@@ -3,6 +3,31 @@
   "policy": "floor",
   "adapters": [
     {
+      "port": "model",
+      "adapter": "handoff@1",
+      "endpoint": "handoff",
+      "state": {
+        "kind": "Handoff"
+      },
+      "allow": [
+        "owner-supplied",
+        "public"
+      ],
+      "key": "NotNeeded",
+      "caps": {
+        "network": false,
+        "structured": false,
+        "embeddings": false,
+        "streaming": false,
+        "max_prompt_chars": 0
+      },
+      "last": {
+        "outcome": "ok",
+        "at": "2026-03-01T12:00:00Z",
+        "attempts": 1
+      }
+    },
+    {
       "port": "index",
       "adapter": "bm25f@1",
       "state": {

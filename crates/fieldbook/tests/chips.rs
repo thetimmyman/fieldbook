@@ -37,7 +37,6 @@ const NO_CHIP: &[&str] = &[
 const PENDING: &str = r#"
 fieldbook new note --ai-drafted --confirm-public --area <a> --from <file>
 fieldbook queue flag
-fieldbook ask "<question>"
 fieldbook decide <file>
 fieldbook build --overlay
 fieldbook sync --dry-run

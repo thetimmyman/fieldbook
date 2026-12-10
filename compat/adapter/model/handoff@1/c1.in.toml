@@ -1,0 +1,6 @@
+# Synthetic compatibility input c1 for model/handoff@1 (public request, no banners).
+template = "ask@1"
+question = "Synthetic public question."
+question_labels = ["public"]
+
+[banners]

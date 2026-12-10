@@ -86,19 +86,20 @@ impl AiJournal for AiJournalWriter {
             .map_err(|_| begin_error())
     }
 
-    fn finish(&self, tx: u64, event: CallEvent) -> Result<(), ModelError> {
-        let journal = self.open()?;
+    fn finish(&self, tx: u64, event: CallEvent) -> Result<u64, ModelError> {
+        let journal = self.open().map_err(|_| finish_error())?;
         journal
-            .append_payload(EventPayload::AiCall {
-                tx: Count(tx),
-                outcome: Word::new_static(event.outcome),
-                code: event.code,
-                attempts: Count(event.attempts),
-                output_sha256: event.output_sha256,
-                tokens_in: Count(event.tokens_in),
-                tokens_out: Count(event.tokens_out),
+            .append_payload_with_seq(|_| {
+                Ok(EventPayload::AiCall {
+                    tx: Count(tx),
+                    outcome: Word::new_static(event.outcome),
+                    code: event.code,
+                    attempts: Count(event.attempts),
+                    output_sha256: event.output_sha256,
+                    tokens_in: Count(event.tokens_in),
+                    tokens_out: Count(event.tokens_out),
+                })
             })
-            .map(|_| ())
             .map_err(|_| finish_error())
     }
 
@@ -131,19 +132,21 @@ impl AiJournal for AiJournalWriter {
         pack_seq: Option<u64>,
         output_sha256: Sha256,
         labels: &LabelSet,
-    ) -> Result<(), ModelError> {
-        let journal = self.open()?;
+    ) -> Result<u64, ModelError> {
+        let journal = self.open().map_err(|_| finish_error())?;
         journal
-            .append_payload(EventPayload::AiPaste {
-                pack_seq: pack_seq.map(Count),
-                output_sha256,
-                labels: labels.clone(),
+            .append_payload_with_seq(|_| {
+                Ok(EventPayload::AiPaste {
+                    pack_seq: pack_seq.map(Count),
+                    output_sha256,
+                    labels: labels.clone(),
+                })
             })
-            .map(|_| ())
-            .map_err(|_| begin_error())
+            .map_err(|_| finish_error())
     }
 
     fn audited(&self) -> bool {
         journal::journal_can_append(&self.state_dir)
+            && journal::is_journal_chain_clean(&self.state_dir)
     }
 }

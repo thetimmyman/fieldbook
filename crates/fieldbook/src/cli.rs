@@ -95,8 +95,106 @@ pub enum Commands {
     Context(ContextArgs),
     /// Check citations in an answer file (or `-` for standard input) against the permitted view.
     CiteCheck(CiteCheckArgs),
+    /// Ask a question through the model gate (Handoff by default) or resume a Handoff ticket.
+    Ask(AskArgs),
     /// Inspect and decide proposals waiting in the review queue.
     Queue(QueueArgs),
+}
+
+/// Typed CLI usage error returned by [`parse_ticket_id`] and [`parse_assistant`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ArgError {
+    message: String,
+}
+
+impl ArgError {
+    /// Constructs a new [`ArgError`] with a plain diagnostic message.
+    #[must_use]
+    pub fn new(message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+        }
+    }
+
+    /// Returns the error message text.
+    #[must_use]
+    pub fn message(&self) -> &str {
+        &self.message
+    }
+}
+
+impl std::fmt::Display for ArgError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
+impl std::error::Error for ArgError {}
+
+/// Parses a Handoff ticket identifier (`H-nnnn`) by delegating directly to
+/// [`fieldbook_core::ports::HandoffId::parse`], keeping no second ticket grammar.
+///
+/// # Errors
+///
+/// Returns [`ArgError`] for any string rejected by [`fieldbook_core::ports::HandoffId::parse`].
+pub fn parse_ticket_id(raw: &str) -> Result<fieldbook_core::ports::HandoffId, ArgError> {
+    fieldbook_core::ports::HandoffId::parse(raw).map_err(|err| {
+        ArgError::new(format!(
+            "invalid --resume ticket `{raw}`: {err} (expected H-nnnn)"
+        ))
+    })
+}
+
+/// Parses an `--assistant` label (`[a-z0-9-]{1,32}`) without panicking on arbitrary input.
+///
+/// # Errors
+///
+/// Returns [`ArgError`] when `raw` is empty, longer than 32 bytes, or contains any character
+/// outside `[a-z0-9-]`.
+pub fn parse_assistant(raw: &str) -> Result<String, ArgError> {
+    if raw.is_empty()
+        || raw.len() > 32
+        || !raw
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+    {
+        return Err(ArgError::new(format!(
+            "invalid --assistant label `{raw}`: expected 1..=32 characters of [a-z0-9-]"
+        )));
+    }
+    Ok(raw.to_owned())
+}
+
+/// Arguments for `fieldbook ask`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+pub struct AskArgs {
+    /// Question text to answer from the permitted view (mutually exclusive with `--resume`).
+    #[arg(value_name = "QUESTION")]
+    pub question: Option<String>,
+
+    /// Restrict selection to one area (`area:<code>`) or lead with one page (`page:<id>`).
+    #[arg(long, value_name = "SCOPE")]
+    pub scope: Option<String>,
+
+    /// Route name (`handoff` or a configured `[model.endpoint.<name>]`).
+    #[arg(long, value_name = "NAME")]
+    pub via: Option<String>,
+
+    /// File a verified answer in the review queue as a `note` proposal (requires an area).
+    #[arg(long)]
+    pub note: bool,
+
+    /// Resume a deferred Handoff ticket (`H-nnnn`) with a saved reply file or `-`.
+    #[arg(long, value_name = "H-nnnn")]
+    pub resume: Option<String>,
+
+    /// Reply file path, or `-` to read from standard input (required with `--resume`).
+    #[arg(long, value_name = "FILE|-", allow_hyphen_values = true)]
+    pub from: Option<String>,
+
+    /// Assistant label recorded for provenance on `--resume` (`[a-z0-9-]{1,32}`).
+    #[arg(long, value_name = "LABEL")]
+    pub assistant: Option<String>,
 }
 
 /// Arguments for `fieldbook cite-check`.
@@ -577,7 +675,7 @@ pub struct PolicyCheckArgs {
 /// Arguments for `fieldbook ai`.
 #[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
 pub struct AiArgs {
-    /// AI subcommand (`status`).
+    /// AI subcommand (`status` or `test`).
     #[command(subcommand)]
     pub command: AiSubcommand,
 }
@@ -587,6 +685,8 @@ pub struct AiArgs {
 pub enum AiSubcommand {
     /// Show AI settings, configured adapters, policy allow sets and key state.
     Status(AiStatusArgs),
+    /// Test a configured AI route (or each route in `[model] order`) with a fixed synthetic request.
+    Test(AiTestArgs),
 }
 
 /// Arguments for `fieldbook ai status`.
@@ -595,6 +695,14 @@ pub struct AiStatusArgs {
     /// Print the AI status report as a JSON object.
     #[arg(long)]
     pub json: bool,
+}
+
+/// Arguments for `fieldbook ai test`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+pub struct AiTestArgs {
+    /// Route name (`handoff` or a configured endpoint name); omits to test `[model] order`.
+    #[arg(value_name = "NAME")]
+    pub name: Option<String>,
 }
 
 /// Arguments for `fieldbook context`.

@@ -1,0 +1,35 @@
+# Synthetic scripted requests for the Model port handoff@1 adapter contract test.
+
+[[case]]
+name = "public"
+template = "ask@1"
+question = "Synthetic public question."
+question_labels = ["public"]
+expect_pack = "pack-public.txt"
+
+[case.banners]
+
+[[case]]
+name = "owner-supplied"
+template = "ask@1"
+rules = "Synthetic assistant rule."
+context = "Synthetic context block.\n\nLeft out (policy): 0 records"
+context_labels = ["public"]
+question = "Synthetic owner question."
+question_labels = ["owner-supplied"]
+expect_pack = "pack-owner-supplied.txt"
+
+[case.banners]
+
+[[case]]
+name = "np-0007"
+template = "ask@1"
+rules = "Synthetic assistant rule."
+context = "Synthetic controlled context block.\n\nLeft out (policy): 1 records"
+context_labels = ["np-0007"]
+question = "Synthetic owner question."
+question_labels = ["owner-supplied"]
+expect_pack = "pack-np-0007.txt"
+
+[case.banners]
+np-0007 = "SYNTHETIC BANNER NP-0007"

@@ -1,0 +1,10 @@
+# Synthetic compatibility input c2 for model/handoff@1 (np-0007 with banner).
+template = "ask@1"
+rules = "Synthetic assistant rule."
+context = "Synthetic controlled context block.\n\nLeft out (policy): 1 records"
+context_labels = ["np-0007"]
+question = "Synthetic owner question."
+question_labels = ["owner-supplied"]
+
+[banners]
+np-0007 = "SYNTHETIC BANNER NP-0007"

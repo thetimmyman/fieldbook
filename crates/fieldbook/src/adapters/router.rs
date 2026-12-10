@@ -14,8 +14,8 @@ use fieldbook_core::ports::chat::SendPreview;
 /// The route name of the copy-paste Handoff adapter.
 pub const HANDOFF_ROUTE: &str = "handoff";
 
-use crate::adapters::doubles::HandoffAdapter;
 use crate::adapters::gate::denial_is_terminal;
+use crate::adapters::handoff::{ADAPTER_ID as HANDOFF_ADAPTER_ID, Handoff, MAX_REPLY_BYTES};
 use crate::adapters::model::{
     Deps, ErrorKind, ModelAnswer, ModelError, ModelOutcome, ModelPort, Plan, Route, RouteInfo,
 };
@@ -28,6 +28,7 @@ use crate::settings::Settings;
 pub struct Router {
     entries: Vec<crate::adapters::gate::Guarded>,
     order: Vec<String>,
+    handoff_assistant_label: Option<String>,
     deps: Deps,
 }
 
@@ -69,8 +70,15 @@ impl Router {
                 deps.clone(),
             ));
         }
+        let handoff_adapter = factory_for(HANDOFF_ADAPTER_ID, factories).map_or_else(
+            || {
+                Box::new(Handoff::new(settings.model.handoff.assistant_label.clone()))
+                    as Box<dyn crate::adapters::model::ModelAdapter + Send + Sync>
+            },
+            |factory| (factory.build)(&deps),
+        );
         entries.push(crate::adapters::gate::Guarded::new(
-            Box::new(HandoffAdapter),
+            handoff_adapter,
             handoff_route(),
             deps.clone(),
         ));
@@ -82,6 +90,7 @@ impl Router {
         Ok(Self {
             entries,
             order,
+            handoff_assistant_label: settings.model.handoff.assistant_label.clone(),
             deps,
         })
     }
@@ -251,7 +260,8 @@ impl ModelPort for Router {
         let handoff = self
             .handoff()
             .ok_or_else(|| ModelError::new(Code::Fb0916, ErrorKind::Invalid))?;
-        handoff.resume_inner(ticket, pasted, label)
+        let effective_label = label.or(self.handoff_assistant_label.as_deref());
+        handoff.resume_inner(ticket, pasted, effective_label)
     }
 
     fn describe(&self) -> Vec<RouteInfo> {
@@ -285,7 +295,7 @@ pub fn handoff_route() -> Route {
         base_url: String::new(),
         model: ModelId::parse("handoff").unwrap_or_else(|_| unreachable!()),
         timeout_s: 0,
-        max_reply_bytes: DEFAULT_MAX_REPLY_BYTES,
+        max_reply_bytes: MAX_REPLY_BYTES,
         key_env: None,
     }
 }

@@ -2,6 +2,16 @@
 <!-- generated:ports -->
 Generated from `fieldbook::adapters::registry::ADAPTERS` and `fieldbook_core::ports::templates::TEMPLATES` by `cargo xtask docs`. Do not edit by hand.
 
+## model
+
+| ID | Default | State | Build | Crate | Needs | Sees | Settings keys | Fixtures | Suite |
+|---|---|---|---|---|---|---|---|---|---|
+| `handoff@1` | yes | built | silent | `fieldbook` | none | labelled | `model.handoff.allow`, `model.handoff.assistant_label` | `tests/fixtures/ports/model/handoff@1/` | `model_contract` |
+
+### model handoff@1
+
+Contract test `contract_model_handoff_1`; model calls: no.
+
 ## index
 
 | ID | Default | State | Build | Crate | Needs | Sees | Settings keys | Fixtures | Suite |
@@ -119,7 +129,7 @@ Contract test `contract_store_folder_1`; model calls: no.
 |---|---|---|---|---|
 | [model] | order | list of strings | ["handoff"] | - |
 | [model] | retries | integer (1..=10) | 2 | - |
-| [model] | max_calls_per_run | integer (>= 1) | 100 | - |
+| [model] | max_calls_per_run | integer (>= 0) | 100 | - |
 | [model] | max_out_tokens | integer (>= 1) | 1500 | - |
 | [model] | keep_calls | boolean | true | - |
 | [model] | keep_days | integer (>= 0) | 30 | - |

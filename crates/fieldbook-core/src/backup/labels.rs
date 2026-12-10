@@ -37,6 +37,8 @@ pub enum BackupFileKind {
     CallRecord,
     /// Handoff pack.
     HandoffPack,
+    /// Ask resume metadata sidecar (`state/handoff/H-nnnn.ask.toml`).
+    AskSidecar,
     /// Label ledger.
     LabelLedger,
     /// Validated known text-free control file (journal, locks, sync cursors, backup metadata).
@@ -417,6 +419,77 @@ fn try_handoff_ticket_labels(
         if let Some(found) = markings_in(pack_text, rules) {
             labels = labels.union(&found);
         }
+    }
+    match graph {
+        Some(graph) => labels = crate::asked::resolve(&labels, &inputs, graph),
+        None if !inputs.is_empty() => labels = labels.union(&LabelSet::unlabelled()),
+        None => {}
+    }
+    Some(labels)
+}
+
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BackupAskSidecarToml {
+    ask_version: u32,
+    #[serde(default)]
+    asked: Option<String>,
+    question: String,
+    scope: String,
+    #[serde(default)]
+    area: Option<String>,
+    request_labels: Vec<String>,
+    provenance: Vec<BackupInputToml>,
+}
+
+/// The labels a backup copy of an ask sidecar (`state/handoff/H-nnnn.ask.toml`) carries: its
+/// `request_labels`, any marking `rules` find in the sidecar text (including `question`), and the
+/// current effective labels of its `provenance` inputs in `graph` through `effective_item`.
+/// Missing or malformed metadata, unknown keys, an invalid `ask_version`, or an unresolved input
+/// (or non-empty `provenance` with no `graph`) adds or returns `unlabelled`. Never treated as a
+/// text-free control file.
+#[must_use]
+pub fn ask_sidecar_labels(
+    bytes: &[u8],
+    graph: Option<&dyn LabelGraph>,
+    rules: &MarkingRules,
+) -> LabelSet {
+    try_ask_sidecar_labels(bytes, graph, rules).unwrap_or_else(LabelSet::unlabelled)
+}
+
+fn try_ask_sidecar_labels(
+    bytes: &[u8],
+    graph: Option<&dyn LabelGraph>,
+    rules: &MarkingRules,
+) -> Option<LabelSet> {
+    let text = std::str::from_utf8(bytes).ok()?;
+    let sidecar: BackupAskSidecarToml = toml::from_str(text).ok()?;
+    if sidecar.ask_version != 1 || sidecar.question.is_empty() {
+        return None;
+    }
+    if let Some(ref asked) = sidecar.asked {
+        crate::asked::AskedId::parse(asked).ok()?;
+    }
+    crate::assist::Scope::parse(&sidecar.scope).ok()?;
+    if let Some(ref area) = sidecar.area
+        && (area.is_empty()
+            || !area
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-'))
+    {
+        return None;
+    }
+    let mut labels = parse_label_strings(&sidecar.request_labels)?;
+    let mut inputs = Vec::with_capacity(sidecar.provenance.len());
+    for inp in &sidecar.provenance {
+        if inp.id.is_empty() {
+            return None;
+        }
+        let store = StoreId::from_root_name(&inp.store)?;
+        inputs.push(ItemRef::new(store, inp.id.clone()));
+    }
+    if let Some(found) = markings_in(text, rules) {
+        labels = labels.union(&found);
     }
     match graph {
         Some(graph) => labels = crate::asked::resolve(&labels, &inputs, graph),

@@ -37,6 +37,7 @@ pub fn run(args: &AiArgs, ctx: &PolicyCtx, state_dir: &Path, world: &dyn World) 
             &EnvKeys,
             false,
         ),
+        AiSubcommand::Test(test_args) => crate::ai_test::run(test_args, ctx, world),
     }
 }
 

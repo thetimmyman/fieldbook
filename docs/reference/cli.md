@@ -157,6 +157,20 @@ Check citations in an answer file (or `-` for standard input) against the permit
 | `<INPUT>` | `INPUT` | - | Answer file path, or `-` to read from standard input (UTF-8, at most 1 MiB) |
 | `--json` | - | - | Print the report as a JSON object |
 
+### `fieldbook ask`
+
+Ask a question through the model gate (Handoff by default) or resume a Handoff ticket
+
+| Argument / flag | Value | Default | Help |
+|---|---|---|---|
+| `<QUESTION>` | `QUESTION` | - | Question text to answer from the permitted view (mutually exclusive with `--resume`) |
+| `--scope` | `SCOPE` | - | Restrict selection to one area (`area:<code>`) or lead with one page (`page:<id>`) |
+| `--via` | `NAME` | - | Route name (`handoff` or a configured `[model.endpoint.<name>]`) |
+| `--note` | - | - | File a verified answer in the review queue as a `note` proposal (requires an area) |
+| `--resume` | `H-nnnn` | - | Resume a deferred Handoff ticket (`H-nnnn`) with a saved reply file or `-` |
+| `--from` | `FILE|-` | - | Reply file path, or `-` to read from standard input (required with `--resume`) |
+| `--assistant` | `LABEL` | - | Assistant label recorded for provenance on `--resume` (`[a-z0-9-]{1,32}`) |
+
 ### `fieldbook queue`
 
 Inspect and decide proposals waiting in the review queue
@@ -267,6 +281,31 @@ Inspect and decide proposals waiting in the review queue
   "report_version": 1,
   "policy": "floor",
   "adapters": [
+    {
+      "port": "model",
+      "adapter": "handoff@1",
+      "endpoint": "handoff",
+      "state": {
+        "kind": "Handoff"
+      },
+      "allow": [
+        "owner-supplied",
+        "public"
+      ],
+      "key": "NotNeeded",
+      "caps": {
+        "network": false,
+        "structured": false,
+        "embeddings": false,
+        "streaming": false,
+        "max_prompt_chars": 0
+      },
+      "last": {
+        "outcome": "ok",
+        "at": "2026-03-01T12:00:00Z",
+        "attempts": 1
+      }
+    },
     {
       "port": "index",
       "adapter": "bm25f@1",

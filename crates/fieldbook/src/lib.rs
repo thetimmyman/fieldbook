@@ -12,6 +12,9 @@
 pub mod adapters;
 pub mod add;
 pub mod ai_status;
+pub mod ai_test;
+pub mod ask;
+pub mod ask_note;
 pub mod asked;
 pub mod audit;
 pub mod backup;
@@ -472,9 +475,15 @@ pub fn run(args: &[String], world: &dyn World) -> Outcome {
         Commands::Policy(policy_args) => {
             policy::run(&policy_args, &policy_ctx, &state_dir, &run_world)
         }
-        Commands::Ai(ai_args) => ai_status::run(&ai_args, &policy_ctx, &state_dir, &run_world),
+        Commands::Ai(ai_args) => match &ai_args.command {
+            cli::AiSubcommand::Status(_) => {
+                ai_status::run(&ai_args, &policy_ctx, &state_dir, &run_world)
+            }
+            cli::AiSubcommand::Test(test_args) => ai_test::run(test_args, &policy_ctx, &run_world),
+        },
         Commands::Context(context_args) => context::run(&context_args, &policy_ctx, &run_world),
         Commands::CiteCheck(cc_args) => cite_check::run(&cc_args, &policy_ctx, &run_world),
+        Commands::Ask(ask_args) => ask::run(&ask_args, &policy_ctx, &run_world),
         Commands::Queue(queue_args) => queue::run(&queue_args, &run_world, &policy_ctx, &eff),
     });
 

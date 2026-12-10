@@ -24,8 +24,6 @@ const NOT_BUILT: &[&str] = &[
     "queue ingest",
     "queue flag",
     "queue pin",
-    "ask",
-    "ai test",
     "label add",
     "label reapply",
     "label show",

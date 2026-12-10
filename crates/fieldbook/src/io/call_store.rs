@@ -13,10 +13,12 @@
     reason = "the call store reads and removes its own files under the state root"
 )]
 
+use std::fmt;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use fieldbook_core::audit::{Count, EventPayload, Sha256, Via, Word};
-use fieldbook_core::labels::{ItemRef, LabelId, LabelSet, StoreId, UNLABELLED};
+use fieldbook_core::labels::{ItemRef, LabelId, LabelSet, StoreId, StoreRule, UNLABELLED};
 use fieldbook_core::ports::{HandoffId, HandoffTicket, Template};
 use fieldbook_core::schema_json::SchemaToml;
 
@@ -27,10 +29,14 @@ use crate::io::Disk;
 use crate::io::atomic;
 use crate::io::journal::Journal;
 
+/// Dynamic provider for the active `state` store admission rule.
+pub type StateRuleProvider = Arc<dyn Fn() -> StoreRule + Send + Sync>;
+
 /// A call store over the state folder of a [`Disk`].
-#[derive(Debug)]
 pub struct DiskCallStore {
     disk: Disk,
+    world: Option<Arc<dyn World + Send + Sync>>,
+    state_rule: Option<StateRuleProvider>,
     /// Runs once just before the store takes the write lease, as another writer that committed
     /// between an unlocked look and the lease does.
     #[cfg(any(test, feature = "test-hooks"))]
@@ -44,10 +50,22 @@ pub struct DiskCallStore {
     before_purge_unlink: std::sync::Mutex<Option<fn(&Path)>>,
 }
 
+impl fmt::Debug for DiskCallStore {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("DiskCallStore")
+            .field("disk", &self.disk)
+            .field("custom_world", &self.world.is_some())
+            .field("custom_state_rule", &self.state_rule.is_some())
+            .finish()
+    }
+}
+
 impl Clone for DiskCallStore {
     fn clone(&self) -> Self {
         Self {
             disk: self.disk.clone(),
+            world: self.world.clone(),
+            state_rule: self.state_rule.clone(),
             #[cfg(any(test, feature = "test-hooks"))]
             before_write_lease: std::sync::Mutex::new(None),
             #[cfg(any(test, feature = "test-hooks"))]
@@ -59,11 +77,13 @@ impl Clone for DiskCallStore {
 }
 
 impl DiskCallStore {
-    /// Constructs a store over `disk`.
+    /// Constructs a store over `disk` using the floor-A state store rule.
     #[must_use]
     pub const fn new(disk: Disk) -> Self {
         Self {
             disk,
+            world: None,
+            state_rule: None,
             #[cfg(any(test, feature = "test-hooks"))]
             before_write_lease: std::sync::Mutex::new(None),
             #[cfg(any(test, feature = "test-hooks"))]
@@ -71,6 +91,40 @@ impl DiskCallStore {
             #[cfg(any(test, feature = "test-hooks"))]
             before_purge_unlink: std::sync::Mutex::new(None),
         }
+    }
+
+    /// Constructs a store over `disk` whose `state` admission rule follows `state_rule`.
+    #[must_use]
+    pub fn with_state_rule_provider(disk: Disk, state_rule: StateRuleProvider) -> Self {
+        Self {
+            disk,
+            world: None,
+            state_rule: Some(state_rule),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_write_lease: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_append: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_unlink: std::sync::Mutex::new(None),
+        }
+    }
+
+    /// Overrides the [`World`] passed to [`Journal::open`] (preserving a run's clock and principal).
+    #[must_use]
+    pub fn with_world(mut self, world: Arc<dyn World + Send + Sync>) -> Self {
+        self.world = Some(world);
+        self
+    }
+
+    fn journal_world(&self) -> &dyn World {
+        self.world.as_deref().unwrap_or(&self.disk)
+    }
+
+    fn current_state_rule(&self) -> StoreRule {
+        self.state_rule.as_ref().map_or_else(
+            || StoreRule::floor(StoreId::State, false),
+            |provider| provider(),
+        )
     }
 
     /// Run `action` once, just before the next write lease is acquired.
@@ -120,7 +174,7 @@ impl DiskCallStore {
     }
 
     fn write_state_file(&self, lease: &StoreLease, rel: &str, bytes: &[u8]) -> Result<(), String> {
-        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+        let journal = Journal::open(self.journal_world(), self.state_dir(), Via::Cli)
             .map_err(|err| format!("warning: {err}"))?;
         let audited = journal
             .state_scope(lease)
@@ -198,7 +252,7 @@ struct CallsScan {
 
 impl CallStore for DiskCallStore {
     fn put_call(&self, record: &CallRecord) -> Result<(), String> {
-        let rule = fieldbook_core::labels::StoreRule::floor(StoreId::State, false);
+        let rule = self.current_state_rule();
         if fieldbook_core::labels::admit(&record.labels, &rule).is_err() {
             return Err(
                 "warning: the call record was not written (the state store cannot hold the request's labels)"
@@ -223,7 +277,7 @@ impl CallStore for DiskCallStore {
         let text = serde_json::to_string_pretty(&file)
             .map_err(|_| "warning: the call record could not be serialized".to_owned())?;
 
-        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+        let journal = Journal::open(self.journal_world(), self.state_dir(), Via::Cli)
             .map_err(|err| format!("warning: {err}"))?;
         let audited = journal
             .state_scope(&lease)
@@ -243,7 +297,7 @@ impl CallStore for DiskCallStore {
     fn put_pack(&self, pack: &[u8], meta: &TicketMeta) -> Result<HandoffTicket, String> {
         // A pack holds labelled company text, so the state store must be able to hold its labels,
         // as for a call record.
-        let rule = fieldbook_core::labels::StoreRule::floor(StoreId::State, false);
+        let rule = self.current_state_rule();
         if fieldbook_core::labels::admit(&meta.labels, &rule).is_err() {
             return Err(
                 "warning: the Handoff pack was not written (the state store cannot hold the request's labels)"
@@ -283,7 +337,7 @@ impl CallStore for DiskCallStore {
         };
         let text = toml::to_string(&file)
             .map_err(|_| "warning: the ticket could not be serialized".to_owned())?;
-        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+        let journal = Journal::open(self.journal_world(), self.state_dir(), Via::Cli)
             .map_err(|err| format!("warning: {err}"))?;
         let audited = journal
             .state_scope(&lease)
@@ -465,7 +519,8 @@ fn next_handoff_id(state_dir: &Path) -> Option<HandoffId> {
                 continue;
             };
             let stem = name
-                .strip_suffix(".TOML")
+                .strip_suffix(".ASK.TOML")
+                .or_else(|| name.strip_suffix(".TOML"))
                 .or_else(|| name.strip_suffix(".TXT"));
             if let Some(id) = stem.and_then(|stem| HandoffId::parse(stem).ok()) {
                 max = max.max(id.value());

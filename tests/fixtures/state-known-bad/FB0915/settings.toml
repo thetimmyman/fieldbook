@@ -1,0 +1,3 @@
+# Synthetic known-bad FB0915 fixture: zero call budget per run.
+[model]
+max_calls_per_run = 0

@@ -1246,6 +1246,13 @@ fn handoff_file(
         return CopiedFile::new(path, BackupFileKind::HandoffPack, labels);
     }
 
+    if let Some(stem) = sub.strip_suffix(".ask.toml")
+        && fieldbook_core::ports::HandoffId::parse(stem).is_ok()
+    {
+        let labels = fieldbook_core::backup::labels::ask_sidecar_labels(bytes, graph_ref, &rules);
+        return CopiedFile::new(path, BackupFileKind::AskSidecar, labels);
+    }
+
     if let Some(stem) = sub.strip_suffix(".toml")
         && fieldbook_core::ports::HandoffId::parse(stem).is_ok()
     {
