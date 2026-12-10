@@ -1161,9 +1161,21 @@
   // 2. INTERACTIVE PRICE-TO-WIN (PTW) BID MODELER (#intel/modeler + a/est.html)
   // ---------------------------------------------------------------------------
 
+  function numOr(v, fallback) {
+    if (v === null || v === undefined || v === "") return fallback;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
   function safeInternalHref(href) {
     const s = String(href || "").trim();
     return /^\/[A-Za-z0-9._/-]+$/.test(s) && !s.includes("..") ? s : null;
+  }
+
+  function safePublicRefHref(href) {
+    const s = String(href || "").trim();
+    if (!s || s.includes("..") || s.startsWith("//") || /^[A-Za-z][A-Za-z0-9+.-]*:/.test(s)) return null;
+    return /^[A-Za-z0-9._~/#?=&%-]+$/.test(s) ? s : null;
   }
 
   function goNoGoMeta(status) {
@@ -1358,7 +1370,7 @@
         const oh = clamp(modelerState.overheadPct, 0, 2000) / 100;
         const ga = clamp(modelerState.gaPct, 0, 500) / 100;
         const com = clamp(modelerState.comPct, 0, 100) / 100;
-        const fee = clamp(modelerState.targetFeePct, 0, 500) / 100;
+        const fee = Math.min(500, Math.max(-95, numOr(modelerState.targetFeePct, 0))) / 100;
         const walk = clamp(modelerState.walkAwayPct, 0, 500) / 100;
 
         const fringeCost = dl * fringe;
@@ -1617,12 +1629,13 @@
                   unit_basis: "EA",
                   quantity: latestSim.qty,
                   target_unit_price: Number(latestSim.targetPrice.toFixed(4)),
-                  direct_material: Number(modelerState.directMaterial) || 0,
-                  direct_labor: Number(modelerState.directLabor) || 0,
-                  fringe_rate: Number(((Number(modelerState.fringePct) || 0) / 100).toFixed(4)),
-                  overhead_rate: Number(((Number(modelerState.overheadPct) || 0) / 100).toFixed(4)),
-                  ga_rate: Number(((Number(modelerState.gaPct) || 0) / 100).toFixed(4)),
-                  margin_pct: Number(modelerState.targetFeePct) || 0,
+                  direct_material: clamp(modelerState.directMaterial, 0, 1e12),
+                  direct_labor: clamp(modelerState.directLabor, 0, 1e12),
+                  fringe_rate: Number((clamp(modelerState.fringePct, 0, 500) / 100).toFixed(6)),
+                  overhead_rate: Number((clamp(modelerState.overheadPct, 0, 2000) / 100).toFixed(6)),
+                  ga_rate: Number((clamp(modelerState.gaPct, 0, 500) / 100).toFixed(6)),
+                  com_rate: Number((clamp(modelerState.comPct, 0, 100) / 100).toFixed(6)),
+                  margin_pct: Math.min(95, Math.max(-95, numOr(modelerState.targetFeePct, 0))),
                   go_no_go: decSel.value,
                   rationale: ratIn.value.trim(),
                   change_note: "Created from PTW Bid Modeler",
@@ -1999,13 +2012,14 @@
                         caliberGroup: b.caliber_group || "artillery",
                         roundModel: "",
                         assumptions: {
-                          qty: Number(b.quantity) || 10000,
-                          directMaterial: Number(b.direct_material) || 0,
-                          directLabor: Number(b.direct_labor) || 0,
-                          fringePct: Number(((Number(b.fringe_rate) || 0) * 100).toFixed(2)),
-                          overheadPct: Number(((Number(b.overhead_rate) || 0) * 100).toFixed(2)),
-                          gaPct: Number(((Number(b.ga_rate) || 0) * 100).toFixed(2)),
-                          targetFeePct: Number(b.margin_pct) || 12,
+                          qty: numOr(b.quantity, 10000),
+                          directMaterial: numOr(b.direct_material, 0),
+                          directLabor: numOr(b.direct_labor, 0),
+                          fringePct: Number((numOr(b.fringe_rate, 0) * 100).toFixed(2)),
+                          overheadPct: Number((numOr(b.overhead_rate, 0) * 100).toFixed(2)),
+                          gaPct: Number((numOr(b.ga_rate, 0) * 100).toFixed(2)),
+                          comPct: Number((numOr(b.com_rate, 0.015) * 100).toFixed(2)),
+                          targetFeePct: numOr(b.margin_pct, 12),
                         },
                       }),
                   },
@@ -2055,17 +2069,21 @@
           );
 
           // CAS 410 Cost Buildup Summary Table (concise, print-ready)
+          const bidQty = numOr(b.quantity, 0);
+          const comRate = numOr(b.com_rate, 0);
+          const comCostUnit = numOr(breakdown.cost_of_money, 0);
           const costTbl = el("table", { className: "fb-ptw-table" });
           costTbl.append(
             el("thead", null, el("tr", null, el("th", null, "Cost Element"), el("th", { className: "fb-ptw-num" }, "Rate / Input"), el("th", { className: "fb-ptw-num" }, "Unit USD"), el("th", { className: "fb-ptw-num" }, "Total USD"))),
             el(
               "tbody",
               null,
-              el("tr", null, el("td", null, "Direct Material"), el("td", { className: "fb-ptw-num" }, "—"), el("td", { className: "fb-ptw-num" }, fmtExactUsd(b.direct_material)), el("td", { className: "fb-ptw-num" }, fmtUsd((b.direct_material || 0) * (b.quantity || 0)))),
-              el("tr", null, el("td", null, "Direct Labor"), el("td", { className: "fb-ptw-num" }, "—"), el("td", { className: "fb-ptw-num" }, fmtExactUsd(b.direct_labor)), el("td", { className: "fb-ptw-num" }, fmtUsd((b.direct_labor || 0) * (b.quantity || 0)))),
-              el("tr", null, el("td", null, "Fringe (on Direct Labor)"), el("td", { className: "fb-ptw-num" }, fmtPct((b.fringe_rate || 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.fringe_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd((breakdown.fringe_cost || 0) * (b.quantity || 0)))),
-              el("tr", null, el("td", null, "Mfg Overhead (on DL + Fringe)"), el("td", { className: "fb-ptw-num" }, fmtPct((b.overhead_rate || 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.overhead_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd((breakdown.overhead_cost || 0) * (b.quantity || 0)))),
-              el("tr", null, el("td", null, "G&A (CAS 410 TCI Base)"), el("td", { className: "fb-ptw-num" }, fmtPct((b.ga_rate || 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.ga_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd((breakdown.ga_cost || 0) * (b.quantity || 0)))),
+              el("tr", null, el("td", null, "Direct Material"), el("td", { className: "fb-ptw-num" }, "—"), el("td", { className: "fb-ptw-num" }, fmtExactUsd(b.direct_material)), el("td", { className: "fb-ptw-num" }, fmtUsd(numOr(b.direct_material, 0) * bidQty))),
+              el("tr", null, el("td", null, "Direct Labor"), el("td", { className: "fb-ptw-num" }, "—"), el("td", { className: "fb-ptw-num" }, fmtExactUsd(b.direct_labor)), el("td", { className: "fb-ptw-num" }, fmtUsd(numOr(b.direct_labor, 0) * bidQty))),
+              el("tr", null, el("td", null, "Fringe (on Direct Labor)"), el("td", { className: "fb-ptw-num" }, fmtPct(numOr(b.fringe_rate, 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.fringe_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd(numOr(breakdown.fringe_cost, 0) * bidQty))),
+              el("tr", null, el("td", null, "Mfg Overhead (on DL + Fringe)"), el("td", { className: "fb-ptw-num" }, fmtPct(numOr(b.overhead_rate, 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.overhead_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd(numOr(breakdown.overhead_cost, 0) * bidQty))),
+              el("tr", null, el("td", null, "G&A (CAS 410 TCI Base)"), el("td", { className: "fb-ptw-num" }, fmtPct(numOr(b.ga_rate, 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.ga_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd(numOr(breakdown.ga_cost, 0) * bidQty))),
+              el("tr", null, el("td", null, "Cost of Money (on TCI Base)"), el("td", { className: "fb-ptw-num" }, fmtPct(comRate * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(comCostUnit)), el("td", { className: "fb-ptw-num" }, fmtUsd(comCostUnit * bidQty))),
               el("tr", null, el("td", null, el("strong", null, "Economic Cost Floor")), el("td", { className: "fb-ptw-num" }, "CAS 410 TCI"), el("td", { className: "fb-ptw-num" }, el("strong", null, fmtExactUsd(b.cost_floor_unit))), el("td", { className: "fb-ptw-num" }, el("strong", null, fmtUsd(b.cost_floor_total))))
             )
           );
@@ -2212,14 +2230,15 @@
                 return opt;
               })
             );
-            const editQty = el("input", { type: "number", step: "100", className: "fb-ptw-input", value: b.quantity });
-            const editTarget = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: b.target_unit_price });
-            const editDm = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: b.direct_material });
-            const editDl = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: b.direct_labor });
-            const editFringe = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number(((b.fringe_rate || 0) * 100).toFixed(2)) });
-            const editOh = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number(((b.overhead_rate || 0) * 100).toFixed(2)) });
-            const editGa = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number(((b.ga_rate || 0) * 100).toFixed(2)) });
-            const editMargin = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: b.margin_pct });
+            const editQty = el("input", { type: "number", step: "100", className: "fb-ptw-input", value: numOr(b.quantity, 1) });
+            const editTarget = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: numOr(b.target_unit_price, 0) });
+            const editDm = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: numOr(b.direct_material, 0) });
+            const editDl = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: numOr(b.direct_labor, 0) });
+            const editFringe = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number((numOr(b.fringe_rate, 0) * 100).toFixed(2)) });
+            const editOh = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number((numOr(b.overhead_rate, 0) * 100).toFixed(2)) });
+            const editGa = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number((numOr(b.ga_rate, 0) * 100).toFixed(2)) });
+            const editCom = el("input", { type: "number", step: "0.1", min: "0", max: "100", className: "fb-ptw-input", value: Number((numOr(b.com_rate, 0.015) * 100).toFixed(2)) });
+            const editMargin = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: numOr(b.margin_pct, 0) });
             const editRat = el("textarea", { className: "fb-ptw-textarea", placeholder: "Executive rationale..." });
             editRat.value = b.rationale || "";
             const editNote = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "Revision change note (e.g. Updated G&A rate after indirect-rate calibration)" });
@@ -2231,16 +2250,19 @@
                 type: "button",
                 className: "fb-ptw-btn",
                 onClick: () => {
-                  const dm = Number(editDm.value) || 0;
-                  const dl = Number(editDl.value) || 0;
-                  const fr = (Number(editFringe.value) || 0) / 100;
-                  const oh = (Number(editOh.value) || 0) / 100;
-                  const ga = (Number(editGa.value) || 0) / 100;
-                  const mg = (Number(editMargin.value) || 0) / 100;
-                  const fl = (dm + dl + dl * fr + (dl + dl * fr) * oh) * (1 + ga);
+                  const dm = numOr(editDm.value, 0);
+                  const dl = numOr(editDl.value, 0);
+                  const fr = numOr(editFringe.value, 0) / 100;
+                  const oh = numOr(editOh.value, 0) / 100;
+                  const ga = numOr(editGa.value, 0) / 100;
+                  const com = Math.min(100, Math.max(0, numOr(editCom.value, 0))) / 100;
+                  const mg = numOr(editMargin.value, 0) / 100;
+                  const tci = dm + dl + dl * fr + (dl + dl * fr) * oh;
+                  const fl = tci * (1 + ga + com);
                   if (fl > 0) {
-                    editTarget.value = (fl * (1 + mg)).toFixed(2);
-                    saveMsg.textContent = `Recalculated Target Unit Price to ${fmtExactUsd(fl * (1 + mg))}`;
+                    const nextPrice = fl * (1 + mg);
+                    editTarget.value = String(Number(nextPrice.toFixed(4)));
+                    saveMsg.textContent = `Recalculated Target Unit Price to ${fmtExactUsd(nextPrice)} (floor ${fmtExactUsd(fl)})`;
                   }
                 },
               },
@@ -2261,14 +2283,15 @@
                       body: {
                         title: editTitle.value.trim() || b.title,
                         go_no_go: editDec.value,
-                        quantity: Number(editQty.value),
-                        target_unit_price: Number(editTarget.value),
-                        direct_material: Number(editDm.value),
-                        direct_labor: Number(editDl.value),
-                        fringe_rate: Number(((Number(editFringe.value) || 0) / 100).toFixed(4)),
-                        overhead_rate: Number(((Number(editOh.value) || 0) / 100).toFixed(4)),
-                        ga_rate: Number(((Number(editGa.value) || 0) / 100).toFixed(4)),
-                        margin_pct: Number(editMargin.value),
+                        quantity: numOr(editQty.value, numOr(b.quantity, 1)),
+                        target_unit_price: numOr(editTarget.value, numOr(b.target_unit_price, 0)),
+                        direct_material: numOr(editDm.value, 0),
+                        direct_labor: numOr(editDl.value, 0),
+                        fringe_rate: Number((numOr(editFringe.value, 0) / 100).toFixed(6)),
+                        overhead_rate: Number((numOr(editOh.value, 0) / 100).toFixed(6)),
+                        ga_rate: Number((numOr(editGa.value, 0) / 100).toFixed(6)),
+                        com_rate: Number((Math.min(100, Math.max(0, numOr(editCom.value, 0))) / 100).toFixed(6)),
+                        margin_pct: numOr(editMargin.value, 0),
                         rationale: editRat.value.trim(),
                         change_note: editNote.value.trim() || "Updated in Bid Workspaces",
                       },
@@ -2303,6 +2326,7 @@
                     el("div", { className: "fb-field" }, el("label", null, "Fringe (%)"), editFringe),
                     el("div", { className: "fb-field" }, el("label", null, "Overhead (%)"), editOh),
                     el("div", { className: "fb-field" }, el("label", null, "G&A (%)"), editGa),
+                    el("div", { className: "fb-field" }, el("label", null, "Cost of Money (%)"), editCom),
                     el("div", { className: "fb-field" }, el("label", null, "Target Margin (%)"), editMargin)
                   ),
                   el("div", { className: "fb-field" }, el("label", null, "Decision Rationale"), editRat),
@@ -2317,15 +2341,15 @@
             );
           }
 
-          // Revision History Timeline
+          // Revision History Timeline (full history on screen; bounded to latest 3 in 1-page print brief)
           if (revisions.length) {
             const timeline = el("div", { className: "fb-rev-timeline" });
-            for (const rev of revisions) {
+            revisions.forEach((rev, idx) => {
               const rg = goNoGoMeta(rev.go_no_go);
               timeline.append(
                 el(
                   "div",
-                  { className: "fb-rev-item" },
+                  { className: idx >= 3 ? "fb-rev-item fb-no-print" : "fb-rev-item" },
                   el(
                     "div",
                     { className: "fb-u-between-center" },
@@ -2333,6 +2357,15 @@
                     el("span", { className: "fb-ptw-sub" }, `${rev.updated_by || "—"} · ${String(rev.updated_at || "").slice(0, 16).replace("T", " ")}`)
                   ),
                   rev.change_note ? el("div", { className: "fb-u-mt6" }, rev.change_note) : null
+                )
+              );
+            });
+            if (revisions.length > 3) {
+              timeline.append(
+                el(
+                  "div",
+                  { className: "fb-ptw-sub fb-print-only" },
+                  `Showing latest 3 of ${revisions.length} revisions (full history retained in workspace audit log)`
                 )
               );
             }
@@ -4126,6 +4159,7 @@
                 body: {
                   label,
                   recipient_name: q.recipient_names[0] || null,
+                  recipient_names: q.recipient_names,
                   psc_codes: q.psc_codes,
                   naics_codes: q.naics_codes,
                   enabled: true,
@@ -4223,9 +4257,14 @@
           watchlistSlot.append(el("p", { className: "fb-ptw-sub fb-u-mb0" }, "No watchlist presets saved yet. Fill any public Recipient, PSC, or NAICS filter above and save it for 1-click refresh."));
         } else {
           for (const w of wlItems) {
+            const recipients = Array.isArray(w.recipient_names) && w.recipient_names.length
+              ? w.recipient_names
+              : (w.recipient_name ? [w.recipient_name] : []);
             const pscStr = Array.isArray(w.psc_codes) && w.psc_codes.length ? `PSC: ${w.psc_codes.join(", ")}` : "";
             const naicsStr = Array.isArray(w.naics_codes) && w.naics_codes.length ? `NAICS: ${w.naics_codes.join(", ")}` : "";
-            const recipStr = w.recipient_name ? `Recipient: ${w.recipient_name}` : "";
+            const recipStr = recipients.length
+              ? `${recipients.length > 1 ? "Recipients" : "Recipient"}: ${recipients.join(", ")}`
+              : "";
             const lastStr = w.last_run_at ? `Last run: ${String(w.last_run_at).slice(0, 16).replace("T", " ")}` : "Never run";
 
             watchlistSlot.append(
@@ -4250,7 +4289,7 @@
                       title: canWrite() ? "Load filters and run dry-run preview" : "Requires lead or owner role",
                       onClick: () => {
                         if (!canWrite()) return;
-                        usaRecipIn.value = w.recipient_name || "";
+                        usaRecipIn.value = recipients.join(", ");
                         usaPscIn.value = (w.psc_codes || []).join(", ");
                         usaNaicsIn.value = (w.naics_codes || []).join(", ");
                         invalidateUsaDryRun();
@@ -4710,7 +4749,7 @@
 
   // Ask Panel Fusion: Local-LLM Grounded Private Brief + Collapsible Evidence Pack
   // (zero private data leaves to any external LLM; pure DOM builders under strict CSP).
-  function renderEvidencePack(container, data) {
+  function renderEvidencePack(container, data, publicSnippets = []) {
     if (data.prices && data.prices.length) {
       container.append(el("div", { className: "fb-ptw-sub fb-u-label-strong" }, `Matched Unit-Price Observations (${data.prices.length})`));
       for (const p of data.prices.slice(0, 6)) {
@@ -4768,6 +4807,28 @@
         );
       }
     }
+    const pubList = Array.isArray(publicSnippets) && publicSnippets.length
+      ? publicSnippets
+      : (Array.isArray(data && data.public_snippets) ? data.public_snippets : []);
+    if (pubList.length) {
+      container.append(el("div", { className: "fb-ptw-sub fb-u-label-strong" }, `Public Fieldbook Excerpts (${pubList.length})`));
+      for (const ps of pubList.slice(0, 8)) {
+        if (!ps || !ps.id) continue;
+        const key = `PUB:${ps.id}`;
+        const refHref = safePublicRefHref(ps.href);
+        const titleNode = refHref
+          ? el("a", { href: refHref }, el("strong", null, ps.title || ps.id))
+          : el("strong", null, ps.title || ps.id);
+        container.append(
+          el(
+            "div",
+            { className: "fb-ptw-card fb-u-pack-card", "data-evidence-key": key },
+            el("div", { className: "fb-u-between-center" }, titleNode, el("span", { className: "fb-ptw-pill fb-ptw-mono" }, ps.id)),
+            ps.excerpt && ps.excerpt !== ps.title ? el("div", { className: "fb-u-pack-text" }, ps.excerpt) : null
+          )
+        );
+      }
+    }
   }
 
   function extractVisiblePublicSnippets(turnEl) {
@@ -4783,8 +4844,9 @@
       const bq = li.querySelector("blockquote");
       const title = ((a && a.textContent) || li.textContent || "").trim().slice(0, 200);
       const excerpt = ((bq && bq.textContent) || li.textContent || "").trim().slice(0, 800);
+      const href = a ? safePublicRefHref(a.getAttribute("href")) : null;
       if (title || excerpt) {
-        out.push({ id: `pub-ref-${idx}`, title: title || `Reference ${idx}`, excerpt: excerpt || title });
+        out.push({ id: `pub-ref-${idx}`, title: title || `Reference ${idx}`, excerpt: excerpt || title, href });
       }
     }
     if (!out.length) {
@@ -4795,7 +4857,7 @@
         .join(" ")
         .slice(0, 1200);
       if (text) {
-        out.push({ id: "pub-answer-1", title: "Fieldbook Public Knowledgebase Answer", excerpt: text });
+        out.push({ id: "pub-answer-1", title: "Fieldbook Public Knowledgebase Answer", excerpt: text, href: null });
       }
     }
     return out;
@@ -5014,14 +5076,16 @@
       if (entry.state !== "done" || !entry.payload) return;
       const res = entry.payload;
       const evidence = res.evidence_pack || res;
-      const hasEvidence = Boolean(
+      const pubSnippets = Array.isArray(entry.publicSnippets) ? entry.publicSnippets : [];
+      const hasPrivateEvidence = Boolean(
         (evidence.claims && evidence.claims.length) ||
           (evidence.prices && evidence.prices.length) ||
           (evidence.opportunities && evidence.opportunities.length) ||
           (evidence.margins && evidence.margins.length)
       );
+      const hasEvidence = hasPrivateEvidence || pubSnippets.length > 0;
       const hasSynth = Boolean(res.answer && !res.fallback);
-      if (!hasEvidence && !hasSynth) return;
+      if (!hasPrivateEvidence && !hasSynth) return;
 
       const pack = el("div", { className: "fb-ask-ptw-pack", "data-ptw-state": "done" });
 
@@ -5031,10 +5095,11 @@
       if (evidence.prices && evidence.prices.length) countParts.push(`${evidence.prices.length} prices`);
       if (evidence.opportunities && evidence.opportunities.length) countParts.push(`${evidence.opportunities.length} opportunities`);
       if (evidence.margins && evidence.margins.length) countParts.push(`${evidence.margins.length} margins`);
+      if (pubSnippets.length) countParts.push(`${pubSnippets.length} public excerpts`);
 
       const evidenceBody = el("div", { className: "fb-u-mt6" });
       if (hasEvidence) {
-        renderEvidencePack(evidenceBody, evidence);
+        renderEvidencePack(evidenceBody, evidence, pubSnippets);
       } else {
         evidenceBody.append(el("p", { className: "fb-ptw-sub fb-u-mb0" }, "No direct private DB records matched."));
       }
@@ -5125,7 +5190,11 @@
         method: "POST",
         body: {
           question: q,
-          public_snippets: entry.publicSnippets,
+          public_snippets: entry.publicSnippets.map((ps) => ({
+            id: ps.id,
+            title: ps.title,
+            excerpt: ps.excerpt,
+          })),
           max_claims: 12,
         },
       })

@@ -956,7 +956,8 @@
   background: var(--color-surface, #ffffff);
 }
 
-.fb-brief-print-only {
+.fb-brief-print-only,
+.fb-print-only {
   display: none;
 }
 
@@ -1271,7 +1272,8 @@
     background: #ffffff !important;
   }
 
-  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-brief-print-only {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-brief-print-only,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-print-only {
     display: block !important;
   }
 
