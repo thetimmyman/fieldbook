@@ -419,11 +419,15 @@
                   type: "button",
                   className: "fb-ptw-btn",
                   onClick: async () => {
-                    await api("/api/ptw/claims/verify", {
-                      method: "POST",
-                      body: { claim_ids: [cl.claim_id], status: "verified", rationale: "Verified in PTW drawer" },
-                    });
-                    loadCompetitorDossier(firmId);
+                    try {
+                      await api("/api/ptw/claims/verify", {
+                        method: "POST",
+                        body: { claim_ids: [cl.claim_id], status: "verified", rationale: "Verified in PTW drawer" },
+                      });
+                      loadCompetitorDossier(firmId);
+                    } catch (err) {
+                      setError(err);
+                    }
                   },
                 },
                 "Verify"
@@ -434,11 +438,15 @@
                   type: "button",
                   className: "fb-ptw-btn",
                   onClick: async () => {
-                    await api("/api/ptw/claims/verify", {
-                      method: "POST",
-                      body: { claim_ids: [cl.claim_id], status: "stale", rationale: "Flagged stale for refresh" },
-                    });
-                    loadCompetitorDossier(firmId);
+                    try {
+                      await api("/api/ptw/claims/verify", {
+                        method: "POST",
+                        body: { claim_ids: [cl.claim_id], status: "stale", rationale: "Flagged stale for refresh" },
+                      });
+                      loadCompetitorDossier(firmId);
+                    } catch (err) {
+                      setError(err);
+                    }
                   },
                 },
                 "Flag stale"
@@ -483,11 +491,15 @@
                   className: "fb-ptw-btn fb-ptw-btn-primary",
                   onClick: async () => {
                     if (!noteInput.value.trim()) return;
-                    await api("/api/ptw/notes", {
-                      method: "POST",
-                      body: { entity_kind: "competitor", entity_id: firmId, body: noteInput.value.trim() },
-                    });
-                    loadCompetitorDossier(firmId);
+                    try {
+                      await api("/api/ptw/notes", {
+                        method: "POST",
+                        body: { entity_kind: "competitor", entity_id: firmId, body: noteInput.value.trim() },
+                      });
+                      loadCompetitorDossier(firmId);
+                    } catch (err) {
+                      setError(err);
+                    }
                   },
                 },
                 "Save note"
@@ -660,11 +672,16 @@
                     type: "button",
                     className: "fb-ptw-btn fb-ptw-btn-primary",
                     onClick: async () => {
-                      await api(`/api/ptw/calibration/${encodeURIComponent(q.question_id)}`, {
-                        method: "PUT",
-                        body: { status: ta.value.trim() ? "answered" : "open", answer: ta.value, notes: "" },
-                      });
-                      statusMsg.textContent = "Saved to private DB";
+                      statusMsg.textContent = "Saving...";
+                      try {
+                        await api(`/api/ptw/calibration/${encodeURIComponent(q.question_id)}`, {
+                          method: "PUT",
+                          body: { status: ta.value.trim() ? "answered" : "open", answer: ta.value, notes: "" },
+                        });
+                        statusMsg.textContent = "Saved to private DB";
+                      } catch (err) {
+                        statusMsg.textContent = `Save failed: ${err && err.message ? err.message : err}`;
+                      }
                     },
                   },
                   "Save privately"
