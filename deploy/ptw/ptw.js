@@ -151,6 +151,28 @@
   let activeDrawerTab = "command";
   let mainWorkspaceHost = null;
   let staticMainChildren = [];
+  const sidebarCountEls = {};
+
+  function updateSidebarCount(countKey, value) {
+    const em = sidebarCountEls[countKey];
+    if (!em || !em.isConnected) return;
+    if (value === null || value === undefined || value === "") {
+      em.textContent = "";
+    } else if (typeof value === "number") {
+      em.textContent = fmtInt(value);
+    } else {
+      em.textContent = String(value);
+    }
+  }
+
+  function refreshBidsSidebarCount() {
+    return api("/api/ptw/bids")
+      .then((bRes) => {
+        const n = bRes && (bRes.count ?? (Array.isArray(bRes.items) ? bRes.items.length : null));
+        if (n != null) updateSidebarCount("bids", Number(n));
+      })
+      .catch(() => {});
+  }
 
   // ---------------------------------------------------------------------------
   // Safe DOM & SVG Builders (pure DOM nodes, zero HTML string injection)
@@ -266,7 +288,15 @@
       data = { raw: text };
     }
     if (!resp.ok) {
-      const msg = (data && (data.detail || data.error)) || `HTTP ${resp.status}`;
+      let detail = data && (data.detail ?? data.error);
+      if (Array.isArray(detail)) {
+        detail = detail
+          .map((d) => (typeof d === "string" ? d : (d && (d.msg || d.message)) || JSON.stringify(d)))
+          .join("; ");
+      } else if (detail && typeof detail === "object") {
+        detail = detail.msg || detail.message || JSON.stringify(detail);
+      }
+      const msg = detail ? String(detail) : `HTTP ${resp.status}`;
       throw new Error(msg);
     }
     return data;
@@ -1181,9 +1211,11 @@
   }
 
   async function renderModelerWorkspace(container, opts = {}) {
+    const mySeq = (container._fbModelerSeq = (container._fbModelerSeq || 0) + 1);
     renderLoading(container, `Loading PTW Bid Modeler (${modelerState.caliberGroup})...`);
     try {
       await getCommandData().catch(() => {});
+      if (mySeq !== container._fbModelerSeq) return;
       const qs = new URLSearchParams();
       if (modelerState.caliberGroup) qs.set("caliber_group", modelerState.caliberGroup);
       if (modelerState.roundModel) qs.set("round_model", modelerState.roundModel);
@@ -1191,6 +1223,7 @@
         api(`/api/ptw/analytics/price-curve?${qs.toString()}`),
         api("/api/ptw/bids/calibration-defaults").catch(() => null),
       ]);
+      if (mySeq !== container._fbModelerSeq) return;
       clear(container);
 
       if (opts.fullPage) {
@@ -1446,27 +1479,38 @@
 
       // Calibration Bridge Strip
       const calAnswered = calDefaults ? Number(calDefaults.answered_count || 0) : 0;
-      const calTotalQ = calDefaults ? Number(calDefaults.total_questions || 10) : 10;
+      const calTotalQ = calDefaults && calDefaults.total_questions != null ? Number(calDefaults.total_questions) : 0;
       const calRates = extractCalibratedModelerRates(calDefaults);
       const calKeys = Object.keys(calRates);
       const calStatusMsg = el("span", { className: "fb-ptw-sub" }, "");
       const basisNotes = (calDefaults && calDefaults.defaults && Array.isArray(calDefaults.defaults.basis_notes))
         ? calDefaults.defaults.basis_notes.join(" · ")
         : "";
+      const calBadgeText = !calDefaults
+        ? "Calibration: unavailable"
+        : calTotalQ === 0
+          ? "Calibration: Ready"
+          : `Calibration: ${calAnswered}/${calTotalQ} answered`;
+      const calBadgeTone = !calDefaults
+        ? "warn"
+        : calTotalQ === 0 || (calAnswered > 0 && calAnswered >= calTotalQ)
+          ? "ok"
+          : "warn";
+      const calLinkLabel = calTotalQ === 0
+        ? "Open Calibration Inputs"
+        : calAnswered < calTotalQ
+          ? "Complete Calibration Inputs"
+          : null;
 
       const calBridgeEl = el(
         "div",
-        { className: "fb-cal-bridge", title: basisNotes || "Internal calibration bridge from M-001–M-010" },
+        { className: "fb-cal-bridge", title: basisNotes || "Internal calibration bridge from private calibration inputs" },
         el(
           "div",
           { className: "fb-u-gap-sm" },
-          el(
-            "span",
-            { className: `fb-ptw-badge ${calAnswered > 0 && calAnswered === calTotalQ ? "ok" : "warn"}` },
-            calDefaults ? `Calibration: ${calAnswered}/${calTotalQ} answered` : "Calibration: unavailable"
-          ),
+          el("span", { className: `fb-ptw-badge ${calBadgeTone}` }, calBadgeText),
           el("span", { className: "fb-prov-pill observed" }, "Observed: Market"),
-          el("span", { className: "fb-prov-pill calibrated" }, "Calibrated: M-001–M-010"),
+          el("span", { className: "fb-prov-pill calibrated" }, "Calibrated: Internal Inputs"),
           el("span", { className: "fb-prov-pill estimate" }, "Estimate: Model Input"),
           calStatusMsg
         ),
@@ -1494,7 +1538,7 @@
                 `Load Calibrated Rates (${calKeys.length})`
               )
             : null,
-          calAnswered < calTotalQ
+          calLinkLabel
             ? el(
                 "button",
                 {
@@ -1502,7 +1546,7 @@
                   className: "fb-ptw-btn",
                   onClick: () => navigateWorkspace("calibration"),
                 },
-                "Complete M-001–M-010 to calibrate"
+                calLinkLabel
               )
             : null
         )
@@ -1584,6 +1628,8 @@
                   change_note: "Created from PTW Bid Modeler",
                 };
                 const created = await api("/api/ptw/bids", { method: "POST", body: payload });
+                cachedCommand = null;
+                refreshBidsSidebarCount();
                 const newId = (created && created.bid && created.bid.bid_id) || (created && created.bid_id) || null;
                 clear(feedback);
                 feedback.append(
@@ -1624,6 +1670,7 @@
         saveHost.append(box);
 
         const opportunities = await loadOpportunitiesList();
+        if (mySeq !== container._fbModelerSeq || !oppSel.isConnected) return;
         clear(oppSel);
         oppSel.append(el("option", { value: "" }, "— None (standalone scenario) —"));
         for (const o of opportunities) {
@@ -1708,6 +1755,7 @@
         );
       }
     } catch (err) {
+      if (mySeq !== container._fbModelerSeq) return;
       renderError(container, err);
     }
   }
@@ -1725,6 +1773,8 @@
       let queryFilter = "";
       let includeArchived = false;
       let bidsList = [];
+      let detailSeq = 0;
+      let listSeq = 0;
 
       clear(container);
       const heroCountBadge = el("span", { className: "fb-ptw-badge" }, "Private RLS");
@@ -1821,6 +1871,7 @@
       };
 
       const renderDetail = async (bidId) => {
+        const mySeq = ++detailSeq;
         if (!bidId) {
           clear(detailSlot);
           detailSlot.append(
@@ -1838,6 +1889,7 @@
         renderLoading(detailSlot, `Loading scenario ${bidId}...`);
         try {
           const detail = await api(`/api/ptw/bids/${encodeURIComponent(bidId)}`);
+          if (mySeq !== detailSeq || bidId !== selectedBidId) return;
           const b = detail.bid || detail;
           const revisions = Array.isArray(detail.revisions) ? detail.revisions : [];
           const linkedOpp = detail.linked_opportunity || b.opportunity || null;
@@ -1886,8 +1938,10 @@
                     archBtn.textContent = "Archiving...";
                     try {
                       await api(`/api/ptw/bids/${encodeURIComponent(b.bid_id)}`, { method: "DELETE" });
+                      cachedCommand = null;
                       selectedBidId = null;
                       await reloadList();
+                      if (includeArchived) refreshBidsSidebarCount();
                     } catch (err) {
                       archBtn.disabled = false;
                       archiveArmed = false;
@@ -1924,7 +1978,17 @@
               el(
                 "div",
                 { className: "fb-u-gap-sm fb-no-print" },
-                el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => window.print() }, "Print 1-Page Bid Review Brief"),
+                opts.fullPage
+                  ? el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => window.print() }, "Print 1-Page Bid Review Brief")
+                  : el(
+                      "button",
+                      {
+                        type: "button",
+                        className: "fb-ptw-btn fb-ptw-btn-primary",
+                        onClick: () => navigateWorkspace("bids", { bidId: b.bid_id }),
+                      },
+                      "Open Full Brief to Print"
+                    ),
                 el(
                   "button",
                   {
@@ -2100,8 +2164,44 @@
             )
           );
 
-          // Edit & Save New Revision Form (hidden in print)
-          if (canEdit) {
+          // Edit & Save New Revision Form (or Restore panel for archived scenarios; hidden in print)
+          if (canEdit && b.archived) {
+            const restoreMsg = el("span", { className: "fb-ptw-sub" }, "");
+            const restoreBtn = el(
+              "button",
+              {
+                type: "button",
+                className: "fb-ptw-btn fb-ptw-btn-primary",
+                onClick: async () => {
+                  restoreBtn.disabled = true;
+                  restoreBtn.textContent = "Restoring...";
+                  restoreMsg.textContent = "";
+                  try {
+                    await api(`/api/ptw/bids/${encodeURIComponent(b.bid_id)}`, {
+                      method: "PUT",
+                      body: { archived: false, change_note: "Restored scenario" },
+                    });
+                    cachedCommand = null;
+                    await reloadList(b.bid_id);
+                    if (includeArchived) refreshBidsSidebarCount();
+                  } catch (err) {
+                    restoreBtn.disabled = false;
+                    restoreBtn.textContent = "Restore Scenario";
+                    restoreMsg.textContent = `Restore failed: ${(err && err.message) || err}`;
+                  }
+                },
+              },
+              "Restore Scenario"
+            );
+            brief.append(
+              el(
+                "div",
+                { className: "fb-ptw-card fb-no-print" },
+                el("div", { className: "fb-ptw-note fb-u-mb8" }, "This scenario is archived. Restore it to edit assumptions or save new revisions."),
+                el("div", { className: "fb-ptw-bar fb-u-mb0" }, restoreBtn, restoreMsg)
+              )
+            );
+          } else if (canEdit) {
             const editTitle = el("input", { type: "text", className: "fb-ptw-input fb-u-full", value: b.title || "" });
             const editDec = el(
               "select",
@@ -2122,7 +2222,7 @@
             const editMargin = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: b.margin_pct });
             const editRat = el("textarea", { className: "fb-ptw-textarea", placeholder: "Executive rationale..." });
             editRat.value = b.rationale || "";
-            const editNote = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "Revision change note (e.g. Updated G&A rate after M-003 calibration)" });
+            const editNote = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "Revision change note (e.g. Updated G&A rate after indirect-rate calibration)" });
             const saveMsg = el("span", { className: "fb-ptw-sub" }, "");
 
             const recalcBtn = el(
@@ -2241,6 +2341,7 @@
 
           detailSlot.append(brief);
         } catch (err) {
+          if (mySeq !== detailSeq || bidId !== selectedBidId) return;
           renderError(detailSlot, err);
         }
       };
@@ -2322,11 +2423,17 @@
       };
 
       const reloadList = async (focusBidId = undefined) => {
+        const myListSeq = ++listSeq;
         const qs = includeArchived ? "?include_archived=true" : "";
         const res = await api(`/api/ptw/bids${qs}`);
+        if (myListSeq !== listSeq) return;
         bidsList = Array.isArray(res && res.items) ? res.items : [];
         if (res && res.role) currentRole = res.role;
         heroCountBadge.textContent = `${bidsList.length} Scenario${bidsList.length === 1 ? "" : "s"} · ${currentRole}`;
+        if (!includeArchived) {
+          const activeCount = res && res.count != null ? Number(res.count) : bidsList.length;
+          updateSidebarCount("bids", activeCount);
+        }
 
         const fams = [...new Set(bidsList.map((b) => String(b.caliber_group || "").toLowerCase()).filter(Boolean))].sort();
         clear(familySel);
@@ -3682,7 +3789,7 @@
         placeholder: "Paste CSV or JSON rows here, or choose a local text file above...",
       });
       const byteMeter = el("span", { className: "fb-byte-meter" }, "0 B / 512 KiB");
-      const sampleHint = el("div", { className: "fb-ptw-sub fb-u-mb8" }, `Expected CSV columns: ${MANUAL_SAMPLE_HEADERS.price_ledger}`);
+      const sampleHint = el("div", { className: "fb-ptw-sub fb-u-mb8 fb-ingest-hint" }, `Expected CSV columns: ${MANUAL_SAMPLE_HEADERS.price_ledger}`);
       const manualPreviewSlot = el("div");
       const manualMsg = el("span", { className: "fb-ptw-sub" }, "");
 
@@ -3696,6 +3803,18 @@
         "Commit to Private DB"
       );
 
+      const buildManualRequestBody = (dryRun = true) => ({
+        target: targetSel.value,
+        format: formatSel.value,
+        data: manualDataTa.value || "",
+        source_title: sourceTitleIn.value.trim(),
+        source_url: sourceUrlIn.value.trim() || null,
+        dry_run: Boolean(dryRun),
+      });
+
+      const measureManualBodyBytes = (reqBody) =>
+        new TextEncoder().encode(JSON.stringify(reqBody)).length;
+
       const currentManualFingerprint = () =>
         JSON.stringify([
           targetSel.value,
@@ -3708,7 +3827,8 @@
       const invalidateManualDryRun = () => {
         manualDryFingerprint = null;
         manualCommitBtn.disabled = true;
-        const bytes = new TextEncoder().encode(manualDataTa.value || "").length;
+        const reqBody = buildManualRequestBody(true);
+        const bytes = measureManualBodyBytes(reqBody);
         const kb = (bytes / 1024).toFixed(1);
         byteMeter.textContent = `${kb} KiB / 512 KiB`;
         byteMeter.className = `fb-byte-meter${bytes > MANUAL_INGEST_MAX_BYTES ? " over" : ""}`;
@@ -3744,6 +3864,10 @@
             }
             manualMsg.textContent = `Loaded ${file.name} locally via FileReader (ready for Dry Run).`;
             invalidateManualDryRun();
+            const envelopeBytes = measureManualBodyBytes(buildManualRequestBody(true));
+            if (envelopeBytes > MANUAL_INGEST_MAX_BYTES) {
+              manualMsg.textContent = `Serialized JSON payload (${(envelopeBytes / 1024).toFixed(1)} KiB) exceeds 512 KiB Worker cap. Split into smaller batches.`;
+            }
           };
           reader.onerror = () => {
             manualMsg.textContent = "Failed to read local file.";
@@ -3772,12 +3896,14 @@
           manualMsg.textContent = "Paste CSV/JSON data or choose a file first.";
           return;
         }
-        const payloadBytes = new TextEncoder().encode(rawData).length;
+        const reqBody = buildManualRequestBody(dryRun);
+        const payloadBytes = measureManualBodyBytes(reqBody);
         if (payloadBytes > MANUAL_INGEST_MAX_BYTES) {
-          manualMsg.textContent = "Payload exceeds 512 KiB limit; split into smaller chunks.";
+          manualMsg.textContent = `Serialized request (${(payloadBytes / 1024).toFixed(1)} KiB) exceeds 512 KiB limit; split into smaller chunks.`;
           return;
         }
-        if (!dryRun && manualDryFingerprint !== currentManualFingerprint()) {
+        const requestFp = currentManualFingerprint();
+        if (!dryRun && manualDryFingerprint !== requestFp) {
           manualMsg.textContent = "Inputs changed since dry run. Run Preview Dry Run again before committing.";
           manualCommitBtn.disabled = true;
           return;
@@ -3789,28 +3915,29 @@
         try {
           const res = await api("/api/ptw/ingest/manual", {
             method: "POST",
-            body: {
-              target: targetSel.value,
-              format: formatSel.value,
-              data: rawData,
-              source_title: title,
-              source_url: rawUrl || null,
-              dry_run: dryRun,
-            },
+            body: reqBody,
           });
-          renderIngestPreviewBox(manualPreviewSlot, res);
           const errs = Array.isArray(res && res.errors) ? res.errors : [];
           if (dryRun) {
-            if (errs.length === 0 && Number(res.rows_valid || 0) > 0) {
-              manualDryFingerprint = currentManualFingerprint();
-              manualCommitBtn.disabled = false;
-              manualMsg.textContent = `Clean dry run: ${res.rows_valid} valid row(s). Commit unlocked.`;
-            } else {
+            if (currentManualFingerprint() !== requestFp) {
+              clear(manualPreviewSlot);
               manualDryFingerprint = null;
               manualCommitBtn.disabled = true;
-              manualMsg.textContent = errs.length ? `Fix ${errs.length} validation error(s) before committing.` : "No valid rows parsed.";
+              manualMsg.textContent = "Inputs changed during dry run. Run Preview Dry Run again before committing.";
+            } else {
+              renderIngestPreviewBox(manualPreviewSlot, res);
+              if (errs.length === 0 && Number(res.rows_valid || 0) > 0) {
+                manualDryFingerprint = requestFp;
+                manualCommitBtn.disabled = !canWrite();
+                manualMsg.textContent = `Clean dry run: ${res.rows_valid} valid row(s). Commit unlocked.`;
+              } else {
+                manualDryFingerprint = null;
+                manualCommitBtn.disabled = true;
+                manualMsg.textContent = errs.length ? `Fix ${errs.length} validation error(s) before committing.` : "No valid rows parsed.";
+              }
             }
           } else {
+            renderIngestPreviewBox(manualPreviewSlot, res);
             manualDryFingerprint = null;
             manualCommitBtn.disabled = true;
             cachedCommand = null;
@@ -3828,7 +3955,7 @@
 
       const manualDryBtn = el(
         "button",
-        { type: "button", className: "fb-ptw-btn", onClick: () => runManualIngest(true) },
+        { type: "button", className: "fb-ptw-btn", disabled: !canWrite(), onClick: () => runManualIngest(true) },
         "Preview Dry Run"
       );
       manualCommitBtn.addEventListener("click", () => runManualIngest(false));
@@ -3913,8 +4040,8 @@
           usaMsg.textContent = `Invalid PSC code "${badPsc}": must be exactly 4 alphanumeric characters.`;
           return;
         }
-        const fp = JSON.stringify(q);
-        if (!dryRun && usaDryFingerprint !== fp) {
+        const requestFp = JSON.stringify(q);
+        if (!dryRun && usaDryFingerprint !== requestFp) {
           usaMsg.textContent = "Filters changed since dry run. Run Preview USASpending (Dry Run) first.";
           usaCommitBtn.disabled = true;
           return;
@@ -3928,19 +4055,27 @@
             method: "POST",
             body: { ...q, dry_run: dryRun },
           });
-          renderIngestPreviewBox(usaPreviewSlot, res, { emptyNote: "No public awards matched these filters in the selected window." });
           if (dryRun) {
-            const errs = Array.isArray(res && res.errors) ? res.errors : [];
-            if (errs.length === 0 && Number(res.rows_valid || 0) > 0) {
-              usaDryFingerprint = fp;
-              usaCommitBtn.disabled = false;
-              usaMsg.textContent = `Preview complete: ${res.new_count ?? res.rows_inserted ?? 0} new award(s), ${res.existing_count ?? 0} existing.`;
-            } else {
+            if (JSON.stringify(getUsaQuery()) !== requestFp) {
+              clear(usaPreviewSlot);
               usaDryFingerprint = null;
               usaCommitBtn.disabled = true;
-              usaMsg.textContent = errs.length ? `Preview reported ${errs.length} issue(s).` : "No matching public awards to commit.";
+              usaMsg.textContent = "Filters changed during dry run. Run Preview USASpending (Dry Run) again before committing.";
+            } else {
+              renderIngestPreviewBox(usaPreviewSlot, res, { emptyNote: "No public awards matched these filters in the selected window." });
+              const errs = Array.isArray(res && res.errors) ? res.errors : [];
+              if (errs.length === 0 && Number(res.rows_valid || 0) > 0) {
+                usaDryFingerprint = requestFp;
+                usaCommitBtn.disabled = !canWrite();
+                usaMsg.textContent = `Preview complete: ${res.new_count ?? res.rows_inserted ?? 0} new award(s), ${res.existing_count ?? 0} existing.`;
+              } else {
+                usaDryFingerprint = null;
+                usaCommitBtn.disabled = true;
+                usaMsg.textContent = errs.length ? `Preview reported ${errs.length} issue(s).` : "No matching public awards to commit.";
+              }
             }
           } else {
+            renderIngestPreviewBox(usaPreviewSlot, res, { emptyNote: "No public awards matched these filters in the selected window." });
             usaDryFingerprint = null;
             usaCommitBtn.disabled = true;
             cachedCommand = null;
@@ -3958,7 +4093,7 @@
 
       const usaDryBtn = el(
         "button",
-        { type: "button", className: "fb-ptw-btn", onClick: () => runUsaSpending(true) },
+        { type: "button", className: "fb-ptw-btn", disabled: !canWrite(), onClick: () => runUsaSpending(true) },
         "Preview USASpending (Dry Run)"
       );
       usaCommitBtn.addEventListener("click", () => runUsaSpending(false));
@@ -4111,13 +4246,16 @@
                     {
                       type: "button",
                       className: "fb-ptw-btn",
+                      disabled: !canWrite(),
+                      title: canWrite() ? "Load filters and run dry-run preview" : "Requires lead or owner role",
                       onClick: () => {
+                        if (!canWrite()) return;
                         usaRecipIn.value = w.recipient_name || "";
                         usaPscIn.value = (w.psc_codes || []).join(", ");
                         usaNaicsIn.value = (w.naics_codes || []).join(", ");
                         invalidateUsaDryRun();
                         usaMsg.textContent = `Loaded watchlist "${w.label || w.watch_id}" — running dry-run preview...`;
-                        if (canWrite()) runUsaSpending(true);
+                        runUsaSpending(true);
                       },
                     },
                     "Run Watchlist Item"
@@ -4250,10 +4388,9 @@
     const head = el("div", { className: "wk-side-h fb-intel-side-head" }, "Intelligence Workspace", el("span", { className: "fb-intel-side-pill" }, "Live"));
     const ul = el("ul", { "aria-label": "Intelligence Workspace" });
 
-    const countEls = {};
     for (const r of WORKSPACE_ROUTES) {
       const em = el("em", null, "");
-      if (r.countKey) countEls[r.countKey] = em;
+      if (r.countKey) sidebarCountEls[r.countKey] = em;
       ul.append(
         el(
           "li",
@@ -4289,23 +4426,16 @@
     try {
       const data = await getCommandData();
       const c = data.counts || {};
-      if (countEls.price_ledger) countEls.price_ledger.textContent = fmtInt(c.price_ledger);
-      if (countEls.competitors) countEls.competitors.textContent = fmtInt(c.competitors);
-      if (countEls.opportunities) countEls.opportunities.textContent = fmtInt(c.opportunities);
-      if (countEls.facilities) countEls.facilities.textContent = fmtInt(c.facilities);
-      if (countEls.parent_margins) countEls.parent_margins.textContent = fmtInt(c.parent_margins);
-      if (countEls.open_calibration) countEls.open_calibration.textContent = `${data.open_calibration} open`;
-      if (countEls.bids) {
-        if (c.bids != null) {
-          countEls.bids.textContent = fmtInt(c.bids);
-        } else {
-          api("/api/ptw/bids")
-            .then((bRes) => {
-              const n = bRes && (bRes.count ?? (Array.isArray(bRes.items) ? bRes.items.length : null));
-              if (n != null) countEls.bids.textContent = fmtInt(n);
-            })
-            .catch(() => {});
-        }
+      updateSidebarCount("price_ledger", c.price_ledger);
+      updateSidebarCount("competitors", c.competitors);
+      updateSidebarCount("opportunities", c.opportunities);
+      updateSidebarCount("facilities", c.facilities);
+      updateSidebarCount("parent_margins", c.parent_margins);
+      updateSidebarCount("open_calibration", `${data.open_calibration} open`);
+      if (c.bids != null) {
+        updateSidebarCount("bids", Number(c.bids));
+      } else {
+        refreshBidsSidebarCount();
       }
       if (data.role === "owner") {
         ul.append(
@@ -4721,16 +4851,13 @@
       }
     };
 
-    const tagRe = /\[(CLAIM|PRICE|OPP|MARGIN|PUB):([^\]]+)\]/gi;
-    const lines = String(answerText || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
-    for (const line of lines) {
-      const p = el("p");
+    const appendCitationAwareText = (parent, text) => {
+      const tagRe = /\[(CLAIM|PRICE|OPP|MARGIN|PUB):([^\]]+)\]/gi;
       let lastIdx = 0;
-      tagRe.lastIndex = 0;
       let match;
-      while ((match = tagRe.exec(line)) !== null) {
+      while ((match = tagRe.exec(text)) !== null) {
         if (match.index > lastIdx) {
-          p.append(document.createTextNode(line.slice(lastIdx, match.index)));
+          parent.append(document.createTextNode(text.slice(lastIdx, match.index)));
         }
         const kind = match[1].toUpperCase();
         const cid = match[2].trim();
@@ -4742,7 +4869,7 @@
           : allowedLocal.has(key) && !unverifiedSet.has(rawTag);
 
         if (isVerified) {
-          p.append(
+          parent.append(
             el(
               "button",
               {
@@ -4755,7 +4882,7 @@
             )
           );
         } else {
-          p.append(
+          parent.append(
             el(
               "span",
               {
@@ -4768,11 +4895,66 @@
         }
         lastIdx = tagRe.lastIndex;
       }
-      if (lastIdx < line.length) {
-        p.append(document.createTextNode(line.slice(lastIdx)));
+      if (lastIdx < text.length) {
+        parent.append(document.createTextNode(text.slice(lastIdx)));
       }
+    };
+
+    const appendFormattedInline = (parent, text) => {
+      const boldRe = /\*\*((?:[^*]|\*(?!\*))+?)\*\*/g;
+      let lastIdx = 0;
+      let match;
+      while ((match = boldRe.exec(text)) !== null) {
+        if (match.index > lastIdx) {
+          appendCitationAwareText(parent, text.slice(lastIdx, match.index));
+        }
+        const strongEl = document.createElement("strong");
+        appendCitationAwareText(strongEl, match[1]);
+        parent.append(strongEl);
+        lastIdx = boldRe.lastIndex;
+      }
+      if (lastIdx < text.length) {
+        appendCitationAwareText(parent, text.slice(lastIdx));
+      }
+    };
+
+    const rawLines = String(answerText || "").split(/\r?\n/);
+    let currentList = null;
+    const flushList = () => {
+      if (currentList) {
+        bodyEl.append(currentList);
+        currentList = null;
+      }
+    };
+
+    for (const rawLine of rawLines) {
+      const line = rawLine.trim();
+      if (!line) {
+        flushList();
+        continue;
+      }
+      const hMatch = line.match(/^#{2,3}\s+(.+)$/);
+      if (hMatch) {
+        flushList();
+        const hEl = el("div", { className: "fb-ask-brief-h" });
+        appendFormattedInline(hEl, hMatch[1].trim());
+        bodyEl.append(hEl);
+        continue;
+      }
+      const liMatch = line.match(/^[-*]\s+(.+)$/);
+      if (liMatch) {
+        if (!currentList) currentList = el("ul", { className: "fb-ask-brief-list" });
+        const liEl = el("li");
+        appendFormattedInline(liEl, liMatch[1]);
+        currentList.append(liEl);
+        continue;
+      }
+      flushList();
+      const p = el("p");
+      appendFormattedInline(p, line);
       bodyEl.append(p);
     }
+    flushList();
     return bodyEl;
   }
 

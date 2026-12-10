@@ -1023,6 +1023,37 @@
   margin-bottom: 0;
 }
 
+.fb-ask-brief-h {
+  font-size: var(--text-xs, 12px);
+  font-weight: var(--weight-bold, 700);
+  color: var(--color-fg, #18202c);
+  letter-spacing: 0.01em;
+  margin: 8px 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-border, #dbe0e8);
+}
+
+.fb-ask-brief-h:first-child {
+  margin-top: 0;
+}
+
+.fb-ask-brief-list {
+  margin: 4px 0 6px;
+  padding-left: 1.15rem;
+}
+
+.fb-ask-brief-list:last-child {
+  margin-bottom: 0;
+}
+
+.fb-ask-brief-list li {
+  margin: 0 0 4px;
+}
+
+.fb-ask-brief-list li:last-child {
+  margin-bottom: 0;
+}
+
 .fb-ask-synth-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1129,6 +1160,11 @@
   font-weight: var(--weight-bold, 700);
 }
 
+.fb-ingest-hint {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .fb-ingest-preview {
   margin-top: var(--space-3, 12px);
   padding: var(--space-3, 12px);
@@ -1162,21 +1198,11 @@
 
 /* ------------------------------------------------------------------------- */
 /* Print Stylesheet: Crisp 1-Page Executive Go/No-Go Bid Review Brief        */
+/* Scoped strictly to active Bid Brief views so normal Fieldbook reference   */
+/* and binder print layouts (headers, footers, @page) stay untouched.        */
 /* ------------------------------------------------------------------------- */
 
 @media print {
-  @page {
-    size: letter portrait;
-    margin: 0.45in;
-  }
-
-  .wk-side,
-  #fb\:sidebar,
-  .wk-top,
-  header,
-  nav,
-  footer,
-  .ask-panel,
   .fb-ptw-drawer,
   .fb-ptw-backdrop,
   .fb-ptw-trigger,
@@ -1184,13 +1210,25 @@
     display: none !important;
   }
 
-  body,
-  main,
-  .wk-main,
-  .fb-intel-page {
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .wk-side,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) #fb\:sidebar,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .wk-top,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .wk-rail,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .wk-crumbs,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .wk-banners,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .ask-panel {
+    display: none !important;
+  }
+
+  .app:has(.fb-intel-page:not([hidden]) .fb-bid-brief)::before,
+  .app:has(.fb-intel-page:not([hidden]) .fb-bid-brief)::after {
+    display: none !important;
+  }
+
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) {
     display: block !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0 0.45in !important;
     max-width: 100% !important;
     width: 100% !important;
     background: #ffffff !important;
@@ -1199,32 +1237,55 @@
     line-height: 1.35 !important;
   }
 
-  .fb-bids-layout {
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) main,
+  body:has(.fb-intel-page:not([hidden]) .fb-bid-brief) .wk-main {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0.45in 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .fb-intel-page:not([hidden]):has(.fb-bid-brief) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .fb-intel-page:not([hidden]) .fb-bids-layout {
     display: block !important;
   }
 
-  .fb-bid-brief {
+  .fb-intel-page:not([hidden]) .fb-bid-brief {
     border: none !important;
     padding: 0 !important;
     box-shadow: none !important;
     background: #ffffff !important;
   }
 
-  .fb-brief-print-only {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-brief-print-only {
     display: block !important;
   }
 
-  .fb-ptw-kpis {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-kpis {
     grid-template-columns: repeat(4, 1fr) !important;
     gap: 6px !important;
     margin-bottom: 8px !important;
   }
 
-  .fb-ptw-kpi,
-  .fb-ptw-card,
-  .fb-sim-result,
-  .fb-reg-link,
-  .fb-rev-item {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-kpi,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-card,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-sim-result,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-reg-link,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-rev-item {
     break-inside: avoid;
     page-break-inside: avoid;
     padding: 6px 8px !important;
@@ -1233,22 +1294,22 @@
     background: #ffffff !important;
   }
 
-  .fb-ptw-kpi-val {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-kpi-val {
     font-size: 14px !important;
   }
 
-  .fb-ptw-table {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-table {
     font-size: 10.5px !important;
   }
 
-  .fb-ptw-table th,
-  .fb-ptw-table td {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-table th,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-table td {
     padding: 3px 6px !important;
   }
 
-  .fb-ptw-badge,
-  .fb-gonogo-pill,
-  .fb-prov-pill {
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-ptw-badge,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-gonogo-pill,
+  .fb-intel-page:not([hidden]) .fb-bid-brief .fb-prov-pill {
     border: 1px solid #94a3b8 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
