@@ -4,7 +4,7 @@
 //!   (`review_by < Model::today()`).
 //! - `FB0118` (strict): a page's `as_of` date is later than the oldest known `as_of` among the
 //!   claims it cites (comparing partial dates as their first day).
-//! - `FB0309` (warning): the number-unit lint — a figure outside the exempt places (`Worked example`,
+//! - `FB0309` (error): the number-unit lint — a figure outside the exempt places (`Worked example`,
 //!   a `Precise:` blockquote, `Change note`, a code block or inline code span, and a citation) has
 //!   no claim citation in its sentence.
 //! - `FB0310` (warning): a page cites a superseded, withdrawn or quarantined source version, or a
@@ -222,7 +222,7 @@ fn check_fb0310_and_fb0320(
 /// Checks `FB0309`: the number-unit lint.
 ///
 /// A *figure* is a number with:
-/// - a currency sign (`$`, `€`, `£`, `¥`) or 3-letter currency code (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, `JPY`, `CHF`),
+/// - a currency sign (`$`, `€`, `£`, `¥`) or 3-letter ISO 4217 currency code (such as `USD`, `EUR`, `GBP`, `JPY`),
 /// - a percent sign (`%`),
 /// - a unit word (`days`, `weeks`, `months`, `years`, `hours`, `dollars`, `million`, `billion`, `thousand`, `percent`),
 /// - or a `K`, `M` or `B` suffix.
@@ -828,6 +828,7 @@ fn scan_currency_code(s: &str, idx: usize) -> Option<usize> {
     }
     let candidate = &s[idx..idx + 3];
     if Currency::parse(candidate).is_ok()
+        && super::currency_codes::is_iso_4217(candidate)
         && s[idx + 3..]
             .chars()
             .next()
@@ -1137,7 +1138,7 @@ mod tests {
         assert_eq!(report.diagnostics.len(), 1, "{:?}", report.diagnostics);
         let d = &report.diagnostics[0];
         assert_eq!(d.code, Code::Fb0309);
-        assert_eq!(d.severity, Severity::Warning);
+        assert_eq!(d.severity, Severity::Error);
         assert_eq!(d.path, PATH_CMP_SYSTEM_REVIEW);
         assert_eq!(d.line, 28);
         assert!(d.message.contains("15 percent"), "{}", d.message);
@@ -1153,9 +1154,75 @@ mod tests {
         let report2 = run(&Host::new(tree2, sample_today()), &Options::new(false));
         assert_eq!(report2.diagnostics.len(), 2, "{:?}", report2.diagnostics);
         assert_eq!(report2.diagnostics[0].code, Code::Fb0309);
+        assert_eq!(report2.diagnostics[0].severity, Severity::Error);
         assert!(report2.diagnostics[0].message.contains("15 percent"));
         assert_eq!(report2.diagnostics[1].code, Code::Fb0309);
+        assert_eq!(report2.diagnostics[1].severity, Severity::Error);
         assert!(report2.diagnostics[1].message.contains("100 NZD"));
+    }
+
+    #[test]
+    fn fb0309_is_an_error_without_strict() {
+        let mut tree = mini_tree();
+        let modified = PAGE_CMP_SYSTEM_REVIEW.replace(
+            "Synthetic reviewers check control operation and record open items before billing runs.",
+            "The synthetic threshold is 15 percent.",
+        );
+        tree.insert_bytes(PATH_CMP_SYSTEM_REVIEW, modified.as_bytes());
+
+        let report = run(&Host::new(tree, sample_today()), &Options::new(false));
+        assert_eq!(report.diagnostics.len(), 1, "{:?}", report.diagnostics);
+        assert_eq!(report.diagnostics[0].code, Code::Fb0309);
+        assert_eq!(report.diagnostics[0].severity, Severity::Error);
+        assert_eq!(report.errors(), 1);
+        assert_eq!(report.warnings(), 0);
+        assert!(!report.is_ok());
+    }
+
+    #[test]
+    fn fb0309_ignores_regulation_abbreviations() {
+        let mut tree = mini_tree();
+        let reg_only = PAGE_CMP_SYSTEM_REVIEW.replace(
+            "Synthetic reviewers check control operation and record open items before billing runs.",
+            "See FAR 4.702(a), CAS 404, 407, FAR 31.302 and 29 CFR 4.1 for the synthetic scope.",
+        );
+        tree.insert_bytes(PATH_CMP_SYSTEM_REVIEW, reg_only.as_bytes());
+
+        let clean_report = run(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            clean_report.diagnostics.is_empty(),
+            "regulation abbreviations must not raise FB0309: {:?}",
+            clean_report.diagnostics
+        );
+
+        let mut tree2 = mini_tree();
+        let with_amounts = PAGE_CMP_SYSTEM_REVIEW.replace(
+            "Synthetic reviewers check control operation and record open items before billing runs.",
+            "The ceiling is USD 100,000. The reserve is $5M.",
+        );
+        tree2.insert_bytes(PATH_CMP_SYSTEM_REVIEW, with_amounts.as_bytes());
+
+        let amount_report = run(&Host::new(tree2, sample_today()), &Options::new(false));
+        assert_eq!(
+            amount_report.diagnostics.len(),
+            2,
+            "{:?}",
+            amount_report.diagnostics
+        );
+        assert_eq!(amount_report.diagnostics[0].code, Code::Fb0309);
+        assert_eq!(amount_report.diagnostics[0].severity, Severity::Error);
+        assert!(
+            amount_report.diagnostics[0].message.contains("USD 100,000"),
+            "{}",
+            amount_report.diagnostics[0].message
+        );
+        assert_eq!(amount_report.diagnostics[1].code, Code::Fb0309);
+        assert_eq!(amount_report.diagnostics[1].severity, Severity::Error);
+        assert!(
+            amount_report.diagnostics[1].message.contains("$5M"),
+            "{}",
+            amount_report.diagnostics[1].message
+        );
     }
 
     #[test]

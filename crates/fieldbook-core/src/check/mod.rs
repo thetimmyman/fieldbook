@@ -9,6 +9,7 @@ pub mod claim_cells;
 pub mod claim_value;
 pub mod code;
 pub mod corpus_toml;
+mod currency_codes;
 pub mod diag;
 pub mod extraction;
 pub mod files;
@@ -190,9 +191,13 @@ mod tests {
         assert_eq!(Code::Fb0607.severity(false), Severity::Warning);
         assert_eq!(Code::Fb0607.severity(true), Severity::Warning);
 
-        assert_eq!(Code::Fb0308.level(), Level::Warning);
-        assert_eq!(Code::Fb0308.severity(false), Severity::Warning);
-        assert_eq!(Code::Fb0308.severity(true), Severity::Warning);
+        assert_eq!(Code::Fb0308.level(), Level::Error);
+        assert_eq!(Code::Fb0308.severity(false), Severity::Error);
+        assert_eq!(Code::Fb0308.severity(true), Severity::Error);
+
+        assert_eq!(Code::Fb0309.level(), Level::Error);
+        assert_eq!(Code::Fb0309.severity(false), Severity::Error);
+        assert_eq!(Code::Fb0309.severity(true), Severity::Error);
 
         assert_eq!(Code::Fb0380.level(), Level::Error);
         assert_eq!(Code::Fb0380.severity(false), Severity::Error);

@@ -35,7 +35,7 @@ impl fmt::Display for Severity {
 pub struct Diagnostic {
     /// The catalogue [`Code`].
     pub code: Code,
-    /// Effective [`Severity`] (`code.severity(strict)`).
+    /// Effective [`Severity`] (defaults to `code.severity(strict)`, overridable via [`Self::with_severity`]).
     pub severity: Severity,
     /// Path relative to the repository root, `/`-separated.
     pub path: String,
@@ -69,6 +69,13 @@ impl Diagnostic {
             message: message.into(),
             help: code.help(),
         }
+    }
+
+    /// Return this diagnostic with an explicit effective [`Severity`].
+    #[must_use]
+    pub fn with_severity(mut self, severity: Severity) -> Self {
+        self.severity = severity;
+        self
     }
 
     /// Return the 1-based code-point column of `byte_offset` within `line_text`.
