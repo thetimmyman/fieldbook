@@ -14,6 +14,7 @@ const ALLOWED_PTW_PATHS = [
   /^\/api\/ptw\/margins$/,
   /^\/api\/ptw\/facilities$/,
   /^\/api\/ptw\/contradictions$/,
+  /^\/api\/ptw\/contradictions\/[A-Za-z0-9._-]+$/,
   /^\/api\/ptw\/calibration$/,
   /^\/api\/ptw\/calibration\/[A-Za-z0-9._-]+$/,
   /^\/api\/ptw\/sources\/[A-Za-z0-9._-]+$/,
@@ -23,6 +24,10 @@ const ALLOWED_PTW_PATHS = [
   /^\/api\/ptw\/ask-context$/,
   /^\/api\/ptw\/export\/price-ledger\.csv$/,
   /^\/api\/ptw\/audit$/,
+  /^\/api\/ptw\/analytics\/command$/,
+  /^\/api\/ptw\/analytics\/price-curve$/,
+  /^\/api\/ptw\/analytics\/compare$/,
+  /^\/api\/ptw\/analytics\/landscape$/,
 ];
 
 const MAX_PTW_BODY_BYTES = 64 * 1024;

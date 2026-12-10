@@ -40,6 +40,11 @@ test("isAllowedPtwPath allows canonical routes and rejects traversal or unknown 
   assert.equal(isAllowedPtwPath("/api/ptw/competitors/COMP-001"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/contracts"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/margins"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/contradictions/CTR-A1-0001"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/analytics/command"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/analytics/price-curve"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/analytics/compare"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/analytics/landscape"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/export/price-ledger.csv"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/audit"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/../state"), false);
