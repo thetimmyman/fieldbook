@@ -584,7 +584,9 @@ fn claim_cells(
     let Some(source) = source_row(model, &version) else {
         return Err(NewError::UnknownSourceVersion(version));
     };
-    let at = fields.get("at").unwrap_or_default().trim();
+    let at_raw = fields.get("at").unwrap_or_default().trim();
+    let at_owned = encode_workbook_locator_sheet(at_raw);
+    let at = at_owned.as_str();
     let locator =
         Locator::parse(at).map_err(|_: LocatorError| NewError::InvalidLocator(at.to_owned()))?;
     let locator_kind = locator.kind();
@@ -620,6 +622,26 @@ fn claim_cells(
         volatility,
     });
     Ok(row.to_cells())
+}
+
+/// Encodes the sheet name in a `sheet NAME!...` or `rec NAME!N` locator using
+/// [`crate::extraction::xlsx_sheets::encode_sheet_name`] when a sheet qualifier is present.
+fn encode_workbook_locator_sheet(at: &str) -> String {
+    let (prefix, body) = if let Some(rest) = at.strip_prefix("sheet ") {
+        ("sheet ", rest)
+    } else if let Some(rest) = at.strip_prefix("rec ") {
+        ("rec ", rest)
+    } else {
+        return at.to_owned();
+    };
+    let Some((raw_sheet, tail)) = body.rsplit_once('!') else {
+        return at.to_owned();
+    };
+    let encoded = match crate::extraction::xlsx_sheets::locate::sheet_from_locator(body) {
+        Ok((decoded, _)) => crate::extraction::xlsx_sheets::encode_sheet_name(&decoded),
+        Err(_) => crate::extraction::xlsx_sheets::encode_sheet_name(raw_sheet),
+    };
+    format!("{prefix}{encoded}!{tail}")
 }
 
 fn source_rows<'m>(model: &'m Model, version: &VersionId) -> impl Iterator<Item = &'m Row> {

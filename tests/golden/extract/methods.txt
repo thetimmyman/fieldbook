@@ -3,3 +3,4 @@ html-strip|html,htm,xhtml,svg|p|tool,tool_version,method,page_count,thin_pages,o
 plain|txt,md,markdown|p|tool,tool_version,method,page_count,thin_pages,original_sha256,pages,locators|plain@1|tests/fixtures/corpus-mini/corpus/sources/public/S-0001-v1.txt
 supplied||p|tool,tool_version,method,page_count,thin_pages,original_sha256,pages,locators|-|tests/fixtures/corpus-mini/corpus/sources/public/S-0001-v1.txt
 csv-rows|csv|rec|tool,tool_version,method,page_count,thin_pages,original_sha256,pages,locators,unit,window_rows,row_count,values,values_only|csv-rows@1|tests/fixtures/extract/csv-rows/
+xlsx-sheets|xlsx,xlsm|sheet|tool,tool_version,method,page_count,thin_pages,original_sha256,pages,locators,unit,window_rows,row_count,values,flags,sheets|xlsx-sheets@1|tests/fixtures/extract/xlsx-sheets/

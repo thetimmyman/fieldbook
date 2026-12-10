@@ -16,6 +16,8 @@ csv = { workspace = true }
 pulldown-cmark = { workspace = true }
 unicode-normalization = { workspace = true }
 sha2 = { workspace = true }
+calamine = { workspace = true }
+zip = { workspace = true }
 
 [dev-dependencies]
 insta = { workspace = true }

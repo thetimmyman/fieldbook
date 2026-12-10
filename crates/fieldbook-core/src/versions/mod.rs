@@ -14,6 +14,7 @@ pub mod html_strip_v1;
 pub mod plain_v1;
 pub mod policy_readers_v1;
 pub mod rules_v1;
+pub mod xlsx_sheets_v1;
 
 #[cfg(test)]
 mod tests;
@@ -33,6 +34,7 @@ pub fn extractor_v1(id: &str) -> Option<ExtractorFn> {
         "plain@1" => Some(plain_v1::extract),
         "html-strip@1" => Some(html_strip_v1::extract),
         "csv-rows@1" => Some(csv_rows_v1::extract),
+        "xlsx-sheets@1" => Some(xlsx_sheets_v1::extract),
         _ => None,
     }
 }
