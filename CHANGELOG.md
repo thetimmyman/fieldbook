@@ -4,6 +4,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Added: the xlsx-sheets extraction method; sheet and sheet-qualified rec locators on a workbook are resolved and their quotes checked, and a workbook that may hold stale figures says so.
 - Added: the csv-rows extraction method; rec locators on a table are resolved and their quotes checked.
 - Added: the cite-check command.
 

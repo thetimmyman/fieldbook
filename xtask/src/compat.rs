@@ -1305,7 +1305,8 @@ fn run_vector(
             match (port, id) {
                 ("extractor", "plain@1")
                 | ("extractor", "html-strip@1")
-                | ("extractor", "csv-rows@1") => {
+                | ("extractor", "csv-rows@1")
+                | ("extractor", "xlsx-sheets@1") => {
                     let parsed: ExtractorCaseInput = toml::from_str(input_str).map_err(|e| {
                         format!(
                             "binding `{}` case `{case_id}` invalid extractor input: {e}",
@@ -1349,6 +1350,9 @@ fn run_vector(
                         }
                         Err(fieldbook_core::extraction::ExtractError::Missing(what)) => {
                             format!("refuse missing:{what}\n")
+                        }
+                        Err(fieldbook_core::extraction::ExtractError::NotWorkbook(_)) => {
+                            "refuse not-workbook\n".to_owned()
                         }
                     }
                 }

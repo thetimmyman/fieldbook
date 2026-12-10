@@ -344,10 +344,6 @@ impl Extractor for CsvRows {
         )]
         let row_count = data_rows.len() as u32;
 
-        #[expect(
-            clippy::needless_update,
-            reason = "card requires ..TableMeta::default() so future fields edit extraction.rs only"
-        )]
         let table = Some(TableMeta {
             window_rows: self.window_rows,
             row_count,

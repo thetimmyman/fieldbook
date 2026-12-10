@@ -32,9 +32,9 @@ pub const DISALLOWED: &[&str] = &[
 /// Macro-enabled Office extensions refused in `StoreId::Corpus` (`FB0821`).
 pub const MACRO_OFFICE_TYPES: &[&str] = &["docm", "xlsm", "pptm"];
 
-/// Extensions whose original is already UTF-8 text and therefore need no text extraction.
+/// Extensions whose original is handled by a pure built-in extractor and therefore need no external extraction.
 pub const TEXT_TYPES: &[&str] = &[
-    "txt", "md", "markdown", "html", "htm", "xhtml", "svg", "csv",
+    "txt", "md", "markdown", "html", "htm", "xhtml", "svg", "csv", "xlsx", "xlsm", "xls", "xlsb",
 ];
 
 /// File-type refusal returned by [`check_type`] (`FB0821`).

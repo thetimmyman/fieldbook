@@ -1,0 +1,6 @@
+ok
+method xlsx-sheets@1
+page 1
+Code	Rate
+A1	41.2
+A2	55
