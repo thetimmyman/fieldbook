@@ -1138,12 +1138,13 @@ fn cite_check_multibyte_percent_escape_and_csv_sheet_locator() {
 
 #[test]
 fn check_extraction_huge_sheet_last_does_not_hang() {
-    // Regression: crafted `last = 4294967295` in extraction.toml must emit FB0212
-    // immediately without looping 4 billion times.
+    // Regression: crafted `last = 4294967295` (even when `page_count` and `row_count`
+    // also claim `4294967295` with `window_rows = 1`) must emit FB0212 immediately
+    // without looping 4 billion times.
     let mut tree = corpus_mini_base_tree();
     tree.insert_bytes(
         "corpus/sources/text/S-0001-v1/extraction.toml",
-        b"tool = \"xlsx-sheets\"\ntool_version = \"1\"\nmethod = \"xlsx-sheets\"\nunit = \"window\"\nwindow_rows = 50\nrow_count = 1\nvalues = \"cached\"\npage_count = 1\nthin_pages = []\noriginal_sha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[pages]\np0001 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[sheets.Rates]\nfirst = 1\nlast = 4294967295\nrows = 1\ncolumns = 1\n",
+        b"tool = \"xlsx-sheets\"\ntool_version = \"1\"\nmethod = \"xlsx-sheets\"\nunit = \"window\"\nwindow_rows = 1\nrow_count = 4294967295\nvalues = \"cached\"\npage_count = 4294967295\nthin_pages = []\noriginal_sha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[pages]\np0001 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[sheets.Rates]\nfirst = 1\nlast = 4294967295\nrows = 4294967295\ncolumns = 1\n",
     );
     tree.insert_bytes("corpus/sources/text/S-0001-v1/p0001.txt", b"H\nV\n");
 
@@ -1156,6 +1157,6 @@ fn check_extraction_huge_sheet_last_does_not_hang() {
             .diagnostics
             .iter()
             .any(|d| d.code == fieldbook_core::check::Code::Fb0212),
-        "expected FB0212 for huge sheet.last"
+        "expected FB0212 for huge sheet.last and page_count"
     );
 }

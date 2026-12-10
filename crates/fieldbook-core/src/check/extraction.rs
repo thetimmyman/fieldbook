@@ -367,7 +367,9 @@ fn check_xlsx_sheets_integrity(
                         sheet.name, sheet.rows
                     ),
                 ));
-            } else if sheet.last <= rec.page_count {
+            } else if sheet.last <= rec.page_count
+                && u64::from(sheet.last) <= rec.pages.len() as u64
+            {
                 for j in 1..=span {
                     let win_num = sheet.first + j - 1;
                     let expected_data = sheet
