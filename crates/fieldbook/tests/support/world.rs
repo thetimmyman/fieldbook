@@ -26,6 +26,7 @@ pub struct TestWorld {
     principal: Mutex<Principal>,
     company_store: AtomicBool,
     stdin_terminal: AtomicBool,
+    stdout_terminal: AtomicBool,
     input: Mutex<VecDeque<String>>,
     input_ready: Condvar,
     wait_for_input: AtomicBool,
@@ -87,6 +88,7 @@ impl TestWorld {
             principal: Mutex::new(Principal::local()),
             company_store: AtomicBool::new(false),
             stdin_terminal: AtomicBool::new(false),
+            stdout_terminal: AtomicBool::new(false),
             input: Mutex::new(VecDeque::new()),
             input_ready: Condvar::new(),
             wait_for_input: AtomicBool::new(false),
@@ -121,6 +123,7 @@ impl TestWorld {
             principal: Mutex::new(Principal::local()),
             company_store: AtomicBool::new(false),
             stdin_terminal: AtomicBool::new(false),
+            stdout_terminal: AtomicBool::new(false),
             input: Mutex::new(VecDeque::new()),
             input_ready: Condvar::new(),
             wait_for_input: AtomicBool::new(false),
@@ -165,6 +168,11 @@ impl TestWorld {
     /// Set whether standard input counts as a terminal (default `false`).
     pub fn set_stdin_terminal(&self, terminal: bool) {
         self.stdin_terminal.store(terminal, Ordering::Relaxed);
+    }
+
+    /// Set whether standard output counts as a terminal (default `false`).
+    pub fn set_stdout_terminal(&self, terminal: bool) {
+        self.stdout_terminal.store(terminal, Ordering::Relaxed);
     }
 
     /// Queue one line for `read_line`.
@@ -428,6 +436,15 @@ impl World for TestWorld {
         self.stdin_terminal.load(Ordering::Relaxed)
     }
 
+    fn stdout_is_terminal(&self) -> bool {
+        self.stdout_terminal.load(Ordering::Relaxed)
+    }
+
+    fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), WorldError> {
+        self.check_fault(to)?;
+        Disk::with_state(self.tree_root(), &self.state_dir).rename(audited, from, to)
+    }
+
     fn read_line(&self) -> String {
         let deadline = Instant::now() + INTERACTION_TIMEOUT;
         let Ok(mut input) = self.input.lock() else {
@@ -659,6 +676,14 @@ impl<W: World + ?Sized> World for ForwardingWorld<'_, W> {
 
     fn stdin_is_terminal(&self) -> bool {
         self.inner.stdin_is_terminal()
+    }
+
+    fn stdout_is_terminal(&self) -> bool {
+        self.inner.stdout_is_terminal()
+    }
+
+    fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), WorldError> {
+        self.inner.rename(audited, from, to)
     }
 
     fn read_line(&self) -> String {

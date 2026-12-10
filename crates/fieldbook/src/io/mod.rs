@@ -24,6 +24,7 @@ pub mod net;
 pub mod out;
 pub mod pace;
 pub mod policy;
+pub mod queue;
 pub mod root;
 pub mod state;
 pub mod store_lease;
@@ -233,11 +234,44 @@ impl Disk {
         false
     }
 
+    /// Atomically rename a regular file inside the state root under `audited` via
+    /// [`dirs::rename_in_root`].
+    ///
+    /// Both `from` and `to` must lie inside the state root, and `to` must not already exist.
+    pub fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), Error> {
+        let roots = self.roots();
+        let selected = if from.is_absolute() || to.is_absolute() {
+            let mut best: Option<(&root::RootPath, usize)> = None;
+            for candidate in [&roots.state, &roots.home_state] {
+                if from.strip_prefix(candidate.path()).is_ok()
+                    && to.strip_prefix(candidate.path()).is_ok()
+                {
+                    let depth = candidate.path().components().count();
+                    if best.is_none_or(|(_, b_depth)| depth > b_depth) {
+                        best = Some((candidate, depth));
+                    }
+                }
+            }
+            best.map(|(root, _)| root)
+                .ok_or_else(|| Error::OutOfScope(from.to_path_buf()))?
+        } else {
+            &roots.state
+        };
+        dirs::rename_in_root(audited, selected, from, to)
+    }
+
     /// Return whether standard input is connected to an interactive terminal.
     #[must_use]
     pub fn stdin_is_terminal(&self) -> bool {
         let _ = self;
         stdin_is_terminal()
+    }
+
+    /// Return whether standard output is connected to an interactive terminal.
+    #[must_use]
+    pub fn stdout_is_terminal(&self) -> bool {
+        let _ = self;
+        stdout_is_terminal()
     }
 
     /// Read one line from standard input.
@@ -440,6 +474,10 @@ pub fn state_summary(
     if let Ok(Some(rows)) = asked::read_rows(state_dir) {
         summary.push(fieldbook_core::asked::summary(&rows).to_string());
     }
+    let waiting = queue::read_waiting_count(state_dir);
+    if waiting > 0 {
+        summary.push(format!("{waiting} proposals waiting"));
+    }
     summary
 }
 
@@ -538,6 +576,13 @@ fn cached_backup_matches_target(state_dir: &Path, target: &state::BackupTargetCo
 pub fn stdin_is_terminal() -> bool {
     use std::io::IsTerminal as _;
     std::io::stdin().is_terminal()
+}
+
+/// Return whether standard output is connected to an interactive terminal.
+#[must_use]
+pub fn stdout_is_terminal() -> bool {
+    use std::io::IsTerminal as _;
+    std::io::stdout().is_terminal()
 }
 
 /// Read one line from standard input, stripping any trailing `\n` or `\r\n`.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Review queue · fieldbook</title>
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#fb:main">Skip to content</a>
+<div class="app"><div class="shell desk-shell">
+<header class="topbar"><nav class="desk-sections" aria-label="Desk"><a href="import.html">Import report</a> · <a href="activity.html">Activity log</a> · <a href="backup.html">Backup status</a> · <a href="queue.html" aria-current="page">Review queue</a></nav></header>
+<main id="fb:main" class="page">
+<div class="page-head"><h1>Review queue</h1><p class="meta-row"><span>Written 2026-03-01T12:00:00Z</span><span class="sep">·</span><span>Refresh copies the command; it does not run it.</span></p><div class="cmd-row"><span class="cmd" role="group" aria-label="Write the desk pages · At home"><span class="cmd-tag">At home</span><code>fieldbook status --page</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook status --page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span></div></div>
+<p class="meta-row"><span class="mono">Source: queue/ · queue/done/</span></p>
+<div class="cmd-row"><span class="cmd" role="group" aria-label="Propose sources from a folder · At home"><span class="cmd-tag">At home</span><code>fieldbook add &#60;folder&#62; --propose</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook add &#60;folder&#62; --propose"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span> <span class="cmd" role="group" aria-label="Review proposals · At home"><span class="cmd-tag">At home</span><code>fieldbook queue review</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook queue review"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span></div>
+<section class="panel"><div class="panel-head"><h2 class="panel-title">Summary</h2></div><div class="panel-b">
+<p>4 proposed · 1 stale · 1 accepted · 1 rejected</p>
+</div></section>
+<div class="table-wrap"><table>
+<caption>Proposals in the review queue</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Kind</th><th scope="col">Title</th><th scope="col">State</th><th scope="col">Labels</th><th scope="col">Extraction</th><th scope="col">Origin</th></tr></thead>
+<tbody>
+<tr><td class="mono"><a href="queue/P-0001.html">P-0001</a></td><td>new_source</td><td>Synthetic Regulation Text, part one</td><td><span class="chip warn">Proposed</span></td><td class="mono">public</td><td>1 pages, 0 thin</td><td>rules@1</td></tr>
+<tr><td class="mono"><a href="queue/P-0002.html">P-0002</a></td><td>new_version</td><td>Synthetic Pricing Guide v3</td><td><span class="chip bad">Stale</span></td><td class="mono">public</td><td>1 pages, 0 thin</td><td>rules@1</td></tr>
+<tr><td class="mono"><a href="queue/P-0003.html">P-0003</a></td><td>new_source</td><td>Synthetic Model Draft Regulation</td><td><span class="chip warn">Proposed</span></td><td class="mono">public</td><td>1 pages, 0 thin</td><td>unverified origin</td></tr>
+<tr><td class="mono"><a href="queue/P-0004.html">P-0004</a></td><td>new_source</td><td>Synthetic Verified Model Regulation</td><td><span class="chip warn">Proposed</span></td><td class="mono">public</td><td>1 pages, 0 thin</td><td>model (verified)</td></tr>
+<tr><td class="mono"><a href="queue/P-0005.html">P-0005</a></td><td>new_source</td><td>Synthetic Scanned PDF</td><td><span class="chip warn">Proposed</span></td><td class="mono">public</td><td>none</td><td>person</td></tr>
+<tr><td class="mono"><a href="queue/P-0006.html">P-0006</a></td><td>new_source</td><td>Synthetic Accepted Source</td><td><span class="chip ok">Accepted</span></td><td class="mono">public</td><td>1 pages, 0 thin</td><td>rules@1</td></tr>
+<tr><td class="mono"><a href="queue/P-0007.html">P-0007</a></td><td>new_source</td><td>Synthetic Rejected Draft</td><td><span class="chip">Rejected</span></td><td class="mono">public</td><td>1 pages, 0 thin</td><td>rules@1</td></tr>
+</tbody></table></div>
+
+</main>
+</div></div>
+<div class="toast" id="fb:toast" role="status" aria-live="polite" hidden></div>
+<div class="sr-only" id="fb:sr" aria-live="polite"></div>
+</body>
+</html>

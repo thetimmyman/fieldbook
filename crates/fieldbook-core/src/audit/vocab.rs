@@ -59,6 +59,10 @@ pub enum VocabError {
     InvalidVersion(String),
     /// Invalid UTC timestamp (`YYYY-MM-DDTHH:MM:SSZ`).
     InvalidTimestamp(String),
+    /// Invalid proposal identifier (`P-nnnn`, non-zero 4 digits).
+    InvalidProposalId(String),
+    /// Invalid versioned adapter identifier (`<name>@<n>`).
+    InvalidAdapterId(String),
 }
 
 impl fmt::Display for VocabError {
@@ -82,6 +86,8 @@ impl fmt::Display for VocabError {
             Self::InvalidDest(s) => write!(f, "not a destination kind: {s}"),
             Self::InvalidVersion(s) => write!(f, "not a tool version: {s}"),
             Self::InvalidTimestamp(s) => write!(f, "not a UTC timestamp: {s}"),
+            Self::InvalidProposalId(s) => write!(f, "not a proposal identifier: {s}"),
+            Self::InvalidAdapterId(s) => write!(f, "not an adapter identifier: {s}"),
         }
     }
 }
@@ -768,6 +774,19 @@ pub const ADOPT_MODES: &[&str] = &["retired", "writer"];
 pub const SYNC_ADAPTERS: &[&str] = &["file-drop@1"];
 /// Closed sync scopes for `sync.end`.
 pub const SYNC_SCOPES: &[&str] = &["full", "incremental"];
+/// Closed proposal kind words for `queue.propose`, `queue.accept`, and `queue.reject`.
+pub const PROPOSAL_KIND_WORDS: &[&str] = &[
+    "new_source",
+    "new_version",
+    "regression_case",
+    "gap_question",
+    "note",
+    "decision",
+    "reclassify",
+];
+/// Closed rejection reason words for `queue.reject`.
+pub const QUEUE_REJECT_REASONS: &[&str] =
+    &["duplicate", "out_of_scope", "wrong", "unsafe", "other"];
 
 /// Command verb words (`[a-z]+( [a-z]+)*`, at most 32 bytes).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -1095,5 +1114,116 @@ impl Actor {
             role,
             via,
         }
+    }
+}
+
+/// Validated queue proposal identifier (`P-nnnn`, four ASCII digits, never `P-0000`).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct ProposalId(String);
+
+impl ProposalId {
+    /// Parse and validate a `P-nnnn` proposal identifier.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`VocabError::InvalidProposalId`] if `text` is not `P-` followed by four non-zero
+    /// ASCII digits.
+    pub fn parse(text: &str) -> Result<Self, VocabError> {
+        let Some(digits) = text.strip_prefix("P-") else {
+            return Err(VocabError::InvalidProposalId(text.to_owned()));
+        };
+        if digits.len() != 4 || !digits.bytes().all(|b| b.is_ascii_digit()) || digits == "0000" {
+            return Err(VocabError::InvalidProposalId(text.to_owned()));
+        }
+        Ok(Self(text.to_owned()))
+    }
+
+    /// Return the proposal identifier as a string slice.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for ProposalId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+/// Validated versioned adapter identifier (`<name>@<n>`, e.g. `plain@1`, `exact-ids+bm25@1`).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct AdapterId(String);
+
+impl AdapterId {
+    /// Parse and validate a versioned adapter identifier (`<name>@<n>`).
+    ///
+    /// `<name>` starts with `[a-z]`, uses `[a-z0-9+_-]`, ends with `[a-z0-9]`, and is at most
+    /// 48 bytes; `<n>` is a positive integer without leading zeros (`1..=9999`).
+    ///
+    /// # Errors
+    ///
+    /// Returns [`VocabError::InvalidAdapterId`] if `text` does not match `<name>@<n>`.
+    pub fn parse(text: &str) -> Result<Self, VocabError> {
+        let Some((name, ver)) = text.split_once('@') else {
+            return Err(VocabError::InvalidAdapterId(text.to_owned()));
+        };
+        let nb = name.as_bytes();
+        if nb.is_empty()
+            || nb.len() > 48
+            || !nb[0].is_ascii_lowercase()
+            || !nb[nb.len() - 1].is_ascii_alphanumeric()
+            || !nb.iter().all(|&b| {
+                b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'+' | b'_')
+            })
+        {
+            return Err(VocabError::InvalidAdapterId(text.to_owned()));
+        }
+        let vb = ver.as_bytes();
+        if vb.is_empty() || vb.len() > 4 || vb[0] == b'0' || !vb.iter().all(u8::is_ascii_digit) {
+            return Err(VocabError::InvalidAdapterId(text.to_owned()));
+        }
+        Ok(Self(text.to_owned()))
+    }
+
+    /// Return the adapter identifier as a string slice.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for AdapterId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+/// Optional adapter identifiers by pipeline role carried on queue events (`audit-contract.md#queue-payloads`).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct QueueAdapters {
+    /// Extractor adapter id (`plain@1`, `staged@1`, `csv-rows@1`, `xlsx-sheets@1`, ...).
+    pub extractor: Option<AdapterId>,
+    /// Classifier adapter id (`rules@1`, `rules-model@1`, ...).
+    pub classifier: Option<AdapterId>,
+    /// Correlator adapter id (`exact-ids+bm25@1`, ...).
+    pub correlator: Option<AdapterId>,
+    /// Admission adapter id (`corpus-add@1`, ...).
+    pub admit: Option<AdapterId>,
+    /// Decision adapter id (`rules-model@1`, ...).
+    pub decide: Option<AdapterId>,
+}
+
+impl QueueAdapters {
+    /// Returns `true` when no adapter role is populated.
+    #[must_use]
+    pub const fn is_empty(&self) -> bool {
+        self.extractor.is_none()
+            && self.classifier.is_none()
+            && self.correlator.is_none()
+            && self.admit.is_none()
+            && self.decide.is_none()
     }
 }

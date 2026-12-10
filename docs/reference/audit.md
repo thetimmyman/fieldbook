@@ -26,9 +26,9 @@ Every event line carries these envelope keys once:
 | `write.begin` | `verb: Verb`, `labels: LabelSet`, `files: Count`, `file_hashes: Option<Vec<FileHash>>`, `affected: Vec<RecordRef>`, `dest: Option<DestKind>`, `path_sha256: Option<Sha256>`, `policy: Option<Sha256>` | add, new, fmt, verify, build, queue accept, decide, migrate, clean, audit export | - |
 | `write.end` | `verb: Verb`, `labels: LabelSet`, `affected: Vec<RecordRef>`, `outcome: Word`, `dest: Option<DestKind>`, `path_sha256: Option<Sha256>`, `policy: Option<Sha256>` | add, new, fmt, verify, build, queue accept, decide, migrate, clean, audit export | - |
 | `refuse` | `code: Code`, `reason: Word`, `sha256: Option<Sha256>`, `name_sha256: Option<Sha256>`, `labels: Option<LabelSet>`, `dest: Option<DestKind>`, `verb: Option<Verb>`, `system: Option<StreamKey>`, `stream: Option<StreamKey>` | any gated verb | - |
-| `queue.propose` | `labels: LabelSet` | add --propose, sync | - |
-| `queue.accept` | `labels: LabelSet` | queue accept | - |
-| `queue.reject` | `labels: LabelSet` | queue reject | - |
+| `queue.propose` | `labels: LabelSet`, `proposal: ProposalId`, `proposal_kind: Word`, `sha256: Option<Sha256>`, `adapters: QueueAdapters` | add --propose, sync | - |
+| `queue.accept` | `labels: LabelSet`, `proposal: ProposalId`, `proposal_kind: Word`, `sha256: Option<Sha256>`, `adapters: QueueAdapters`, `edited: Count`, `ids: Vec<RecordRef>` | queue accept | - |
+| `queue.reject` | `labels: LabelSet`, `proposal: ProposalId`, `proposal_kind: Word`, `sha256: Option<Sha256>`, `adapters: QueueAdapters`, `reason: Word` | queue reject | - |
 | `ai.begin` | `tx: Count`, `purpose: Word`, `dest: DestKind`, `labels: LabelSet`, `policy: Sha256`, `adapter: Word`, `endpoint: EndpointName`, `model: ModelId`, `template: Word`, `prompt_sha256: Sha256`, `context_ids: Vec<RecordRef>` | ask, decide, ai test, chat, queue ingest | egress |
 | `ai.call` | `tx: Count`, `outcome: Word`, `code: Option<Code>`, `attempts: Count`, `output_sha256: Option<Sha256>`, `tokens_in: Count`, `tokens_out: Count` | ask, decide, ai test, chat, queue ingest | - |
 | `ai.pack` | `prompt_sha256: Sha256`, `context_ids: Vec<RecordRef>`, `dest: DestKind`, `labels: LabelSet`, `policy: Sha256` | ask, context, decide, queue ingest | egress |

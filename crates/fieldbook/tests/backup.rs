@@ -3187,6 +3187,7 @@ paths = ["{target_str}"]
             metadata_only: false,
             confirm_public: true,
             recursive: false,
+            propose: false,
             json: false,
         },
         &fix.world,
@@ -3251,6 +3252,7 @@ paths = ["{target_str}"]
             metadata_only: false,
             confirm_public: true,
             recursive: false,
+            propose: false,
             json: false,
         },
         &fix.world,
@@ -7652,4 +7654,69 @@ fn backup_saved_model_outputs_recheck_inputs() {
         );
         assert!(!fix.target_path().join("fieldbook-backup-0002").exists());
     }
+}
+
+#[test]
+fn confirmed_proposal_snapshot_retains_effective_labels_in_backup() {
+    let fix = TestFixture::new();
+    let state = fix.state_dir();
+    let confirmed_dir = state.join("queue/confirmed");
+    std::fs::create_dir_all(&confirmed_dir).expect("create confirmed dir");
+
+    // Save a confirmed proposal recovery snapshot referencing S-0001-v1 and an edited title.
+    let snap = fieldbook::io::queue::ConfirmedSnapshot {
+        schema: 1,
+        proposal: fieldbook_core::audit::vocab::ProposalId::parse("P-0001").expect("P-0001"),
+        proposal_sha256: fieldbook_core::audit::Sha256::digest(b"synthetic proposal bytes"),
+        request_sha256: fieldbook_core::audit::Sha256::digest(b"synthetic req"),
+        labels: fieldbook_core::labels::LabelSet::public(),
+        inputs: vec![fieldbook_core::labels::ItemRef::new(
+            fieldbook_core::audit::StoreId::Corpus,
+            "S-0001-v1",
+        )],
+        edits: fieldbook_core::pipeline::admit::Edits {
+            fields: [(
+                fieldbook_core::pipeline::candidate::SuggestField::Title,
+                "Synthetic Confirmed Title".to_owned(),
+            )]
+            .into_iter()
+            .collect(),
+            source_choice: Some(fieldbook_core::pipeline::proposal::SourceChoice::New),
+        },
+    };
+    std::fs::write(confirmed_dir.join("P-0001.toml"), snap.to_toml())
+        .expect("write confirmed snapshot");
+
+    let options = BackupOptions {
+        target: Some("main".to_string()),
+        to: None,
+        dry_run: false,
+    };
+
+    // 1. Public confirmed snapshot backs up cleanly on Home floor.
+    let ok = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        ok.code, 0,
+        "public confirmed snapshot backup failed: {}",
+        ok.stderr
+    );
+    let sums = std::fs::read_to_string(fix.target_path().join("fieldbook-backup-0001/SHA256SUMS"))
+        .expect("read SHA256SUMS");
+    assert!(sums.contains("state/queue/confirmed/P-0001.toml"), "{sums}");
+
+    // 2. Relabel input S-0001-v1 to np-0007 -> confirmed snapshot retains effective label and
+    //    refuses backup on Home floor (FB0901) without creating snapshot 2!
+    relabel_s0001_to_np0007(&fix);
+    let refused = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        refused.code, 2,
+        "relabelled confirmed snapshot input must refuse backup: stdout={} stderr={}",
+        refused.stdout, refused.stderr
+    );
+    assert!(
+        refused.stderr.contains("FB0901"),
+        "stderr: {}",
+        refused.stderr
+    );
+    assert!(!fix.target_path().join("fieldbook-backup-0002").exists());
 }

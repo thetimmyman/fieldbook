@@ -53,6 +53,7 @@ Add a source or source version to the Corpus
 | `--metadata-only` | - | - | Append the register row without storing a copy of the original file |
 | `--confirm-public` | - | - | Confirm that the unlabelled file is public and may enter the repository Corpus |
 | `--recursive` | - | - | Descend into subfolders when adding a folder |
+| `--propose` | - | - | Propose files from the inbox into the review queue instead of writing to the Corpus |
 | `--json` | - | - | Print the report as a JSON object |
 
 ### `fieldbook new`
@@ -155,6 +156,13 @@ Check citations in an answer file (or `-` for standard input) against the permit
 |---|---|---|---|
 | `<INPUT>` | `INPUT` | - | Answer file path, or `-` to read from standard input (UTF-8, at most 1 MiB) |
 | `--json` | - | - | Print the report as a JSON object |
+
+### `fieldbook queue`
+
+Inspect and decide proposals waiting in the review queue
+
+| Argument / flag | Value | Default | Help |
+|---|---|---|---|
 
 ## Exit codes
 
@@ -977,6 +985,214 @@ Check citations in an answer file (or `-` for standard input) against the permit
         "public"
       ],
       "cuts": []
+    }
+  ],
+  "exit": 0
+}
+```
+
+### `queue-list`
+
+```json
+{
+  "report_version": 1,
+  "verb": "queue list",
+  "proposals": [
+    {
+      "id": "P-0001",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "a-cost-rule.txt",
+      "sha256": "6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0002",
+      "state": "stale",
+      "kind": "new_version",
+      "labels": [
+        "public"
+      ],
+      "file": "b-pricing-v3.txt",
+      "sha256": "fc9cb2289ad6526c27db48e26cc46c8747778ed2fbd50e11802615b6230d7bc4",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0003",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "c-unverified-model.txt",
+      "sha256": "9181d6e5336d8534d95aad00c5aee692b3e880c4ea3026d0e05a9f828c60f98c",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0004",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "d-verified-model.txt",
+      "sha256": "5e655ed617230b7d5b012c63c73c390dbe4a1abc3f45d19f1d3ebd7d3374c80b",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0005",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "e-scan.pdf",
+      "sha256": "2fb411633c6d9d45794a08d1e416543839480009b14b3a4de776f6639c6f9c5e"
+    }
+  ],
+  "counts": {
+    "proposed": 4,
+    "accepted": 1,
+    "rejected": 1,
+    "stale": 1
+  },
+  "exit": 0
+}
+```
+
+### `queue-show`
+
+```json
+{
+  "report_version": 1,
+  "verb": "queue show",
+  "id": "P-0001",
+  "state": "proposed",
+  "kind": "new_source",
+  "labels": [
+    "public"
+  ],
+  "writer": 0,
+  "candidate": {
+    "file": "a-cost-rule.txt",
+    "sha256": "6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642",
+    "bytes": 106
+  },
+  "extraction": {
+    "adapter": "plain@1",
+    "method": "plain",
+    "pages": 1,
+    "thin_pages": []
+  },
+  "source_choice": {
+    "kind": "new"
+  },
+  "checks": [],
+  "preview": {
+    "state": "available",
+    "files": [
+      {
+        "path": "corpus/sources/public/S-0004-v1.txt",
+        "sha256": "6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642",
+        "shown": "copy from inbox (6bc6219e3128)"
+      },
+      {
+        "path": "corpus/sources/text/S-0004-v1/p0001.txt",
+        "sha256": "6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642",
+        "shown": "Synthetic Regulation Text, part one.\nIssued by Synthetic Standards Board under CC0-1.0 for fixture tests.\n"
+      },
+      {
+        "path": "corpus/sources/text/S-0004-v1/extraction.toml",
+        "sha256": "ac6209a1b1cc84bf399206301054564e7cfd23744f05cf876053fe95555c5eec",
+        "shown": "tool = \"plain\"\ntool_version = \"1\"\nmethod = \"plain\"\npage_count = 1\nthin_pages = []\noriginal_sha256 = \"6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642\"\n[pages]\np0001 = \"6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642\"\n"
+      },
+      {
+        "path": "corpus/registers/sources.csv",
+        "sha256": "12f0927077b82da6ad98a96d8a0ce92120b551ad95ab1fee9b404282bb964fd8",
+        "shown": "  source_id = S-0004\n  version = 1\n  tag = -\n  title = Synthetic Regulation Text, part one\n  publisher = Synthetic Standards Board\n  source_kind = primary_law\n  source_role = -\n  authority_tier = A\n  licence = Synthetic CC0-1.0\n  source_family = -\n  family_basis = -\n  location = a-cost-rule.txt\n  sha256 = 6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642\n  published = -\n  effective_from = -\n  as_of = -\n  retrieved = 2026-03-01\n  lifecycle = active\n  supersedes = -\n  volatility = V2\n  handling = public\n  note = -\n  purpose = -\n  origin_system = -\n  origin_stream = -\n  origin_key = -\n  doc_kind = -\n  series = -\n"
+      }
+    ],
+    "affected": [
+      "corpus/S-0004",
+      "corpus/S-0004-v1"
+    ]
+  },
+  "row": {
+    "authority_tier": {
+      "value": "A",
+      "by": "rules@1",
+      "because": "Synthetic Regulation Text",
+      "rule": {
+        "id": "reg-tier",
+        "kind": "phrase"
+      }
+    },
+    "licence": {
+      "value": "Synthetic CC0-1.0",
+      "by": "rules@1",
+      "because": "CC0-1.0",
+      "rule": {
+        "id": "fixture-licence",
+        "kind": "phrase"
+      }
+    },
+    "publisher": {
+      "value": "Synthetic Standards Board",
+      "by": "rules@1",
+      "because": "Synthetic Standards Board",
+      "rule": {
+        "id": "fixture-agency",
+        "kind": "publisher"
+      }
+    },
+    "source_kind": {
+      "value": "primary_law",
+      "by": "rules@1",
+      "because": "Synthetic Regulation Text",
+      "rule": {
+        "id": "reg-text",
+        "kind": "phrase"
+      }
+    },
+    "title": {
+      "value": "Synthetic Regulation Text, part one",
+      "by": "rules@1",
+      "because": "Synthetic Regulation Text, part one.",
+      "rule": {
+        "id": "reg-title",
+        "kind": "phrase"
+      }
+    },
+    "volatility": {
+      "value": "V2",
+      "by": "rules@1",
+      "because": "Synthetic Regulation Text",
+      "rule": {
+        "id": "reg-vol",
+        "kind": "phrase"
+      }
+    }
+  },
+  "links": {
+    "related": [
+      {
+        "target": "S-0001-v1",
+        "score": 85
+      }
+    ]
+  },
+  "hints": [
+    {
+      "label": "np-0007",
+      "by": "rules@1",
+      "because": "synthetic hint for fixture tests"
     }
   ],
   "exit": 0

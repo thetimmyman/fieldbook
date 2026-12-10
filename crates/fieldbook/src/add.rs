@@ -235,10 +235,14 @@ fn add_one(
                     name: file_name.to_owned(),
                     result: AddFileResult::Refused,
                     id: None,
+                    proposal: None,
+                    ticket: None,
                     sha256: file_sha.as_str().to_owned(),
                     bytes: byte_len,
                     needs_extraction: false,
                     code: Some(type_refusal.code.id().to_owned()),
+                    adapter: None,
+                    cause: None,
                 },
                 observed_labels: None,
             },
@@ -272,10 +276,14 @@ fn add_one(
                         name: file_name.to_owned(),
                         result: AddFileResult::Refused,
                         id: None,
+                        proposal: None,
+                        ticket: None,
                         sha256: file_sha.as_str().to_owned(),
                         bytes: byte_len,
                         needs_extraction: false,
                         code: Some(refusal.code.id().to_owned()),
+                        adapter: None,
+                        cause: None,
                     },
                     observed_labels: None,
                 },
@@ -307,10 +315,14 @@ fn add_one(
                     name: file_name.to_owned(),
                     result: AddFileResult::Refused,
                     id: None,
+                    proposal: None,
+                    ticket: None,
                     sha256: file_sha.as_str().to_owned(),
                     bytes: byte_len,
                     needs_extraction: false,
                     code: Some(refusal.code.id().to_owned()),
+                    adapter: None,
+                    cause: None,
                 },
                 observed_labels: Some(refusal.labels.clone()),
             },
@@ -340,10 +352,14 @@ fn add_one(
                     name: file_name.to_owned(),
                     result: AddFileResult::Refused,
                     id: None,
+                    proposal: None,
+                    ticket: None,
                     sha256: file_sha.as_str().to_owned(),
                     bytes: byte_len,
                     needs_extraction: false,
                     code: Some(refusal.code.id().to_owned()),
+                    adapter: None,
+                    cause: None,
                 },
                 observed_labels: Some(refusal.labels.clone()),
             },
@@ -418,10 +434,14 @@ fn add_one(
                         name: file_name.to_owned(),
                         result: AddFileResult::Added,
                         id: Some(version_id.to_string()),
+                        proposal: None,
+                        ticket: None,
                         sha256: file_sha.as_str().to_owned(),
                         bytes: byte_len,
                         needs_extraction: needs_extraction(file_name),
                         code: None,
+                        adapter: None,
+                        cause: None,
                     },
                     observed_labels: Some(labels),
                 },
@@ -471,10 +491,14 @@ fn add_one(
                     name: file_name.to_owned(),
                     result: AddFileResult::Present,
                     id: Some(version_id.to_string()),
+                    proposal: None,
+                    ticket: None,
                     sha256: file_sha.as_str().to_owned(),
                     bytes: byte_len,
                     needs_extraction: needs_extraction(file_name),
                     code: None,
+                    adapter: None,
+                    cause: None,
                 },
                 observed_labels: Some(labels),
             },
@@ -501,10 +525,14 @@ fn add_one(
                         name: file_name.to_owned(),
                         result: AddFileResult::Added,
                         id: Some(plan.ids.version_id.to_string()),
+                        proposal: None,
+                        ticket: None,
                         sha256: file_sha.as_str().to_owned(),
                         bytes: byte_len,
                         needs_extraction: needs_extraction(file_name),
                         code: None,
+                        adapter: None,
+                        cause: None,
                     },
                     observed_labels: Some(labels),
                 },
@@ -559,8 +587,13 @@ fn run_single_file(
     };
 
     let exit = match step.entry.file.result {
-        AddFileResult::Added | AddFileResult::Present => EXIT_OK,
-        AddFileResult::Refused => EXIT_FINDINGS,
+        AddFileResult::Added
+        | AddFileResult::Present
+        | AddFileResult::Proposed
+        | AddFileResult::Waiting
+        | AddFileResult::Rejected
+        | AddFileResult::Deferred => EXIT_OK,
+        AddFileResult::Refused | AddFileResult::Failed => EXIT_FINDINGS,
     };
 
     let parent_dir = input_path.parent().unwrap_or_else(|| Path::new("."));
@@ -593,6 +626,13 @@ fn run_single_file(
                 )
             }
             AddFileResult::Refused => format!("refused {display_file}\n"),
+            AddFileResult::Proposed
+            | AddFileResult::Waiting
+            | AddFileResult::Rejected
+            | AddFileResult::Failed
+            | AddFileResult::Deferred => {
+                format!("{} {display_file}\n", file.result.as_str())
+            }
         }
     };
 
@@ -795,10 +835,14 @@ fn run_folder(args: &AddArgs, world: &dyn World, policy: &Policy, folder_path: &
                     name: cand.rel_name.clone(),
                     result: AddFileResult::Added,
                     id: Some(version_id.to_string()),
+                    proposal: None,
+                    ticket: None,
                     sha256: file_sha.as_str().to_owned(),
                     bytes: file_bytes.len() as u64,
                     needs_extraction: needs_extraction(&cand.rel_name),
                     code: None,
+                    adapter: None,
+                    cause: None,
                 },
                 observed_labels: Some(labels),
             },

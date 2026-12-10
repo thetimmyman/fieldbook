@@ -1,5 +1,7 @@
 //! JSON report shapes (`--json`, `AD-17`).
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::assist::{CiteReport, CiteStatus, ContextPack, FactVerdict};
@@ -7,6 +9,10 @@ use crate::audit::chain::RawEventObject;
 use crate::check::{Diagnostic, Report};
 use crate::date::CivilDate;
 use crate::labels::{LabelId, LabelSet, StoreId};
+use crate::pipeline::proposal::{
+    Proposal, ProposalBody, ProposalKind, ProposalState, SourceChoice,
+};
+use crate::pipeline::queue::{CheckSeverity, Checks, Header};
 use crate::ports::AdapterStatus;
 use crate::search::{DocEntry, Hit, Index, PageRow, Results, ShownRows, query_tokens};
 
@@ -389,18 +395,33 @@ pub enum AddFileResult {
     Added,
     /// Content hash was already present in `sources.csv`.
     Present,
-    /// Refused by type check, label context, store admission, or git guard.
+    /// Refused by type check, label context, store admission, extractor refusal, or git guard.
     Refused,
+    /// Queued as a new proposal by `add --propose`.
+    Proposed,
+    /// Content hash already has a waiting proposal in `queue/`.
+    Waiting,
+    /// Content hash was previously rejected in `queue/done/`.
+    Rejected,
+    /// Pipeline stage returned a typed failure (`StageError::Failed`).
+    Failed,
+    /// Pipeline stage deferred the candidate for Handoff (`StageError::Deferred`).
+    Deferred,
 }
 
 impl AddFileResult {
-    /// Returns the lowercase word (`"added"`, `"present"`, or `"refused"`).
+    /// Returns the lowercase result word.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Added => "added",
             Self::Present => "present",
             Self::Refused => "refused",
+            Self::Proposed => "proposed",
+            Self::Waiting => "waiting",
+            Self::Rejected => "rejected",
+            Self::Failed => "failed",
+            Self::Deferred => "deferred",
         }
     }
 }
@@ -411,20 +432,36 @@ impl AddFileResult {
 pub struct AddFileReport {
     /// Relative `/`-separated file name (or basename in single-file mode).
     pub name: String,
-    /// Per-file outcome (`added`, `present`, or `refused`).
+    /// Per-file outcome (`added`, `present`, `refused`, or `--propose` outcomes).
     pub result: AddFileResult,
     /// Allocated or matched version ID when `result` is `added` or `present`.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
+    /// Proposal ID (`P-nnnn`) when `result` is `proposed`, `waiting`, or `rejected`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub proposal: Option<String>,
+    /// Handoff ticket (`H-nnnn`) when `result` is `deferred`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ticket: Option<String>,
     /// 64-character lowercase hexadecimal SHA-256 digest of the input bytes.
     pub sha256: String,
     /// Byte length of the input file.
     pub bytes: u64,
     /// `true` when `result` is `added` or `present` and the file type needs text extraction.
     pub needs_extraction: bool,
-    /// Four-digit `FBxxxx` refusal code when `result` is `refused`.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    /// Four-digit `FBxxxx` refusal or failure code when `result` is `refused` or `failed`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
+    /// Selected extractor adapter id on an extractor typed refusal (`add --propose`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adapter: Option<String>,
+    /// Typed refusal cause word/description on an extractor refusal (`add --propose`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cause: Option<String>,
+}
+
+const fn is_zero_usize(v: &usize) -> bool {
+    *v == 0
 }
 
 /// Aggregate file counts in [`AddReport`].
@@ -432,22 +469,42 @@ pub struct AddFileReport {
 #[serde(deny_unknown_fields)]
 pub struct AddCounts {
     /// Number of files with `result == added`.
+    #[serde(default)]
     pub added: usize,
     /// Number of files with `result == present`.
+    #[serde(default)]
     pub present: usize,
     /// Number of files with `result == refused`.
+    #[serde(default)]
     pub refused: usize,
     /// Number of `added` or `present` files with `needs_extraction == true`.
+    #[serde(default)]
     pub needs_extraction: usize,
+    /// Number of files with `result == proposed` (omitted when zero).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub proposed: usize,
+    /// Number of files with `result == waiting` (omitted when zero).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub waiting: usize,
+    /// Number of files with `result == rejected` (omitted when zero).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub rejected: usize,
+    /// Number of files with `result == failed` (omitted when zero).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub failed: usize,
+    /// Number of files with `result == deferred` (omitted when zero).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub deferred: usize,
 }
 
-/// The `--json` and `reports/last-add.json` report produced by `fieldbook add` (`add-folder-mode`).
+/// The `--json` and `reports/last-add.json` report produced by `fieldbook add` (`add-folder-mode`)
+/// and `fieldbook add --propose` (`review-queue`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "RawAddReport")]
 pub struct AddReport {
     /// Report schema version (`1`).
     pub report_version: u32,
-    /// Always `"add"`.
+    /// `"add"` or `"add --propose"`.
     pub verb: String,
     /// Folder argument as passed on the command line (normalized to `/`), or `""` in single-file mode.
     pub dir: String,
@@ -486,7 +543,7 @@ impl TryFrom<RawAddReport> for AddReport {
                 raw.report_version
             ));
         }
-        if raw.verb != "add" {
+        if raw.verb != "add" && raw.verb != "add --propose" {
             return Err(format!("invalid AddReport verb `{}`", raw.verb));
         }
         if raw.labels.is_empty() {
@@ -901,6 +958,708 @@ impl CiteCheckReport {
             unresolved: report.unresolved,
             total: report.total,
             verdict: report.verdict_str().to_owned(),
+        }
+    }
+}
+
+/// JSON-compatible value converted from an opaque TOML proposal body table (`note`, `decision`,
+/// `regression_case`, `gap_question`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum JsonValue {
+    /// JSON `null`.
+    Null,
+    /// JSON boolean.
+    Bool(bool),
+    /// Signed 64-bit integer.
+    Int(i64),
+    /// Finite floating-point number.
+    Float(f64),
+    /// UTF-8 string.
+    String(String),
+    /// Ordered array.
+    Array(Vec<Self>),
+    /// Sorted key-value object.
+    Object(BTreeMap<String, Self>),
+}
+
+impl JsonValue {
+    /// Converts a validated [`toml::Value`] into a deterministic [`JsonValue`].
+    #[must_use]
+    pub fn from_toml(val: &toml::Value) -> Self {
+        match val {
+            toml::Value::String(s) => Self::String(s.clone()),
+            toml::Value::Integer(n) => Self::Int(*n),
+            toml::Value::Float(f) => Self::Float(*f),
+            toml::Value::Boolean(b) => Self::Bool(*b),
+            toml::Value::Datetime(dt) => Self::String(dt.to_string()),
+            toml::Value::Array(arr) => Self::Array(arr.iter().map(Self::from_toml).collect()),
+            toml::Value::Table(tbl) => Self::from_toml_table(tbl),
+        }
+    }
+
+    /// Converts a validated [`toml::Table`] into a [`JsonValue::Object`].
+    #[must_use]
+    pub fn from_toml_table(table: &toml::Table) -> Self {
+        let mut map = BTreeMap::new();
+        for (k, v) in table {
+            map.insert(k.clone(), Self::from_toml(v));
+        }
+        Self::Object(map)
+    }
+}
+
+/// One proposal header entry in [`QueueList`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueListItem {
+    /// Proposal identifier (`P-nnnn`).
+    pub id: String,
+    /// Proposal state (`proposed`, `accepted`, `rejected`, or `stale`).
+    pub state: String,
+    /// Proposal kind (`new_source`, `new_version`, `note`, `decision`, ...).
+    pub kind: String,
+    /// Sorted handling label ids.
+    pub labels: Vec<String>,
+    /// Candidate filename (file-backed kinds only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    /// Candidate 64-hex SHA-256 (file-backed kinds only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256: Option<String>,
+    /// Extracted page/window count (file-backed kinds with extraction only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pages: Option<u32>,
+    /// Count of thin pages (file-backed kinds with extraction only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thin_pages: Option<u32>,
+    /// Note title (`note` proposals only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// Decision spec identifier (`decision` proposals only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spec: Option<String>,
+}
+
+impl From<&Header> for QueueListItem {
+    fn from(h: &Header) -> Self {
+        Self {
+            id: h.id.clone(),
+            state: h.state.as_str().to_owned(),
+            kind: h.kind.as_str().to_owned(),
+            labels: h
+                .labels
+                .ids()
+                .iter()
+                .map(|id| id.as_str().to_owned())
+                .collect(),
+            file: h.file.clone(),
+            sha256: h.sha256.clone(),
+            pages: h.pages,
+            thin_pages: h.thin_pages,
+            title: h.title.clone(),
+            spec: h.spec.clone(),
+        }
+    }
+}
+
+/// Counts across all four queue states in [`QueueList`].
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueListCounts {
+    /// Count of `proposed` proposals.
+    pub proposed: usize,
+    /// Count of `accepted` proposals.
+    pub accepted: usize,
+    /// Count of `rejected` proposals.
+    pub rejected: usize,
+    /// Count of `stale` proposals.
+    pub stale: usize,
+}
+
+/// The `--json` report produced by `fieldbook queue list` (`review-queue` step 6).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueList {
+    /// Report schema version (`1`).
+    pub report_version: u32,
+    /// Always `"queue list"`.
+    pub verb: String,
+    /// Listed proposal headers.
+    pub proposals: Vec<QueueListItem>,
+    /// Totals across every queue state.
+    pub counts: QueueListCounts,
+    /// Process exit code (`0`).
+    pub exit: u8,
+}
+
+impl QueueList {
+    /// Builds a [`QueueList`] from all scanned `headers`, filtering `proposals` by `all` while
+    /// keeping `counts` across every state.
+    #[must_use]
+    pub fn from_headers(headers: &[Header], all: bool) -> Self {
+        let mut counts = QueueListCounts::default();
+        let mut proposals = Vec::new();
+        for h in headers {
+            match h.state {
+                ProposalState::Proposed => counts.proposed += 1,
+                ProposalState::Accepted => counts.accepted += 1,
+                ProposalState::Rejected => counts.rejected += 1,
+                ProposalState::Stale => counts.stale += 1,
+            }
+            if all || matches!(h.state, ProposalState::Proposed | ProposalState::Stale) {
+                proposals.push(QueueListItem::from(h));
+            }
+        }
+        Self {
+            report_version: REPORT_VERSION,
+            verb: "queue list".to_owned(),
+            proposals,
+            counts,
+            exit: 0,
+        }
+    }
+}
+
+/// Stream origin block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowOrigin {
+    /// Configured system identifier.
+    pub system: String,
+    /// Configured stream identifier.
+    pub stream: String,
+    /// Stream-local item key.
+    pub key: String,
+    /// Declared source `as_of`.
+    pub as_of: String,
+    /// Retrieval civil date.
+    pub retrieved: String,
+    /// Replaced version id (`new_version` only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub base: Option<String>,
+    /// Vintage series id.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub series: Option<String>,
+    /// `true` when pulled from a workbook.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub workbook: bool,
+}
+
+/// Candidate metadata block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowCandidate {
+    /// Candidate filename relative to inbox.
+    pub file: String,
+    /// Lowercase 64-hex SHA-256 of candidate bytes.
+    pub sha256: String,
+    /// Byte length of candidate file.
+    pub bytes: u64,
+}
+
+/// Extraction summary block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowExtraction {
+    /// Extractor adapter id.
+    pub adapter: String,
+    /// Canonical extraction method name.
+    pub method: String,
+    /// Extracted page/window count.
+    pub pages: u32,
+    /// 1-based thin page numbers.
+    pub thin_pages: Vec<u32>,
+}
+
+/// Persisted or resolved source-target selection in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowSourceChoice {
+    /// `"unresolved"`, `"new"`, or `"existing"`.
+    pub kind: String,
+    /// Target `S-nnnn` when `kind == "existing"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+impl From<&SourceChoice> for QueueShowSourceChoice {
+    fn from(choice: &SourceChoice) -> Self {
+        match choice {
+            SourceChoice::Unresolved => Self {
+                kind: "unresolved".to_owned(),
+                id: None,
+            },
+            SourceChoice::New => Self {
+                kind: "new".to_owned(),
+                id: None,
+            },
+            SourceChoice::Existing(id) => Self {
+                kind: "existing".to_owned(),
+                id: Some(id.as_str().to_owned()),
+            },
+        }
+    }
+}
+
+/// Rule metadata attached to a [`QueueShowRowField`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowRule {
+    /// Rule identifier from `rules.toml`.
+    pub id: String,
+    /// Rule kind (`phrase`, `publisher`, or `id_shape`).
+    pub kind: String,
+}
+
+/// One judged cell entry in [`QueueShow::row`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowRowField {
+    /// Proposed or edited value.
+    pub value: String,
+    /// Attribution (`rules@1`, `person`, `origin`, `model:...`).
+    pub by: String,
+    /// Supporting quote or identifier.
+    pub because: String,
+    /// Optional rule provenance.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rule: Option<QueueShowRule>,
+}
+
+/// `[reclassify]` body block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowReclassify {
+    /// Target source version (`S-nnnn-vN`).
+    pub source_version: String,
+    /// Optional target `doc_kind`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub doc_kind: Option<String>,
+    /// Optional target `series`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub series: Option<String>,
+}
+
+/// One related item reference in [`QueueShowLinks`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowRelatedLink {
+    /// Target Corpus identifier.
+    pub target: String,
+    /// Optional search score.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub score: Option<u32>,
+}
+
+/// `[links]` block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowLinks {
+    /// Candidate `version_of` source ids.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub version_of: Vec<String>,
+    /// Related unit or row references.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub related: Vec<QueueShowRelatedLink>,
+    /// Answered open question ids.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub answers: Vec<String>,
+}
+
+/// One handling label hint in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowHint {
+    /// Suggested label identifier.
+    pub label: String,
+    /// Attribution string.
+    pub by: String,
+    /// Justification text.
+    pub because: String,
+}
+
+/// One failed pre-check entry in [`QueueShow::checks`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueCheckReport {
+    /// Pre-check name (`source`, `provenance`, or `extraction`).
+    pub check: String,
+    /// Catalogue code (`FB0820`, `FB0917`, or `FB0825`).
+    pub code: String,
+    /// Severity (`error` or `warning`).
+    pub severity: String,
+    /// Offending audit sequence number (`FB0917` only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seq: Option<u64>,
+}
+
+/// One planned write file entry inside [`QueueShowPreview::Available`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowPreviewFile {
+    /// Target store-relative path.
+    pub path: String,
+    /// Expected 64-hex SHA-256 of the file bytes.
+    pub sha256: String,
+    /// Safe human summary of what the file gains (new file / appended lines / register row).
+    pub shown: String,
+}
+
+/// Closed reason word explaining why a planned preview is unavailable (`review-queue` step 6).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum QueuePreviewReason {
+    /// Source file is missing or changed (`FB0820`).
+    Stale,
+    /// Pre-check, authorization, provenance, or admission refused planning.
+    Refused,
+    /// Multiple source matches require an explicit `--source-choice`.
+    UnresolvedSource,
+    /// Proposal kind is not built in this binary.
+    KindNotBuilt,
+    /// Proposal is already completed (`accepted` or `rejected`).
+    Completed,
+    /// Required fields are missing or preview could not be computed.
+    Unavailable,
+}
+
+impl QueuePreviewReason {
+    /// Lowercase snake_case reason word.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Stale => "stale",
+            Self::Refused => "refused",
+            Self::UnresolvedSource => "unresolved_source",
+            Self::KindNotBuilt => "kind_not_built",
+            Self::Completed => "completed",
+            Self::Unavailable => "unavailable",
+        }
+    }
+}
+
+/// Planned-write preview block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "state", rename_all = "lowercase")]
+pub enum QueueShowPreview {
+    /// Preview is available in exact planned write order (register last).
+    Available {
+        /// Planned files in write order.
+        files: Vec<QueueShowPreviewFile>,
+        /// Store-qualified affected record references.
+        affected: Vec<String>,
+    },
+    /// Preview is unavailable for a closed reason.
+    Unavailable {
+        /// Closed reason word.
+        reason: QueuePreviewReason,
+    },
+}
+
+/// Recorded completion outcome in [`QueueShow`] for `accepted` or `rejected` proposals.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowCompletion {
+    /// `"accepted"` or `"rejected"`.
+    pub outcome: String,
+    /// Audit sequence number of the `queue.accept` or `queue.reject` event when found.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seq: Option<u64>,
+    /// Store-qualified accepted record references (empty when rejected).
+    pub ids: Vec<String>,
+    /// Retained source choice when applicable.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_choice: Option<QueueShowSourceChoice>,
+}
+
+/// One AI call provenance entry in [`QueueShowAi`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowAiCall {
+    /// Journal sequence number cited by the proposal.
+    pub seq: u64,
+    /// Model adapter identifier.
+    pub adapter: String,
+    /// Prompt template identifier.
+    pub template: String,
+    /// Recorded model output SHA-256.
+    pub output_sha256: String,
+    /// `true` solely when `verify_provenance` resolved `(seq, output_sha256)` in the audit log.
+    pub verified: bool,
+}
+
+/// `[ai]` provenance block in [`QueueShow`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QueueShowAi {
+    /// Outbound request labels.
+    pub request_labels: Vec<String>,
+    /// Outbound input references.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub inputs: Vec<AddInputRef>,
+    /// Recorded AI calls with provenance verification results.
+    pub calls: Vec<QueueShowAiCall>,
+    /// Count of dropped model suggestions.
+    pub dropped: usize,
+}
+
+/// The `--json` report produced by `fieldbook queue show` (`review-queue` step 6).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct QueueShow {
+    /// Report schema version (`1`).
+    pub report_version: u32,
+    /// Always `"queue show"`.
+    pub verb: String,
+    /// Proposal identifier (`P-nnnn`).
+    pub id: String,
+    /// Effective proposal state (`proposed`, `accepted`, `rejected`, or `stale`).
+    pub state: String,
+    /// Proposal kind (`new_source`, `new_version`, `note`, `decision`, ...).
+    pub kind: String,
+    /// Handling label ids.
+    pub labels: Vec<String>,
+    /// Writer digits (`0` at home).
+    pub writer: u32,
+    /// Stream origin block when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<QueueShowOrigin>,
+    /// Candidate file metadata when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub candidate: Option<QueueShowCandidate>,
+    /// Extraction summary when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub extraction: Option<QueueShowExtraction>,
+    /// Source choice when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_choice: Option<QueueShowSourceChoice>,
+    /// Failed pre-checks in step-7 order.
+    pub checks: Vec<QueueCheckReport>,
+    /// Admission preview (`available` or `unavailable`).
+    pub preview: QueueShowPreview,
+    /// Recorded completion facts (absent while waiting).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub completion: Option<QueueShowCompletion>,
+    /// Suggested and edited source cells (`new_source` / `new_version`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub row: Option<BTreeMap<String, QueueShowRowField>>,
+    /// Reclassification target (`reclassify`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reclassify: Option<QueueShowReclassify>,
+    /// Correlator links when non-empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub links: Option<QueueShowLinks>,
+    /// Label hints when non-empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hints: Vec<QueueShowHint>,
+    /// Model provenance block when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ai: Option<QueueShowAi>,
+    /// Opaque `regression_case` table when `kind == "regression_case"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub regression_case: Option<JsonValue>,
+    /// Opaque `gap_question` table when `kind == "gap_question"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gap_question: Option<JsonValue>,
+    /// Opaque `note` table when `kind == "note"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<JsonValue>,
+    /// Opaque `decision` table when `kind == "decision"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub decision: Option<JsonValue>,
+    /// Process exit code (`1` when any check has error severity, else `0`).
+    pub exit: u8,
+}
+
+impl QueueShow {
+    /// Builds a [`QueueShow`] from a parsed [`Proposal`], its pre-check [`Checks`], computed
+    /// [`QueueShowPreview`], and optional [`QueueShowCompletion`].
+    #[must_use]
+    pub fn from_proposal(
+        proposal: &Proposal,
+        checks: &Checks,
+        preview: QueueShowPreview,
+        completion: Option<QueueShowCompletion>,
+    ) -> Self {
+        let effective_state = if proposal.state == ProposalState::Proposed && checks.is_stale() {
+            ProposalState::Stale
+        } else {
+            proposal.state
+        };
+
+        let origin = proposal.origin.as_ref().map(|o| QueueShowOrigin {
+            system: o.system.clone(),
+            stream: o.stream.clone(),
+            key: o.key.clone(),
+            as_of: o.as_of.to_string(),
+            retrieved: o.retrieved.to_string(),
+            base: o.base.as_ref().map(|b| b.as_str().to_owned()),
+            series: o.series.clone(),
+            workbook: o.workbook,
+        });
+
+        let candidate = proposal.candidate.as_ref().map(|c| QueueShowCandidate {
+            file: c.file.clone(),
+            sha256: c.sha256.clone(),
+            bytes: c.bytes,
+        });
+
+        let extraction = proposal.extraction.as_ref().map(|e| QueueShowExtraction {
+            adapter: e.adapter.clone(),
+            method: e.method.clone(),
+            pages: e.pages,
+            thin_pages: e.thin_pages.clone(),
+        });
+
+        let source_choice = proposal
+            .source_choice
+            .as_ref()
+            .map(QueueShowSourceChoice::from);
+
+        let check_rows: Vec<QueueCheckReport> = checks
+            .findings
+            .iter()
+            .map(|f| QueueCheckReport {
+                check: f.check.as_str().to_owned(),
+                code: f.code.id().to_owned(),
+                severity: f.severity.as_str().to_owned(),
+                seq: f.seq,
+            })
+            .collect();
+
+        let mut row_map = None;
+        let mut reclassify = None;
+        let mut regression_case = None;
+        let mut gap_question = None;
+        let mut note = None;
+        let mut decision = None;
+
+        match &proposal.body {
+            ProposalBody::Row(row) => {
+                let mut map = BTreeMap::new();
+                for (field, judged) in row {
+                    map.insert(
+                        field.as_str().to_owned(),
+                        QueueShowRowField {
+                            value: judged.value.clone(),
+                            by: judged.by.format(),
+                            because: judged.because.clone(),
+                            rule: judged.rule.as_ref().map(|r| QueueShowRule {
+                                id: r.id.clone(),
+                                kind: r.kind.as_str().to_owned(),
+                            }),
+                        },
+                    );
+                }
+                row_map = Some(map);
+            }
+            ProposalBody::Reclassify {
+                source_version,
+                doc_kind,
+                series,
+            } => {
+                reclassify = Some(QueueShowReclassify {
+                    source_version: source_version.as_str().to_owned(),
+                    doc_kind: doc_kind.map(|dk| dk.as_str().to_owned()),
+                    series: series.clone(),
+                });
+            }
+            ProposalBody::Opaque(table) => {
+                let val = JsonValue::from_toml_table(table);
+                match proposal.kind {
+                    ProposalKind::RegressionCase => regression_case = Some(val),
+                    ProposalKind::GapQuestion => gap_question = Some(val),
+                    ProposalKind::Note => note = Some(val),
+                    ProposalKind::Decision => decision = Some(val),
+                    ProposalKind::NewSource
+                    | ProposalKind::NewVersion
+                    | ProposalKind::Reclassify => {}
+                }
+            }
+        }
+
+        let links = if proposal.links.is_empty() {
+            None
+        } else {
+            Some(QueueShowLinks {
+                version_of: proposal
+                    .links
+                    .version_of
+                    .iter()
+                    .map(|id| id.as_str().to_owned())
+                    .collect(),
+                related: proposal
+                    .links
+                    .related
+                    .iter()
+                    .map(|r| QueueShowRelatedLink {
+                        target: r.target.clone(),
+                        score: r.score,
+                    })
+                    .collect(),
+                answers: proposal.links.answers.clone(),
+            })
+        };
+
+        let hints: Vec<QueueShowHint> = proposal
+            .hints
+            .iter()
+            .map(|h| QueueShowHint {
+                label: h.label.as_str().to_owned(),
+                by: h.by.format(),
+                because: h.because.clone(),
+            })
+            .collect();
+
+        let ai = proposal.ai.as_ref().map(|rec| QueueShowAi {
+            request_labels: rec
+                .request_labels
+                .ids()
+                .iter()
+                .map(|id| id.as_str().to_owned())
+                .collect(),
+            inputs: rec
+                .inputs
+                .iter()
+                .map(|item| AddInputRef {
+                    store: item.store,
+                    id: item.id.clone(),
+                })
+                .collect(),
+            calls: rec
+                .calls
+                .iter()
+                .enumerate()
+                .map(|(idx, call)| QueueShowAiCall {
+                    seq: call.seq,
+                    adapter: call.adapter.clone(),
+                    template: call.template.clone(),
+                    output_sha256: call.output_sha256.clone(),
+                    verified: checks.verified_calls.get(idx).copied().unwrap_or(false),
+                })
+                .collect(),
+            dropped: rec.dropped,
+        });
+
+        let exit = u8::from(
+            checks
+                .findings
+                .iter()
+                .any(|f| f.severity == CheckSeverity::Error),
+        );
+
+        Self {
+            report_version: REPORT_VERSION,
+            verb: "queue show".to_owned(),
+            id: proposal.id.clone(),
+            state: effective_state.as_str().to_owned(),
+            kind: proposal.kind.as_str().to_owned(),
+            labels: proposal
+                .labels
+                .ids()
+                .iter()
+                .map(|id| id.as_str().to_owned())
+                .collect(),
+            writer: proposal.writer,
+            origin,
+            candidate,
+            extraction,
+            source_choice,
+            checks: check_rows,
+            preview,
+            completion,
+            row: row_map,
+            reclassify,
+            links,
+            hints,
+            ai,
+            regression_case,
+            gap_question,
+            note,
+            decision,
+            exit,
         }
     }
 }

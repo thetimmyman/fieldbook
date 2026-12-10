@@ -1,0 +1,7 @@
+verb = "queue accept"
+args = ["P-0001"]
+state = "state-queue"
+
+[expect]
+code = "FB0822"
+status = 1

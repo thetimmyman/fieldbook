@@ -1,0 +1,43 @@
+proposal_version = 1
+state = "proposed"
+kind = "new_source"
+labels = ["public"]
+writer = 0
+
+[candidate]
+file = "e-scan.pdf"
+sha256 = "2fb411633c6d9d45794a08d1e416543839480009b14b3a4de776f6639c6f9c5e"
+bytes = 62
+
+[source_choice]
+kind = "new"
+
+[row.title]
+value = "Synthetic Scanned PDF"
+by = "person"
+because = ""
+
+[row.publisher]
+value = "Synthetic Standards Board"
+by = "person"
+because = ""
+
+[row.source_kind]
+value = "primary_law"
+by = "person"
+because = ""
+
+[row.authority_tier]
+value = "A"
+by = "person"
+because = ""
+
+[row.licence]
+value = "Synthetic CC0-1.0"
+by = "person"
+because = ""
+
+[row.volatility]
+value = "V2"
+by = "person"
+because = ""

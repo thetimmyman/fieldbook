@@ -4,31 +4,44 @@ use fieldbook_core::strings;
 
 use crate::chip;
 use crate::csp::CSP_STATIC;
-use crate::desk::{PAGES, activity, backup, import};
+use crate::desk::{PAGES, activity, backup, import, queue};
 use crate::links::escape_html;
 
 /// The page title shared by the desk header.
 pub const DESK_TITLE: &str = "Desk";
 
-/// Renders one desk page: the header links, the title, the written time, the refresh chip and
-/// `body`.
+/// Renders one top-level desk page (`pages/*.html`): the header links, the title, the written
+/// time, the refresh chip and `body`.
 ///
 /// `written_utc` is the UTC time captured once by the binary handler from `World::now()`; the
 /// page states it and never implies a fresher observation than it is.
 #[must_use]
 pub fn frame(title: &str, written_utc: &str, body: &str) -> String {
+    frame_with_prefix(title, written_utc, body, "")
+}
+
+/// Renders one nested detail desk page (`pages/queue/P-nnnn.html`) with `../` asset and header
+/// navigation links.
+#[must_use]
+pub fn frame_detail(title: &str, written_utc: &str, body: &str) -> String {
+    frame_with_prefix(title, written_utc, body, "../")
+}
+
+fn frame_with_prefix(title: &str, written_utc: &str, body: &str, prefix: &str) -> String {
     let escaped_title = escape_html(title);
     let links = PAGES
         .iter()
+        .filter(|page| !page.path.contains("P-nnnn"))
         .map(|page| {
             let current = if page.name == title {
                 " aria-current=\"page\""
             } else {
                 ""
             };
+            let href = format!("{prefix}{}", page_file(page.path));
             format!(
                 "<a href=\"{}\"{}>{}</a>",
-                escape_html(page_file(page.path)),
+                escape_html(&href),
                 current,
                 escape_html(page.name)
             )
@@ -37,6 +50,8 @@ pub fn frame(title: &str, written_utc: &str, body: &str) -> String {
         .join(" · ");
     let refresh = chip::quote("Write the desk pages", &[])
         .map_or_else(|_| String::new(), |c| chip::render(&c));
+    let css = format!("{prefix}assets/app.css");
+    let js = format!("{prefix}assets/app.js");
     format!(
         concat!(
             "<!DOCTYPE html>\n",
@@ -69,8 +84,8 @@ pub fn frame(title: &str, written_utc: &str, body: &str) -> String {
         csp = CSP_STATIC,
         title = escaped_title,
         product = strings::binary(),
-        css = "assets/app.css",
-        js = "assets/app.js",
+        css = escape_html(&css),
+        js = escape_html(&js),
         desk = DESK_TITLE,
         links = links,
         written = escape_html(written_utc),
@@ -90,8 +105,8 @@ pub fn route_name(path: &str) -> Option<&'static str> {
     PAGES.iter().find(|p| p.path == path).map(|p| p.name)
 }
 
-/// The three page titles, so a caller can name a page without importing each module.
+/// The top-level desk page titles, so a caller can name a page without importing each module.
 #[must_use]
-pub const fn titles() -> [&'static str; 3] {
-    [import::TITLE, activity::TITLE, backup::TITLE]
+pub const fn titles() -> [&'static str; 4] {
+    [import::TITLE, activity::TITLE, backup::TITLE, queue::TITLE]
 }

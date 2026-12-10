@@ -504,6 +504,184 @@ pub fn make_dir_in_root(audited: &Audited, root: &RootPath, path: &Path) -> Resu
     std::fs::create_dir_all(&resolved).map_err(|err| Error::new(path, err.to_string()))
 }
 
+fn is_symlink_or_reparse(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt as _;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+/// Resolves `path` strictly below `root` without dereferencing any symlink below `root`.
+///
+/// Resolves `root` itself (so OS temp-dir symlinks above `root` work), rejects any `..` escape or
+/// path outside `root`, and inspects every existing component below the canonical root with
+/// [`std::fs::symlink_metadata`], immediately returning [`Error::OutOfScope`] if any component is
+/// a symlink or Windows reparse point.
+fn reject_symlink_components_under(root: &RootPath, path: &Path) -> Result<PathBuf, Error> {
+    let raw_target = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        root.path().join(path)
+    };
+    if path.as_os_str().is_empty() {
+        return Err(Error::OutOfScope(raw_target));
+    }
+
+    let canon_root = crate::io::root::resolve_canonical_with_tail(Path::new("."), root.path())
+        .map_err(|_| Error::OutOfScope(raw_target.clone()))?;
+
+    let rel_tail = if path.is_absolute() {
+        let stripped = path
+            .strip_prefix(root.path())
+            .or_else(|_| path.strip_prefix(&canon_root))
+            .map_err(|_| Error::OutOfScope(raw_target.clone()))?;
+        if stripped.as_os_str().is_empty() {
+            return Err(Error::OutOfScope(raw_target));
+        }
+        stripped.to_path_buf()
+    } else {
+        path.to_path_buf()
+    };
+
+    let mut cur = canon_root.clone();
+    for comp in rel_tail.components() {
+        match comp {
+            Component::CurDir => {}
+            Component::ParentDir | Component::RootDir | Component::Prefix(_) => {
+                return Err(Error::OutOfScope(raw_target));
+            }
+            Component::Normal(part) => {
+                let next = cur.join(part);
+                match std::fs::symlink_metadata(&next) {
+                    Ok(meta) => {
+                        if is_symlink_or_reparse(&meta) {
+                            return Err(Error::OutOfScope(raw_target));
+                        }
+                        cur = next;
+                    }
+                    Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                        cur = next;
+                    }
+                    Err(_) => {
+                        return Err(Error::OutOfScope(raw_target));
+                    }
+                }
+            }
+        }
+    }
+
+    if !cur.starts_with(&canon_root) || cur == canon_root {
+        return Err(Error::OutOfScope(raw_target));
+    }
+
+    Ok(cur)
+}
+
+/// Atomically rename a regular file from `from` to `to` inside a state root under `audited`
+/// (`review-queue` step 3).
+///
+/// Refuses with [`Error::OutOfScope`] if `root.store() != StoreId::State`, `audited` has no active
+/// lease or is recovery-only, either path escapes `root` or traverses any symlink below `root`,
+/// `from` is not an existing regular file, or `to` already exists (never replacing an unrelated
+/// existing target).
+///
+/// # Errors
+///
+/// Returns [`Error::OutOfScope`] on scope, symlink, or target-collision violations, or
+/// [`Error::Io`] on filesystem failures.
+pub fn rename_in_root(
+    audited: &Audited,
+    root: &RootPath,
+    from: &Path,
+    to: &Path,
+) -> Result<(), Error> {
+    if root.store() != StoreId::State || !audited.has_active_lease() || audited.is_recovery_only() {
+        return Err(Error::OutOfScope(from.to_path_buf()));
+    }
+    let resolved_from = reject_symlink_components_under(root, from)?;
+    let resolved_to = reject_symlink_components_under(root, to)?;
+
+    let from_meta = match std::fs::symlink_metadata(&resolved_from) {
+        Ok(m) => m,
+        Err(err) => return Err(Error::new(from, err.to_string())),
+    };
+    if is_symlink_or_reparse(&from_meta) || !from_meta.is_file() {
+        return Err(Error::OutOfScope(from.to_path_buf()));
+    }
+
+    match std::fs::symlink_metadata(&resolved_to) {
+        Ok(_) => return Err(Error::OutOfScope(to.to_path_buf())),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+        Err(err) => return Err(Error::new(to, err.to_string())),
+    }
+
+    if let Some(parent) = resolved_to.parent() {
+        std::fs::create_dir_all(parent).map_err(|err| Error::new(parent, err.to_string()))?;
+        let _ = reject_symlink_components_under(root, to)?;
+    }
+
+    std::fs::rename(&resolved_from, &resolved_to).map_err(|err| Error::new(to, err.to_string()))
+}
+
+/// Remove a regular file strictly inside a state root under `audited` (no-op when absent).
+///
+/// # Errors
+///
+/// Returns [`Error::OutOfScope`] if `root.store() != StoreId::State`, `audited` lacks an active
+/// lease or is recovery-only, `path` escapes `root`, traverses any symlink below `root`, or is a
+/// symlink/directory; returns [`Error::Io`] on filesystem failure.
+pub fn remove_state_file(audited: &Audited, root: &RootPath, path: &Path) -> Result<(), Error> {
+    if root.store() != StoreId::State || !audited.has_active_lease() || audited.is_recovery_only() {
+        return Err(Error::OutOfScope(path.to_path_buf()));
+    }
+    let resolved = reject_symlink_components_under(root, path)?;
+    match std::fs::symlink_metadata(&resolved) {
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(Error::new(path, err.to_string())),
+        Ok(meta) => {
+            if is_symlink_or_reparse(&meta) || !meta.is_file() {
+                return Err(Error::OutOfScope(path.to_path_buf()));
+            }
+            std::fs::remove_file(&resolved).map_err(|err| Error::new(path, err.to_string()))
+        }
+    }
+}
+
+/// Remove a subdirectory tree strictly inside a state root under `audited` (no-op when absent).
+///
+/// Used by `after_accept` to retire `staging/<sha256>/` after acceptance.
+///
+/// # Errors
+///
+/// Returns [`Error::OutOfScope`] if `root.store() != StoreId::State`, `audited` lacks an active
+/// lease or is recovery-only, `path` escapes `root`, traverses any symlink below `root`, or is a
+/// symlink/non-directory; returns [`Error::Io`] on filesystem failure.
+pub fn remove_state_dir(audited: &Audited, root: &RootPath, path: &Path) -> Result<(), Error> {
+    if root.store() != StoreId::State || !audited.has_active_lease() || audited.is_recovery_only() {
+        return Err(Error::OutOfScope(path.to_path_buf()));
+    }
+    let resolved = reject_symlink_components_under(root, path)?;
+    match std::fs::symlink_metadata(&resolved) {
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(Error::new(path, err.to_string())),
+        Ok(meta) => {
+            if is_symlink_or_reparse(&meta) || !meta.is_dir() {
+                return Err(Error::OutOfScope(path.to_path_buf()));
+            }
+            clear_readonly_recursive(&resolved)?;
+            std::fs::remove_dir_all(&resolved).map_err(|err| Error::new(path, err.to_string()))
+        }
+    }
+}
+
 /// Reset the drill directory under `<state_root>/drill`.
 ///
 /// Refuses with [`Error::OutOfScope`] unless `state_root.store() == StoreId::State`, `audited`
