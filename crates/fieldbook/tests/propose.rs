@@ -782,6 +782,12 @@ fn unwritable_journal_exits_3_and_writes_no_proposal() {
         perms.set_mode(0o444);
         std::fs::set_permissions(&journal, perms).expect("chmod 444");
     }
+    #[cfg(not(unix))]
+    {
+        let mut perms = std::fs::metadata(&journal).expect("meta").permissions();
+        perms.set_readonly(true);
+        std::fs::set_permissions(&journal, perms).expect("set readonly");
+    }
 
     let out = fieldbook::run(
         &[
@@ -799,6 +805,12 @@ fn unwritable_journal_exits_3_and_writes_no_proposal() {
         let mut perms = std::fs::metadata(&journal).expect("meta").permissions();
         perms.set_mode(0o644);
         std::fs::set_permissions(&journal, perms).expect("restore chmod 644");
+    }
+    #[cfg(not(unix))]
+    {
+        let mut perms = std::fs::metadata(&journal).expect("meta").permissions();
+        perms.set_readonly(false);
+        std::fs::set_permissions(&journal, perms).expect("restore readonly");
     }
 
     assert_eq!(

@@ -1891,6 +1891,12 @@ fn unwritable_journal_makes_accept_exit_3() {
         perms.set_mode(0o444);
         std::fs::set_permissions(&journal, perms).expect("chmod 444");
     }
+    #[cfg(not(unix))]
+    {
+        let mut perms = std::fs::metadata(&journal).expect("meta").permissions();
+        perms.set_readonly(true);
+        std::fs::set_permissions(&journal, perms).expect("set readonly");
+    }
 
     let out = fieldbook::run(
         &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
@@ -1903,6 +1909,12 @@ fn unwritable_journal_makes_accept_exit_3() {
         let mut perms = std::fs::metadata(&journal).expect("meta").permissions();
         perms.set_mode(0o644);
         std::fs::set_permissions(&journal, perms).expect("restore 644");
+    }
+    #[cfg(not(unix))]
+    {
+        let mut perms = std::fs::metadata(&journal).expect("meta").permissions();
+        perms.set_readonly(false);
+        std::fs::set_permissions(&journal, perms).expect("restore readonly");
     }
 
     assert_eq!(
