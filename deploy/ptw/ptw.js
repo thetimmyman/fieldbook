@@ -428,7 +428,25 @@
     const hay = `${(o && o.family) || ""} ${(o && o.product) || ""} ${(o && o.title) || ""}`.toLowerCase();
     let key = "";
     let inferredLabel = "";
-    if (/\btank\b|\b120\s*mm\s+tank\b/.test(hay)) {
+    if (/^tank(?:\d|$|[\s_-])/.test(famLow)) {
+      key = "tank";
+      inferredLabel = formatFamilyDisplay(o.family);
+    } else if (/^artillery(?:\d|$|[\s_-])/.test(famLow)) {
+      key = "artillery";
+      inferredLabel = formatFamilyDisplay(o.family);
+    } else if (/^mortar(?:\d|$|[\s_-])/.test(famLow)) {
+      key = "mortar";
+      inferredLabel = formatFamilyDisplay(o.family);
+    } else if (/^medium(?:\d|$|[\s_-])/.test(famLow)) {
+      key = "medium";
+      inferredLabel = formatFamilyDisplay(o.family);
+    } else if (/^small(?:\d|$|[\s_-])/.test(famLow)) {
+      key = "small";
+      inferredLabel = formatFamilyDisplay(o.family);
+    } else if (/^grenade(?:\d|$|[\s_-])/.test(famLow)) {
+      key = "grenade";
+      inferredLabel = formatFamilyDisplay(o.family);
+    } else if (/\btank\b|\b120\s*mm\s+tank\b/.test(hay)) {
       key = "tank";
       inferredLabel = "Tank";
     } else if (/grenade|\b40\s*mm\b/.test(hay)) {
@@ -443,7 +461,7 @@
     } else if (/medium|\b20\s*mm\b|\b25\s*mm\b|\b30\s*mm\b/.test(hay)) {
       key = "medium";
       inferredLabel = "Medium Cal.";
-    } else if (famLow === "small" || /\bsmall\s*(?:arms|cal(?:iber)?)\b|\b5\.56\b|\b7\.62\b/.test(hay)) {
+    } else if (/\bsmall\s*(?:arms|cal(?:iber)?)\b|\b5\.56\b|\b7\.62\b/.test(hay)) {
       key = "small";
       inferredLabel = "Small Arms";
     } else if (/ammunition\s+plant|\bgoco\b|\bindustrial\b/.test(hay)) {
@@ -628,11 +646,14 @@
     else if (unitUp === "M" || /\bMILLIONS?\b|\bMN\b|\bMIL\b|\d\s*M\b/.test(ctx)) suffix = "M";
     else if (unitUp === "K" || /\bTHOUSANDS?\b|\d\s*K\b/.test(ctx)) suffix = "K";
 
-    const numMatch = s.match(/-?\d[\d,]*(?:\.\d+)?/);
+    const isParenNeg = /^\s*\([^)]*\d[^)]*\)\s*$/.test(s);
+    const isLeadingNeg = /^\s*[-−]/.test(s);
+    const numMatch = s.match(/[-−]?\d[\d,]*(?:\.\d+)?/);
     if (!numMatch) return s;
-    const n = Number(numMatch[0].replace(/,/g, ""));
+    const n = Number(numMatch[0].replace(/−/g, "-").replace(/,/g, ""));
     if (!Number.isFinite(n)) return s;
-    const sign = n < 0 ? "-" : "";
+    const isNeg = n < 0 || isParenNeg || isLeadingNeg;
+    const sign = isNeg && n !== 0 ? "-" : "";
     const abs = Math.abs(n);
     const formatted = abs.toLocaleString("en-US", {
       maximumFractionDigits: abs >= 100 ? 0 : 1,
