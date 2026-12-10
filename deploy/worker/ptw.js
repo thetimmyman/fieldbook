@@ -10,6 +10,8 @@ const ALLOWED_PTW_PATHS = [
   /^\/api\/ptw\/competitors\/[A-Za-z0-9._-]+$/,
   /^\/api\/ptw\/price-ledger$/,
   /^\/api\/ptw\/opportunities$/,
+  /^\/api\/ptw\/contracts$/,
+  /^\/api\/ptw\/margins$/,
   /^\/api\/ptw\/facilities$/,
   /^\/api\/ptw\/contradictions$/,
   /^\/api\/ptw\/calibration$/,

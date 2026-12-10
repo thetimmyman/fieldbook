@@ -38,6 +38,8 @@ test("resolvePtwRole fails closed to reader when PTW_OWNER_EMAILS is unset", () 
 test("isAllowedPtwPath allows canonical routes and rejects traversal or unknown paths", () => {
   assert.equal(isAllowedPtwPath("/api/ptw/hub"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/competitors/COMP-001"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/contracts"), true);
+  assert.equal(isAllowedPtwPath("/api/ptw/margins"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/export/price-ledger.csv"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/audit"), true);
   assert.equal(isAllowedPtwPath("/api/ptw/../state"), false);
