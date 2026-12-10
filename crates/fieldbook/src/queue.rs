@@ -791,9 +791,9 @@ fn reject_after_gate(
     proposal: &Proposal,
     reason_arg: Option<&str>,
 ) -> Outcome {
-    let reason = if let Some(raw) = reason_arg {
+    let parsed_arg_reason = if let Some(raw) = reason_arg {
         match RejectReason::parse(raw) {
-            Some(r) => r,
+            Some(r) => Some(r),
             None => {
                 return Outcome {
                     stdout: String::new(),
@@ -804,6 +804,28 @@ fn reject_after_gate(
                 };
             }
         }
+    } else {
+        None
+    };
+
+    // Refuse rejection before prompting when an acceptance intent is already pending.
+    match crate::io::queue::read_acceptance_intent(world) {
+        Ok(Some(intent)) => {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!(
+                    "error[FB0820]: pending acceptance exists for `{}`; finish it before rejecting `{}`\n",
+                    intent.proposal, proposal.id
+                ),
+                code: EXIT_FINDINGS,
+            };
+        }
+        Ok(None) => {}
+        Err(err) => return io_err(&err),
+    }
+
+    let reason = if let Some(r) = parsed_arg_reason {
+        r
     } else {
         if let Err(err) = world.prompt("reason (duplicate, out_of_scope, wrong, unsafe, other)") {
             return io_err(&err);
@@ -829,8 +851,49 @@ fn reject_after_gate(
         Err(err) => return io_err(&err),
     };
 
+    // Re-check pending acceptance under the exclusive lease before appending `queue.reject`
+    // or moving to `queue/done/` so an interrupted acceptance can never be overwritten with
+    // a rejected done file.
+    match crate::io::queue::read_acceptance_intent(world) {
+        Ok(Some(intent)) => {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!(
+                    "error[FB0820]: pending acceptance exists for `{}`; finish it before rejecting `{}`\n",
+                    intent.proposal, proposal.id
+                ),
+                code: EXIT_FINDINGS,
+            };
+        }
+        Ok(None) => {}
+        Err(err) => return io_err(&err),
+    }
+
+    let (reloaded, _, is_done) = match crate::io::queue::read_proposal(world, &proposal.id) {
+        Ok(Some(found)) => found,
+        Ok(None) => {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!("error: proposal `{}` not found\n", proposal.id),
+                code: EXIT_FINDINGS,
+            };
+        }
+        Err(err) => return io_err(&err),
+    };
+    if is_done {
+        return Outcome {
+            stdout: String::new(),
+            stderr: format!(
+                "error: proposal `{}` is already {}\n",
+                reloaded.id,
+                reloaded.state.as_str()
+            ),
+            code: EXIT_FINDINGS,
+        };
+    }
+
     let queue_payload =
-        match build_queue_payload(proposal, proposal.kind, proposal.labels.clone(), None) {
+        match build_queue_payload(&reloaded, reloaded.kind, reloaded.labels.clone(), None) {
             Ok(p) => p,
             Err(msg) => {
                 return Outcome {
@@ -854,13 +917,13 @@ fn reject_after_gate(
         Ok(a) => a,
         Err(err) => return journal_err(&err),
     };
-    let finished = finish_reject(proposal);
+    let finished = finish_reject(&reloaded);
     if let Err(err) = crate::io::queue::move_to_done(world, &state_audited, &finished) {
         return io_err(&err);
     }
 
     Outcome {
-        stdout: format!("rejected  {}  ({})\n", proposal.id, reason.word()),
+        stdout: format!("rejected  {}  ({})\n", reloaded.id, reason.word()),
         stderr: String::new(),
         code: EXIT_OK,
     }
@@ -923,6 +986,7 @@ fn run_review(
 
     let mut stdout = String::new();
     let mut stderr = String::new();
+    let mut pending_notice = String::new();
     let mut remaining = waiting_ids.len();
 
     for id in &waiting_ids {
@@ -949,9 +1013,21 @@ fn run_review(
             let mut display_prop = proposal.clone();
             apply_edits(&mut display_prop, &edits);
             let screen = render_show_with_describe(&display_prop, &checks, describe);
-            stdout.push_str(&screen);
+            let mut prompt_text = String::new();
+            if !pending_notice.is_empty() {
+                prompt_text.push_str(&pending_notice);
+                if !prompt_text.ends_with('\n') {
+                    prompt_text.push('\n');
+                }
+                pending_notice.clear();
+            }
+            prompt_text.push_str(&screen);
+            if !prompt_text.ends_with('\n') {
+                prompt_text.push('\n');
+            }
+            prompt_text.push_str("[a]ccept [e]dit a field [r]eject [s]kip [q]uit >");
 
-            if let Err(err) = world.prompt("[a]ccept [e]dit a field [r]eject [s]kip [q]uit >") {
+            if let Err(err) = world.prompt(&prompt_text) {
                 return io_err(&err);
             }
             let choice = world.read_line();
@@ -978,6 +1054,8 @@ fn run_review(
                             code: EXIT_IO,
                         };
                     }
+                    pending_notice.push_str(&res.stdout);
+                    pending_notice.push_str(&res.stderr);
                     if res.code == EXIT_OK && res.stdout.contains("accepted  ") {
                         remaining = remaining.saturating_sub(1);
                     }
@@ -995,8 +1073,15 @@ fn run_review(
                     let field_line = world.read_line();
                     let field_trimmed = field_line.trim();
                     if field_trimmed == "source_choice" && proposal.kind.is_source_bearing() {
+                        let mut feedback = String::new();
                         loop {
-                            if let Err(err) = world.prompt("source_choice (new or SOURCE-ID)") {
+                            let val_prompt = if feedback.is_empty() {
+                                "source_choice (new or SOURCE-ID)".to_owned()
+                            } else {
+                                format!("{feedback}source_choice (new or SOURCE-ID)")
+                            };
+                            feedback.clear();
+                            if let Err(err) = world.prompt(&val_prompt) {
                                 return io_err(&err);
                             }
                             let val_line = world.read_line();
@@ -1010,7 +1095,7 @@ fn run_review(
                                     break;
                                 }
                                 Err(msg) => {
-                                    let _ = writeln!(stderr, "invalid source_choice: {msg}");
+                                    let _ = writeln!(feedback, "invalid source_choice: {msg}");
                                 }
                             }
                         }
@@ -1018,8 +1103,15 @@ fn run_review(
                         && SuggestField::CORPUS_FIELDS.contains(&field)
                     {
                         let vocab = Vocab::from_schema();
+                        let mut feedback = String::new();
                         loop {
-                            if let Err(err) = world.prompt(field.as_str()) {
+                            let val_prompt = if feedback.is_empty() {
+                                field.as_str().to_owned()
+                            } else {
+                                format!("{feedback}{}", field.as_str())
+                            };
+                            feedback.clear();
+                            if let Err(err) = world.prompt(&val_prompt) {
                                 return io_err(&err);
                             }
                             let val_line = world.read_line();
@@ -1034,7 +1126,7 @@ fn run_review(
                                 }
                                 Err(prob) => {
                                     let _ = writeln!(
-                                        stderr,
+                                        feedback,
                                         "invalid value for {}: {prob:?}; try again",
                                         field.as_str()
                                     );
@@ -1042,7 +1134,7 @@ fn run_review(
                             }
                         }
                     } else {
-                        let _ = writeln!(stderr, "unknown field `{field_trimmed}`");
+                        let _ = writeln!(pending_notice, "unknown field `{field_trimmed}`");
                     }
                 }
                 "r" | "reject" => {
@@ -1056,6 +1148,8 @@ fn run_review(
                             code: EXIT_IO,
                         };
                     }
+                    pending_notice.push_str(&res.stdout);
+                    pending_notice.push_str(&res.stderr);
                     if res.code == EXIT_OK {
                         remaining = remaining.saturating_sub(1);
                     }
@@ -1073,7 +1167,7 @@ fn run_review(
                     };
                 }
                 other => {
-                    let _ = writeln!(stderr, "unknown action `{other}`");
+                    let _ = writeln!(pending_notice, "unknown action `{other}`");
                 }
             }
         }
@@ -1891,90 +1985,213 @@ fn recover_acceptance(
         };
     }
 
-    // Load confirmed snapshot and verify its exact byte hash and identity!
-    let (snapshot, actual_snap_sha) =
-        match crate::io::queue::read_confirmed_snapshot(world, intent.proposal.as_str()) {
-            Ok(Some(pair)) => pair,
-            Ok(None) => {
+    // Load confirmed snapshot and verify its exact byte hash and identity.
+    // Once phase == MovedDone, the accepted proposal is already durable in `queue/done/`;
+    // allow clean retirement of `acceptance.toml` even if the snapshot was already retired,
+    // once done-file and journal durability are verified below.
+    let snapshot_opt = match crate::io::queue::read_confirmed_snapshot(
+        world,
+        intent.proposal.as_str(),
+    ) {
+        Ok(Some((snapshot, actual_snap_sha))) => {
+            if actual_snap_sha != intent.confirmed_sha256
+                || snapshot.proposal != intent.proposal
+                || snapshot.request_sha256 != intent.request_sha256
+            {
+                let msg = "error[FB0820]: confirmed recovery snapshot hash or identity changed; refusing recovery\n";
                 return Outcome {
                     stdout: String::new(),
-                    stderr:
-                        "error[FB0820]: confirmed recovery snapshot is missing; refusing recovery\n"
-                            .to_owned(),
+                    stderr: msg.to_owned(),
                     code: EXIT_FINDINGS,
                 };
             }
+            // If caller passed an explicit --source-choice that differs from the confirmed request, refuse!
+            if let Some(cli_sc) = cli_source_choice
+                && snapshot.edits.source_choice.as_ref() != Some(cli_sc)
+            {
+                let msg =
+                    "error[FB0820]: --source-choice differs from the pending acceptance request\n";
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: msg.to_owned(),
+                    code: EXIT_FINDINGS,
+                };
+            }
+            Some(snapshot)
+        }
+        Ok(None) if intent.phase == AcceptancePhase::MovedDone => None,
+        Ok(None) => {
+            return Outcome {
+                stdout: String::new(),
+                stderr:
+                    "error[FB0820]: confirmed recovery snapshot is missing; refusing recovery\n"
+                        .to_owned(),
+                code: EXIT_FINDINGS,
+            };
+        }
+        Err(err) => {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!(
+                    "error[FB0820]: confirmed recovery snapshot is unreadable: {err}\n"
+                ),
+                code: EXIT_FINDINGS,
+            };
+        }
+    };
+
+    let proposal = if let Some(snapshot) = &snapshot_opt {
+        let Some((proposal, prop_bytes, is_done)) =
+            (match crate::io::queue::read_proposal(world, intent.proposal.as_str()) {
+                Ok(opt) => opt,
+                Err(err) => return io_err(&err),
+            })
+        else {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!(
+                    "error[FB0820]: proposal `{}` is missing during recovery\n",
+                    intent.proposal
+                ),
+                code: EXIT_FINDINGS,
+            };
+        };
+
+        if is_done && proposal.state != ProposalState::Accepted {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!(
+                    "error[FB0820]: proposal `{}` in queue/done is {}, not accepted; refusing recovery\n",
+                    intent.proposal,
+                    proposal.state.as_str()
+                ),
+                code: EXIT_FINDINGS,
+            };
+        }
+
+        if !is_done && Sha256::digest(&prop_bytes) != snapshot.proposal_sha256 {
+            let already_finished_in_place = intent.phase >= AcceptancePhase::Accepted
+                && proposal.state == ProposalState::Accepted
+                && proposal.kind.as_str() == intent.proposal_kind
+                && proposal
+                    .candidate
+                    .as_ref()
+                    .and_then(|c| Sha256::parse(&c.sha256).ok())
+                    == intent.candidate_sha256
+                && finish_accept(&proposal, &snapshot.edits)
+                    .render()
+                    .as_bytes()
+                    == prop_bytes;
+            if !already_finished_in_place {
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: "error[FB0820]: proposal bytes changed during recovery\n".to_owned(),
+                    code: EXIT_FINDINGS,
+                };
+            }
+        }
+        proposal
+    } else {
+        // Snapshot already retired at `MovedDone`: require durable accepted `queue/done/<id>.toml`
+        // matching the intent (and verify any leftover waiting copy matches before retirement).
+        let done_path = crate::io::queue::done_path(world.state_dir(), intent.proposal.as_str());
+        let Some(done_bytes) = (match world.read_file(&done_path) {
+            Ok(opt) => opt,
+            Err(err) => return io_err(&err),
+        }) else {
+            return Outcome {
+                stdout: String::new(),
+                stderr: format!(
+                    "error[FB0820]: confirmed recovery snapshot and done proposal `{}` are missing; refusing recovery\n",
+                    intent.proposal
+                ),
+                code: EXIT_FINDINGS,
+            };
+        };
+        let done_text = match String::from_utf8(done_bytes) {
+            Ok(t) => t,
             Err(err) => {
                 return Outcome {
                     stdout: String::new(),
                     stderr: format!(
-                        "error[FB0820]: confirmed recovery snapshot is unreadable: {err}\n"
+                        "error[FB0820]: done proposal `{}` is not valid UTF-8: {err}\n",
+                        intent.proposal
                     ),
                     code: EXIT_FINDINGS,
                 };
             }
         };
-
-    if actual_snap_sha != intent.confirmed_sha256
-        || snapshot.proposal != intent.proposal
-        || snapshot.request_sha256 != intent.request_sha256
-    {
-        return Outcome {
-            stdout: String::new(),
-            stderr: "error[FB0820]: confirmed recovery snapshot hash or identity changed; refusing recovery\n".to_owned(),
-            code: EXIT_FINDINGS,
+        let done_proposal = match Proposal::parse(intent.proposal.as_str(), &done_text) {
+            Ok(p) => p,
+            Err(err) => {
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: format!(
+                        "error[FB0820]: done proposal `{}` failed to parse: {err}\n",
+                        intent.proposal
+                    ),
+                    code: EXIT_FINDINGS,
+                };
+            }
         };
-    }
-
-    // If caller passed an explicit --source-choice that differs from the confirmed request, refuse!
-    if let Some(cli_sc) = cli_source_choice
-        && snapshot.edits.source_choice.as_ref() != Some(cli_sc)
-    {
-        return Outcome {
-            stdout: String::new(),
-            stderr: "error[FB0820]: --source-choice differs from the pending acceptance request\n"
-                .to_owned(),
-            code: EXIT_FINDINGS,
-        };
-    }
-
-    let Some((proposal, prop_bytes, is_done)) =
-        (match crate::io::queue::read_proposal(world, intent.proposal.as_str()) {
-            Ok(opt) => opt,
-            Err(err) => return io_err(&err),
-        })
-    else {
-        return Outcome {
-            stdout: String::new(),
-            stderr: format!(
-                "error[FB0820]: proposal `{}` is missing during recovery\n",
-                intent.proposal
-            ),
-            code: EXIT_FINDINGS,
-        };
-    };
-
-    if !is_done && Sha256::digest(&prop_bytes) != snapshot.proposal_sha256 {
-        let already_finished_in_place = intent.phase >= AcceptancePhase::Accepted
-            && proposal.state == ProposalState::Accepted
-            && proposal.kind.as_str() == intent.proposal_kind
-            && proposal
+        if done_proposal.state != ProposalState::Accepted
+            || done_proposal.kind.as_str() != intent.proposal_kind
+            || done_proposal
                 .candidate
                 .as_ref()
                 .and_then(|c| Sha256::parse(&c.sha256).ok())
-                == intent.candidate_sha256
-            && finish_accept(&proposal, &snapshot.edits)
-                .render()
-                .as_bytes()
-                == prop_bytes;
-        if !already_finished_in_place {
+                != intent.candidate_sha256
+        {
             return Outcome {
                 stdout: String::new(),
-                stderr: "error[FB0820]: proposal bytes changed during recovery\n".to_owned(),
+                stderr: format!(
+                    "error[FB0820]: done proposal `{}` does not match pending acceptance intent; refusing recovery\n",
+                    intent.proposal
+                ),
                 code: EXIT_FINDINGS,
             };
         }
-    }
+        if let Some(cli_sc) = cli_source_choice
+            && done_proposal.source_choice.as_ref() != Some(cli_sc)
+        {
+            return Outcome {
+                stdout: String::new(),
+                stderr:
+                    "error[FB0820]: --source-choice differs from the pending acceptance request\n"
+                        .to_owned(),
+                code: EXIT_FINDINGS,
+            };
+        }
+        let waiting_path =
+            crate::io::queue::waiting_path(world.state_dir(), intent.proposal.as_str());
+        if let Some(waiting_bytes) = match world.read_file(&waiting_path) {
+            Ok(opt) => opt,
+            Err(err) => return io_err(&err),
+        } {
+            let waiting_matches = String::from_utf8(waiting_bytes)
+                .ok()
+                .and_then(|t| Proposal::parse(intent.proposal.as_str(), &t).ok())
+                .is_some_and(|wp| {
+                    wp.id == done_proposal.id && wp.candidate == done_proposal.candidate
+                });
+            if !waiting_matches {
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: format!(
+                        "error[FB0820]: waiting proposal `{}` does not match done proposal during recovery\n",
+                        intent.proposal
+                    ),
+                    code: EXIT_FINDINGS,
+                };
+            }
+        }
+        done_proposal
+    };
+
+    let edits = snapshot_opt
+        .as_ref()
+        .map(|s| s.edits.clone())
+        .unwrap_or_default();
 
     let Some(row) = find_kind_in(kinds, proposal.kind.as_str()) else {
         return Outcome {
@@ -2037,12 +2254,16 @@ fn recover_acceptance(
     // Repeat Step 28 marking scan and Step 26 authorization/provenance recheck during recovery!
     let eff_labels = scan_effective_labels(
         &proposal,
-        &snapshot.edits,
+        &edits,
         &locked_model,
         &marking_rules,
         recovery_ext.as_ref(),
     );
-    if eff_labels != intent.labels || eff_labels != snapshot.labels {
+    if eff_labels != intent.labels
+        || snapshot_opt
+            .as_ref()
+            .is_some_and(|s| eff_labels != s.labels)
+    {
         return Outcome {
             stdout: String::new(),
             stderr: "error[FB0400]: effective labels changed during recovery\n".to_owned(),
@@ -2078,6 +2299,27 @@ fn recover_acceptance(
     }
 
     let events = crate::io::journal::read_valid_events_prefix(world.state_dir());
+    if snapshot_opt.is_none() {
+        let pending_present = match journal.pending_key(&lease) {
+            Ok(opt) => opt.is_some(),
+            Err(err) => return journal_err(&err),
+        };
+        let accept_logged = events.iter().any(|ev| {
+            matches!(
+                &ev.payload,
+                EventPayload::QueueAccept { queue, ids, .. }
+                    if queue.proposal == intent.proposal && ids == &intent.allocated_ids
+            )
+        });
+        if pending_present || !accept_logged {
+            return Outcome {
+                stdout: String::new(),
+                stderr: "error[FB0820]: confirmed recovery snapshot is missing before completion became durable; refusing recovery\n".to_owned(),
+                code: EXIT_FINDINGS,
+            };
+        }
+    }
+
     let ctx_journal = match crate::io::state::open(world, world.state_dir(), Via::Cli) {
         Ok(j) => j,
         Err(err) => return journal_err(&err),
@@ -2104,72 +2346,77 @@ fn recover_acceptance(
     }
 
     // Reconstruct PlannedWrites only if phase == Confirmed and content writes have not finished.
-    let reconstructed_writes =
-        if intent.phase == AcceptancePhase::Confirmed && !intent.files.is_empty() {
-            let already_committed = journal.pending_key(&lease).ok().flatten().is_none()
-                && all_files_committed_in_journal(&events, intent.store, &intent.files);
-            if already_committed {
-                intent.phase = AcceptancePhase::WriteEnded;
-                None
-            } else {
-                // Verify normalized request hash still matches!
-                let admit_id = intent
-                    .adapters
-                    .admit
-                    .as_ref()
-                    .map_or("corpus-add@1", AdapterId::as_str);
-                let recomputed_req = accept_request_sha256(
-                    &snapshot.proposal_sha256,
-                    &proposal,
-                    recovery_ext.as_ref(),
-                    &snapshot.edits,
-                    &eff_labels,
-                    intent.store,
-                    admit_id,
-                );
-                if recomputed_req != intent.request_sha256 {
+    let mut reconstructed_writes = None;
+    if intent.phase == AcceptancePhase::Confirmed && !intent.files.is_empty() {
+        let already_committed = journal.pending_key(&lease).ok().flatten().is_none()
+            && all_files_committed_in_journal(&events, intent.store, &intent.files);
+        if already_committed {
+            intent.phase = AcceptancePhase::WriteEnded;
+        } else {
+            let Some(snapshot) = snapshot_opt.as_ref() else {
+                let msg =
+                    "error[FB0820]: confirmed recovery snapshot is missing; refusing recovery\n";
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: msg.to_owned(),
+                    code: EXIT_FINDINGS,
+                };
+            };
+            // Verify normalized request hash still matches!
+            let admit_id = intent
+                .adapters
+                .admit
+                .as_ref()
+                .map_or("corpus-add@1", AdapterId::as_str);
+            let recomputed_req = accept_request_sha256(
+                &snapshot.proposal_sha256,
+                &proposal,
+                recovery_ext.as_ref(),
+                &edits,
+                &eff_labels,
+                intent.store,
+                admit_id,
+            );
+            if recomputed_req != intent.request_sha256 {
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: "error[FB0820]: recovery request digest does not match intent\n"
+                        .to_owned(),
+                    code: EXIT_FINDINGS,
+                };
+            }
+
+            let planned = match replan_source_for_recovery(
+                &locked_model,
+                &proposal,
+                &edits,
+                recovery_ext.as_ref(),
+                &intent,
+            ) {
+                Ok(p) => p,
+                Err(msg) => {
                     return Outcome {
                         stdout: String::new(),
-                        stderr: "error[FB0820]: recovery request digest does not match intent\n"
-                            .to_owned(),
+                        stderr: format!(
+                            "error[FB0820]: could not reconstruct recovery plan: {msg}\n"
+                        ),
                         code: EXIT_FINDINGS,
                     };
                 }
-
-                let planned = match replan_source_for_recovery(
-                    &locked_model,
-                    &proposal,
-                    &snapshot.edits,
-                    recovery_ext.as_ref(),
-                    &intent,
-                ) {
-                    Ok(p) => p,
-                    Err(msg) => {
-                        return Outcome {
-                            stdout: String::new(),
-                            stderr: format!(
-                                "error[FB0820]: could not reconstruct recovery plan: {msg}\n"
-                            ),
-                            code: EXIT_FINDINGS,
-                        };
-                    }
-                };
-                let recomputed_plan_hash =
-                    compute_planned_hash(&planned, &intent.allocated_ids, &intent.labels);
-                if recomputed_plan_hash != intent.planned_hash {
-                    return Outcome {
+            };
+            let recomputed_plan_hash =
+                compute_planned_hash(&planned, &intent.allocated_ids, &intent.labels);
+            if recomputed_plan_hash != intent.planned_hash {
+                let msg = "error[FB0820]: reconstructed recovery plan differs from stored intent\n";
+                return Outcome {
                     stdout: String::new(),
-                    stderr:
-                        "error[FB0820]: reconstructed recovery plan differs from stored intent\n"
-                            .to_owned(),
+                    stderr: msg.to_owned(),
                     code: EXIT_FINDINGS,
                 };
-                }
-                Some(planned)
             }
-        } else {
-            None
-        };
+            reconstructed_writes = Some(planned);
+        }
+    }
 
     execute_acceptance_phases(
         world,
@@ -2178,7 +2425,7 @@ fn recover_acceptance(
         &locked_ctx,
         row,
         &proposal,
-        &snapshot.edits,
+        &edits,
         &mut intent,
         reconstructed_writes.as_deref(),
     )
@@ -2400,17 +2647,19 @@ fn execute_acceptance_phases(
         }
     }
 
-    // Phase 5: Retire confirmed snapshot and acceptance intent only after completion is durable.
+    // Phase 5: Retire acceptance intent FIRST once completion is durable at `MovedDone`,
+    // then remove the confirmed snapshot. Removing `acceptance.toml` first ensures a crash
+    // between the two removals unblocks the queue immediately instead of wedging recovery.
     let state_audited = match journal.state_scope(lease) {
         Ok(a) => a,
         Err(err) => return journal_err(&err),
     };
+    if let Err(err) = crate::io::queue::remove_acceptance_intent(world, &state_audited) {
+        return io_err(&err);
+    }
     if let Err(err) =
         crate::io::queue::remove_confirmed_snapshot(world, &state_audited, intent.proposal.as_str())
     {
-        return io_err(&err);
-    }
-    if let Err(err) = crate::io::queue::remove_acceptance_intent(world, &state_audited) {
         return io_err(&err);
     }
 

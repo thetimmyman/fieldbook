@@ -1390,8 +1390,9 @@ fn bad_edit_is_asked_again() {
     let out = fieldbook::run(&["queue".to_owned(), "review".to_owned()], &world);
     assert_eq!(out.code, 0, "stderr: {}", out.stderr);
     assert!(
-        out.stderr.contains("invalid") || out.stdout.contains("invalid"),
-        "bad edit must prompt again with feedback"
+        world.prompts().iter().any(|p| p.contains("invalid")),
+        "bad edit must prompt again with flushed feedback: prompts={:?}",
+        world.prompts()
     );
     let done_text =
         std::fs::read_to_string(state.join("queue/done/P-0001.toml")).expect("done P-0001");
@@ -1846,10 +1847,27 @@ fn review_walks_waiting_proposals_in_id_order() {
 
     let out = fieldbook::run(&["queue".to_owned(), "review".to_owned()], &world);
     assert_eq!(out.code, 0, "stderr: {}", out.stderr);
-    let pos1 = out.stdout.find("Proposal P-0001").expect("P-0001 shown");
-    let pos2 = out.stdout.find("Proposal P-0002").expect("P-0002 shown");
-    let pos3 = out.stdout.find("Proposal P-0003").expect("P-0003 shown");
-    assert!(pos1 < pos2 && pos2 < pos3);
+    let prompts = world.prompts();
+    assert_eq!(
+        prompts.len(),
+        3,
+        "three proposals prompted in id order before quit: {prompts:?}"
+    );
+    assert!(
+        prompts[0].contains("Proposal P-0001"),
+        "P-0001 shown first: {}",
+        prompts[0]
+    );
+    assert!(
+        prompts[1].contains("Proposal P-0002"),
+        "P-0002 shown second: {}",
+        prompts[1]
+    );
+    assert!(
+        prompts[2].contains("Proposal P-0003"),
+        "P-0003 shown third: {}",
+        prompts[2]
+    );
     assert!(
         out.stdout.contains("left"),
         "quit prints how many left: {}",
@@ -3487,5 +3505,359 @@ fn invalid_proposal_ids_are_rejected_up_front() {
     assert_eq!(
         std::fs::read(state.join("queue/done/P-0007.toml")).expect("P-0007 unchanged"),
         done_p7_before
+    );
+}
+
+#[test]
+fn accept_recovers_moved_done_without_confirmed_snapshot() {
+    // 1. Simulate a crash where `queue/done/P-0001.toml` is already durable, `acceptance.toml`
+    //    records `phase = "moved_done"`, and `queue/confirmed/P-0001.toml` has already been deleted.
+    let (root, state, inner) = copy_queue_env();
+    let before = fieldbook::io::journal::read_valid_events_prefix(&state).len();
+    inner.set_stdin_terminal(true);
+    inner.set_stdout_terminal(true);
+    inner.push_input_line("y");
+
+    // 5th write to `acceptance.toml` is the `MovedDone` transition right after `move_to_done`.
+    let faulty = FaultyWorld::new(
+        inner,
+        Fault::FailOnNthName {
+            name: "acceptance.toml",
+            nth: 5,
+            kind: FaultKind::Io,
+        },
+    );
+    assert_eq!(
+        fieldbook::run(
+            &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+            &faulty
+        )
+        .code,
+        3
+    );
+    assert!(!state.join("queue/P-0001.toml").exists());
+    assert!(state.join("queue/done/P-0001.toml").is_file());
+    assert!(state.join("queue/acceptance.toml").is_file());
+    assert!(state.join("queue/confirmed/P-0001.toml").is_file());
+
+    // Advance persisted `acceptance.toml` to `phase = "moved_done"` and delete the confirmed
+    // snapshot to simulate a crash between removing `confirmed/P-0001.toml` and `acceptance.toml`.
+    let intent_path = state.join("queue/acceptance.toml");
+    let intent_text = std::fs::read_to_string(&intent_path).expect("read acceptance.toml");
+    assert!(
+        intent_text.contains("phase = \"cleaned_up\""),
+        "expected cleaned_up before simulated moved_done crash:\n{intent_text}"
+    );
+    std::fs::write(
+        &intent_path,
+        intent_text.replace("phase = \"cleaned_up\"", "phase = \"moved_done\""),
+    )
+    .expect("write moved_done acceptance.toml");
+    std::fs::remove_file(state.join("queue/confirmed/P-0001.toml"))
+        .expect("remove confirmed snapshot");
+
+    // Keep a copy of this state to also verify that missing `queue/done/P-0001.toml` still refuses.
+    let missing_done_root = temp_copy(root.path());
+    let missing_done_state = missing_done_root.path().join("state");
+    std::fs::remove_file(missing_done_state.join("queue/done/P-0001.toml"))
+        .expect("remove done file in negative copy");
+    let missing_done_world = TestWorld::with_state(missing_done_root.path(), &missing_done_state);
+    missing_done_world.set_stdin_terminal(true);
+    missing_done_world.set_stdout_terminal(true);
+    let refused_missing_done = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &missing_done_world,
+    );
+    assert_eq!(refused_missing_done.code, 1);
+    assert!(
+        refused_missing_done.stderr.contains("FB0820"),
+        "missing done file must still refuse with FB0820: {}",
+        refused_missing_done.stderr
+    );
+    assert!(missing_done_state.join("queue/acceptance.toml").is_file());
+
+    // On the intact crash copy, recovery retires `acceptance.toml` cleanly without needing the snapshot!
+    let fresh = TestWorld::with_state(root.path(), &state);
+    fresh.set_stdin_terminal(true);
+    fresh.set_stdout_terminal(true);
+    let recovered = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &fresh,
+    );
+    assert_eq!(
+        recovered.code, 0,
+        "MovedDone recovery without snapshot must succeed: stdout={} stderr={}",
+        recovered.stdout, recovered.stderr
+    );
+    assert!(
+        recovered
+            .stdout
+            .contains("accepted  S-0004-v1  a-cost-rule.txt  (P-0001)"),
+        "stdout: {}",
+        recovered.stdout
+    );
+    assert_single_accept_completion(&state, before);
+
+    // Subsequent acceptances are unblocked!
+    fresh.push_input_line("y");
+    let next = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0004".to_owned()],
+        &fresh,
+    );
+    assert_eq!(
+        next.code, 0,
+        "subsequent accept P-0004 must succeed after recovery: stdout={} stderr={}",
+        next.stdout, next.stderr
+    );
+    assert!(state.join("queue/done/P-0004.toml").is_file());
+
+    // 2. Negative guard: missing confirmed snapshot BEFORE `MovedDone` (e.g. `confirmed`) MUST still refuse.
+    let (root2, state2, inner2) = copy_queue_env();
+    inner2.set_stdin_terminal(true);
+    inner2.set_stdout_terminal(true);
+    inner2.push_input_line("y");
+    let faulty2 = FaultyWorld::new(
+        inner2,
+        Fault::FailOnName {
+            name: "sources.csv",
+            kind: FaultKind::Io,
+        },
+    );
+    assert_eq!(
+        fieldbook::run(
+            &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+            &faulty2
+        )
+        .code,
+        3
+    );
+    std::fs::remove_file(state2.join("queue/confirmed/P-0001.toml"))
+        .expect("remove confirmed snapshot before MovedDone");
+    let fresh2 = TestWorld::with_state(root2.path(), &state2);
+    fresh2.set_stdin_terminal(true);
+    fresh2.set_stdout_terminal(true);
+    let refused_early = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &fresh2,
+    );
+    assert_eq!(refused_early.code, 1);
+    assert!(
+        refused_early.stderr.contains("FB0820"),
+        "missing snapshot at Confirmed must refuse with FB0820: {}",
+        refused_early.stderr
+    );
+    assert!(state2.join("queue/acceptance.toml").is_file());
+}
+
+#[test]
+fn review_flushes_screen_and_edit_feedback_before_reading_input() {
+    let (_root, _state, world) = copy_queue_env();
+    world.set_stdin_terminal(true);
+    world.set_stdout_terminal(true);
+    world.set_wait_for_input(true);
+
+    let out = std::thread::scope(|s| {
+        let handle = s.spawn(|| fieldbook::run(&["queue".to_owned(), "review".to_owned()], &world));
+
+        // 1. BEFORE any input is queued, the first proposal screen and action prompt must
+        //    already be flushed through the interactive terminal boundary.
+        assert!(
+            world.wait_for_prompts(1),
+            "review screen and action prompt must flush before read_line"
+        );
+        let first = world.prompts()[0].clone();
+        assert!(
+            first.contains("Proposal P-0001"),
+            "proposal ID missing before read_line:\n{first}"
+        );
+        assert!(
+            first.contains("Synthetic Regulation Text, part one"),
+            "proposal field missing before read_line:\n{first}"
+        );
+        assert!(
+            first.contains("[rules@1]") && first.contains("hint  np-0007"),
+            "provenance/hints missing before read_line:\n{first}"
+        );
+        assert!(
+            first.contains("[a]ccept [e]dit a field [r]eject [s]kip [q]uit >"),
+            "action prompt missing before read_line:\n{first}"
+        );
+
+        // 2. Edit a field with an invalid value first: feedback must flush BEFORE re-reading.
+        world.push_input_line("e");
+        assert!(world.wait_for_prompts(2), "field prompt must flush");
+        world.push_input_line("volatility");
+        assert!(world.wait_for_prompts(3), "volatility prompt must flush");
+        world.push_input_line("NOT_A_VOLATILITY");
+        assert!(
+            world.wait_for_prompts(4),
+            "invalid edit feedback prompt must flush before re-reading"
+        );
+        let retry_prompt = world.prompts()[3].clone();
+        assert!(
+            retry_prompt.contains("invalid") && retry_prompt.contains("volatility"),
+            "edit feedback missing before retry read_line:\n{retry_prompt}"
+        );
+
+        // 3. Supply valid value "V1": updated proposal screen must flush BEFORE reading next action.
+        world.push_input_line("V1");
+        assert!(
+            world.wait_for_prompts(5),
+            "re-displayed edited screen must flush before next action read_line"
+        );
+        let updated_screen = world.prompts()[4].clone();
+        assert!(
+            updated_screen.contains("Proposal P-0001")
+                && updated_screen.contains("V1")
+                && updated_screen.contains("[a]ccept [e]dit a field [r]eject [s]kip [q]uit >"),
+            "updated edit must be visible before next read_line:\n{updated_screen}"
+        );
+
+        world.push_input_line("q");
+        handle.join().expect("join review thread")
+    });
+
+    assert_eq!(out.code, 0, "stderr: {}", out.stderr);
+    assert!(
+        out.stdout.contains("5 proposals left"),
+        "quit summary expected on stdout: {}",
+        out.stdout
+    );
+    assert!(
+        !out.stdout.contains("Proposal P-0001"),
+        "screens already flushed interactively must not be dumped again at exit:\n{}",
+        out.stdout
+    );
+}
+
+#[test]
+fn reject_refuses_while_acceptance_is_pending_and_recovery_still_finishes() {
+    let (root, state, inner) = copy_queue_env();
+    let before = fieldbook::io::journal::read_valid_events_prefix(&state).len();
+    inner.set_stdin_terminal(true);
+    inner.set_stdout_terminal(true);
+    inner.push_input_line("y");
+
+    // Interrupt acceptance right after `write.end` (nth=2 on `acceptance.toml`), leaving
+    // `acceptance.toml` present and `queue/P-0001.toml` still in waiting.
+    let faulty = FaultyWorld::new(
+        inner,
+        Fault::FailOnNthName {
+            name: "acceptance.toml",
+            nth: 2,
+            kind: FaultKind::Io,
+        },
+    );
+    assert_eq!(
+        fieldbook::run(
+            &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+            &faulty
+        )
+        .code,
+        3
+    );
+    assert!(state.join("queue/acceptance.toml").is_file());
+    assert!(state.join("queue/P-0001.toml").is_file());
+    assert!(!state.join("queue/done/P-0001.toml").exists());
+
+    let events_after_crash = fieldbook::io::journal::read_valid_events_prefix(&state).len();
+    let p1_bytes_before_reject =
+        std::fs::read(state.join("queue/P-0001.toml")).expect("read waiting P-0001");
+
+    // 1. Rejecting P-0001 with `--reason wrong` must be refused cleanly with FB0820 and write nothing.
+    let fresh = TestWorld::with_state(root.path(), &state);
+    fresh.set_stdin_terminal(true);
+    fresh.set_stdout_terminal(true);
+    let rej_self = fieldbook::run(
+        &[
+            "queue".to_owned(),
+            "reject".to_owned(),
+            "P-0001".to_owned(),
+            "--reason".to_owned(),
+            "wrong".to_owned(),
+        ],
+        &fresh,
+    );
+    assert_eq!(
+        rej_self.code, 1,
+        "rejecting a proposal with pending acceptance must exit 1: stdout={} stderr={}",
+        rej_self.stdout, rej_self.stderr
+    );
+    assert!(rej_self.stdout.is_empty());
+    assert!(
+        rej_self.stderr.contains("FB0820") && rej_self.stderr.contains("P-0001"),
+        "expected FB0820 mentioning P-0001: {}",
+        rej_self.stderr
+    );
+
+    // 2. Rejecting another proposal (P-0004) while P-0001 acceptance is pending must also refuse cleanly.
+    let rej_other = fieldbook::run(
+        &[
+            "queue".to_owned(),
+            "reject".to_owned(),
+            "P-0004".to_owned(),
+            "--reason".to_owned(),
+            "duplicate".to_owned(),
+        ],
+        &fresh,
+    );
+    assert_eq!(rej_other.code, 1);
+    assert!(rej_other.stdout.is_empty());
+    assert!(
+        rej_other.stderr.contains("FB0820") && rej_other.stderr.contains("P-0001"),
+        "expected FB0820 mentioning pending P-0001: {}",
+        rej_other.stderr
+    );
+
+    // 3. Interactive reject without `--reason` must refuse BEFORE prompting for a reason.
+    let rej_interactive = fieldbook::run(
+        &["queue".to_owned(), "reject".to_owned(), "P-0001".to_owned()],
+        &fresh,
+    );
+    assert_eq!(rej_interactive.code, 1);
+    assert!(rej_interactive.stderr.contains("FB0820"));
+    assert!(
+        fresh.prompts().is_empty(),
+        "must refuse pending acceptance before prompting for reason: {:?}",
+        fresh.prompts()
+    );
+
+    // Verify NOTHING was written by any of the refused rejections (no `queue.reject` or write events).
+    let events_after_reject = fieldbook::io::journal::read_valid_events_prefix(&state);
+    let added_during_reject = &events_after_reject[events_after_crash..];
+    assert!(
+        added_during_reject
+            .iter()
+            .all(|e| matches!(e.payload, EventPayload::JournalOpen { .. })),
+        "refused reject must not append queue.reject or write events: {added_during_reject:?}"
+    );
+    assert_eq!(
+        std::fs::read(state.join("queue/P-0001.toml")).expect("waiting P-0001 intact"),
+        p1_bytes_before_reject
+    );
+    assert!(!state.join("queue/done/P-0001.toml").exists());
+    assert!(state.join("queue/P-0004.toml").is_file());
+    assert!(!state.join("queue/done/P-0004.toml").exists());
+    assert!(state.join("queue/acceptance.toml").is_file());
+
+    // 4. Subsequent `queue accept P-0001` recovers cleanly to completion!
+    let recovered = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &fresh,
+    );
+    assert_eq!(
+        recovered.code, 0,
+        "recovery after refused reject must succeed: stdout={} stderr={}",
+        recovered.stdout, recovered.stderr
+    );
+    assert_single_accept_completion(&state, before);
+    let added = &fieldbook::io::journal::read_valid_events_prefix(&state)[before..];
+    assert_eq!(
+        added
+            .iter()
+            .filter(|e| matches!(e.payload, EventPayload::QueueReject { .. }))
+            .count(),
+        0,
+        "no queue.reject event may be present"
     );
 }
