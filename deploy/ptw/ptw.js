@@ -1,6 +1,6 @@
 // Fieldbook Private Intelligence OS — Executive Command Center, PTW Modeler,
 // Competitive Comparator, Pipeline Radar, and Native Section Hydration.
-// Progressive enhancement under strict CSP (zero innerHTML, zero external resources).
+// Progressive enhancement under strict CSP (pure DOM builders, zero external resources).
 // Talks exclusively to same-origin /api/ptw/* (proxied by Worker to private Data Broker).
 
 (() => {
@@ -12,11 +12,13 @@
   const WORKSPACE_ROUTES = [
     { id: "command", label: "Command Center", countKey: null },
     { id: "modeler", label: "PTW Bid Modeler", countKey: "price_ledger" },
+    { id: "bids", label: "Bid Workspaces", countKey: "bids" },
     { id: "competitors", label: "Competitors & Compare", countKey: "competitors" },
     { id: "pipeline", label: "Pipeline & Awards", countKey: "opportunities" },
     { id: "facilities", label: "Industrial Base", countKey: "facilities" },
     { id: "margins", label: "Peer Margins", countKey: "parent_margins" },
     { id: "calibration", label: "Calibration & Conflicts", countKey: "open_calibration" },
+    { id: "ingest", label: "Data Freshness & Ingest", countKey: null },
   ];
 
   // Fieldbook regulatory pages linked directly from live analytical contexts
@@ -113,18 +115,33 @@
 
   let currentRole = "reader";
   let cachedCommand = null;
+  let cachedOpportunities = null;
   let selectedCompareIds = [];
+  let selectedBidId = null;
+  let modelerSkipAutoSeed = false;
   let modelerState = {
     caliberGroup: "artillery",
     roundModel: "",
     qty: 10000,
     directMaterial: 180,
     directLabor: 65,
+    fringePct: 32,
     overheadPct: 35,
     gaPct: 12,
     comPct: 1.5,
     targetFeePct: 14,
     walkAwayPct: 8,
+  };
+  let modelerProvenance = {
+    qty: "estimate",
+    directMaterial: "estimate",
+    directLabor: "estimate",
+    fringePct: "estimate",
+    overheadPct: "estimate",
+    gaPct: "estimate",
+    comPct: "estimate",
+    targetFeePct: "estimate",
+    walkAwayPct: "estimate",
   };
 
   let drawerEl = null;
@@ -136,7 +153,7 @@
   let staticMainChildren = [];
 
   // ---------------------------------------------------------------------------
-  // Safe DOM & SVG Builders (zero innerHTML)
+  // Safe DOM & SVG Builders (pure DOM nodes, zero HTML string injection)
   // ---------------------------------------------------------------------------
 
   function el(tag, attrs, ...children) {
@@ -661,6 +678,14 @@
     closeDrawer();
     if (params.caliberGroup) modelerState.caliberGroup = params.caliberGroup;
     if (params.roundModel !== undefined) modelerState.roundModel = params.roundModel;
+    if (params.assumptions) {
+      Object.assign(modelerState, params.assumptions);
+      modelerSkipAutoSeed = true;
+    }
+    if (params.provenance) {
+      Object.assign(modelerProvenance, params.provenance);
+    }
+    if (params.bidId !== undefined) selectedBidId = params.bidId;
     if (params.compareIds && params.compareIds.length) selectedCompareIds = params.compareIds;
     const nextHash = `#intel/${routeId}`;
     if (window.location.hash !== nextHash) {
@@ -720,11 +745,13 @@
 
     if (routeId === "command") return renderCommandCenter(slot, { includeReturnToLibrary: true });
     if (routeId === "modeler") return renderModelerWorkspace(slot, { fullPage: true });
+    if (routeId === "bids") return renderBidsWorkspace(slot, { fullPage: true });
     if (routeId === "competitors") return renderCompetitorsWorkspace(slot, { fullPage: true });
     if (routeId === "pipeline") return renderPipelineWorkspace(slot, { fullPage: true });
     if (routeId === "facilities") return renderFacilitiesWorkspace(slot, { fullPage: true });
     if (routeId === "margins") return renderMarginsWorkspace(slot, { fullPage: true });
     if (routeId === "calibration") return renderCalibrationWorkspace(slot, { fullPage: true });
+    if (routeId === "ingest") return renderIngestWorkspace(slot, { fullPage: true });
     if (routeId === "audit") return renderAuditWorkspace(slot);
     return renderCommandCenter(slot, { includeReturnToLibrary: true });
   }
@@ -756,6 +783,34 @@
         if (ev.key === "Enter") goSearch();
       });
 
+      const freshnessPill = el(
+        "button",
+        {
+          type: "button",
+          className: "fb-freshness-pill",
+          title: "Open Data Freshness & Live Ingestion Console",
+          onClick: () => navigateWorkspace("ingest"),
+        },
+        "Data Freshness & Ingest"
+      );
+
+      api("/api/ptw/ingest/status")
+        .then((st) => {
+          if (!st || !freshnessPill.isConnected) return;
+          const dates = [];
+          const fresh = st.freshness || st.tables || st.datasets || {};
+          const entries = Array.isArray(fresh) ? fresh : Object.values(fresh);
+          for (const entry of entries) {
+            if (!entry || typeof entry !== "object") continue;
+            const d = entry.latest_date || entry.latest_signed || entry.latest_as_of || entry.max_date || entry.latest_fy || "";
+            if (d && /^\d{4}-\d{2}-\d{2}/.test(String(d))) dates.push(String(d).slice(0, 10));
+          }
+          dates.sort();
+          const latest = dates.length ? dates[dates.length - 1] : null;
+          freshnessPill.textContent = latest ? `Freshness · Latest ${latest}` : "Data Freshness · Live";
+        })
+        .catch(() => {});
+
       container.append(
         el(
           "section",
@@ -767,7 +822,8 @@
               "h1",
               null,
               "Pricing & Market Command Center",
-              el("span", { className: "fb-ptw-badge" }, `Live Private DB · ${currentRole}`)
+              el("span", { className: "fb-ptw-badge" }, `Live Private DB · ${currentRole}`),
+              freshnessPill
             ),
             el(
               "p",
@@ -785,6 +841,7 @@
             "div",
             { className: "fb-intel-hero-actions" },
             el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace("modeler") }, "Launch PTW Modeler"),
+            el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("bids") }, "Bid Workspaces"),
             el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("competitors") }, "Compare Competitors"),
             el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("calibration") }, `Calibration (${data.answered_calibration}/${calTotal})`),
             opts.includeReturnToLibrary
@@ -1074,13 +1131,66 @@
   // 2. INTERACTIVE PRICE-TO-WIN (PTW) BID MODELER (#intel/modeler + a/est.html)
   // ---------------------------------------------------------------------------
 
+  function safeInternalHref(href) {
+    const s = String(href || "").trim();
+    return /^\/[A-Za-z0-9._/-]+$/.test(s) && !s.includes("..") ? s : null;
+  }
+
+  function goNoGoMeta(status) {
+    const s = String(status || "pending").toLowerCase();
+    if (s === "go") return { key: "go", label: "✓ Go" };
+    if (s === "conditional") return { key: "conditional", label: "◐ Conditional" };
+    if (s === "no_go") return { key: "no_go", label: "✕ No-Go" };
+    return { key: "pending", label: "○ Pending" };
+  }
+
+  async function loadOpportunitiesList() {
+    if (Array.isArray(cachedOpportunities)) return cachedOpportunities;
+    try {
+      const res = await api("/api/ptw/opportunities");
+      cachedOpportunities = Array.isArray(res && res.items) ? res.items : [];
+    } catch {
+      cachedOpportunities = [];
+    }
+    return cachedOpportunities;
+  }
+
+  function extractCalibratedModelerRates(calData) {
+    const out = {};
+    if (!calData || !calData.defaults || typeof calData.defaults !== "object") return out;
+    const d = calData.defaults;
+    if (d.fringe_rate !== null && d.fringe_rate !== undefined && Number.isFinite(Number(d.fringe_rate))) {
+      out.fringePct = Number((Number(d.fringe_rate) * 100).toFixed(2));
+    }
+    if (d.overhead_rate !== null && d.overhead_rate !== undefined && Number.isFinite(Number(d.overhead_rate))) {
+      out.overheadPct = Number((Number(d.overhead_rate) * 100).toFixed(2));
+    }
+    if (d.ga_rate !== null && d.ga_rate !== undefined && Number.isFinite(Number(d.ga_rate))) {
+      out.gaPct = Number((Number(d.ga_rate) * 100).toFixed(2));
+    }
+    if (d.target_margin_pct !== null && d.target_margin_pct !== undefined && Number.isFinite(Number(d.target_margin_pct))) {
+      out.targetFeePct = Number(Number(d.target_margin_pct).toFixed(2));
+    }
+    if (d.walk_away_margin_pct !== null && d.walk_away_margin_pct !== undefined && Number.isFinite(Number(d.walk_away_margin_pct))) {
+      out.walkAwayPct = Number(Number(d.walk_away_margin_pct).toFixed(2));
+    }
+    if (d.labor_rate_usd !== null && d.labor_rate_usd !== undefined && Number.isFinite(Number(d.labor_rate_usd))) {
+      out.directLabor = Number(Number(d.labor_rate_usd).toFixed(2));
+    }
+    return out;
+  }
+
   async function renderModelerWorkspace(container, opts = {}) {
     renderLoading(container, `Loading PTW Bid Modeler (${modelerState.caliberGroup})...`);
     try {
+      await getCommandData().catch(() => {});
       const qs = new URLSearchParams();
       if (modelerState.caliberGroup) qs.set("caliber_group", modelerState.caliberGroup);
       if (modelerState.roundModel) qs.set("round_model", modelerState.roundModel);
-      const data = await api(`/api/ptw/analytics/price-curve?${qs.toString()}`);
+      const [data, calDefaults] = await Promise.all([
+        api(`/api/ptw/analytics/price-curve?${qs.toString()}`),
+        api("/api/ptw/bids/calibration-defaults").catch(() => null),
+      ]);
       clear(container);
 
       if (opts.fullPage) {
@@ -1092,11 +1202,12 @@
               "div",
               null,
               el("h1", null, "Price-to-Win Bid Modeler", el("span", { className: "fb-ptw-badge" }, "Live P-5/P-5a Curves")),
-              el("p", null, "Simulate bottom-up economic floor and target bid price directly against historical unit-price observations, log-log volume curves, and governing FAR/CAS rules.")
+              el("p", null, "Simulate bottom-up CAS 410 economic floor and target bid price against observed historical unit-price observations, log-log volume curves, and governing FAR/CAS rules.")
             ),
             el(
               "div",
               { className: "fb-intel-hero-actions" },
+              el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace("bids") }, "Bid Workspaces"),
               el("a", { className: "fb-ptw-btn", href: `/api/ptw/export/price-ledger.csv?caliber_group=${encodeURIComponent(modelerState.caliberGroup)}`, download: "price-ledger.csv" }, "Export CSV"),
               el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("calibration") }, "Calibration Inputs")
             )
@@ -1113,6 +1224,7 @@
           onChange: (ev) => {
             modelerState.caliberGroup = ev.target.value;
             modelerState.roundModel = "";
+            modelerSkipAutoSeed = false;
             renderModelerWorkspace(container, opts);
           },
         },
@@ -1149,7 +1261,8 @@
           famSel,
           el("strong", { className: "fb-ptw-sub" }, "Model:"),
           modelSel,
-          el("span", { className: "fb-ptw-sub" }, `${fmtInt((data.stats && data.stats.priced_count) || 0)} priced observations`)
+          el("span", { className: "fb-ptw-sub" }, `${fmtInt((data.stats && data.stats.priced_count) || 0)} observed priced rows`),
+          el("span", { className: "fb-prov-pill observed" }, "Observed P-5/P-5a")
         )
       );
 
@@ -1161,9 +1274,9 @@
           "div",
           { className: "fb-ptw-kpis" },
           ...[
-            ["P25 (Aggressive)", fmtUsd(st.p25_usd), `P10: ${fmtUsd(st.p10_usd)}`],
-            ["Median (P50)", fmtUsd(st.p50_usd), `Mean: ${fmtUsd(st.mean_usd)}`],
-            ["P75 (Upper Band)", fmtUsd(st.p75_usd), `P90: ${fmtUsd(st.p90_usd)}`],
+            ["P25 (Observed Aggressive)", fmtUsd(st.p25_usd), `P10: ${fmtUsd(st.p10_usd)}`],
+            ["Median (Observed P50)", fmtUsd(st.p50_usd), `Mean: ${fmtUsd(st.mean_usd)}`],
+            ["P75 (Observed Upper Band)", fmtUsd(st.p75_usd), `P90: ${fmtUsd(st.p90_usd)}`],
             [
               "Volume Learning Slope",
               reg ? `${reg.learning_slope_pct}%` : "Insufficient n",
@@ -1182,17 +1295,22 @@
       );
 
       // Default simulator direct material to sensible scale based on median when switching families
-      if (st.p50_usd > 0 && opts._autoSeed !== false) {
+      if (st.p50_usd > 0 && opts._autoSeed !== false && !modelerSkipAutoSeed) {
         const ratio = modelerState.directMaterial / st.p50_usd;
         if (ratio > 15 || ratio < 0.02) {
           modelerState.directMaterial = Number((st.p50_usd * 0.45).toFixed(2));
           modelerState.directLabor = Number((st.p50_usd * 0.18).toFixed(2));
+          modelerProvenance.directMaterial = "estimate";
+          modelerProvenance.directLabor = "estimate";
         }
       }
+      modelerSkipAutoSeed = false;
 
-      // 2-Column Cockpit: Left SVG Curves | Right Bottom-Up Bid Simulator + Regulatory Rules
+      // 2-Column Cockpit: Left SVG Curves | Right Bottom-Up Bid Simulator + Calibration Bridge + Save Workspace
       const chartSlot = el("div");
       const simOutSlot = el("div");
+      const fieldInputs = {};
+      const fieldProvBadges = {};
 
       const clamp = (v, min, max) => {
         const n = Number(v);
@@ -1203,14 +1321,17 @@
         const qty = clamp(modelerState.qty, 1, 1e12);
         const dm = clamp(modelerState.directMaterial, 0, 1e12);
         const dl = clamp(modelerState.directLabor, 0, 1e12);
-        const oh = clamp(modelerState.overheadPct, 0, 1000) / 100;
-        const ga = clamp(modelerState.gaPct, 0, 1000) / 100;
+        const fringe = clamp(modelerState.fringePct, 0, 500) / 100;
+        const oh = clamp(modelerState.overheadPct, 0, 2000) / 100;
+        const ga = clamp(modelerState.gaPct, 0, 500) / 100;
         const com = clamp(modelerState.comPct, 0, 100) / 100;
         const fee = clamp(modelerState.targetFeePct, 0, 500) / 100;
         const walk = clamp(modelerState.walkAwayPct, 0, 500) / 100;
 
-        const mfgCost = dm + dl * (1 + oh);
-        const costFloor = mfgCost * (1 + ga + com);
+        const fringeCost = dl * fringe;
+        const overheadCost = (dl + fringeCost) * oh;
+        const tciSubtotal = dm + dl + fringeCost + overheadCost;
+        const costFloor = tciSubtotal * (1 + ga + com);
         const walkAwayPrice = costFloor * (1 + walk);
         const targetPrice = costFloor * (1 + fee);
         const totalBidValue = targetPrice * qty;
@@ -1262,7 +1383,7 @@
           el(
             "div",
             { className: "fb-sim-result" },
-            el("div", { className: "fb-sim-row" }, el("span", null, "Economic Cost Floor"), el("strong", null, `${fmtExactUsd(sim.costFloor)} / unit`)),
+            el("div", { className: "fb-sim-row" }, el("span", null, "Economic Cost Floor (CAS 410 TCI)"), el("strong", null, `${fmtExactUsd(sim.costFloor)} / unit`)),
             el("div", { className: "fb-sim-row" }, el("span", null, "Walk-Away Price"), el("strong", null, `${fmtExactUsd(sim.walkAwayPrice)} / unit`)),
             el("div", { className: "fb-sim-row" }, el("span", null, "Target Bid Price"), el("strong", { className: "fb-u-ok-text" }, `${fmtExactUsd(sim.targetPrice)} / unit`)),
             el("div", { className: "fb-sim-row" }, el("span", null, `Total Bid Value (${fmtInt(sim.qty)} units)`), el("strong", null, fmtUsd(sim.totalBidValue))),
@@ -1288,7 +1409,18 @@
         );
       };
 
+      const updateFieldProvBadge = (key) => {
+        const badge = fieldProvBadges[key];
+        if (!badge) return;
+        const p = modelerProvenance[key] || "estimate";
+        badge.className = `fb-prov-pill ${p === "calibrated" ? "calibrated" : "estimate"}`;
+        badge.textContent = p === "calibrated" ? "Calibrated" : "Estimate";
+      };
+
       const numField = (label, key, step = "1") => {
+        const p = modelerProvenance[key] || "estimate";
+        const badge = el("span", { className: `fb-prov-pill ${p === "calibrated" ? "calibrated" : "estimate"}` }, p === "calibrated" ? "Calibrated" : "Estimate");
+        fieldProvBadges[key] = badge;
         const inp = el("input", {
           type: "number",
           step,
@@ -1296,10 +1428,208 @@
           value: modelerState[key],
           onInput: (ev) => {
             modelerState[key] = Number(ev.target.value);
+            if (modelerProvenance[key] === "calibrated") {
+              modelerProvenance[key] = "estimate";
+              updateFieldProvBadge(key);
+            }
             redrawSim();
           },
         });
-        return el("div", { className: "fb-field" }, el("label", null, label), inp);
+        fieldInputs[key] = inp;
+        return el(
+          "div",
+          { className: "fb-field" },
+          el("div", { className: "fb-field-head" }, el("label", null, label), badge),
+          inp
+        );
+      };
+
+      // Calibration Bridge Strip
+      const calAnswered = calDefaults ? Number(calDefaults.answered_count || 0) : 0;
+      const calTotalQ = calDefaults ? Number(calDefaults.total_questions || 10) : 10;
+      const calRates = extractCalibratedModelerRates(calDefaults);
+      const calKeys = Object.keys(calRates);
+      const calStatusMsg = el("span", { className: "fb-ptw-sub" }, "");
+      const basisNotes = (calDefaults && calDefaults.defaults && Array.isArray(calDefaults.defaults.basis_notes))
+        ? calDefaults.defaults.basis_notes.join(" · ")
+        : "";
+
+      const calBridgeEl = el(
+        "div",
+        { className: "fb-cal-bridge", title: basisNotes || "Internal calibration bridge from M-001–M-010" },
+        el(
+          "div",
+          { className: "fb-u-gap-sm" },
+          el(
+            "span",
+            { className: `fb-ptw-badge ${calAnswered > 0 && calAnswered === calTotalQ ? "ok" : "warn"}` },
+            calDefaults ? `Calibration: ${calAnswered}/${calTotalQ} answered` : "Calibration: unavailable"
+          ),
+          el("span", { className: "fb-prov-pill observed" }, "Observed: Market"),
+          el("span", { className: "fb-prov-pill calibrated" }, "Calibrated: M-001–M-010"),
+          el("span", { className: "fb-prov-pill estimate" }, "Estimate: Model Input"),
+          calStatusMsg
+        ),
+        el(
+          "div",
+          { className: "fb-u-gap-sm" },
+          calKeys.length > 0
+            ? el(
+                "button",
+                {
+                  type: "button",
+                  className: "fb-ptw-btn fb-ptw-btn-primary",
+                  onClick: () => {
+                    for (const k of calKeys) {
+                      modelerState[k] = calRates[k];
+                      modelerProvenance[k] = "calibrated";
+                      if (fieldInputs[k]) fieldInputs[k].value = String(calRates[k]);
+                      updateFieldProvBadge(k);
+                    }
+                    modelerSkipAutoSeed = true;
+                    calStatusMsg.textContent = `Loaded ${calKeys.length} calibrated rate(s) from private DB`;
+                    redrawSim();
+                  },
+                },
+                `Load Calibrated Rates (${calKeys.length})`
+              )
+            : null,
+          calAnswered < calTotalQ
+            ? el(
+                "button",
+                {
+                  type: "button",
+                  className: "fb-ptw-btn",
+                  onClick: () => navigateWorkspace("calibration"),
+                },
+                "Complete M-001–M-010 to calibrate"
+              )
+            : null
+        )
+      );
+
+      // Save to Bid Workspace inline form
+      const saveHost = el("div", { hidden: "" });
+      const canWriteBids = currentRole === "owner" || currentRole === "lead";
+
+      const openSaveForm = async () => {
+        if (!saveHost.hasAttribute("hidden")) {
+          saveHost.setAttribute("hidden", "");
+          return;
+        }
+        saveHost.removeAttribute("hidden");
+        clear(saveHost);
+        const sim = computeSim();
+        const box = el("div", { className: "fb-bid-save-box" });
+
+        if (!canWriteBids) {
+          box.append(
+            el("div", { className: "fb-u-between-center" }, el("strong", null, "Save to Bid Workspace"), el("span", { className: "fb-ptw-badge warn" }, `Role: ${currentRole}`)),
+            el("p", { className: "fb-ptw-sub" }, "Read-only role: saving or editing Bid Workspaces requires lead or owner permissions.")
+          );
+          saveHost.append(box);
+          return;
+        }
+
+        const defaultTitle = `${capFirst(modelerState.caliberGroup)}${modelerState.roundModel ? ` ${modelerState.roundModel}` : ""} Bid — ${fmtInt(sim.qty)} units`;
+        const titleIn = el("input", { type: "text", className: "fb-ptw-input fb-u-full", value: defaultTitle, placeholder: "Scenario title..." });
+        const oppSel = el("select", { className: "fb-ptw-select fb-u-full" }, el("option", { value: "" }, "— Loading opportunities... —"));
+        const decSel = el(
+          "select",
+          { className: "fb-ptw-select fb-u-full" },
+          el("option", { value: "pending" }, "Pending Review"),
+          el("option", { value: "go" }, "Go"),
+          el("option", { value: "conditional" }, "Conditional Go"),
+          el("option", { value: "no_go" }, "No-Go")
+        );
+        const ratIn = el("textarea", {
+          className: "fb-ptw-textarea",
+          placeholder: "Decision rationale, key pricing assumptions, competitor positioning...",
+        });
+        const feedback = el("div", { className: "fb-ptw-sub fb-u-mt6" }, "");
+        const submitBtn = el(
+          "button",
+          {
+            type: "button",
+            className: "fb-ptw-btn fb-ptw-btn-primary",
+            onClick: async () => {
+              const title = titleIn.value.trim();
+              if (!title) {
+                feedback.textContent = "Scenario title is required.";
+                return;
+              }
+              const latestSim = computeSim();
+              if (!(latestSim.targetPrice > 0)) {
+                feedback.textContent = "Target bid price must be greater than $0.";
+                return;
+              }
+              submitBtn.disabled = true;
+              feedback.textContent = "Saving bid scenario to private DB...";
+              try {
+                const payload = {
+                  title,
+                  opp_id: oppSel.value || null,
+                  caliber_group: modelerState.caliberGroup,
+                  unit_basis: "EA",
+                  quantity: latestSim.qty,
+                  target_unit_price: Number(latestSim.targetPrice.toFixed(4)),
+                  direct_material: Number(modelerState.directMaterial) || 0,
+                  direct_labor: Number(modelerState.directLabor) || 0,
+                  fringe_rate: Number(((Number(modelerState.fringePct) || 0) / 100).toFixed(4)),
+                  overhead_rate: Number(((Number(modelerState.overheadPct) || 0) / 100).toFixed(4)),
+                  ga_rate: Number(((Number(modelerState.gaPct) || 0) / 100).toFixed(4)),
+                  margin_pct: Number(modelerState.targetFeePct) || 0,
+                  go_no_go: decSel.value,
+                  rationale: ratIn.value.trim(),
+                  change_note: "Created from PTW Bid Modeler",
+                };
+                const created = await api("/api/ptw/bids", { method: "POST", body: payload });
+                const newId = (created && created.bid && created.bid.bid_id) || (created && created.bid_id) || null;
+                clear(feedback);
+                feedback.append(
+                  el("span", { className: "fb-u-ok-text" }, `Saved ${newId || "scenario"} to private Bid Workspaces. `),
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      className: "fb-ptw-btn fb-u-btn-xs",
+                      onClick: () => navigateWorkspace("bids", { bidId: newId }),
+                    },
+                    "Open in Bid Workspaces →"
+                  )
+                );
+              } catch (err) {
+                feedback.textContent = `Save failed: ${(err && err.message) || err}`;
+              } finally {
+                submitBtn.disabled = false;
+              }
+            },
+          },
+          "Save Scenario"
+        );
+
+        box.append(
+          el("div", { className: "fb-u-between-center" }, el("strong", null, "Save to Bid Workspace"), el("button", { type: "button", className: "fb-ptw-btn fb-u-btn-xs", onClick: () => saveHost.setAttribute("hidden", "") }, "Cancel")),
+          el("div", { className: "fb-field fb-u-mb8" }, el("label", null, "Scenario Title"), titleIn),
+          el(
+            "div",
+            { className: "fb-form-grid" },
+            el("div", { className: "fb-field" }, el("label", null, "Linked Opportunity (optional)"), oppSel),
+            el("div", { className: "fb-field" }, el("label", null, "Go / No-Go Decision"), decSel)
+          ),
+          el("div", { className: "fb-field" }, el("label", null, "Rationale & Key Assumptions"), ratIn),
+          el("div", { className: "fb-ptw-bar fb-u-mb0 fb-u-mt6" }, submitBtn),
+          feedback
+        );
+        saveHost.append(box);
+
+        const opportunities = await loadOpportunitiesList();
+        clear(oppSel);
+        oppSel.append(el("option", { value: "" }, "— None (standalone scenario) —"));
+        for (const o of opportunities) {
+          const lbl = `${o.opp_id || "?"} · ${(o.title || o.product || o.family || "").slice(0, 56)}`;
+          oppSel.append(el("option", { value: o.opp_id || "" }, lbl));
+        }
       };
 
       const leftPanel = el(
@@ -1309,7 +1639,7 @@
           "div",
           { className: "fb-intel-panel-head" },
           el("h2", null, `Historical Price-Quantity Curve — ${capFirst(modelerState.caliberGroup)}${modelerState.roundModel ? ` · ${modelerState.roundModel}` : ""}`),
-          el("span", { className: "fb-ptw-badge" }, "Estimate / Historical")
+          el("span", { className: "fb-prov-pill observed" }, "Observed Historical + Estimate")
         ),
         chartSlot,
         el("div", { className: "fb-ptw-note fb-u-mb0" }, data.caveat)
@@ -1318,20 +1648,28 @@
       const rightPanel = el(
         "div",
         { className: "fb-intel-panel" },
-        el("div", { className: "fb-intel-panel-head" }, el("h2", null, "Bottom-Up Cost & Target Bid Simulator")),
+        el(
+          "div",
+          { className: "fb-intel-panel-head" },
+          el("h2", null, "Bottom-Up Cost & Target Bid Simulator"),
+          el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: openSaveForm }, "Save to Bid Workspace")
+        ),
+        calBridgeEl,
         el(
           "div",
           { className: "fb-form-grid" },
           numField("Target Quantity (units)", "qty", "100"),
           numField("Direct Material ($/unit)", "directMaterial", "1"),
           numField("Direct Labor ($/unit)", "directLabor", "1"),
+          numField("Fringe Rate (%)", "fringePct", "0.5"),
           numField("Mfg Overhead (%)", "overheadPct", "0.5"),
           numField("G&A Rate (%)", "gaPct", "0.5"),
           numField("Cost of Money (%)", "comPct", "0.1"),
           numField("Target Margin / Fee (%)", "targetFeePct", "0.5"),
           numField("Walk-Away Margin (%)", "walkAwayPct", "0.5")
         ),
-        simOutSlot
+        simOutSlot,
+        saveHost
       );
 
       container.append(el("div", { className: "fb-intel-grid-modeler" }, leftPanel, rightPanel));
@@ -1369,6 +1707,646 @@
           )
         );
       }
+    } catch (err) {
+      renderError(container, err);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2B. BID WORKSPACES & 1-PAGE GO/NO-GO BRIEF (#intel/bids)
+  // ---------------------------------------------------------------------------
+
+  async function renderBidsWorkspace(container, opts = {}) {
+    renderLoading(container, "Loading saved Bid Workspaces...");
+    try {
+      await getCommandData().catch(() => {});
+      let statusFilter = "all";
+      let familyFilter = "all";
+      let queryFilter = "";
+      let includeArchived = false;
+      let bidsList = [];
+
+      clear(container);
+      const heroCountBadge = el("span", { className: "fb-ptw-badge" }, "Private RLS");
+
+      if (opts.fullPage) {
+        container.append(
+          el(
+            "section",
+            { className: "fb-intel-hero fb-no-print" },
+            el(
+              "div",
+              null,
+              el("h1", null, "Bid Workspaces & Go/No-Go Briefs", heroCountBadge),
+              el("p", null, "Track living PTW bid scenarios, iterate cost buildup and margin revisions under FORCE RLS, review TINA/FPEPA/CAS 410 triggers, and print 1-page executive Go/No-Go briefs.")
+            ),
+            el(
+              "div",
+              { className: "fb-intel-hero-actions" },
+              el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace("modeler") }, "+ New Scenario in Modeler"),
+              el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("calibration") }, "Calibration Inputs")
+            )
+          )
+        );
+      }
+
+      const statusSel = el(
+        "select",
+        {
+          className: "fb-ptw-select",
+          "aria-label": "Filter by Go/No-Go status",
+          onChange: (ev) => {
+            statusFilter = ev.target.value;
+            drawMasterList();
+          },
+        },
+        el("option", { value: "all" }, "All decisions"),
+        el("option", { value: "go" }, "Go"),
+        el("option", { value: "conditional" }, "Conditional"),
+        el("option", { value: "pending" }, "Pending"),
+        el("option", { value: "no_go" }, "No-Go")
+      );
+
+      const familySel = el(
+        "select",
+        {
+          className: "fb-ptw-select",
+          "aria-label": "Filter by product family",
+          onChange: (ev) => {
+            familyFilter = ev.target.value;
+            drawMasterList();
+          },
+        },
+        el("option", { value: "all" }, "All families")
+      );
+
+      const qInput = el("input", {
+        type: "search",
+        className: "fb-ptw-input",
+        placeholder: "Filter title, BID ID, opportunity...",
+        onInput: (ev) => {
+          queryFilter = ev.target.value;
+          drawMasterList();
+        },
+      });
+
+      const archCheck = el("input", {
+        type: "checkbox",
+        checked: false,
+        onChange: (ev) => {
+          includeArchived = ev.target.checked;
+          reloadList();
+        },
+      });
+
+      const filterBar = el(
+        "div",
+        { className: "fb-ptw-bar fb-no-print" },
+        statusSel,
+        familySel,
+        qInput,
+        el("label", { className: "fb-u-gap-sm fb-ptw-sub" }, archCheck, "Show archived")
+      );
+
+      const listSlot = el("div", { className: "fb-bid-list fb-no-print" });
+      const detailSlot = el("div");
+      container.append(filterBar, el("div", { className: "fb-bids-layout" }, listSlot, detailSlot));
+
+      const formatVsP50 = (targetPrice, p50, pct) => {
+        if (!(p50 > 0) || !(targetPrice > 0)) return "Benchmark N/A";
+        const diffPct = ((targetPrice - p50) / p50) * 100;
+        const sign = diffPct >= 0 ? "+" : "";
+        const pctPart = pct !== null && pct !== undefined && Number.isFinite(Number(pct)) ? `P${Math.round(Number(pct))} · ` : "";
+        return `${pctPart}${sign}${diffPct.toFixed(1)}% vs P50`;
+      };
+
+      const renderDetail = async (bidId) => {
+        if (!bidId) {
+          clear(detailSlot);
+          detailSlot.append(
+            el(
+              "div",
+              { className: "fb-bid-brief" },
+              el("h3", { className: "fb-u-h3" }, "No Bid Scenario Selected"),
+              el("p", { className: "fb-ptw-sub" }, "Select a saved scenario on the left, or create a new scenario directly from the PTW Bid Modeler."),
+              el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary fb-no-print", onClick: () => navigateWorkspace("modeler") }, "Launch PTW Bid Modeler")
+            )
+          );
+          return;
+        }
+
+        renderLoading(detailSlot, `Loading scenario ${bidId}...`);
+        try {
+          const detail = await api(`/api/ptw/bids/${encodeURIComponent(bidId)}`);
+          const b = detail.bid || detail;
+          const revisions = Array.isArray(detail.revisions) ? detail.revisions : [];
+          const linkedOpp = detail.linked_opportunity || b.opportunity || null;
+          const mkt = detail.market_context || b.market_band || {};
+          const triggers = Array.isArray(detail.regulatory_triggers) ? detail.regulatory_triggers : [];
+          const gng = goNoGoMeta(b.go_no_go);
+          const p50 = mkt.p50 ?? b.p50 ?? null;
+          const p25 = mkt.p25 ?? b.p25 ?? null;
+          const p75 = mkt.p75 ?? b.p75 ?? null;
+          const pctRank = mkt.market_percentile ?? b.market_percentile ?? null;
+          const breakdown = b.cost_breakdown || {};
+          const canEdit = currentRole === "owner" || currentRole === "lead";
+
+          clear(detailSlot);
+          const brief = el("article", { className: "fb-bid-brief" });
+
+          // Print-only executive header
+          brief.append(
+            el(
+              "div",
+              { className: "fb-brief-print-only fb-u-mb8" },
+              el(
+                "div",
+                { className: "fb-u-between" },
+                el("strong", null, "FIELDBOOK PRIVATE INTELLIGENCE · 1-PAGE BID REVIEW BRIEF"),
+                el("span", { className: "fb-ptw-mono" }, `${b.bid_id} · Rev ${b.revision || 1} · ${new Date().toISOString().slice(0, 10)}`)
+              )
+            )
+          );
+
+          // Title + Actions toolbar
+          let archiveArmed = false;
+          const archBtn = canEdit && !b.archived
+            ? el(
+                "button",
+                {
+                  type: "button",
+                  className: "fb-ptw-btn fb-ptw-btn-danger",
+                  onClick: async () => {
+                    if (!archiveArmed) {
+                      archiveArmed = true;
+                      archBtn.textContent = "Confirm Archive";
+                      return;
+                    }
+                    archBtn.disabled = true;
+                    archBtn.textContent = "Archiving...";
+                    try {
+                      await api(`/api/ptw/bids/${encodeURIComponent(b.bid_id)}`, { method: "DELETE" });
+                      selectedBidId = null;
+                      await reloadList();
+                    } catch (err) {
+                      archBtn.disabled = false;
+                      archiveArmed = false;
+                      archBtn.textContent = "Archive";
+                      renderError(detailSlot, err);
+                    }
+                  },
+                },
+                "Archive"
+              )
+            : null;
+
+          brief.append(
+            el(
+              "div",
+              { className: "fb-intel-panel-head" },
+              el(
+                "div",
+                null,
+                el(
+                  "h2",
+                  null,
+                  b.title || b.bid_id,
+                  " ",
+                  el("span", { className: `fb-gonogo-pill ${gng.key}` }, gng.label),
+                  b.archived ? el("span", { className: "fb-ptw-badge warn" }, "Archived") : null
+                ),
+                el(
+                  "div",
+                  { className: "fb-ptw-sub" },
+                  `${b.bid_id} · Family: ${capFirst(b.caliber_group)} · Revision ${b.revision || 1} · Updated by ${b.updated_by || "—"}`
+                )
+              ),
+              el(
+                "div",
+                { className: "fb-u-gap-sm fb-no-print" },
+                el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => window.print() }, "Print 1-Page Bid Review Brief"),
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "fb-ptw-btn",
+                    onClick: () =>
+                      navigateWorkspace("modeler", {
+                        caliberGroup: b.caliber_group || "artillery",
+                        roundModel: "",
+                        assumptions: {
+                          qty: Number(b.quantity) || 10000,
+                          directMaterial: Number(b.direct_material) || 0,
+                          directLabor: Number(b.direct_labor) || 0,
+                          fringePct: Number(((Number(b.fringe_rate) || 0) * 100).toFixed(2)),
+                          overheadPct: Number(((Number(b.overhead_rate) || 0) * 100).toFixed(2)),
+                          gaPct: Number(((Number(b.ga_rate) || 0) * 100).toFixed(2)),
+                          targetFeePct: Number(b.margin_pct) || 12,
+                        },
+                      }),
+                  },
+                  "Open in Bid Modeler"
+                ),
+                archBtn
+              )
+            )
+          );
+
+          // 4 Executive KPI Cards
+          brief.append(
+            el(
+              "div",
+              { className: "fb-ptw-kpis" },
+              ...[
+                [
+                  "Target Unit Price",
+                  fmtExactUsd(b.target_unit_price),
+                  `Floor: ${fmtExactUsd(b.cost_floor_unit)} · ${b.below_cost_floor ? "⚠ Below Floor" : "Above Floor"}`,
+                ],
+                [
+                  "Total Bid Value",
+                  fmtUsd(b.total_bid_value),
+                  `${fmtInt(b.quantity)} ${b.unit_basis || "EA"} · Floor ${fmtUsd(b.cost_floor_total)}`,
+                ],
+                [
+                  "Market Position vs P50",
+                  formatVsP50(b.target_unit_price, p50, pctRank),
+                  p25 && p75 ? `Observed P25–P75: ${fmtUsd(p25)} – ${fmtUsd(p75)}` : "Observed market band unavailable",
+                ],
+                [
+                  "Target / Implied Margin",
+                  fmtPct(b.margin_pct),
+                  b.implied_margin_pct != null ? `Implied on price: ${fmtPct(b.implied_margin_pct)}` : gng.label,
+                ],
+              ].map(([lbl, val, sub]) =>
+                el(
+                  "div",
+                  { className: "fb-ptw-kpi" },
+                  el("div", { className: "fb-ptw-kpi-lbl" }, lbl),
+                  el("div", { className: "fb-ptw-kpi-val" }, val),
+                  el("div", { className: "fb-ptw-kpi-sub" }, sub)
+                )
+              )
+            )
+          );
+
+          // CAS 410 Cost Buildup Summary Table (concise, print-ready)
+          const costTbl = el("table", { className: "fb-ptw-table" });
+          costTbl.append(
+            el("thead", null, el("tr", null, el("th", null, "Cost Element"), el("th", { className: "fb-ptw-num" }, "Rate / Input"), el("th", { className: "fb-ptw-num" }, "Unit USD"), el("th", { className: "fb-ptw-num" }, "Total USD"))),
+            el(
+              "tbody",
+              null,
+              el("tr", null, el("td", null, "Direct Material"), el("td", { className: "fb-ptw-num" }, "—"), el("td", { className: "fb-ptw-num" }, fmtExactUsd(b.direct_material)), el("td", { className: "fb-ptw-num" }, fmtUsd((b.direct_material || 0) * (b.quantity || 0)))),
+              el("tr", null, el("td", null, "Direct Labor"), el("td", { className: "fb-ptw-num" }, "—"), el("td", { className: "fb-ptw-num" }, fmtExactUsd(b.direct_labor)), el("td", { className: "fb-ptw-num" }, fmtUsd((b.direct_labor || 0) * (b.quantity || 0)))),
+              el("tr", null, el("td", null, "Fringe (on Direct Labor)"), el("td", { className: "fb-ptw-num" }, fmtPct((b.fringe_rate || 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.fringe_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd((breakdown.fringe_cost || 0) * (b.quantity || 0)))),
+              el("tr", null, el("td", null, "Mfg Overhead (on DL + Fringe)"), el("td", { className: "fb-ptw-num" }, fmtPct((b.overhead_rate || 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.overhead_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd((breakdown.overhead_cost || 0) * (b.quantity || 0)))),
+              el("tr", null, el("td", null, "G&A (CAS 410 TCI Base)"), el("td", { className: "fb-ptw-num" }, fmtPct((b.ga_rate || 0) * 100)), el("td", { className: "fb-ptw-num" }, fmtExactUsd(breakdown.ga_cost)), el("td", { className: "fb-ptw-num" }, fmtUsd((breakdown.ga_cost || 0) * (b.quantity || 0)))),
+              el("tr", null, el("td", null, el("strong", null, "Economic Cost Floor")), el("td", { className: "fb-ptw-num" }, "CAS 410 TCI"), el("td", { className: "fb-ptw-num" }, el("strong", null, fmtExactUsd(b.cost_floor_unit))), el("td", { className: "fb-ptw-num" }, el("strong", null, fmtUsd(b.cost_floor_total))))
+            )
+          );
+          brief.append(
+            el("h3", { className: "fb-u-h3-sub" }, "Cost Buildup & Pricing Summary"),
+            el("div", { className: "fb-ptw-table-wrap" }, costTbl)
+          );
+
+          // Linked Opportunity Card
+          if (linkedOpp) {
+            const samHref = safeExternalHref(linkedOpp.sam_url);
+            brief.append(
+              el(
+                "div",
+                { className: "fb-ptw-card" },
+                el(
+                  "div",
+                  { className: "fb-u-between-center" },
+                  el("strong", null, `Linked Opportunity: ${linkedOpp.opp_id} — ${linkedOpp.title || linkedOpp.product || ""}`),
+                  el("span", { className: "fb-ptw-pill" }, linkedOpp.stage || "watch")
+                ),
+                el(
+                  "div",
+                  { className: "fb-ptw-sub" },
+                  [
+                    linkedOpp.agency ? `Agency: ${linkedOpp.agency}` : "",
+                    linkedOpp.incumbent ? `Incumbent: ${linkedOpp.incumbent}` : "",
+                    linkedOpp.response_deadline || linkedOpp.dates ? `Deadline: ${linkedOpp.response_deadline || linkedOpp.dates}` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                ),
+                samHref
+                  ? el("div", { className: "fb-u-mt6 fb-no-print" }, el("a", { href: samHref, target: "_blank", rel: "noopener noreferrer", className: "fb-ptw-sub" }, "Open SAM.gov notice ↗"))
+                  : null
+              )
+            );
+          }
+
+          // Automatic Fieldbook Regulatory Links (TINA / FPEPA / CAS 410)
+          const regMap = {
+            TINA: REG_GUIDES.tina.href,
+            FPEPA: REG_GUIDES.fpepa.href,
+            CAS410: REG_GUIDES.cas410.href,
+          };
+          const effectiveTriggers = triggers.length
+            ? triggers
+            : [
+                {
+                  code: "TINA",
+                  label: "TINA — Certified Cost or Pricing Data (FAR 15.403-4)",
+                  triggered: Number(b.total_bid_value) >= 2_000_000,
+                  reason: Number(b.total_bid_value) >= 2_000_000 ? "Total bid value meets or exceeds $2M threshold." : "Below $2M threshold.",
+                  fieldbook_href: REG_GUIDES.tina.href,
+                },
+                {
+                  code: "FPEPA",
+                  label: "FPEPA — Economic Price Adjustment (FAR 16.203)",
+                  triggered: Number(b.total_bid_value) >= 5_000_000,
+                  reason: "Evaluate material escalation protection for multi-year or large production runs.",
+                  fieldbook_href: REG_GUIDES.fpepa.href,
+                },
+                {
+                  code: "CAS410",
+                  label: "CAS 410 — G&A Allocation (48 CFR 9904.410)",
+                  triggered: Number(b.total_bid_value) >= 2_000_000,
+                  reason: "Verify consistent G&A Total Cost Input base allocation.",
+                  fieldbook_href: REG_GUIDES.cas410.href,
+                },
+              ];
+
+          brief.append(
+            el("h3", { className: "fb-u-h3-sub" }, "Fieldbook Regulatory Triggers (TINA / FPEPA / CAS 410)"),
+            el(
+              "div",
+              { className: "fb-reg-links fb-u-mb10" },
+              ...effectiveTriggers.map((tr) => {
+                const href = regMap[tr.code] || safeInternalHref(tr.fieldbook_href) || REG_GUIDES.tina.href;
+                return el(
+                  "a",
+                  { className: "fb-reg-link", href },
+                  el("div", null, el("strong", null, tr.label), el("div", { className: "fb-ptw-sub" }, tr.reason || "")),
+                  el("span", { className: `fb-ptw-badge ${tr.triggered ? "warn" : "ok"}` }, tr.triggered ? "Triggered" : "Monitor")
+                );
+              })
+            )
+          );
+
+          // Rationale display (always printed)
+          brief.append(
+            el(
+              "div",
+              { className: "fb-ptw-card" },
+              el("strong", null, "Go / No-Go Executive Rationale"),
+              el("p", { className: "fb-u-mt6 fb-u-mb0" }, b.rationale || "No rationale recorded yet.")
+            )
+          );
+
+          // Edit & Save New Revision Form (hidden in print)
+          if (canEdit) {
+            const editTitle = el("input", { type: "text", className: "fb-ptw-input fb-u-full", value: b.title || "" });
+            const editDec = el(
+              "select",
+              { className: "fb-ptw-select fb-u-full" },
+              ...["pending", "go", "conditional", "no_go"].map((stVal) => {
+                const opt = el("option", { value: stVal }, goNoGoMeta(stVal).label);
+                if (stVal === b.go_no_go) opt.selected = true;
+                return opt;
+              })
+            );
+            const editQty = el("input", { type: "number", step: "100", className: "fb-ptw-input", value: b.quantity });
+            const editTarget = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: b.target_unit_price });
+            const editDm = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: b.direct_material });
+            const editDl = el("input", { type: "number", step: "0.01", className: "fb-ptw-input", value: b.direct_labor });
+            const editFringe = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number(((b.fringe_rate || 0) * 100).toFixed(2)) });
+            const editOh = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number(((b.overhead_rate || 0) * 100).toFixed(2)) });
+            const editGa = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: Number(((b.ga_rate || 0) * 100).toFixed(2)) });
+            const editMargin = el("input", { type: "number", step: "0.5", className: "fb-ptw-input", value: b.margin_pct });
+            const editRat = el("textarea", { className: "fb-ptw-textarea", placeholder: "Executive rationale..." });
+            editRat.value = b.rationale || "";
+            const editNote = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "Revision change note (e.g. Updated G&A rate after M-003 calibration)" });
+            const saveMsg = el("span", { className: "fb-ptw-sub" }, "");
+
+            const recalcBtn = el(
+              "button",
+              {
+                type: "button",
+                className: "fb-ptw-btn",
+                onClick: () => {
+                  const dm = Number(editDm.value) || 0;
+                  const dl = Number(editDl.value) || 0;
+                  const fr = (Number(editFringe.value) || 0) / 100;
+                  const oh = (Number(editOh.value) || 0) / 100;
+                  const ga = (Number(editGa.value) || 0) / 100;
+                  const mg = (Number(editMargin.value) || 0) / 100;
+                  const fl = (dm + dl + dl * fr + (dl + dl * fr) * oh) * (1 + ga);
+                  if (fl > 0) {
+                    editTarget.value = (fl * (1 + mg)).toFixed(2);
+                    saveMsg.textContent = `Recalculated Target Unit Price to ${fmtExactUsd(fl * (1 + mg))}`;
+                  }
+                },
+              },
+              "Recalc Price from Cost + Margin"
+            );
+
+            const saveRevBtn = el(
+              "button",
+              {
+                type: "button",
+                className: "fb-ptw-btn fb-ptw-btn-primary",
+                onClick: async () => {
+                  saveRevBtn.disabled = true;
+                  saveMsg.textContent = "Saving new revision...";
+                  try {
+                    await api(`/api/ptw/bids/${encodeURIComponent(b.bid_id)}`, {
+                      method: "PUT",
+                      body: {
+                        title: editTitle.value.trim() || b.title,
+                        go_no_go: editDec.value,
+                        quantity: Number(editQty.value),
+                        target_unit_price: Number(editTarget.value),
+                        direct_material: Number(editDm.value),
+                        direct_labor: Number(editDl.value),
+                        fringe_rate: Number(((Number(editFringe.value) || 0) / 100).toFixed(4)),
+                        overhead_rate: Number(((Number(editOh.value) || 0) / 100).toFixed(4)),
+                        ga_rate: Number(((Number(editGa.value) || 0) / 100).toFixed(4)),
+                        margin_pct: Number(editMargin.value),
+                        rationale: editRat.value.trim(),
+                        change_note: editNote.value.trim() || "Updated in Bid Workspaces",
+                      },
+                    });
+                    await reloadList(b.bid_id);
+                  } catch (err) {
+                    saveMsg.textContent = `Save failed: ${(err && err.message) || err}`;
+                    saveRevBtn.disabled = false;
+                  }
+                },
+              },
+              `Save Revision ${(b.revision || 1) + 1}`
+            );
+
+            brief.append(
+              el(
+                "details",
+                { className: "fb-ptw-card fb-no-print", open: "" },
+                el("summary", { className: "fb-u-clickable" }, el("strong", null, "Edit Assumptions, Decision & Save New Revision")),
+                el(
+                  "div",
+                  { className: "fb-u-mt8" },
+                  el(
+                    "div",
+                    { className: "fb-form-grid" },
+                    el("div", { className: "fb-field" }, el("label", null, "Scenario Title"), editTitle),
+                    el("div", { className: "fb-field" }, el("label", null, "Go / No-Go Decision"), editDec),
+                    el("div", { className: "fb-field" }, el("label", null, "Quantity"), editQty),
+                    el("div", { className: "fb-field" }, el("label", null, "Target Unit Price ($)"), editTarget),
+                    el("div", { className: "fb-field" }, el("label", null, "Direct Material ($/u)"), editDm),
+                    el("div", { className: "fb-field" }, el("label", null, "Direct Labor ($/u)"), editDl),
+                    el("div", { className: "fb-field" }, el("label", null, "Fringe (%)"), editFringe),
+                    el("div", { className: "fb-field" }, el("label", null, "Overhead (%)"), editOh),
+                    el("div", { className: "fb-field" }, el("label", null, "G&A (%)"), editGa),
+                    el("div", { className: "fb-field" }, el("label", null, "Target Margin (%)"), editMargin)
+                  ),
+                  el("div", { className: "fb-field" }, el("label", null, "Decision Rationale"), editRat),
+                  el("div", { className: "fb-field fb-u-mb8" }, el("label", null, "Revision Change Note"), editNote),
+                  el("div", { className: "fb-ptw-bar fb-u-mb0" }, saveRevBtn, recalcBtn, saveMsg)
+                )
+              )
+            );
+          } else {
+            brief.append(
+              el("div", { className: "fb-ptw-note fb-no-print" }, `Read-only role (${currentRole}): scenario edits and archiving require lead or owner permissions.`)
+            );
+          }
+
+          // Revision History Timeline
+          if (revisions.length) {
+            const timeline = el("div", { className: "fb-rev-timeline" });
+            for (const rev of revisions) {
+              const rg = goNoGoMeta(rev.go_no_go);
+              timeline.append(
+                el(
+                  "div",
+                  { className: "fb-rev-item" },
+                  el(
+                    "div",
+                    { className: "fb-u-between-center" },
+                    el("div", { className: "fb-u-gap-sm" }, el("strong", null, `Rev ${rev.revision}`), el("span", { className: `fb-gonogo-pill ${rg.key}` }, rg.label), el("span", { className: "fb-ptw-mono" }, `${fmtExactUsd(rev.target_unit_price)} × ${fmtInt(rev.quantity)} (${fmtPct(rev.margin_pct)})`)),
+                    el("span", { className: "fb-ptw-sub" }, `${rev.updated_by || "—"} · ${String(rev.updated_at || "").slice(0, 16).replace("T", " ")}`)
+                  ),
+                  rev.change_note ? el("div", { className: "fb-u-mt6" }, rev.change_note) : null
+                )
+              );
+            }
+            brief.append(el("h3", { className: "fb-u-h3-sub" }, `Revision History (${revisions.length})`), timeline);
+          }
+
+          detailSlot.append(brief);
+        } catch (err) {
+          renderError(detailSlot, err);
+        }
+      };
+
+      const drawMasterList = (drawOpts = {}) => {
+        clear(listSlot);
+        const filtered = bidsList.filter((b) => {
+          if (statusFilter !== "all" && b.go_no_go !== statusFilter) return false;
+          if (familyFilter !== "all" && (b.caliber_group || "").toLowerCase() !== familyFilter) return false;
+          if (queryFilter) {
+            const hay = `${b.bid_id} ${b.title || ""} ${b.opp_id || ""} ${b.caliber_group || ""} ${b.rationale || ""}`.toLowerCase();
+            if (!hay.includes(queryFilter.toLowerCase())) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          listSlot.append(
+            el(
+              "div",
+              { className: "fb-ptw-card" },
+              el("strong", null, "No bid scenarios match."),
+              el("p", { className: "fb-ptw-sub fb-u-mb0" }, "Use the PTW Bid Modeler to save your first bid scenario, or widen the filters above.")
+            )
+          );
+          if (!selectedBidId && !drawOpts.skipDetail) renderDetail(null);
+          return;
+        }
+
+        if (!selectedBidId || !filtered.some((b) => b.bid_id === selectedBidId)) {
+          selectedBidId = filtered[0].bid_id;
+          if (!drawOpts.skipDetail) renderDetail(selectedBidId);
+        }
+
+        for (const b of filtered) {
+          const gng = goNoGoMeta(b.go_no_go);
+          const flags = Array.isArray(b.regulatory_flags) ? b.regulatory_flags : [];
+          listSlot.append(
+            el(
+              "button",
+              {
+                type: "button",
+                className: `fb-bid-item${b.bid_id === selectedBidId ? " active" : ""}`,
+                onClick: () => {
+                  selectedBidId = b.bid_id;
+                  drawMasterList();
+                  renderDetail(b.bid_id);
+                },
+              },
+              el(
+                "div",
+                { className: "fb-u-between" },
+                el("span", { className: "fb-bid-item-title" }, b.title || b.bid_id),
+                el("span", { className: `fb-gonogo-pill ${gng.key}` }, gng.label)
+              ),
+              el(
+                "div",
+                { className: "fb-ptw-sub" },
+                `${b.bid_id} · ${capFirst(b.caliber_group)} · Rev ${b.revision || 1}${b.opp_id ? ` · ${b.opp_id}` : ""}`
+              ),
+              el(
+                "div",
+                { className: "fb-bid-item-kpis" },
+                el("span", null, "Target ", el("strong", null, fmtExactUsd(b.target_unit_price))),
+                el("span", null, "Total ", el("strong", null, fmtUsd(b.total_bid_value))),
+                el("span", null, formatVsP50(b.target_unit_price, b.p50, b.market_percentile)),
+                el("span", null, "Margin ", el("strong", null, fmtPct(b.margin_pct)))
+              ),
+              flags.length
+                ? el(
+                    "div",
+                    { className: "fb-u-gap-sm" },
+                    ...flags.map((f) => el("span", { className: "fb-ptw-badge warn" }, f))
+                  )
+                : null
+            )
+          );
+        }
+      };
+
+      const reloadList = async (focusBidId = undefined) => {
+        const qs = includeArchived ? "?include_archived=true" : "";
+        const res = await api(`/api/ptw/bids${qs}`);
+        bidsList = Array.isArray(res && res.items) ? res.items : [];
+        if (res && res.role) currentRole = res.role;
+        heroCountBadge.textContent = `${bidsList.length} Scenario${bidsList.length === 1 ? "" : "s"} · ${currentRole}`;
+
+        const fams = [...new Set(bidsList.map((b) => String(b.caliber_group || "").toLowerCase()).filter(Boolean))].sort();
+        clear(familySel);
+        familySel.append(el("option", { value: "all" }, "All families"));
+        for (const f of fams) {
+          const opt = el("option", { value: f }, capFirst(f));
+          if (f === familyFilter) opt.selected = true;
+          familySel.append(opt);
+        }
+
+        if (focusBidId !== undefined) selectedBidId = focusBidId;
+        drawMasterList({ skipDetail: true });
+        if (selectedBidId && bidsList.some((b) => b.bid_id === selectedBidId)) {
+          await renderDetail(selectedBidId);
+        } else {
+          await renderDetail(null);
+        }
+      };
+
+      await reloadList(selectedBidId);
     } catch (err) {
       renderError(container, err);
     }
@@ -2536,9 +3514,710 @@
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // 8. DATA FRESHNESS & LIVE INGESTION CONSOLE (#intel/ingest)
+  // ---------------------------------------------------------------------------
+
+  const MANUAL_INGEST_MAX_BYTES = 512 * 1024;
+  const MANUAL_SAMPLE_HEADERS = {
+    price_ledger: "observation_id,fiscal_year,caliber_group,round_model,unit_cost_usd,quantity_each,contractor,money_basis",
+    opportunities: "opp_id,title,family,stage,incumbent,response_deadline,agency,sam_url",
+    contracts: "piid,contractor,date_signed,family,pricing_type,obligated_usd,potential_value_usd,psc,naics",
+    claims: "claim_id,claim_text,source_id,quote,as_of_date,value,unit",
+  };
+
+  function renderIngestPreviewBox(targetSlot, res, opts = {}) {
+    clear(targetSlot);
+    if (!res) return;
+    const errors = Array.isArray(res.errors) ? res.errors : [];
+    const preview = Array.isArray(res.preview) ? res.preview : [];
+    const dupCount = Number(res.existing_count ?? res.rows_skipped ?? 0);
+    const isCommitted = res.dry_run === false || res.status === "committed";
+
+    const box = el("div", { className: "fb-ingest-preview" });
+    box.append(
+      el(
+        "div",
+        { className: "fb-u-between-center" },
+        el("strong", null, isCommitted ? `Committed Run ${res.run_id || ""}` : `Dry-Run Preview ${res.run_id || ""}`),
+        el("span", { className: `fb-ptw-badge ${errors.length ? "warn" : "ok"}` }, isCommitted ? "Committed to Private DB" : errors.length ? `${errors.length} Validation Issue(s)` : "Ready to Commit")
+      ),
+      el(
+        "div",
+        { className: "fb-u-gap-sm fb-u-mt6 fb-u-mb8" },
+        el("span", { className: "fb-ptw-pill" }, `Parsed: ${fmtInt(res.rows_parsed ?? 0)}`),
+        el("span", { className: "fb-ptw-pill" }, `Valid: ${fmtInt(res.rows_valid ?? 0)}`),
+        isCommitted
+          ? el("span", { className: "fb-ptw-badge ok" }, `Inserted: ${fmtInt(res.rows_inserted ?? 0)} · Updated: ${fmtInt(res.rows_updated ?? 0)}`)
+          : el("span", { className: "fb-ptw-badge ok" }, `New: ${fmtInt(res.new_count ?? res.rows_inserted ?? 0)} · Existing/Updates: ${fmtInt(dupCount)}`),
+        el("span", { className: "fb-ptw-pill" }, `Skipped: ${fmtInt(res.rows_skipped ?? 0)}`)
+      )
+    );
+
+    if (errors.length) {
+      const errBox = el("div", { className: "fb-ingest-errors" }, el("strong", null, `Validation Errors (${errors.length}):`));
+      for (const e of errors.slice(0, 12)) {
+        const line = typeof e === "string" ? e : `Row ${e.row ?? "?"}${e.field ? ` [${e.field}]` : ""}: ${e.error || JSON.stringify(e)}`;
+        errBox.append(el("div", null, line));
+      }
+      if (errors.length > 12) {
+        errBox.append(el("div", null, `… and ${errors.length - 12} more error(s)`));
+      }
+      box.append(errBox);
+    }
+
+    if (preview.length) {
+      const sample = preview.slice(0, 10);
+      const firstRec = (sample.find((p) => p && p.record && typeof p.record === "object") || {}).record || {};
+      const recCols = Object.keys(firstRec).slice(0, 5);
+      const tbl = el("table", { className: "fb-ptw-table" });
+      tbl.append(
+        el(
+          "thead",
+          null,
+          el(
+            "tr",
+            null,
+            el("th", null, "Row"),
+            el("th", null, "Action"),
+            el("th", null, "Key"),
+            ...recCols.map((k) => el("th", null, k))
+          )
+        )
+      );
+      const tb = el("tbody");
+      for (const p of sample) {
+        const rec = (p && p.record) || {};
+        const act = String((p && p.action) || "preview");
+        const actTone = act === "insert" ? "ok" : act === "update" ? "warn" : "";
+        tb.append(
+          el(
+            "tr",
+            null,
+            el("td", { className: "fb-ptw-mono" }, p.row ?? "—"),
+            el("td", null, el("span", { className: `fb-ptw-badge ${actTone}` }, act)),
+            el("td", { className: "fb-ptw-mono" }, p.key || "—"),
+            ...recCols.map((k) => {
+              const v = rec[k];
+              return el("td", null, v === null || v === undefined || v === "" ? "—" : String(v).slice(0, 48));
+            })
+          )
+        );
+      }
+      tbl.append(tb);
+      box.append(
+        el("div", { className: "fb-ptw-table-wrap fb-u-mb0" }, tbl),
+        preview.length > 10 ? el("div", { className: "fb-ptw-sub fb-u-mt6" }, `Showing first 10 of ${preview.length} preview rows.`) : null
+      );
+    } else if (!errors.length) {
+      box.append(el("p", { className: "fb-ptw-sub fb-u-mb0" }, opts.emptyNote || "No rows returned for this preview."));
+    }
+
+    targetSlot.append(box);
+  }
+
+  async function renderIngestWorkspace(container, opts = {}) {
+    renderLoading(container, "Loading Data Freshness & Ingestion Console...");
+    try {
+      await getCommandData().catch(() => {});
+      const statusSlot = el("div");
+      const runsSlot = el("div");
+      const watchlistSlot = el("div");
+      const canWrite = () => currentRole === "owner" || currentRole === "lead";
+
+      clear(container);
+      const roleBadge = el("span", { className: "fb-ptw-badge" }, `Role: ${currentRole}`);
+
+      if (opts.fullPage) {
+        container.append(
+          el(
+            "section",
+            { className: "fb-intel-hero" },
+            el(
+              "div",
+              null,
+              el("h1", null, "Data Freshness & Live Ingestion Console", roleBadge),
+              el("p", null, "Monitor private Postgres dataset freshness, validate and commit structured CSV/JSON drops, and run public-only USASpending award refreshes with full audit provenance.")
+            ),
+            el(
+              "div",
+              { className: "fb-intel-hero-actions" },
+              el("button", { type: "button", className: "fb-ptw-btn", onClick: () => refreshIngestStatus() }, "Refresh Status"),
+              el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("command") }, "Command Center")
+            )
+          )
+        );
+      }
+
+      container.append(statusSlot);
+
+      // ----- Left Panel: Manual Structured Drop -----
+      let manualDryFingerprint = null;
+      const targetSel = el(
+        "select",
+        { className: "fb-ptw-select fb-u-full", "aria-label": "Target table" },
+        el("option", { value: "price_ledger" }, "price_ledger (Unit-Price Observations)"),
+        el("option", { value: "opportunities" }, "opportunities (Active Pipeline)"),
+        el("option", { value: "contracts" }, "contracts (Awarded Contracts)"),
+        el("option", { value: "claims" }, "claims (Cited Intelligence Claims)")
+      );
+      const formatSel = el(
+        "select",
+        { className: "fb-ptw-select fb-u-full", "aria-label": "Input format" },
+        el("option", { value: "csv" }, "CSV"),
+        el("option", { value: "json" }, "JSON")
+      );
+      const sourceTitleIn = el("input", {
+        type: "text",
+        className: "fb-ptw-input fb-u-full",
+        placeholder: "Provenance title (e.g. FY2027 Budget Exhibit P-5 Extract)",
+      });
+      const sourceUrlIn = el("input", {
+        type: "url",
+        className: "fb-ptw-input fb-u-full",
+        placeholder: "Optional source URL (https://...)",
+      });
+      const manualDataTa = el("textarea", {
+        className: "fb-ptw-textarea mono",
+        placeholder: "Paste CSV or JSON rows here, or choose a local text file above...",
+      });
+      const byteMeter = el("span", { className: "fb-byte-meter" }, "0 B / 512 KiB");
+      const sampleHint = el("div", { className: "fb-ptw-sub fb-u-mb8" }, `Expected CSV columns: ${MANUAL_SAMPLE_HEADERS.price_ledger}`);
+      const manualPreviewSlot = el("div");
+      const manualMsg = el("span", { className: "fb-ptw-sub" }, "");
+
+      const manualCommitBtn = el(
+        "button",
+        {
+          type: "button",
+          className: "fb-ptw-btn fb-ptw-btn-primary",
+          disabled: true,
+        },
+        "Commit to Private DB"
+      );
+
+      const currentManualFingerprint = () =>
+        JSON.stringify([
+          targetSel.value,
+          formatSel.value,
+          sourceTitleIn.value.trim(),
+          sourceUrlIn.value.trim(),
+          manualDataTa.value,
+        ]);
+
+      const invalidateManualDryRun = () => {
+        manualDryFingerprint = null;
+        manualCommitBtn.disabled = true;
+        const bytes = new TextEncoder().encode(manualDataTa.value || "").length;
+        const kb = (bytes / 1024).toFixed(1);
+        byteMeter.textContent = `${kb} KiB / 512 KiB`;
+        byteMeter.className = `fb-byte-meter${bytes > MANUAL_INGEST_MAX_BYTES ? " over" : ""}`;
+      };
+
+      targetSel.addEventListener("change", () => {
+        sampleHint.textContent = `Expected CSV columns: ${MANUAL_SAMPLE_HEADERS[targetSel.value] || ""}`;
+        invalidateManualDryRun();
+      });
+      formatSel.addEventListener("change", invalidateManualDryRun);
+      sourceTitleIn.addEventListener("input", invalidateManualDryRun);
+      sourceUrlIn.addEventListener("input", invalidateManualDryRun);
+      manualDataTa.addEventListener("input", invalidateManualDryRun);
+
+      const fileInput = el("input", {
+        type: "file",
+        accept: ".csv,.json,.txt",
+        "aria-label": "Choose structured CSV or JSON file",
+        onChange: (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          if (file.size > MANUAL_INGEST_MAX_BYTES) {
+            manualMsg.textContent = `File exceeds 512 KiB Worker cap (${(file.size / 1024).toFixed(1)} KiB). Split into smaller batches.`;
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            manualDataTa.value = String(reader.result || "");
+            if (file.name.toLowerCase().endsWith(".json")) formatSel.value = "json";
+            else if (file.name.toLowerCase().endsWith(".csv")) formatSel.value = "csv";
+            if (!sourceTitleIn.value.trim()) {
+              sourceTitleIn.value = file.name.replace(/\.[^.]+$/, "");
+            }
+            manualMsg.textContent = `Loaded ${file.name} locally via FileReader (ready for Dry Run).`;
+            invalidateManualDryRun();
+          };
+          reader.onerror = () => {
+            manualMsg.textContent = "Failed to read local file.";
+          };
+          reader.readAsText(file);
+        },
+      });
+
+      const runManualIngest = async (dryRun) => {
+        if (!canWrite()) {
+          manualMsg.textContent = "Read-only role: ingestion requires owner or lead permissions.";
+          return;
+        }
+        const title = sourceTitleIn.value.trim();
+        const rawUrl = sourceUrlIn.value.trim();
+        const rawData = manualDataTa.value;
+        if (title.length < 2) {
+          manualMsg.textContent = "Source title must be at least 2 characters.";
+          return;
+        }
+        if (rawUrl && !/^https?:\/\/\S+$/i.test(rawUrl)) {
+          manualMsg.textContent = "Source URL must start with https:// or http:// (or leave blank).";
+          return;
+        }
+        if (!rawData.trim()) {
+          manualMsg.textContent = "Paste CSV/JSON data or choose a file first.";
+          return;
+        }
+        const payloadBytes = new TextEncoder().encode(rawData).length;
+        if (payloadBytes > MANUAL_INGEST_MAX_BYTES) {
+          manualMsg.textContent = "Payload exceeds 512 KiB limit; split into smaller chunks.";
+          return;
+        }
+        if (!dryRun && manualDryFingerprint !== currentManualFingerprint()) {
+          manualMsg.textContent = "Inputs changed since dry run. Run Preview Dry Run again before committing.";
+          manualCommitBtn.disabled = true;
+          return;
+        }
+
+        manualDryBtn.disabled = true;
+        manualCommitBtn.disabled = true;
+        manualMsg.textContent = dryRun ? "Validating structured drop (dry run)..." : "Committing rows to private Postgres DB...";
+        try {
+          const res = await api("/api/ptw/ingest/manual", {
+            method: "POST",
+            body: {
+              target: targetSel.value,
+              format: formatSel.value,
+              data: rawData,
+              source_title: title,
+              source_url: rawUrl || null,
+              dry_run: dryRun,
+            },
+          });
+          renderIngestPreviewBox(manualPreviewSlot, res);
+          const errs = Array.isArray(res && res.errors) ? res.errors : [];
+          if (dryRun) {
+            if (errs.length === 0 && Number(res.rows_valid || 0) > 0) {
+              manualDryFingerprint = currentManualFingerprint();
+              manualCommitBtn.disabled = false;
+              manualMsg.textContent = `Clean dry run: ${res.rows_valid} valid row(s). Commit unlocked.`;
+            } else {
+              manualDryFingerprint = null;
+              manualCommitBtn.disabled = true;
+              manualMsg.textContent = errs.length ? `Fix ${errs.length} validation error(s) before committing.` : "No valid rows parsed.";
+            }
+          } else {
+            manualDryFingerprint = null;
+            manualCommitBtn.disabled = true;
+            cachedCommand = null;
+            manualMsg.textContent = `Committed ${res.rows_inserted || 0} inserted, ${res.rows_updated || 0} updated, ${res.rows_skipped || 0} skipped.`;
+            await refreshIngestStatus();
+          }
+        } catch (err) {
+          manualDryFingerprint = null;
+          manualCommitBtn.disabled = true;
+          manualMsg.textContent = `Ingest failed: ${(err && err.message) || err}`;
+        } finally {
+          manualDryBtn.disabled = !canWrite();
+        }
+      };
+
+      const manualDryBtn = el(
+        "button",
+        { type: "button", className: "fb-ptw-btn", onClick: () => runManualIngest(true) },
+        "Preview Dry Run"
+      );
+      manualCommitBtn.addEventListener("click", () => runManualIngest(false));
+
+      const manualPanel = el(
+        "div",
+        { className: "fb-intel-panel" },
+        el(
+          "div",
+          { className: "fb-intel-panel-head" },
+          el("h2", null, "Manual Structured Drop"),
+          el("span", { className: "fb-ptw-badge" }, "Dry-Run Gated · ≤512 KiB")
+        ),
+        !canWrite()
+          ? el("div", { className: "fb-ptw-note" }, `Read-only role (${currentRole}): structured ingestion requires lead or owner permissions.`)
+          : null,
+        el(
+          "div",
+          { className: "fb-form-grid" },
+          el("div", { className: "fb-field" }, el("label", null, "Target Dataset"), targetSel),
+          el("div", { className: "fb-field" }, el("label", null, "Format"), formatSel),
+          el("div", { className: "fb-field" }, el("label", null, "Source Title"), sourceTitleIn),
+          el("div", { className: "fb-field" }, el("label", null, "Source URL (optional)"), sourceUrlIn)
+        ),
+        el("div", { className: "fb-file-row" }, fileInput, byteMeter),
+        sampleHint,
+        manualDataTa,
+        el("div", { className: "fb-ptw-bar fb-u-mb0" }, manualDryBtn, manualCommitBtn, manualMsg),
+        manualPreviewSlot
+      );
+
+      // ----- Right Panel: Live Public USASpending Award Refresh + Watchlist -----
+      let usaDryFingerprint = null;
+      const usaRecipIn = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "Public recipient names (comma-separated)" });
+      const usaPscIn = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "4-char PSC codes (e.g. 1315, 1320)" });
+      const usaNaicsIn = el("input", { type: "text", className: "fb-ptw-input fb-u-full", placeholder: "NAICS codes (e.g. 332993, 332994)" });
+      const usaDaysIn = el("input", { type: "number", min: "1", max: "730", step: "1", className: "fb-ptw-input", value: "90" });
+      const usaLimitIn = el("input", { type: "number", min: "1", max: "100", step: "1", className: "fb-ptw-input", value: "25" });
+      const usaPreviewSlot = el("div");
+      const usaMsg = el("span", { className: "fb-ptw-sub" }, "");
+
+      const parseCsvTokens = (str) =>
+        String(str || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+      const getUsaQuery = () => ({
+        recipient_names: parseCsvTokens(usaRecipIn.value),
+        psc_codes: parseCsvTokens(usaPscIn.value).map((s) => s.toUpperCase()),
+        naics_codes: parseCsvTokens(usaNaicsIn.value),
+        days_back: Math.min(730, Math.max(1, Math.round(Number(usaDaysIn.value) || 90))),
+        limit: Math.min(100, Math.max(1, Math.round(Number(usaLimitIn.value) || 25))),
+      });
+
+      const usaCommitBtn = el(
+        "button",
+        { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", disabled: true },
+        "Commit New Awards"
+      );
+
+      const invalidateUsaDryRun = () => {
+        usaDryFingerprint = null;
+        usaCommitBtn.disabled = true;
+      };
+      for (const inp of [usaRecipIn, usaPscIn, usaNaicsIn, usaDaysIn, usaLimitIn]) {
+        inp.addEventListener("input", invalidateUsaDryRun);
+      }
+
+      const runUsaSpending = async (dryRun) => {
+        if (!canWrite()) {
+          usaMsg.textContent = "Read-only role: live award refresh requires owner or lead permissions.";
+          return;
+        }
+        const q = getUsaQuery();
+        if (!q.recipient_names.length && !q.psc_codes.length && !q.naics_codes.length) {
+          usaMsg.textContent = "Provide at least one Recipient name, 4-char PSC code, or NAICS code.";
+          return;
+        }
+        const badPsc = q.psc_codes.find((c) => !/^[A-Z0-9]{4}$/.test(c));
+        if (badPsc) {
+          usaMsg.textContent = `Invalid PSC code "${badPsc}": must be exactly 4 alphanumeric characters.`;
+          return;
+        }
+        const fp = JSON.stringify(q);
+        if (!dryRun && usaDryFingerprint !== fp) {
+          usaMsg.textContent = "Filters changed since dry run. Run Preview USASpending (Dry Run) first.";
+          usaCommitBtn.disabled = true;
+          return;
+        }
+
+        usaDryBtn.disabled = true;
+        usaCommitBtn.disabled = true;
+        usaMsg.textContent = dryRun ? "Querying public USASpending API (dry run)..." : "Committing new awards to private contracts table...";
+        try {
+          const res = await api("/api/ptw/ingest/usaspending", {
+            method: "POST",
+            body: { ...q, dry_run: dryRun },
+          });
+          renderIngestPreviewBox(usaPreviewSlot, res, { emptyNote: "No public awards matched these filters in the selected window." });
+          if (dryRun) {
+            const errs = Array.isArray(res && res.errors) ? res.errors : [];
+            if (errs.length === 0 && Number(res.rows_valid || 0) > 0) {
+              usaDryFingerprint = fp;
+              usaCommitBtn.disabled = false;
+              usaMsg.textContent = `Preview complete: ${res.new_count ?? res.rows_inserted ?? 0} new award(s), ${res.existing_count ?? 0} existing.`;
+            } else {
+              usaDryFingerprint = null;
+              usaCommitBtn.disabled = true;
+              usaMsg.textContent = errs.length ? `Preview reported ${errs.length} issue(s).` : "No matching public awards to commit.";
+            }
+          } else {
+            usaDryFingerprint = null;
+            usaCommitBtn.disabled = true;
+            cachedCommand = null;
+            usaMsg.textContent = `Committed ${res.rows_inserted || 0} inserted, ${res.rows_updated || 0} updated, ${res.rows_skipped || 0} skipped.`;
+            await refreshIngestStatus();
+          }
+        } catch (err) {
+          usaDryFingerprint = null;
+          usaCommitBtn.disabled = true;
+          usaMsg.textContent = `USASpending refresh failed: ${(err && err.message) || err}`;
+        } finally {
+          usaDryBtn.disabled = !canWrite();
+        }
+      };
+
+      const usaDryBtn = el(
+        "button",
+        { type: "button", className: "fb-ptw-btn", onClick: () => runUsaSpending(true) },
+        "Preview USASpending (Dry Run)"
+      );
+      usaCommitBtn.addEventListener("click", () => runUsaSpending(false));
+
+      // Watchlist inline creator
+      const wlLabelIn = el("input", { type: "text", className: "fb-ptw-input fb-u-grow", placeholder: "Watchlist preset label..." });
+      const wlSaveMsg = el("span", { className: "fb-ptw-sub" }, "");
+      const wlSaveBtn = el(
+        "button",
+        {
+          type: "button",
+          className: "fb-ptw-btn",
+          disabled: !canWrite(),
+          onClick: async () => {
+            const q = getUsaQuery();
+            const label = wlLabelIn.value.trim();
+            if (label.length < 2) {
+              wlSaveMsg.textContent = "Enter a watchlist label (≥2 chars).";
+              return;
+            }
+            if (!q.recipient_names.length && !q.psc_codes.length && !q.naics_codes.length) {
+              wlSaveMsg.textContent = "Set at least one Recipient, PSC, or NAICS filter above first.";
+              return;
+            }
+            wlSaveBtn.disabled = true;
+            wlSaveMsg.textContent = "Saving watchlist preset...";
+            try {
+              await api("/api/ptw/ingest/watchlist", {
+                method: "POST",
+                body: {
+                  label,
+                  recipient_name: q.recipient_names[0] || null,
+                  psc_codes: q.psc_codes,
+                  naics_codes: q.naics_codes,
+                  enabled: true,
+                },
+              });
+              wlLabelIn.value = "";
+              wlSaveMsg.textContent = "Saved to watchlist.";
+              await refreshIngestStatus();
+            } catch (err) {
+              wlSaveMsg.textContent = `Save failed: ${(err && err.message) || err}`;
+            } finally {
+              wlSaveBtn.disabled = !canWrite();
+            }
+          },
+        },
+        "Save to Watchlist"
+      );
+
+      const usaPanel = el(
+        "div",
+        { className: "fb-intel-panel" },
+        el(
+          "div",
+          { className: "fb-intel-panel-head" },
+          el("h2", null, "Live Public USASpending Award Refresh"),
+          el("span", { className: "fb-ptw-badge ok" }, "Public query filters only · Zero private data egress")
+        ),
+        !canWrite()
+          ? el("div", { className: "fb-ptw-note" }, `Read-only role (${currentRole}): running public award refreshes or editing the watchlist requires lead or owner permissions.`)
+          : null,
+        el(
+          "div",
+          { className: "fb-form-grid" },
+          el("div", { className: "fb-field" }, el("label", null, "Recipient Names (comma-separated)"), usaRecipIn),
+          el("div", { className: "fb-field" }, el("label", null, "4-Char PSC Codes"), usaPscIn),
+          el("div", { className: "fb-field" }, el("label", null, "NAICS Codes"), usaNaicsIn),
+          el("div", { className: "fb-field" }, el("label", null, "Days Back (1–730)"), usaDaysIn),
+          el("div", { className: "fb-field" }, el("label", null, "Max Results Limit (1–100)"), usaLimitIn)
+        ),
+        el("div", { className: "fb-ptw-bar fb-u-mb8" }, usaDryBtn, usaCommitBtn, usaMsg),
+        usaPreviewSlot,
+        el("h3", { className: "fb-u-h3-sub" }, "Freshness Watchlist Presets"),
+        canWrite() ? el("div", { className: "fb-ptw-bar fb-u-mb8" }, wlLabelIn, wlSaveBtn, wlSaveMsg) : null,
+        watchlistSlot
+      );
+
+      container.append(el("div", { className: "fb-intel-grid-2" }, manualPanel, usaPanel), runsSlot);
+
+      const refreshIngestStatus = async () => {
+        const st = await api("/api/ptw/ingest/status");
+        if (st && st.role) {
+          currentRole = st.role;
+          roleBadge.textContent = `Role: ${currentRole}`;
+        }
+        manualDryBtn.disabled = !canWrite();
+        usaDryBtn.disabled = !canWrite();
+        wlSaveBtn.disabled = !canWrite();
+        if (!canWrite()) {
+          manualCommitBtn.disabled = true;
+          usaCommitBtn.disabled = true;
+        }
+        const f = (st && st.freshness) || {};
+        const cInfo = f.contracts || {};
+        const pInfo = f.price_ledger || {};
+        const oInfo = f.opportunities || {};
+        const clInfo = f.claims || {};
+
+        // 1. Freshness KPI Strip
+        clear(statusSlot);
+        statusSlot.append(
+          el(
+            "div",
+            { className: "fb-ptw-kpis" },
+            ...[
+              ["Awarded Contracts", fmtInt(cInfo.count), cInfo.latest_date ? `Latest signed: ${cInfo.latest_date}` : "Latest date unknown"],
+              ["Unit-Price Ledger", fmtInt(pInfo.count), pInfo.latest_fy ? `Latest FY: ${pInfo.latest_fy}` : "Latest FY unknown"],
+              ["Active Opportunities", fmtInt(oInfo.count), oInfo.latest_date ? `Latest date: ${oInfo.latest_date}` : "Latest date unknown"],
+              ["Cited Claims", fmtInt(clInfo.count), clInfo.latest_date ? `Latest as-of: ${clInfo.latest_date}` : "Latest date unknown"],
+            ].map(([lbl, val, sub]) =>
+              el(
+                "div",
+                { className: "fb-ptw-kpi" },
+                el("div", { className: "fb-ptw-kpi-lbl" }, lbl),
+                el("div", { className: "fb-ptw-kpi-val" }, val),
+                el("div", { className: "fb-ptw-kpi-sub" }, sub)
+              )
+            )
+          )
+        );
+
+        // 2. Watchlist Manager
+        clear(watchlistSlot);
+        const wlItems = Array.isArray(st && st.watchlist) ? st.watchlist : [];
+        if (!wlItems.length) {
+          watchlistSlot.append(el("p", { className: "fb-ptw-sub fb-u-mb0" }, "No watchlist presets saved yet. Fill any public Recipient, PSC, or NAICS filter above and save it for 1-click refresh."));
+        } else {
+          for (const w of wlItems) {
+            const pscStr = Array.isArray(w.psc_codes) && w.psc_codes.length ? `PSC: ${w.psc_codes.join(", ")}` : "";
+            const naicsStr = Array.isArray(w.naics_codes) && w.naics_codes.length ? `NAICS: ${w.naics_codes.join(", ")}` : "";
+            const recipStr = w.recipient_name ? `Recipient: ${w.recipient_name}` : "";
+            const lastStr = w.last_run_at ? `Last run: ${String(w.last_run_at).slice(0, 16).replace("T", " ")}` : "Never run";
+
+            watchlistSlot.append(
+              el(
+                "div",
+                { className: "fb-watchlist-item" },
+                el(
+                  "div",
+                  null,
+                  el("strong", null, w.label || w.watch_id),
+                  el("div", { className: "fb-ptw-sub" }, [recipStr, pscStr, naicsStr, lastStr].filter(Boolean).join(" · "))
+                ),
+                el(
+                  "div",
+                  { className: "fb-u-gap-sm" },
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      className: "fb-ptw-btn",
+                      onClick: () => {
+                        usaRecipIn.value = w.recipient_name || "";
+                        usaPscIn.value = (w.psc_codes || []).join(", ");
+                        usaNaicsIn.value = (w.naics_codes || []).join(", ");
+                        invalidateUsaDryRun();
+                        usaMsg.textContent = `Loaded watchlist "${w.label || w.watch_id}" — running dry-run preview...`;
+                        if (canWrite()) runUsaSpending(true);
+                      },
+                    },
+                    "Run Watchlist Item"
+                  ),
+                  canWrite()
+                    ? el(
+                        "button",
+                        {
+                          type: "button",
+                          className: "fb-ptw-btn fb-ptw-btn-danger",
+                          onClick: async () => {
+                            try {
+                              await api(`/api/ptw/ingest/watchlist/${encodeURIComponent(w.watch_id)}`, { method: "DELETE" });
+                              await refreshIngestStatus();
+                            } catch (err) {
+                              wlSaveMsg.textContent = `Delete failed: ${(err && err.message) || err}`;
+                            }
+                          },
+                        },
+                        "Delete"
+                      )
+                    : null
+                )
+              )
+            );
+          }
+        }
+
+        // 3. Recent Ingestion Runs Audit Table
+        clear(runsSlot);
+        const runs = Array.isArray(st && st.recent_runs) ? st.recent_runs : [];
+        const rTbl = el("table", { className: "fb-ptw-table" });
+        rTbl.append(
+          el(
+            "thead",
+            null,
+            el(
+              "tr",
+              null,
+              el("th", null, "Run ID"),
+              el("th", null, "Source Type"),
+              el("th", null, "Target"),
+              el("th", null, "Status"),
+              el("th", { className: "fb-ptw-num" }, "Inserted"),
+              el("th", { className: "fb-ptw-num" }, "Updated"),
+              el("th", { className: "fb-ptw-num" }, "Skipped"),
+              el("th", null, "Actor"),
+              el("th", null, "Timestamp")
+            )
+          )
+        );
+        const rTb = el("tbody");
+        if (!runs.length) {
+          rTb.append(el("tr", null, el("td", { colspan: "9", className: "fb-ptw-sub" }, "No ingestion runs recorded yet.")));
+        } else {
+          for (const r of runs) {
+            const stTone = r.status === "committed" ? "ok" : r.status === "failed" ? "bad" : "warn";
+            rTb.append(
+              el(
+                "tr",
+                null,
+                el("td", { className: "fb-ptw-mono" }, r.run_id || "—"),
+                el("td", null, el("span", { className: "fb-ptw-pill" }, r.source_type || "—")),
+                el("td", { className: "fb-ptw-mono" }, r.target_table || "—"),
+                el("td", null, el("span", { className: `fb-ptw-badge ${stTone}` }, r.status || "—")),
+                el("td", { className: "fb-ptw-num" }, fmtInt(r.rows_inserted ?? 0)),
+                el("td", { className: "fb-ptw-num" }, fmtInt(r.rows_updated ?? 0)),
+                el("td", { className: "fb-ptw-num" }, fmtInt(r.rows_skipped ?? 0)),
+                el("td", null, r.triggered_by || "—"),
+                el("td", { className: "fb-ptw-mono" }, String(r.started_at || r.completed_at || "").slice(0, 19).replace("T", " "))
+              )
+            );
+          }
+        }
+        rTbl.append(rTb);
+        runsSlot.append(
+          el(
+            "div",
+            { className: "fb-intel-panel" },
+            el(
+              "div",
+              { className: "fb-intel-panel-head" },
+              el("h2", null, `Recent Ingestion Runs Audit (${runs.length})`),
+              el("span", { className: "fb-ptw-sub" }, "All dry-run and committed runs logged under Postgres FORCE RLS")
+            ),
+            el("div", { className: "fb-ptw-table-wrap fb-u-mb0" }, rTbl)
+          )
+        );
+      };
+
+      await refreshIngestStatus();
+    } catch (err) {
+      renderError(container, err);
+    }
+  }
+
   function renderPanelById(container, panelId) {
     if (panelId === "command") return renderCommandCenter(container);
     if (panelId === "modeler") return renderModelerWorkspace(container);
+    if (panelId === "bids") return renderBidsWorkspace(container);
     if (panelId === "landscape") return renderLandscapeMatrix(container);
     if (panelId === "compare") return renderCompareView(container);
     if (panelId === "competitors") return renderCompetitorsWorkspace(container);
@@ -2550,6 +4229,7 @@
     if (panelId === "margins") return renderMarginsWorkspace(container);
     if (panelId === "contradictions") return renderContradictionsView(container);
     if (panelId === "calibration") return renderCalibrationWorkspace(container);
+    if (panelId === "ingest") return renderIngestWorkspace(container);
     if (panelId === "audit") return renderAuditWorkspace(container);
   }
 
@@ -2615,6 +4295,18 @@
       if (countEls.facilities) countEls.facilities.textContent = fmtInt(c.facilities);
       if (countEls.parent_margins) countEls.parent_margins.textContent = fmtInt(c.parent_margins);
       if (countEls.open_calibration) countEls.open_calibration.textContent = `${data.open_calibration} open`;
+      if (countEls.bids) {
+        if (c.bids != null) {
+          countEls.bids.textContent = fmtInt(c.bids);
+        } else {
+          api("/api/ptw/bids")
+            .then((bRes) => {
+              const n = bRes && (bRes.count ?? (Array.isArray(bRes.items) ? bRes.items.length : null));
+              if (n != null) countEls.bids.textContent = fmtInt(n);
+            })
+            .catch(() => {});
+        }
+      }
       if (data.role === "owner") {
         ul.append(
           el(
@@ -2886,17 +4578,18 @@
     if (initial && initial.trim().length >= 2) runSearch(initial);
   }
 
-  // Ask Panel Fusion: appends a local-RLS Private Intelligence Evidence Pack right below Ask answers
-  // (zero private data leaves to any external LLM!).
+  // Ask Panel Fusion: Local-LLM Grounded Private Brief + Collapsible Evidence Pack
+  // (zero private data leaves to any external LLM; pure DOM builders under strict CSP).
   function renderEvidencePack(container, data) {
     if (data.prices && data.prices.length) {
       container.append(el("div", { className: "fb-ptw-sub fb-u-label-strong" }, `Matched Unit-Price Observations (${data.prices.length})`));
-      for (const p of data.prices.slice(0, 4)) {
+      for (const p of data.prices.slice(0, 6)) {
+        const key = p.observation_id ? `PRICE:${p.observation_id}` : null;
         container.append(
           el(
             "div",
-            { className: "fb-ptw-sub fb-u-pack-row" },
-            `• ${p.fiscal_year || "FY?"} ${p.round_model || p.caliber_group}: `,
+            { className: "fb-ptw-sub fb-u-pack-row", "data-evidence-key": key },
+            `• ${p.observation_id ? `[${p.observation_id}] ` : ""}${p.fiscal_year || "FY?"} ${p.round_model || p.caliber_group}: `,
             el("strong", null, fmtExactUsd(p.unit_cost_usd)),
             p.quantity_each ? ` (qty ${fmtInt(p.quantity_each)})` : "",
             p.contractor ? ` · ${p.contractor}` : ""
@@ -2906,19 +4599,39 @@
     }
     if (data.opportunities && data.opportunities.length) {
       container.append(el("div", { className: "fb-ptw-sub fb-u-label-strong" }, `Matched Opportunities (${data.opportunities.length})`));
-      for (const o of data.opportunities.slice(0, 3)) {
+      for (const o of data.opportunities.slice(0, 5)) {
+        const key = o.opp_id ? `OPP:${o.opp_id}` : null;
         container.append(
-          el("div", { className: "fb-ptw-sub fb-u-pack-row" }, `• ${o.opp_id}: ${o.title || o.family} (${o.stage || "watch"}${o.incumbent ? `, incumbent: ${o.incumbent}` : ""})`)
+          el(
+            "div",
+            { className: "fb-ptw-sub fb-u-pack-row", "data-evidence-key": key },
+            `• ${o.opp_id}: ${o.title || o.family} (${o.stage || "watch"}${o.incumbent ? `, incumbent: ${o.incumbent}` : ""})`
+          )
+        );
+      }
+    }
+    if (data.margins && data.margins.length) {
+      container.append(el("div", { className: "fb-ptw-sub fb-u-label-strong" }, `Matched Peer Operating Margins (${data.margins.length})`));
+      for (const m of data.margins.slice(0, 6)) {
+        const mid = m.margin_id || (m.row_id != null ? `M-${m.row_id}` : null);
+        container.append(
+          el(
+            "div",
+            { className: "fb-ptw-sub fb-u-pack-row", "data-evidence-key": mid ? `MARGIN:${mid}` : null },
+            `• ${mid ? `[${mid}] ` : ""}${m.parent || "—"}${m.segment ? ` (${m.segment})` : ""} ${m.fiscal_year || ""}: `,
+            el("strong", null, fmtPct(m.margin_pct))
+          )
         );
       }
     }
     if (data.claims && data.claims.length) {
       container.append(el("div", { className: "fb-ptw-sub fb-u-label-strong" }, `Matched Cited Claims (${data.claims.length})`));
-      for (const cl of data.claims.slice(0, 4)) {
+      for (const cl of data.claims.slice(0, 8)) {
+        const key = cl.claim_id ? `CLAIM:${cl.claim_id}` : null;
         container.append(
           el(
             "div",
-            { className: "fb-ptw-card fb-u-pack-card" },
+            { className: "fb-ptw-card fb-u-pack-card", "data-evidence-key": key },
             el("div", null, el("strong", null, cl.claim_id), cl.source_id ? el("button", { type: "button", className: "fb-ptw-btn fb-u-btn-xs", onClick: () => openDrawerOn((c) => renderSourceView(c, cl.source_id)) }, cl.source_id) : null),
             el("div", { className: "fb-u-pack-text" }, cl.claim_text)
           )
@@ -2927,58 +4640,387 @@
     }
   }
 
+  function extractVisiblePublicSnippets(turnEl) {
+    const out = [];
+    const ansEl = turnEl && turnEl.querySelector(".ask-a");
+    if (!ansEl || ansEl.querySelector(".ask-wait")) return out;
+    const refs = ansEl.querySelectorAll(".ask-refs li");
+    let idx = 0;
+    for (const li of refs) {
+      if (out.length >= 6) break;
+      idx += 1;
+      const a = li.querySelector("a");
+      const bq = li.querySelector("blockquote");
+      const title = ((a && a.textContent) || li.textContent || "").trim().slice(0, 200);
+      const excerpt = ((bq && bq.textContent) || li.textContent || "").trim().slice(0, 800);
+      if (title || excerpt) {
+        out.push({ id: `pub-ref-${idx}`, title: title || `Reference ${idx}`, excerpt: excerpt || title });
+      }
+    }
+    if (!out.length) {
+      const paras = ansEl.querySelectorAll("p:not(.ask-err):not(.ask-wait)");
+      const text = Array.from(paras)
+        .map((p) => (p.textContent || "").trim())
+        .filter(Boolean)
+        .join(" ")
+        .slice(0, 1200);
+      if (text) {
+        out.push({ id: "pub-answer-1", title: "Fieldbook Public Knowledgebase Answer", excerpt: text });
+      }
+    }
+    return out;
+  }
+
+  function buildGroundedBriefBody(answerText, citationMeta, evidenceFold, packRoot, evidenceData) {
+    const bodyEl = el("div", { className: "fb-ask-synth-body" });
+    const citeMap = new Map();
+    const unverifiedSet = new Set(Array.isArray(citationMeta.unverified) ? citationMeta.unverified : []);
+    for (const c of Array.isArray(citationMeta.citations) ? citationMeta.citations : []) {
+      if (c && c.kind && c.id) {
+        citeMap.set(`${String(c.kind).toUpperCase()}:${String(c.id).trim()}`, c);
+      }
+    }
+
+    // Build fallback local evidence index to cross-verify tags deterministically
+    const allowedLocal = new Set();
+    const claimSourceById = new Map();
+    for (const cl of (evidenceData && evidenceData.claims) || []) {
+      if (cl.claim_id) {
+        allowedLocal.add(`CLAIM:${cl.claim_id}`);
+        if (cl.source_id) claimSourceById.set(String(cl.claim_id), String(cl.source_id));
+      }
+    }
+    for (const p of (evidenceData && evidenceData.prices) || []) {
+      if (p.observation_id) allowedLocal.add(`PRICE:${p.observation_id}`);
+    }
+    for (const o of (evidenceData && evidenceData.opportunities) || []) {
+      if (o.opp_id) allowedLocal.add(`OPP:${o.opp_id}`);
+    }
+    for (const m of (evidenceData && evidenceData.margins) || []) {
+      const mid = m.margin_id || (m.row_id != null ? `M-${m.row_id}` : null);
+      if (mid) allowedLocal.add(`MARGIN:${mid}`);
+    }
+    for (const ps of citationMeta.publicSnippets || []) {
+      if (ps && ps.id) allowedLocal.add(`PUB:${ps.id}`);
+    }
+
+    const focusEvidence = (key, kind, cid) => {
+      if (evidenceFold) evidenceFold.open = true;
+      const escapedKey = typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(key)
+        : String(key).replace(/["\\]/g, "\\$&");
+      const target = packRoot.querySelector(`[data-evidence-key="${escapedKey}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        target.classList.add("fb-evidence-highlight");
+        setTimeout(() => target.classList.remove("fb-evidence-highlight"), 2200);
+        return;
+      }
+      if (kind === "CLAIM" && claimSourceById.has(cid)) {
+        openDrawerOn((c) => renderSourceView(c, claimSourceById.get(cid)));
+      }
+    };
+
+    const tagRe = /\[(CLAIM|PRICE|OPP|MARGIN|PUB):([^\]]+)\]/gi;
+    const lines = String(answerText || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
+    for (const line of lines) {
+      const p = el("p");
+      let lastIdx = 0;
+      tagRe.lastIndex = 0;
+      let match;
+      while ((match = tagRe.exec(line)) !== null) {
+        if (match.index > lastIdx) {
+          p.append(document.createTextNode(line.slice(lastIdx, match.index)));
+        }
+        const kind = match[1].toUpperCase();
+        const cid = match[2].trim();
+        const key = `${kind}:${cid}`;
+        const rawTag = `[${key}]`;
+        const meta = citeMap.get(key);
+        const isVerified = meta
+          ? Boolean(meta.verified) && !unverifiedSet.has(rawTag)
+          : allowedLocal.has(key) && !unverifiedSet.has(rawTag);
+
+        if (isVerified) {
+          p.append(
+            el(
+              "button",
+              {
+                type: "button",
+                className: "fb-cite-chip verified",
+                title: (meta && meta.label) || `Verified ${kind} citation: ${cid} (click to inspect in Evidence Pack)`,
+                onClick: () => focusEvidence(key, kind, cid),
+              },
+              `✓ ${key}`
+            )
+          );
+        } else {
+          p.append(
+            el(
+              "span",
+              {
+                className: "fb-cite-chip unverified",
+                title: "Unverified citation tag — not present in the supplied private evidence pack",
+              },
+              `⚠ Unverified ${key}`
+            )
+          );
+        }
+        lastIdx = tagRe.lastIndex;
+      }
+      if (lastIdx < line.length) {
+        p.append(document.createTextNode(line.slice(lastIdx)));
+      }
+      bodyEl.append(p);
+    }
+    return bodyEl;
+  }
+
   function hydrateAskFusion() {
-    const packCache = new Map();
+    const synthCache = new Map();
+    let statusProbed = false;
+    let statusBarEl = null;
+
+    const updateStatusBar = (st) => {
+      if (!statusBarEl) return;
+      clear(statusBarEl);
+      if (st && st.reachable) {
+        statusBarEl.append(
+          el("span", { className: "fb-ptw-badge ok" }, "Local model · Zero external egress"),
+          el("span", { className: "fb-ptw-mono" }, st.model || "local-llm")
+        );
+      } else {
+        statusBarEl.append(
+          el("span", { className: "fb-ptw-badge warn" }, "Private Evidence Pack · Local model offline"),
+          el("span", null, "Local RLS DB · Zero egress")
+        );
+      }
+    };
+
+    const probeStatusOnce = () => {
+      if (statusProbed) return;
+      statusProbed = true;
+      api("/api/ptw/ask-synthesize/status")
+        .then((st) => updateStatusBar(st))
+        .catch(() => updateStatusBar({ reachable: false }));
+    };
+
+    const renderPackIntoTurn = (turn, entry, threadBox) => {
+      if (!turn || !turn.isConnected) return;
+      const existing = turn.querySelector(".fb-ask-ptw-pack");
+      if (existing) {
+        if (existing.dataset.ptwState === entry.state) return;
+        existing.remove();
+      }
+
+      if (entry.state === "waiting_public" || entry.state === "loading") {
+        const loadingPack = el(
+          "div",
+          { className: "fb-ask-ptw-pack", "data-ptw-state": entry.state },
+          el(
+            "div",
+            { className: "fb-u-between-center" },
+            el("strong", null, "Private Intelligence Synthesis"),
+            el("span", { className: "fb-ptw-badge" }, "Local-only · Querying...")
+          ),
+          el("div", { className: "fb-ptw-sub" }, "Retrieving Postgres RLS evidence and grounded local synthesis...")
+        );
+        turn.append(loadingPack);
+        return;
+      }
+
+      if (entry.state !== "done" || !entry.payload) return;
+      const res = entry.payload;
+      const evidence = res.evidence_pack || res;
+      const hasEvidence = Boolean(
+        (evidence.claims && evidence.claims.length) ||
+          (evidence.prices && evidence.prices.length) ||
+          (evidence.opportunities && evidence.opportunities.length) ||
+          (evidence.margins && evidence.margins.length)
+      );
+      const hasSynth = Boolean(res.answer && !res.fallback);
+      if (!hasEvidence && !hasSynth) return;
+
+      const pack = el("div", { className: "fb-ask-ptw-pack", "data-ptw-state": "done" });
+
+      // Collapsible Evidence Pack (created first so citation chips can open & scroll into it)
+      const countParts = [];
+      if (evidence.claims && evidence.claims.length) countParts.push(`${evidence.claims.length} claims`);
+      if (evidence.prices && evidence.prices.length) countParts.push(`${evidence.prices.length} prices`);
+      if (evidence.opportunities && evidence.opportunities.length) countParts.push(`${evidence.opportunities.length} opportunities`);
+      if (evidence.margins && evidence.margins.length) countParts.push(`${evidence.margins.length} margins`);
+
+      const evidenceBody = el("div", { className: "fb-u-mt6" });
+      if (hasEvidence) {
+        renderEvidencePack(evidenceBody, evidence);
+      } else {
+        evidenceBody.append(el("p", { className: "fb-ptw-sub fb-u-mb0" }, "No direct private DB records matched."));
+      }
+      const evidenceFold = el(
+        "details",
+        { className: "fb-ask-evidence-fold", open: hasSynth ? null : "" },
+        el(
+          "summary",
+          null,
+          hasEvidence
+            ? `Private Evidence Pack (${countParts.join(" · ")})`
+            : "Private Evidence Pack"
+        ),
+        evidenceBody
+      );
+
+      if (hasSynth) {
+        const citations = Array.isArray(res.citations) ? res.citations : [];
+        const unverified = Array.isArray(res.unverified_citations) ? res.unverified_citations : [];
+        const verifiedCount = citations.filter((c) => c && c.verified).length;
+        const latText = res.latency_ms != null ? (res.latency_ms >= 1000 ? `${(res.latency_ms / 1000).toFixed(1)}s` : `${res.latency_ms}ms`) : null;
+
+        const synthCard = el(
+          "div",
+          { className: `fb-ask-synth-card${unverified.length ? " warn" : ""}` },
+          el(
+            "div",
+            { className: "fb-u-between-center" },
+            el("strong", null, "Grounded Private Brief"),
+            el("span", { className: "fb-ptw-badge ok" }, "Local-only · Zero external egress")
+          ),
+          buildGroundedBriefBody(
+            res.answer,
+            { citations, unverified, publicSnippets: entry.publicSnippets || [] },
+            evidenceFold,
+            pack,
+            evidence
+          ),
+          el(
+            "div",
+            { className: "fb-ask-synth-meta" },
+            res.model ? el("span", { className: "fb-ptw-pill fb-ptw-mono" }, res.model) : null,
+            latText ? el("span", { className: "fb-ptw-pill fb-ptw-mono" }, latText) : null,
+            verifiedCount > 0 ? el("span", { className: "fb-ptw-badge ok" }, `${verifiedCount} verified citation${verifiedCount === 1 ? "" : "s"}`) : null,
+            unverified.length > 0 ? el("span", { className: "fb-ptw-badge warn" }, `⚠ ${unverified.length} unverified tag${unverified.length === 1 ? "" : "s"}`) : null
+          )
+        );
+        pack.append(synthCard, evidenceFold);
+      } else {
+        pack.append(
+          el(
+            "div",
+            { className: "fb-u-between-center" },
+            el("strong", null, "Private Intelligence Evidence Pack"),
+            el("span", { className: "fb-ptw-badge warn", title: res.fallback_reason || "Local synthesizer unavailable" }, "Private Evidence Pack · Local model offline")
+          ),
+          evidenceFold
+        );
+      }
+
+      turn.append(pack);
+      if (threadBox) threadBox.scrollTop = threadBox.scrollHeight;
+    };
+
+    const syncAllForQuestion = (threadBox, q) => {
+      const entry = synthCache.get(q);
+      if (!entry || !threadBox || !threadBox.isConnected) return;
+      for (const turn of threadBox.querySelectorAll(".ask-turn")) {
+        const qEl = turn.querySelector(".ask-q");
+        if (((qEl && qEl.textContent) || "").trim() === q) {
+          renderPackIntoTurn(turn, entry, threadBox);
+        }
+      }
+    };
+
+    const startSynthesis = (threadBox, q, publicSnippets) => {
+      const entry = synthCache.get(q) || { state: "loading", timer: null, payload: null, publicSnippets: [] };
+      if (entry.timer) {
+        clearTimeout(entry.timer);
+        entry.timer = null;
+      }
+      entry.state = "loading";
+      entry.publicSnippets = publicSnippets || [];
+      synthCache.set(q, entry);
+      syncAllForQuestion(threadBox, q);
+
+      api("/api/ptw/ask-synthesize", {
+        method: "POST",
+        body: {
+          question: q,
+          public_snippets: entry.publicSnippets,
+          max_claims: 12,
+        },
+      })
+        .catch(() =>
+          api("/api/ptw/ask-context", { method: "POST", body: { question: q, max_items: 6 } })
+            .then((ctx) => ({
+              answer: null,
+              fallback: true,
+              fallback_reason: "Local synthesizer unreachable; fell back to /api/ptw/ask-context.",
+              evidence_pack: ctx,
+            }))
+            .catch(() => null)
+        )
+        .then((res) => {
+          entry.payload = res;
+          entry.state = res ? "done" : "empty";
+          synthCache.set(q, entry);
+          syncAllForQuestion(threadBox, q);
+        });
+    };
 
     const syncTurns = (threadBox) => {
       const turns = threadBox.querySelectorAll(".ask-turn");
       for (const turn of turns) {
-        if (turn.querySelector(".fb-ask-ptw-pack")) continue;
         const qEl = turn.querySelector(".ask-q");
         const q = ((qEl && qEl.textContent) || "").trim();
         if (q.length < 3) continue;
 
-        const mountPack = (data) => {
-          if (!data || turn.querySelector(".fb-ask-ptw-pack") || !turn.isConnected) return;
-          const hasHits =
-            (data.claims && data.claims.length) ||
-            (data.prices && data.prices.length) ||
-            (data.opportunities && data.opportunities.length);
-          if (!hasHits) return;
-          const pack = el(
-            "div",
-            { className: "fb-ask-ptw-pack" },
-            el("div", { className: "fb-u-between-center" }, el("strong", null, "Private Intelligence Evidence Pack"), el("span", { className: "fb-ptw-badge" }, "Local RLS DB · Zero Egress"))
-          );
-          renderEvidencePack(pack, data);
-          turn.append(pack);
-          threadBox.scrollTop = threadBox.scrollHeight;
-        };
+        const isWaitingPublic = Boolean(turn.querySelector(".ask-a .ask-wait"));
+        const existingEntry = synthCache.get(q);
 
-        if (packCache.has(q)) {
-          const cached = packCache.get(q);
-          if (cached && typeof cached.then === "function") cached.then(mountPack);
-          else mountPack(cached);
+        if (!existingEntry) {
+          if (isWaitingPublic) {
+            const entry = {
+              state: "waiting_public",
+              payload: null,
+              publicSnippets: [],
+              timer: setTimeout(() => startSynthesis(threadBox, q, []), 700),
+            };
+            synthCache.set(q, entry);
+            renderPackIntoTurn(turn, entry, threadBox);
+          } else {
+            startSynthesis(threadBox, q, extractVisiblePublicSnippets(turn));
+          }
+        } else if (existingEntry.state === "waiting_public" && !isWaitingPublic) {
+          startSynthesis(threadBox, q, extractVisiblePublicSnippets(turn));
         } else {
-          const promise = api("/api/ptw/ask-context", { method: "POST", body: { question: q, max_items: 6 } })
-            .then((data) => {
-              packCache.set(q, data);
-              return data;
-            })
-            .catch(() => {
-              packCache.set(q, null);
-              return null;
-            });
-          packCache.set(q, promise);
-          promise.then(mountPack);
+          renderPackIntoTurn(turn, existingEntry, threadBox);
         }
       }
     };
 
     const attach = () => {
-      const threadBox = document.querySelector(".ask-panel .ask-thread");
-      if (!threadBox || threadBox.dataset.ptwFused) return;
+      const panel = document.querySelector(".ask-panel");
+      const threadBox = panel && panel.querySelector(".ask-thread");
+      if (!panel || !threadBox || threadBox.dataset.ptwFused) return;
       threadBox.dataset.ptwFused = "1";
+
+      // Mount compact local-model status badge inside Ask panel without touching ask.js
+      if (!panel.querySelector(".fb-ask-status-bar")) {
+        statusBarEl = el(
+          "div",
+          { className: "fb-ask-status-bar" },
+          el("span", { className: "fb-ptw-badge" }, "Checking local synthesizer..."),
+          el("span", null, "Zero external egress")
+        );
+        const head = panel.querySelector(".ask-head");
+        if (head && head.nextSibling) panel.insertBefore(statusBarEl, head.nextSibling);
+        else panel.insertBefore(statusBarEl, threadBox);
+      }
+
+      if (!panel.hidden) probeStatusOnce();
+      const panelObs = new MutationObserver(() => {
+        if (!panel.hidden) probeStatusOnce();
+      });
+      panelObs.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+
       const obs = new MutationObserver(() => syncTurns(threadBox));
       obs.observe(threadBox, { childList: true });
       syncTurns(threadBox);
@@ -2996,6 +5038,7 @@
   const DRAWER_TABS = [
     { id: "command", label: "Command" },
     { id: "modeler", label: "PTW Modeler" },
+    { id: "bids", label: "Bid Workspaces" },
     { id: "landscape", label: "Competitors" },
     { id: "compare", label: "Compare" },
     { id: "opportunities", label: "Pipeline" },
@@ -3003,6 +5046,7 @@
     { id: "facilities", label: "Facilities" },
     { id: "margins", label: "Margins" },
     { id: "calibration", label: "Calibration" },
+    { id: "ingest", label: "Ingest" },
   ];
 
   function renderDrawerTabs() {

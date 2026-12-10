@@ -757,3 +757,500 @@
   box-sizing: border-box;
   margin: 0.4rem 0;
 }
+
+.fb-ptw-textarea.mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-xs, 12px);
+  min-height: 132px;
+}
+
+.fb-ptw-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.fb-ptw-btn-danger {
+  border-color: var(--color-bad, #b42318);
+  color: var(--color-bad, #b42318);
+}
+
+.fb-ptw-btn-danger:hover:not(:disabled) {
+  background: var(--color-bad-soft, #fbe9e7);
+  border-color: var(--color-bad, #b42318);
+  color: var(--color-bad, #b42318);
+}
+
+.fb-u-gap-sm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fb-u-mt6 { margin-top: 6px; }
+.fb-u-mt12 { margin-top: 12px; }
+.fb-u-mb8 { margin-bottom: 8px; }
+.fb-u-mb10 { margin-bottom: 10px; }
+.fb-u-full { width: 100%; box-sizing: border-box; }
+.fb-u-warn-text { color: var(--color-warn, #8a5600); }
+.fb-u-bad-text { color: var(--color-bad, #b42318); }
+
+/* ------------------------------------------------------------------------- */
+/* Phase 2: Calibration Bridge & Bid Workspaces (#intel/modeler, #intel/bids) */
+/* ------------------------------------------------------------------------- */
+
+.fb-cal-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: var(--space-3, 12px);
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface-2, #eef1f5);
+}
+
+.fb-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fb-prov-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 10px;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.02em;
+  border: 1px solid var(--color-border, #dbe0e8);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-muted, #566173);
+}
+
+.fb-prov-pill.observed {
+  background: var(--color-accent-soft, #e5edf8);
+  color: var(--color-accent, #1c4d8f);
+  border-color: transparent;
+}
+
+.fb-prov-pill.calibrated {
+  background: var(--color-ok-soft, #e3f2ea);
+  color: var(--color-ok, #1d6f47);
+  border-color: transparent;
+}
+
+.fb-prov-pill.estimate {
+  background: var(--color-warn-soft, #fbf0dc);
+  color: var(--color-warn, #8a5600);
+  border-color: transparent;
+}
+
+.fb-bid-save-box {
+  margin-top: var(--space-3, 12px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--color-accent, #1c4d8f);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface, #ffffff);
+}
+
+.fb-bids-layout {
+  display: grid;
+  grid-template-columns: minmax(310px, 0.92fr) minmax(0, 1.48fr);
+  gap: var(--space-4, 16px);
+  align-items: start;
+}
+
+@media (max-width: 1040px) {
+  .fb-bids-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fb-bid-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fb-bid-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-left: 3px solid var(--color-border-strong, #c3cad6);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-fg, #18202c);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fb-bid-item:hover {
+  border-color: var(--color-accent, #1c4d8f);
+}
+
+.fb-bid-item.active {
+  border-color: var(--color-accent, #1c4d8f);
+  border-left-color: var(--color-accent, #1c4d8f);
+  background: var(--color-accent-soft, #e5edf8);
+}
+
+.fb-bid-item-title {
+  font-size: var(--text-dense, 14px);
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.3;
+}
+
+.fb-bid-item-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--text-xs, 12px);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted, #566173);
+}
+
+.fb-bid-item-kpis strong {
+  color: var(--color-fg, #18202c);
+}
+
+.fb-gonogo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fb-gonogo-pill.go {
+  background: var(--color-ok-soft, #e3f2ea);
+  color: var(--color-ok, #1d6f47);
+}
+
+.fb-gonogo-pill.conditional {
+  background: var(--color-warn-soft, #fbf0dc);
+  color: var(--color-warn, #8a5600);
+}
+
+.fb-gonogo-pill.no_go {
+  background: var(--color-bad-soft, #fbe9e7);
+  color: var(--color-bad, #b42318);
+}
+
+.fb-gonogo-pill.pending {
+  background: var(--color-surface-2, #eef1f5);
+  color: var(--color-muted, #566173);
+  border: 1px solid var(--color-border, #dbe0e8);
+}
+
+.fb-bid-brief {
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-radius: var(--radius-lg, 10px);
+  padding: var(--space-4, 16px);
+  background: var(--color-surface, #ffffff);
+}
+
+.fb-brief-print-only {
+  display: none;
+}
+
+.fb-rev-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.fb-rev-item {
+  padding: 7px 10px;
+  border-left: 2px solid var(--color-accent, #1c4d8f);
+  border-top: 1px solid var(--color-border, #dbe0e8);
+  border-right: 1px solid var(--color-border, #dbe0e8);
+  border-bottom: 1px solid var(--color-border, #dbe0e8);
+  border-radius: 0 var(--radius-sm, 4px) var(--radius-sm, 4px) 0;
+  background: var(--color-surface-2, #eef1f5);
+  font-size: var(--text-xs, 12px);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Phase 2: Local-LLM Grounded Ask Synthesis Card                            */
+/* ------------------------------------------------------------------------- */
+
+.fb-ask-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border, #dbe0e8);
+  background: var(--color-surface-2, #eef1f5);
+  font-size: var(--text-2xs, 11px);
+  color: var(--color-muted, #566173);
+}
+
+.fb-ask-synth-card {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-left: 3px solid var(--color-ok, #1d6f47);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface-2, #eef1f5);
+}
+
+.fb-ask-synth-card.warn {
+  border-left-color: var(--color-warn, #8a5600);
+}
+
+.fb-ask-synth-body {
+  font-size: var(--text-sm, 13px);
+  line-height: 1.5;
+  color: var(--color-fg, #18202c);
+  margin: 6px 0 4px;
+}
+
+.fb-ask-synth-body p {
+  margin: 0 0 6px;
+}
+
+.fb-ask-synth-body p:last-child {
+  margin-bottom: 0;
+}
+
+.fb-ask-synth-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.fb-cite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: var(--radius-pill, 999px);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: var(--weight-semibold, 600);
+  vertical-align: baseline;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.fb-cite-chip.verified {
+  border: 1px solid var(--color-ok, #1d6f47);
+  background: var(--color-ok-soft, #e3f2ea);
+  color: var(--color-ok, #1d6f47);
+  cursor: pointer;
+}
+
+.fb-cite-chip.verified:hover {
+  background: var(--color-ok, #1d6f47);
+  color: #ffffff;
+}
+
+.fb-cite-chip.unverified {
+  border: 1px solid var(--color-warn, #8a5600);
+  background: var(--color-warn-soft, #fbf0dc);
+  color: var(--color-warn, #8a5600);
+  cursor: help;
+}
+
+.fb-ask-evidence-fold {
+  margin-top: 6px;
+  border-top: 1px dashed var(--color-border, #dbe0e8);
+  padding-top: 6px;
+}
+
+.fb-ask-evidence-fold > summary {
+  cursor: pointer;
+  font-size: var(--text-xs, 12px);
+  font-weight: var(--weight-semibold, 600);
+  color: var(--color-accent, #1c4d8f);
+}
+
+.fb-evidence-highlight {
+  outline: 2px solid var(--color-accent, #1c4d8f);
+  background: var(--color-accent-soft, #e5edf8);
+  border-radius: var(--radius-sm, 4px);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Phase 2: Data Freshness & Live Ingestion Console (#intel/ingest)          */
+/* ------------------------------------------------------------------------- */
+
+.fb-freshness-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--color-border-strong, #c3cad6);
+  background: var(--color-surface-2, #eef1f5);
+  color: var(--color-fg, #18202c);
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--weight-semibold, 600);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.fb-freshness-pill:hover {
+  border-color: var(--color-accent, #1c4d8f);
+  color: var(--color-accent, #1c4d8f);
+}
+
+.fb-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: var(--text-xs, 12px);
+}
+
+.fb-byte-meter {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-2xs, 11px);
+  color: var(--color-muted, #566173);
+}
+
+.fb-byte-meter.over {
+  color: var(--color-bad, #b42318);
+  font-weight: var(--weight-bold, 700);
+}
+
+.fb-ingest-preview {
+  margin-top: var(--space-3, 12px);
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface-2, #eef1f5);
+}
+
+.fb-ingest-errors {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--color-bad, #b42318);
+  border-radius: 0 var(--radius-sm, 4px) var(--radius-sm, 4px) 0;
+  background: var(--color-bad-soft, #fbe9e7);
+  color: var(--color-bad, #b42318);
+  font-size: var(--text-xs, 12px);
+}
+
+.fb-watchlist-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border, #dbe0e8);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface, #ffffff);
+  margin-bottom: 6px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Print Stylesheet: Crisp 1-Page Executive Go/No-Go Bid Review Brief        */
+/* ------------------------------------------------------------------------- */
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  .wk-side,
+  #fb\:sidebar,
+  .wk-top,
+  header,
+  nav,
+  footer,
+  .ask-panel,
+  .fb-ptw-drawer,
+  .fb-ptw-backdrop,
+  .fb-ptw-trigger,
+  .fb-no-print {
+    display: none !important;
+  }
+
+  body,
+  main,
+  .wk-main,
+  .fb-intel-page {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .fb-bids-layout {
+    display: block !important;
+  }
+
+  .fb-bid-brief {
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .fb-brief-print-only {
+    display: block !important;
+  }
+
+  .fb-ptw-kpis {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .fb-ptw-kpi,
+  .fb-ptw-card,
+  .fb-sim-result,
+  .fb-reg-link,
+  .fb-rev-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 6px 8px !important;
+    margin-bottom: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+
+  .fb-ptw-kpi-val {
+    font-size: 14px !important;
+  }
+
+  .fb-ptw-table {
+    font-size: 10.5px !important;
+  }
+
+  .fb-ptw-table th,
+  .fb-ptw-table td {
+    padding: 3px 6px !important;
+  }
+
+  .fb-ptw-badge,
+  .fb-gonogo-pill,
+  .fb-prov-pill {
+    border: 1px solid #94a3b8 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
