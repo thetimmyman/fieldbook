@@ -30,6 +30,9 @@ pub struct Handoff {
 }
 
 impl Handoff {
+    /// Declared runtime capabilities of `handoff@1` (`[J]`).
+    pub const CAPS: Caps = Caps::new(false, false, false, false, MAX_PROMPT_CHARS);
+
     /// Constructs a [`Handoff`] adapter with the optional configured `assistant_label`.
     ///
     /// Takes no policy banners: banners are supplied per operation via [`PreparationContext`].
@@ -57,7 +60,7 @@ impl ModelAdapter for Handoff {
     }
 
     fn caps(&self) -> Caps {
-        Caps::new(false, false, false, false, MAX_PROMPT_CHARS)
+        Self::CAPS
     }
 
     fn prepare(

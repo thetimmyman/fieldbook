@@ -298,7 +298,7 @@ Inspect and decide proposals waiting in the review queue
         "structured": false,
         "embeddings": false,
         "streaming": false,
-        "max_prompt_chars": 0
+        "max_prompt_chars": 120000
       },
       "last": {
         "outcome": "ok",

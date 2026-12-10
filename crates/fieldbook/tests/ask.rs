@@ -57,7 +57,9 @@ use fieldbook_core::audit::{DestKind, EventPayload, Now, Principal, RecordRef, S
 use fieldbook_core::authz::ReadableStores;
 use fieldbook_core::check::{Code, Host, Options, Tree, load};
 use fieldbook_core::egress::{self, Allowed, Decision, Dest, LabelledView, Shipped};
-use fieldbook_core::labels::{LabelId, LabelSet, MARKED, OWNER_SUPPLIED, PlaceFacts, StoreId};
+use fieldbook_core::labels::{
+    LabelId, LabelSet, MARKED, OWNER_SUPPLIED, PlaceFacts, StoreId, UNLABELLED,
+};
 use fieldbook_core::pipeline::proposal::{Proposal, ProposalBody, ProposalKind, ProposalState};
 use fieldbook_core::policy::{ClosedWhy, EffectivePolicy, Policy, Source};
 use fieldbook_core::ports::{
@@ -3964,4 +3966,189 @@ allow = ["public", "owner-supplied"]
         "oversized fallback pack must not advertise a resume command:\n{}",
         fb_bud_out.stdout
     );
+}
+
+#[test]
+fn resumed_note_resolves_current_input_labels_from_graph() {
+    let abstention_reply = format!("{}\n", fieldbook_core::strings::abstention());
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    let expected_np = LabelSet::from_ids([np_id.clone(), OWNER_SUPPLIED]);
+    let expected_unlabelled = LabelSet::from_ids([UNLABELLED, OWNER_SUPPLIED]);
+
+    // 1. Create H-0001 while S-0001-v1 is public, then relabel S-0001-v1 to `np-0007` via
+    //    `corpus/labels.csv`: resuming `--note` under `ask.toml` (no content store holds np-0007)
+    //    must recompute input labels and refuse with FB0412.
+    let tmp1 = temp_copy(&corpus_mini());
+    let state1 = tmp1.path().join("state");
+    let world1 = AskTestWorld::new(tmp1.path(), &state1);
+    let ctx_ask = PolicyCtx::loaded(loaded_ask_policy());
+    let mut q = default_ask_args("synthetic");
+    q.scope = Some("area:cmp".to_owned());
+    assert_eq!(run_ask(&q, &ctx_ask, &world1).code, 0);
+
+    std::fs::write(
+        tmp1.path().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write labels.csv");
+    let reply1 = tmp1.path().join("reply-abstain.txt");
+    std::fs::write(&reply1, &abstention_reply).expect("write abstention");
+
+    let mut r1 = resume_ask_args("H-0001", &reply1.to_string_lossy());
+    r1.note = true;
+    let out1 = run_ask(&r1, &ctx_ask, &world1);
+    assert_eq!(
+        out1.code, 1,
+        "relabelled input with no holding store must refuse with FB0412: stderr={}",
+        out1.stderr
+    );
+    assert!(out1.stderr.contains("FB0412"), "{}", out1.stderr);
+    assert!(!state1.join("queue").exists());
+    assert!(
+        read_valid_events_prefix(&state1).iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0412,
+                reason,
+                verb: Some(v),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "store" && v.as_str() == "ask" && lbls.contains(&np_id)
+        )),
+        "expected FB0412 store refusal carrying recomputed np-0007"
+    );
+
+    // 2. When `working` holds `np-0007` (outside Git), resuming `--note` after relabelling
+    //    S-0001-v1 in `corpus/labels.csv` admits the proposal with recomputed `proposal.labels`
+    //    and `queue.propose` carrying `np-0007` (not stale `owner-supplied`).
+    let tmp2 = temp_copy(&corpus_mini());
+    let state2 = tmp2.path().join("state");
+    let world2 = AskTestWorld::new(tmp2.path(), &state2);
+    let working_np_policy = Policy::parse(
+        &format!(
+            "{ASK_POLICY_TOML}\n[[store]]\nid = \"working\"\nholds = [\"public\", \"unlabelled\", \"np-0007\"]\nreaders = 'EXAMPLE\\Fieldbook-Readers'\n"
+        ),
+        None,
+    )
+    .expect("parse working-np policy");
+    let ctx_working_np = PolicyCtx::loaded(working_np_policy);
+    assert_eq!(run_ask(&q, &ctx_working_np, &world2).code, 0);
+
+    std::fs::write(
+        tmp2.path().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write labels.csv");
+    let reply2 = tmp2.path().join("reply-abstain.txt");
+    std::fs::write(&reply2, &abstention_reply).expect("write abstention");
+
+    let mut r2 = resume_ask_args("H-0001", &reply2.to_string_lossy());
+    r2.note = true;
+    let out2 = run_ask(&r2, &ctx_working_np, &world2);
+    assert_eq!(out2.code, 0, "stderr={}", out2.stderr);
+
+    let prop2 = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state2.join("queue/P-0001.toml")).expect("read P-0001"),
+    )
+    .expect("parse P-0001");
+    assert_eq!(
+        prop2.labels, expected_np,
+        "durable proposal.labels must carry recomputed np-0007 from label graph"
+    );
+    let propose_ev2 = read_valid_events_prefix(&state2)
+        .into_iter()
+        .find_map(|e| match e.payload {
+            EventPayload::QueuePropose { queue } if queue.proposal.as_str() == "P-0001" => {
+                Some(queue)
+            }
+            _ => None,
+        })
+        .expect("queue.propose event for P-0001");
+    assert_eq!(
+        propose_ev2.labels, expected_np,
+        "queue.propose audit event must carry recomputed np-0007"
+    );
+
+    // 3. Inside ignored Home `.fieldbook/` under `.git`, the same relabelling of S-0001-v1 to
+    //    `np-0007` after pack creation refuses `--note` at the Git boundary (FB0415).
+    let tmp3 = temp_copy(&corpus_mini());
+    std::fs::create_dir_all(tmp3.path().join(".git")).expect("create .git");
+    std::fs::write(tmp3.path().join(".gitignore"), "/.fieldbook/\n").expect("write .gitignore");
+    let state3 = tmp3.path().join(".fieldbook");
+    let world3 = AskTestWorld::new(tmp3.path(), &state3);
+    assert_eq!(run_ask(&q, &ctx_working_np, &world3).code, 0);
+
+    std::fs::write(
+        tmp3.path().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write labels.csv");
+    let reply3 = tmp3.path().join("reply-abstain.txt");
+    std::fs::write(&reply3, &abstention_reply).expect("write abstention");
+    let mut r3 = resume_ask_args("H-0001", &reply3.to_string_lossy());
+    r3.note = true;
+    let out3 = run_ask(&r3, &ctx_working_np, &world3);
+    assert_eq!(out3.code, 1, "stderr={}", out3.stderr);
+    assert!(out3.stderr.contains("FB0415"), "{}", out3.stderr);
+    assert!(!state3.join("queue").exists());
+
+    // 4. Unresolved provenance reference adds `unlabelled` before store admission, Git admission,
+    //    and queue write.
+    let tmp4 = temp_copy(&corpus_mini());
+    let state4 = tmp4.path().join("state");
+    let world4 = AskTestWorld::new(tmp4.path(), &state4);
+    let ctx_floor = floor_ctx();
+    assert_eq!(run_ask(&q, &ctx_floor, &world4).code, 0);
+
+    let ticket_path = state4.join("handoff/H-0001.toml");
+    let ticket_text = std::fs::read_to_string(&ticket_path).expect("read H-0001.toml");
+    let updated_ticket =
+        format!("{ticket_text}\n[[inputs]]\nstore = \"corpus\"\nid = \"S-9999-v1\"\n");
+    std::fs::write(&ticket_path, updated_ticket).expect("append missing input");
+
+    let reply4 = tmp4.path().join("reply-abstain.txt");
+    std::fs::write(&reply4, &abstention_reply).expect("write abstention");
+    let mut r4 = resume_ask_args("H-0001", &reply4.to_string_lossy());
+    r4.note = true;
+
+    // 4a. Under Floor A (outside Git, `working` holds `unlabelled`), proposal carries `unlabelled`.
+    let out4 = run_ask(&r4, &ctx_floor, &world4);
+    assert_eq!(out4.code, 0, "stderr={}", out4.stderr);
+    let prop4 = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state4.join("queue/P-0001.toml")).expect("read P-0001"),
+    )
+    .expect("parse P-0001");
+    assert_eq!(
+        prop4.labels, expected_unlabelled,
+        "unresolved provenance input must mark durable proposal unlabelled"
+    );
+
+    // 4b. When `working` holds `public` only (rejects `unlabelled`), unresolved provenance refuses FB0412.
+    let tmp5 = temp_copy(&corpus_mini());
+    let state5 = tmp5.path().join("state");
+    let world5 = AskTestWorld::new(tmp5.path(), &state5);
+    let working_public_only = Policy::parse(
+        &format!("{ASK_POLICY_TOML}\n[[store]]\nid = \"working\"\nholds = [\"public\"]\n"),
+        None,
+    )
+    .expect("parse working-public-only policy");
+    let ctx_pub_only = PolicyCtx::loaded(working_public_only);
+    assert_eq!(run_ask(&q, &ctx_pub_only, &world5).code, 0);
+    let t5_path = state5.join("handoff/H-0001.toml");
+    let t5_text = std::fs::read_to_string(&t5_path).expect("read H-0001.toml");
+    std::fs::write(
+        &t5_path,
+        format!("{t5_text}\n[[inputs]]\nstore = \"corpus\"\nid = \"S-9999-v1\"\n"),
+    )
+    .expect("append missing input");
+    let reply5 = tmp5.path().join("reply-abstain.txt");
+    std::fs::write(&reply5, &abstention_reply).expect("write abstention");
+    let mut r5 = resume_ask_args("H-0001", &reply5.to_string_lossy());
+    r5.note = true;
+    let out5 = run_ask(&r5, &ctx_pub_only, &world5);
+    assert_eq!(out5.code, 1, "stderr={}", out5.stderr);
+    assert!(out5.stderr.contains("FB0412"), "{}", out5.stderr);
+    assert!(!state5.join("queue").exists());
 }

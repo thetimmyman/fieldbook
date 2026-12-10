@@ -15,6 +15,7 @@ use fieldbook_core::policy::{ClosedWhy, Cut, CutBy, EffectivePolicy, PolicyState
 use fieldbook_core::ports::{AdapterStatus, ConnState, KeyState, LastCall, Port};
 use fieldbook_core::report::{AiStatus, REPORT_VERSION};
 
+use crate::adapters::handoff::Handoff;
 use crate::adapters::registry::{ADAPTERS, Needs, Row, State};
 use crate::cli::{AiArgs, AiStatusArgs, AiSubcommand, EXIT_IO, EXIT_OK, EXIT_USAGE};
 use crate::io::ai_settings::read_settings_text;
@@ -400,7 +401,7 @@ fn build_handoff_status(
             state,
             allow,
             key: KeyState::NotNeeded,
-            caps: row.caps(),
+            caps: Handoff::CAPS,
             last,
         },
         key_display: "not-needed".to_owned(),

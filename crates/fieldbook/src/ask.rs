@@ -1341,7 +1341,7 @@ fn handle_answer(
             call_seq: answer.call_seq(),
             report: &report,
         };
-        match write_note(world, effective, &note_input) {
+        match write_note(world, model, effective, &note_input) {
             Ok(NoteOutcome::Written { path, .. }) => {
                 let _ = writeln!(stdout, "note written: {}", path.display());
             }

@@ -18,11 +18,12 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
+use fieldbook_core::asked::{self, InputGraph};
 use fieldbook_core::assist::CiteReport;
 use fieldbook_core::audit::kind::{ProposalId, QueueAdapters, QueuePayload};
 use fieldbook_core::audit::vocab::PROPOSAL_KIND_WORDS;
 use fieldbook_core::audit::{EventPayload, RefuseAbout, Sha256, Via, Word};
-use fieldbook_core::check::Code;
+use fieldbook_core::check::{Code, Model};
 use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet, OWNER_SUPPLIED, StoreId};
 use fieldbook_core::pipeline::proposal::{
     AiCall, AiRecord, Links, Proposal, ProposalBody, ProposalKind, ProposalState,
@@ -80,8 +81,9 @@ pub enum NoteOutcome {
 
 /// Files `input` as a waiting `note` proposal in `queue/P-nnnn.toml` when its citation report has
 /// zero unresolved citations, at least one verified citation (or abstention where
-/// `!report.nothing_verifies()`), an eligible destination content store can hold the proposal's
-/// effective labels under ADR 0004 transit admission (`FB0412`), and the effective labels pass
+/// `!report.nothing_verifies()`), its effective labels (saved request labels united with current
+/// provenance labels from `model`'s label graph and any markings in the reply or question) pass
+/// ADR 0004 transit destination admission (`FB0412`), and the effective labels pass
 /// `labels::git_guard` (`FB0415`).
 ///
 /// # Errors
@@ -90,6 +92,7 @@ pub enum NoteOutcome {
 /// refusal/propose journaling, or atomic proposal writing fails.
 pub fn write_note(
     world: &dyn World,
+    model: &Model,
     effective: &EffectivePolicy,
     input: &NoteInput<'_>,
 ) -> Result<NoteOutcome, String> {
@@ -106,10 +109,12 @@ pub fn write_note(
         )));
     }
 
-    // Never loosen saved `request_labels`; tighten effective labels with any markings found in the
-    // reply body (or question) under the active policy.
+    // Never loosen saved `request_labels`: resolve every saved provenance input against the
+    // current label graph (adding `unlabelled` for any unresolved reference or corrupt ledger),
+    // and union any markings found in the reply body or question under the active policy.
+    let graph = InputGraph::new(model);
     let marking_rules = effective.marking_rules();
-    let mut effective_labels = input.request_labels.clone();
+    let mut effective_labels = asked::resolve(input.request_labels, input.provenance, &graph);
     if let Some(found) = labels::markings_in(input.body, &marking_rules) {
         effective_labels = effective_labels.union(&found);
     }
