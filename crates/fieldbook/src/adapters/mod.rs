@@ -10,6 +10,7 @@ pub mod doubles;
 pub mod extract_io;
 pub mod gate;
 pub mod model;
+pub mod pipeline;
 pub mod registry;
 pub mod router;
 pub mod schema_json;

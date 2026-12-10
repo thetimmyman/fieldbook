@@ -6,20 +6,8 @@ code = "FB0808"
 card = "r2-state-and-journal"
 
 [[pending]]
-code = "FB0820"
-card = "review-queue"
-
-[[pending]]
-code = "FB0822"
-card = "review-queue"
-
-[[pending]]
 code = "FB0823"
 card = "pipeline-model-adapters"
-
-[[pending]]
-code = "FB0825"
-card = "review-queue"
 
 [[pending]]
 code = "FB0830"
@@ -100,10 +88,6 @@ card = "model-handoff-ask"
 [[pending]]
 code = "FB0916"
 card = "model-handoff-ask"
-
-[[pending]]
-code = "FB0917"
-card = "review-queue"
 
 [[pending]]
 code = "FB0919"

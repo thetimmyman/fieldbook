@@ -504,6 +504,102 @@ pub fn make_dir_in_root(audited: &Audited, root: &RootPath, path: &Path) -> Resu
     std::fs::create_dir_all(&resolved).map_err(|err| Error::new(path, err.to_string()))
 }
 
+/// Atomically rename a regular file from `from` to `to` inside a state root under `audited`
+/// (`review-queue` step 3).
+///
+/// Refuses with [`Error::OutOfScope`] if `root.store() != StoreId::State`, `audited` has no active
+/// lease or is recovery-only, either path escapes `root`, `from` is not an existing regular file
+/// (or is a symlink), or `to` already exists (never replacing an unrelated existing target).
+///
+/// # Errors
+///
+/// Returns [`Error::OutOfScope`] on scope or target-collision violations, or [`Error::Io`] on
+/// filesystem failures.
+pub fn rename_in_root(
+    audited: &Audited,
+    root: &RootPath,
+    from: &Path,
+    to: &Path,
+) -> Result<(), Error> {
+    if root.store() != StoreId::State || !audited.has_active_lease() || audited.is_recovery_only() {
+        return Err(Error::OutOfScope(from.to_path_buf()));
+    }
+    let resolved_from = crate::io::root::resolve_in_root(root, from)?;
+    let resolved_to = crate::io::root::resolve_in_root(root, to)?;
+
+    let from_meta = match std::fs::symlink_metadata(&resolved_from) {
+        Ok(m) => m,
+        Err(err) => return Err(Error::new(from, err.to_string())),
+    };
+    if from_meta.file_type().is_symlink() || !from_meta.is_file() {
+        return Err(Error::OutOfScope(from.to_path_buf()));
+    }
+
+    match std::fs::symlink_metadata(&resolved_to) {
+        Ok(_) => return Err(Error::OutOfScope(to.to_path_buf())),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+        Err(err) => return Err(Error::new(to, err.to_string())),
+    }
+
+    if let Some(parent) = resolved_to.parent() {
+        std::fs::create_dir_all(parent).map_err(|err| Error::new(parent, err.to_string()))?;
+        let _ = crate::io::root::resolve_in_root(root, to)?;
+    }
+
+    std::fs::rename(&resolved_from, &resolved_to).map_err(|err| Error::new(to, err.to_string()))
+}
+
+/// Remove a regular file strictly inside a state root under `audited` (no-op when absent).
+///
+/// # Errors
+///
+/// Returns [`Error::OutOfScope`] if `root.store() != StoreId::State`, `audited` lacks an active
+/// lease or is recovery-only, `path` escapes `root`, or `path` is a symlink/directory; returns
+/// [`Error::Io`] on filesystem failure.
+pub fn remove_state_file(audited: &Audited, root: &RootPath, path: &Path) -> Result<(), Error> {
+    if root.store() != StoreId::State || !audited.has_active_lease() || audited.is_recovery_only() {
+        return Err(Error::OutOfScope(path.to_path_buf()));
+    }
+    let resolved = crate::io::root::resolve_in_root(root, path)?;
+    match std::fs::symlink_metadata(&resolved) {
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(Error::new(path, err.to_string())),
+        Ok(meta) => {
+            if meta.file_type().is_symlink() || !meta.is_file() {
+                return Err(Error::OutOfScope(path.to_path_buf()));
+            }
+            std::fs::remove_file(&resolved).map_err(|err| Error::new(path, err.to_string()))
+        }
+    }
+}
+
+/// Remove a subdirectory tree strictly inside a state root under `audited` (no-op when absent).
+///
+/// Used by `after_accept` to retire `staging/<sha256>/` after acceptance.
+///
+/// # Errors
+///
+/// Returns [`Error::OutOfScope`] if `root.store() != StoreId::State`, `audited` lacks an active
+/// lease or is recovery-only, `path` escapes `root`, or `path` is a symlink/non-directory;
+/// returns [`Error::Io`] on filesystem failure.
+pub fn remove_state_dir(audited: &Audited, root: &RootPath, path: &Path) -> Result<(), Error> {
+    if root.store() != StoreId::State || !audited.has_active_lease() || audited.is_recovery_only() {
+        return Err(Error::OutOfScope(path.to_path_buf()));
+    }
+    let resolved = crate::io::root::resolve_in_root(root, path)?;
+    match std::fs::symlink_metadata(&resolved) {
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(Error::new(path, err.to_string())),
+        Ok(meta) => {
+            if meta.file_type().is_symlink() || !meta.is_dir() {
+                return Err(Error::OutOfScope(path.to_path_buf()));
+            }
+            clear_readonly_recursive(&resolved)?;
+            std::fs::remove_dir_all(&resolved).map_err(|err| Error::new(path, err.to_string()))
+        }
+    }
+}
+
 /// Reset the drill directory under `<state_root>/drill`.
 ///
 /// Refuses with [`Error::OutOfScope`] unless `state_root.store() == StoreId::State`, `audited`

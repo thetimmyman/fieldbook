@@ -6,6 +6,7 @@ use fieldbook_core::CivilDate;
 use fieldbook_core::audit::chain::{
     RawJsonValue, compute_hash, parse_json_object, reseal_line, seal_body, verify_line,
 };
+use fieldbook_core::audit::kind::{AdapterId, ProposalId, QueueAdapters, QueuePayload};
 use fieldbook_core::audit::{
     Actor, AskedVia, BackupVerified, CorpusPath, Count, DestKind, Event, EventEnvelope,
     EventPayload, FileHash, Id, Kind, LabelAllow, LabelId, LabelSet, NIL_UUID, Now,
@@ -736,4 +737,171 @@ fn parse_json_object_handles_utf8_and_escapes_without_accepting_controls() {
             "malformed JSON string `{bad:?}` must fail"
         );
     }
+}
+
+#[test]
+fn queue_events_keep_both_discriminators() {
+    let time = sample_time();
+    let env = sample_envelope();
+
+    // 1. Source proposal: propose, accept, reject with candidate sha256 and exact adapter roles.
+    let src_sha = Sha256::digest(b"synthetic-source-bytes");
+    let src_propose = EventPayload::QueuePropose {
+        queue: QueuePayload {
+            labels: LabelSet::public(),
+            proposal: ProposalId::parse("P-0001").expect("proposal id"),
+            proposal_kind: Word::new_static("new_source"),
+            sha256: Some(src_sha.clone()),
+            adapters: QueueAdapters {
+                extractor: Some(AdapterId::parse("csv-rows@1").expect("adapter")),
+                classifier: Some(AdapterId::parse("rules@1").expect("adapter")),
+                correlator: Some(AdapterId::parse("exact-ids+bm25@1").expect("adapter")),
+                admit: None,
+                decide: None,
+            },
+        },
+    };
+    let (propose_line, h1) = src_propose.format_line(1, time, &env, ZERO_HASH);
+    assert!(propose_line.contains("\"kind\":\"queue.propose\""));
+    assert!(propose_line.contains("\"proposal_kind\":\"new_source\""));
+    assert!(propose_line.contains("\"extractor\":\"csv-rows@1\""));
+    assert!(!propose_line.contains("\"admit\""));
+    assert!(!propose_line.contains("\"decide\""));
+    let (parsed_propose, _) = Event::parse_line(&propose_line).expect("parse source propose");
+    assert_eq!(parsed_propose.payload, src_propose);
+    assert!(parsed_propose.touches_id("P-0001"));
+
+    let src_accept = EventPayload::QueueAccept {
+        queue: QueuePayload {
+            labels: LabelSet::public(),
+            proposal: ProposalId::parse("P-0001").expect("proposal id"),
+            proposal_kind: Word::new_static("new_version"),
+            sha256: Some(src_sha.clone()),
+            adapters: QueueAdapters {
+                extractor: Some(AdapterId::parse("xlsx-sheets@1").expect("adapter")),
+                classifier: Some(AdapterId::parse("rules@1").expect("adapter")),
+                correlator: Some(AdapterId::parse("exact-ids+bm25@1").expect("adapter")),
+                admit: Some(AdapterId::parse("corpus-add@1").expect("adapter")),
+                decide: None,
+            },
+        },
+        edited: Count(2),
+        ids: vec![
+            RecordRef::parse("corpus/S-0001").expect("ref"),
+            RecordRef::parse("corpus/S-0001-v2").expect("ref"),
+        ],
+    };
+    let (accept_line, h2) = src_accept.format_line(2, time, &env, h1.as_str());
+    assert!(accept_line.contains("\"kind\":\"queue.accept\""));
+    assert!(accept_line.contains("\"proposal_kind\":\"new_version\""));
+    assert!(accept_line.contains("\"edited\":2"));
+    let (parsed_accept, _) = Event::parse_line(&accept_line).expect("parse source accept");
+    assert_eq!(parsed_accept.payload, src_accept);
+    assert!(parsed_accept.touches_id("S-0001-v2"));
+    assert!(parsed_accept.touches_id("corpus/S-0001"));
+    assert!(parsed_accept.touches_id("P-0001"));
+
+    let src_reject = EventPayload::QueueReject {
+        queue: QueuePayload {
+            labels: LabelSet::public(),
+            proposal: ProposalId::parse("P-0002").expect("proposal id"),
+            proposal_kind: Word::new_static("new_source"),
+            sha256: Some(src_sha),
+            adapters: QueueAdapters::default(),
+        },
+        reason: Word::new_static("out_of_scope"),
+    };
+    let (reject_line, _) = src_reject.format_line(3, time, &env, h2.as_str());
+    assert!(reject_line.contains("\"kind\":\"queue.reject\""));
+    assert!(reject_line.contains("\"adapters\":{}"));
+    assert!(reject_line.contains("\"reason\":\"out_of_scope\""));
+    let (parsed_reject, _) = Event::parse_line(&reject_line).expect("parse source reject");
+    assert_eq!(parsed_reject.payload, src_reject);
+
+    // 2. Non-file proposals (note & decision): omit sha256, allow empty or partial adapters.
+    let note_propose = EventPayload::QueuePropose {
+        queue: QueuePayload {
+            labels: LabelSet::public(),
+            proposal: ProposalId::parse("P-0003").expect("proposal id"),
+            proposal_kind: Word::new_static("note"),
+            sha256: None,
+            adapters: QueueAdapters::default(),
+        },
+    };
+    let (note_line, _) = note_propose.format_line(4, time, &env, ZERO_HASH);
+    assert!(!note_line.contains("\"sha256\""));
+    assert!(note_line.contains("\"kind\":\"queue.propose\""));
+    assert!(note_line.contains("\"proposal_kind\":\"note\""));
+    assert!(note_line.contains("\"adapters\":{}"));
+    let (parsed_note, _) = Event::parse_line(&note_line).expect("parse non-file note propose");
+    assert_eq!(parsed_note.payload, note_propose);
+
+    let decision_accept = EventPayload::QueueAccept {
+        queue: QueuePayload {
+            labels: LabelSet::public(),
+            proposal: ProposalId::parse("P-0004").expect("proposal id"),
+            proposal_kind: Word::new_static("decision"),
+            sha256: None,
+            adapters: QueueAdapters {
+                extractor: None,
+                classifier: None,
+                correlator: None,
+                admit: None,
+                decide: Some(AdapterId::parse("rules-model@1").expect("adapter")),
+            },
+        },
+        edited: Count(0),
+        ids: vec![RecordRef::parse("state/D-0002").expect("ref")],
+    };
+    let (dec_line, _) = decision_accept.format_line(5, time, &env, ZERO_HASH);
+    assert!(!dec_line.contains("\"sha256\""));
+    assert!(dec_line.contains("\"adapters\":{\"decide\":\"rules-model@1\"}"));
+    let (parsed_dec, _) = Event::parse_line(&dec_line).expect("parse decision accept");
+    assert_eq!(parsed_dec.payload, decision_accept);
+
+    let note_reject = EventPayload::QueueReject {
+        queue: QueuePayload {
+            labels: LabelSet::public(),
+            proposal: ProposalId::parse("P-0005").expect("proposal id"),
+            proposal_kind: Word::new_static("note"),
+            sha256: None,
+            adapters: QueueAdapters::default(),
+        },
+        reason: Word::new_static("wrong"),
+    };
+    let (note_rej_line, _) = note_reject.format_line(6, time, &env, ZERO_HASH);
+    assert!(!note_rej_line.contains("\"sha256\""));
+    let (parsed_note_rej, _) = Event::parse_line(&note_rej_line).expect("parse note reject");
+    assert_eq!(parsed_note_rej.payload, note_reject);
+
+    // 3. Reject duplicate `kind` keys, unknown adapter roles, and candidate sha256 on non-file kind.
+    let dup_kind = propose_line.replace(
+        "\"proposal_kind\":\"new_source\"",
+        "\"kind\":\"new_source\"",
+    );
+    let resealed_dup = reseal_only(&dup_kind);
+    assert!(
+        Event::parse_line(&resealed_dup).is_err(),
+        "duplicate `kind` key must be rejected"
+    );
+
+    let bad_nonfile_sha = note_line.replace(
+        "\"proposal_kind\":\"note\"",
+        &format!(
+            "\"proposal_kind\":\"note\",\"sha256\":\"{}\"",
+            Sha256::digest(b"forbidden")
+        ),
+    );
+    let resealed_sha = reseal_only(&bad_nonfile_sha);
+    assert!(
+        Event::parse_line(&resealed_sha).is_err(),
+        "candidate-free kind with sha256 must be rejected"
+    );
+
+    let bad_adapter = propose_line.replace("\"csv-rows@1\"", "\"free text adapter\"");
+    let resealed_adapter = reseal_only(&bad_adapter);
+    assert!(
+        Event::parse_line(&resealed_adapter).is_err(),
+        "free-text adapter id must be rejected"
+    );
 }

@@ -95,6 +95,8 @@ pub enum Commands {
     Context(ContextArgs),
     /// Check citations in an answer file (or `-` for standard input) against the permitted view.
     CiteCheck(CiteCheckArgs),
+    /// Inspect and decide proposals waiting in the review queue.
+    Queue(QueueArgs),
 }
 
 /// Arguments for `fieldbook cite-check`.
@@ -304,6 +306,10 @@ pub struct AddArgs {
     /// Descend into subfolders when adding a folder.
     #[arg(long)]
     pub recursive: bool,
+
+    /// Propose files from the inbox into the review queue instead of writing to the Corpus.
+    #[arg(long)]
+    pub propose: bool,
 
     /// Print the report as a JSON object.
     #[arg(long)]
@@ -613,4 +619,86 @@ pub struct ContextArgs {
     /// Print the context report as a JSON object.
     #[arg(long)]
     pub json: bool,
+}
+
+/// Shared accidental-use and attribution notice shown in queue command help (`review-queue` step 16).
+const QUEUE_GATE_NOTICE: &str = "\
+Note: terminal presence, the writable role setting in settings.toml, and Git author text are \
+accidental-use checks and attribution, not proof of a human identity. Agents must not run \
+acceptance, label changes, or certification; consequential decisions use the owner review flow \
+outside these writable settings.";
+
+/// Arguments for `fieldbook queue`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+#[command(after_help = QUEUE_GATE_NOTICE)]
+pub struct QueueArgs {
+    /// Queue subcommand (`list`, `show`, `review`, `accept`, or `reject`).
+    #[command(subcommand)]
+    pub command: QueueSubcommand,
+}
+
+/// Subcommands under `fieldbook queue`.
+#[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
+pub enum QueueSubcommand {
+    /// List proposals waiting in the review queue (or all proposals with `--all`).
+    List(QueueListArgs),
+    /// Show one proposal, its pre-check status, and its planned admission preview.
+    Show(QueueShowArgs),
+    /// Walk waiting proposals interactively in id order at a terminal.
+    #[command(after_help = QUEUE_GATE_NOTICE)]
+    Review,
+    /// Admit one proposal into the Corpus after terminal confirmation.
+    Accept(QueueAcceptArgs),
+    /// Reject one proposal with a closed reason word at a terminal.
+    Reject(QueueRejectArgs),
+}
+
+/// Arguments for `fieldbook queue list`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+pub struct QueueListArgs {
+    /// Include completed proposals from `queue/done/`.
+    #[arg(long)]
+    pub all: bool,
+
+    /// Print the list as a JSON object.
+    #[arg(long)]
+    pub json: bool,
+}
+
+/// Arguments for `fieldbook queue show`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+pub struct QueueShowArgs {
+    /// Proposal identifier (`P-nnnn`).
+    #[arg(value_name = "PROPOSAL-ID")]
+    pub id: String,
+
+    /// Print the proposal details as a JSON object.
+    #[arg(long)]
+    pub json: bool,
+}
+
+/// Arguments for `fieldbook queue accept`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+#[command(after_help = QUEUE_GATE_NOTICE)]
+pub struct QueueAcceptArgs {
+    /// Proposal identifier (`P-nnnn`).
+    #[arg(value_name = "PROPOSAL-ID")]
+    pub id: String,
+
+    /// Explicit source choice when multiple existing sources match (`new` or `S-nnnn`).
+    #[arg(long = "source-choice", value_name = "NEW|SOURCE-ID")]
+    pub source_choice: Option<String>,
+}
+
+/// Arguments for `fieldbook queue reject`.
+#[derive(Debug, Clone, PartialEq, Eq, clap::Args)]
+#[command(after_help = QUEUE_GATE_NOTICE)]
+pub struct QueueRejectArgs {
+    /// Proposal identifier (`P-nnnn`).
+    #[arg(value_name = "PROPOSAL-ID")]
+    pub id: String,
+
+    /// Rejection reason (`duplicate`, `out_of_scope`, `wrong`, `unsafe`, or `other`).
+    #[arg(long, value_name = "WORD")]
+    pub reason: Option<String>,
 }

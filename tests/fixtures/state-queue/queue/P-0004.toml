@@ -1,0 +1,54 @@
+proposal_version = 1
+state = "proposed"
+kind = "new_source"
+labels = ["public"]
+writer = 0
+
+[candidate]
+file = "d-verified-model.txt"
+sha256 = "5e655ed617230b7d5b012c63c73c390dbe4a1abc3f45d19f1d3ebd7d3374c80b"
+bytes = 56
+
+[extraction]
+adapter = "plain@1"
+method = "plain"
+pages = 1
+thin_pages = []
+
+[source_choice]
+kind = "new"
+
+[row.title]
+value = "Synthetic Verified Model Regulation"
+by = "model:fake-adapter:model-x"
+because = "Synthetic Verified Model Regulation."
+
+[row.publisher]
+value = "Synthetic Standards Board"
+by = "model:fake-adapter:model-x"
+because = "Synthetic Verified Model Regulation."
+
+[row.source_kind]
+value = "primary_law"
+by = "model:fake-adapter:model-x"
+because = "Synthetic Verified Model Regulation."
+
+[row.authority_tier]
+value = "A"
+by = "model:fake-adapter:model-x"
+because = "Synthetic Verified Model Regulation."
+
+[row.licence]
+value = "Synthetic CC0-1.0"
+by = "model:fake-adapter:model-x"
+because = "Made up for tests."
+
+[row.volatility]
+value = "V2"
+by = "model:fake-adapter:model-x"
+because = "Synthetic Verified Model Regulation."
+
+[ai]
+request_labels = ["public"]
+calls = [{ seq = 4, adapter = "openai-compatible@1", template = "classify@1", output_sha256 = "4444444444444444444444444444444444444444444444444444444444444444" }]
+dropped = 0

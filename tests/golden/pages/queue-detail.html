@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Proposal P-0001 · fieldbook</title>
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#fb:main">Skip to content</a>
+<div class="app"><div class="shell desk-shell">
+<header class="topbar"><nav class="desk-sections" aria-label="Desk"><a href="../import.html">Import report</a> · <a href="../activity.html">Activity log</a> · <a href="../backup.html">Backup status</a> · <a href="../queue.html">Review queue</a></nav></header>
+<main id="fb:main" class="page">
+<div class="page-head"><h1>Proposal P-0001</h1><p class="meta-row"><span>Written 2026-03-01T12:00:00Z</span><span class="sep">·</span><span>Refresh copies the command; it does not run it.</span></p><div class="cmd-row"><span class="cmd" role="group" aria-label="Write the desk pages · At home"><span class="cmd-tag">At home</span><code>fieldbook status --page</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook status --page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span></div></div>
+<p class="meta-row"><a href="../queue.html">Back to Review queue</a></p>
+<p class="meta-row"><span class="mono">Source: queue/P-0001.toml</span></p>
+<div class="cmd-row"><span class="cmd" role="group" aria-label="Review proposals · At home"><span class="cmd-tag">At home</span><code>fieldbook queue review</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook queue review"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span> <span class="cmd" role="group" aria-label="Accept a proposal · At home"><span class="cmd-tag">At home</span><code>fieldbook queue accept P-0001</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook queue accept P-0001"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span> <span class="cmd" role="group" aria-label="Reject a proposal · At home"><span class="cmd-tag">At home</span><code>fieldbook queue reject P-0001 --reason &#60;word&#62;</code><button type="button" class="btn ghost sm" data-copy-chip="command" aria-label="Copy command: fieldbook queue reject P-0001 --reason &#60;word&#62;"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy</button></span></div>
+<section class="panel"><div class="panel-head"><h2 class="panel-title">Proposal metadata</h2></div><div class="panel-b">
+<p class="meta-row"><span class="mono">P-0001</span><span class="sep">·</span><span>new_source</span><span class="sep">·</span><span class="chip warn">Proposed</span><span class="sep">·</span><span class="mono">labels: public</span></p>
+<p class="meta-row"><span class="mono">File: a-cost-rule.txt</span><span class="sep">·</span><span>106 bytes</span><span class="sep">·</span><span class="mono">SHA-256: 6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642</span></p>
+<p class="meta-row"><span>Extraction: plain@1 (plain)</span><span class="sep">·</span><span>1 pages, 0 thin</span></p>
+<p class="meta-row"><span>Source choice: <span class="mono">new</span></span></p>
+</div></section>
+<section class="panel"><div class="panel-head"><h2 class="panel-title">Suggested fields</h2></div><div class="panel-b">
+<div class="table-wrap"><table>
+<caption>Suggested source fields</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Origin</th><th scope="col">Support</th></tr></thead>
+<tbody>
+<tr><td class="mono">authority_tier</td><td>A</td><td class="mono">rules@1 (phrase: reg-tier)</td><td>Synthetic Regulation Text</td></tr>
+<tr><td class="mono">licence</td><td>Synthetic CC0-1.0</td><td class="mono">rules@1 (phrase: fixture-licence)</td><td>CC0-1.0</td></tr>
+<tr><td class="mono">publisher</td><td>Synthetic Standards Board</td><td class="mono">rules@1 (publisher: fixture-agency)</td><td>Synthetic Standards Board</td></tr>
+<tr><td class="mono">source_kind</td><td>primary_law</td><td class="mono">rules@1 (phrase: reg-text)</td><td>Synthetic Regulation Text</td></tr>
+<tr><td class="mono">title</td><td>Synthetic Regulation Text, part one</td><td class="mono">rules@1 (phrase: reg-title)</td><td>Synthetic Regulation Text, part one.</td></tr>
+<tr><td class="mono">volatility</td><td>V2</td><td class="mono">rules@1 (phrase: reg-vol)</td><td>Synthetic Regulation Text</td></tr>
+</tbody></table></div>
+<p class="meta-row"><span>Not suggested: source_role (stays unknown), source_family, family_basis, as_of, lifecycle, handling</span></p>
+</div></section>
+<details class="wk-more"><summary>Links and label hints</summary>
+<ul>
+<li>related <span class="mono">S-0001-v1</span> (score 85)</li>
+</ul>
+<ul>
+<li>hint <span class="mono">np-0007</span> (rules@1) — synthetic hint for fixture tests</li>
+</ul>
+<p class="meta-row"><span>Hints are advisory and are not applied by queue accept.</span></p>
+</details>
+<section class="panel"><div class="panel-head"><h2 class="panel-title">Planned writes</h2></div><div class="panel-b">
+<div class="table-wrap"><table>
+<caption>Planned files in write order (register last)</caption>
+<thead><tr><th scope="col">Path</th><th scope="col">SHA-256</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><td class="mono">corpus/sources/public/S-0004-v1.txt</td><td class="mono">6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642</td><td>copy from inbox (6bc6219e3128)</td></tr>
+<tr><td class="mono">corpus/sources/text/S-0004-v1/p0001.txt</td><td class="mono">6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642</td><td>Synthetic Regulation Text, part one.
+Issued by Synthetic Standards Board under CC0-1.0 for fixture tests.
+</td></tr>
+<tr><td class="mono">corpus/sources/text/S-0004-v1/extraction.toml</td><td class="mono">ac6209a1b1cc84bf399206301054564e7cfd23744f05cf876053fe95555c5eec</td><td>tool = &quot;plain&quot;
+tool_version = &quot;1&quot;
+method = &quot;plain&quot;
+page_count = 1
+thin_pages = []
+original_sha256 = &quot;6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642&quot;
+[pages]
+p0001 = &quot;6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642&quot;
+</td></tr>
+<tr><td class="mono">corpus/registers/sources.csv</td><td class="mono">12f0927077b82da6ad98a96d8a0ce92120b551ad95ab1fee9b404282bb964fd8</td><td>  source_id = S-0004
+  version = 1
+  tag = -
+  title = Synthetic Regulation Text, part one
+  publisher = Synthetic Standards Board
+  source_kind = primary_law
+  source_role = -
+  authority_tier = A
+  licence = Synthetic CC0-1.0
+  source_family = -
+  family_basis = -
+  location = a-cost-rule.txt
+  sha256 = 6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642
+  published = -
+  effective_from = -
+  as_of = -
+  retrieved = 2026-03-01
+  lifecycle = active
+  supersedes = -
+  volatility = V2
+  handling = public
+  note = -
+  purpose = -
+  origin_system = -
+  origin_stream = -
+  origin_key = -
+  doc_kind = -
+  series = -
+</td></tr>
+</tbody></table></div>
+<p class="meta-row"><span>Affected: <span class="mono">corpus/S-0004, corpus/S-0004-v1</span></span></p>
+</div></section>
+
+</main>
+</div></div>
+<div class="toast" id="fb:toast" role="status" aria-live="polite" hidden></div>
+<div class="sr-only" id="fb:sr" aria-live="polite"></div>
+</body>
+</html>

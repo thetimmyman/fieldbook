@@ -21,11 +21,6 @@ const ADR_0001: &str = include_str!("../../../docs/decisions/0001-foundation.md"
 
 const NOT_BUILT: &[&str] = &[
     "new note",
-    "queue list",
-    "queue show",
-    "queue review",
-    "queue accept",
-    "queue reject",
     "queue ingest",
     "queue flag",
     "queue pin",

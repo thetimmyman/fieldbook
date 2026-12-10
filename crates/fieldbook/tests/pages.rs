@@ -34,8 +34,8 @@ fn repo_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-/// The page names `PAGES` holds, in order.
-const PAGE_FILES: [&str; 3] = ["import.html", "activity.html", "backup.html"];
+/// The top-level page names `PAGES` holds, in order.
+const PAGE_FILES: [&str; 4] = ["import.html", "activity.html", "backup.html", "queue.html"];
 
 struct Desk {
     root: tempfile::TempDir,
@@ -1024,5 +1024,154 @@ fn desk_frame_spans_full_grid_and_keeps_nav_visible_below_960px() {
     assert!(
         !mobile_block.contains(".desk-sections"),
         "mobile media query (<960px) must not hide or match `.desk-sections`"
+    );
+}
+
+#[test]
+fn queue_pages_use_recorded_plans_and_completions() {
+    let root = temp_copy(&repo_root().join("tests/fixtures/corpus-mini"));
+    let state = root.path().join("state");
+    support::copy_dir_recursive(&repo_root().join("tests/fixtures/state-queue"), &state)
+        .expect("copy state-queue");
+    let world = TestWorld::with_state(root.path(), &state);
+
+    // 1. Clean state-queue with waiting (P-0001, P-0004, P-0005), stale (P-0002),
+    //    refused/FB0917 (P-0003), and completed (P-0006 accepted with removed inbox original, P-0007 rejected).
+    let out = write_pages(&world);
+    assert_eq!(out.code, 0, "status --page stderr: {}", out.stderr);
+    assert!(out.stdout.contains("wrote pages/queue.html"));
+    for id in [
+        "P-0001", "P-0002", "P-0003", "P-0004", "P-0005", "P-0006", "P-0007",
+    ] {
+        assert!(
+            out.stdout.contains(&format!("wrote pages/queue/{id}.html")),
+            "expected expanded route for {id}: {}",
+            out.stdout
+        );
+    }
+
+    let list_html = std::fs::read_to_string(state.join("pages/queue.html")).expect("queue.html");
+    assert_eq!(
+        list_html,
+        include_str!("../../../tests/golden/pages/queue.html"),
+        "queue.html must match golden"
+    );
+    assert!(list_html.contains("Written 2026-03-01T12:00:00Z"));
+    assert!(list_html.contains("Source: queue/ · queue/done/"));
+
+    // Waiting actionable detail (P-0001): matches golden, register-last preview, acceptance chips.
+    let p1_html =
+        std::fs::read_to_string(state.join("pages/queue/P-0001.html")).expect("P-0001.html");
+    assert_eq!(
+        p1_html,
+        include_str!("../../../tests/golden/pages/queue-detail.html"),
+        "queue-detail.html must match golden"
+    );
+    assert!(p1_html.contains("Source: queue/P-0001.toml"));
+    assert!(p1_html.contains("fieldbook queue accept P-0001"));
+    let pos_orig = p1_html
+        .find("corpus/sources/public/S-0004-v1.txt")
+        .expect("original in P-0001 preview");
+    let pos_reg = p1_html
+        .find("corpus/registers/sources.csv")
+        .expect("register in P-0001 preview");
+    assert!(pos_orig < pos_reg, "register row must be last in preview");
+
+    // Stale detail (P-0002): "Propose it again." and NO acceptance chip.
+    let p2_html =
+        std::fs::read_to_string(state.join("pages/queue/P-0002.html")).expect("P-0002.html");
+    assert!(p2_html.contains("Propose it again."));
+    assert!(!p2_html.contains("fieldbook queue accept"));
+
+    // Refused provenance detail (P-0003): FB0917 unverified origin and NO acceptance chip.
+    let p3_html =
+        std::fs::read_to_string(state.join("pages/queue/P-0003.html")).expect("P-0003.html");
+    assert!(p3_html.contains("Unverified origin · FB0917"));
+    assert!(p3_html.contains("Accept is refused until the origin resolves in the audit log."));
+    assert!(!p3_html.contains("fieldbook queue accept"));
+
+    // Completed accepted detail (P-0006): original was removed from inbox, still shows retained completion & accepted ID, NO acceptance chip, and NEVER replans.
+    assert!(!state.join("inbox/f-accepted.txt").exists());
+    let p6_html =
+        std::fs::read_to_string(state.join("pages/queue/P-0006.html")).expect("P-0006.html");
+    assert!(p6_html.contains("Accepted"));
+    assert!(p6_html.contains("corpus/S-0001-v1"));
+    assert!(
+        p6_html.contains("Preview unavailable: <span class=\"mono\">completed</span>"),
+        "completed proposal must report completed preview reason rather than replanning:\n{p6_html}"
+    );
+    assert!(!p6_html.contains("fieldbook queue accept"));
+
+    // Completed rejected detail (P-0007): NO acceptance chip, NEVER replans.
+    let p7_html =
+        std::fs::read_to_string(state.join("pages/queue/P-0007.html")).expect("P-0007.html");
+    assert!(p7_html.contains("Rejected"));
+    assert!(
+        p7_html.contains("Preview unavailable: <span class=\"mono\">completed</span>"),
+        "rejected proposal must report completed preview reason rather than replanning:\n{p7_html}"
+    );
+    assert!(!p7_html.contains("fieldbook queue accept"));
+
+    // 2. Unreadable proposal renders safe Unavailable page without source text and exits 3.
+    std::fs::write(
+        state.join("queue/P-0099.toml"),
+        "proposal_version = 1\n[row]\nsecret = \"DO-NOT-LEAK-CANARY\"\n===broken",
+    )
+    .expect("write bad proposal");
+    let unavail = write_pages(&world);
+    assert_eq!(unavail.code, 3, "unreadable proposal must exit 3");
+    let p99_html =
+        std::fs::read_to_string(state.join("pages/queue/P-0099.html")).expect("P-0099.html");
+    assert!(p99_html.contains("Proposal unavailable"));
+    assert!(!p99_html.contains("DO-NOT-LEAK-CANARY"));
+    let bad_list = std::fs::read_to_string(state.join("pages/queue.html")).expect("bad queue.html");
+    assert!(bad_list.contains("Review queue unavailable"));
+    assert!(!bad_list.contains("DO-NOT-LEAK-CANARY"));
+}
+
+#[test]
+fn queue_page_state_admission_refuses_and_preserves_existing_pages() {
+    let root = temp_copy(&repo_root().join("tests/fixtures/corpus-mini"));
+    let state = root.path().join("state");
+    support::copy_dir_recursive(&repo_root().join("tests/fixtures/state-queue"), &state)
+        .expect("copy state-queue");
+    let world = TestWorld::with_state(root.path(), &state);
+
+    // Baseline write succeeds on Home floor.
+    let ok = write_pages(&world);
+    assert_eq!(ok.code, 0, "stderr: {}", ok.stderr);
+    let before_queue =
+        std::fs::read_to_string(state.join("pages/queue.html")).expect("before queue.html");
+    let before_p1 =
+        std::fs::read_to_string(state.join("pages/queue/P-0001.html")).expect("before P-0001.html");
+
+    // Mutate P-0001 to carry company label `np-0007` which State does NOT hold on Home floor.
+    let p1_path = state.join("queue/P-0001.toml");
+    let p1_raw = std::fs::read_to_string(&p1_path).expect("read P-0001.toml");
+    std::fs::write(
+        &p1_path,
+        p1_raw.replacen(
+            "labels = [\"public\"]",
+            "labels = [\"public\", \"np-0007\"]",
+            1,
+        ),
+    )
+    .expect("relabel P-0001");
+
+    let refused = write_pages(&world);
+    assert_eq!(refused.code, 3, "FB0412 must exit 3: {}", refused.stderr);
+    assert!(
+        refused.stderr.contains("FB0412"),
+        "expected FB0412: {}",
+        refused.stderr
+    );
+    assert_eq!(
+        std::fs::read_to_string(state.join("pages/queue.html")).expect("preserved queue.html"),
+        before_queue
+    );
+    assert_eq!(
+        std::fs::read_to_string(state.join("pages/queue/P-0001.html"))
+            .expect("preserved P-0001.html"),
+        before_p1
     );
 }

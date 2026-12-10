@@ -1,0 +1,59 @@
+proposal_version = 1
+state = "proposed"
+kind = "new_version"
+labels = ["public"]
+writer = 0
+
+[candidate]
+file = "b-pricing-v3.txt"
+sha256 = "fc9cb2289ad6526c27db48e26cc46c8747778ed2fbd50e11802615b6230d7bc4"
+bytes = 62
+
+[extraction]
+adapter = "plain@1"
+method = "plain"
+pages = 1
+thin_pages = []
+
+[source_choice]
+kind = "existing"
+id = "S-0002"
+
+[row.title]
+value = "Synthetic Pricing Guide v3"
+by = "rules@1"
+because = "Synthetic Pricing Guide v3 original draft."
+rule = { id = "guide-title", kind = "phrase" }
+
+[row.publisher]
+value = "Synthetic Pricing Institute"
+by = "rules@1"
+because = "Synthetic Pricing Guide v3"
+rule = { id = "guide-pub", kind = "publisher" }
+
+[row.source_kind]
+value = "standard_or_guidance"
+by = "rules@1"
+because = "Synthetic Pricing Guide"
+rule = { id = "guide-kind", kind = "phrase" }
+
+[row.authority_tier]
+value = "B"
+by = "rules@1"
+because = "Synthetic Pricing Guide"
+rule = { id = "guide-tier", kind = "phrase" }
+
+[row.licence]
+value = "Synthetic CC0-1.0"
+by = "rules@1"
+because = "Made up for tests."
+rule = { id = "guide-lic", kind = "phrase" }
+
+[row.volatility]
+value = "V2"
+by = "rules@1"
+because = "Synthetic Pricing Guide"
+rule = { id = "guide-vol", kind = "phrase" }
+
+[links]
+version_of = ["S-0002"]

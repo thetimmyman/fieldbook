@@ -73,17 +73,49 @@ fn ready(report: &AddReport) -> String {
     }
     out.push_str("</tr></thead>\n<tbody>\n");
     for file in &report.files {
-        let (result, diagnostic) = match file.result {
-            AddFileResult::Added => ("added", String::new()),
-            AddFileResult::Present => ("present", String::new()),
-            AddFileResult::Refused => ("refused", file.code.clone().unwrap_or_default()),
+        let (result, id_cell, diagnostic) = match file.result {
+            AddFileResult::Added => ("added", file.id.as_deref().unwrap_or(""), String::new()),
+            AddFileResult::Present => ("present", file.id.as_deref().unwrap_or(""), String::new()),
+            AddFileResult::Refused => (
+                "refused",
+                file.id.as_deref().unwrap_or(""),
+                file.code
+                    .clone()
+                    .or_else(|| {
+                        file.adapter
+                            .as_ref()
+                            .map(|a| format!("{a}: {}", file.cause.as_deref().unwrap_or("")))
+                    })
+                    .unwrap_or_default(),
+            ),
+            AddFileResult::Proposed => (
+                "proposed",
+                file.proposal.as_deref().unwrap_or(""),
+                String::new(),
+            ),
+            AddFileResult::Waiting => (
+                "waiting",
+                file.proposal.as_deref().unwrap_or(""),
+                String::new(),
+            ),
+            AddFileResult::Rejected => (
+                "rejected",
+                file.proposal.as_deref().unwrap_or(""),
+                String::new(),
+            ),
+            AddFileResult::Failed => ("failed", "", file.code.clone().unwrap_or_default()),
+            AddFileResult::Deferred => (
+                "deferred",
+                file.ticket.as_deref().unwrap_or(""),
+                String::new(),
+            ),
         };
         let _ = writeln!(
             out,
             "<tr><td class=\"mono\">{}</td><td>{}</td><td class=\"mono\">{}</td><td>{}</td><td>{}</td></tr>",
             escape_html(&file.name),
             escape_html(result),
-            escape_html(file.id.as_deref().unwrap_or("")),
+            escape_html(id_cell),
             file.bytes,
             escape_html(&diagnostic)
         );

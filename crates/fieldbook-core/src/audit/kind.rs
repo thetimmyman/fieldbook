@@ -9,11 +9,12 @@ use crate::check::Code;
 use super::chain::{RawEventObject, RawJsonValue, parse_json_object, push_json_str, seal_body};
 pub use super::vocab::{
     ADOPT_MODES, AI_ADAPTERS, AI_CALL_OUTCOMES, AI_PURPOSES, AI_TEMPLATES, ASK_OUTCOMES, Actor,
-    AskedVia, BACKUP_PRUNE_REASONS, BACKUP_TARGET_KINDS, BACKUP_VERIFICATIONS, CHAT_PACK_PHASES,
-    CHAT_SESSION_PHASES, Count, DestKind, EndpointName, Id, LABEL_ORIGINS, LabelAllow, LabelId,
-    LabelSet, MCP_OUTCOMES, MCP_PROTOCOLS, MCP_TOOLS, ModelId, OK_FAILED_OUTCOMES, POLICY_OUTCOMES,
-    PURGE_TARGETS, Principal, RECOVER_REASONS, REFUSE_REASONS, RESTORE_MODES, RecordRef, Role,
-    SYNC_ADAPTERS, SYNC_SCOPES, SemVer, Sha256, StoreId, StoreUid, StreamKey, Verb, Via,
+    AdapterId, AskedVia, BACKUP_PRUNE_REASONS, BACKUP_TARGET_KINDS, BACKUP_VERIFICATIONS,
+    CHAT_PACK_PHASES, CHAT_SESSION_PHASES, Count, DestKind, EndpointName, Id, LABEL_ORIGINS,
+    LabelAllow, LabelId, LabelSet, MCP_OUTCOMES, MCP_PROTOCOLS, MCP_TOOLS, ModelId,
+    OK_FAILED_OUTCOMES, POLICY_OUTCOMES, PROPOSAL_KIND_WORDS, PURGE_TARGETS, Principal, ProposalId,
+    QUEUE_REJECT_REASONS, QueueAdapters, RECOVER_REASONS, REFUSE_REASONS, RESTORE_MODES, RecordRef,
+    Role, SYNC_ADAPTERS, SYNC_SCOPES, SemVer, Sha256, StoreId, StoreUid, StreamKey, Verb, Via,
     VocabError, Word,
 };
 use super::{FileHash, Now, SettingsBaseline, SettingsGroup};
@@ -372,10 +373,84 @@ impl Kind {
                     ty: "Option<StreamKey>",
                 },
             ],
-            Self::QueuePropose | Self::QueueAccept | Self::QueueReject => &[FieldSpec {
-                name: "labels",
-                ty: "LabelSet",
-            }],
+            Self::QueuePropose => &[
+                FieldSpec {
+                    name: "labels",
+                    ty: "LabelSet",
+                },
+                FieldSpec {
+                    name: "proposal",
+                    ty: "ProposalId",
+                },
+                FieldSpec {
+                    name: "proposal_kind",
+                    ty: "Word",
+                },
+                FieldSpec {
+                    name: "sha256",
+                    ty: "Option<Sha256>",
+                },
+                FieldSpec {
+                    name: "adapters",
+                    ty: "QueueAdapters",
+                },
+            ],
+            Self::QueueAccept => &[
+                FieldSpec {
+                    name: "labels",
+                    ty: "LabelSet",
+                },
+                FieldSpec {
+                    name: "proposal",
+                    ty: "ProposalId",
+                },
+                FieldSpec {
+                    name: "proposal_kind",
+                    ty: "Word",
+                },
+                FieldSpec {
+                    name: "sha256",
+                    ty: "Option<Sha256>",
+                },
+                FieldSpec {
+                    name: "adapters",
+                    ty: "QueueAdapters",
+                },
+                FieldSpec {
+                    name: "edited",
+                    ty: "Count",
+                },
+                FieldSpec {
+                    name: "ids",
+                    ty: "Vec<RecordRef>",
+                },
+            ],
+            Self::QueueReject => &[
+                FieldSpec {
+                    name: "labels",
+                    ty: "LabelSet",
+                },
+                FieldSpec {
+                    name: "proposal",
+                    ty: "ProposalId",
+                },
+                FieldSpec {
+                    name: "proposal_kind",
+                    ty: "Word",
+                },
+                FieldSpec {
+                    name: "sha256",
+                    ty: "Option<Sha256>",
+                },
+                FieldSpec {
+                    name: "adapters",
+                    ty: "QueueAdapters",
+                },
+                FieldSpec {
+                    name: "reason",
+                    ty: "Word",
+                },
+            ],
             Self::AiBegin => &[
                 FieldSpec {
                     name: "tx",
@@ -929,6 +1004,22 @@ pub enum BackupVerified {
     },
 }
 
+/// Shared typed payload carried by `queue.propose`, `queue.accept`, and `queue.reject`
+/// (`audit-contract.md#queue-payloads`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct QueuePayload {
+    /// Proposal handling labels.
+    pub labels: LabelSet,
+    /// Proposal identifier (`P-nnnn`).
+    pub proposal: ProposalId,
+    /// Closed proposal kind word (`new_source`, `new_version`, `note`, `decision`, ...).
+    pub proposal_kind: Word,
+    /// Candidate file SHA-256 when the proposal kind carries a candidate file; absent otherwise.
+    pub sha256: Option<Sha256>,
+    /// Versioned adapter identifiers by pipeline role (omitted roles stay absent).
+    pub adapters: QueueAdapters,
+}
+
 /// The common envelope present on every journal event (`actor`, `role`, `store`, `via`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EventEnvelope {
@@ -1037,18 +1128,24 @@ pub enum EventPayload {
     },
     /// `queue.propose`
     QueuePropose {
-        /// Proposal labels.
-        labels: LabelSet,
+        /// Shared queue event payload.
+        queue: QueuePayload,
     },
     /// `queue.accept`
     QueueAccept {
-        /// Proposal labels.
-        labels: LabelSet,
+        /// Shared queue event payload.
+        queue: QueuePayload,
+        /// Count of edited fields (including a changed source choice).
+        edited: Count,
+        /// Sorted, distinct record references admitted by the accepted plan.
+        ids: Vec<RecordRef>,
     },
     /// `queue.reject`
     QueueReject {
-        /// Proposal labels.
-        labels: LabelSet,
+        /// Shared queue event payload.
+        queue: QueuePayload,
+        /// Closed rejection reason word.
+        reason: Word,
     },
     /// `ai.begin`
     AiBegin {
@@ -1527,11 +1624,17 @@ impl EventPayload {
                     let _ = write!(out, ",\"stream\":\"{str_key}\"");
                 }
             }
-            Self::QueuePropose { labels }
-            | Self::QueueAccept { labels }
-            | Self::QueueReject { labels } => {
-                out.push_str(",\"labels\":");
-                push_label_set(&mut out, labels);
+            Self::QueuePropose { queue } => {
+                push_queue_payload(&mut out, queue);
+            }
+            Self::QueueAccept { queue, edited, ids } => {
+                push_queue_payload(&mut out, queue);
+                let _ = write!(out, ",\"edited\":{edited},\"ids\":");
+                push_record_refs(&mut out, ids);
+            }
+            Self::QueueReject { queue, reason } => {
+                push_queue_payload(&mut out, queue);
+                let _ = write!(out, ",\"reason\":\"{reason}\"");
             }
             Self::AiBegin {
                 tx,
@@ -1937,6 +2040,37 @@ fn push_record_refs(out: &mut std::string::String, refs: &[RecordRef]) {
     out.push(']');
 }
 
+fn push_queue_payload(out: &mut std::string::String, queue: &QueuePayload) {
+    use std::fmt::Write as _;
+    out.push_str(",\"labels\":");
+    push_label_set(out, &queue.labels);
+    let _ = write!(
+        out,
+        ",\"proposal\":\"{}\",\"proposal_kind\":\"{}\"",
+        queue.proposal, queue.proposal_kind
+    );
+    if let Some(sha) = &queue.sha256 {
+        let _ = write!(out, ",\"sha256\":\"{sha}\"");
+    }
+    out.push_str(",\"adapters\":{");
+    let mut first = true;
+    let mut push_role = |key: &str, val: Option<&AdapterId>| {
+        if let Some(id) = val {
+            if !first {
+                out.push(',');
+            }
+            first = false;
+            let _ = write!(out, "\"{key}\":\"{id}\"");
+        }
+    };
+    push_role("extractor", queue.adapters.extractor.as_ref());
+    push_role("classifier", queue.adapters.classifier.as_ref());
+    push_role("correlator", queue.adapters.correlator.as_ref());
+    push_role("admit", queue.adapters.admit.as_ref());
+    push_role("decide", queue.adapters.decide.as_ref());
+    out.push('}');
+}
+
 /// A parsed and vocabulary-validated journal event line.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Event {
@@ -2041,6 +2175,23 @@ impl Event {
             | EventPayload::AiPack { context_ids, .. } => context_ids.iter().any(matches_ref),
             EventPayload::McpCall { result_ids, .. } => result_ids.iter().any(matches_ref),
             EventPayload::LabelChange { ids, .. } => ids.iter().any(matches_ref),
+            EventPayload::QueuePropose { queue } | EventPayload::QueueReject { queue, .. } => {
+                queue.proposal.as_str() == query_id
+                    || format!(
+                        "{}/{}",
+                        self.envelope.store.as_str(),
+                        queue.proposal.as_str()
+                    ) == query_id
+            }
+            EventPayload::QueueAccept { queue, ids, .. } => {
+                queue.proposal.as_str() == query_id
+                    || format!(
+                        "{}/{}",
+                        self.envelope.store.as_str(),
+                        queue.proposal.as_str()
+                    ) == query_id
+                    || ids.iter().any(matches_ref)
+            }
             EventPayload::Ask {
                 asked: Some(id), ..
             } => {
@@ -2057,9 +2208,17 @@ impl Event {
         match &self.payload {
             EventPayload::WriteBegin { labels, .. }
             | EventPayload::WriteEnd { labels, .. }
-            | EventPayload::QueuePropose { labels }
-            | EventPayload::QueueAccept { labels }
-            | EventPayload::QueueReject { labels }
+            | EventPayload::QueuePropose {
+                queue: QueuePayload { labels, .. },
+            }
+            | EventPayload::QueueAccept {
+                queue: QueuePayload { labels, .. },
+                ..
+            }
+            | EventPayload::QueueReject {
+                queue: QueuePayload { labels, .. },
+                ..
+            }
             | EventPayload::AiBegin { labels, .. }
             | EventPayload::AiPack { labels, .. }
             | EventPayload::AiPaste { labels, .. }
@@ -2273,19 +2432,46 @@ fn parse_payload(kind: Kind, seq: u64, obj: &RawEventObject) -> Result<EventPayl
             })
         }
         Kind::QueuePropose => {
-            check_allowed_keys(obj, &["labels"])?;
-            let labels = req_label_set(obj, "labels")?;
-            Ok(EventPayload::QueuePropose { labels })
+            check_allowed_keys(
+                obj,
+                &["labels", "proposal", "proposal_kind", "sha256", "adapters"],
+            )?;
+            let queue = parse_queue_payload(obj)?;
+            Ok(EventPayload::QueuePropose { queue })
         }
         Kind::QueueAccept => {
-            check_allowed_keys(obj, &["labels"])?;
-            let labels = req_label_set(obj, "labels")?;
-            Ok(EventPayload::QueueAccept { labels })
+            check_allowed_keys(
+                obj,
+                &[
+                    "labels",
+                    "proposal",
+                    "proposal_kind",
+                    "sha256",
+                    "adapters",
+                    "edited",
+                    "ids",
+                ],
+            )?;
+            let queue = parse_queue_payload(obj)?;
+            let edited = Count(req_u64(obj, "edited")?);
+            let ids = req_sorted_record_refs(obj, "ids")?;
+            Ok(EventPayload::QueueAccept { queue, edited, ids })
         }
         Kind::QueueReject => {
-            check_allowed_keys(obj, &["labels"])?;
-            let labels = req_label_set(obj, "labels")?;
-            Ok(EventPayload::QueueReject { labels })
+            check_allowed_keys(
+                obj,
+                &[
+                    "labels",
+                    "proposal",
+                    "proposal_kind",
+                    "sha256",
+                    "adapters",
+                    "reason",
+                ],
+            )?;
+            let queue = parse_queue_payload(obj)?;
+            let reason = Word::from_closed(req_str(obj, "reason")?, QUEUE_REJECT_REASONS)?;
+            Ok(EventPayload::QueueReject { queue, reason })
         }
         Kind::AiBegin => {
             check_allowed_keys(
@@ -3011,6 +3197,60 @@ fn opt_file_hashes(obj: &RawEventObject, key: &str) -> Result<Option<Vec<FileHas
     Ok(Some(out))
 }
 
+fn parse_queue_payload(obj: &RawEventObject) -> Result<QueuePayload, VocabError> {
+    let labels = req_label_set(obj, "labels")?;
+    let proposal = ProposalId::parse(req_str(obj, "proposal")?)?;
+    let proposal_kind = Word::from_closed(req_str(obj, "proposal_kind")?, PROPOSAL_KIND_WORDS)?;
+    let sha256 = opt_sha256(obj, "sha256")?;
+    let has_candidate = matches!(proposal_kind.as_str(), "new_source" | "new_version");
+    if has_candidate && sha256.is_none() {
+        return Err(VocabError::InvalidSha256(
+            "source proposal kind requires sha256".to_owned(),
+        ));
+    }
+    if !has_candidate && sha256.is_some() {
+        return Err(VocabError::InvalidWord(
+            "candidate-free proposal kind must omit sha256".to_owned(),
+        ));
+    }
+    let adapters = req_queue_adapters(obj, "adapters")?;
+    Ok(QueuePayload {
+        labels,
+        proposal,
+        proposal_kind,
+        sha256,
+        adapters,
+    })
+}
+
+fn req_queue_adapters(obj: &RawEventObject, key: &str) -> Result<QueueAdapters, VocabError> {
+    let Some(RawJsonValue::Object(entries)) = obj.get(key) else {
+        return Err(VocabError::InvalidWord(format!(
+            "missing or non-object `{key}`"
+        )));
+    };
+    let mut adapters = QueueAdapters::default();
+    for (role_key, role_val) in entries {
+        let RawJsonValue::Str(s) = role_val else {
+            return Err(VocabError::InvalidAdapterId(role_key.clone()));
+        };
+        let id = AdapterId::parse(s)?;
+        match role_key.as_str() {
+            "extractor" => adapters.extractor = Some(id),
+            "classifier" => adapters.classifier = Some(id),
+            "correlator" => adapters.correlator = Some(id),
+            "admit" => adapters.admit = Some(id),
+            "decide" => adapters.decide = Some(id),
+            _ => {
+                return Err(VocabError::InvalidWord(format!(
+                    "unknown adapter role `{role_key}`"
+                )));
+            }
+        }
+    }
+    Ok(adapters)
+}
+
 fn parse_settings_baseline(obj: &RawEventObject) -> Result<SettingsBaseline, VocabError> {
     let Some(RawJsonValue::Object(entries)) = obj.get("baseline") else {
         return Err(VocabError::InvalidWord(
@@ -3126,13 +3366,69 @@ pub fn sample_payload(kind: Kind, seq: u64) -> EventPayload {
             stream: Some(StreamKey::parse("commitments").unwrap_or_else(|_| unreachable!())),
         },
         Kind::QueuePropose => EventPayload::QueuePropose {
-            labels: LabelSet::unlabelled(),
+            queue: QueuePayload {
+                labels: LabelSet::public(),
+                proposal: ProposalId::parse("P-0001").unwrap_or_else(|_| unreachable!()),
+                proposal_kind: Word::new_static("new_source"),
+                sha256: Some(Sha256::digest(b"sample-candidate")),
+                adapters: QueueAdapters {
+                    extractor: Some(AdapterId::parse("plain@1").unwrap_or_else(|_| unreachable!())),
+                    classifier: Some(
+                        AdapterId::parse("rules@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    correlator: Some(
+                        AdapterId::parse("exact-ids+bm25@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    admit: None,
+                    decide: None,
+                },
+            },
         },
         Kind::QueueAccept => EventPayload::QueueAccept {
-            labels: LabelSet::public(),
+            queue: QueuePayload {
+                labels: LabelSet::public(),
+                proposal: ProposalId::parse("P-0001").unwrap_or_else(|_| unreachable!()),
+                proposal_kind: Word::new_static("new_source"),
+                sha256: Some(Sha256::digest(b"sample-candidate")),
+                adapters: QueueAdapters {
+                    extractor: Some(AdapterId::parse("plain@1").unwrap_or_else(|_| unreachable!())),
+                    classifier: Some(
+                        AdapterId::parse("rules@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    correlator: Some(
+                        AdapterId::parse("exact-ids+bm25@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    admit: Some(
+                        AdapterId::parse("corpus-add@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    decide: None,
+                },
+            },
+            edited: Count(0),
+            ids: vec![
+                RecordRef::parse("corpus/S-0001").unwrap_or_else(|_| unreachable!()),
+                RecordRef::parse("corpus/S-0001-v1").unwrap_or_else(|_| unreachable!()),
+            ],
         },
         Kind::QueueReject => EventPayload::QueueReject {
-            labels: LabelSet::unlabelled(),
+            queue: QueuePayload {
+                labels: LabelSet::unlabelled(),
+                proposal: ProposalId::parse("P-0002").unwrap_or_else(|_| unreachable!()),
+                proposal_kind: Word::new_static("new_source"),
+                sha256: Some(Sha256::digest(b"sample-rejected")),
+                adapters: QueueAdapters {
+                    extractor: None,
+                    classifier: Some(
+                        AdapterId::parse("rules@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    correlator: Some(
+                        AdapterId::parse("exact-ids+bm25@1").unwrap_or_else(|_| unreachable!()),
+                    ),
+                    admit: None,
+                    decide: None,
+                },
+            },
+            reason: Word::new_static("duplicate"),
         },
         Kind::AiBegin => EventPayload::AiBegin {
             tx: Count(seq),

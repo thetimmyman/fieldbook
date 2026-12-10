@@ -13,6 +13,7 @@ pub mod activity;
 pub mod backup;
 pub mod frame;
 pub mod import;
+pub mod queue;
 
 use fieldbook_core::report::ReportSource;
 
@@ -28,8 +29,8 @@ pub struct DeskPage {
     pub path: &'static str,
 }
 
-/// The desk pages, in the order the desk header lists them.
-pub const PAGES: [DeskPage; 3] = [
+/// The desk pages, in the order the desk header lists them (detail templates follow their index).
+pub const PAGES: [DeskPage; 5] = [
     DeskPage {
         name: import::TITLE,
         path: import::PATH,
@@ -41,6 +42,14 @@ pub const PAGES: [DeskPage; 3] = [
     DeskPage {
         name: backup::TITLE,
         path: backup::PATH,
+    },
+    DeskPage {
+        name: queue::TITLE,
+        path: queue::PATH,
+    },
+    DeskPage {
+        name: queue::DETAIL_TITLE,
+        path: queue::DETAIL_PATH,
     },
 ];
 

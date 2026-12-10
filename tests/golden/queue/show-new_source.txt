@@ -1,0 +1,10 @@
+Proposal P-0001  new_source  labels public  a-cost-rule.txt  1 page, 0 thin
+  title           Synthetic Regulation Text, part one  [rules@1]  Synthetic Regulation Text, part one.
+  publisher       Synthetic Standards Board  [rules@1]  Synthetic Standards Board
+  source_kind     primary_law  [rules@1]  Synthetic Regulation Text
+  authority_tier  A  [rules@1]  Synthetic Regulation Text
+  licence         Synthetic CC0-1.0  [rules@1]  CC0-1.0
+  volatility      V2  [rules@1]  Synthetic Regulation Text
+related  S-0001-v1 (score 85)
+hint  np-0007  synthetic hint for fixture tests
+not suggested: source_role (stays unknown), source_family, family_basis, as_of, lifecycle, handling

@@ -193,6 +193,15 @@ impl World for FaultyWorld {
         self.inner.stdin_is_terminal()
     }
 
+    fn stdout_is_terminal(&self) -> bool {
+        self.inner.stdout_is_terminal()
+    }
+
+    fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), WorldError> {
+        self.check_fault(to)?;
+        self.inner.rename(audited, from, to)
+    }
+
     fn read_line(&self) -> String {
         self.inner.read_line()
     }

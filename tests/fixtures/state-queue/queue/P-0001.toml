@@ -1,0 +1,63 @@
+proposal_version = 1
+state = "proposed"
+kind = "new_source"
+labels = ["public"]
+writer = 0
+
+[candidate]
+file = "a-cost-rule.txt"
+sha256 = "6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642"
+bytes = 106
+
+[extraction]
+adapter = "plain@1"
+method = "plain"
+pages = 1
+thin_pages = []
+
+[source_choice]
+kind = "new"
+
+[row.title]
+value = "Synthetic Regulation Text, part one"
+by = "rules@1"
+because = "Synthetic Regulation Text, part one."
+rule = { id = "reg-title", kind = "phrase" }
+
+[row.publisher]
+value = "Synthetic Standards Board"
+by = "rules@1"
+because = "Synthetic Standards Board"
+rule = { id = "fixture-agency", kind = "publisher" }
+
+[row.source_kind]
+value = "primary_law"
+by = "rules@1"
+because = "Synthetic Regulation Text"
+rule = { id = "reg-text", kind = "phrase" }
+
+[row.authority_tier]
+value = "A"
+by = "rules@1"
+because = "Synthetic Regulation Text"
+rule = { id = "reg-tier", kind = "phrase" }
+
+[row.licence]
+value = "Synthetic CC0-1.0"
+by = "rules@1"
+because = "CC0-1.0"
+rule = { id = "fixture-licence", kind = "phrase" }
+
+[row.volatility]
+value = "V2"
+by = "rules@1"
+because = "Synthetic Regulation Text"
+rule = { id = "reg-vol", kind = "phrase" }
+
+[links]
+related = [{ target = "S-0001-v1", score = 85 }]
+
+[[hints]]
+label = "np-0007"
+by = "rules@1"
+because = "synthetic hint for fixture tests"
