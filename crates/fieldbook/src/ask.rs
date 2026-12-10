@@ -1095,12 +1095,20 @@ fn handle_answer(
             call_seq: answer.call_seq(),
             report: &report,
         };
-        match write_note(world, &note_input) {
+        match write_note(world, effective, &note_input) {
             Ok(NoteOutcome::Written { path, .. }) => {
                 let _ = writeln!(stdout, "note written: {}", path.display());
             }
             Ok(NoteOutcome::Refused(msg)) => {
                 let _ = writeln!(stdout, "{msg}");
+                return Outcome {
+                    stdout,
+                    stderr,
+                    code: EXIT_FINDINGS,
+                };
+            }
+            Ok(NoteOutcome::GitRefused(msg)) => {
+                let _ = writeln!(stderr, "{msg}");
                 return Outcome {
                     stdout,
                     stderr,

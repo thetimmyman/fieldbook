@@ -42,7 +42,7 @@ use fieldbook::io::call_store::DiskCallStore;
 use fieldbook::io::journal::{Journal, cleanup_fixture_locks, read_valid_events_prefix};
 use fieldbook::io::keys::ScriptedKeys;
 use fieldbook::io::net::Avail;
-use fieldbook::io::reply::AskSidecar;
+use fieldbook::io::reply::{AskSidecar, MAX_REPLY_READ_BYTES, ReplyError, read_reply};
 use fieldbook::policy::PolicyCtx;
 use fieldbook::settings::Settings;
 use fieldbook::{Audited, StoreLease, World, WorldError};
@@ -53,9 +53,9 @@ use fieldbook_core::assist::{
 };
 use fieldbook_core::audit::{DestKind, EventPayload, Now, Principal, RecordRef, Sha256, Via};
 use fieldbook_core::authz::ReadableStores;
-use fieldbook_core::check::{Host, Options, Tree, load};
+use fieldbook_core::check::{Code, Host, Options, Tree, load};
 use fieldbook_core::egress::{self, Allowed, Decision, Dest, LabelledView, Shipped};
-use fieldbook_core::labels::{LabelId, LabelSet, PlaceFacts, StoreId};
+use fieldbook_core::labels::{LabelId, LabelSet, MARKED, OWNER_SUPPLIED, PlaceFacts, StoreId};
 use fieldbook_core::pipeline::proposal::{Proposal, ProposalBody, ProposalKind, ProposalState};
 use fieldbook_core::policy::{ClosedWhy, EffectivePolicy, Policy, Source};
 use fieldbook_core::ports::{
@@ -2702,4 +2702,475 @@ allow = ["public", "owner-supplied"]
 
     // Silence unused imports when MemCalls/MemJournal aren't directly referenced above.
     let _ = (MemCalls::new(), MemJournal::new(), test_policy);
+}
+
+// -------------------------------------------------------------------------------------------------
+// Security regressions: note marking tightening, Git boundary (FB0415), and >1 MiB UTF-8 (FB0919)
+// -------------------------------------------------------------------------------------------------
+
+#[test]
+fn note_tightens_proposal_and_journal_labels_from_reply_markings() {
+    // 1. Pasted Handoff reply carrying a built-in CUI marking banner tightens top-level
+    //    `proposal.labels` and `queue.propose` labels to include `marked` while keeping
+    //    `[note].request_labels` and `[ai].request_labels` exact (`owner-supplied`).
+    let tmp_h = temp_copy(&corpus_mini());
+    let state_h = tmp_h.path().join("state");
+    let world_h = AskTestWorld::new(tmp_h.path(), &state_h);
+    let ctx_h = floor_ctx();
+
+    let mut q_h = default_ask_args("synthetic");
+    q_h.scope = Some("area:cmp".to_owned());
+    assert_eq!(run_ask(&q_h, &ctx_h, &world_h).code, 0);
+
+    let reply_cui = tmp_h.path().join("reply-cui.txt");
+    std::fs::write(
+        &reply_cui,
+        "CUI// CONTROLLED UNCLASSIFIED INFORMATION: Synthetic compliance reviews happen on schedule [@S-0001-v1, sec. 1]. Secondary review controls apply [@S-0001-v1, sec. 2].\n",
+    )
+    .expect("write CUI reply");
+
+    let mut r_h = resume_ask_args("H-0001", &reply_cui.to_string_lossy());
+    r_h.note = true;
+    let out_h = run_ask(&r_h, &ctx_h, &world_h);
+    assert_eq!(
+        out_h.code, 0,
+        "stdout:\n{}\nstderr:\n{}",
+        out_h.stdout, out_h.stderr
+    );
+
+    let prop_h = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state_h.join("queue/P-0001.toml")).expect("read P-0001"),
+    )
+    .expect("parse P-0001");
+    let expected_marked = LabelSet::from_ids([MARKED, OWNER_SUPPLIED]);
+    assert_eq!(
+        prop_h.labels, expected_marked,
+        "top-level proposal.labels must include `marked`"
+    );
+    let ai_h = prop_h.ai.as_ref().expect("ai record");
+    assert_eq!(
+        ai_h.request_labels,
+        LabelSet::owner_supplied(),
+        "[ai].request_labels must stay exact saved request_labels"
+    );
+    let ProposalBody::Opaque(tbl_h) = &prop_h.body else {
+        panic!("expected opaque note table");
+    };
+    let req_labels_h: Vec<&str> = tbl_h
+        .get("request_labels")
+        .and_then(toml::Value::as_array)
+        .expect("request_labels array")
+        .iter()
+        .filter_map(toml::Value::as_str)
+        .collect();
+    assert_eq!(
+        req_labels_h,
+        vec!["owner-supplied"],
+        "[note].request_labels must remain intact"
+    );
+
+    let events_h = read_valid_events_prefix(&state_h);
+    let propose_ev_h = events_h
+        .iter()
+        .find_map(|e| match &e.payload {
+            EventPayload::QueuePropose { queue } if queue.proposal.as_str() == "P-0001" => {
+                Some(queue)
+            }
+            _ => None,
+        })
+        .expect("queue.propose event for P-0001");
+    assert_eq!(
+        propose_ev_h.labels, expected_marked,
+        "queue.propose labels must carry tightened effective labels"
+    );
+
+    // 2. Endpoint reply carrying a policy `[[marking]]` banner (`synthetic np banner` -> `np-0007`)
+    //    tightens top-level `proposal.labels` and `queue.propose` labels to include `np-0007`
+    //    while keeping `[note].request_labels` and `[ai].request_labels` intact.
+    let tmp_e = temp_copy(&corpus_mini());
+    let state_e = tmp_e.path().join("state");
+    std::fs::create_dir_all(&state_e).expect("state_e");
+    let settings = Settings::parse(
+        r#"
+[model]
+order = ["work", "handoff"]
+
+[model.endpoint.work]
+adapter = "scripted@1"
+base_url = "https://work.example/v1"
+model = "synthetic-model"
+allow = ["public", "owner-supplied"]
+"#,
+        &rows_with_scripted(),
+    )
+    .expect("settings");
+    let ctx_e = PolicyCtx::loaded(loaded_ask_policy());
+    let marked_body = "Synthetic compliance reviews apply (synthetic np banner) [@S-0001-v1, sec. 1]. Secondary review controls apply [@S-0001-v1, sec. 2].\n";
+    let model = Arc::new(ScriptedModel::new(marked_body));
+    let router = router_with_scripted(
+        tmp_e.path(),
+        &state_e,
+        &settings,
+        &ctx_e,
+        Shipped::Hours(1),
+        model,
+    );
+    let world_e = AskTestWorld::new(tmp_e.path(), &state_e);
+
+    let mut q_e = default_ask_args("synthetic");
+    q_e.scope = Some("area:cmp".to_owned());
+    q_e.via = Some("work".to_owned());
+    q_e.note = true;
+    let out_e = run_ask_with_port(&q_e, &ctx_e, &settings, &world_e, &router);
+    assert_eq!(
+        out_e.code, 0,
+        "stdout:\n{}\nstderr:\n{}",
+        out_e.stdout, out_e.stderr
+    );
+
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    let expected_np = LabelSet::from_ids([np_id, OWNER_SUPPLIED]);
+    let prop_e = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state_e.join("queue/P-0001.toml")).expect("read endpoint P-0001"),
+    )
+    .expect("parse endpoint P-0001");
+    assert_eq!(
+        prop_e.labels, expected_np,
+        "endpoint proposal.labels must include policy marking label np-0007"
+    );
+    let ai_e = prop_e.ai.as_ref().expect("ai record");
+    assert_eq!(
+        ai_e.request_labels,
+        LabelSet::owner_supplied(),
+        "[ai].request_labels must stay exact saved request_labels"
+    );
+    let ProposalBody::Opaque(tbl_e) = &prop_e.body else {
+        panic!("expected opaque note table");
+    };
+    let req_labels_e: Vec<&str> = tbl_e
+        .get("request_labels")
+        .and_then(toml::Value::as_array)
+        .expect("request_labels array")
+        .iter()
+        .filter_map(toml::Value::as_str)
+        .collect();
+    assert_eq!(
+        req_labels_e,
+        vec!["owner-supplied"],
+        "[note].request_labels must remain intact on endpoint path"
+    );
+
+    let events_e = read_valid_events_prefix(&state_e);
+    let propose_ev_e = events_e
+        .iter()
+        .find_map(|e| match &e.payload {
+            EventPayload::QueuePropose { queue } if queue.proposal.as_str() == "P-0001" => {
+                Some(queue)
+            }
+            _ => None,
+        })
+        .expect("queue.propose event for endpoint P-0001");
+    assert_eq!(
+        propose_ev_e.labels, expected_np,
+        "endpoint queue.propose labels must carry tightened effective labels"
+    );
+}
+
+#[test]
+fn note_refuses_fb0415_under_git_boundary_without_writing_queue() {
+    let tmp = temp_copy(&corpus_mini());
+    std::fs::create_dir_all(tmp.path().join(".git")).expect("create .git dir");
+    let state = tmp.path().join(".fieldbook");
+    let world = AskTestWorld::new(tmp.path(), &state);
+    let ctx_floor = floor_ctx();
+
+    // 1. Under a Git work tree where `.fieldbook/` is NOT ignored, even `owner-supplied`
+    //    `ask --note` must refuse with FB0415 and write no `queue/P-nnnn.toml` or `queue.propose`.
+    let mut q1 = default_ask_args("synthetic");
+    q1.scope = Some("area:cmp".to_owned());
+    assert_eq!(run_ask(&q1, &ctx_floor, &world).code, 0);
+
+    let good = state_ask_dir().join("reply-good.txt");
+    let mut r1 = resume_ask_args("H-0001", &good.to_string_lossy());
+    r1.note = true;
+    let out1 = run_ask(&r1, &ctx_floor, &world);
+    assert_eq!(
+        out1.code, 1,
+        "unignored .fieldbook under .git must refuse ask --note with exit 1\nstderr: {}",
+        out1.stderr
+    );
+    assert!(
+        out1.stderr.contains("FB0415"),
+        "expected FB0415 on stderr, got: {}",
+        out1.stderr
+    );
+    assert!(
+        !state.join("queue").exists(),
+        "queue/ must not be created on FB0415 refusal"
+    );
+    let events1 = read_valid_events_prefix(&state);
+    assert!(
+        !events1
+            .iter()
+            .any(|e| matches!(e.payload, EventPayload::QueuePropose { .. })),
+        "no queue.propose event may be appended on FB0415 refusal"
+    );
+    assert!(
+        events1.iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0415,
+                reason,
+                verb: Some(v),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "git" && v.as_str() == "ask" && lbls.contains(&OWNER_SUPPLIED)
+        )),
+        "expected FB0415 git refuse event in journal"
+    );
+
+    // 2. Paired control: once `.fieldbook/` is ignored in `.gitignore`, clean `owner-supplied`
+    //    `ask --note` succeeds inside ignored Home `.fieldbook/`.
+    std::fs::write(tmp.path().join(".gitignore"), "/.fieldbook/\n").expect("write .gitignore");
+    assert_eq!(run_ask(&q1, &ctx_floor, &world).code, 0);
+    let mut r2 = resume_ask_args("H-0002", &good.to_string_lossy());
+    r2.note = true;
+    let out2 = run_ask(&r2, &ctx_floor, &world);
+    assert_eq!(
+        out2.code, 0,
+        "owner-supplied note inside ignored Home .fieldbook must pass\nstderr: {}",
+        out2.stderr
+    );
+    assert!(state.join("queue/P-0001.toml").is_file());
+
+    // 3. Even inside ignored Home `.fieldbook/`, a reply carrying a marking banner (`np-0007`)
+    //    is refused with FB0415 and writes no `queue/P-0002.toml` or `queue.propose`.
+    let ctx_policy = PolicyCtx::loaded(loaded_ask_policy());
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    assert_eq!(run_ask(&q1, &ctx_policy, &world).code, 0);
+
+    let reply_np = tmp.path().join("reply-np.txt");
+    std::fs::write(
+        &reply_np,
+        "Synthetic compliance reviews apply (synthetic np banner) [@S-0001-v1, sec. 1]. Secondary review controls apply [@S-0001-v1, sec. 2].\n",
+    )
+    .expect("write np reply");
+    let mut r3 = resume_ask_args("H-0003", &reply_np.to_string_lossy());
+    r3.note = true;
+    let out3 = run_ask(&r3, &ctx_policy, &world);
+    assert_eq!(
+        out3.code, 1,
+        "company marking inside ignored Home .fieldbook under .git must refuse with exit 1\nstderr: {}",
+        out3.stderr
+    );
+    assert!(
+        out3.stderr.contains("FB0415"),
+        "expected FB0415 for company marking under git, got: {}",
+        out3.stderr
+    );
+    assert!(
+        !state.join("queue/P-0002.toml").exists(),
+        "no P-0002.toml may be written on FB0415 refusal"
+    );
+    let events3 = read_valid_events_prefix(&state);
+    assert!(
+        !events3.iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::QueuePropose { queue } if queue.proposal.as_str() == "P-0002"
+        )),
+        "no queue.propose event for P-0002 on FB0415 refusal"
+    );
+    assert!(
+        events3.iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0415,
+                reason,
+                verb: Some(v),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "git" && v.as_str() == "ask" && lbls.contains(&np_id)
+        )),
+        "expected FB0415 git refuse event carrying np-0007"
+    );
+
+    // 4. Company-labelled request (`np-0007` page in pack) with an unmarked reply inside ignored
+    //    Home `.fieldbook/` is also refused with FB0415 even when the policy's `state` store holds
+    //    `np-0007`, and writes no `queue/P-0002.toml`.
+    let policy_np_state = Policy::parse(
+        &ASK_POLICY_TOML.replace(
+            "holds = [\"public\", \"unlabelled\", \"owner-supplied\"]",
+            "holds = [\"public\", \"unlabelled\", \"owner-supplied\", \"np-0007\"]",
+        ),
+        None,
+    )
+    .expect("policy with np-0007 in state holds");
+    let ctx_np_state = PolicyCtx::loaded(policy_np_state);
+    let world_np = AskTestWorld::new(tmp.path(), &state).with_in_memory_file(
+        "corpus/pages/compliance/business-systems/cmp-np-git.md",
+        np_page_markdown("cmp-np-git", "SYNTHETIC_NP_GIT_BOUNDARY_404"),
+    );
+    let mut q4 = default_ask_args("synthetic");
+    q4.scope = Some("area:cmp".to_owned());
+    let q4_out = run_ask(&q4, &ctx_np_state, &world_np);
+    assert_eq!(q4_out.code, 0, "stderr: {}", q4_out.stderr);
+    let pack4 = std::fs::read_to_string(state.join("handoff/H-0004.txt")).expect("read H-0004");
+    assert!(
+        pack4.starts_with("Labels: np-0007, owner-supplied\n"),
+        "expected np-0007 on H-0004 pack:\n{}",
+        pack4.lines().next().unwrap_or("")
+    );
+
+    let reply_unmarked = tmp.path().join("reply-unmarked.txt");
+    std::fs::write(
+        &reply_unmarked,
+        format!("{}\n", fieldbook_core::strings::abstention()),
+    )
+    .expect("write unmarked reply");
+    let mut r4 = resume_ask_args("H-0004", &reply_unmarked.to_string_lossy());
+    r4.note = true;
+    let out4 = run_ask(&r4, &ctx_np_state, &world_np);
+    assert_eq!(
+        out4.code, 1,
+        "company request_labels inside ignored Home .fieldbook under .git must refuse with exit 1\nstderr: {}",
+        out4.stderr
+    );
+    assert!(
+        out4.stderr.contains("FB0415"),
+        "expected FB0415 for company request_labels under git, got stderr:\n{}\nstdout:\n{}",
+        out4.stderr,
+        out4.stdout
+    );
+    assert!(
+        !state.join("queue/P-0002.toml").exists(),
+        "no P-0002.toml may be written for company request under git"
+    );
+}
+
+#[test]
+fn oversized_multibyte_utf8_reply_reports_fb0919_while_invalid_utf8_exits_2() {
+    let tmp = temp_copy(&corpus_mini());
+    let state = tmp.path().join("state");
+    let ctx = floor_ctx();
+
+    // Em-dash `—` is 3 UTF-8 bytes: [0xE2, 0x80, 0x94].
+    // Place `—` starting at `MAX_REPLY_READ_BYTES - 1` so reading `MAX_REPLY_READ_BYTES + 1` bytes
+    // splits it across the truncation boundary (keeping [0xE2, 0x80] and dropping 0x94).
+    let mut split_2_of_3 = vec![b'a'; MAX_REPLY_READ_BYTES - 1];
+    split_2_of_3.extend_from_slice("— synthetic tail\n".as_bytes());
+    assert!(
+        std::str::from_utf8(&split_2_of_3).is_ok(),
+        "fixture must be valid UTF-8"
+    );
+    let split_2_path = tmp.path().join("oversized-emdash-2of3.txt");
+    std::fs::write(&split_2_path, &split_2_of_3).expect("write oversized 2-of-3 reply");
+
+    // Also test the 1-of-3 straddle alignment (`—` starting at byte `MAX_REPLY_READ_BYTES`).
+    let mut split_1_of_3 = vec![b'a'; MAX_REPLY_READ_BYTES];
+    split_1_of_3.extend_from_slice("— synthetic tail\n".as_bytes());
+    assert!(
+        std::str::from_utf8(&split_1_of_3).is_ok(),
+        "fixture must be valid UTF-8"
+    );
+    let split_1_path = tmp.path().join("oversized-emdash-1of3.txt");
+    std::fs::write(&split_1_path, &split_1_of_3).expect("write oversized 1-of-3 reply");
+
+    let decoded_2 =
+        read_reply(&split_2_path.to_string_lossy()).expect("valid oversized UTF-8 must decode");
+    assert_eq!(decoded_2.len(), MAX_REPLY_READ_BYTES - 1);
+    assert!(decoded_2.len() > 65_536);
+
+    let decoded_1 =
+        read_reply(&split_1_path.to_string_lossy()).expect("valid oversized UTF-8 must decode");
+    assert_eq!(decoded_1.len(), MAX_REPLY_READ_BYTES);
+    assert!(decoded_1.len() > 65_536);
+
+    // End-to-end `ask --resume` via file reports FB0919 (exit 3), never NotUtf8 (exit 2).
+    let world = AskTestWorld::new(tmp.path(), &state);
+    assert_eq!(
+        run_ask(&default_ask_args("synthetic"), &ctx, &world).code,
+        0
+    );
+    let out_file = run_ask(
+        &resume_ask_args("H-0001", &split_2_path.to_string_lossy()),
+        &ctx,
+        &world,
+    );
+    assert_eq!(
+        out_file.code, 3,
+        "valid >1 MiB multi-byte UTF-8 reply must exit 3 (FB0919)\nstderr: {}",
+        out_file.stderr
+    );
+    assert!(
+        out_file.stderr.contains("FB0919"),
+        "expected FB0919, got: {}",
+        out_file.stderr
+    );
+    assert!(
+        !out_file.stderr.contains("not valid UTF-8"),
+        "must not report NotUtf8: {}",
+        out_file.stderr
+    );
+
+    // Same valid >1 MiB multi-byte UTF-8 reply via stdin (`-`) also reports FB0919 (exit 3).
+    let world_stdin = AskTestWorld::new(tmp.path(), &state).with_stdin(split_2_of_3);
+    let out_stdin = run_ask(&resume_ask_args("H-0001", "-"), &ctx, &world_stdin);
+    assert_eq!(
+        out_stdin.code, 3,
+        "valid >1 MiB multi-byte UTF-8 stdin must exit 3 (FB0919)\nstderr: {}",
+        out_stdin.stderr
+    );
+    assert!(
+        out_stdin.stderr.contains("FB0919"),
+        "expected FB0919 on stdin, got: {}",
+        out_stdin.stderr
+    );
+
+    // Negative control 1: genuinely invalid UTF-8 inside an oversized >1 MiB file -> NotUtf8 (exit 2).
+    let mut invalid_big = vec![b'a'; MAX_REPLY_READ_BYTES + 16];
+    invalid_big[100] = 0xFF;
+    let invalid_big_path = tmp.path().join("invalid-big.txt");
+    std::fs::write(&invalid_big_path, &invalid_big).expect("write invalid big file");
+    assert!(matches!(
+        read_reply(&invalid_big_path.to_string_lossy()),
+        Err(ReplyError::NotUtf8(_))
+    ));
+    let out_inv_big = run_ask(
+        &resume_ask_args("H-0001", &invalid_big_path.to_string_lossy()),
+        &ctx,
+        &world,
+    );
+    assert_eq!(
+        out_inv_big.code, 2,
+        "invalid UTF-8 in >1 MiB file must still exit 2\nstderr: {}",
+        out_inv_big.stderr
+    );
+    assert!(out_inv_big.stderr.contains("not valid UTF-8"));
+    assert!(!out_inv_big.stderr.contains("FB0919"));
+
+    // Negative control 2: incomplete trailing multi-byte sequence in a file `<= MAX_REPLY_READ_BYTES`
+    // (not truncated by our read cap) -> NotUtf8 (exit 2).
+    let mut truncated_small = vec![b'a'; MAX_REPLY_READ_BYTES - 2];
+    truncated_small.extend_from_slice(&[0xE2, 0x80]); // exact MAX_REPLY_READ_BYTES, incomplete `—`
+    assert_eq!(truncated_small.len(), MAX_REPLY_READ_BYTES);
+    let truncated_small_path = tmp.path().join("truncated-exact-cap.txt");
+    std::fs::write(&truncated_small_path, &truncated_small).expect("write exact-cap invalid file");
+    assert!(matches!(
+        read_reply(&truncated_small_path.to_string_lossy()),
+        Err(ReplyError::NotUtf8(_))
+    ));
+    let out_trunc_small = run_ask(
+        &resume_ask_args("H-0001", &truncated_small_path.to_string_lossy()),
+        &ctx,
+        &world,
+    );
+    assert_eq!(
+        out_trunc_small.code, 2,
+        "incomplete UTF-8 at <= MAX_REPLY_READ_BYTES must still exit 2\nstderr: {}",
+        out_trunc_small.stderr
+    );
+    assert!(out_trunc_small.stderr.contains("not valid UTF-8"));
+    assert!(!out_trunc_small.stderr.contains("FB0919"));
 }

@@ -140,7 +140,21 @@ fn read_reply_file(path: &Path, label: &str) -> Result<String, ReplyError> {
 }
 
 fn decode_utf8(buf: Vec<u8>, source: &str) -> Result<String, ReplyError> {
-    String::from_utf8(buf).map_err(|_| ReplyError::NotUtf8(source.to_owned()))
+    let truncated = buf.len() > MAX_REPLY_READ_BYTES;
+    match String::from_utf8(buf) {
+        Ok(text) => Ok(text),
+        Err(err) => {
+            let utf8_err = err.utf8_error();
+            if truncated && utf8_err.error_len().is_none() {
+                let valid = utf8_err.valid_up_to();
+                let mut bytes = err.into_bytes();
+                bytes.truncate(valid);
+                String::from_utf8(bytes).map_err(|_| ReplyError::NotUtf8(source.to_owned()))
+            } else {
+                Err(ReplyError::NotUtf8(source.to_owned()))
+            }
+        }
+    }
 }
 
 // --- Ask sidecar (`handoff/H-nnnn.ask.toml`) -----------------------------------------------------

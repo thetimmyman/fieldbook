@@ -7,9 +7,13 @@
 //! appends `queue.propose` before writing `queue/P-nnnn.toml`, and refuses to write when any
 //! citation fails or nothing verifies.
 //!
-//! **Rules.** Never infers labels or provenance from the reply text; always carries the saved
-//! request labels and input `ItemRef`s so company-derived notes wait until an authorized target
-//! accepts them. Never writes under `corpus/`.
+//! **Rules.** Never loosens `request_labels` or infers provenance from the reply text; always
+//! preserves the saved request labels and input `ItemRef`s in `[note]` and `[ai]` so
+//! company-derived notes wait until an authorized target accepts them, while scanning the reply
+//! body and question with `labels::markings_in` under the active policy to tighten top-level
+//! `proposal.labels`, the `queue.propose` journal payload, and the `labels::git_guard` (`FB0415`)
+//! check before appending `queue.propose` or writing `queue/P-nnnn.toml`. Never writes under
+//! `corpus/`.
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -17,12 +21,13 @@ use std::path::PathBuf;
 use fieldbook_core::assist::CiteReport;
 use fieldbook_core::audit::kind::{ProposalId, QueueAdapters, QueuePayload};
 use fieldbook_core::audit::vocab::PROPOSAL_KIND_WORDS;
-use fieldbook_core::audit::{EventPayload, Sha256, Via, Word};
-use fieldbook_core::labels::{ItemRef, LabelId, LabelSet};
+use fieldbook_core::audit::{EventPayload, RefuseAbout, Sha256, Via, Word};
+use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet};
 use fieldbook_core::pipeline::proposal::{
     AiCall, AiRecord, Links, Proposal, ProposalBody, ProposalKind, ProposalState,
 };
 use fieldbook_core::pipeline::queue::next_id;
+use fieldbook_core::policy::EffectivePolicy;
 
 use crate::World;
 
@@ -66,17 +71,23 @@ pub enum NoteOutcome {
     },
     /// Answer did not pass citation verification; nothing was written.
     Refused(String),
+    /// Proposal was refused at the Git boundary (`FB0415`); nothing was written to `queue/`.
+    GitRefused(String),
 }
 
 /// Files `input` as a waiting `note` proposal in `queue/P-nnnn.toml` when its citation report has
-/// zero unresolved citations and at least one verified citation (or abstention where
-/// `!report.nothing_verifies()`).
+/// zero unresolved citations, at least one verified citation (or abstention where
+/// `!report.nothing_verifies()`), and the proposal's effective labels pass `labels::git_guard`.
 ///
 /// # Errors
 ///
-/// Returns an I/O or journal error string when queue allocation, `queue.propose` append, or
-/// atomic proposal writing fails.
-pub fn write_note(world: &dyn World, input: &NoteInput<'_>) -> Result<NoteOutcome, String> {
+/// Returns an I/O or journal error string when queue allocation, Git-context resolution,
+/// refusal/propose journaling, or atomic proposal writing fails.
+pub fn write_note(
+    world: &dyn World,
+    effective: &EffectivePolicy,
+    input: &NoteInput<'_>,
+) -> Result<NoteOutcome, String> {
     if input.report.unresolved > 0 {
         return Ok(NoteOutcome::Refused(format!(
             "note not written: {} of {} citations do not resolve",
@@ -90,6 +101,17 @@ pub fn write_note(world: &dyn World, input: &NoteInput<'_>) -> Result<NoteOutcom
         )));
     }
 
+    // Never loosen saved `request_labels`; tighten effective labels with any markings found in the
+    // reply body (or question) under the active policy.
+    let marking_rules = effective.marking_rules();
+    let mut effective_labels = input.request_labels.clone();
+    if let Some(found) = labels::markings_in(input.body, &marking_rules) {
+        effective_labels = effective_labels.union(&found);
+    }
+    if let Some(found) = labels::markings_in(input.question, &marking_rules) {
+        effective_labels = effective_labels.union(&found);
+    }
+
     let lease = world.write_lease().map_err(|err| err.to_string())?;
     let journal = crate::io::state::open(world, world.state_dir(), Via::Cli)
         .map_err(|err| err.to_string())?;
@@ -97,6 +119,24 @@ pub fn write_note(world: &dyn World, input: &NoteInput<'_>) -> Result<NoteOutcom
     let used_ids =
         crate::io::queue::all_proposal_ids(world.state_dir()).map_err(|err| err.to_string())?;
     let new_id = next_id(&used_ids).map_err(|err| err.to_string())?;
+    let path = crate::io::queue::waiting_path(world.state_dir(), &new_id);
+
+    let output_sha = Sha256::digest(input.body.as_bytes());
+    let git_ctx = crate::io::root::git_context(world, &path).map_err(|err| err.to_string())?;
+    if let Err(refusal) = labels::git_guard(&effective_labels, git_ctx) {
+        let about = RefuseAbout {
+            sha256: Some(output_sha),
+            labels: Some(refusal.labels.clone()),
+            ..RefuseAbout::default()
+        };
+        journal
+            .refuse(Some("ask"), refusal.code, Word::new_static("git"), &about)
+            .map_err(|err| err.to_string())?;
+        return Ok(NoteOutcome::GitRefused(format!(
+            "error[{}]: note proposal refused by Git boundary",
+            refusal.code.id()
+        )));
+    }
 
     let sorted_provenance: Vec<ItemRef> = input
         .provenance
@@ -173,7 +213,7 @@ pub fn write_note(world: &dyn World, input: &NoteInput<'_>) -> Result<NoteOutcom
         toml::Value::Array(provenance_values),
     );
 
-    let output_sha256 = Sha256::digest(input.body.as_bytes()).as_str().to_owned();
+    let output_sha256 = output_sha.as_str().to_owned();
     let ai = AiRecord {
         request_labels: input.request_labels.clone(),
         inputs: sorted_provenance,
@@ -190,7 +230,7 @@ pub fn write_note(world: &dyn World, input: &NoteInput<'_>) -> Result<NoteOutcom
         id: new_id.clone(),
         state: ProposalState::Proposed,
         kind: ProposalKind::Note,
-        labels: input.request_labels.clone(),
+        labels: effective_labels,
         writer: journal.writer(),
         origin: None,
         candidate: None,
@@ -224,6 +264,5 @@ pub fn write_note(world: &dyn World, input: &NoteInput<'_>) -> Result<NoteOutcom
     crate::io::queue::write_proposal(world, &state_audited, &proposal)
         .map_err(|err| err.to_string())?;
 
-    let path = world.state_dir().join(format!("queue/{new_id}.toml"));
     Ok(NoteOutcome::Written { id: new_id, path })
 }
