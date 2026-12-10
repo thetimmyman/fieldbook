@@ -1,7 +1,11 @@
 <div class="wk-home">
   <section class="wk-hero">
-    <h1>{{ title }}</h1>
-    <p class="wk-tagline">{{ description }}</p>
+    <div class="wk-hero-top">
+      <div class="wk-hero-copy">
+        <h1>{{ title }}</h1>
+        <p class="wk-tagline">{{ description }}</p>
+      </div>
+    </div>
     <form class="wk-big" role="search" action="search.html" method="get">
       <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
       <input type="search" name="q" placeholder="{{ search_placeholder }}" aria-label="Search the library" autocomplete="off">
@@ -26,12 +30,105 @@
     </form>
   </section>
 
+  {% if !kpis.is_empty() %}
+  <section class="wk-kpis" aria-label="Library overview">
+    {% for k in &kpis %}
+    {% if let Some(href) = &k.href %}<a class="wk-kpi {{ k.tone }}" href="{{ href }}">{% else %}<div class="wk-kpi {{ k.tone }}">{% endif %}
+      <div class="wk-kpi-head">
+        <span class="wk-kpi-ic {{ k.tone }}" aria-hidden="true"><svg class="wk-ic" viewBox="0 0 16 16">{{ k.icon_svg|safe }}</svg></span>
+        <span class="wk-kpi-lbl">{{ k.label }}</span>
+      </div>
+      <strong class="wk-kpi-val">{{ k.value }}</strong>
+      <span class="wk-kpi-sub">{{ k.sub }}</span>
+    {% if k.href.is_some() %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if !area_bars.is_empty() || !donut_legend.is_empty() %}
+  <section class="wk-viz-grid" aria-label="Library charts">
+    {% if !area_bars.is_empty() %}
+    <div class="wk-viz-card">
+      <div class="wk-viz-head">
+        <h2>Largest subject areas</h2>
+        <span class="wk-viz-meta">Pages by domain</span>
+      </div>
+      <ul class="wk-bar-list">
+        {% for b in &area_bars %}
+        <li>
+          <span class="wk-bar-lbl">
+            <svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true">{{ b.icon_svg|safe }}</svg>
+            {% if let Some(href) = &b.href %}<a href="{{ href }}">{{ b.name }}</a>{% else %}{{ b.name }}{% endif %}
+          </span>
+          {{ b.bar_svg|safe }}
+          <span class="wk-bar-val">{{ b.count_text }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if !donut_legend.is_empty() %}
+    <div class="wk-viz-card">
+      <div class="wk-viz-head">
+        <h2>Library composition</h2>
+        <span class="wk-viz-meta">Pages by type</span>
+      </div>
+      <div class="wk-donut-wrap">
+        <div class="wk-donut-box">
+          {{ donut_svg|safe }}
+          <div class="wk-donut-center" aria-hidden="true">
+            <strong>{{ donut_total }}</strong>
+            <span>pages</span>
+          </div>
+        </div>
+        <ul class="wk-donut-legend">
+          {% for item in &donut_legend %}
+          <li>
+            <span class="wk-swatch {{ item.swatch_class }}" aria-hidden="true"></span>
+            <span class="wk-dl-lbl">{{ item.label }}</span>
+            <span class="wk-dl-val">{{ item.count_text }} <em>({{ item.pct_text }})</em></span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% if has_claims %}
+      <div class="wk-viz-foot">
+        <div class="wk-viz-foot-head">
+          <span>Claim verification coverage</span>
+          <span>{{ coverage_summary }}</span>
+        </div>
+        {{ coverage_bar_html|safe }}
+        {{ coverage_legend_html|safe }}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
   {% if !tiles.is_empty() %}
   <section id="areas" aria-labelledby="areas-h">
-    <h2 id="areas-h">Subject areas</h2>
+    <div class="wk-sec-head">
+      <h2 id="areas-h">Subject areas</h2>
+      <span class="wk-viz-meta">Browse by domain</span>
+    </div>
     <ul class="wk-areas">
       {% for t in &tiles %}
-      <li>{% if let Some(href) = &t.href %}<a class="wk-tile" href="{{ href }}">{% else %}<div class="wk-tile">{% endif %}<b>{{ t.name }}</b><span>{{ t.summary }}</span><em>{{ t.pages_text }}</em>{% if t.href.is_some() %}</a>{% else %}</div>{% endif %}</li>
+      <li>
+        {% if let Some(href) = &t.href %}<a class="wk-tile" href="{{ href }}">{% else %}<div class="wk-tile">{% endif %}
+          <div class="wk-tile-head">
+            <span class="wk-tile-ic {{ t.tone }}" aria-hidden="true"><svg class="wk-ic" viewBox="0 0 16 16">{{ t.icon_svg|safe }}</svg></span>
+            <span class="wk-tile-code">{{ t.code }}</span>
+          </div>
+          <b>{{ t.name }}</b>
+          <span>{{ t.summary }}</span>
+          <div class="wk-tile-foot">
+            {{ t.bar_svg|safe }}
+            <em>{{ t.pages_text }}</em>
+          </div>
+        {% if t.href.is_some() %}</a>{% else %}</div>{% endif %}
+      </li>
       {% endfor %}
     </ul>
   </section>
@@ -39,10 +136,20 @@
 
   {% if !briefs.is_empty() %}
   <section id="start-here" aria-labelledby="start-h">
-    <h2 id="start-h">Start here</h2>
-    <ul class="wk-list">
+    <div class="wk-sec-head">
+      <h2 id="start-h">Start here</h2>
+      <span class="wk-viz-meta">Executive briefs</span>
+    </div>
+    <ul class="wk-list wk-briefs">
       {% for b in &briefs %}
-      <li>{{ b.link_html|safe }}<span>{{ b.why }}</span></li>
+      <li class="wk-brief-card">
+        <span class="wk-tile-ic {{ b.tone }}" aria-hidden="true"><svg class="wk-ic" viewBox="0 0 16 16">{{ b.icon_svg|safe }}</svg></span>
+        <div class="wk-brief-body">
+          <div class="wk-brief-eyebrow">{{ b.area_code }} · BRIEF</div>
+          {{ b.link_html|safe }}
+          <span>{{ b.why }}</span>
+        </div>
+      </li>
       {% endfor %}
     </ul>
   </section>

@@ -223,6 +223,7 @@ mod build {
             out: PathBuf::from("out"),
             watch: false,
             since: None,
+            brand: None,
         };
         let outcome = run_with_info(&args, &world, &BuildInfo::default());
         set_write_pause_hook(None);
@@ -706,6 +707,7 @@ mod build {
                 out: ok_out.clone(),
                 watch: false,
                 since: None,
+                brand: None,
             },
             &world,
             &BuildInfo::default(),
@@ -759,6 +761,7 @@ mod build {
                 out: out_dir.clone(),
                 watch: false,
                 since: None,
+                brand: None,
             },
             &world,
             &incomplete_info,
@@ -793,6 +796,7 @@ mod build {
                 out: out_dir.clone(),
                 watch: false,
                 since: None,
+                brand: None,
             },
             &world,
             &released_info,
@@ -1263,6 +1267,7 @@ mod build {
                 out: handler_out.clone(),
                 watch: false,
                 since: None,
+                brand: None,
             },
             &world,
             &BuildInfo::default(),
@@ -2000,6 +2005,7 @@ mod build {
                 out: out_dir.clone(),
                 watch: false,
                 since: None,
+                brand: None,
             },
             &world,
             &BuildInfo::default(),
@@ -2442,6 +2448,7 @@ mod build {
                 out: out_dir.to_path_buf(),
                 watch: false,
                 since: None,
+                brand: None,
             },
             world,
             &BuildInfo::default(),
@@ -3011,6 +3018,7 @@ fn rendered_profile_matches_build_features() {
             out: out_dir.clone(),
             watch: false,
             since: None,
+            brand: None,
         },
         &world,
     );

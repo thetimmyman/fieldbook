@@ -16,6 +16,7 @@ use fieldbook_core::egress::{
 };
 use fieldbook_core::labels::{self, ItemRef, MarkingRules};
 use fieldbook_core::policy::EffectivePolicy;
+use fieldbook_render::brand::BrandConfig;
 use fieldbook_render::lint::{self, OriginalNames};
 use fieldbook_render::meta::{BuildInfo, MetadataError, RenderContext};
 use fieldbook_render::site::{self, Site};
@@ -341,8 +342,29 @@ pub fn plan_edition_with_previous(
     originals: BTreeMap<String, Vec<u8>>,
     previous: Option<&EditionInfo>,
 ) -> Result<Result<BuildPlan, Denial>, BuildPlanError> {
+    plan_edition_with_brand(
+        view, info, out_dir, eff, labels, now, shipped, originals, previous, None,
+    )
+}
+
+#[expect(
+    clippy::too_many_arguments,
+    reason = "shares the plan_edition_with_previous arguments plus an optional brand overlay"
+)]
+pub fn plan_edition_with_brand(
+    view: &LabelledView,
+    info: &BuildInfo,
+    out_dir: &Path,
+    eff: &EffectivePolicy,
+    labels: &LabelSet,
+    now: Now,
+    shipped: Shipped,
+    originals: BTreeMap<String, Vec<u8>>,
+    previous: Option<&EditionInfo>,
+    brand_cfg: Option<&BrandConfig>,
+) -> Result<Result<BuildPlan, Denial>, BuildPlanError> {
     let context = site::render_context(view, info).map_err(BuildPlanError::Metadata)?;
-    let site = site::render_with_previous(view, &context, info, previous).map_err(|e| {
+    let site = site::render_with_brand(view, &context, info, previous, brand_cfg).map_err(|e| {
         BuildPlanError::Lint(vec![Diagnostic::new(
             Code::Fb0605,
             false,
@@ -508,6 +530,20 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
     let out_dir = resolve_out_dir(world, &args.out);
     let today = world.today();
 
+    let brand_dir = args.brand.clone().or_else(|| {
+        std::env::var_os("FIELDBOOK_BRAND_DIR")
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+    });
+    let brand_cfg = match brand_dir
+        .as_deref()
+        .map(crate::io::brand::load_brand_dir)
+        .transpose()
+    {
+        Ok(b) => b,
+        Err(outcome) => return outcome,
+    };
+
     // 0. Read `--since` before any write: a refused value must leave the tree and the journal
     //    untouched, so it is read and checked here, before the journal opens.
     let previous = match args.since.as_deref().map(since::read_since).transpose() {
@@ -641,7 +677,7 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
         Ok(o) => o,
         Err(outcome) => return outcome,
     };
-    let plan = match plan_edition_with_previous(
+    let plan = match plan_edition_with_brand(
         &view,
         info,
         &out_dir,
@@ -651,6 +687,7 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
         shipped,
         originals,
         previous.as_ref(),
+        brand_cfg.as_ref(),
     ) {
         Ok(Ok(plan)) => plan,
         Ok(Err(denial)) => {

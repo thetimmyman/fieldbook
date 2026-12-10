@@ -281,7 +281,14 @@ mod charts {
         for (path, bytes) in site.files() {
             if path.starts_with("a/") && path.ends_with(".html") {
                 let html = std::str::from_utf8(bytes).unwrap();
-                assert!(!html.contains("chart-row"), "{path} is a category page");
+                if path == "a/rte.html" {
+                    assert!(
+                        html.contains("chart-row"),
+                        "{path} renders CALC-02 waterfall"
+                    );
+                } else {
+                    assert!(!html.contains("chart-row"), "{path} has no calc waterfall");
+                }
                 for bad in ["<text", "<script>", " style=\""] {
                     assert!(!html.contains(bad), "{path} has {bad}");
                 }

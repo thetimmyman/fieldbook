@@ -16,6 +16,7 @@ pub mod atomic;
 pub mod audit_export;
 pub mod backup_classify;
 pub mod backup_folder;
+pub mod brand;
 pub mod call_store;
 pub mod dirs;
 pub mod journal;

@@ -241,9 +241,143 @@ pub fn line_plot(points: &[(String, i64)], lo: i64, hi: i64, label: &str) -> Str
     out
 }
 
+/// Crisp 16×16 stroke SVG path elements for each subject area and view code.
+#[must_use]
+pub fn area_icon_paths(code: &str) -> &'static str {
+    match code.to_ascii_lowercase().as_str() {
+        // Foundation: compass / book
+        "fnd" => "<circle cx=\"8\" cy=\"8\" r=\"5.5\"/><path d=\"M6.5 6.5l4-1.5-1.5 4-4 1.5z\"/>",
+        // Markets: globe / radar
+        "mkt" | "cpy" | "cpt" | "pgm" => {
+            "<circle cx=\"8\" cy=\"8\" r=\"5.5\"/><path d=\"M2.5 8h11M8 2.5c1.8 1.6 1.8 9.4 0 11M8 2.5c-1.8 1.6-1.8 9.4 0 11\"/>"
+        }
+        // Estimating: calculator
+        "est" => {
+            "<rect x=\"3.5\" y=\"2.5\" width=\"9\" height=\"11\" rx=\"1.5\"/><path d=\"M5.5 5.5h5M5.5 8.5h1M8 8.5h1M10.5 8.5h0M5.5 11h1M8 11h2.5\"/>"
+        }
+        // Supply chain: nodes / flow
+        "sup" => {
+            "<rect x=\"2\" y=\"5\" width=\"4\" height=\"4\" rx=\"1\"/><rect x=\"10\" y=\"2.5\" width=\"4\" height=\"4\" rx=\"1\"/><rect x=\"10\" y=\"9.5\" width=\"4\" height=\"4\" rx=\"1\"/><path d=\"M6 7h2l2-2.5M8 7l2 4.5\"/>"
+        }
+        // Indirect rates: layered sliders / pools
+        "rte" => {
+            "<path d=\"M2.5 4.5h11M2.5 8h11M2.5 11.5h11\"/><circle cx=\"5.5\" cy=\"4.5\" r=\"1.3\"/><circle cx=\"10.5\" cy=\"8\" r=\"1.3\"/><circle cx=\"6.5\" cy=\"11.5\" r=\"1.3\"/>"
+        }
+        // Program finance: bar & trend cockpit
+        "prg" => "<path d=\"M2.5 13h11M4 10.5V8M7.5 10.5V5.5M11 10.5V3.5\"/>",
+        // FP&A: rising trend line
+        "fpa" => "<path d=\"M2.5 12.5 6 8.5l2.5 2 5-6\"/><path d=\"M10.5 4.5h3v3\"/>",
+        // Contract finance: briefcase / contract
+        "ctf" => {
+            "<rect x=\"2.5\" y=\"5\" width=\"11\" height=\"8\" rx=\"1.5\"/><path d=\"M6 5V3.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V5M2.5 8.5h11\"/>"
+        }
+        // Compliance: shield
+        "cmp" => {
+            "<path d=\"M8 2.2 13 4.2v3.6c0 3-2.1 5-5 6-2.9-1-5-3-5-6V4.2z\"/><path d=\"M5.8 8.2 7.3 9.7 10.4 6.5\"/>"
+        }
+        // Close & revenue: ledger / calendar check
+        "cls" => {
+            "<rect x=\"2.5\" y=\"3.5\" width=\"11\" height=\"10\" rx=\"1.5\"/><path d=\"M5.5 2v2.5M10.5 2v2.5M2.5 6.5h11M5.8 10l1.5 1.4 3-2.8\"/>"
+        }
+        // M&A: intersecting rings / portfolio
+        "mna" => "<circle cx=\"6.2\" cy=\"8\" r=\"3.8\"/><circle cx=\"9.8\" cy=\"8\" r=\"3.8\"/>",
+        // Operating model: org chart
+        "opm" => {
+            "<rect x=\"6\" y=\"2.5\" width=\"4\" height=\"3\" rx=\"0.8\"/><rect x=\"2\" y=\"10.5\" width=\"3.5\" height=\"3\" rx=\"0.8\"/><rect x=\"6.25\" y=\"10.5\" width=\"3.5\" height=\"3\" rx=\"0.8\"/><rect x=\"10.5\" y=\"10.5\" width=\"3.5\" height=\"3\" rx=\"0.8\"/><path d=\"M8 5.5V8M3.75 10.5V8h8.5v2.5M8 8v2.5\"/>"
+        }
+        // Industrialization: factory / ramp
+        "ind" => {
+            "<path d=\"M2.5 13.5V7l3.5 2V7l3.5 2V4.5l4 1.5v7.5z\"/><path d=\"M5 11h1M8 11h1M11 11h1\"/>"
+        }
+        _ => {
+            "<rect x=\"3\" y=\"2.5\" width=\"10\" height=\"11\" rx=\"1.5\"/><path d=\"M5.5 6h5M5.5 9h5\"/>"
+        }
+    }
+}
+
+/// Accent tone class for an area's icon badge and bar highlights.
+#[must_use]
+pub fn area_tone(code: &str) -> &'static str {
+    match code.to_ascii_lowercase().as_str() {
+        "est" | "cls" => "tone-crimson",
+        "mkt" | "cpy" | "cpt" | "pgm" | "ind" => "tone-teal",
+        "sup" | "ctf" => "tone-amber",
+        "prg" | "fpa" => "tone-emerald",
+        "rte" | "mna" | "opm" => "tone-purple",
+        _ => "tone-blue",
+    }
+}
+
+/// Static inline SVG horizontal bar (`viewBox="0 0 100 8"`, zero `style` attributes).
+#[must_use]
+pub fn horizontal_bar_svg(value: usize, max: usize, tone_class: &str) -> String {
+    let Some(raw_w) = value.saturating_mul(TRACK_HUNDREDTHS).checked_div(max) else {
+        return String::from(
+            "<svg class=\"wk-hbar\" viewBox=\"0 0 100 8\" preserveAspectRatio=\"none\" focusable=\"false\" aria-hidden=\"true\"><rect class=\"wk-hbar-track\" x=\"0\" y=\"0\" width=\"100\" height=\"8\" rx=\"4\"/></svg>",
+        );
+    };
+    if value == 0 {
+        return String::from(
+            "<svg class=\"wk-hbar\" viewBox=\"0 0 100 8\" preserveAspectRatio=\"none\" focusable=\"false\" aria-hidden=\"true\"><rect class=\"wk-hbar-track\" x=\"0\" y=\"0\" width=\"100\" height=\"8\" rx=\"4\"/></svg>",
+        );
+    }
+    let width_h = raw_w.clamp(300, TRACK_HUNDREDTHS);
+    format!(
+        "<svg class=\"wk-hbar\" viewBox=\"0 0 100 8\" preserveAspectRatio=\"none\" focusable=\"false\" aria-hidden=\"true\"><rect class=\"wk-hbar-track\" x=\"0\" y=\"0\" width=\"100\" height=\"8\" rx=\"4\"/><rect class=\"wk-hbar-fill {tone_class}\" x=\"0\" y=\"0\" width=\"{}\" height=\"8\" rx=\"4\"/></svg>",
+        units(width_h)
+    )
+}
+
+/// Static inline SVG donut chart (`viewBox="0 0 120 120"`, zero `style` attributes, zero `<text>`).
+///
+/// Each slice is `(label, count, css_class)`. Uses `r="42"` (circumference ≈ 263.89 units, scaled
+/// via `pathLength="100"` so `stroke-dasharray` and `stroke-dashoffset` are exact percentages).
+#[must_use]
+pub fn donut_svg(slices: &[(&str, usize, &str)], aria_label: &str) -> String {
+    let esc_label = crate::links::escape_html(aria_label);
+    let total: usize = slices.iter().map(|(_, c, _)| *c).sum();
+    let mut out = format!(
+        "<svg class=\"wk-donut\" viewBox=\"0 0 120 120\" focusable=\"false\" role=\"img\" aria-label=\"{esc_label}\"><circle class=\"wk-donut-track\" cx=\"60\" cy=\"60\" r=\"42\" pathLength=\"100\"/>"
+    );
+    if total > 0 {
+        let mut offset_h: usize = 0;
+        let nonzero: Vec<&(&str, usize, &str)> = slices.iter().filter(|(_, c, _)| *c > 0).collect();
+        for (idx, (name, count, class)) in nonzero.iter().enumerate() {
+            let len_h = if idx + 1 == nonzero.len() {
+                TRACK_HUNDREDTHS.saturating_sub(offset_h)
+            } else {
+                ((*count).saturating_mul(TRACK_HUNDREDTHS) + total / 2)
+                    .checked_div(total)
+                    .unwrap_or(0)
+            };
+            if len_h == 0 {
+                continue;
+            }
+            // Leave a crisp 0.6-unit gap when there are multiple slices.
+            let draw_h = if nonzero.len() > 1 {
+                len_h.saturating_sub(60).max(40)
+            } else {
+                len_h
+            };
+            let rest_h = TRACK_HUNDREDTHS.saturating_sub(draw_h);
+            // Offset starts at 12 o'clock (transform="rotate(-90 60 60)" on the SVG or circle).
+            let esc_name = crate::links::escape_html(name);
+            out.push_str(&format!(
+                "<circle class=\"wk-donut-seg {class}\" cx=\"60\" cy=\"60\" r=\"42\" pathLength=\"100\" transform=\"rotate(-90 60 60)\" stroke-dasharray=\"{} {}\" stroke-dashoffset=\"-{}\"><title>{esc_name}: {count}</title></circle>",
+                units(draw_h),
+                units(rest_h),
+                units(offset_h),
+            ));
+            offset_h = offset_h.saturating_add(len_h).min(TRACK_HUNDREDTHS);
+        }
+    }
+    out.push_str("</svg>");
+    out
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{bar_track, line_plot};
+    use super::{bar_track, donut_svg, horizontal_bar_svg, line_plot};
 
     #[test]
     fn bar_track_total() {
@@ -264,5 +398,16 @@ mod tests {
         assert_eq!(svg.matches("<polyline").count(), 1);
         assert!(svg.contains("role=\"img\""));
         assert!(!svg.contains("<text"));
+    }
+
+    #[test]
+    fn donut_and_hbar_have_no_text_or_style() {
+        let donut = donut_svg(&[("Overview", 20, "c1"), ("Reference", 80, "c2")], "Mix");
+        assert!(donut.contains("role=\"img\""));
+        assert!(!donut.contains("<text"));
+        assert!(!donut.contains("style="));
+        let hbar = horizontal_bar_svg(40, 100, "tone-blue");
+        assert!(hbar.contains("aria-hidden=\"true\""));
+        assert!(!hbar.contains("style="));
     }
 }

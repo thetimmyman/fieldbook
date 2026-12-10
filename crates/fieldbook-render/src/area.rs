@@ -19,12 +19,17 @@ use fieldbook_core::schema::corpus_toml::{AreaDef, ViewDef};
 use fieldbook_core::schema::vocab::PageType;
 use fieldbook_core::strings;
 
+use crate::charts;
 use crate::frame::{Crumb, FrameInput, StoreContext, render_page as render_frame_page};
 use crate::inline::first_sentence_of_purpose;
 use crate::links::{escape_html, render_page_link};
 use crate::meta::{RenderContext, format_comma_separated};
 use crate::nav::{Navigation, subarea_label};
 use crate::site::PlannedPaths;
+use crate::svg::{
+    CoverageCounts, area_icon_paths, area_tone, coverage_bar, coverage_legend, donut_svg,
+    horizontal_bar_svg,
+};
 
 /// The output path of the area with `code`.
 #[must_use]
@@ -102,12 +107,45 @@ struct Jump {
     count: usize,
 }
 
+struct AreaKpi {
+    label: &'static str,
+    value: String,
+    sub: String,
+    tone: &'static str,
+}
+
+struct SubareaBar {
+    id: String,
+    label: String,
+    bar_svg: String,
+    count_text: String,
+}
+
+struct AreaDonutItem {
+    label: &'static str,
+    count_text: String,
+    pct_text: String,
+    swatch_class: &'static str,
+}
+
 #[derive(Template)]
 #[template(path = "area.html")]
 struct AreaTemplate {
     code: String,
     name: String,
     lead: String,
+    icon_svg: &'static str,
+    tone: &'static str,
+    kpis: Vec<AreaKpi>,
+    subarea_bars: Vec<SubareaBar>,
+    donut_svg: String,
+    donut_total: String,
+    donut_legend: Vec<AreaDonutItem>,
+    coverage_bar_html: String,
+    coverage_summary: String,
+    coverage_legend_html: String,
+    has_claims: bool,
+    charts_html: String,
     jumps: Vec<Jump>,
     groups: Vec<Group>,
 }
@@ -257,17 +295,26 @@ fn lead_of(summary: Option<&str>, pages: usize, subareas: usize, has_overview: b
 }
 
 /// Builds the template over `pages`, the pages of one area or one view.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "renders the complete area template from the permitted view and filtered pages"
+)]
 fn category(
     code: &str,
     name: &str,
     summary: Option<&str>,
     pages: &[&PageEntry],
+    view: &LabelledView,
     from_path: &str,
     planned: &PlannedPaths,
     label_of: &dyn Fn(&str) -> String,
 ) -> AreaTemplate {
     let groups = groups_of(pages, from_path, planned, label_of);
     let has_overview = groups.iter().any(|g| g.id == OVERVIEW_ID);
+    let overview_count = groups
+        .iter()
+        .find(|g| g.id == OVERVIEW_ID)
+        .map_or(0, |g| g.count);
     let subareas = groups.len() - usize::from(has_overview);
     let jumps = if groups.len() >= 2 {
         groups
@@ -281,10 +328,132 @@ fn category(
     } else {
         Vec::new()
     };
+
+    let mut coverage = CoverageCounts::default();
+    for c in view.claims() {
+        if c.value.area.as_str().eq_ignore_ascii_case(code) {
+            coverage.add(c.value.verification);
+        }
+    }
+    let has_claims = coverage.total() > 0;
+    let tone = area_tone(code);
+
+    let mut kpis = Vec::new();
+    if !pages.is_empty() {
+        kpis.push(AreaKpi {
+            label: "Pages",
+            value: format_comma_separated(pages.len()),
+            sub: plural(subareas, "subarea", "subareas"),
+            tone,
+        });
+        kpis.push(AreaKpi {
+            label: "Overviews",
+            value: format_comma_separated(overview_count),
+            sub: "Start-here articles".to_owned(),
+            tone: "tone-blue",
+        });
+        kpis.push(AreaKpi {
+            label: "Cited claims",
+            value: format_comma_separated(coverage.total()),
+            sub: if coverage.supported > 0 {
+                format!("{} supported", format_comma_separated(coverage.supported))
+            } else {
+                "Primary-source backed".to_owned()
+            },
+            tone: "tone-emerald",
+        });
+        let question_count = view
+            .questions()
+            .iter()
+            .filter(|q| q.value.area.as_str().eq_ignore_ascii_case(code))
+            .count();
+        kpis.push(AreaKpi {
+            label: "Open questions",
+            value: format_comma_separated(question_count),
+            sub: "Discovery items".to_owned(),
+            tone: "tone-amber",
+        });
+    }
+
+    let sub_groups: Vec<&Group> = groups.iter().filter(|g| g.id != OVERVIEW_ID).collect();
+    let max_sub = sub_groups.iter().map(|g| g.count).max().unwrap_or(0);
+    let subarea_bars: Vec<SubareaBar> = if sub_groups.len() >= 2 {
+        sub_groups
+            .into_iter()
+            .take(8)
+            .map(|g| SubareaBar {
+                id: g.id.clone(),
+                label: g.label.clone(),
+                bar_svg: horizontal_bar_svg(g.count, max_sub, tone),
+                count_text: format_comma_separated(g.count),
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
+
+    let types: [(PageType, &str); 6] = [
+        (PageType::Concept, "c1"),
+        (PageType::ClauseCard, "c2"),
+        (PageType::Reference, "c3"),
+        (PageType::Brief, "c4"),
+        (PageType::Checklist, "c5"),
+        (PageType::Case, "c6"),
+    ];
+    let mut raw_slices: Vec<(&'static str, usize, &'static str)> = types
+        .iter()
+        .map(|&(pt, cls)| {
+            let count = pages.iter().filter(|p| p.meta.r#type == pt).count();
+            (strings::page_type_name(pt), count, cls)
+        })
+        .filter(|(_, count, _)| *count > 0)
+        .collect();
+    raw_slices.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(b.0)));
+
+    let donut_aria = format!(
+        "Page types in {name}: {}",
+        raw_slices
+            .iter()
+            .map(|(l, n, _)| format!("{n} {l}"))
+            .collect::<Vec<_>>()
+            .join(", ")
+    );
+    let donut_svg_html = if pages.is_empty() {
+        String::new()
+    } else {
+        donut_svg(&raw_slices, &donut_aria)
+    };
+    let donut_legend: Vec<AreaDonutItem> = raw_slices
+        .iter()
+        .map(|&(label, count, swatch_class)| {
+            let pct = (count.saturating_mul(100) + pages.len() / 2)
+                .checked_div(pages.len())
+                .unwrap_or(0);
+            AreaDonutItem {
+                label,
+                count_text: format_comma_separated(count),
+                pct_text: format!("{pct}%"),
+                swatch_class,
+            }
+        })
+        .collect();
+
     AreaTemplate {
         code: code.to_ascii_uppercase(),
         name: name.to_owned(),
         lead: lead_of(summary, pages.len(), subareas, has_overview),
+        icon_svg: area_icon_paths(code),
+        tone,
+        kpis,
+        subarea_bars,
+        donut_svg: donut_svg_html,
+        donut_total: format_comma_separated(pages.len()),
+        donut_legend,
+        coverage_bar_html: coverage_bar(&coverage),
+        coverage_summary: coverage.summary(),
+        coverage_legend_html: coverage_legend(Some(&coverage)),
+        has_claims,
+        charts_html: charts::area_charts(code),
         jumps,
         groups,
     }
@@ -303,6 +472,7 @@ fn render_main(area: &AreaDef, view: &LabelledView, planned: &PlannedPaths) -> S
         &area.name,
         Some(&area.summary),
         &pages,
+        view,
         &from_path,
         planned,
         &label_of,
@@ -345,7 +515,7 @@ fn render_view_main(def: &ViewDef, view: &LabelledView, planned: &PlannedPaths) 
     let summary = view_area(view, def).map(|a| a.summary.as_str());
     let label_of = |slug: &str| subarea_label(slug);
     category(
-        &def.code, &def.name, summary, &pages, &from_path, planned, &label_of,
+        &def.code, &def.name, summary, &pages, view, &from_path, planned, &label_of,
     )
     .render()
     .unwrap_or_else(|e| unreachable!("area.html is infallible: {e}"))
