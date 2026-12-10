@@ -22,8 +22,8 @@ use std::path::{Path, PathBuf};
 
 use fieldbook_core::asked::AskedId;
 use fieldbook_core::assist::Scope;
-use fieldbook_core::audit::Via;
-use fieldbook_core::labels::{ItemRef, LabelId, LabelSet, StoreId, UNLABELLED};
+use fieldbook_core::audit::{RefuseAbout, Sha256, Via, Word};
+use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet, StoreId, UNLABELLED};
 use fieldbook_core::ports::HandoffId;
 use serde::{Deserialize, Serialize};
 
@@ -312,11 +312,13 @@ pub fn sidecar_path(state_dir: &Path, id: HandoffId) -> PathBuf {
     state_dir.join(format!("handoff/{}.ask.toml", id.format()))
 }
 
-/// Writes `handoff/H-nnnn.ask.toml` atomically under a write lease and audited journal scope.
+/// Writes `handoff/H-nnnn.ask.toml` atomically under a write lease, Git boundary check, and
+/// audited journal scope.
 ///
 /// # Errors
 ///
-/// Returns [`WorldError`] when serialization, locking, journal opening, or atomic write fails.
+/// Returns [`WorldError`] when serialization, locking, journal opening, Git boundary enforcement
+/// (`FB0415`), or atomic write fails.
 pub fn write_ask_sidecar(
     world: &dyn World,
     id: HandoffId,
@@ -329,6 +331,25 @@ pub fn write_ask_sidecar(
     let lease = world.write_lease()?;
     let journal = Journal::open(world, world.state_dir(), Via::Cli)
         .map_err(|err| WorldError::new(&path, err.to_string()))?;
+    let git_ctx = crate::io::root::git_context(world, &path)
+        .map_err(|err| WorldError::new(&path, err.to_string()))?;
+    if let Err(refusal) = labels::git_guard(&sidecar.request_labels, git_ctx) {
+        let about = RefuseAbout {
+            sha256: Some(Sha256::digest(text.as_bytes())),
+            labels: Some(refusal.labels.clone()),
+            ..RefuseAbout::default()
+        };
+        journal
+            .refuse(Some("ask"), refusal.code, Word::new_static("git"), &about)
+            .map_err(|err| WorldError::new(&path, err.to_string()))?;
+        return Err(WorldError::new(
+            &path,
+            format!(
+                "error[{}]: handoff sidecar refused by Git boundary",
+                refusal.code.id()
+            ),
+        ));
+    }
     let audited = journal
         .state_scope(&lease)
         .map_err(|err| WorldError::new(&path, err.to_string()))?;

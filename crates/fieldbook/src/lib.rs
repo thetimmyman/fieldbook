@@ -314,6 +314,25 @@ pub fn build_watch_args(args: &[String]) -> Option<(Option<PathBuf>, crate::cli:
 /// Run the command named by `args` (the arguments after the program name) against `world`.
 #[must_use]
 pub fn run(args: &[String], world: &dyn World) -> Outcome {
+    run_inner(args, world, None)
+}
+
+/// Run the command named by `args` against `world`, streaming pre-send stderr lines (such as the
+/// `ask` preview) directly to `live_stderr` and flushing before invoking a model port.
+#[must_use]
+pub fn run_with_live_stderr(
+    args: &[String],
+    world: &dyn World,
+    live_stderr: &mut dyn std::io::Write,
+) -> Outcome {
+    run_inner(args, world, Some(live_stderr))
+}
+
+fn run_inner(
+    args: &[String],
+    world: &dyn World,
+    live_stderr: Option<&mut dyn std::io::Write>,
+) -> Outcome {
     if let [only] = args
         && only == "--version"
     {
@@ -483,7 +502,13 @@ pub fn run(args: &[String], world: &dyn World) -> Outcome {
         },
         Commands::Context(context_args) => context::run(&context_args, &policy_ctx, &run_world),
         Commands::CiteCheck(cc_args) => cite_check::run(&cc_args, &policy_ctx, &run_world),
-        Commands::Ask(ask_args) => ask::run(&ask_args, &policy_ctx, &run_world),
+        Commands::Ask(ask_args) => ask::run_with_options(
+            &ask_args,
+            parsed.state.as_deref(),
+            &policy_ctx,
+            &run_world,
+            live_stderr,
+        ),
         Commands::Queue(queue_args) => queue::run(&queue_args, &run_world, &policy_ctx, &eff),
     });
 

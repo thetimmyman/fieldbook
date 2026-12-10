@@ -7786,11 +7786,7 @@ fn backup_keeps_ask_sidecar_labels() {
     )
     .expect("write np sidecar");
 
-    let target_resolved = fix
-        .target_path()
-        .canonicalize()
-        .expect("canonicalize target");
-    let target_str = target_resolved.to_string_lossy().replace('\\', "/");
+    let target_str = fix.policy_target();
     let public_only_policy = Policy::parse(
         &format!(
             r#"

@@ -33,7 +33,7 @@ use fieldbook::adapters::{FACTORIES, Factory};
 use fieldbook::ai_test::run_with_port as run_ai_test_with_port;
 use fieldbook::ask::{
     build_router, run as run_ask, run_with_port as run_ask_with_port,
-    run_with_port_and_preview_hook,
+    run_with_port_and_preview_hook, run_with_port_options,
 };
 use fieldbook::cli::{AiTestArgs, AskArgs, parse_assistant, parse_ticket_id};
 use fieldbook::io::Disk;
@@ -42,7 +42,9 @@ use fieldbook::io::call_store::DiskCallStore;
 use fieldbook::io::journal::{Journal, cleanup_fixture_locks, read_valid_events_prefix};
 use fieldbook::io::keys::ScriptedKeys;
 use fieldbook::io::net::Avail;
-use fieldbook::io::reply::{AskSidecar, MAX_REPLY_READ_BYTES, ReplyError, read_reply};
+use fieldbook::io::reply::{
+    AskSidecar, MAX_REPLY_READ_BYTES, ReplyError, read_reply, write_ask_sidecar,
+};
 use fieldbook::policy::PolicyCtx;
 use fieldbook::settings::Settings;
 use fieldbook::{Audited, StoreLease, World, WorldError};
@@ -1725,7 +1727,8 @@ fn exact_zero_context_total(corpus_dir: &Path, question: &str) -> usize {
         .get_bytes("corpus/ASSISTANT.md")
         .and_then(|b| std::str::from_utf8(b).ok())
         .unwrap_or("");
-    // Use limit = 1 to force zero optional blocks while measuring exact framing + rules + question.
+    // Use limit = 1 to force zero optional blocks while measuring exact serialized Handoff pack
+    // (Labels header + ask@1 system instructions + ASSISTANT.md + delimited prompt + question).
     let probe = context_pack_for(
         &view,
         &Dest::Handoff,
@@ -1736,7 +1739,40 @@ fn exact_zero_context_total(corpus_dir: &Path, question: &str) -> usize {
         Budget::for_question(1, rules, question),
         &Include::default(),
     );
-    probe.request_budget().total
+    let mut parts = Vec::with_capacity(4);
+    if !rules.is_empty() {
+        parts.push(Part::rules(rules));
+    }
+    parts.push(Part::new(
+        PartKind::History,
+        LabelSet::public(),
+        "",
+        Vec::new(),
+    ));
+    parts.push(Part::new(
+        PartKind::Context,
+        probe.labels().clone(),
+        probe.left_out_line().to_owned(),
+        Vec::new(),
+    ));
+    parts.push(Part::owner_typed(PartKind::Question, question));
+    let req = ModelRequest::new(
+        Purpose::Ask,
+        Template::new("ask@1").expect("ask@1 template"),
+        parts,
+        None,
+        Limits::new(2048, 120),
+    )
+    .expect("build ask@1 probe request");
+    let mut banners = std::collections::BTreeMap::new();
+    for label in eff.label_table().known_ids() {
+        if let Some(banner) = eff.banner(label) {
+            banners.insert(label.clone(), banner.to_owned());
+        }
+    }
+    fieldbook::io::versions::handoff_v1::render_pack(&req, &banners)
+        .chars()
+        .count()
 }
 
 fn set_pack_budget_chars(corpus_dir: &Path, limit: usize) {
@@ -1777,7 +1813,16 @@ fn complete_request_at_limit_is_sent() {
         "exact limit ({exact_limit}) must be sendable: stderr={}",
         out.stderr
     );
-    assert!(state.join("handoff/H-0001.txt").is_file());
+    let pack_path = state.join("handoff/H-0001.txt");
+    assert!(pack_path.is_file());
+    let written_scalars = std::fs::read_to_string(&pack_path)
+        .expect("read H-0001.txt")
+        .chars()
+        .count();
+    assert_eq!(
+        written_scalars, exact_limit,
+        "delivered pack at exact limit must match exact_limit Unicode scalars"
+    );
 }
 
 #[test]
@@ -2886,11 +2931,14 @@ fn note_refuses_fb0415_under_git_boundary_without_writing_queue() {
     let world = AskTestWorld::new(tmp.path(), &state);
     let ctx_floor = floor_ctx();
 
-    // 1. Under a Git work tree where `.fieldbook/` is NOT ignored, even `owner-supplied`
-    //    `ask --note` must refuse with FB0415 and write no `queue/P-nnnn.toml` or `queue.propose`.
+    // 1. Create a ticket inside ignored Home `.fieldbook/`, then remove `.gitignore` so
+    //    `.fieldbook/` is no longer ignored under `.git`: `ask --resume --note` must independently
+    //    refuse `owner-supplied` with FB0415 and write no `queue/P-nnnn.toml` or `queue.propose`.
+    std::fs::write(tmp.path().join(".gitignore"), "/.fieldbook/\n").expect("write .gitignore");
     let mut q1 = default_ask_args("synthetic");
     q1.scope = Some("area:cmp".to_owned());
     assert_eq!(run_ask(&q1, &ctx_floor, &world).code, 0);
+    std::fs::remove_file(tmp.path().join(".gitignore")).expect("remove .gitignore");
 
     let good = state_ask_dir().join("reply-good.txt");
     let mut r1 = resume_ask_args("H-0001", &good.to_string_lossy());
@@ -2996,9 +3044,10 @@ fn note_refuses_fb0415_under_git_boundary_without_writing_queue() {
         "expected FB0415 git refuse event carrying np-0007"
     );
 
-    // 4. Company-labelled request (`np-0007` page in pack) with an unmarked reply inside ignored
-    //    Home `.fieldbook/` is also refused with FB0415 even when the policy's `state` store holds
-    //    `np-0007`, and writes no `queue/P-0002.toml`.
+    // 4. Company-labelled request (`np-0007` page in pack) inside ignored Home `.fieldbook/`
+    //    under `.git` is refused at pack creation with FB0415; and when a pre-existing `np-0007`
+    //    ticket is later resumed under `.git` with an unmarked reply, `ask --note` independently
+    //    refuses with FB0415 and writes no `queue/P-0002.toml`.
     let policy_np_state = Policy::parse(
         &ASK_POLICY_TOML.replace(
             "holds = [\"public\", \"unlabelled\", \"owner-supplied\"]",
@@ -3014,7 +3063,19 @@ fn note_refuses_fb0415_under_git_boundary_without_writing_queue() {
     );
     let mut q4 = default_ask_args("synthetic");
     q4.scope = Some("area:cmp".to_owned());
+    let q4_refused = run_ask(&q4, &ctx_np_state, &world_np);
+    assert_eq!(q4_refused.code, 2, "stderr: {}", q4_refused.stderr);
+    assert!(
+        q4_refused.stderr.contains("FB0415"),
+        "{}",
+        q4_refused.stderr
+    );
+    assert!(!state.join("handoff/H-0004.txt").exists());
+
+    // Create H-0004 outside Git, then restore `.git` before resuming with `--note`.
+    std::fs::rename(tmp.path().join(".git"), tmp.path().join(".git-paused")).expect("pause .git");
     let q4_out = run_ask(&q4, &ctx_np_state, &world_np);
+    std::fs::rename(tmp.path().join(".git-paused"), tmp.path().join(".git")).expect("restore .git");
     assert_eq!(q4_out.code, 0, "stderr: {}", q4_out.stderr);
     let pack4 = std::fs::read_to_string(state.join("handoff/H-0004.txt")).expect("read H-0004");
     assert!(
@@ -3173,4 +3234,370 @@ fn oversized_multibyte_utf8_reply_reports_fb0919_while_invalid_utf8_exits_2() {
     );
     assert!(out_trunc_small.stderr.contains("not valid UTF-8"));
     assert!(!out_trunc_small.stderr.contains("FB0919"));
+}
+
+#[test]
+fn live_stderr_emits_and_flushes_preview_before_port_run() {
+    struct OrderingSink {
+        pack_path: PathBuf,
+        buf: Vec<u8>,
+        flushed_before_pack: bool,
+        writes: usize,
+        flushes: usize,
+    }
+
+    impl std::io::Write for OrderingSink {
+        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+            assert!(
+                !self.pack_path.exists(),
+                "live stderr write must occur BEFORE handoff pack file is created"
+            );
+            self.writes += 1;
+            self.buf.extend_from_slice(buf);
+            Ok(buf.len())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            assert!(
+                !self.pack_path.exists(),
+                "live stderr flush must occur BEFORE handoff pack file is created"
+            );
+            self.flushes += 1;
+            self.flushed_before_pack = true;
+            Ok(())
+        }
+    }
+
+    // 1. Direct `run_with_port_options` with live stderr sink.
+    let tmp = temp_copy(&corpus_mini());
+    let state = tmp.path().join("state");
+    let world = AskTestWorld::new(tmp.path(), &state);
+    let ctx = floor_ctx();
+    let settings = Settings::default();
+    let router = build_router(&settings, &ctx, &world, ADAPTERS, FACTORIES).expect("router");
+    let mut sink = OrderingSink {
+        pack_path: state.join("handoff/H-0001.txt"),
+        buf: Vec::new(),
+        flushed_before_pack: false,
+        writes: 0,
+        flushes: 0,
+    };
+
+    let out = run_with_port_options(
+        &default_ask_args("synthetic"),
+        None,
+        &ctx,
+        &settings,
+        &world,
+        &router,
+        None,
+        Some(&mut sink),
+    );
+    assert_eq!(out.code, 0, "stderr: {}", out.stderr);
+    assert!(
+        sink.flushed_before_pack,
+        "live stderr must flush before run"
+    );
+    assert!(sink.writes >= 1 && sink.flushes >= 1);
+    let streamed = String::from_utf8(sink.buf).expect("utf8 preview");
+    assert!(
+        streamed.starts_with("ask: route handoff, labels owner-supplied, "),
+        "streamed preview: {streamed}"
+    );
+    assert!(streamed.ends_with('\n'), "streamed preview must end in LF");
+    assert!(
+        !out.stderr.contains("ask: route "),
+        "buffered outcome.stderr must not duplicate live-streamed preview: {}",
+        out.stderr
+    );
+    assert!(state.join("handoff/H-0001.txt").is_file());
+
+    // 2. Top-level production `fieldbook::run_with_live_stderr` entry point.
+    let tmp2 = temp_copy(&corpus_mini());
+    let state2 = tmp2.path().join("custom state");
+    let disk = Disk::with_state(tmp2.path(), &state2);
+    let mut sink2 = OrderingSink {
+        pack_path: state2.join("handoff/H-0001.txt"),
+        buf: Vec::new(),
+        flushed_before_pack: false,
+        writes: 0,
+        flushes: 0,
+    };
+    let args = vec![
+        "--state".to_owned(),
+        state2.to_string_lossy().into_owned(),
+        "ask".to_owned(),
+        "synthetic".to_owned(),
+    ];
+    let cli_out = fieldbook::run_with_live_stderr(&args, &disk, &mut sink2);
+    assert_eq!(cli_out.code, 0, "stderr: {}", cli_out.stderr);
+    assert!(
+        sink2.flushed_before_pack,
+        "run_with_live_stderr must flush preview before pack write"
+    );
+    let streamed2 = String::from_utf8(sink2.buf).expect("utf8 preview");
+    assert!(
+        streamed2.starts_with("ask: route handoff, labels owner-supplied, "),
+        "{streamed2}"
+    );
+    assert!(
+        !cli_out.stderr.contains("ask: route "),
+        "run_with_live_stderr must not duplicate preview in outcome.stderr: {}",
+        cli_out.stderr
+    );
+}
+
+#[test]
+fn state_flag_is_preserved_and_quoted_in_resume_and_fallback_commands() {
+    // 1. Handoff deferral with `--state` containing spaces preserves and quotes `--state`,
+    //    and executing the advertised resume command targets the selected state folder.
+    let tmp = temp_copy(&corpus_mini());
+    let state_with_space = tmp.path().join("my state dir");
+    let disk = Disk::with_state(tmp.path(), tmp.path().join(".fieldbook"));
+    let state_arg = state_with_space.to_string_lossy().into_owned();
+
+    let ask_out = fieldbook::run(
+        &[
+            "--state".to_owned(),
+            state_arg.clone(),
+            "ask".to_owned(),
+            "synthetic".to_owned(),
+        ],
+        &disk,
+    );
+    assert_eq!(ask_out.code, 0, "stderr: {}", ask_out.stderr);
+    assert!(
+        ask_out.stdout.contains(&format!(
+            "fieldbook --state '{}' ask --resume H-0001 --from FILE",
+            state_arg.replace('\'', "'\\''")
+        )),
+        "expected quoted --state in resume command, got:\n{}",
+        ask_out.stdout
+    );
+    assert!(state_with_space.join("handoff/H-0001.txt").is_file());
+    assert!(
+        !tmp.path().join(".fieldbook/handoff/H-0001.txt").exists(),
+        "default state dir must remain untouched"
+    );
+
+    // Follow the advertised `--state` flag to resume H-0001 successfully.
+    let good_reply = state_ask_dir().join("reply-good.txt");
+    let resume_out = fieldbook::run(
+        &[
+            "--state".to_owned(),
+            state_arg,
+            "ask".to_owned(),
+            "--resume".to_owned(),
+            "H-0001".to_owned(),
+            "--from".to_owned(),
+            good_reply.to_string_lossy().into_owned(),
+        ],
+        &disk,
+    );
+    assert_eq!(
+        resume_out.code, 0,
+        "resuming with preserved --state must succeed: stdout={} stderr={}",
+        resume_out.stdout, resume_out.stderr
+    );
+
+    // 2. Availability fallback also preserves and shell-quotes `--state` (including single quote).
+    let tmp2 = temp_copy(&corpus_mini());
+    let state2 = tmp2.path().join("state");
+    std::fs::create_dir_all(&state2).expect("state2");
+    let settings = Settings::parse(
+        r#"
+[model]
+order = ["work", "handoff"]
+
+[model.endpoint.work]
+adapter = "scripted@1"
+base_url = "https://work.example/v1"
+model = "synthetic-model"
+allow = ["public", "owner-supplied"]
+"#,
+        &rows_with_scripted(),
+    )
+    .expect("settings");
+    let ctx = PolicyCtx::loaded(loaded_ask_policy());
+    let model = Arc::new(
+        ScriptedModel::with_caps(Caps::new(true, true, false, false, 1_000_000))
+            .push(Err(AttemptError::Transient(Transient::Connect))),
+    );
+    let router = router_with_scripted(
+        tmp2.path(),
+        &state2,
+        &settings,
+        &ctx,
+        Shipped::Hours(1),
+        model,
+    );
+    let world = AskTestWorld::new(tmp2.path(), &state2);
+    let quoted_state = Path::new("/tmp/o'brien state");
+    let fb_out = run_with_port_options(
+        &default_ask_args("synthetic"),
+        Some(quoted_state),
+        &ctx,
+        &settings,
+        &world,
+        &router,
+        None,
+        None,
+    );
+    assert_eq!(fb_out.code, 3, "stderr: {}", fb_out.stderr);
+    assert!(
+        fb_out
+            .stdout
+            .contains("fieldbook --state '/tmp/o'\\''brien state' ask --resume H-0001 --from FILE"),
+        "fallback resume command must preserve and shell-quote --state:\n{}",
+        fb_out.stdout
+    );
+}
+
+#[test]
+fn handoff_pack_and_sidecar_enforce_git_boundary_fb0415() {
+    // 1. Tracked non-ignored State inside a Git checkout: `ask` refuses with FB0415 before
+    //    creating H-0001.txt, H-0001.toml, or H-0001.ask.toml.
+    let tmp = temp_copy(&corpus_mini());
+    std::fs::create_dir_all(tmp.path().join(".git")).expect("create .git marker");
+    let tracked_state = tmp.path().join("tracked-state");
+    let world = AskTestWorld::new(tmp.path(), &tracked_state);
+    let ctx = floor_ctx();
+
+    let out = run_ask(&default_ask_args("synthetic"), &ctx, &world);
+    assert_eq!(
+        out.code, 2,
+        "tracked non-ignored git state must refuse handoff with exit 2: stdout={} stderr={}",
+        out.stdout, out.stderr
+    );
+    assert!(
+        out.stderr.contains("FB0415"),
+        "expected FB0415 refusal, got: {}",
+        out.stderr
+    );
+    assert!(
+        !tracked_state.join("handoff").exists(),
+        "no handoff pack, ticket, or sidecar may be written under tracked Git state"
+    );
+
+    let events = read_valid_events_prefix(&tracked_state);
+    assert!(
+        events.iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0415,
+                ..
+            }
+        )),
+        "expected FB0415 refuse audit event, got: {events:?}"
+    );
+
+    // 2. Direct `write_ask_sidecar` call under tracked non-ignored Git state also refuses FB0415.
+    let sidecar = AskSidecar {
+        asked: None,
+        question: "owner private question".to_owned(),
+        scope: Scope::All,
+        area: None,
+        request_labels: LabelSet::owner_supplied(),
+        provenance: Vec::new(),
+    };
+    let err = write_ask_sidecar(&world, HandoffId::new(1).expect("H-0001"), &sidecar)
+        .expect_err("write_ask_sidecar must refuse tracked non-ignored Git state");
+    assert!(
+        err.to_string().contains("FB0415"),
+        "expected FB0415 from write_ask_sidecar, got: {err}"
+    );
+    assert!(!tracked_state.join("handoff/H-0001.ask.toml").exists());
+
+    // 3. Positive control: ignored Home `.fieldbook/` inside a Git checkout succeeds.
+    std::fs::write(tmp.path().join(".gitignore"), ".fieldbook/\n").expect("write .gitignore");
+    let ignored_state = tmp.path().join(".fieldbook");
+    let ok_world = AskTestWorld::new(tmp.path(), &ignored_state);
+    let ok_out = run_ask(&default_ask_args("synthetic"), &ctx, &ok_world);
+    assert_eq!(
+        ok_out.code, 0,
+        "ignored Home .fieldbook/ must remain permitted: stderr={}",
+        ok_out.stderr
+    );
+    assert!(ignored_state.join("handoff/H-0001.txt").is_file());
+    assert!(ignored_state.join("handoff/H-0001.ask.toml").is_file());
+}
+
+#[test]
+fn request_framing_is_budgeted_and_enforced_within_pack_budget_chars() {
+    // 1. A budget equal to the standalone context_pack_for size (smaller than the actual ask@1
+    //    ModelRequest + delimiters + Handoff header) must be refused instead of overshooting.
+    let tmp = temp_copy(&corpus_mini());
+    let state = tmp.path().join("state");
+    let q = "zzzzunmatchedboundarytoken";
+
+    let tree = fieldbook::io::read_tree(tmp.path()).expect("read tree");
+    let (model, _) = load(
+        &Host::new(tree, CivilDate::from_ymd(2026, 3, 1).expect("date")),
+        &Options::new(false),
+    );
+    let eff = EffectivePolicy::floor(false);
+    let Decision::Allowed(tok) = egress::check(
+        &eff,
+        &Dest::Handoff,
+        None,
+        None,
+        fixed_now(),
+        Shipped::Never,
+    ) else {
+        panic!("floor allows handoff");
+    };
+    let view = LabelledView::new(&model, &tok, &ReadableStores::corpus());
+    let rules = view
+        .tree()
+        .get_bytes("corpus/ASSISTANT.md")
+        .and_then(|b| std::str::from_utf8(b).ok())
+        .unwrap_or("");
+    let standalone_pack_total = context_pack_for(
+        &view,
+        &Dest::Handoff,
+        Some(&eff),
+        q,
+        &LabelSet::owner_supplied(),
+        &Scope::All,
+        Budget::for_question(1, rules, q),
+        &Include::default(),
+    )
+    .request_budget()
+    .total;
+    let real_zero_total = exact_zero_context_total(tmp.path(), q);
+    assert!(
+        real_zero_total > standalone_pack_total,
+        "ask@1 template and delimiters add framing overhead ({real_zero_total} > {standalone_pack_total})"
+    );
+
+    set_pack_budget_chars(tmp.path(), standalone_pack_total);
+    let world = AskTestWorld::new(tmp.path(), &state);
+    let ctx = floor_ctx();
+    let refused = run_ask(&default_ask_args(q), &ctx, &world);
+    assert_eq!(
+        refused.code, 2,
+        "standalone pack total below real ask@1 request size must exit 2: stderr={}",
+        refused.stderr
+    );
+    assert!(!state.join("handoff/H-0001.txt").exists());
+
+    // 2. With a tight budget large enough for framing + partial context on a matching query,
+    //    optional context blocks trim so the delivered Handoff pack never exceeds `pack_budget_chars`.
+    let tmp2 = temp_copy(&corpus_mini());
+    let state2 = tmp2.path().join("state");
+    let tight_budget = exact_zero_context_total(tmp2.path(), "synthetic") + 250;
+    set_pack_budget_chars(tmp2.path(), tight_budget);
+    let world2 = AskTestWorld::new(tmp2.path(), &state2);
+    let trimmed = run_ask(&default_ask_args("synthetic"), &ctx, &world2);
+    assert_eq!(
+        trimmed.code, 0,
+        "tight budget above framing must trim context and succeed: stderr={}",
+        trimmed.stderr
+    );
+    let written = std::fs::read_to_string(state2.join("handoff/H-0001.txt")).expect("read pack");
+    let written_scalars = written.chars().count();
+    assert!(
+        written_scalars <= tight_budget,
+        "delivered Handoff pack ({written_scalars} scalars) must not exceed pack_budget_chars ({tight_budget})"
+    );
 }

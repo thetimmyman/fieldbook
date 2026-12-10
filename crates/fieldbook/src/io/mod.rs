@@ -654,8 +654,9 @@ pub fn run_process() -> ExitCode {
             }
         }
     }
+    let mut live_stderr = LiveStderr;
     let outcome = match Disk::current() {
-        Ok(disk) => crate::run(&args, &disk),
+        Ok(disk) => crate::run_with_live_stderr(&args, &disk, &mut live_stderr),
         Err(err) => crate::Outcome {
             stdout: String::new(),
             stderr: format!("{err}\n"),
@@ -667,6 +668,20 @@ pub fn run_process() -> ExitCode {
         &mut std::io::stdout().lock(),
         &mut std::io::stderr().lock(),
     ))
+}
+
+/// Live standard-error sink that locks per write/flush so streamed lines (such as the `ask`
+/// pre-send preview) reach stderr immediately without blocking [`write_outcome`] afterwards.
+struct LiveStderr;
+
+impl Write for LiveStderr {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        std::io::stderr().lock().write(buf)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        std::io::stderr().lock().flush()
+    }
 }
 
 fn write_outcome(outcome: &crate::Outcome, stdout: &mut dyn Write, stderr: &mut dyn Write) -> u8 {

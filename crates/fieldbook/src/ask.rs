@@ -11,7 +11,9 @@
 //! **Rules.** Never copies `assist::context_pack` or `assist::cite_check`. Never touches the
 //! clipboard or network sockets directly. Answers are printed as plain text and never executed.
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
+use std::io::Write as IoWrite;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -19,7 +21,7 @@ use fieldbook_core::asked::{AskedId, Outcome as AskedOutcome};
 use fieldbook_core::assist::{
     Budget, ContextIds, ContextPack, Include, Scope, cite_check, context_pack_for, export_units,
 };
-use fieldbook_core::audit::{Now, Principal, Sha256, Via};
+use fieldbook_core::audit::{Now, Principal, RefuseAbout, Sha256, Via, Word};
 use fieldbook_core::authz::ReadableStores;
 use fieldbook_core::check::{Code, Host, Model, Options, Tree, load};
 use fieldbook_core::egress::{self, Allowed, Decision, Dest, LabelledView};
@@ -28,7 +30,7 @@ use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet, PlaceFacts, Store
 use fieldbook_core::manifest::SupportFacts;
 use fieldbook_core::policy::EffectivePolicy;
 use fieldbook_core::ports::{
-    HandoffId, HandoffTicket, Limits, ModelRequest, Part, PartKind, Purpose, Template,
+    HandoffId, HandoffTicket, Limits, ModelRequest, Part, PartKind, Purpose, RequestError, Template,
 };
 use fieldbook_core::search::query;
 use fieldbook_core::strings;
@@ -391,6 +393,19 @@ pub fn build_router(
 /// Executes `fieldbook ask` using the production `Router` and `ADAPTERS`/`FACTORIES`.
 #[must_use]
 pub fn run(args: &AskArgs, policy_ctx: &PolicyCtx, world: &dyn World) -> Outcome {
+    run_with_options(args, None, policy_ctx, world, None)
+}
+
+/// Executes `fieldbook ask` with optional CLI `--state` flag preservation and live stderr
+/// streaming for the pre-send preview line.
+#[must_use]
+pub fn run_with_options(
+    args: &AskArgs,
+    state_flag: Option<&Path>,
+    policy_ctx: &PolicyCtx,
+    world: &dyn World,
+    live_stderr: Option<&mut dyn IoWrite>,
+) -> Outcome {
     if let Err(msg) = validate_args(args) {
         return usage_error(msg);
     }
@@ -408,7 +423,16 @@ pub fn run(args: &AskArgs, policy_ctx: &PolicyCtx, world: &dyn World) -> Outcome
             };
         }
     };
-    run_with_port(args, policy_ctx, &settings, world, &router)
+    run_with_port_options(
+        args,
+        state_flag,
+        policy_ctx,
+        &settings,
+        world,
+        &router,
+        None,
+        live_stderr,
+    )
 }
 
 /// Executes `fieldbook ask` with a caller-supplied [`Settings`] and [`ModelPort`] (used by tests
@@ -421,7 +445,7 @@ pub fn run_with_port(
     world: &dyn World,
     port: &dyn ModelPort,
 ) -> Outcome {
-    run_with_port_and_preview_hook(args, policy_ctx, settings, world, port, None)
+    run_with_port_options(args, None, policy_ctx, settings, world, port, None, None)
 }
 
 /// Executes `fieldbook ask` with an optional callback invoked when the stderr preview line is
@@ -433,7 +457,30 @@ pub fn run_with_port_and_preview_hook(
     settings: &Settings,
     world: &dyn World,
     port: &dyn ModelPort,
+    on_preview: Option<&mut dyn FnMut(&str)>,
+) -> Outcome {
+    run_with_port_options(
+        args, None, policy_ctx, settings, world, port, on_preview, None,
+    )
+}
+
+/// Executes `fieldbook ask` with a caller-supplied [`ModelPort`], optional `--state` flag
+/// preservation, optional preview hook, and optional live stderr writer flushed before
+/// [`ModelPort::run`].
+#[expect(
+    clippy::too_many_arguments,
+    reason = "port orchestration threads CLI args, optional --state override, policy, settings, world, port, preview hook, and live stderr sink"
+)]
+#[must_use]
+pub fn run_with_port_options(
+    args: &AskArgs,
+    state_flag: Option<&Path>,
+    policy_ctx: &PolicyCtx,
+    settings: &Settings,
+    world: &dyn World,
+    port: &dyn ModelPort,
     mut on_preview: Option<&mut dyn FnMut(&str)>,
+    live_stderr: Option<&mut dyn IoWrite>,
 ) -> Outcome {
     let parsed = match validate_args(args) {
         Ok(p) => p,
@@ -452,11 +499,13 @@ pub fn run_with_port_and_preview_hook(
             &scope,
             via.as_deref(),
             note,
+            state_flag,
             &effective,
             settings,
             world,
             port,
             &mut on_preview,
+            live_stderr,
         ),
         ParsedAsk::Resume {
             ticket_id,
@@ -622,20 +671,117 @@ fn finalize_ask_sidecar(
     reply::write_ask_sidecar(world, ticket.id, &sidecar)
 }
 
+fn shell_quote_arg(value: &str) -> String {
+    if !value.is_empty()
+        && !value.starts_with('-')
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'/' | b'.' | b'-' | b'_' | b':'))
+    {
+        return value.to_owned();
+    }
+    let mut out = String::with_capacity(value.len() + 2);
+    out.push('\'');
+    for ch in value.chars() {
+        if ch == '\'' {
+            out.push_str("'\\''");
+        } else {
+            out.push(ch);
+        }
+    }
+    out.push('\'');
+    out
+}
+
+fn resume_command(state_flag: Option<&Path>, id: HandoffId) -> String {
+    match state_flag {
+        Some(path) => {
+            let quoted = shell_quote_arg(&path.to_string_lossy());
+            format!(
+                "fieldbook --state {quoted} ask --resume {} --from FILE",
+                id.format()
+            )
+        }
+        None => format!("fieldbook ask --resume {} --from FILE", id.format()),
+    }
+}
+
+fn build_ask_request(
+    template: Template,
+    rules_text: &str,
+    pack: &ContextPack,
+    question: &str,
+    limits: Limits,
+) -> Result<ModelRequest, RequestError> {
+    // Build `ask@1` ModelRequest: Rules, empty History, Context, Question in that order.
+    let context_body = render_context_part(pack);
+    let context_refs: Vec<ItemRef> = pack
+        .items()
+        .iter()
+        .filter(|i| i.included)
+        .map(|i| ItemRef::new(StoreId::Corpus, i.unit.clone()))
+        .collect();
+
+    let mut parts = Vec::with_capacity(4);
+    if !rules_text.is_empty() {
+        parts.push(Part::rules(rules_text));
+    }
+    parts.push(Part::new(
+        PartKind::History,
+        LabelSet::public(),
+        "",
+        Vec::new(),
+    ));
+    parts.push(Part::new(
+        PartKind::Context,
+        pack.labels().clone(),
+        context_body,
+        context_refs,
+    ));
+    parts.push(Part::owner_typed(PartKind::Question, question));
+
+    ModelRequest::new(Purpose::Ask, template, parts, None, limits)
+}
+
+/// Returns the exact Unicode scalar length of the serialized request delivered for `dest`:
+/// for Handoff, the rendered pack text (including `Labels:` header, matching policy banners,
+/// `ask@1` system instructions, and delimited prompt); for model endpoints, `system() + prompt()`.
+fn serialized_request_scalars(
+    req: &ModelRequest,
+    dest: &Dest,
+    effective: &EffectivePolicy,
+) -> usize {
+    if matches!(dest, Dest::Handoff) {
+        let mut banners = BTreeMap::new();
+        for label in effective.label_table().known_ids() {
+            if let Some(banner) = effective.banner(label) {
+                banners.insert(label.clone(), banner.to_owned());
+            }
+        }
+        crate::io::versions::handoff_v1::render_pack(req, &banners)
+            .chars()
+            .count()
+    } else {
+        req.system().chars().count() + req.prompt().chars().count()
+    }
+}
+
 #[expect(
     clippy::too_many_arguments,
-    reason = "new-question orchestration threads validated CLI inputs, policy, settings, world, model port, and preview hook"
+    reason = "new-question orchestration threads validated CLI inputs, state override, policy, settings, world, model port, preview hook, and live stderr sink"
 )]
 fn run_new_question(
     question: &str,
     scope: &Scope,
     via: Option<&str>,
     note: bool,
+    state_flag: Option<&Path>,
     effective: &EffectivePolicy,
     settings: &Settings,
     world: &dyn World,
     port: &dyn ModelPort,
     on_preview: &mut Option<&mut dyn FnMut(&str)>,
+    live_stderr: Option<&mut dyn IoWrite>,
 ) -> Outcome {
     let tree = match world.read_tree() {
         Ok(t) => t,
@@ -715,30 +861,80 @@ fn run_new_question(
         .get_bytes("corpus/ASSISTANT.md")
         .and_then(|b| std::str::from_utf8(b).ok())
         .unwrap_or("");
-    let budget = Budget::for_question(budget_limit, rules_text, question);
+    let template = match Template::new("ask@1") {
+        Ok(t) => t,
+        Err(err) => return io_error(format!("error: missing ask@1 template: {err}")),
+    };
+    let limits = Limits::new(settings.model.max_out_tokens, DEFAULT_TIMEOUT_S);
 
-    let pack = context_pack_for(
-        &view,
-        &plan.dest,
-        Some(effective),
-        question,
-        &LabelSet::owner_supplied(),
-        scope,
-        budget,
-        &Include::default(),
-    );
+    // Reserve the exact ModelRequest template/framing overhead (and Handoff label/banner header)
+    // during context selection so optional blocks trim to fit the actually delivered request.
+    let mut extra_reserve = 0usize;
+    let mut seen_reserves = BTreeSet::new();
+    let mut best_fit: Option<(ContextPack, ModelRequest, usize)> = None;
+    let (pack, req, actual_chars) = loop {
+        let mut budget = Budget::for_question(budget_limit, rules_text, question);
+        budget.repair = extra_reserve;
 
-    if !pack.request_budget().sendable {
-        let rb = pack.request_budget();
-        let reason = if rb.over_by > 0 {
-            format!(
-                "error: request exceeds pack budget of {} characters by {} characters",
-                rb.limit, rb.over_by
-            )
-        } else {
-            "error: request cannot be sent within the pack budget".to_owned()
+        let pack = context_pack_for(
+            &view,
+            &plan.dest,
+            Some(effective),
+            question,
+            &LabelSet::owner_supplied(),
+            scope,
+            budget,
+            &Include::default(),
+        );
+        let req = match build_ask_request(template, rules_text, &pack, question, limits) {
+            Ok(r) => r,
+            Err(err) => return io_error(format!("error: cannot build ask@1 request: {err}")),
         };
-        let _ = writeln!(stderr, "{reason}");
+        let actual_chars = serialized_request_scalars(&req, &plan.dest, effective);
+        let needed_reserve = actual_chars.saturating_sub(pack.chars());
+
+        if actual_chars <= budget_limit {
+            let replace_best = best_fit
+                .as_ref()
+                .is_none_or(|(best_pack, _, _)| pack.blocks().len() > best_pack.blocks().len());
+            if replace_best {
+                best_fit = Some((pack.clone(), req.clone(), actual_chars));
+            }
+        }
+
+        if needed_reserve == extra_reserve
+            || !seen_reserves.insert(needed_reserve)
+            || seen_reserves.len() >= 8
+        {
+            if actual_chars <= budget_limit {
+                break (pack, req, actual_chars);
+            }
+            if let Some(best) = best_fit {
+                break best;
+            }
+            break (pack, req, actual_chars);
+        }
+        extra_reserve = needed_reserve;
+    };
+
+    let rb = pack.request_budget();
+    if actual_chars > budget_limit {
+        let over_by = actual_chars - budget_limit;
+        let _ = writeln!(
+            stderr,
+            "error: request exceeds pack budget of {budget_limit} characters by {over_by} characters"
+        );
+        return Outcome {
+            stdout: String::new(),
+            stderr,
+            code: EXIT_USAGE,
+        };
+    }
+    if !rb.sendable && rb.over_by == 0 {
+        let _ = writeln!(
+            stderr,
+            "error: request cannot be sent within the pack budget"
+        );
         return Outcome {
             stdout: String::new(),
             stderr,
@@ -746,42 +942,34 @@ fn run_new_question(
         };
     }
 
-    // Build `ask@1` ModelRequest: Rules, empty History, Context, Question in that order.
-    let context_body = render_context_part(&pack);
-    let context_refs: Vec<ItemRef> = pack
-        .items()
-        .iter()
-        .filter(|i| i.included)
-        .map(|i| ItemRef::new(StoreId::Corpus, i.unit.clone()))
-        .collect();
-
-    let mut parts = Vec::with_capacity(4);
-    if !rules_text.is_empty() {
-        parts.push(Part::rules(rules_text));
+    // Enforce the Git boundary before emitting preview or writing a Handoff pack/sidecar.
+    if matches!(plan.dest, Dest::Handoff) {
+        let handoff_probe = world.state_dir().join("handoff/H-0001.txt");
+        let git_ctx = match crate::io::root::git_context(world, &handoff_probe) {
+            Ok(ctx) => ctx,
+            Err(err) => return io_error(err.to_string()),
+        };
+        let req_labels = req.labels();
+        if let Err(refusal) = labels::git_guard(&req_labels, git_ctx) {
+            if let Ok(journal) = state::open(world, world.state_dir(), Via::Cli) {
+                let about = RefuseAbout {
+                    labels: Some(refusal.labels.clone()),
+                    ..RefuseAbout::default()
+                };
+                let _ = journal.refuse(Some("ask"), refusal.code, Word::new_static("git"), &about);
+            }
+            let _ = writeln!(
+                stderr,
+                "error[{}]: handoff pack refused by Git boundary",
+                refusal.code.id()
+            );
+            return Outcome {
+                stdout: String::new(),
+                stderr,
+                code: EXIT_USAGE,
+            };
+        }
     }
-    parts.push(Part::new(
-        PartKind::History,
-        LabelSet::public(),
-        "",
-        Vec::new(),
-    ));
-    parts.push(Part::new(
-        PartKind::Context,
-        pack.labels().clone(),
-        context_body,
-        context_refs,
-    ));
-    parts.push(Part::owner_typed(PartKind::Question, question));
-
-    let template = match Template::new("ask@1") {
-        Ok(t) => t,
-        Err(err) => return io_error(format!("error: missing ask@1 template: {err}")),
-    };
-    let limits = Limits::new(settings.model.max_out_tokens, DEFAULT_TIMEOUT_S);
-    let req = match ModelRequest::new(Purpose::Ask, template, parts, None, limits) {
-        Ok(r) => r,
-        Err(err) => return io_error(format!("error: cannot build ask@1 request: {err}")),
-    };
 
     // Preview line on stderr BEFORE anything is written or sent.
     let preview = port.preview(&req, via);
@@ -800,7 +988,19 @@ fn run_new_question(
     if let Some(hook) = on_preview.as_mut() {
         hook(&preview_line);
     }
-    let _ = writeln!(stderr, "{preview_line}");
+    if let Some(sink) = live_stderr {
+        let res = sink
+            .write_all(preview_line.as_bytes())
+            .and_then(|()| sink.write_all(b"\n"))
+            .and_then(|()| sink.flush());
+        if let Err(err) = res
+            && err.kind() != std::io::ErrorKind::BrokenPipe
+        {
+            return io_error(format!("error: cannot write preview to stderr: {err}"));
+        }
+    } else {
+        let _ = writeln!(stderr, "{preview_line}");
+    }
 
     match port.run(&req, via, &|| false) {
         Ok(ModelOutcome::Deferred(ticket)) => {
@@ -839,8 +1039,8 @@ fn run_new_question(
             );
             let _ = writeln!(
                 stdout,
-                "paste it into an assistant your organisation approved, save the reply in a file, then run: fieldbook ask --resume {} --from FILE",
-                ticket.id.format()
+                "paste it into an assistant your organisation approved, save the reply in a file, then run: {}",
+                resume_command(state_flag, ticket.id)
             );
             Outcome {
                 stdout,
@@ -885,8 +1085,8 @@ fn run_new_question(
                         let _ = writeln!(stdout, "fallback pack written: {}", pack_path.display());
                         let _ = writeln!(
                             stdout,
-                            "paste it into an assistant your organisation approved, save the reply in a file, then run: fieldbook ask --resume {} --from FILE",
-                            ticket.id.format()
+                            "paste it into an assistant your organisation approved, save the reply in a file, then run: {}",
+                            resume_command(state_flag, ticket.id)
                         );
                     }
                     Err(sidecar_err) => {
