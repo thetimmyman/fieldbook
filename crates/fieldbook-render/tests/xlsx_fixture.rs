@@ -111,23 +111,50 @@ fn build_port_fixture() -> Vec<u8> {
     wb.save_to_buffer().expect("save port fixture")
 }
 
+fn unzip_entries(bytes: &[u8]) -> Vec<(String, Vec<u8>)> {
+    use std::io::{Cursor, Read};
+
+    let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).expect("open xlsx zip");
+    let mut entries = Vec::with_capacity(archive.len());
+    for i in 0..archive.len() {
+        let mut entry = archive.by_index(i).expect("zip entry");
+        let name = entry.name().expect("zip entry name").into_owned();
+        let mut data = Vec::new();
+        entry.read_to_end(&mut data).expect("read zip entry");
+        entries.push((name, data));
+    }
+    entries
+}
+
 #[test]
 fn xlsx_fixtures_match_the_writer() {
     let expected_extract = build_extract_fixture();
     let actual_extract: &[u8] =
         include_bytes!("../../../tests/fixtures/extract/xlsx-sheets/original.xlsx");
     assert_eq!(
+        unzip_entries(actual_extract),
+        unzip_entries(&expected_extract),
+        "tests/fixtures/extract/xlsx-sheets/original.xlsx entries drifted from deterministic writer"
+    );
+    #[cfg(unix)]
+    assert_eq!(
         actual_extract,
         expected_extract.as_slice(),
-        "tests/fixtures/extract/xlsx-sheets/original.xlsx drifted from deterministic writer"
+        "tests/fixtures/extract/xlsx-sheets/original.xlsx raw bytes drifted from deterministic writer"
     );
 
     let expected_port = build_port_fixture();
     let actual_port: &[u8] =
         include_bytes!("../../../tests/fixtures/ports/extractor/xlsx-sheets@1/input.xlsx");
     assert_eq!(
+        unzip_entries(actual_port),
+        unzip_entries(&expected_port),
+        "tests/fixtures/ports/extractor/xlsx-sheets@1/input.xlsx entries drifted from deterministic writer"
+    );
+    #[cfg(unix)]
+    assert_eq!(
         actual_port,
         expected_port.as_slice(),
-        "tests/fixtures/ports/extractor/xlsx-sheets@1/input.xlsx drifted from deterministic writer"
+        "tests/fixtures/ports/extractor/xlsx-sheets@1/input.xlsx raw bytes drifted from deterministic writer"
     );
 }

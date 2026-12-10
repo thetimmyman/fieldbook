@@ -277,8 +277,12 @@ pub fn window_label(record: &ExtractionToml, window: u32) -> String {
             } else {
                 let wr = record.window_rows.unwrap_or(1).max(1);
                 let a = (window - sheet.first).saturating_mul(wr).saturating_add(1);
-                let b = a.saturating_add(wr.saturating_sub(1)).min(sheet.rows);
-                format!("{}{hidden}, rows {a} to {b}", sheet.name)
+                if a > sheet.rows {
+                    format!("window {window}")
+                } else {
+                    let b = a.saturating_add(wr.saturating_sub(1)).min(sheet.rows);
+                    format!("{}{hidden}, rows {a} to {b}", sheet.name)
+                }
             }
         } else {
             format!("window {window}")
@@ -2843,9 +2847,16 @@ nested_field = \"nested_val\"
             WorkbookFlag::Formulas,
         ];
         let notes = extraction_notes(&rec);
-        let mut expected = vec!["values only (saved from a workbook)"];
-        expected.extend(WORKBOOK_FLAGS.iter().map(|&(_, _, n)| n));
-        assert_eq!(notes, expected);
+        assert_eq!(
+            notes,
+            vec![
+                "values only (saved from a workbook)",
+                "formula cells show the result last saved",
+                "calculation was manual when saved; formula results may be stale",
+                "some formula cells had no saved result and are empty",
+                "cells may hold results from other files; the links were not followed",
+            ]
+        );
     }
 
     #[test]
@@ -2886,11 +2897,14 @@ nested_field = \"nested_val\"
         let mut rec = sample_workbook_record();
         rec.flags = WORKBOOK_FLAGS.iter().map(|&(f, _, _)| f).collect();
         let label = window_label(&rec, 1);
-        let expected = format!(
-            "Rates, rows 1 to 50; {}; {}; {}; {}",
-            WORKBOOK_FLAGS[0].2, WORKBOOK_FLAGS[1].2, WORKBOOK_FLAGS[2].2, WORKBOOK_FLAGS[3].2
+        assert_eq!(
+            label,
+            "Rates, rows 1 to 50; \
+             formula cells show the result last saved; \
+             calculation was manual when saved; formula results may be stale; \
+             some formula cells had no saved result and are empty; \
+             cells may hold results from other files; the links were not followed"
         );
-        assert_eq!(label, expected);
     }
 
     #[test]
@@ -2907,17 +2921,25 @@ nested_field = \"nested_val\"
             .find("| `flags` |")
             .expect("corpus-format.md must document `flags` key");
         let line = doc[start..].lines().next().expect("flags table row");
-        let mut last_pos = 0usize;
-        for &(_, word, _) in WORKBOOK_FLAGS {
-            let needle = format!("`{word}`");
-            let pos = line
-                .find(&needle)
-                .unwrap_or_else(|| panic!("corpus-format.md missing flag {needle} in row: {line}"));
-            assert!(
-                pos >= last_pos,
-                "flag {needle} is out of canonical order in corpus-format.md"
-            );
-            last_pos = pos;
+        // Extract every defined flag word (`<word>`:) in the row and assert exact canonical order.
+        let mut documented = Vec::new();
+        let mut rest = line;
+        while let Some(open) = rest.find('`') {
+            let after_open = &rest[open + 1..];
+            let Some(close) = after_open.find('`') else {
+                break;
+            };
+            let token = &after_open[..close];
+            let after_close = &after_open[close + 1..];
+            if after_close.starts_with(':') {
+                documented.push(token);
+            }
+            rest = after_close;
         }
+        let expected: Vec<&str> = WORKBOOK_FLAGS.iter().map(|&(_, w, _)| w).collect();
+        assert_eq!(
+            documented, expected,
+            "corpus-format.md `flags` row must list WORKBOOK_FLAGS in exact canonical order"
+        );
     }
 }

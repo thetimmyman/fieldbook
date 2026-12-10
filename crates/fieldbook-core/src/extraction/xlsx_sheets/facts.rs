@@ -128,7 +128,7 @@ pub struct Facts {
     pub external_links: bool,
 }
 
-/// Byte span of a ZIP entry's local header and data start in the archive buffer.
+/// Byte span of a ZIP entry's local header and compressed payload in the archive buffer.
 #[derive(Debug, Clone)]
 pub(crate) struct EntrySpan {
     pub name: String,
@@ -186,7 +186,7 @@ pub fn is_semantically_allowed(entry_name: &str) -> bool {
 }
 
 /// A `Read + Seek` wrapper over in-memory ZIP bytes that observes and allowlists
-/// every semantic ZIP entry opened and read via `SeekFrom::Start(header_start | data_start)`.
+/// every semantic ZIP entry opened or read through the boundary.
 pub(crate) struct ObservedZipReader<'a> {
     cursor: Cursor<&'a [u8]>,
     spans: Vec<EntrySpan>,
@@ -203,22 +203,42 @@ impl<'a> ObservedZipReader<'a> {
         }
     }
 
-    fn record_entry_at(&self, pos: u64) -> io::Result<()> {
+    fn record_span(&mut self, idx: usize) -> io::Result<()> {
+        let name = &self.spans[idx].name;
         let mut log = self.observer.borrow_mut();
-        for span in &self.spans {
+        if !log.entries_read.iter().any(|e| e == name) {
+            log.entries_read.push(name.clone());
+        }
+        if !is_semantically_allowed(name) {
+            if !log.disallowed_reads.iter().any(|e| e == name) {
+                log.disallowed_reads.push(name.clone());
+            }
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                format!("disallowed semantic ZIP read: {name}"),
+            ));
+        }
+        Ok(())
+    }
+
+    fn check_seek_pos(&mut self, pos: u64) -> io::Result<()> {
+        // Offset 0 is probed by calamine's magic-header check before reading any entry;
+        // entry 0 is still observed when its payload (`data_start`) is read.
+        if pos == 0 {
+            return Ok(());
+        }
+        for (idx, span) in self.spans.iter().enumerate() {
             if pos == span.header_start || pos == span.data_start {
-                if !log.entries_read.iter().any(|e| e == &span.name) {
-                    log.entries_read.push(span.name.clone());
-                }
-                if !is_semantically_allowed(&span.name) {
-                    if !log.disallowed_reads.iter().any(|e| e == &span.name) {
-                        log.disallowed_reads.push(span.name.clone());
-                    }
-                    return Err(io::Error::new(
-                        io::ErrorKind::PermissionDenied,
-                        format!("disallowed semantic ZIP read: {}", span.name),
-                    ));
-                }
+                return self.record_span(idx);
+            }
+        }
+        Ok(())
+    }
+
+    fn check_read_pos(&mut self, pos: u64) -> io::Result<()> {
+        for (idx, span) in self.spans.iter().enumerate() {
+            if pos == span.data_start {
+                return self.record_span(idx);
             }
         }
         Ok(())
@@ -228,7 +248,7 @@ impl<'a> ObservedZipReader<'a> {
 impl Read for ObservedZipReader<'_> {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         let start = self.cursor.position();
-        self.record_entry_at(start)?;
+        self.check_read_pos(start)?;
         self.cursor.read(buf)
     }
 }
@@ -236,7 +256,7 @@ impl Read for ObservedZipReader<'_> {
 impl Seek for ObservedZipReader<'_> {
     fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> {
         let new_pos = self.cursor.seek(pos)?;
-        self.record_entry_at(new_pos)?;
+        self.check_seek_pos(new_pos)?;
         Ok(new_pos)
     }
 }
@@ -286,9 +306,7 @@ pub(crate) fn scan_with_observer(
     let mut accounting_zip = ZipArchive::new(Cursor::new(bytes))
         .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
 
-    let mut workbook_entry: Option<String> = None;
-    let mut shared_strings_entry: Option<String> = None;
-    let mut external_links = false;
+    let mut rels_entry: Option<String> = None;
     let mut spans: Vec<EntrySpan> = Vec::with_capacity(accounting_zip.len());
     let mut total_unpacked: u64 = 0;
     let mut scratch = [0u8; 8192];
@@ -304,14 +322,8 @@ pub(crate) fn scan_with_observer(
                 .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?
                 .into_owned();
             let norm = name.replace('\\', "/");
-            if norm.eq_ignore_ascii_case("xl/workbook.xml") {
-                workbook_entry = Some(name.clone());
-            }
-            if norm.eq_ignore_ascii_case("xl/sharedStrings.xml") {
-                shared_strings_entry = Some(name.clone());
-            }
-            if norm.len() >= 17 && norm[..17].eq_ignore_ascii_case("xl/externallinks/") {
-                external_links = true;
+            if norm.eq_ignore_ascii_case("_rels/.rels") {
+                rels_entry = Some(name.clone());
             }
             let header_start = raw.header_start();
             if let Some(data_start) = raw.data_start() {
@@ -353,14 +365,55 @@ pub(crate) fn scan_with_observer(
         }
     }
 
+    // Resolve the exact workbook path and `xl_path` directory via `_rels/.rels` (matching
+    // `calamine::Xlsx::read_package_relationships`), falling back to `xl/workbook.xml`.
+    let reader = ObservedZipReader::new(bytes, spans.clone(), Rc::clone(observer));
+    let mut sem_zip = ZipArchive::new(reader)
+        .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
+
+    let target_wb_path = if let Some(rels_name) = &rels_entry {
+        let mut rels_file = sem_zip
+            .by_name(rels_name)
+            .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
+        let mut rels_bytes = Vec::new();
+        read_bounded(&mut rels_file, limits.unpacked, &mut rels_bytes)?;
+        let rels_xml = std::str::from_utf8(&rels_bytes)
+            .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
+        office_document_target(rels_xml).unwrap_or_else(|| "xl/workbook.xml".to_owned())
+    } else {
+        "xl/workbook.xml".to_owned()
+    };
+
+    let xl_dir = match target_wb_path.rfind('/') {
+        Some(idx) => &target_wb_path[..=idx],
+        None => "",
+    };
+    let expected_ss_path = format!("{xl_dir}sharedStrings.xml");
+    let expected_ext_prefix = format!("{xl_dir}externallinks/").to_ascii_lowercase();
+
+    let mut workbook_entry: Option<String> = None;
+    let mut shared_strings_entry: Option<String> = None;
+    let mut external_links = false;
+    for span in &spans {
+        let norm = span.name.replace('\\', "/");
+        let norm_trimmed = norm.trim_start_matches('/');
+        if norm_trimmed.eq_ignore_ascii_case(&target_wb_path) {
+            workbook_entry = Some(span.name.clone());
+        }
+        if norm_trimmed.eq_ignore_ascii_case(&expected_ss_path) {
+            shared_strings_entry = Some(span.name.clone());
+        }
+        let lower = norm_trimmed.to_ascii_lowercase();
+        if lower.starts_with(&expected_ext_prefix) || lower.starts_with("xl/externallinks/") {
+            external_links = true;
+        }
+    }
+
     let Some(wb_name) = workbook_entry else {
         return Err(ExtractError::NotWorkbook(WorkbookRefusal::Unreadable));
     };
 
-    // 2. Semantic read of `xl/workbook.xml` through the observed semantic boundary.
-    let reader = ObservedZipReader::new(bytes, spans.clone(), Rc::clone(observer));
-    let mut sem_zip = ZipArchive::new(reader)
-        .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
+    // 2. Semantic read of the exact workbook XML part through the observed semantic boundary.
     let mut wb_file = sem_zip
         .by_name(&wb_name)
         .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
@@ -369,18 +422,6 @@ pub(crate) fn scan_with_observer(
     let wb_xml = std::str::from_utf8(&wb_bytes)
         .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
     let calc_manual = calc_mode(wb_xml);
-
-    // If `_rels/.rels` points workbook to a custom directory, locate `<dir>sharedStrings.xml`
-    // matching calamine's lookup.
-    if shared_strings_entry.is_none() {
-        for span in &spans {
-            let norm = span.name.replace('\\', "/");
-            if norm.to_ascii_lowercase().ends_with("/sharedstrings.xml") {
-                shared_strings_entry = Some(span.name.clone());
-                break;
-            }
-        }
-    }
 
     Ok(ScannedPackage {
         facts: Facts {
@@ -638,10 +679,8 @@ impl<'a> SstPreflight<'a> {
                         self.buf.clear();
                         self.state = XmlScanState::Text;
                     } else if self.buf.len() > 16 {
-                        let keep = self.buf.len() - 4;
-                        if self.buf.is_char_boundary(keep) {
-                            self.buf.drain(..keep);
-                        }
+                        let keep = floor_char_boundary(&self.buf, self.buf.len() - 4);
+                        self.buf.drain(..keep);
                     }
                 }
                 XmlScanState::Cdata => {
@@ -652,11 +691,9 @@ impl<'a> SstPreflight<'a> {
                         self.buf.clear();
                         self.state = XmlScanState::Text;
                     } else if self.buf.len() > 1024 {
-                        let flush_to = self.buf.len() - 4;
-                        if self.buf.is_char_boundary(flush_to) {
-                            self.push_decoded_bytes(flush_to)?;
-                            self.buf.drain(..flush_to);
-                        }
+                        let flush_to = floor_char_boundary(&self.buf, self.buf.len() - 4);
+                        self.push_decoded_bytes(flush_to)?;
+                        self.buf.drain(..flush_to);
                     }
                 }
                 XmlScanState::Pi => {
@@ -665,10 +702,8 @@ impl<'a> SstPreflight<'a> {
                         self.buf.clear();
                         self.state = XmlScanState::Text;
                     } else if self.buf.len() > 16 {
-                        let keep = self.buf.len() - 4;
-                        if self.buf.is_char_boundary(keep) {
-                            self.buf.drain(..keep);
-                        }
+                        let keep = floor_char_boundary(&self.buf, self.buf.len() - 4);
+                        self.buf.drain(..keep);
                     }
                 }
             }
@@ -691,12 +726,8 @@ impl<'a> SstPreflight<'a> {
         }
         let is_end = trimmed.starts_with('/');
         let is_self_closing = !is_end && trimmed.ends_with('/');
-        let inner = trimmed
-            .strip_prefix('/')
-            .unwrap_or(trimmed)
-            .strip_suffix('/')
-            .unwrap_or(trimmed)
-            .trim();
+        let stripped = trimmed.strip_prefix('/').unwrap_or(trimmed);
+        let inner = stripped.strip_suffix('/').unwrap_or(stripped).trim();
         let name_end = inner
             .find(|c: char| c.is_ascii_whitespace())
             .unwrap_or(inner.len());
@@ -765,6 +796,92 @@ impl<'a> SstPreflight<'a> {
         }
         self.check_memory_budget()
     }
+}
+
+/// Returns the largest byte index `<= pos` that lies on a UTF-8 character boundary in `s`.
+fn floor_char_boundary(s: &str, pos: usize) -> usize {
+    let mut p = pos.min(s.len());
+    while p > 0 && !s.is_char_boundary(p) {
+        p -= 1;
+    }
+    p
+}
+
+/// Scans `_rels/.rels` for the `officeDocument` relationship target (matching `calamine`'s
+/// `read_package_relationships`), normalized with `/` and no leading `/`.
+fn office_document_target(rels_xml: &str) -> Option<String> {
+    let bytes = rels_xml.as_bytes();
+    let len = bytes.len();
+    let mut i = 0;
+    while i < len {
+        while i < len && bytes[i] != b'<' {
+            i += 1;
+        }
+        if i >= len {
+            break;
+        }
+        i += 1;
+        if i >= len {
+            break;
+        }
+        if bytes[i..].starts_with(b"!--") {
+            i += 3;
+            while i + 2 < len && &bytes[i..i + 3] != b"-->" {
+                i += 1;
+            }
+            i = (i + 3).min(len);
+            continue;
+        }
+        if bytes[i] == b'?' || bytes[i] == b'!' || bytes[i] == b'/' {
+            while i < len && bytes[i] != b'>' {
+                i += 1;
+            }
+            if i < len {
+                i += 1;
+            }
+            continue;
+        }
+        let name_start = i;
+        while i < len && !bytes[i].is_ascii_whitespace() && bytes[i] != b'/' && bytes[i] != b'>' {
+            i += 1;
+        }
+        let tag_name = rels_xml.get(name_start..i).unwrap_or("");
+        let local = tag_name.rsplit(':').next().unwrap_or(tag_name);
+        let attrs_start = i;
+        let mut quote: Option<u8> = None;
+        while i < len {
+            let b = bytes[i];
+            if let Some(q) = quote {
+                if b == q {
+                    quote = None;
+                }
+                i += 1;
+            } else if b == b'"' || b == b'\'' {
+                quote = Some(b);
+                i += 1;
+            } else if b == b'>' {
+                break;
+            } else {
+                i += 1;
+            }
+        }
+        let attrs = rels_xml.get(attrs_start..i).unwrap_or("");
+        if i < len {
+            i += 1;
+        }
+        if local == "Relationship"
+            && let Some(ty) = find_attr(attrs, "Type")
+            && ty.ends_with("/officeDocument")
+            && let Some(target) = find_attr(attrs, "Target")
+        {
+            let norm = target.replace('\\', "/");
+            let trimmed = norm.trim_start_matches('/');
+            if !trimmed.is_empty() {
+                return Some(trimmed.to_owned());
+            }
+        }
+    }
+    None
 }
 
 fn decode_entity_utf8_len(entity: &str) -> Result<usize, ExtractError> {

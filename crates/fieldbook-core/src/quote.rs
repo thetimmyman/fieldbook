@@ -513,21 +513,10 @@ pub fn locator_resolves(
             let key = text.strip_prefix("rec ").unwrap_or(&text).trim();
             if extraction.method.name() == crate::extraction::methods::CSV_ROWS {
                 crate::extraction::csv_rows::resolve(extraction, key).map_err(|_| Code::Fb0311)?;
-            } else if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
-                crate::extraction::xlsx_sheets::locate::rec(extraction, key)
-                    .map_err(|_| Code::Fb0311)?;
             }
             Ok(None)
         }
-        Locator::Sheet(text) => {
-            if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
-                let body = text.strip_prefix("sheet ").unwrap_or(&text).trim();
-                crate::extraction::xlsx_sheets::locate::cells(extraction, body)
-                    .map_err(|_| Code::Fb0311)?;
-            }
-            Ok(None)
-        }
-        Locator::Field(_) | Locator::Extension { .. } => Ok(None),
+        Locator::Sheet(_) | Locator::Field(_) | Locator::Extension { .. } => Ok(None),
     }
 }
 

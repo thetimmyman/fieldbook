@@ -860,3 +860,302 @@ fn cite_check_sheet_range_outside_the_sheet_is_broken_locator() {
     );
     assert_eq!(bad_col.lines[0].verdict.status, CiteStatus::BrokenLocator);
 }
+
+fn zip_raw(parts: &[(&str, &[u8])]) -> Vec<u8> {
+    let owned: Vec<(String, Vec<u8>)> = parts
+        .iter()
+        .map(|&(k, v)| (k.to_owned(), v.to_vec()))
+        .collect();
+    zip_parts(&owned, CompressionMethod::Deflated)
+}
+
+#[test]
+fn sst_preflight_closing_rph_does_not_bypass_si_limit() {
+    // Regression for closing-tag stripping bug: `</rPh>` must exit phonetic skip mode
+    // so subsequent `<t>` text and oversized `<si>` entries are still enforced before calamine.
+    let mut sst = String::from(
+        r#"<?xml version="1.0" encoding="UTF-8"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">"#,
+    );
+    sst.push_str("<si><rPh sb=\"0\" eb=\"1\"><t>a</t></rPh><t>");
+    for _ in 0..400 {
+        sst.push('X');
+    }
+    sst.push_str("</t></si></sst>");
+
+    let bytes = zip_raw(&[
+        (
+            "[Content_Types].xml",
+            br#"<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>"#,
+        ),
+        (
+            "_rels/.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/workbook.xml",
+            br#"<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>"#,
+        ),
+        (
+            "xl/_rels/workbook.xml.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/worksheets/sheet1.xml",
+            br#"<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row></sheetData></worksheet>"#,
+        ),
+        ("xl/sharedStrings.xml", sst.as_bytes()),
+    ]);
+
+    let mut limits = Limits::DEFAULT;
+    limits.cell_text_bytes = 64;
+    let err = XlsxSheets::with_limits(50, limits)
+        .extract(&bytes, "xlsx")
+        .expect_err("oversized <t> after </rPh> must be refused");
+    assert!(matches!(err, ExtractError::TooLarge { .. }));
+}
+
+#[test]
+fn custom_office_document_target_preflights_its_shared_strings() {
+    // Regression: `_rels/.rels` pointing to `custom/workbook.xml` must preflight
+    // `custom/sharedStrings.xml`, not only hardcoded `xl/sharedStrings.xml`.
+    let mut bad_sst = String::from(
+        r#"<?xml version="1.0" encoding="UTF-8"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">"#,
+    );
+    bad_sst.push_str("<si><t>");
+    for _ in 0..300 {
+        bad_sst.push('Z');
+    }
+    bad_sst.push_str("</t></si></sst>");
+
+    let bytes = zip_raw(&[
+        (
+            "[Content_Types].xml",
+            br#"<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>"#,
+        ),
+        (
+            "_rels/.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="custom/workbook.xml"/></Relationships>"#,
+        ),
+        (
+            "custom/workbook.xml",
+            br#"<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>"#,
+        ),
+        (
+            "custom/_rels/workbook.xml.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#,
+        ),
+        (
+            "custom/worksheets/sheet1.xml",
+            br#"<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row></sheetData></worksheet>"#,
+        ),
+        ("custom/sharedStrings.xml", bad_sst.as_bytes()),
+        (
+            "xl/sharedStrings.xml",
+            br#"<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>ok</t></si></sst>"#,
+        ),
+    ]);
+
+    let mut limits = Limits::DEFAULT;
+    limits.cell_text_bytes = 64;
+    let err = XlsxSheets::with_limits(50, limits)
+        .extract(&bytes, "xlsx")
+        .expect_err("oversized custom/sharedStrings.xml must be refused before calamine");
+    assert!(matches!(err, ExtractError::TooLarge { .. }));
+}
+
+#[test]
+fn shared_string_amplification_refused_before_allocating_rows() {
+    // One 200-byte shared string referenced 20 times exceeds a 1024-byte output limit.
+    let big = "A".repeat(200);
+    let mut sheet = SheetSpec::worksheet("Amp").cell(1, 1, CellSpec::SharedString("H".to_owned()));
+    for r in 2..=21 {
+        sheet = sheet.cell(r, 1, CellSpec::SharedString(big.clone()));
+    }
+    let bytes = WorkbookBuilder::new().sheet(sheet).build();
+    let mut limits = Limits::DEFAULT;
+    limits.output_bytes = 1024;
+    let err = XlsxSheets::with_limits(50, limits)
+        .extract(&bytes, "xlsx")
+        .expect_err("amplified shared strings must fail TooLarge");
+    assert!(matches!(err, ExtractError::TooLarge { .. }));
+}
+
+#[test]
+fn disallowed_part_at_entry_zero_does_not_break_valid_workbook() {
+    // Putting `xl/vbaProject.bin` at ZIP entry 0 (offset 0) must still allow extraction
+    // with zero semantic reads of `xl/vbaProject.bin`.
+    let bytes = zip_raw(&[
+        ("xl/vbaProject.bin", b"FAKE-VBA-PAYLOAD-AT-OFFSET-ZERO"),
+        (
+            "[Content_Types].xml",
+            br#"<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>"#,
+        ),
+        (
+            "_rels/.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/workbook.xml",
+            br#"<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>"#,
+        ),
+        (
+            "xl/_rels/workbook.xml.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/worksheets/sheet1.xml",
+            br#"<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Col</t></is></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>Val</t></is></c></row></sheetData></worksheet>"#,
+        ),
+    ]);
+
+    let (res, log) = XlsxSheets::default().extract_observed(&bytes, "xlsm", &mut || {});
+    let ext = res.expect("xlsm with vbaProject.bin at offset 0 must succeed");
+    assert_eq!(ext.pages.len(), 1);
+    assert!(log.disallowed_reads.is_empty());
+    assert!(!log.entries_read.iter().any(|e| e == "xl/vbaProject.bin"));
+}
+
+#[test]
+fn sst_preflight_multibyte_utf8_in_cdata_and_comment_never_panics() {
+    // 3-byte UTF-8 CJK characters inside comments and CDATA in `sharedStrings.xml`
+    // must never trigger a UTF-8 char-boundary panic during streaming drain.
+    let cjk_comment = "漢".repeat(3000);
+    let cjk_cdata = "字".repeat(3000);
+    let sst = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><!--{cjk_comment}--><si><t><![CDATA[{cjk_cdata}]]>ok</t></si></sst>"#
+    );
+    let bytes = zip_raw(&[
+        (
+            "[Content_Types].xml",
+            br#"<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>"#,
+        ),
+        (
+            "_rels/.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/workbook.xml",
+            br#"<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>"#,
+        ),
+        (
+            "xl/_rels/workbook.xml.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/worksheets/sheet1.xml",
+            br#"<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row></sheetData></worksheet>"#,
+        ),
+        ("xl/sharedStrings.xml", sst.as_bytes()),
+    ]);
+
+    let ext = XlsxSheets::default()
+        .extract(&bytes, "xlsx")
+        .expect("multibyte UTF-8 in comment/CDATA must succeed without panicking");
+    assert_eq!(ext.pages.len(), 1);
+}
+
+fn corpus_mini_base_tree() -> Tree {
+    let mut tree = Tree::new();
+    tree.insert_bytes(
+        "corpus/corpus.toml",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/corpus.toml"),
+    );
+    tree.insert_bytes(
+        "corpus/ASSISTANT.md",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/ASSISTANT.md"),
+    );
+    tree.insert_bytes(
+        "corpus/changes.md",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/changes.md"),
+    );
+    tree.insert_bytes(
+        "corpus/registers/sources.csv",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/registers/sources.csv"),
+    );
+    tree.insert_bytes(
+        "corpus/registers/claims.csv",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/registers/claims.csv"),
+    );
+    tree.insert_bytes(
+        "corpus/registers/questions.csv",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/registers/questions.csv"),
+    );
+    tree.insert_bytes(
+        "corpus/registers/conflicts.csv",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/registers/conflicts.csv"),
+    );
+    tree.insert_bytes(
+        "corpus/registers/glossary.csv",
+        include_bytes!("../../../tests/fixtures/corpus-mini/corpus/registers/glossary.csv"),
+    );
+    tree
+}
+
+#[test]
+fn cite_check_multibyte_percent_escape_and_csv_sheet_locator() {
+    let mut tree = corpus_mini_base_tree();
+    tree.insert_bytes(
+        "corpus/sources/text/S-0001-v1/extraction.toml",
+        b"tool = \"csv-rows\"\ntool_version = \"1\"\nmethod = \"csv-rows\"\nunit = \"window\"\nwindow_rows = 50\nrow_count = 3\nvalues = \"as-written\"\npage_count = 1\nthin_pages = []\noriginal_sha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[pages]\np0001 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n",
+    );
+    tree.insert_bytes(
+        "corpus/sources/text/S-0001-v1/p0001.txt",
+        b"A\tB\n1\t2\n3\t4\n5\t6\n",
+    );
+
+    let today = CivilDate::parse("2026-06-01").expect("date");
+    let host = Host::new(tree, today);
+    let (model, _) = load(&host, &Options::default());
+    let eff = EffectivePolicy::floor(false);
+    let now = Now::new(today, 0).expect("now");
+    let Decision::Allowed(allowed) =
+        egress_check(&eff, &Dest::Handoff, None, None, now, Shipped::Never)
+    else {
+        panic!("handoff decision must be allowed");
+    };
+    let view = LabelledView::new(&model, &allowed, &ReadableStores::corpus());
+    let facts = cite_facts(&view);
+    let ev = ViewEvidence::new(&view);
+
+    // 1. Multi-byte UTF-8 right after `%` must never panic.
+    let multibyte = check_facts(
+        &facts,
+        &ev,
+        "Malformed escape [@S-0001-v1, rec %a\u{00E9}!1].",
+        None,
+    );
+    assert_eq!(multibyte.lines[0].verdict.status, CiteStatus::BrokenLocator);
+
+    // 2. `sheet` locator on a `csv-rows` version (no named sheets) is Unchecked, not BrokenLocator.
+    let csv_sheet = check_facts(
+        &facts,
+        &ev,
+        "Sheet on CSV [@S-0001-v1, sheet Rates!A1].",
+        None,
+    );
+    assert_ne!(csv_sheet.lines[0].verdict.status, CiteStatus::BrokenLocator);
+}
+
+#[test]
+fn check_extraction_huge_sheet_last_does_not_hang() {
+    // Regression: crafted `last = 4294967295` in extraction.toml must emit FB0212
+    // immediately without looping 4 billion times.
+    let mut tree = corpus_mini_base_tree();
+    tree.insert_bytes(
+        "corpus/sources/text/S-0001-v1/extraction.toml",
+        b"tool = \"xlsx-sheets\"\ntool_version = \"1\"\nmethod = \"xlsx-sheets\"\nunit = \"window\"\nwindow_rows = 50\nrow_count = 1\nvalues = \"cached\"\npage_count = 1\nthin_pages = []\noriginal_sha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[pages]\np0001 = \"0000000000000000000000000000000000000000000000000000000000000000\"\n\n[sheets.Rates]\nfirst = 1\nlast = 4294967295\nrows = 1\ncolumns = 1\n",
+    );
+    tree.insert_bytes("corpus/sources/text/S-0001-v1/p0001.txt", b"H\nV\n");
+
+    let today = CivilDate::parse("2026-06-01").expect("date");
+    let host = Host::new(tree, today);
+    let (model, mut full_report) = load(&host, &Options::default());
+    fieldbook_core::check::extraction::check(&model, &Options::default(), &mut full_report);
+    assert!(
+        full_report
+            .diagnostics
+            .iter()
+            .any(|d| d.code == fieldbook_core::check::Code::Fb0212),
+        "expected FB0212 for huge sheet.last"
+    );
+}

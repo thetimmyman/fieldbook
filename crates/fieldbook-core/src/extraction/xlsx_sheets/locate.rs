@@ -81,6 +81,9 @@ pub fn sheet_from_locator(text: &str) -> Result<(String, &str), LocateError> {
     let mut decoded = String::with_capacity(raw_sheet.len());
     let mut i = 0;
     while i < bytes.len() {
+        if bytes[i] == b';' || bytes[i] == b']' {
+            return Err(LocateError::BadEscape);
+        }
         if bytes[i] == b'%' {
             let Some(hex) = raw_sheet.get(i + 1..i + 3) else {
                 return Err(LocateError::BadEscape);
@@ -187,7 +190,7 @@ fn parse_cell_ref(s: &str) -> Result<(u32, u32), LocateError> {
 }
 
 /// Parses `[1-9][0-9]*` as `u32`, rejecting `0`, leading zeros, signs, and non-digits.
-fn parse_positive_int(s: &str) -> Option<u32> {
+pub(crate) fn parse_positive_int(s: &str) -> Option<u32> {
     let first = s.bytes().next()?;
     if !(b'1'..=b'9').contains(&first) {
         return None;
@@ -196,6 +199,24 @@ fn parse_positive_int(s: &str) -> Option<u32> {
         return None;
     }
     s.parse::<u32>().ok().filter(|&n| n >= 1)
+}
+
+/// Parses an A1 cell (`D214`) or non-degenerate range (`A2:F9`), returning `(r1, c1, r2, c2)`.
+pub(crate) fn parse_cell_or_range(cell_part: &str) -> Result<(u32, u32, u32, u32), LocateError> {
+    if let Some((left, right)) = cell_part.split_once(':') {
+        if right.contains(':') {
+            return Err(LocateError::NotACell);
+        }
+        let (r1, c1) = parse_cell_ref(left)?;
+        let (r2, c2) = parse_cell_ref(right)?;
+        if r1 > r2 || c1 > c2 || (r1 == r2 && c1 == c2) {
+            return Err(LocateError::NotACell);
+        }
+        Ok((r1, c1, r2, c2))
+    } else {
+        let (r, c) = parse_cell_ref(cell_part)?;
+        Ok((r, c, r, c))
+    }
 }
 
 /// Resolves a workbook `sheet` locator (`NAME!D214` or `NAME!A2:F9`).
@@ -208,20 +229,7 @@ pub fn cells(record: &ExtractionToml, text: &str) -> Result<Cells, LocateError> 
         return Err(LocateError::Beyond);
     };
 
-    let (r1, c1, r2, c2) = if let Some((left, right)) = cell_part.split_once(':') {
-        if right.contains(':') {
-            return Err(LocateError::NotACell);
-        }
-        let (r1, c1) = parse_cell_ref(left)?;
-        let (r2, c2) = parse_cell_ref(right)?;
-        if r1 > r2 || c1 > c2 || (r1 == r2 && c1 == c2) {
-            return Err(LocateError::NotACell);
-        }
-        (r1, c1, r2, c2)
-    } else {
-        let (r, c) = parse_cell_ref(cell_part)?;
-        (r, c, r, c)
-    };
+    let (r1, c1, r2, c2) = parse_cell_or_range(cell_part)?;
 
     let max_row = meta.rows.saturating_add(1);
     if r2 > max_row || c2 > meta.columns {
@@ -234,8 +242,11 @@ pub fn cells(record: &ExtractionToml, text: &str) -> Result<Cells, LocateError> 
             (meta.first, 1)
         } else {
             let n = r - 1;
-            let window = meta.first + (n - 1) / wr;
-            let line = ((n - 1) % wr) + 2;
+            let window = meta
+                .first
+                .checked_add((n - 1) / wr)
+                .ok_or(LocateError::Beyond)?;
+            let line = ((n - 1) % wr).checked_add(2).ok_or(LocateError::Beyond)?;
             (window, line)
         };
         rows.push(CellRow {
@@ -272,8 +283,11 @@ pub fn rec(record: &ExtractionToml, key: &str) -> Result<RowAt, LocateError> {
         return Err(LocateError::Beyond);
     }
 
-    let window = meta.first + (n - 1) / wr;
-    let line = ((n - 1) % wr) + 2;
+    let window = meta
+        .first
+        .checked_add((n - 1) / wr)
+        .ok_or(LocateError::Beyond)?;
+    let line = ((n - 1) % wr).checked_add(2).ok_or(LocateError::Beyond)?;
 
     Ok(RowAt {
         sheet: canon_name.to_owned(),

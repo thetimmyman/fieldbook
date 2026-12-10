@@ -367,14 +367,15 @@ fn check_xlsx_sheets_integrity(
                         sheet.name, sheet.rows
                     ),
                 ));
-            }
-            for j in 1..=span {
-                let win_num = sheet.first + j - 1;
-                let expected_data = sheet
-                    .rows
-                    .saturating_sub((j - 1).saturating_mul(wr))
-                    .min(wr) as usize;
-                check_window_file_lines(options, vid, folder, win_num, expected_data, report);
+            } else if sheet.last <= rec.page_count {
+                for j in 1..=span {
+                    let win_num = sheet.first + j - 1;
+                    let expected_data = sheet
+                        .rows
+                        .saturating_sub((j - 1).saturating_mul(wr))
+                        .min(wr) as usize;
+                    check_window_file_lines(options, vid, folder, win_num, expected_data, report);
+                }
             }
             expected_next_window = sheet.last.saturating_add(1);
         }

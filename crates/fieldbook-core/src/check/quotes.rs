@@ -107,15 +107,21 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
 
     let range = match quote::locator_resolves(&extraction, locator) {
         Err(code) => {
-            let reason = match Locator::parse(locator) {
-                Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
-                    format!("the page is beyond its {} pages", extraction.page_count)
+            let reason = if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS
+                && (locator.trim().starts_with("sheet ") || locator.trim().starts_with("rec "))
+            {
+                "the sheet, cell, or row does not resolve in the workbook".to_string()
+            } else {
+                match Locator::parse(locator) {
+                    Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
+                        format!("the page is beyond its {} pages", extraction.page_count)
+                    }
+                    Ok(Locator::Record(_)) => format!(
+                        "the row is not within its {} data rows",
+                        extraction.row_count.unwrap_or(0)
+                    ),
+                    _ => "the label is not in its [locators]".to_string(),
                 }
-                Ok(Locator::Record(_)) => format!(
-                    "the row is not within its {} data rows",
-                    extraction.row_count.unwrap_or(0)
-                ),
-                _ => "the label is not in its [locators]".to_string(),
             };
             let message = format!(
                 "locator `{locator}` does not resolve in the extraction of `{vid}`: {reason}"
@@ -171,37 +177,34 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                     Some(q) if !quote::normalise(q).is_empty() => q,
                     _ => return None,
                 };
-                match Locator::parse(locator) {
-                    Ok(Locator::Record(text)) => {
-                        let key = text.strip_prefix("rec ").unwrap_or(&text).trim();
-                        let Ok(at) = crate::extraction::xlsx_sheets::locate::rec(&extraction, key)
-                        else {
-                            return None;
-                        };
-                        let win_path = format!(
-                            "corpus/sources/text/{vid}/{}",
-                            crate::extraction::page_file_name(at.window)
-                        );
-                        let bytes = model.tree().get_bytes(&win_path)?;
-                        let text = std::str::from_utf8(bytes).ok()?;
-                        let row_line = text.lines().nth((at.line - 1) as usize)?;
-                        if quote::find(quote_str, &[row_line], 1..=1).is_some() {
-                            return None;
-                        }
+                let trimmed = locator.trim();
+                if let Some(key) = trimmed.strip_prefix("rec ") {
+                    let Ok(at) =
+                        crate::extraction::xlsx_sheets::locate::rec(&extraction, key.trim())
+                    else {
+                        return None;
+                    };
+                    let win_path = format!(
+                        "corpus/sources/text/{vid}/{}",
+                        crate::extraction::page_file_name(at.window)
+                    );
+                    let bytes = model.tree().get_bytes(&win_path)?;
+                    let text = std::str::from_utf8(bytes).ok()?;
+                    let row_line = text.lines().nth((at.line - 1) as usize)?;
+                    if quote::find(quote_str, &[row_line], 1..=1).is_some() {
+                        return None;
                     }
-                    Ok(Locator::Sheet(text)) => {
-                        let body = text.strip_prefix("sheet ").unwrap_or(&text).trim();
-                        let Ok(cells) =
-                            crate::extraction::xlsx_sheets::locate::cells(&extraction, body)
-                        else {
-                            return None;
-                        };
-                        let range_text = extract_sheet_range_text(model.tree(), &vid, &cells)?;
-                        if quote::find(quote_str, &[range_text.as_str()], 1..=1).is_some() {
-                            return None;
-                        }
+                } else {
+                    let body = trimmed.strip_prefix("sheet ")?;
+                    let Ok(cells) =
+                        crate::extraction::xlsx_sheets::locate::cells(&extraction, body.trim())
+                    else {
+                        return None;
+                    };
+                    let range_text = extract_sheet_range_text(model.tree(), &vid, &cells)?;
+                    if quote::find(quote_str, &[range_text.as_str()], 1..=1).is_some() {
+                        return None;
                     }
-                    _ => return None,
                 }
                 let (line, col) = claim_location(model, &claim.claim_id, "quote");
                 let message = format!(
@@ -325,11 +328,22 @@ pub fn check(model: &Model, options: &Options, report: &mut Report) {
                 continue;
             };
             if let Err(code) = quote::locator_resolves(extraction, &loc.text) {
-                let reason = match Locator::parse(&loc.text) {
-                    Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
-                        format!("the page is beyond its {} pages", extraction.page_count)
+                let reason = if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS
+                    && (loc.text.trim().starts_with("sheet ")
+                        || loc.text.trim().starts_with("rec "))
+                {
+                    "the sheet, cell, or row does not resolve in the workbook".to_string()
+                } else {
+                    match Locator::parse(&loc.text) {
+                        Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
+                            format!("the page is beyond its {} pages", extraction.page_count)
+                        }
+                        Ok(Locator::Record(_)) => format!(
+                            "the row is not within its {} data rows",
+                            extraction.row_count.unwrap_or(0)
+                        ),
+                        _ => "the label is not in its [locators]".to_string(),
                     }
-                    _ => "the label is not in its [locators]".to_string(),
                 };
                 let message = format!(
                     "citation `{}` does not resolve in the extraction of `{vid}`: {reason}",

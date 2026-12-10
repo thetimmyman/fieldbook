@@ -123,6 +123,7 @@ impl XlsxSheets {
             let mut row_map: BTreeMap<u32, BTreeMap<u32, String>> = BTreeMap::new();
             let mut max_row_idx: u32 = 0;
             let mut max_col_1: u32 = 0;
+            let mut sheet_cell_bytes: u64 = 0;
 
             while let Some(rec) = cells_reader
                 .next_cell_with_formula_metadata()
@@ -179,20 +180,28 @@ impl XlsxSheets {
                     }
                 }
 
-                // Bound raw string length before cleaning/copying where applicable.
-                if let DataRef::String(s) = &rec.value
-                    && s.len() > self.limits.cell_text_bytes
-                {
-                    return Err(ExtractError::TooLarge {
-                        bytes: s.len() as u64,
-                    });
-                }
-                if let DataRef::SharedString(s) = &rec.value
-                    && s.len() > self.limits.cell_text_bytes
-                {
-                    return Err(ExtractError::TooLarge {
-                        bytes: s.len() as u64,
-                    });
+                // Bound raw string length and running output bytes BEFORE copying into `row_map`
+                // (prevents shared-string amplification from allocating gigabytes before output check).
+                let pre_len = match &rec.value {
+                    DataRef::String(s) | DataRef::DateTimeIso(s) | DataRef::DurationIso(s) => {
+                        Some(s.len())
+                    }
+                    DataRef::SharedString(s) => Some(s.len()),
+                    _ => None,
+                };
+                if let Some(raw_len) = pre_len {
+                    if raw_len > self.limits.cell_text_bytes {
+                        return Err(ExtractError::TooLarge {
+                            bytes: raw_len as u64,
+                        });
+                    }
+                    let running = total_output_bytes
+                        .checked_add(sheet_cell_bytes)
+                        .and_then(|v| v.checked_add(raw_len as u64))
+                        .ok_or(ExtractError::TooLarge { bytes: u64::MAX })?;
+                    if running > self.limits.output_bytes {
+                        return Err(ExtractError::TooLarge { bytes: running });
+                    }
                 }
 
                 let text = cells::cell_text(&rec.value, is_1904);
@@ -203,6 +212,17 @@ impl XlsxSheets {
                 }
                 if text.is_empty() {
                     continue;
+                }
+                sheet_cell_bytes = sheet_cell_bytes
+                    .checked_add(text.len() as u64)
+                    .ok_or(ExtractError::TooLarge { bytes: u64::MAX })?;
+                let running_after = total_output_bytes
+                    .checked_add(sheet_cell_bytes)
+                    .ok_or(ExtractError::TooLarge { bytes: u64::MAX })?;
+                if running_after > self.limits.output_bytes {
+                    return Err(ExtractError::TooLarge {
+                        bytes: running_after,
+                    });
                 }
 
                 if row_idx > max_row_idx {
@@ -286,8 +306,10 @@ impl XlsxSheets {
                 let mut text = String::new();
                 text.push_str(&header_line);
                 if sheet_data_rows > 0 {
-                    let start_row = w * self.window_rows + 1; // 1-based data row = row_idx
-                    let end_row = (start_row + self.window_rows - 1).min(sheet_data_rows);
+                    let start_row = w.saturating_mul(self.window_rows).saturating_add(1);
+                    let end_row = start_row
+                        .saturating_add(self.window_rows.saturating_sub(1))
+                        .min(sheet_data_rows);
                     for r in start_row..=end_row {
                         if let Some(cols) = row_map.get(&r) {
                             append_sparse_row(&mut text, cols);
