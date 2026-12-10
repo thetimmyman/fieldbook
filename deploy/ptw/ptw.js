@@ -714,15 +714,19 @@
     updateSidebarActive(routeId);
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    if (routeId === "command") return renderCommandCenter(host, { includeReturnToLibrary: true });
-    if (routeId === "modeler") return renderModelerWorkspace(host, { fullPage: true });
-    if (routeId === "competitors") return renderCompetitorsWorkspace(host, { fullPage: true });
-    if (routeId === "pipeline") return renderPipelineWorkspace(host, { fullPage: true });
-    if (routeId === "facilities") return renderFacilitiesWorkspace(host, { fullPage: true });
-    if (routeId === "margins") return renderMarginsWorkspace(host, { fullPage: true });
-    if (routeId === "calibration") return renderCalibrationWorkspace(host, { fullPage: true });
-    if (routeId === "audit") return renderAuditWorkspace(host);
-    return renderCommandCenter(host, { includeReturnToLibrary: true });
+    const slot = el("div");
+    clear(host);
+    host.append(slot);
+
+    if (routeId === "command") return renderCommandCenter(slot, { includeReturnToLibrary: true });
+    if (routeId === "modeler") return renderModelerWorkspace(slot, { fullPage: true });
+    if (routeId === "competitors") return renderCompetitorsWorkspace(slot, { fullPage: true });
+    if (routeId === "pipeline") return renderPipelineWorkspace(slot, { fullPage: true });
+    if (routeId === "facilities") return renderFacilitiesWorkspace(slot, { fullPage: true });
+    if (routeId === "margins") return renderMarginsWorkspace(slot, { fullPage: true });
+    if (routeId === "calibration") return renderCalibrationWorkspace(slot, { fullPage: true });
+    if (routeId === "audit") return renderAuditWorkspace(slot);
+    return renderCommandCenter(slot, { includeReturnToLibrary: true });
   }
 
   // ---------------------------------------------------------------------------
@@ -2112,6 +2116,11 @@
       qIn.addEventListener("keydown", (ev) => { if (ev.key === "Enter") runFilter(); });
       calIn.addEventListener("keydown", (ev) => { if (ev.key === "Enter") runFilter(); });
 
+      const exportQs = new URLSearchParams();
+      if (filters.caliber_group) exportQs.set("caliber_group", filters.caliber_group);
+      if (filters.q) exportQs.set("q", filters.q);
+      const exportHref = `/api/ptw/export/price-ledger.csv${exportQs.toString() ? `?${exportQs.toString()}` : ""}`;
+
       container.append(
         el(
           "div",
@@ -2119,25 +2128,27 @@
           qIn,
           calIn,
           el("button", { type: "button", className: "fb-ptw-btn", onClick: runFilter }, "Filter"),
-          el("a", { className: "fb-ptw-btn", href: `/api/ptw/export/price-ledger.csv${calIn.value ? `?caliber_group=${encodeURIComponent(calIn.value)}` : ""}`, download: "price-ledger.csv" }, "Export CSV"),
+          el("a", { className: "fb-ptw-btn", href: exportHref, download: "price-ledger.csv" }, "Export CSV"),
           el("span", { className: "fb-ptw-sub" }, `Showing ${(data.items || []).length} of ${fmtInt(data.total ?? 0)}`)
         )
       );
 
       const tbl = el("table", { className: "fb-ptw-table" });
       tbl.append(
-        el("thead", null, el("tr", null, el("th", null, "FY"), el("th", null, "Family"), el("th", null, "Model"), el("th", null, "Contractor"), el("th", { className: "fb-ptw-num" }, "Unit USD"), el("th", { className: "fb-ptw-num" }, "Qty"), el("th", null, "Basis"), el("th", null, "Source")))
+        el("thead", null, el("tr", null, el("th", null, "FY"), el("th", null, "Family"), el("th", null, "Model / Item"), el("th", null, "Contractor"), el("th", { className: "fb-ptw-num" }, "Unit USD"), el("th", { className: "fb-ptw-num" }, "Qty"), el("th", null, "Basis"), el("th", null, "Source")))
       );
       const tb = el("tbody");
       for (const p of data.items || []) {
+        const modelLabel = p.round_model || p.item_title || p.line_title || "—";
+        const contractorLabel = p.contractor_norm || p.contractor || (p.is_to_be_selected ? "To be selected" : "—");
         tb.append(
           el(
             "tr",
             null,
             el("td", null, p.fiscal_year || "—"),
             el("td", null, p.caliber_group || "—"),
-            el("td", null, p.round_model || "—"),
-            el("td", null, p.contractor_norm || p.contractor || "—"),
+            el("td", null, modelLabel),
+            el("td", null, contractorLabel),
             el("td", { className: "fb-ptw-num" }, fmtExactUsd(p.unit_cost_usd)),
             el("td", { className: "fb-ptw-num" }, p.quantity_each != null ? fmtInt(p.quantity_each) : "—"),
             el("td", null, el("span", { className: "fb-ptw-pill" }, p.money_basis || "—")),
@@ -2690,6 +2701,13 @@
     let currentPanel = spec.panels[0].id;
     const subtabsBar = el("div", { className: "fb-ptw-subtabs" });
 
+    const mountPanel = (panelId) => {
+      const slot = el("div");
+      clear(panelBody);
+      panelBody.append(slot);
+      renderPanelById(slot, panelId);
+    };
+
     const renderSubtabs = () => {
       clear(subtabsBar);
       for (const p of spec.panels) {
@@ -2702,7 +2720,7 @@
               onClick: () => {
                 currentPanel = p.id;
                 renderSubtabs();
-                renderPanelById(panelBody, currentPanel);
+                mountPanel(currentPanel);
               },
             },
             p.label
@@ -2732,7 +2750,7 @@
     }
 
     if (spec.panels.length > 1) renderSubtabs();
-    renderPanelById(panelBody, currentPanel);
+    mountPanel(currentPanel);
   }
 
   function hydrateArticleFold() {
@@ -2841,12 +2859,30 @@
       }
     };
 
+    const readQueryFromLocation = () => {
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#q=")) {
+        try {
+          return decodeURIComponent(hash.slice(3).replace(/\+/g, " "));
+        } catch {
+          return hash.slice(3);
+        }
+      }
+      return new URLSearchParams(window.location.search).get("q") || input.value || "";
+    };
+
     input.addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(() => runSearch(input.value), 250);
     });
 
-    const initial = new URLSearchParams(window.location.search).get("q") || input.value;
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash || "";
+      if (h.startsWith("#intel/")) return;
+      runSearch(readQueryFromLocation());
+    });
+
+    const initial = readQueryFromLocation();
     if (initial && initial.trim().length >= 2) runSearch(initial);
   }
 
@@ -2990,7 +3026,10 @@
   function selectDrawerTab(tabId) {
     activeDrawerTab = tabId;
     renderDrawerTabs();
-    renderPanelById(bodyEl, tabId);
+    const slot = el("div");
+    clear(bodyEl);
+    bodyEl.append(slot);
+    renderPanelById(slot, tabId);
   }
 
   function openDrawerOn(action) {
