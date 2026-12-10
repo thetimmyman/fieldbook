@@ -412,12 +412,25 @@ pub fn cite_facts(view: &LabelledView) -> Vec<CiteFact> {
             .ok()
             .and_then(|vid| read_extraction(tree, &vid))
         {
-            Some(ext) => LocatorFacts {
-                available: true,
-                pages: ext.page_count,
-                labels: ext.locators.keys().cloned().collect(),
-                tables: Vec::new(),
-            },
+            Some(ext) => {
+                let tables = if ext.method.name() == crate::extraction::methods::CSV_ROWS
+                    && let Some(rows) = ext.row_count
+                {
+                    vec![TableFact {
+                        sheet: None,
+                        rows,
+                        columns: None,
+                    }]
+                } else {
+                    Vec::new()
+                };
+                LocatorFacts {
+                    available: true,
+                    pages: ext.page_count,
+                    labels: ext.locators.keys().cloned().collect(),
+                    tables,
+                }
+            }
             None => LocatorFacts::default(),
         };
         facts.push(CiteFact {

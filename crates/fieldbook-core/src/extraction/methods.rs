@@ -25,6 +25,8 @@ pub const HTML_STRIP: &str = "html-strip";
 pub const PLAIN: &str = "plain";
 /// The `supplied` method name.
 pub const SUPPLIED: &str = "supplied";
+/// The `csv-rows` method name.
+pub const CSV_ROWS: &str = "csv-rows";
 
 /// Adapter ID for the `pdftotext-layout` extractor.
 pub const PDFTOTEXT_LAYOUT_ID: &str = "pdftotext-layout@1";
@@ -32,6 +34,25 @@ pub const PDFTOTEXT_LAYOUT_ID: &str = "pdftotext-layout@1";
 pub const HTML_STRIP_ID: &str = "html-strip@1";
 /// Adapter ID for the `plain` extractor.
 pub const PLAIN_ID: &str = "plain@1";
+/// Adapter ID for the `csv-rows` extractor.
+pub const CSV_ROWS_ID: &str = "csv-rows@1";
+
+/// Keys allowed in a `csv-rows` extraction record.
+pub const CSV_ROWS_KEYS: &[&str] = &[
+    "tool",
+    "tool_version",
+    "method",
+    "page_count",
+    "thin_pages",
+    "original_sha256",
+    "pages",
+    "locators",
+    "unit",
+    "window_rows",
+    "row_count",
+    "values",
+    "values_only",
+];
 
 /// Specification of an extraction method.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -98,6 +119,14 @@ pub const METHODS: &[Method] = &[
         keys: COMMON_KEYS,
         extractor: None,
         fixture: "tests/fixtures/corpus-mini/corpus/sources/public/S-0001-v1.txt",
+    },
+    Method {
+        name: CSV_ROWS,
+        types: &["csv"],
+        locator: "rec",
+        keys: CSV_ROWS_KEYS,
+        extractor: Some(CSV_ROWS_ID),
+        fixture: "tests/fixtures/extract/csv-rows/",
     },
 ];
 
@@ -182,10 +211,15 @@ mod tests {
             .iter()
             .find(|m| m.name == HTML_STRIP)
             .expect("html-strip");
+        let csv_rows = METHODS
+            .iter()
+            .find(|m| m.name == CSV_ROWS)
+            .expect("csv-rows");
         let union_types: BTreeSet<&str> = plain
             .types
             .iter()
             .chain(html_strip.types.iter())
+            .chain(csv_rows.types.iter())
             .copied()
             .collect();
         let select_types: BTreeSet<&str> =

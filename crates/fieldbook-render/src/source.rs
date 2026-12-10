@@ -17,9 +17,10 @@ use fieldbook_core::check::quotes::{read_extraction, read_pages};
 use fieldbook_core::check::{Entry, Located};
 use fieldbook_core::cite::KeyKind;
 use fieldbook_core::egress::LabelledView;
-use fieldbook_core::extraction::{methods, section_anchor};
+use fieldbook_core::extraction::{Unit, csv_rows, methods, section_anchor, values_only_note};
 use fieldbook_core::ids::VersionId;
 use fieldbook_core::quote;
+use fieldbook_core::schema::locator::Locator;
 use fieldbook_core::schema::{Lifecycle, Register, SourceRow};
 use fieldbook_core::strings::EXTRACTION_SUPPLIED;
 
@@ -501,6 +502,29 @@ fn render_line(
     }
 }
 
+fn window_label(record: &fieldbook_core::extraction::ExtractionToml, window_num: u32) -> String {
+    let row_count = record.row_count.unwrap_or(0);
+    let window_rows = record.window_rows.unwrap_or(0);
+    let base = if row_count == 0 || window_rows == 0 {
+        "header only".to_owned()
+    } else {
+        let first = window_num
+            .saturating_sub(1)
+            .saturating_mul(window_rows)
+            .saturating_add(1);
+        if first > row_count {
+            "header only".to_owned()
+        } else {
+            let last = window_num.saturating_mul(window_rows).min(row_count);
+            format!("rows {first} to {last}")
+        }
+    };
+    match values_only_note(record) {
+        Some(note) => format!("{base}; {note}"),
+        None => base,
+    }
+}
+
 fn render_locator_view(
     vid_str: &str,
     record: &fieldbook_core::extraction::ExtractionToml,
@@ -595,14 +619,29 @@ fn render_locator_view(
         });
     }
 
-    LocatorViewTemplate {
+    let mut html = LocatorViewTemplate {
         version_id: vid_str,
         pages_sub: &pages_sub,
         thin_note,
         pages: loc_pages,
     }
     .render()
-    .unwrap_or_else(|e| unreachable!("locator-view.html is infallible: {e}"))
+    .unwrap_or_else(|e| unreachable!("locator-view.html is infallible: {e}"));
+
+    if record.unit == Unit::Window {
+        for page_idx in 0..pages.len() {
+            let page_num = u32::try_from(page_idx + 1).unwrap_or(u32::MAX);
+            let from = format!("<div class=\"loc-pageno mono\">p. {page_num}</div>");
+            let label = window_label(record, page_num);
+            let to = format!(
+                "<div class=\"loc-pageno mono\">{}</div>",
+                escape_html(&label)
+            );
+            html = html.replacen(&from, &to, 1);
+        }
+    }
+
+    html
 }
 
 /// One claim that cites the version.
@@ -822,33 +861,73 @@ fn build_view(
             }
             let mut excerpt_html = None;
             if let Some((record, pages)) = extracted_info
-                && let (Some(loc), Some(quote)) = (
-                    locator_text,
-                    claim.quote.as_deref().filter(|q| !q.is_empty()),
-                )
-                && let Ok(Some(range)) = quote::locator_resolves(record, loc)
-                && let Some(span) = quote::find(quote, pages, range)
+                && let Some(loc) = locator_text
             {
-                page_passages
-                    .entry(span.page)
-                    .or_default()
-                    .push(span.start..span.end);
-                if let Ok(p_idx) = usize::try_from(span.page.saturating_sub(1))
-                    && let Some(p_text) = pages.get(p_idx)
-                    && let Some(matched_raw) = p_text.get(span.start..span.end)
+                if let Some(quote) = claim.quote.as_deref().filter(|q| !q.is_empty())
+                    && let Ok(Some(range)) = quote::locator_resolves(record, loc)
+                    && let Some(span) = quote::find(quote, pages, range)
                 {
-                    let collapsed = matched_raw.split_whitespace().collect::<Vec<_>>().join(" ");
-                    let char_count = collapsed.chars().count();
-                    let passage = if char_count > 150 {
-                        let prefix: String = collapsed.chars().take(150).collect();
-                        format!("{prefix}…")
-                    } else {
-                        collapsed
-                    };
-                    excerpt_html = Some(format!(
-                        "<blockquote class=\"excerpt\"><mark>{}</mark></blockquote>",
-                        escape_html(&passage)
-                    ));
+                    page_passages
+                        .entry(span.page)
+                        .or_default()
+                        .push(span.start..span.end);
+                    if let Ok(p_idx) = usize::try_from(span.page.saturating_sub(1))
+                        && let Some(p_text) = pages.get(p_idx)
+                        && let Some(matched_raw) = p_text.get(span.start..span.end)
+                    {
+                        let collapsed =
+                            matched_raw.split_whitespace().collect::<Vec<_>>().join(" ");
+                        let char_count = collapsed.chars().count();
+                        let passage = if char_count > 150 {
+                            let prefix: String = collapsed.chars().take(150).collect();
+                            format!("{prefix}…")
+                        } else {
+                            collapsed
+                        };
+                        excerpt_html = Some(format!(
+                            "<blockquote class=\"excerpt\"><mark>{}</mark></blockquote>",
+                            escape_html(&passage)
+                        ));
+                    }
+                } else if record.method.name() == methods::CSV_ROWS
+                    && let Ok(Locator::Record(rec_text)) = Locator::parse(loc)
+                    && let Ok(at) = csv_rows::resolve(
+                        record,
+                        rec_text.strip_prefix("rec ").unwrap_or(&rec_text).trim(),
+                    )
+                    && let Ok(p_idx) = usize::try_from(at.window.saturating_sub(1))
+                    && let Some(p_text) = pages.get(p_idx)
+                    && let Ok(line_idx) = usize::try_from(at.line.saturating_sub(1))
+                {
+                    let lines = page_lines(p_text);
+                    if let Some(line_info) = lines.get(line_idx)
+                        && line_info.start_byte < line_info.end_byte
+                    {
+                        page_passages
+                            .entry(at.window)
+                            .or_default()
+                            .push(line_info.start_byte..line_info.end_byte);
+                        if let Some(quote) = claim.quote.as_deref().filter(|q| !q.is_empty())
+                            && quote::find(quote, &[line_info.display_text], 1..=1).is_some()
+                        {
+                            let collapsed = line_info
+                                .display_text
+                                .split_whitespace()
+                                .collect::<Vec<_>>()
+                                .join(" ");
+                            let char_count = collapsed.chars().count();
+                            let passage = if char_count > 150 {
+                                let prefix: String = collapsed.chars().take(150).collect();
+                                format!("{prefix}…")
+                            } else {
+                                collapsed
+                            };
+                            excerpt_html = Some(format!(
+                                "<blockquote class=\"excerpt\"><mark>{}</mark></blockquote>",
+                                escape_html(&passage)
+                            ));
+                        }
+                    }
                 }
             }
             let effective = if is_superseded {

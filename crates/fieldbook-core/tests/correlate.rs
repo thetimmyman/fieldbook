@@ -102,6 +102,7 @@ fn candidate(pages: &[&str]) -> Candidate {
                     text: (*text).to_owned(),
                 })
                 .collect(),
+            table: None,
         }),
     }
 }

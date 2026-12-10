@@ -47,17 +47,13 @@ pub const fn error_name(error: &ExtractError) -> &'static str {
     }
 }
 
-/// The vectors of the text adapters (`Plain`, `HtmlStrip`): empty input is one thin page, and
-/// bytes that are not valid UTF-8 are `NotText`.
-pub fn text_vectors() -> Vec<Vector> {
+/// Shared empty and malformed byte vectors with the adapter's expected empty-input outcome.
+pub fn vectors_with_empty(empty: Expect) -> Vec<Vector> {
     vec![
         Vector {
-            name: "empty input is one thin page",
+            name: "empty input",
             input: Vec::new(),
-            expect: Expect::Pages {
-                pages: 1,
-                thin: vec![1],
-            },
+            expect: empty,
         },
         Vector {
             name: "invalid UTF-8 is not text",
@@ -65,6 +61,15 @@ pub fn text_vectors() -> Vec<Vector> {
             expect: Expect::Refused("NotText"),
         },
     ]
+}
+
+/// The vectors of the text adapters (`Plain`, `HtmlStrip`): empty input is one thin page, and
+/// bytes that are not valid UTF-8 are `NotText`.
+pub fn text_vectors() -> Vec<Vector> {
+    vectors_with_empty(Expect::Pages {
+        pages: 1,
+        thin: vec![1],
+    })
 }
 
 /// Runs the shared contract over `extractor`:

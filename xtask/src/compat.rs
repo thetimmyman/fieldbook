@@ -1189,6 +1189,7 @@ fn run_correlator_vector(input_str: &str) -> String {
                 number: 1,
                 text: parsed.text,
             }],
+            table: None,
         }),
     };
     let failing = FailingIndex;
@@ -1302,7 +1303,9 @@ fn run_vector(
             let port = binding.id.port.as_deref().unwrap_or("");
             let id = binding.id.id.as_str();
             match (port, id) {
-                ("extractor", "plain@1") | ("extractor", "html-strip@1") => {
+                ("extractor", "plain@1")
+                | ("extractor", "html-strip@1")
+                | ("extractor", "csv-rows@1") => {
                     let parsed: ExtractorCaseInput = toml::from_str(input_str).map_err(|e| {
                         format!(
                             "binding `{}` case `{case_id}` invalid extractor input: {e}",
@@ -1800,6 +1803,7 @@ fn run_vector(
                                     text,
                                 })
                                 .collect(),
+                            table: None,
                         }),
                     };
                     let vocab = fieldbook_core::pipeline::Vocab::from_schema();

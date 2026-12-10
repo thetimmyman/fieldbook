@@ -111,6 +111,10 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
                     format!("the page is beyond its {} pages", extraction.page_count)
                 }
+                Ok(Locator::Record(_)) => format!(
+                    "the row is not within its {} data rows",
+                    extraction.row_count.unwrap_or(0)
+                ),
                 _ => "the label is not in its [locators]".to_string(),
             };
             let message = format!(
@@ -126,7 +130,44 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 message,
             ));
         }
-        Ok(None) => return None,
+        Ok(None) => {
+            if extraction.method.name() == crate::extraction::methods::CSV_ROWS
+                && let Ok(Locator::Record(rec_text)) = Locator::parse(locator)
+            {
+                let key = rec_text.strip_prefix("rec ").unwrap_or(&rec_text).trim();
+                let Ok(at) = crate::extraction::csv_rows::resolve(&extraction, key) else {
+                    return None;
+                };
+                let quote_str = match claim.quote.as_deref() {
+                    Some(q) if !quote::normalise(q).is_empty() => q,
+                    _ => return None,
+                };
+                let win_path = format!(
+                    "corpus/sources/text/{vid}/{}",
+                    crate::extraction::page_file_name(at.window)
+                );
+                let bytes = model.tree().get_bytes(&win_path)?;
+                let text = std::str::from_utf8(bytes).ok()?;
+                let row_line = text.lines().nth((at.line - 1) as usize)?;
+                if quote::find(quote_str, &[row_line], 1..=1).is_some() {
+                    return None;
+                }
+                let (line, col) = claim_location(model, &claim.claim_id, "quote");
+                let message = format!(
+                    "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
+                    claim.claim_id
+                );
+                return Some(Diagnostic::new(
+                    Code::Fb0308,
+                    false,
+                    register_path(Register::Claims),
+                    line,
+                    col,
+                    message,
+                ));
+            }
+            return None;
+        }
         Ok(Some(r)) => r,
     };
 
@@ -302,6 +343,7 @@ mod tests {
         let extraction = Extraction {
             method: "plain",
             pages: page_texts,
+            table: None,
         };
         let mut kept_locators = BTreeMap::new();
         for &(label, first, last) in locators {
@@ -874,6 +916,301 @@ mod tests {
                 .diagnostics
                 .iter()
                 .any(|d| (d.code == Code::Fb0304 || d.code == Code::Fb0308) && d.line == 2)
+        );
+    }
+
+    fn tree_with_csv_rows(
+        csv: &[u8],
+        window_rows: u32,
+        loc_type: &str,
+        locator: &str,
+        quote_text: &str,
+    ) -> Tree {
+        use crate::extraction::Extractor;
+        let mut tree = mini_tree();
+        let sha = crate::hash::sha256_hex(csv);
+        let sources = format!(
+            "{MINI_SOURCES_CSV}S-0099,1,synthetic-csv,\"Synthetic CSV\",Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0099-v1.csv,{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        );
+        tree.insert_bytes("corpus/registers/sources.csv", sources.as_bytes());
+        tree.insert_bytes("corpus/sources/public/S-0099-v1.csv", csv);
+        tree.insert_dir("corpus/sources/text/S-0099-v1");
+
+        let extraction = crate::extraction::csv_rows::CsvRows::new(window_rows)
+            .extract(csv, "csv")
+            .expect("extract csv");
+        let record = build_record(&extraction, "csv-rows", "1", &sha, &BTreeMap::new());
+        tree.insert_bytes(
+            "corpus/sources/text/S-0099-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        for page in &extraction.pages {
+            let fname = crate::extraction::page_file_name(page.number);
+            tree.insert_bytes(
+                format!("corpus/sources/text/S-0099-v1/{fname}"),
+                page.text.as_bytes(),
+            );
+        }
+
+        let claims = format!(
+            "{MINI_CLAIMS_CSV}CL-CMP-0099,cmp,fact,Synthetic CSV claim.,2026-02-01,S-0099,1,{loc_type},{locator},{quote_text},false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n"
+        );
+        tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
+        tree
+    }
+
+    #[test]
+    fn rec_resolves_to_its_window_and_line() {
+        let mut rec = ExtractionToml {
+            tool: "csv-rows".to_owned(),
+            tool_version: "1".to_owned(),
+            method: crate::extraction::ExtractionMethod::parse(
+                crate::extraction::methods::CSV_ROWS,
+            ),
+            page_count: 3,
+            thin_pages: Vec::new(),
+            original_sha256: "0".repeat(64),
+            pages: BTreeMap::new(),
+            locators: BTreeMap::new(),
+            unit: crate::extraction::Unit::Window,
+            window_rows: Some(50),
+            row_count: Some(120),
+            values: Some(crate::extraction::Values::AsWritten),
+            values_only: false,
+            values_only_raw: None,
+            method_data: None,
+            extra: BTreeMap::new(),
+        };
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "1"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 1,
+                window: 1,
+                line: 2
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "50"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 50,
+                window: 1,
+                line: 51
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "51"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 51,
+                window: 2,
+                line: 2
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "100"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 100,
+                window: 2,
+                line: 51
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "101"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 101,
+                window: 3,
+                line: 2
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "120"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 120,
+                window: 3,
+                line: 21
+            })
+        );
+
+        rec.window_rows = Some(7);
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "1"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 1,
+                window: 1,
+                line: 2
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "7"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 7,
+                window: 1,
+                line: 8
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "8"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 8,
+                window: 2,
+                line: 2
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "50"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 50,
+                window: 8,
+                line: 2
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "51"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 51,
+                window: 8,
+                line: 3
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "100"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 100,
+                window: 15,
+                line: 3
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "101"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 101,
+                window: 15,
+                line: 4
+            })
+        );
+        assert_eq!(
+            crate::extraction::csv_rows::resolve(&rec, "120"),
+            Ok(crate::extraction::csv_rows::RecAt {
+                n: 120,
+                window: 18,
+                line: 2
+            })
+        );
+    }
+
+    #[test]
+    fn rec_zero_is_fb0311() {
+        let csv = b"sku,item\nA-1,Bolt\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec 0", "Bolt");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn rec_beyond_row_count_is_fb0311() {
+        let csv = b"sku,item\nA-1,Bolt\nA-2,Nut\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec 3", "Nut");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn rec_with_a_non_number_is_fb0311() {
+        let csv = b"sku,item\nA-1,Bolt\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec abc", "Bolt");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn rec_with_a_sign_a_leading_zero_or_a_range_is_fb0311() {
+        let csv = b"sku,item\nA-1,Bolt\nA-2,Nut\n";
+        for bad in ["rec +1", "rec -1", "rec 01", "rec 1-2", "rec 1.5"] {
+            let tree = tree_with_csv_rows(csv, 50, "record_key", bad, "Bolt");
+            let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+            assert!(
+                report.diagnostics.iter().any(|d| d.code == Code::Fb0311),
+                "expected FB0311 for {bad:?}: {:?}",
+                report.diagnostics
+            );
+        }
+    }
+
+    #[test]
+    fn quote_in_the_row_matches() {
+        let csv = b"sku,item,price\nA-1,Bolt,12.50\nA-2,Nut,3.25\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec 2", "Nut");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "expected clean quote match: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn quote_from_another_row_is_fb0308() {
+        let csv = b"sku,item,price\nA-1,Bolt,12.50\nA-2,Nut,3.25\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec 1", "Nut");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0308));
+    }
+
+    #[test]
+    fn quote_across_two_cells_matches_with_a_space() {
+        let csv = b"sku,item,price\nA-1,Bolt,12.50\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec 1", "Bolt 12.50");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "expected cross-cell quote match: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn quote_in_the_header_is_not_a_row() {
+        let csv = b"sku,header_only_word\nA-1,Bolt\n";
+        let tree = tree_with_csv_rows(csv, 50, "record_key", "rec 1", "header_only_word");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0308));
+    }
+
+    #[test]
+    fn rec_on_a_plain_text_version_is_not_read() {
+        let mut tree = tree_with_both_sections();
+        let claims = format!(
+            "{MINI_CLAIMS_CSV}CL-CMP-0099,cmp,fact,Synthetic claim.,2026-02-01,S-0001,1,record_key,rec 999,not in text,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n"
+        );
+        tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "rec on plain version must not be read: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn sheet_on_csv_rows_is_not_read() {
+        let csv = b"sku,item\nA-1,Bolt\n";
+        let tree = tree_with_csv_rows(csv, 50, "sheet_cell", "sheet Prices cell B2", "not in text");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "sheet on csv-rows must not be read: {:?}",
+            report.diagnostics
         );
     }
 }

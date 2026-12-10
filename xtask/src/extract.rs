@@ -10,7 +10,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use fieldbook_core::extraction::methods::{PDFTOTEXT_LAYOUT, PDFTOTEXT_LAYOUT_ID};
+use fieldbook_core::extraction::csv_rows::CsvRows;
+use fieldbook_core::extraction::methods::{
+    CSV_ROWS, CSV_ROWS_ID, PDFTOTEXT_LAYOUT, PDFTOTEXT_LAYOUT_ID,
+};
 use fieldbook_core::extraction::{
     ExtractError, Extraction, ExtractionToml, Extractor, LocatorPages, MAX_ORIGINAL_BYTES,
     PageText, SUPPLIED_TOOL, SUPPLIED_TOOL_VERSION, build_record, page_file_name,
@@ -152,6 +155,7 @@ impl Extractor for PdftotextLayout {
         Ok(Extraction {
             method: PDFTOTEXT_LAYOUT,
             pages,
+            table: None,
         })
     }
 }
@@ -212,12 +216,9 @@ fn find_stored_original(root: &Path, id: &str) -> Result<OriginalFile, String> {
     ))
 }
 
-fn read_kept_locators(
-    toml_path: &Path,
-    id: &str,
-) -> Result<BTreeMap<String, LocatorPages>, String> {
+fn read_existing_record(toml_path: &Path, id: &str) -> Result<Option<ExtractionToml>, String> {
     if !toml_path.exists() {
-        return Ok(BTreeMap::new());
+        return Ok(None);
     }
     let bytes = std::fs::read(toml_path)
         .map_err(|err| format!("{id}: the existing extraction.toml cannot be read (1:1: {err})"))?;
@@ -226,7 +227,16 @@ fn read_kept_locators(
     })?;
     let record = ExtractionToml::parse(text)
         .map_err(|err| format!("{id}: the existing extraction.toml cannot be read ({err})"))?;
-    Ok(record.locators)
+    Ok(Some(record))
+}
+
+fn read_kept_locators(
+    toml_path: &Path,
+    id: &str,
+) -> Result<BTreeMap<String, LocatorPages>, String> {
+    Ok(read_existing_record(toml_path, id)?
+        .map(|record| record.locators)
+        .unwrap_or_default())
 }
 
 fn write_file(path: &Path, content: &[u8]) -> Result<(), String> {
@@ -332,8 +342,30 @@ fn extract_one_with(
     let head_len = 512.min(bytes.len());
     let head = bytes.get(..head_len).unwrap_or(&[]);
 
+    let text_dir = root.join("corpus/sources/text").join(id);
+    let toml_path = text_dir.join("extraction.toml");
+    let existing = match read_existing_record(&toml_path, id) {
+        Ok(rec) => rec,
+        Err(e) => {
+            err.push(e);
+            return OneOutcome::Failure;
+        }
+    };
+    let custom_csv = existing
+        .as_ref()
+        .filter(|rec| {
+            override_extractor.is_none()
+                && lower_ext == "csv"
+                && rec.method.name() == CSV_ROWS
+                && rec.window_rows.is_some_and(|w| w >= 1)
+        })
+        .and_then(|rec| rec.window_rows)
+        .map(CsvRows::new);
+
     let (extractor, is_pdf): (&dyn Extractor, bool) = if let Some(extor) = override_extractor {
         (extor, false)
+    } else if let Some(ref csv) = custom_csv {
+        (csv, false)
     } else if let Some(extor) = select(&lower_ext, head) {
         (extor, false)
     } else if lower_ext == "pdf" {
@@ -349,6 +381,10 @@ fn extract_one_with(
     let extraction = match extractor.extract(&bytes, &lower_ext) {
         Ok(e) => e,
         Err(ExtractError::ToolMissing(name)) => return OneOutcome::ToolMissing(name),
+        Err(ExtractError::NotText) if extractor.id() == CSV_ROWS_ID => {
+            err.push(format!("{}: not text; save as CSV UTF-8", extractor.id()));
+            return OneOutcome::Failure;
+        }
         Err(e) => {
             err.push(format!("{}: {}: {e}", extractor.id(), orig.file_name));
             return OneOutcome::Failure;
@@ -384,16 +420,7 @@ fn extract_one_with(
     };
 
     let original_sha256 = fieldbook_core::hash::sha256_hex(&bytes);
-
-    let text_dir = root.join("corpus/sources/text").join(id);
-    let toml_path = text_dir.join("extraction.toml");
-    let kept = match read_kept_locators(&toml_path, id) {
-        Ok(k) => k,
-        Err(e) => {
-            err.push(e);
-            return OneOutcome::Failure;
-        }
-    };
+    let kept = existing.map(|rec| rec.locators).unwrap_or_default();
 
     let record = build_record(&extraction, &tool, &tool_version, &original_sha256, &kept);
 
@@ -1561,6 +1588,198 @@ Synthetic section text for the extraction tests, long enough that no page is thi
         assert!(
             !text_dir(dir.path(), "S-0001-v1").exists(),
             "must write no folder when extractor returns ExtractError::Missing"
+        );
+    }
+
+    fn copy_dir_all(src: &Path, dst: &Path) {
+        std::fs::create_dir_all(dst).expect("create dir");
+        for entry in std::fs::read_dir(src).expect("read dir") {
+            let entry = entry.expect("dir entry");
+            let from = entry.path();
+            let to = dst.join(entry.file_name());
+            if from.is_dir() {
+                copy_dir_all(&from, &to);
+            } else {
+                std::fs::copy(&from, &to).expect("copy file");
+            }
+        }
+    }
+
+    fn corpus_mini_with_csv(csv_bytes: &[u8]) -> tempfile::TempDir {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let tmp = tempfile::tempdir().expect("tempdir");
+        copy_dir_all(&repo_root.join("tests/fixtures/corpus-mini"), tmp.path());
+
+        let sha = fieldbook_core::hash::sha256_hex(csv_bytes);
+        let sources_path = tmp.path().join("corpus/registers/sources.csv");
+        let mut sources = std::fs::read_to_string(&sources_path).expect("read sources.csv");
+        sources.push_str(&format!(
+            "S-0099,1,synthetic-csv,Synthetic CSV table,Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0099-v1.csv,{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        ));
+        std::fs::write(&sources_path, sources).expect("write sources.csv");
+        std::fs::write(
+            tmp.path().join("corpus/sources/public/S-0099-v1.csv"),
+            csv_bytes,
+        )
+        .expect("write S-0099-v1.csv");
+
+        let claims_path = tmp.path().join("corpus/registers/claims.csv");
+        let mut claims = std::fs::read_to_string(&claims_path).expect("read claims.csv");
+        claims.push_str(
+            "CL-EST-0099,est,fact,Synthetic washer price is 10.50.,2026-02-01,S-0099,1,record_key,rec 2,\"Washer, flat\",false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n",
+        );
+        std::fs::write(&claims_path, claims).expect("write claims.csv");
+        tmp
+    }
+
+    #[test]
+    fn csv_is_cut_into_windows() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/csv-rows");
+        let orig = std::fs::read(fix.join("original.csv")).expect("read original.csv");
+        let dir = corpus_mini_with_csv(&orig);
+
+        let outcome = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let out_dir = text_dir(dir.path(), "S-0099-v1");
+        for name in ["extraction.toml", "p0001.txt", "p0002.txt", "p0003.txt"] {
+            let got = std::fs::read(out_dir.join(name)).expect("read output");
+            let want = std::fs::read(fix.join("expected").join(name)).expect("read expected");
+            assert_eq!(got, want, "file {name} differs from fixture");
+        }
+    }
+
+    #[test]
+    fn a_utf16_csv_gives_the_same_text() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/csv-rows");
+        let orig16 = std::fs::read(fix.join("original-utf16.csv")).expect("read original-utf16");
+        let dir = corpus_mini_with_csv(&orig16);
+
+        let outcome = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let out_dir = text_dir(dir.path(), "S-0099-v1");
+        for name in ["p0001.txt", "p0002.txt", "p0003.txt"] {
+            let got = std::fs::read(out_dir.join(name)).expect("read output");
+            let want = std::fs::read(fix.join("expected").join(name)).expect("read expected");
+            assert_eq!(got, want, "UTF-16 text file {name} differs");
+        }
+    }
+
+    #[test]
+    fn rerun_keeps_window_rows() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/csv-rows");
+        let orig = std::fs::read(fix.join("original.csv")).expect("read original.csv");
+        let dir = corpus_mini_with_csv(&orig);
+
+        let first = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(first.exit, 0, "err: {:?}", first.err);
+
+        // Change window_rows in extraction.toml to 25, then rerun extract.
+        let toml_path = text_dir(dir.path(), "S-0099-v1").join("extraction.toml");
+        let toml_text = std::fs::read_to_string(&toml_path).expect("read toml");
+        std::fs::write(
+            &toml_path,
+            toml_text.replace("window_rows = 50", "window_rows = 25"),
+        )
+        .expect("write modified toml");
+
+        let second = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(second.exit, 0, "err: {:?}", second.err);
+
+        let reread = std::fs::read_to_string(&toml_path).expect("reread toml");
+        let parsed = ExtractionToml::parse(&reread).expect("parse toml");
+        assert_eq!(parsed.window_rows, Some(25));
+        assert_eq!(parsed.page_count, 5);
+    }
+
+    #[test]
+    fn a_csv_that_is_not_text_writes_nothing_and_exits_1() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let bad = std::fs::read(
+            repo_root.join("tests/fixtures/extract/csv-rows/known-bad/windows-1252.csv"),
+        )
+        .expect("read windows-1252.csv");
+        let dir = corpus_mini_with_csv(&bad);
+
+        let outcome = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(outcome.exit, 1);
+        assert!(
+            outcome
+                .err
+                .iter()
+                .any(|line| line.contains("csv-rows@1: not text; save as CSV UTF-8")),
+            "unexpected err: {:?}",
+            outcome.err
+        );
+        assert!(!text_dir(dir.path(), "S-0099-v1").exists());
+    }
+
+    #[test]
+    fn a_table_over_the_limit_writes_nothing() {
+        let mut csv = String::from("a\n");
+        for _ in 0..=fieldbook_core::extraction::csv_rows::MAX_DATA_ROWS {
+            csv.push_str("1\n");
+        }
+        let dir = corpus_mini_with_csv(csv.as_bytes());
+
+        let outcome = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(outcome.exit, 1);
+        assert!(
+            outcome.err.iter().any(|line| line.contains("csv-rows@1:")),
+            "unexpected err: {:?}",
+            outcome.err
+        );
+        assert!(!text_dir(dir.path(), "S-0099-v1").exists());
+    }
+
+    #[test]
+    fn csv_extraction_passes_check() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/csv-rows");
+        let orig = std::fs::read(fix.join("original.csv")).expect("read original.csv");
+        let dir = corpus_mini_with_csv(&orig);
+
+        let outcome = run(dir.path(), &["S-0099-v1"], &settings());
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let today_str = std::fs::read_to_string(dir.path().join("TODAY"))
+            .expect("read TODAY")
+            .trim()
+            .to_owned();
+        let today = fieldbook_core::date::CivilDate::parse(&today_str).expect("parse TODAY");
+        let mut tree = fieldbook_core::check::Tree::new();
+        fn load_dir(root: &Path, dir: &Path, tree: &mut fieldbook_core::check::Tree) {
+            for entry in std::fs::read_dir(dir).expect("read_dir") {
+                let entry = entry.expect("entry");
+                let path = entry.path();
+                let rel = path
+                    .strip_prefix(root)
+                    .expect("strip prefix")
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                if path.is_dir() {
+                    tree.insert_dir(&rel);
+                    load_dir(root, &path, tree);
+                } else {
+                    tree.insert_bytes(&rel, std::fs::read(&path).expect("read file"));
+                }
+            }
+        }
+        tree.insert_dir("corpus");
+        load_dir(dir.path(), &dir.path().join("corpus"), &mut tree);
+
+        let report = fieldbook_core::check::run(
+            &fieldbook_core::check::Host::new(tree, today),
+            &fieldbook_core::check::Options::new(true),
+        );
+        assert!(
+            report.is_ok(),
+            "check --strict --today {today_str} failed:\n{}",
+            report.render_text()
         );
     }
 }

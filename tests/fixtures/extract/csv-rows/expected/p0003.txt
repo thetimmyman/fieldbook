@@ -1,0 +1,21 @@
+sku	item	unit_price	notes
+ITEM-101	Part 101	35.25	batch 11
+ITEM-102	Part 102	35.50	batch 11
+ITEM-103	Part 103	35.75	batch 11
+ITEM-104	Part 104	36.00	batch 11
+ITEM-105	Part 105	36.25	batch 11
+ITEM-106	Part 106	36.50	batch 11
+ITEM-107	Part 107	36.75	batch 11
+ITEM-108	Part 108	37.00	batch 11
+ITEM-109	Part 109	37.25	batch 11
+ITEM-110	Part 110	37.50	batch 11
+ITEM-111	Part 111	37.75	batch 12
+ITEM-112	Part 112	38.00	batch 12
+ITEM-113	Part 113	38.25	batch 12
+ITEM-114	Part 114	38.50	batch 12
+ITEM-115	Part 115	38.75	batch 12
+ITEM-116	Part 116	39.00	batch 12
+ITEM-117	Part 117	39.25	batch 12
+ITEM-118	Part 118	39.50	batch 12
+ITEM-119	Part 119	39.75	batch 12
+ITEM-120	Part 120	40.00	batch 12
