@@ -1,0 +1,33 @@
+tool = "xlsx-sheets"
+tool_version = "1"
+method = "xlsx-sheets"
+page_count = 5
+thin_pages = []
+original_sha256 = "6dbf2ff1ea65ad4b5248a54489eb8d92a4b3b76b1888cfa7bd41754495c58103"
+unit = "window"
+window_rows = 50
+row_count = 123
+values = "cached"
+flags = ["formulas"]
+[pages]
+p0001 = "a26ab4b0a28431664aba0fb8f5ac006b4a40f213dc6a5f297591dec3f613f0f1"
+p0002 = "fb74a2cb21dcd69671b9deb9d2c27e7bd271ccc822563b0ab1a09cb1e27ef8fc"
+p0003 = "5fa36c488200d16c1c3c5c20f5fe5aa73c20f214c20a2da3d42578e82b897f5a"
+p0004 = "077427f84a938fd1069ea70a54b8df60793feb4fa7f45ac06a2663e2449a8c3a"
+p0005 = "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+[sheets."Blank"]
+first = 5
+last = 5
+rows = 0
+columns = 0
+[sheets."Notes"]
+first = 4
+last = 4
+rows = 3
+columns = 2
+hidden = true
+[sheets."Rates"]
+first = 1
+last = 3
+rows = 120
+columns = 6

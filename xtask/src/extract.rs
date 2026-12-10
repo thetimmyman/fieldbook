@@ -12,8 +12,9 @@ use std::process::{Command, Stdio};
 
 use fieldbook_core::extraction::csv_rows::CsvRows;
 use fieldbook_core::extraction::methods::{
-    CSV_ROWS, CSV_ROWS_ID, PDFTOTEXT_LAYOUT, PDFTOTEXT_LAYOUT_ID,
+    CSV_ROWS, CSV_ROWS_ID, PDFTOTEXT_LAYOUT, PDFTOTEXT_LAYOUT_ID, XLSX_SHEETS, XLSX_SHEETS_ID,
 };
+use fieldbook_core::extraction::xlsx_sheets::XlsxSheets;
 use fieldbook_core::extraction::{
     ExtractError, Extraction, ExtractionToml, Extractor, LocatorPages, MAX_ORIGINAL_BYTES,
     PageText, SUPPLIED_TOOL, SUPPLIED_TOOL_VERSION, build_record, page_file_name,
@@ -361,11 +362,23 @@ fn extract_one_with(
         })
         .and_then(|rec| rec.window_rows)
         .map(CsvRows::new);
+    let custom_xlsx = existing
+        .as_ref()
+        .filter(|rec| {
+            override_extractor.is_none()
+                && matches!(lower_ext.as_str(), "xlsx" | "xlsm" | "xls" | "xlsb")
+                && rec.method.name() == XLSX_SHEETS
+                && rec.window_rows.is_some_and(|w| w >= 1)
+        })
+        .and_then(|rec| rec.window_rows)
+        .map(XlsxSheets::new);
 
     let (extractor, is_pdf): (&dyn Extractor, bool) = if let Some(extor) = override_extractor {
         (extor, false)
     } else if let Some(ref csv) = custom_csv {
         (csv, false)
+    } else if let Some(ref xlsx) = custom_xlsx {
+        (xlsx, false)
     } else if let Some(extor) = select(&lower_ext, head) {
         (extor, false)
     } else if lower_ext == "pdf" {
@@ -383,6 +396,10 @@ fn extract_one_with(
         Err(ExtractError::ToolMissing(name)) => return OneOutcome::ToolMissing(name),
         Err(ExtractError::NotText) if extractor.id() == CSV_ROWS_ID => {
             err.push(format!("{}: not text; save as CSV UTF-8", extractor.id()));
+            return OneOutcome::Failure;
+        }
+        Err(e) if extractor.id() == XLSX_SHEETS_ID => {
+            err.push(format!("{}: {e}", extractor.id()));
             return OneOutcome::Failure;
         }
         Err(e) => {
@@ -973,7 +990,7 @@ Synthetic section text for the extraction tests, long enough that no page is thi
 
     #[test]
     fn a_type_with_no_extractor_names_the_fallback() {
-        let tmp = corpus_with("S-0001-v1", "xlsx", b"synthetic xlsx content");
+        let tmp = corpus_with("S-0001-v1", "ods", b"synthetic ods content");
         let outcome = run(tmp.path(), &["S-0001-v1"], &settings());
         assert_eq!(outcome.exit, 1);
         assert!(outcome.err.iter().any(|line| line.contains("--source")));
@@ -1781,5 +1798,258 @@ Synthetic section text for the extraction tests, long enough that no page is thi
             "check --strict --today {today_str} failed:\n{}",
             report.render_text()
         );
+    }
+
+    fn corpus_mini_with_workbook(
+        orig_bytes: &[u8],
+        ext: &str,
+        claims_extra: &str,
+    ) -> tempfile::TempDir {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let mini = repo_root.join("tests/fixtures/corpus-mini");
+        let dir = tempfile::tempdir().expect("tempdir");
+        copy_dir_all(&mini, dir.path());
+
+        let sha = fieldbook_core::hash::sha256_hex(orig_bytes);
+        let file_name = format!("S-0098-v1.{ext}");
+        let orig_path = dir.path().join("corpus/sources/public").join(&file_name);
+        std::fs::write(&orig_path, orig_bytes).expect("write workbook original");
+
+        let sources_path = dir.path().join("corpus/registers/sources.csv");
+        let mut sources = std::fs::read_to_string(&sources_path).expect("read sources.csv");
+        sources.push_str(&format!(
+            "S-0098,1,synthetic-xlsx,Synthetic Workbook,Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,{file_name},{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        ));
+        std::fs::write(&sources_path, sources).expect("write sources.csv");
+
+        if !claims_extra.is_empty() {
+            let claims_path = dir.path().join("corpus/registers/claims.csv");
+            let mut claims = std::fs::read_to_string(&claims_path).expect("read claims.csv");
+            claims.push_str(claims_extra);
+            std::fs::write(&claims_path, claims).expect("write claims.csv");
+        }
+        dir
+    }
+
+    #[test]
+    fn a_workbook_is_cut_into_windows() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/xlsx-sheets");
+        let orig = std::fs::read(fix.join("original.xlsx")).expect("read original.xlsx");
+        let dir = corpus_mini_with_workbook(&orig, "xlsx", "");
+
+        let outcome = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let tdir = text_dir(dir.path(), "S-0098-v1");
+        for name in [
+            "extraction.toml",
+            "p0001.txt",
+            "p0002.txt",
+            "p0003.txt",
+            "p0004.txt",
+            "p0005.txt",
+        ] {
+            let actual = std::fs::read(tdir.join(name)).expect(name);
+            let expected = std::fs::read(fix.join("expected").join(name)).expect(name);
+            assert_eq!(actual, expected, "{name} byte mismatch");
+        }
+    }
+
+    #[test]
+    fn a_workbook_extraction_passes_check() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/xlsx-sheets");
+        let orig = std::fs::read(fix.join("original.xlsx")).expect("read original.xlsx");
+        let claims_extra = "\
+CL-EST-0098,est,fact,Synthetic workbook rate is 41.2.,2026-02-01,S-0098,1,sheet_cells,sheet Rates!C2,41.2,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.
+CL-EST-0099,est,fact,Synthetic workbook row 1 has break note.,2026-02-01,S-0098,1,record_key,rec Rates!1,First row with break,false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.
+";
+        let dir = corpus_mini_with_workbook(&orig, "xlsx", claims_extra);
+
+        let outcome = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let today_str = std::fs::read_to_string(dir.path().join("TODAY"))
+            .expect("read TODAY")
+            .trim()
+            .to_owned();
+        let today = fieldbook_core::date::CivilDate::parse(&today_str).expect("parse TODAY");
+        let mut tree = fieldbook_core::check::Tree::new();
+        fn load_dir(root: &Path, dir: &Path, tree: &mut fieldbook_core::check::Tree) {
+            for entry in std::fs::read_dir(dir).expect("read_dir") {
+                let entry = entry.expect("entry");
+                let path = entry.path();
+                let rel = path
+                    .strip_prefix(root)
+                    .expect("strip prefix")
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                if path.is_dir() {
+                    tree.insert_dir(&rel);
+                    load_dir(root, &path, tree);
+                } else {
+                    tree.insert_bytes(&rel, std::fs::read(&path).expect("read file"));
+                }
+            }
+        }
+        tree.insert_dir("corpus");
+        load_dir(dir.path(), &dir.path().join("corpus"), &mut tree);
+        let report = fieldbook_core::check::run(
+            &fieldbook_core::check::Host::new(tree, today),
+            &fieldbook_core::check::Options::new(true),
+        );
+        assert!(
+            report.is_ok(),
+            "check --strict --today {today_str} failed:\n{}",
+            report.render_text()
+        );
+    }
+
+    #[test]
+    fn rerun_keeps_window_rows_for_a_workbook() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let fix = repo_root.join("tests/fixtures/extract/xlsx-sheets");
+        let orig = std::fs::read(fix.join("original.xlsx")).expect("read original.xlsx");
+        let dir = corpus_mini_with_workbook(&orig, "xlsx", "");
+
+        let first = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(first.exit, 0, "err: {:?}", first.err);
+
+        let toml_path = text_dir(dir.path(), "S-0098-v1").join("extraction.toml");
+        let toml_text = std::fs::read_to_string(&toml_path).expect("read toml");
+        std::fs::write(
+            &toml_path,
+            toml_text.replace("window_rows = 50", "window_rows = 25"),
+        )
+        .expect("write modified toml");
+
+        let second = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(second.exit, 0, "err: {:?}", second.err);
+
+        let reread = std::fs::read_to_string(&toml_path).expect("reread toml");
+        let parsed = ExtractionToml::parse(&reread).expect("parse toml");
+        assert_eq!(parsed.window_rows, Some(25));
+        assert_eq!(parsed.page_count, 7);
+    }
+
+    #[test]
+    fn an_xls_writes_nothing_and_exits_1_with_its_message() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let bad = std::fs::read(
+            repo_root.join("tests/fixtures/extract/xlsx-sheets/known-bad/old-format.xls"),
+        )
+        .expect("read old-format.xls");
+        let dir = corpus_mini_with_workbook(&bad, "xls", "");
+
+        let outcome = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(outcome.exit, 1);
+        assert!(
+            outcome
+                .err
+                .iter()
+                .any(|l| l.contains("xlsx-sheets@1:") && l.contains("save a copy as .xlsx")),
+            "unexpected err: {:?}",
+            outcome.err
+        );
+        assert!(!text_dir(dir.path(), "S-0098-v1").exists());
+    }
+
+    #[test]
+    fn a_text_file_named_xlsx_writes_nothing_and_exits_1() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let bad = std::fs::read(
+            repo_root.join("tests/fixtures/extract/xlsx-sheets/known-bad/not-a-zip.xlsx"),
+        )
+        .expect("read not-a-zip.xlsx");
+        let dir = corpus_mini_with_workbook(&bad, "xlsx", "");
+
+        let outcome = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(outcome.exit, 1);
+        assert!(
+            outcome.err.iter().any(|l| l.contains("xlsx-sheets@1:")),
+            "unexpected err: {:?}",
+            outcome.err
+        );
+        assert!(!text_dir(dir.path(), "S-0098-v1").exists());
+    }
+
+    #[test]
+    fn a_workbook_over_the_limit_writes_nothing() {
+        use std::io::Write;
+        let mut buf = Vec::new();
+        {
+            let mut zw = zip::ZipWriter::new(std::io::Cursor::new(&mut buf));
+            let opts = zip::write::SimpleFileOptions::default();
+            zw.start_file("[Content_Types].xml", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>"#).unwrap();
+            zw.start_file("_rels/.rels", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>"#).unwrap();
+            zw.start_file("xl/_rels/workbook.xml.rels", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#).unwrap();
+            zw.start_file("xl/workbook.xml", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Big" sheetId="1" r:id="rId1"/></sheets></workbook>"#).unwrap();
+            zw.start_file("xl/worksheets/sheet1.xml", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>H</t></is></c></row><row r="100002"><c r="A100002"><v>1</v></c></row></sheetData></worksheet>"#).unwrap();
+            zw.finish().unwrap();
+        }
+        let dir = corpus_mini_with_workbook(&buf, "xlsx", "");
+
+        let outcome = run(dir.path(), &["S-0098-v1"], &settings());
+        assert_eq!(outcome.exit, 1);
+        assert!(
+            outcome.err.iter().any(|l| l.contains("xlsx-sheets@1:")),
+            "unexpected err: {:?}",
+            outcome.err
+        );
+        assert!(!text_dir(dir.path(), "S-0098-v1").exists());
+    }
+
+    #[test]
+    fn sparse_workbook_extraction_stays_under_256_mib_rss() {
+        use std::io::Write;
+        let mut buf = Vec::new();
+        {
+            let mut zw = zip::ZipWriter::new(std::io::Cursor::new(&mut buf));
+            let opts = zip::write::SimpleFileOptions::default();
+            zw.start_file("[Content_Types].xml", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>"#).unwrap();
+            zw.start_file("_rels/.rels", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>"#).unwrap();
+            zw.start_file("xl/_rels/workbook.xml.rels", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#).unwrap();
+            zw.start_file("xl/workbook.xml", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Sparse" sheetId="1" r:id="rId1"/></sheets></workbook>"#).unwrap();
+            zw.start_file("xl/worksheets/sheet1.xml", opts).unwrap();
+            zw.write_all(br#"<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>H</t></is></c></row><row r="100001"><c r="A100001"><v>1</v></c></row></sheetData></worksheet>"#).unwrap();
+            zw.finish().unwrap();
+        }
+        let rss_before = current_rss_bytes();
+        let ext = XlsxSheets::default()
+            .extract(&buf, "xlsx")
+            .expect("extract sparse 100k");
+        let rss_after = current_rss_bytes();
+        assert_eq!(ext.pages.len(), 2000);
+        if let (Some(before), Some(after)) = (rss_before, rss_after) {
+            let delta = after.saturating_sub(before);
+            let limit = 256u64 * 1024 * 1024 + buf.len() as u64;
+            assert!(
+                delta < limit,
+                "sparse 100k workbook RSS delta {delta} bytes exceeded {limit} bytes"
+            );
+        }
+    }
+
+    fn current_rss_bytes() -> Option<u64> {
+        #[cfg(target_os = "linux")]
+        {
+            let statm = std::fs::read_to_string("/proc/self/statm").ok()?;
+            let resident_pages: u64 = statm.split_whitespace().nth(1)?.parse().ok()?;
+            Some(resident_pages.saturating_mul(4096))
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            None
+        }
     }
 }

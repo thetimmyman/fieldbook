@@ -44,6 +44,7 @@ pub const fn error_name(error: &ExtractError) -> &'static str {
         ExtractError::ToolMissing(_) => "ToolMissing",
         ExtractError::ToolFailed { .. } => "ToolFailed",
         ExtractError::Missing(_) => "Missing",
+        ExtractError::NotWorkbook(_) => "NotWorkbook",
     }
 }
 

@@ -21,6 +21,7 @@ Contract test `contract_index_bm25f_1`; model calls: no.
 | `pdftotext-layout@1` | no | built | silent | `xtask` | process | public | - | `tests/fixtures/ports/extractor/pdftotext-layout@1/` | `extractor_contract` |
 | `staged@1` | no | built | silent | `fieldbook` | files | public | - | `tests/fixtures/ports/extractor/staged@1/` | `extractor_contract` |
 | `csv-rows@1` | yes | built | silent | `fieldbook-core` | none | labelled | - | `tests/fixtures/ports/extractor/csv-rows@1/` | `extractor_contract` |
+| `xlsx-sheets@1` | yes | built | silent | `fieldbook-core` | none | labelled | - | `tests/fixtures/ports/extractor/xlsx-sheets@1/` | `extractor_contract` |
 
 ### extractor plain@1
 
@@ -41,6 +42,10 @@ Contract test `contract_extractor_staged_1`; model calls: no.
 ### extractor csv-rows@1
 
 Contract test `contract_extractor_csv_rows_1`; model calls: no.
+
+### extractor xlsx-sheets@1
+
+Contract test `contract_extractor_xlsx_sheets_1`; model calls: no.
 
 ## classifier
 

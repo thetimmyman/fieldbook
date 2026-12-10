@@ -286,6 +286,125 @@ fn contract_extractor_csv_rows_1() {
     }
 }
 
+#[test]
+fn contract_extractor_xlsx_sheets_1() {
+    let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let fix_dir = repo_root.join("tests/fixtures/ports/extractor/xlsx-sheets@1");
+    let input = std::fs::read(fix_dir.join("input.xlsx")).expect("read input.xlsx");
+    let expect_toml =
+        std::fs::read_to_string(fix_dir.join("expect.toml")).expect("read expect.toml");
+    let expect: toml::Table = toml::from_str(&expect_toml).expect("parse expect.toml");
+
+    let expected_method = expect
+        .get("method")
+        .and_then(toml::Value::as_str)
+        .expect("method");
+    let expected_pages = usize::try_from(
+        expect
+            .get("pages")
+            .and_then(toml::Value::as_integer)
+            .expect("pages"),
+    )
+    .expect("positive pages");
+
+    let extractor = fieldbook_core::extraction::XlsxSheets::default();
+    assert_eq!(extractor.id(), "xlsx-sheets@1");
+    assert!(extractor.accepts("xlsx", &input));
+    assert!(extractor.accepts("XLSM", &input));
+    assert!(extractor.accepts("xls", &input));
+    assert!(extractor.accepts("xlsb", &input));
+    assert!(!extractor.accepts("ods", &input));
+
+    let extraction = extractor
+        .extract(&input, "xlsx")
+        .expect("extract xlsx-sheets");
+    assert_eq!(extraction.method, expected_method);
+    assert_eq!(extraction.pages.len(), expected_pages);
+    assert_eq!(thin_page_numbers(&extraction.pages), vec![1]);
+
+    let mut vectors = vec![
+        extractor_suite::Vector {
+            name: "empty input",
+            input: Vec::new(),
+            expect: extractor_suite::Expect::Refused("NotWorkbook"),
+        },
+        extractor_suite::Vector {
+            name: "invalid workbook bytes",
+            input: vec![0xff, 0xfe, 0xfd, b'a', 0x80],
+            expect: extractor_suite::Expect::Refused("NotWorkbook"),
+        },
+    ];
+    vectors.push(extractor_suite::Vector {
+        name: "fixture input.xlsx",
+        input: input.clone(),
+        expect: extractor_suite::Expect::Pages {
+            pages: expected_pages,
+            thin: vec![1],
+        },
+    });
+    extractor_suite::extractor_contract(&extractor, "xlsx", &vectors, &|ext| {
+        if ext.method == expected_method {
+            Ok(())
+        } else {
+            Err(format!(
+                "expected method {expected_method}, got {}",
+                ext.method
+            ))
+        }
+    });
+
+    // Complete staged extraction round trip for xlsx-sheets@1 (text, locators, hashes, metadata).
+    let full_input =
+        std::fs::read(repo_root.join("tests/fixtures/extract/xlsx-sheets/original.xlsx"))
+            .expect("read original.xlsx");
+    let full_extraction = extractor
+        .extract(&full_input, "xlsx")
+        .expect("extract original.xlsx");
+    let sha = sha256_hex(&full_input);
+    let mut locators = BTreeMap::new();
+    locators.insert(
+        "Rates".to_owned(),
+        fieldbook_core::extraction::LocatorPages { first: 1, last: 3 },
+    );
+    let record = build_record(&full_extraction, "xlsx-sheets", "1", &sha, &locators);
+    let mut page_files = BTreeMap::new();
+    for page in &full_extraction.pages {
+        let stem = fieldbook_core::extraction::page_stem(page.number);
+        page_files.insert(stem, page.text.as_bytes().to_vec());
+    }
+    let verified = fieldbook_core::pipeline::VerifiedExtraction::verify(
+        &sha,
+        record.render().as_bytes(),
+        page_files,
+    )
+    .expect("verify staged xlsx-sheets");
+    assert_eq!(
+        verified.extraction().method,
+        fieldbook_core::extraction::methods::XLSX_SHEETS
+    );
+    assert_eq!(verified.tool(), "xlsx-sheets");
+    assert_eq!(verified.tool_version(), "1");
+    assert_eq!(verified.locators(), &locators);
+    assert_eq!(
+        verified.extraction().pages.len(),
+        full_extraction.pages.len()
+    );
+    for (got, want) in verified
+        .extraction()
+        .pages
+        .iter()
+        .zip(full_extraction.pages.iter())
+    {
+        assert_eq!(got.number, want.number);
+        assert_eq!(got.text, want.text);
+        let stem = fieldbook_core::extraction::page_stem(got.number);
+        assert_eq!(
+            verified.page_hashes().get(&stem).map(String::as_str),
+            Some(sha256_hex(want.text.as_bytes()).as_str())
+        );
+    }
+}
+
 fn copy_state_intake_into(root: &Path) -> PathBuf {
     let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let src_state = repo_root.join("tests/fixtures/state-intake");

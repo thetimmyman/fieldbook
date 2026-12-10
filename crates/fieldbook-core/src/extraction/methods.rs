@@ -27,6 +27,8 @@ pub const PLAIN: &str = "plain";
 pub const SUPPLIED: &str = "supplied";
 /// The `csv-rows` method name.
 pub const CSV_ROWS: &str = "csv-rows";
+/// The `xlsx-sheets` method name.
+pub const XLSX_SHEETS: &str = "xlsx-sheets";
 
 /// Adapter ID for the `pdftotext-layout` extractor.
 pub const PDFTOTEXT_LAYOUT_ID: &str = "pdftotext-layout@1";
@@ -36,6 +38,8 @@ pub const HTML_STRIP_ID: &str = "html-strip@1";
 pub const PLAIN_ID: &str = "plain@1";
 /// Adapter ID for the `csv-rows` extractor.
 pub const CSV_ROWS_ID: &str = "csv-rows@1";
+/// Adapter ID for the `xlsx-sheets` extractor.
+pub const XLSX_SHEETS_ID: &str = "xlsx-sheets@1";
 
 /// Keys allowed in a `csv-rows` extraction record.
 pub const CSV_ROWS_KEYS: &[&str] = &[
@@ -52,6 +56,24 @@ pub const CSV_ROWS_KEYS: &[&str] = &[
     "row_count",
     "values",
     "values_only",
+];
+
+/// Keys allowed in an `xlsx-sheets` extraction record.
+pub const XLSX_SHEETS_KEYS: &[&str] = &[
+    "tool",
+    "tool_version",
+    "method",
+    "page_count",
+    "thin_pages",
+    "original_sha256",
+    "pages",
+    "locators",
+    "unit",
+    "window_rows",
+    "row_count",
+    "values",
+    "flags",
+    "sheets",
 ];
 
 /// Specification of an extraction method.
@@ -127,6 +149,14 @@ pub const METHODS: &[Method] = &[
         keys: CSV_ROWS_KEYS,
         extractor: Some(CSV_ROWS_ID),
         fixture: "tests/fixtures/extract/csv-rows/",
+    },
+    Method {
+        name: XLSX_SHEETS,
+        types: &["xlsx", "xlsm"],
+        locator: "sheet",
+        keys: XLSX_SHEETS_KEYS,
+        extractor: Some(XLSX_SHEETS_ID),
+        fixture: "tests/fixtures/extract/xlsx-sheets/",
     },
 ];
 
@@ -215,11 +245,19 @@ mod tests {
             .iter()
             .find(|m| m.name == CSV_ROWS)
             .expect("csv-rows");
+        let xlsx_sheets = METHODS
+            .iter()
+            .find(|m| m.name == XLSX_SHEETS)
+            .expect("xlsx-sheets");
+        // `.xls` and `.xlsb` are routed to `xlsx-sheets@1` only to be refused with guidance.
+        let refused_workbooks = ["xls", "xlsb"];
         let union_types: BTreeSet<&str> = plain
             .types
             .iter()
             .chain(html_strip.types.iter())
             .chain(csv_rows.types.iter())
+            .chain(xlsx_sheets.types.iter())
+            .chain(refused_workbooks.iter())
             .copied()
             .collect();
         let select_types: BTreeSet<&str> =

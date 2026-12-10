@@ -421,6 +421,15 @@ pub fn cite_facts(view: &LabelledView) -> Vec<CiteFact> {
                         rows,
                         columns: None,
                     }]
+                } else if ext.method.name() == crate::extraction::methods::XLSX_SHEETS {
+                    ext.sheets
+                        .values()
+                        .map(|s| TableFact {
+                            sheet: Some(s.name.clone()),
+                            rows: s.rows,
+                            columns: Some(s.columns),
+                        })
+                        .collect()
                 } else {
                     Vec::new()
                 };
@@ -891,70 +900,40 @@ fn strip_section_prefix(text: &str) -> &str {
     }
 }
 
-fn unescape_sheet_name(raw: &str) -> String {
-    let mut out = String::with_capacity(raw.len());
-    let bytes = raw.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%' && i + 2 < bytes.len() {
-            match &raw[i..i + 3] {
-                "%25" => {
-                    out.push('%');
-                    i += 3;
-                    continue;
-                }
-                "%3B" => {
-                    out.push(';');
-                    i += 3;
-                    continue;
-                }
-                "%5D" => {
-                    out.push(']');
-                    i += 3;
-                    continue;
-                }
-                _ => {}
-            }
-        }
-        if let Some(ch) = raw[i..].chars().next() {
-            out.push(ch);
-            i += ch.len_utf8();
-        } else {
-            break;
-        }
-    }
-    out.nfc().collect()
-}
-
 fn check_rec_locator(text: &str, tables: &[TableFact]) -> FactVerdict {
     if tables.is_empty() {
         return FactVerdict::Unchecked;
     }
     let rest = text.strip_prefix("rec ").unwrap_or(text).trim();
-    if let Some(bang) = rest.rfind('!') {
-        let sheet_name = unescape_sheet_name(&rest[..bang]);
-        let row_str = &rest[bang + 1..];
-        let Ok(row_num) = row_str.parse::<u32>() else {
+    if rest.contains('!') {
+        let Ok((sheet_name, row_str)) =
+            crate::extraction::xlsx_sheets::locate::sheet_from_locator(rest)
+        else {
             return FactVerdict::Mismatch;
         };
+        let Some(row_num) = crate::extraction::xlsx_sheets::locate::parse_positive_int(row_str)
+        else {
+            return FactVerdict::Mismatch;
+        };
+        let needle: String = sheet_name.nfc().collect();
         let Some(table) = tables.iter().find(|t| {
-            t.sheet.as_deref().map(|s| s.nfc().collect::<String>()) == Some(sheet_name.clone())
+            t.sheet.as_deref().map(|s| s.nfc().collect::<String>()) == Some(needle.clone())
         }) else {
             return FactVerdict::Mismatch;
         };
-        if row_num >= 1 && row_num <= table.rows {
+        if row_num <= table.rows {
             FactVerdict::Verified
         } else {
             FactVerdict::Mismatch
         }
     } else {
-        let Ok(row_num) = rest.parse::<u32>() else {
+        let Some(row_num) = crate::extraction::xlsx_sheets::locate::parse_positive_int(rest) else {
             return FactVerdict::Mismatch;
         };
         let Some(table) = tables.iter().find(|t| t.sheet.is_none()) else {
             return FactVerdict::Mismatch;
         };
-        if row_num >= 1 && row_num <= table.rows {
+        if row_num <= table.rows {
             FactVerdict::Verified
         } else {
             FactVerdict::Mismatch
@@ -963,66 +942,38 @@ fn check_rec_locator(text: &str, tables: &[TableFact]) -> FactVerdict {
 }
 
 fn check_sheet_locator(text: &str, tables: &[TableFact]) -> FactVerdict {
-    if tables.is_empty() {
+    if !tables.iter().any(|t| t.sheet.is_some()) {
         return FactVerdict::Unchecked;
     }
     let rest = text.strip_prefix("sheet ").unwrap_or(text).trim();
-    let Some(bang) = rest.rfind('!') else {
+    let Ok((sheet_name, range_str)) =
+        crate::extraction::xlsx_sheets::locate::sheet_from_locator(rest)
+    else {
         return FactVerdict::Mismatch;
     };
-    let sheet_name = unescape_sheet_name(&rest[..bang]);
-    let range_str = &rest[bang + 1..];
+    let needle: String = sheet_name.nfc().collect();
+    let Some(table) = tables
+        .iter()
+        .find(|t| t.sheet.as_deref().map(|s| s.nfc().collect::<String>()) == Some(needle.clone()))
+    else {
+        return FactVerdict::Mismatch;
+    };
 
-    let Some(table) = tables.iter().find(|t| {
-        t.sheet.as_deref().map(|s| s.nfc().collect::<String>()) == Some(sheet_name.clone())
-    }) else {
+    let Ok((_r1, _c1, r2, c2)) =
+        crate::extraction::xlsx_sheets::locate::parse_cell_or_range(range_str)
+    else {
         return FactVerdict::Mismatch;
     };
-
-    let Some((col1, row1, col2, row2)) = parse_cell_or_range(range_str) else {
-        return FactVerdict::Mismatch;
-    };
-    if row1 < 1 || row2 < row1 || col1 < 1 || col2 < col1 {
-        return FactVerdict::Mismatch;
-    }
     let max_row = table.rows.saturating_add(1);
-    if row2 > max_row {
+    if r2 > max_row {
         return FactVerdict::Mismatch;
     }
     if let Some(max_col) = table.columns
-        && col2 > max_col
+        && c2 > max_col
     {
         return FactVerdict::Mismatch;
     }
     FactVerdict::Verified
-}
-
-fn parse_cell_or_range(s: &str) -> Option<(u32, u32, u32, u32)> {
-    if let Some((a, b)) = s.split_once(':') {
-        let (c1, r1) = parse_cell(a)?;
-        let (c2, r2) = parse_cell(b)?;
-        Some((c1, r1, c2, r2))
-    } else {
-        let (c, r) = parse_cell(s)?;
-        Some((c, r, c, r))
-    }
-}
-
-fn parse_cell(s: &str) -> Option<(u32, u32)> {
-    let bytes = s.as_bytes();
-    let mut i = 0;
-    let mut col: u32 = 0;
-    while i < bytes.len() && bytes[i].is_ascii_uppercase() {
-        col = col
-            .checked_mul(26)?
-            .checked_add(u32::from(bytes[i] - b'A' + 1))?;
-        i += 1;
-    }
-    if col == 0 || i >= bytes.len() {
-        return None;
-    }
-    let row = s[i..].parse::<u32>().ok()?;
-    Some((col, row))
 }
 
 /// Extracts a quotation of at least [`MIN_QUOTE_WORDS`] words directly before `cite_start`

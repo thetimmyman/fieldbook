@@ -107,15 +107,21 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
 
     let range = match quote::locator_resolves(&extraction, locator) {
         Err(code) => {
-            let reason = match Locator::parse(locator) {
-                Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
-                    format!("the page is beyond its {} pages", extraction.page_count)
+            let reason = if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS
+                && (locator.trim().starts_with("sheet ") || locator.trim().starts_with("rec "))
+            {
+                "the sheet, cell, or row does not resolve in the workbook".to_string()
+            } else {
+                match Locator::parse(locator) {
+                    Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
+                        format!("the page is beyond its {} pages", extraction.page_count)
+                    }
+                    Ok(Locator::Record(_)) => format!(
+                        "the row is not within its {} data rows",
+                        extraction.row_count.unwrap_or(0)
+                    ),
+                    _ => "the label is not in its [locators]".to_string(),
                 }
-                Ok(Locator::Record(_)) => format!(
-                    "the row is not within its {} data rows",
-                    extraction.row_count.unwrap_or(0)
-                ),
-                _ => "the label is not in its [locators]".to_string(),
             };
             let message = format!(
                 "locator `{locator}` does not resolve in the extraction of `{vid}`: {reason}"
@@ -166,6 +172,54 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                     message,
                 ));
             }
+            if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
+                let quote_str = match claim.quote.as_deref() {
+                    Some(q) if !quote::normalise(q).is_empty() => q,
+                    _ => return None,
+                };
+                let trimmed = locator.trim();
+                if let Some(key) = trimmed.strip_prefix("rec ") {
+                    let Ok(at) =
+                        crate::extraction::xlsx_sheets::locate::rec(&extraction, key.trim())
+                    else {
+                        return None;
+                    };
+                    let win_path = format!(
+                        "corpus/sources/text/{vid}/{}",
+                        crate::extraction::page_file_name(at.window)
+                    );
+                    let bytes = model.tree().get_bytes(&win_path)?;
+                    let text = std::str::from_utf8(bytes).ok()?;
+                    let row_line = text.lines().nth((at.line - 1) as usize)?;
+                    if quote::find(quote_str, &[row_line], 1..=1).is_some() {
+                        return None;
+                    }
+                } else {
+                    let body = trimmed.strip_prefix("sheet ")?;
+                    let Ok(cells) =
+                        crate::extraction::xlsx_sheets::locate::cells(&extraction, body.trim())
+                    else {
+                        return None;
+                    };
+                    let range_text = extract_sheet_range_text(model.tree(), &vid, &cells)?;
+                    if quote::find(quote_str, &[range_text.as_str()], 1..=1).is_some() {
+                        return None;
+                    }
+                }
+                let (line, col) = claim_location(model, &claim.claim_id, "quote");
+                let message = format!(
+                    "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
+                    claim.claim_id
+                );
+                return Some(Diagnostic::new(
+                    Code::Fb0308,
+                    false,
+                    register_path(Register::Claims),
+                    line,
+                    col,
+                    message,
+                ));
+            }
             return None;
         }
         Ok(Some(r)) => r,
@@ -201,6 +255,48 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
     ))
 }
 
+/// Builds the space-joined text of the cells named by `cells` from extracted window files.
+///
+/// Each row contributes its non-empty cells from `first_col..=last_col` (splitting each line
+/// at `\t`), joined by one space; rows are joined by one space. Empty cells contribute nothing.
+fn extract_sheet_range_text(
+    tree: &super::Tree,
+    vid: &VersionId,
+    cells: &crate::extraction::xlsx_sheets::Cells,
+) -> Option<String> {
+    let mut parts: Vec<String> = Vec::new();
+    let mut cached_window: Option<(u32, String)> = None;
+    let first_idx = (cells.first_col - 1) as usize;
+    let last_idx = (cells.last_col - 1) as usize;
+
+    for row in &cells.rows {
+        let win_text = match &cached_window {
+            Some((w, text)) if *w == row.window => text.as_str(),
+            _ => {
+                let win_path = format!(
+                    "corpus/sources/text/{vid}/{}",
+                    crate::extraction::page_file_name(row.window)
+                );
+                let bytes = tree.get_bytes(&win_path)?;
+                let text = std::str::from_utf8(bytes).ok()?.to_owned();
+                cached_window = Some((row.window, text));
+                cached_window.as_ref()?.1.as_str()
+            }
+        };
+        let line_text = win_text.lines().nth((row.line - 1) as usize)?;
+        let cols: Vec<&str> = line_text.split('\t').collect();
+        for c in first_idx..=last_idx {
+            if let Some(&val) = cols.get(c)
+                && !val.is_empty()
+            {
+                parts.push(val.to_owned());
+            }
+        }
+    }
+
+    Some(parts.join(" "))
+}
+
 /// The pass.
 pub fn check(model: &Model, options: &Options, report: &mut Report) {
     if model.corpus().is_none() {
@@ -232,11 +328,22 @@ pub fn check(model: &Model, options: &Options, report: &mut Report) {
                 continue;
             };
             if let Err(code) = quote::locator_resolves(extraction, &loc.text) {
-                let reason = match Locator::parse(&loc.text) {
-                    Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
-                        format!("the page is beyond its {} pages", extraction.page_count)
+                let reason = if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS
+                    && (loc.text.trim().starts_with("sheet ")
+                        || loc.text.trim().starts_with("rec "))
+                {
+                    "the sheet, cell, or row does not resolve in the workbook".to_string()
+                } else {
+                    match Locator::parse(&loc.text) {
+                        Ok(Locator::Page(_) | Locator::PageRange { .. }) => {
+                            format!("the page is beyond its {} pages", extraction.page_count)
+                        }
+                        Ok(Locator::Record(_)) => format!(
+                            "the row is not within its {} data rows",
+                            extraction.row_count.unwrap_or(0)
+                        ),
+                        _ => "the label is not in its [locators]".to_string(),
                     }
-                    _ => "the label is not in its [locators]".to_string(),
                 };
                 let message = format!(
                     "citation `{}` does not resolve in the extraction of `{vid}`: {reason}",
@@ -978,6 +1085,8 @@ mod tests {
             values: Some(crate::extraction::Values::AsWritten),
             values_only: false,
             values_only_raw: None,
+            flags: Vec::new(),
+            sheets: BTreeMap::new(),
             method_data: None,
             extra: BTreeMap::new(),
         };
@@ -1212,5 +1321,419 @@ mod tests {
             "sheet on csv-rows must not be read: {:?}",
             report.diagnostics
         );
+    }
+
+    fn tree_with_xlsx_fixture(loc_type: &str, locator: &str, quote_text: &str) -> Tree {
+        let mut tree = Tree::new();
+        tree.insert_bytes("corpus/corpus.toml", MINI_CORPUS_TOML.as_bytes());
+        tree.insert_bytes("corpus/ASSISTANT.md", MINI_ASSISTANT_MD.as_bytes());
+        tree.insert_bytes("corpus/changes.md", MINI_CHANGES_MD.as_bytes());
+        tree.insert_bytes(
+            "corpus/registers/questions.csv",
+            MINI_QUESTIONS_CSV.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/registers/conflicts.csv",
+            MINI_CONFLICTS_CSV.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/registers/glossary.csv",
+            MINI_GLOSSARY_CSV.as_bytes(),
+        );
+
+        let orig = include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/original.xlsx");
+        let sha = crate::hash::sha256_hex(orig);
+        let sources = format!(
+            "{MINI_SOURCES_CSV}S-0098,1,synthetic-xlsx,\"Synthetic Workbook\",Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0098-v1.xlsx,{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        );
+        tree.insert_bytes("corpus/registers/sources.csv", sources.as_bytes());
+        tree.insert_bytes("corpus/sources/public/S-0098-v1.xlsx", orig);
+        tree.insert_dir("corpus/sources/text/S-0098-v1");
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/extraction.toml",
+            include_bytes!(
+                "../../../../tests/fixtures/extract/xlsx-sheets/expected/extraction.toml"
+            ),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0001.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0001.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0002.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0002.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0003.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0003.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0004.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0004.txt"),
+        );
+        tree.insert_bytes(
+            "corpus/sources/text/S-0098-v1/p0005.txt",
+            include_bytes!("../../../../tests/fixtures/extract/xlsx-sheets/expected/p0005.txt"),
+        );
+
+        let claims = format!(
+            "{MINI_CLAIMS_CSV}CL-CMP-0098,cmp,fact,Synthetic workbook claim.,2026-02-01,S-0098,1,{loc_type},{locator},{quote_text},false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n"
+        );
+        tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
+        tree
+    }
+
+    fn tree_with_custom_sheet_name(sheet_name: &str, locator: &str, quote_text: &str) -> Tree {
+        let mut tree = Tree::new();
+        tree.insert_bytes("corpus/corpus.toml", MINI_CORPUS_TOML.as_bytes());
+        tree.insert_bytes("corpus/ASSISTANT.md", MINI_ASSISTANT_MD.as_bytes());
+        tree.insert_bytes("corpus/changes.md", MINI_CHANGES_MD.as_bytes());
+        tree.insert_bytes(
+            "corpus/registers/questions.csv",
+            MINI_QUESTIONS_CSV.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/registers/conflicts.csv",
+            MINI_CONFLICTS_CSV.as_bytes(),
+        );
+        tree.insert_bytes(
+            "corpus/registers/glossary.csv",
+            MINI_GLOSSARY_CSV.as_bytes(),
+        );
+
+        let orig = b"synthetic";
+        let sha = crate::hash::sha256_hex(orig);
+        let sources = format!(
+            "{MINI_SOURCES_CSV}S-0097,1,custom-sheet,\"Custom Sheet\",Synthetic Board,primary_law,primary_evidence,A,\"Synthetic, no restrictions\",,,S-0097-v1.xlsx,{sha},2026-01-01,,2026-02-01,2026-02-01,active,,V2,public,,Synthetic test,,,,,\n"
+        );
+        tree.insert_bytes("corpus/registers/sources.csv", sources.as_bytes());
+        tree.insert_bytes("corpus/sources/public/S-0097-v1.xlsx", orig);
+        tree.insert_dir("corpus/sources/text/S-0097-v1");
+
+        let p1 = "ColA\tColB\nAlpha\t41.2\n";
+        let mut sheets = BTreeMap::new();
+        sheets.insert(
+            sheet_name.to_owned(),
+            crate::extraction::SheetMeta {
+                name: sheet_name.to_owned(),
+                first: 1,
+                last: 1,
+                rows: 1,
+                columns: 2,
+                hidden: false,
+            },
+        );
+        let mut pages = BTreeMap::new();
+        pages.insert("p0001".to_owned(), crate::hash::sha256_hex(p1.as_bytes()));
+        let rec = ExtractionToml {
+            tool: "xlsx-sheets".to_owned(),
+            tool_version: "1".to_owned(),
+            method: crate::extraction::ExtractionMethod::parse(
+                crate::extraction::methods::XLSX_SHEETS,
+            ),
+            page_count: 1,
+            thin_pages: Vec::new(),
+            original_sha256: sha,
+            pages,
+            locators: BTreeMap::new(),
+            unit: crate::extraction::Unit::Window,
+            window_rows: Some(50),
+            row_count: Some(1),
+            values: Some(crate::extraction::Values::Cached),
+            values_only: false,
+            values_only_raw: None,
+            flags: Vec::new(),
+            sheets,
+            method_data: None,
+            extra: BTreeMap::new(),
+        };
+        tree.insert_bytes(
+            "corpus/sources/text/S-0097-v1/extraction.toml",
+            rec.render().as_bytes(),
+        );
+        tree.insert_bytes("corpus/sources/text/S-0097-v1/p0001.txt", p1.as_bytes());
+
+        let claims = format!(
+            "{MINI_CLAIMS_CSV}CL-CMP-0097,cmp,fact,Custom sheet claim.,2026-02-01,S-0097,1,sheet_cells,{locator},{quote_text},false,codex,unchecked,general_reference,proposed,observed,V2,,,,,,,,,,,,,,,,,,Synthetic test.\n"
+        );
+        tree.insert_bytes("corpus/registers/claims.csv", claims.as_bytes());
+        tree
+    }
+
+    #[test]
+    fn sheet_cell_resolves_and_matches() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!C2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "unexpected diagnostics: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn sheet_range_resolves_and_matches_across_cells_and_rows() {
+        let tree = tree_with_xlsx_fixture(
+            "sheet_cells",
+            "sheet Rates!A2:C3",
+            "ITEM-001 HR 41.2 ITEM-002",
+        );
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "unexpected diagnostics: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn a_range_that_names_the_header_matches_the_header() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!A1:C1", "Item Unit Rate");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "unexpected diagnostics: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn a_quote_outside_the_range_is_fb0308() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!A2:B2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0308));
+    }
+
+    #[test]
+    fn an_unknown_sheet_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Missing!A2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_different_case_sheet_name_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet rates!C2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_cell_beyond_the_last_row_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!A122", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_cell_beyond_the_last_column_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!G2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_range_that_leaves_the_sheet_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!A120:F122", "ITEM-120");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_reversed_range_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!C3:A2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_one_cell_range_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!B7:B7", "HR");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_lower_case_or_dollar_cell_is_fb0311() {
+        let t1 = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!c2", "41.2");
+        let (_, r1) = load(&Host::new(t1, sample_today()), &Options::new(false));
+        assert!(r1.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+
+        let t2 = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!$C$2", "41.2");
+        let (_, r2) = load(&Host::new(t2, sample_today()), &Options::new(false));
+        assert!(r2.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn a_column_past_xfd_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("sheet_cells", "sheet Rates!XFE2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn rec_resolves_to_its_sheet_window_and_line() {
+        let mut sheets = BTreeMap::new();
+        sheets.insert(
+            "Rates".to_owned(),
+            crate::extraction::SheetMeta {
+                name: "Rates".to_owned(),
+                first: 4,
+                last: 6,
+                rows: 120,
+                columns: 6,
+                hidden: false,
+            },
+        );
+        let mut rec = ExtractionToml {
+            tool: "xlsx-sheets".to_owned(),
+            tool_version: "1".to_owned(),
+            method: crate::extraction::ExtractionMethod::parse(
+                crate::extraction::methods::XLSX_SHEETS,
+            ),
+            page_count: 6,
+            thin_pages: Vec::new(),
+            original_sha256: "0".repeat(64),
+            pages: BTreeMap::new(),
+            locators: BTreeMap::new(),
+            unit: crate::extraction::Unit::Window,
+            window_rows: Some(50),
+            row_count: Some(120),
+            values: Some(crate::extraction::Values::Cached),
+            values_only: false,
+            values_only_raw: None,
+            flags: Vec::new(),
+            sheets,
+            method_data: None,
+            extra: BTreeMap::new(),
+        };
+        let cases_50 = [
+            ("Rates!1", 4, 2),
+            ("Rates!50", 4, 51),
+            ("Rates!51", 5, 2),
+            ("Rates!100", 5, 51),
+            ("Rates!101", 6, 2),
+            ("Rates!120", 6, 21),
+        ];
+        for (key, exp_win, exp_line) in cases_50 {
+            let at = crate::extraction::xlsx_sheets::locate::rec(&rec, key).expect(key);
+            assert_eq!((at.window, at.line), (exp_win, exp_line), "key={key}");
+        }
+
+        rec.window_rows = Some(7);
+        let cases_7 = [
+            ("Rates!1", 4, 2),
+            ("Rates!7", 4, 8),
+            ("Rates!8", 5, 2),
+            ("Rates!50", 11, 2),
+            ("Rates!120", 21, 2),
+        ];
+        for (key, exp_win, exp_line) in cases_7 {
+            let at = crate::extraction::xlsx_sheets::locate::rec(&rec, key).expect(key);
+            assert_eq!((at.window, at.line), (exp_win, exp_line), "key={key} wr=7");
+        }
+    }
+
+    #[test]
+    fn rec_without_a_sheet_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("record_key", "rec 1", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn workbook_rec_zero_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("record_key", "rec Rates!0", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn rec_beyond_rows_is_fb0311() {
+        let tree = tree_with_xlsx_fixture("record_key", "rec Rates!121", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn workbook_rec_with_a_sign_a_leading_zero_or_a_range_is_fb0311() {
+        for bad in [
+            "rec Rates!+1",
+            "rec Rates!-1",
+            "rec Rates!01",
+            "rec Rates!1-2",
+        ] {
+            let tree = tree_with_xlsx_fixture("record_key", bad, "41.2");
+            let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+            assert!(
+                report.diagnostics.iter().any(|d| d.code == Code::Fb0311),
+                "expected FB0311 for {bad}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_sheet_name_with_a_semicolon_is_escaped_and_found() {
+        let tree = tree_with_custom_sheet_name("Q1;Q2", "sheet Q1%3BQ2!B2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "unexpected diagnostics: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn a_sheet_name_with_a_bang_is_split_at_the_last_bang() {
+        let tree = tree_with_custom_sheet_name("Go!Now", "sheet Go!Now!B2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "unexpected diagnostics: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn a_bad_escape_is_fb0311() {
+        let tree = tree_with_custom_sheet_name("Q1;Q2", "sheet Q1%3bQ2!B2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0311));
+    }
+
+    #[test]
+    fn workbook_quote_in_the_row_matches() {
+        let tree = tree_with_xlsx_fixture("record_key", "rec Rates!1", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(
+            !report
+                .diagnostics
+                .iter()
+                .any(|d| d.code == Code::Fb0308 || d.code == Code::Fb0311),
+            "unexpected diagnostics: {:?}",
+            report.diagnostics
+        );
+    }
+
+    #[test]
+    fn workbook_quote_from_another_row_is_fb0308() {
+        let tree = tree_with_xlsx_fixture("record_key", "rec Rates!2", "41.2");
+        let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0308));
     }
 }
