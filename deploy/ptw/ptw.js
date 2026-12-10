@@ -119,6 +119,8 @@
   let selectedCompareIds = [];
   let selectedBidId = null;
   let modelerSkipAutoSeed = false;
+  let modelerTargetOppId = "";
+  let modelerTargetOppTitle = "";
   let modelerState = {
     caliberGroup: "artillery",
     roundModel: "",
@@ -268,6 +270,524 @@
     return /^https:\/\/[A-Za-z0-9._~:/?#[\]@!$&'()*+,;=%-]+$/.test(s) ? s : null;
   }
 
+  // ---------------------------------------------------------------------------
+  // Display Normalization Helpers (client-side graceful fallbacks, public-safe)
+  // ---------------------------------------------------------------------------
+
+  function titleCaseWords(raw) {
+    return String(raw || "")
+      .trim()
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/\b([a-z])([a-z]*)/gi, (_, a, b) => a.toUpperCase() + b.toLowerCase());
+  }
+
+  function formatPricingBucketLabel(raw) {
+    const s = String(raw || "").trim();
+    const low = s.toLowerCase();
+    if (
+      !s ||
+      low === "unspecified" ||
+      low.includes("unspecified") ||
+      low === "(blank)" ||
+      low === "unknown" ||
+      low === "null" ||
+      low === "none" ||
+      low === "not reported" ||
+      low === "not specified" ||
+      low === "—"
+    ) {
+      return "Unspecified (public award)";
+    }
+    if (low.includes("fpepa") || low.includes("economic price adjustment")) return "FPEPA (Econ. Price Adj.)";
+    if (low.includes("ffp-loe") || low.includes("level of effort")) return "FFP-LOE (Level of Effort)";
+    if (low.includes("redetermination")) return "FPR (Fixed-Price Redet.)";
+    if (low === "ffp" || low.includes("firm fixed price") || low.includes("firm-fixed-price")) return "FFP (Firm Fixed Price)";
+    if (low.includes("fpif") || low.includes("fixed price incentive") || low.includes("fixed-price incentive") || low === "fpi") return "FPI (Fixed-Price Incentive)";
+    if (low.includes("cpff") || low.includes("cost plus fixed fee")) return "CPFF (Cost-Plus-Fixed-Fee)";
+    if (low.includes("cpif") || low.includes("cost plus incentive")) return "CPIF (Cost-Plus-Incentive)";
+    if (low.includes("cpaf") || low.includes("cost plus award")) return "CPAF (Cost-Plus-Award-Fee)";
+    if (low === "t&m" || low === "tm" || low.includes("time and materials")) return "T&M (Time & Materials)";
+    if (low === "lh" || low.includes("labor hour") || low.includes("labor-hour")) return "Labor-Hour (LH)";
+    if (low.includes("order dependent")) return "Order Dependent (IDV)";
+    if (low.includes("combination") || low.includes("hybrid")) return "Combination / Hybrid";
+    return s;
+  }
+
+  function formatArrangementBucketLabel(raw) {
+    const s = String(raw || "").trim();
+    const low = s.toLowerCase();
+    if (!s || low === "unspecified" || low === "unknown" || low === "other") return "Other / Unspecified";
+    if (low.includes("goco") || low.includes("government-owned, contractor") || low.includes("gov-owned, contractor")) {
+      return "GOCO (Gov-Owned, Contractor-Op.)";
+    }
+    if (low.includes("gogo") || low.includes("government-owned, government")) {
+      return "GOGO (Gov-Owned, Gov-Operated)";
+    }
+    if (low.includes("army-backed") || low.includes("government-backed") || low.includes("gov-backed") || low.includes("public-private")) {
+      return "Army-Backed / Public-Private";
+    }
+    if (low.includes("company-owned") || low.includes("contractor-owned") || low.includes("coco") || low.includes("commercial")) {
+      return "Company-Owned (COCO)";
+    }
+    if (low.includes("joint venture") || /\bjv\b/.test(low)) return "Joint Venture / Partner";
+    return s;
+  }
+
+  function classifyArrangementCategory(f) {
+    const rawCat = String((f && f.arrangement_category) || "").trim();
+    const rawDetail = String((f && f.operating_arrangement) || "").trim();
+    const probe = (rawCat || rawDetail).toLowerCase();
+    let label = rawCat;
+    let tone = "";
+    if (!label) {
+      if (probe.includes("goco") || probe.includes("government-owned, contractor") || probe.includes("gov-owned")) {
+        label = "GOCO";
+      } else if (probe.includes("army-backed") || probe.includes("gov-backed") || probe.includes("government-backed") || probe.includes("public-private")) {
+        label = "Army-Backed";
+      } else if (probe.includes("company-owned") || probe.includes("contractor-owned") || probe.includes("coco") || probe.includes("private") || probe.includes("commercial")) {
+        label = "Company-Owned";
+      } else if (probe.includes("gogo") || probe.includes("government-owned, government")) {
+        label = "GOGO";
+      } else {
+        label = "Other";
+      }
+    }
+    const catLow = label.toLowerCase();
+    if (catLow.includes("goco")) tone = "accent";
+    else if (catLow.includes("company") || catLow.includes("coco")) tone = "ok";
+    else if (catLow.includes("army") || catLow.includes("backed")) tone = "warn";
+    else tone = "";
+    const detailDiffers = rawDetail && rawDetail.toLowerCase() !== label.toLowerCase();
+    return { label, tone, detail: detailDiffers ? rawDetail : "" };
+  }
+
+  function formatFamilyDisplay(valOrObj) {
+    if (valOrObj && typeof valOrObj === "object") {
+      if (valOrObj.family_display && String(valOrObj.family_display).trim()) {
+        return String(valOrObj.family_display).trim();
+      }
+      if (valOrObj.family_label && String(valOrObj.family_label).trim()) {
+        return String(valOrObj.family_label).trim();
+      }
+      valOrObj = valOrObj.family || valOrObj.caliber_group || valOrObj.caliber_class || "";
+    }
+    const raw = String(valOrObj || "").trim();
+    if (!raw || raw === "—") return "—";
+    const key = raw.toLowerCase().replace(/[\s_-]+/g, "");
+    const known = {
+      artillery155: "Artillery (155mm)",
+      artillery105: "Artillery (105mm)",
+      artillery: "Artillery",
+      mortar120: "Mortar (120mm)",
+      mortar81: "Mortar (81mm)",
+      mortar60: "Mortar (60mm)",
+      mortar: "Mortar",
+      medium: "Medium Caliber",
+      mediumcaliber: "Medium Caliber",
+      mediumcal: "Medium Caliber",
+      tank: "Tank",
+      tank120: "Tank (120mm)",
+      small: "Small Arms",
+      smallarms: "Small Arms",
+      smallcaliber: "Small Arms",
+      grenade: "Grenade",
+      grenades: "Grenades",
+      grenade40: "Grenade (40mm)",
+      energetics: "Energetics",
+      propellants: "Propellants",
+      fuzes: "Fuzes",
+      pyrotechnics: "Pyrotechnics",
+      general: "General",
+    };
+    if (known[key]) return known[key];
+    const mmMatch = raw.match(/^([a-zA-Z]+)[_-]?(\d{2,3})(?:mm)?$/i);
+    if (mmMatch) {
+      return `${capFirst(mmMatch[1].toLowerCase())} (${mmMatch[2]}mm)`;
+    }
+    return titleCaseWords(raw);
+  }
+
+  function resolveOpportunityFamily(o) {
+    const explicitKey = String((o && o.family_key) || "").trim().toLowerCase();
+    const explicitLabel = String((o && o.family_label) || "").trim();
+    const validKeys = ["artillery", "mortar", "medium", "tank", "small", "grenade"];
+    if (explicitKey && validKeys.includes(explicitKey)) {
+      return {
+        key: explicitKey,
+        label: explicitLabel || formatFamilyDisplay(explicitKey),
+      };
+    }
+    if (explicitKey === "industrial") {
+      return {
+        key: "artillery",
+        label: explicitLabel || "Industrial Base",
+      };
+    }
+    const famLow = String((o && o.family) || "").trim().toLowerCase();
+    const hay = `${(o && o.family) || ""} ${(o && o.product) || ""} ${(o && o.title) || ""}`.toLowerCase();
+    let key = "";
+    let inferredLabel = "";
+    if (/\btank\b|\b120\s*mm\s+tank\b/.test(hay)) {
+      key = "tank";
+      inferredLabel = "Tank";
+    } else if (/grenade|\b40\s*mm\b/.test(hay)) {
+      key = "grenade";
+      inferredLabel = "Grenade";
+    } else if (/mortar|\b60\s*mm\b|\b81\s*mm\b|\b120\s*mm\b/.test(hay)) {
+      key = "mortar";
+      inferredLabel = "Mortar";
+    } else if (/artillery|\b155\s*mm\b|\b105\s*mm\b|howitzer/.test(hay)) {
+      key = "artillery";
+      inferredLabel = /\b155\s*mm\b/.test(hay) ? "Artillery (155mm)" : "Artillery";
+    } else if (/medium|\b20\s*mm\b|\b25\s*mm\b|\b30\s*mm\b/.test(hay)) {
+      key = "medium";
+      inferredLabel = "Medium Cal.";
+    } else if (famLow === "small" || /\bsmall\s*(?:arms|cal(?:iber)?)\b|\b5\.56\b|\b7\.62\b/.test(hay)) {
+      key = "small";
+      inferredLabel = "Small Arms";
+    } else if (/ammunition\s+plant|\bgoco\b|\bindustrial\b/.test(hay)) {
+      key = "";
+      inferredLabel = "Industrial Base";
+    }
+    const fallbackLabel = explicitLabel || inferredLabel || (o && o.family ? formatFamilyDisplay(o.family) : "General");
+    return {
+      key: key || "artillery",
+      label: fallbackLabel,
+    };
+  }
+
+  function formatStageShort(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "Watch";
+    const cleaned = s.replace(/\s*\([^)]{14,}\)\s*/g, " ").replace(/\s+/g, " ").trim();
+    return cleaned.length > 26 ? cleaned.slice(0, 25).trimEnd() + "…" : cleaned;
+  }
+
+  function formatCompetedShort(ct) {
+    const raw = String((ct && ct.extent_competed) || "").trim();
+    const pre = String((ct && ct.competed_short) || "").trim();
+    const up = raw.toUpperCase();
+    let label = pre;
+    let tone = "";
+    if (!label) {
+      if (!raw || raw === "—") {
+        label = "—";
+      } else if (up.includes("AFTER EXCLUSION OF SOURCES")) {
+        label = "Full & Open (Excl.)";
+      } else if (up === "FULL AND OPEN COMPETITION" || up.startsWith("FULL AND OPEN")) {
+        label = "Full & Open";
+      } else if (up.includes("NOT COMPETED UNDER SAP")) {
+        label = "Not Competed (SAP)";
+      } else if (up.includes("NOT COMPETED")) {
+        label = "Not Competed";
+      } else if (up.includes("NOT AVAILABLE FOR COMPETITION")) {
+        label = "Not Available";
+      } else if (up.includes("COMPETED UNDER SAP")) {
+        label = "Competed (SAP)";
+      } else if (up.includes("FOLLOW ON TO COMPETED")) {
+        label = "Follow-On";
+      } else if (up.includes("NON-COMPETITIVE")) {
+        label = "Non-Competitive";
+      } else {
+        label = raw.length > 22 ? titleCaseWords(raw).slice(0, 21).trimEnd() + "…" : titleCaseWords(raw);
+      }
+    }
+    const lowLbl = label.toLowerCase();
+    if (lowLbl.startsWith("full & open") || lowLbl.startsWith("competed")) tone = "ok";
+    else if (lowLbl.includes("not competed") || lowLbl.includes("not available") || lowLbl.includes("non-competitive")) tone = "warn";
+    return { label, full: raw || label, tone };
+  }
+
+  function formatParentDisplay(parent) {
+    const s = String(parent || "").trim();
+    if (!s) return { text: "", unverified: false };
+    if (/not established|unverified|unknown parent/i.test(s)) {
+      return { text: "Parent unverified", unverified: true };
+    }
+    return { text: s, unverified: false };
+  }
+
+  function formatPricingTypeShort(raw) {
+    const s = String(raw || "").trim();
+    if (!s || s === "—") return { label: "—", full: "" };
+    const low = s.toLowerCase();
+    if (
+      low === "unspecified" ||
+      low === "(blank)" ||
+      low === "unknown" ||
+      low === "null" ||
+      low === "none" ||
+      low === "not reported" ||
+      low === "not specified"
+    ) {
+      return { label: "Unspecified", full: s };
+    }
+    if (low.includes("economic price adjustment") || /\bfpepa\b/.test(low)) {
+      return { label: "FPEPA", full: s };
+    }
+    if (low.includes("level of effort") || /\bffp[- ]?loe\b/.test(low)) {
+      return { label: "FFP-LOE", full: s };
+    }
+    if (low.includes("redetermination")) {
+      return { label: "FPR", full: s };
+    }
+    if (low.includes("firm fixed price") || low.includes("firm-fixed-price") || low === "ffp") {
+      return { label: "FFP", full: s };
+    }
+    if (low.includes("fixed price incentive") || low.includes("fixed-price incentive") || low === "fpif" || low === "fpi") {
+      return { label: "FPI", full: s };
+    }
+    if (low.includes("cost plus fixed fee") || low.includes("cost-plus-fixed-fee") || low === "cpff") {
+      return { label: "CPFF", full: s };
+    }
+    if (low.includes("cost plus incentive") || low.includes("cost-plus-incentive") || low === "cpif") {
+      return { label: "CPIF", full: s };
+    }
+    if (low.includes("cost plus award") || low.includes("cost-plus-award") || low === "cpaf") {
+      return { label: "CPAF", full: s };
+    }
+    if (low.includes("time and materials") || low.includes("time & materials") || low === "t&m" || low === "tm") {
+      return { label: "T&M", full: s };
+    }
+    if (low.includes("labor hour") || low.includes("labor-hour") || low === "lh") {
+      return { label: "LH", full: s };
+    }
+    if (low.includes("order dependent")) {
+      return { label: "IDV", full: s };
+    }
+    if (low.includes("combination") || low.includes("hybrid")) {
+      return { label: "Hybrid", full: s };
+    }
+    const label = s.length > 18 ? titleCaseWords(s).slice(0, 17).trimEnd() + "…" : s;
+    return { label, full: s };
+  }
+
+  function formatOrgEntityDisplay(dispVal, rawVal) {
+    const disp = String(dispVal || "").trim();
+    if (disp && !/^ORG[-_]/i.test(disp)) return { text: disp, mono: false, title: disp };
+    const raw = String(rawVal || disp || "").trim();
+    if (!raw) return { text: "", mono: false, title: "" };
+    if (/^ORG[-_]/i.test(raw)) {
+      const rest = raw.replace(/^ORG[-_]/i, "").trim();
+      if (/^[0-9]+$/.test(rest)) {
+        return { text: raw, mono: true, title: `Organization ID ${raw}` };
+      }
+      return { text: titleCaseWords(rest), mono: false, title: raw };
+    }
+    return { text: raw, mono: false, title: raw };
+  }
+
+  function formatOperatorDisplay(f) {
+    return formatOrgEntityDisplay(f && f.operator_display, f && f.operator);
+  }
+
+  function formatOwnerDisplay(f) {
+    return formatOrgEntityDisplay(f && f.owner_display, f && f.owner);
+  }
+
+  function parseProductsList(f) {
+    const raw = String((f && (f.products_display || f.products)) || "").trim();
+    if (!raw || raw === "—") return [];
+    const parts = /[;|]/.test(raw) ? raw.split(/[;|]+/) : raw.includes(",") ? raw.split(",") : [raw];
+    const seen = new Set();
+    const out = [];
+    for (const part of parts) {
+      const item = part.trim();
+      if (!item) continue;
+      const k = item.toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(item);
+    }
+    return out;
+  }
+
+  function formatCurrencyAmount(rawVal, currency, unit) {
+    if (rawVal === null || rawVal === undefined || rawVal === "") return "—";
+    const s = String(rawVal).trim();
+    if (!s || s === "—") return "—";
+    const unitUp = String(unit || "").trim().toUpperCase();
+    const ctx = `${currency || ""} ${unit || ""} ${s}`.toUpperCase();
+    let sym = "";
+    if (/\bGBP\b|£/.test(ctx)) sym = "£";
+    else if (/\bEUR\b|€/.test(ctx)) sym = "€";
+    else if (/\bUSD\b|\$/.test(ctx)) sym = "$";
+    else if (/\bCAD\b/.test(ctx)) sym = "C$";
+    else if (/\bAUD\b/.test(ctx)) sym = "A$";
+    else if (/\bJPY\b|¥/.test(ctx)) sym = "¥";
+    else if (/\bKRW\b|₩/.test(ctx)) sym = "₩";
+    else {
+      const codeMatch = ctx.match(/\b(SEK|NOK|CHF|CZK|PLN|DKK|ILS)\b/);
+      if (codeMatch) sym = `${codeMatch[1]} `;
+      else if (currency && /^[A-Z]{3}$/i.test(String(currency).trim())) sym = `${String(currency).trim().toUpperCase()} `;
+    }
+
+    let suffix = "";
+    if (unitUp === "B" || /\bBILLIONS?\b|\bBN\b|\d\s*B\b/.test(ctx)) suffix = "B";
+    else if (unitUp === "M" || /\bMILLIONS?\b|\bMN\b|\bMIL\b|\d\s*M\b/.test(ctx)) suffix = "M";
+    else if (unitUp === "K" || /\bTHOUSANDS?\b|\d\s*K\b/.test(ctx)) suffix = "K";
+
+    const numMatch = s.match(/-?\d[\d,]*(?:\.\d+)?/);
+    if (!numMatch) return s;
+    const n = Number(numMatch[0].replace(/,/g, ""));
+    if (!Number.isFinite(n)) return s;
+    const sign = n < 0 ? "-" : "";
+    const abs = Math.abs(n);
+    const formatted = abs.toLocaleString("en-US", {
+      maximumFractionDigits: abs >= 100 ? 0 : 1,
+    });
+    return `${sign}${sym}${formatted}${suffix}`;
+  }
+
+  function parseMarginMeasure(rawMeasure) {
+    const raw = String(rawMeasure || "").trim();
+    if (!raw || raw === "—") return { badge: "—", tone: "", footnote: "", full: "" };
+    const low = raw.toLowerCase();
+    const extractNote = (headRe) => {
+      const rest = raw.replace(headRe, "").replace(/^[\s:;—–-]+/, "").trim();
+      return rest.replace(/^\((.+)\)$/, "$1").trim();
+    };
+    if (low.includes("ebitda")) {
+      const badge = low.includes("adj") ? "Adjusted EBITDA*" : "EBITDA*";
+      const extra = extractNote(/^(?:adjusted\s+|adj\.?\s+)?ebitda/i);
+      const footnote = extra || "EBITDA excludes D&A; overstates operating income vs. EBIT peers.";
+      return { badge, tone: "warn", footnote, full: raw };
+    }
+    if (low.includes("underlying ebit")) {
+      return { badge: "Underlying EBIT", tone: "", footnote: extractNote(/^underlying\s+ebit/i), full: raw };
+    }
+    if (low.includes("segment operating") || low.includes("segment op")) {
+      return { badge: "Segment Op. Income", tone: "", footnote: extractNote(/^segment\s+op(?:erating|\.?)\s*(?:income|profit|earnings)?/i), full: raw };
+    }
+    if (low.includes("ebita")) {
+      const badge = low.includes("adj") ? "Adjusted EBITA" : "EBITA";
+      return { badge, tone: "", footnote: extractNote(/^(?:adjusted\s+|adj\.?\s+)?ebita/i), full: raw };
+    }
+    if (low.includes("operating income") || low.includes("operating profit") || low.includes("operating earnings")) {
+      const badge = low.includes("adj") ? "Adj. Operating Income" : "Operating Income";
+      return { badge, tone: "", footnote: extractNote(/^(?:adjusted\s+|adj\.?\s+)?operating\s+(?:income|profit|earnings)/i), full: raw };
+    }
+    if (/\bebit\b/.test(low)) {
+      const badge = low.includes("adj") ? "Adjusted EBIT" : "EBIT";
+      return { badge, tone: "", footnote: extractNote(/^(?:adjusted\s+|adj\.?\s+)?ebit/i), full: raw };
+    }
+    const splitMatch = raw.match(/^([^(:;—–-]{3,28})[\s(:;—–-]+(.+)$/);
+    if (splitMatch && raw.length > 26) {
+      return {
+        badge: splitMatch[1].trim(),
+        tone: "",
+        footnote: splitMatch[2].replace(/\)$/, "").trim(),
+        full: raw,
+      };
+    }
+    return { badge: raw, tone: "", footnote: "", full: raw };
+  }
+
+  function feedsPtwModeler(q) {
+    if (!q) return false;
+    if (q.feeds_modeler === true) return true;
+    const text = `${q.input_name || ""} ${q.why_it_matters || ""} ${q.category || ""}`;
+    return /\b(fringe|overhead|g&a|ga\s+rate|indirect|margin|fee|walk[- ]?away|labor\s+rate|direct\s+labor|direct\s+material|material\s+cost|cost\s+of\s+money|cost\s+floor|ptw|wrap\s+rate|escalation|target\s+bid|unit\s+cost|burden)\b/i.test(text);
+  }
+
+  function classifyAuditAction(action) {
+    const raw = String(action || "").trim();
+    const low = raw.toLowerCase();
+    if (!raw) return { label: "Event", category: "reads", tone: "", raw: "" };
+
+    // Local Ask category
+    if (low.includes("ask_synth") || low.includes("ask-synth") || low === "ask_synthesize") {
+      if (low.includes("status")) return { label: "Ask Status Check", category: "ask", tone: "", raw };
+      return { label: "Local Ask Synthesis", category: "ask", tone: "ok", raw };
+    }
+    if (low.includes("ask_context") || low.includes("ask-context") || low.startsWith("ask")) {
+      return { label: "Ask Context Lookup", category: "ask", tone: "", raw };
+    }
+
+    // Ingestion category
+    if (low.includes("usaspending")) {
+      return { label: "USASpending Refresh", category: "ingest", tone: "ok", raw };
+    }
+    if (low.includes("manual") && low.includes("ingest")) {
+      return { label: "Manual Ingest", category: "ingest", tone: "warn", raw };
+    }
+    if (low.includes("watchlist")) {
+      if (low.includes("del") || low.includes("rem")) return { label: "Watchlist Removed", category: "ingest", tone: "warn", raw };
+      return { label: "Watchlist Updated", category: "ingest", tone: "ok", raw };
+    }
+    if (low.includes("ingest")) {
+      if (low.includes("status")) return { label: "Ingest Status", category: "reads", tone: "", raw };
+      return { label: "Data Ingest", category: "ingest", tone: "ok", raw };
+    }
+
+    // Writes & Mutations category
+    if (low.includes("bid")) {
+      if (low.includes("create") || low.includes("post")) return { label: "Bid Created", category: "writes", tone: "ok", raw };
+      if (low.includes("update") || low.includes("put") || low.includes("rev")) return { label: "Bid Updated", category: "writes", tone: "ok", raw };
+      if (low.includes("delete") || low.includes("archive")) return { label: "Bid Archived", category: "writes", tone: "warn", raw };
+    }
+    if (low.includes("claim") && low.includes("verif")) {
+      return { label: "Claim Verified", category: "writes", tone: "ok", raw };
+    }
+    if (low.includes("calibrat") && (low.includes("put") || low.includes("update") || low.includes("save") || low.includes("write") || low.includes("answer"))) {
+      return { label: "Calibration Saved", category: "writes", tone: "ok", raw };
+    }
+    if (low.includes("contradict") && (low.includes("put") || low.includes("update") || low.includes("resolv"))) {
+      return { label: "Conflict Updated", category: "writes", tone: "ok", raw };
+    }
+    if (low.includes("note") && (low.includes("create") || low.includes("post") || low.includes("add"))) {
+      return { label: "Note Added", category: "writes", tone: "ok", raw };
+    }
+    const fallbackLabel = titleCaseWords(raw.replace(/^ptw[._-]+/i, "").replace(/\./g, " "));
+    if (/\b(create|update|delete|archive|verify|write|mutate|upsert|patch|put|post)\b/.test(low.replace(/[._-]+/g, " "))) {
+      return { label: fallbackLabel, category: "writes", tone: "ok", raw };
+    }
+
+    // Reads category
+    const readMap = {
+      analytics_command: "Command Center Loaded",
+      command: "Command Center Loaded",
+      price_curve: "Price Curve Queried",
+      analytics_price_curve: "Price Curve Queried",
+      landscape: "Landscape Matrix Loaded",
+      analytics_landscape: "Landscape Matrix Loaded",
+      compare: "Competitor Compare",
+      analytics_compare: "Competitor Compare",
+      export_csv: "CSV Exported",
+      export_price_ledger: "CSV Exported",
+      price_ledger_export: "CSV Exported",
+      audit: "Audit Log Viewed",
+      audit_read: "Audit Log Viewed",
+      audit_list: "Audit Log Viewed",
+      bids_list: "Bid Workspaces Listed",
+      bids_get: "Bid Workspace Viewed",
+      bids_calibration_defaults: "Calibration Defaults Loaded",
+      opportunities_list: "Pipeline Listed",
+      contracts_list: "Contracts Listed",
+      facilities_list: "Facilities Listed",
+      margins_list: "Margins Listed",
+      contradictions_list: "Conflicts Listed",
+      calibration_list: "Calibration Listed",
+      competitors_list: "Competitors Listed",
+      competitor_get: "Competitor Dossier Viewed",
+      source_get: "Source Document Viewed",
+      price_ledger_query: "Price Ledger Queried",
+      search: "Private Search",
+      hub: "Hub Loaded",
+    };
+    const normKey = low
+      .replace(/^ptw[._-]+/, "")
+      .replace(/[^\w]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+    return {
+      label: readMap[normKey] || fallbackLabel,
+      category: "reads",
+      tone: "",
+      raw,
+    };
+  }
+
   async function api(path, opts = {}) {
     const headers = Object.assign({ Accept: "application/json" }, opts.headers || {});
     if (opts.method && opts.method !== "GET") {
@@ -338,15 +858,30 @@
   // ---------------------------------------------------------------------------
 
   function buildHorizontalBarSvg(items, opts = {}) {
-    // items: [{ label, sublabel, value, valueText, tone }]
-    const width = opts.width || 560;
+    // items: [{ label, fullLabel, sublabel, value, valueText, tone }]
+    const cleanItems = (items || []).map((d) => ({
+      ...d,
+      label: String(d.label || "—"),
+      fullLabel: String(d.fullLabel || d.label || "—"),
+    }));
+    const longestLabel = cleanItems.reduce((m, d) => Math.max(m, d.label.length), 0);
+    const longestVal = cleanItems.reduce((m, d) => Math.max(m, String(d.valueText || d.value || "").length), 0);
+    const padL = Math.min(290, Math.max(opts.padL || 240, Math.ceil(longestLabel * 6.9) + 18));
+    const padR = Math.max(opts.padR || 116, Math.ceil(longestVal * 7.0) + 18);
+    const width = Math.max(opts.width || 740, padL + 260 + padR);
     const rowH = opts.rowH || 30;
-    const padL = opts.padL || 168;
-    const padR = opts.padR || 72;
     const padT = 8;
-    const height = Math.max(60, padT + items.length * rowH + 8);
-    const maxVal = Math.max(0.001, ...items.map((d) => Number(d.value) || 0));
-    const barMaxW = Math.max(60, width - padL - padR);
+    const height = Math.max(60, padT + cleanItems.length * rowH + 8);
+    const maxVal = Math.max(0.001, ...cleanItems.map((d) => Number(d.value) || 0));
+    const barMaxW = Math.max(120, width - padL - padR);
+    const maxChars = opts.maxLabelChars || Math.max(30, Math.floor((padL - 14) / 6.9));
+
+    const clipLabel = (str) => {
+      if (str.length <= maxChars) return str;
+      const cut = str.slice(0, maxChars - 1);
+      const sp = cut.lastIndexOf(" ");
+      return (sp > maxChars * 0.6 ? cut.slice(0, sp) : cut).trimEnd() + "…";
+    };
 
     const svg = svgEl("svg", {
       class: "fb-chart-svg",
@@ -355,7 +890,7 @@
       "aria-label": opts.ariaLabel || "Comparison bar chart",
     });
 
-    items.forEach((item, idx) => {
+    cleanItems.forEach((item, idx) => {
       const y = padT + idx * rowH;
       const val = Math.max(0, Number(item.value) || 0);
       const barW = Math.max(3, (val / maxVal) * barMaxW);
@@ -367,6 +902,7 @@
             : "var(--color-accent, #1c4d8f)";
 
       const g = svgEl("g", opts.onClick ? { class: "fb-u-clickable" } : null);
+      g.append(svgEl("title", null, `${item.fullLabel}: ${item.valueText || val}`));
       if (opts.onClick) {
         g.addEventListener("click", () => opts.onClick(item));
       }
@@ -374,13 +910,13 @@
         svgEl(
           "text",
           {
-            x: padL - 8,
+            x: padL - 10,
             y: y + 17,
             "text-anchor": "end",
             "font-size": "12",
             fill: "var(--color-fg, #18202c)",
           },
-          item.label.length > 24 ? item.label.slice(0, 23) + "…" : item.label
+          clipLabel(item.label)
         )
       );
       g.append(
@@ -422,11 +958,11 @@
   }
 
   function buildPriceCurveSvg(curveData, sim) {
-    const width = 620;
-    const height = 270;
+    const width = 640;
+    const height = 288;
     const padL = 68;
     const padR = 24;
-    const padT = 20;
+    const padT = 34;
     const padB = 40;
     const plotW = width - padL - padR;
     const plotH = height - padT - padB;
@@ -474,6 +1010,47 @@
     const sx = (lx) => padL + ((lx - minX) / (maxX - minX)) * plotW;
     const sy = (ly) => padT + plotH - ((ly - minY) / (maxY - minY)) * plotH;
 
+    // Top annotation / legend strip ABOVE the plot grid (zero collision with callout boxes)
+    const st = curveData.stats || {};
+    if (st.p25_usd > 0 && st.p75_usd > 0) {
+      svg.append(
+        svgEl("rect", {
+          x: padL,
+          y: 11,
+          width: 12,
+          height: 10,
+          rx: 2,
+          fill: "var(--color-accent-soft, #e5edf8)",
+          stroke: "var(--color-accent, #1c4d8f)",
+          "stroke-width": "0.9",
+        }),
+        svgEl(
+          "text",
+          {
+            x: padL + 17,
+            y: 20,
+            "font-size": "10.5",
+            "font-weight": "600",
+            fill: "var(--color-accent, #1c4d8f)",
+          },
+          `P25–P75 historical band (${fmtUsd(st.p25_usd)} – ${fmtUsd(st.p75_usd)})`
+        )
+      );
+    }
+    svg.append(
+      svgEl(
+        "text",
+        {
+          x: padL + plotW,
+          y: 20,
+          "text-anchor": "end",
+          "font-size": "10",
+          fill: "var(--color-muted, #566173)",
+        },
+        "● Obs   ┄ OLS fit   ◆ Target"
+      )
+    );
+
     // Background plot box
     svg.append(
       svgEl("rect", {
@@ -482,31 +1059,41 @@
         width: plotW,
         height: plotH,
         fill: "var(--color-surface, #ffffff)",
-        stroke: "var(--color-border, #dbe0e8)",
+        stroke: "var(--color-border-strong, #c3cad6)",
       })
     );
 
-    // Shaded P25-P75 historical interquartile band
-    const st = curveData.stats || {};
+    // Shaded P25-P75 historical interquartile band (subtle edge hairlines for dark & light clarity)
     if (st.p25_usd > 0 && st.p75_usd > 0) {
       const yTop = Math.max(padT, Math.min(padT + plotH, sy(Math.log10(st.p75_usd))));
       const yBot = Math.max(padT, Math.min(padT + plotH, sy(Math.log10(st.p25_usd))));
       svg.append(
         svgEl("rect", {
-          x: padL,
+          x: padL + 0.5,
           y: yTop.toFixed(1),
-          width: plotW,
+          width: plotW - 1,
           height: Math.max(2, yBot - yTop).toFixed(1),
           fill: "var(--color-accent-soft, #e5edf8)",
-          opacity: "0.75",
+          opacity: "0.78",
+        }),
+        svgEl("line", {
+          x1: padL,
+          y1: yTop.toFixed(1),
+          x2: padL + plotW,
+          y2: yTop.toFixed(1),
+          stroke: "var(--color-accent, #1c4d8f)",
+          "stroke-width": "0.75",
+          opacity: "0.3",
+        }),
+        svgEl("line", {
+          x1: padL,
+          y1: yBot.toFixed(1),
+          x2: padL + plotW,
+          y2: yBot.toFixed(1),
+          stroke: "var(--color-accent, #1c4d8f)",
+          "stroke-width": "0.75",
+          opacity: "0.3",
         })
-      );
-      svg.append(
-        svgEl(
-          "text",
-          { x: padL + 6, y: Math.max(padT + 12, yTop + 12).toFixed(1), "font-size": "10", fill: "var(--color-accent, #1c4d8f)" },
-          `P25–P75 historical band (${fmtUsd(st.p25_usd)} – ${fmtUsd(st.p75_usd)})`
-        )
       );
     }
 
@@ -545,7 +1132,7 @@
         cy: cy.toFixed(1),
         r: "3.5",
         fill: "var(--chart-1, #2b6cb0)",
-        opacity: "0.72",
+        opacity: "0.75",
       });
       const tip = svgEl(
         "title",
@@ -577,9 +1164,40 @@
       );
     }
 
+    // Pre-compute Target Bid & Cost Floor coordinates so callout labels never collide
+    const hasBid = Boolean(sim && sim.qty > 0 && sim.targetPrice > 0);
+    const hasFloor = Boolean(sim && sim.costFloor > 0);
+    const bx = hasBid ? sx(Math.log10(sim.qty)) : 0;
+    const by = hasBid ? Math.max(padT + 4, Math.min(padT + plotH - 4, sy(Math.log10(sim.targetPrice)))) : 0;
+    const yFloor = hasFloor ? Math.max(padT + 2, Math.min(padT + plotH - 2, sy(Math.log10(sim.costFloor)))) : 0;
+
+    let bidCenterY = hasBid ? Math.max(padT + 12, Math.min(padT + plotH - 12, by)) : 0;
+    let flCenterY = 0;
+    if (hasFloor) {
+      const preferBelow = !hasBid || sim.targetPrice >= sim.costFloor;
+      flCenterY = preferBelow ? yFloor + 12 : yFloor - 12;
+      if (flCenterY > padT + plotH - 11) flCenterY = yFloor - 12;
+      if (flCenterY < padT + 11) flCenterY = yFloor + 12;
+      if (hasBid && Math.abs(flCenterY - bidCenterY) < 20) {
+        if (bidCenterY <= yFloor) {
+          if (bidCenterY + 21 <= padT + plotH - 10) {
+            flCenterY = bidCenterY + 21;
+          } else {
+            bidCenterY = Math.max(padT + 12, flCenterY - 21);
+          }
+        } else {
+          if (bidCenterY - 21 >= padT + 10) {
+            flCenterY = bidCenterY - 21;
+          } else {
+            bidCenterY = Math.min(padT + plotH - 12, flCenterY + 21);
+          }
+        }
+      }
+      flCenterY = Math.max(padT + 11, Math.min(padT + plotH - 11, flCenterY));
+    }
+
     // Simulated Economic Cost Floor horizontal line
-    if (sim && sim.costFloor > 0) {
-      const yFloor = Math.max(padT, Math.min(padT + plotH, sy(Math.log10(sim.costFloor))));
+    if (hasFloor) {
       svg.append(
         svgEl("line", {
           x1: padL,
@@ -592,59 +1210,74 @@
         })
       );
       const flLabel = `Cost floor ${fmtExactUsd(sim.costFloor)}`;
-      const flW = flLabel.length * 6.4 + 10;
-      const flY = Math.max(padT + 14, yFloor - 5);
+      const flW = flLabel.length * 6.4 + 12;
+      const flRectX = Math.max(padL + 4, padL + plotW - flW - 6);
       svg.append(
         svgEl("rect", {
-          x: (padL + plotW - flW - 4).toFixed(1),
-          y: (flY - 11).toFixed(1),
+          x: flRectX.toFixed(1),
+          y: (flCenterY - 8).toFixed(1),
           width: flW.toFixed(1),
-          height: "15",
+          height: "16",
           rx: "3",
           fill: "var(--color-surface, #ffffff)",
-          opacity: "0.92",
+          stroke: "var(--color-warn, #8a5600)",
+          "stroke-width": "0.8",
+          opacity: "0.96",
         }),
         svgEl(
           "text",
-          { x: padL + plotW - 9, y: flY.toFixed(1), "text-anchor": "end", "font-size": "10.5", "font-weight": "600", fill: "var(--color-warn, #8a5600)" },
+          {
+            x: (flRectX + flW - 6).toFixed(1),
+            y: (flCenterY + 3.5).toFixed(1),
+            "text-anchor": "end",
+            "font-size": "10.5",
+            "font-weight": "600",
+            fill: "var(--color-warn, #8a5600)",
+          },
           flLabel
         )
       );
     }
 
     // Simulated Target Bid Diamond Marker
-    if (sim && sim.qty > 0 && sim.targetPrice > 0) {
-      const bx = sx(Math.log10(sim.qty));
-      const by = Math.max(padT, Math.min(padT + plotH, sy(Math.log10(sim.targetPrice))));
+    if (hasBid) {
       const d = 7;
       svg.append(
         svgEl("polygon", {
           points: `${bx},${by - d} ${bx + d},${by} ${bx},${by + d} ${bx - d},${by}`,
           fill: "var(--color-ok, #1d6f47)",
-          stroke: "#ffffff",
+          stroke: "var(--color-surface, #ffffff)",
           "stroke-width": "1.5",
         })
       );
-      const anchor = bx > padL + plotW * 0.62 ? "end" : "start";
+      const anchor = bx > padL + plotW * 0.58 ? "end" : "start";
       const dx = anchor === "end" ? -11 : 11;
       const bidLabel = `Target Bid ${fmtExactUsd(sim.targetPrice)}`;
-      const bidW = bidLabel.length * 6.8 + 10;
-      const rectX = anchor === "end" ? bx + dx - bidW + 4 : bx + dx - 4;
+      const bidW = bidLabel.length * 6.7 + 12;
+      const rawRectX = anchor === "end" ? bx + dx - bidW + 4 : bx + dx - 4;
+      const rectX = Math.max(padL + 4, Math.min(padL + plotW - bidW - 4, rawRectX));
       svg.append(
         svgEl("rect", {
           x: rectX.toFixed(1),
-          y: (by - 9).toFixed(1),
+          y: (bidCenterY - 8.5).toFixed(1),
           width: bidW.toFixed(1),
           height: "17",
           rx: "3",
           fill: "var(--color-surface, #ffffff)",
           stroke: "var(--color-ok, #1d6f47)",
-          "stroke-width": "0.8",
-          opacity: "0.95",
+          "stroke-width": "1",
+          opacity: "0.96",
         }),
         svgEl(
           "text",
-          { x: (bx + dx).toFixed(1), y: (by + 3.5).toFixed(1), "text-anchor": anchor, "font-size": "11", "font-weight": "700", fill: "var(--color-ok, #1d6f47)" },
+          {
+            x: (rectX + 6).toFixed(1),
+            y: (bidCenterY + 3.5).toFixed(1),
+            "text-anchor": "start",
+            "font-size": "11",
+            "font-weight": "700",
+            fill: "var(--color-ok, #1d6f47)",
+          },
           bidLabel
         )
       );
@@ -708,6 +1341,13 @@
     closeDrawer();
     if (params.caliberGroup) modelerState.caliberGroup = params.caliberGroup;
     if (params.roundModel !== undefined) modelerState.roundModel = params.roundModel;
+    if (params.oppId !== undefined) {
+      modelerTargetOppId = String(params.oppId || "");
+      modelerTargetOppTitle = String(params.oppTitle || "");
+    } else if (routeId === "modeler") {
+      modelerTargetOppId = "";
+      modelerTargetOppTitle = "";
+    }
     if (params.assumptions) {
       Object.assign(modelerState, params.assumptions);
       modelerSkipAutoSeed = true;
@@ -746,12 +1386,40 @@
   }
 
   function updateSidebarActive(activeRouteId) {
+    const sidebar = document.getElementById("fb:sidebar");
+    if (sidebar) {
+      const staticLinks = sidebar.querySelectorAll("a:not(.fb-intel-nav-link):not(.wk-brand)");
+      for (const link of staticLinks) {
+        if (!link.dataset.fbOrigCaptured) {
+          link.dataset.fbOrigCaptured = "1";
+          link.dataset.fbOrigCurrent = link.getAttribute("aria-current") || "";
+          link.dataset.fbOrigActive = link.classList.contains("active") ? "1" : "";
+        }
+        if (activeRouteId) {
+          link.removeAttribute("aria-current");
+          link.classList.remove("active");
+        } else {
+          if (link.dataset.fbOrigCurrent) {
+            link.setAttribute("aria-current", link.dataset.fbOrigCurrent);
+          } else {
+            link.removeAttribute("aria-current");
+          }
+          if (link.dataset.fbOrigActive === "1") {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        }
+      }
+    }
     const links = document.querySelectorAll(".fb-intel-nav-link[data-intel-route]");
     for (const link of links) {
       if (link.getAttribute("data-intel-route") === activeRouteId) {
         link.setAttribute("aria-current", "page");
+        link.classList.add("active");
       } else {
         link.removeAttribute("aria-current");
+        link.classList.remove("active");
       }
     }
   }
@@ -844,50 +1512,62 @@
       container.append(
         el(
           "section",
-          { className: "fb-intel-hero" },
+          { className: "fb-intel-hero fb-intel-hero-cmd" },
           el(
             "div",
-            { className: "fb-u-grow" },
+            { className: "fb-intel-hero-top" },
             el(
-              "h1",
-              null,
-              "Pricing & Market Command Center",
-              el("span", { className: "fb-ptw-badge" }, `Live Private DB · ${currentRole}`),
-              freshnessPill
-            ),
-            el(
-              "p",
-              null,
-              "Company-relevant competitive pricing, awarded contracts, opportunities, and peer margins layered directly over your regulatory knowledgebase."
+              "div",
+              { className: "fb-u-grow" },
+              el(
+                "h1",
+                null,
+                "Pricing & Market Command Center",
+                el("span", { className: "fb-ptw-badge" }, `Live Private DB · ${currentRole}`),
+                freshnessPill
+              ),
+              el(
+                "p",
+                null,
+                "Company-relevant competitive pricing, awarded contracts, opportunities, and peer margins layered directly over your regulatory knowledgebase."
+              )
             ),
             el(
               "div",
-              { className: "fb-ptw-bar fb-u-mt10-mb0" },
-              searchIn,
-              el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: goSearch }, "Search All")
+              { className: "fb-intel-hero-actions" },
+              el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace("modeler") }, "Launch PTW Modeler"),
+              opts.includeReturnToLibrary
+                ? el(
+                    "button",
+                    {
+                      type: "button",
+                      className: "fb-ptw-btn",
+                      onClick: () => {
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
+                        showStaticMain();
+                      },
+                    },
+                    "View Static Library"
+                  )
+                : null
             )
           ),
           el(
             "div",
-            { className: "fb-intel-hero-actions" },
-            el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace("modeler") }, "Launch PTW Modeler"),
-            el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("bids") }, "Bid Workspaces"),
-            el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("competitors") }, "Compare Competitors"),
-            el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("calibration") }, `Calibration (${data.answered_calibration}/${calTotal})`),
-            opts.includeReturnToLibrary
-              ? el(
-                  "button",
-                  {
-                    type: "button",
-                    className: "fb-ptw-btn",
-                    onClick: () => {
-                      history.replaceState(null, "", window.location.pathname + window.location.search);
-                      showStaticMain();
-                    },
-                  },
-                  "View Static Library"
-                )
-              : null
+            { className: "fb-intel-hero-bar" },
+            el(
+              "div",
+              { className: "fb-intel-hero-search" },
+              searchIn,
+              el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary fb-u-nowrap", onClick: goSearch }, "Search All")
+            ),
+            el(
+              "div",
+              { className: "fb-intel-hero-actions" },
+              el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("bids") }, "Bid Workspaces"),
+              el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("competitors") }, "Compare Competitors"),
+              el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("calibration") }, `Calibration (${data.answered_calibration}/${calTotal})`)
+            )
           )
         )
       );
@@ -934,7 +1614,7 @@
       container.append(
         el(
           "div",
-          { className: "fb-ptw-kpis" },
+          { className: "fb-ptw-kpis fb-kpi-grid" },
           ...kpiSpecs.map((k) =>
             el(
               "div",
@@ -976,28 +1656,73 @@
         clear(prioBody);
         if (priorityTab === "pipeline") {
           const rows = (data.urgent_opportunities || []).slice(0, 7);
-          const tbl = el("table", { className: "fb-ptw-table" });
-          tbl.append(
-            el("thead", null, el("tr", null, el("th", null, "Opportunity"), el("th", null, "Stage"), el("th", null, "Incumbent"), el("th", null, "Deadline")))
-          );
-          const tb = el("tbody");
+          if (!rows.length) {
+            prioBody.append(el("p", { className: "fb-ptw-sub fb-u-mb0" }, "No urgent pipeline opportunities currently flagged."));
+            return;
+          }
+          const list = el("div", { className: "fb-action-list" });
           for (const o of rows) {
-            const inc = o.incumbent || "—";
-            const dl = o.response_deadline || o.dates || "—";
-            const clip = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
-            tb.append(
+            const famInfo = resolveOpportunityFamily(o);
+            const inc = o.incumbent || "Incumbent TBD";
+            const dl = o.response_deadline || o.dates || "Watch";
+            const stageFull = o.stage || "Watch";
+            const stageShort = formatStageShort(stageFull);
+            list.append(
               el(
-                "tr",
-                { className: "clickable", onClick: () => navigateWorkspace("pipeline") },
-                el("td", null, el("strong", null, clip(o.title || o.product || o.opp_id, 46)), el("div", { className: "fb-ptw-sub" }, `${o.opp_id} · ${o.family || "—"}`)),
-                el("td", null, el("span", { className: "fb-ptw-pill", title: o.stage || "" }, clip(o.stage || "watch", 22))),
-                el("td", { title: inc }, clip(inc, 34)),
-                el("td", { className: "fb-ptw-mono", title: dl }, clip(dl, 24))
+                "div",
+                { className: "fb-action-row" },
+                el(
+                  "div",
+                  { className: "fb-action-row-body" },
+                  el(
+                    "div",
+                    { className: "fb-action-row-line1" },
+                    el(
+                      "button",
+                      {
+                        type: "button",
+                        className: "fb-action-title",
+                        onClick: () => navigateWorkspace("pipeline"),
+                      },
+                      o.title || o.product || o.opp_id || "Untitled opportunity"
+                    ),
+                    el("span", { className: "fb-ptw-pill fb-pill-nowrap" }, famInfo.label),
+                    el("span", { className: "fb-ptw-badge fb-stage-pill", title: stageFull }, stageShort)
+                  ),
+                  el(
+                    "div",
+                    { className: "fb-action-row-meta" },
+                    el("span", { className: "fb-ptw-mono" }, o.opp_id || "—"),
+                    el("span", null, "·"),
+                    el("span", { title: inc }, inc),
+                    el("span", null, "·"),
+                    el("span", { className: "fb-ptw-mono", title: dl }, dl)
+                  )
+                ),
+                el(
+                  "div",
+                  { className: "fb-action-row-cta" },
+                  el(
+                    "button",
+                    {
+                      type: "button",
+                      className: "fb-ptw-btn fb-btn-sm",
+                      title: `Launch PTW Modeler for ${famInfo.label}`,
+                      onClick: () =>
+                        navigateWorkspace("modeler", {
+                          caliberGroup: famInfo.key,
+                          roundModel: "",
+                          oppId: o.opp_id || "",
+                          oppTitle: o.title || o.product || "",
+                        }),
+                    },
+                    "Model →"
+                  )
+                )
               )
             );
           }
-          tbl.append(tb);
-          prioBody.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+          prioBody.append(list);
         } else if (priorityTab === "cal") {
           prioBody.append(
             el("div", { className: "fb-ptw-sub" }, `Internal model inputs answered: ${data.answered_calibration} of ${calTotal} (${calPct}%)`),
@@ -1081,7 +1806,7 @@
               title: `Open PTW Modeler for ${f.caliber_group}`,
               onClick: () => navigateWorkspace("modeler", { caliberGroup: f.caliber_group, roundModel: "" }),
             },
-            el("td", null, el("strong", null, capFirst(f.caliber_group)), el("div", { className: "fb-ptw-sub" }, `${f.distinct_models || 0} models · ${f.contract_count || 0} awards`)),
+            el("td", null, el("strong", null, formatFamilyDisplay(f.caliber_group)), el("div", { className: "fb-ptw-sub" }, `${f.distinct_models || 0} models · ${f.contract_count || 0} awards`)),
             el("td", { className: "fb-ptw-num" }, fmtInt(f.obs_count)),
             el("td", { className: "fb-ptw-num" }, fmtUsd(f.p25_usd)),
             el("td", { className: "fb-ptw-num" }, el("strong", null, fmtUsd(f.median_usd))),
@@ -1100,15 +1825,16 @@
           el("h2", null, "Product Family Price Bands & Awards"),
           el("span", { className: "fb-ptw-sub" }, "Click any family to launch PTW Modeler")
         ),
-        el("div", { className: "fb-ptw-table-wrap" }, famTbl),
+        el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, famTbl),
         el("div", { className: "fb-ptw-note fb-u-mb0" }, data.caveat)
       );
 
-      container.append(el("div", { className: "fb-intel-grid-2" }, prioPanel, famPanel));
+      container.append(el("div", { className: "fb-intel-grid-2 fb-cmd-grid" }, prioPanel, famPanel));
 
       // Row 2 (2-Col): Peer Operating Margin Benchmark SVG Chart | Pricing & Industrial Mix + Regulatory Guides
       const marginItems = (data.peer_margins || []).map((m) => ({
         label: m.parent,
+        fullLabel: m.parent,
         value: m.latest_margin_pct,
         valueText: `${fmtPct(m.latest_margin_pct)} (${m.latest_fy})`,
         tone: m.latest_margin_pct >= 20 ? "ok" : m.latest_margin_pct >= 13 ? "accent" : "warn",
@@ -1122,15 +1848,19 @@
           el("h2", null, "Peer Operating Margin Benchmarks"),
           el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("margins") }, "Full margin history")
         ),
-        el("div", { className: "fb-chart-wrap" }, buildHorizontalBarSvg(marginItems, { padL: 165, padR: 92, ariaLabel: "Peer parent operating margins" })),
+        el("div", { className: "fb-chart-wrap" }, buildHorizontalBarSvg(marginItems, { width: 700, padL: 242, padR: 112, ariaLabel: "Peer parent operating margins" })),
         el("p", { className: "fb-chart-caption" }, `Latest reported parent/segment operating margin across ${marginItems.length} tracked peers.`)
       );
 
-      const pricingItems = (data.pricing_type_mix || []).map((p) => ({
-        label: p.pricing_bucket,
-        value: p.n,
-        valueText: `${p.n} (${fmtUsd(p.obligated_usd)})`,
-      }));
+      const pricingItems = (data.pricing_type_mix || []).map((p) => {
+        const pretty = formatPricingBucketLabel(p.pricing_bucket);
+        return {
+          label: pretty,
+          fullLabel: p.pricing_bucket || pretty,
+          value: p.n,
+          valueText: `${p.n} (${fmtUsd(p.obligated_usd)})`,
+        };
+      });
       const regPanel = el(
         "div",
         { className: "fb-intel-panel" },
@@ -1140,7 +1870,7 @@
           el("h2", null, "Contract Pricing Mix & Regulatory Playbooks"),
           el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("pipeline") }, `All ${fmtInt(c.contracts)} contracts`)
         ),
-        el("div", { className: "fb-chart-wrap" }, buildHorizontalBarSvg(pricingItems, { padL: 185, padR: 112, rowH: 28, ariaLabel: "Contract pricing type distribution" })),
+        el("div", { className: "fb-chart-wrap" }, buildHorizontalBarSvg(pricingItems, { width: 700, padL: 240, padR: 118, rowH: 28, ariaLabel: "Contract pricing type distribution" })),
         el("div", { className: "fb-ptw-sub fb-u-label-strong" }, "Governing Fieldbook Knowledgebase Guides:"),
         el(
           "div",
@@ -1151,7 +1881,7 @@
         )
       );
 
-      container.append(el("div", { className: "fb-intel-grid-2" }, marginPanel, regPanel));
+      container.append(el("div", { className: "fb-intel-grid-2 fb-cmd-grid" }, marginPanel, regPanel));
     } catch (err) {
       renderError(container, err);
     }
@@ -1298,6 +2028,32 @@
         })
       );
 
+      let activeSaveOppSel = null;
+      const linkedOppChip = modelerTargetOppId
+        ? el(
+            "span",
+            { className: "fb-linked-opp-chip", title: modelerTargetOppTitle || `Pre-selected opportunity ${modelerTargetOppId}` },
+            `Linked: ${modelerTargetOppId}`,
+            el(
+              "button",
+              {
+                type: "button",
+                className: "fb-linked-opp-clear",
+                "aria-label": "Clear linked opportunity",
+                onClick: () => {
+                  modelerTargetOppId = "";
+                  modelerTargetOppTitle = "";
+                  if (activeSaveOppSel && activeSaveOppSel.isConnected) {
+                    activeSaveOppSel.value = "";
+                  }
+                  if (linkedOppChip.isConnected) linkedOppChip.remove();
+                },
+              },
+              "×"
+            )
+          )
+        : null;
+
       container.append(
         el(
           "div",
@@ -1307,7 +2063,8 @@
           el("strong", { className: "fb-ptw-sub" }, "Model:"),
           modelSel,
           el("span", { className: "fb-ptw-sub" }, `${fmtInt((data.stats && data.stats.priced_count) || 0)} observed priced rows`),
-          el("span", { className: "fb-prov-pill observed" }, "Observed P-5/P-5a")
+          el("span", { className: "fb-prov-pill observed" }, "Observed P-5/P-5a"),
+          linkedOppChip
         )
       );
 
@@ -1317,7 +2074,7 @@
       container.append(
         el(
           "div",
-          { className: "fb-ptw-kpis" },
+          { className: "fb-ptw-kpis fb-kpis-4" },
           ...[
             ["P25 (Observed Aggressive)", fmtUsd(st.p25_usd), `P10: ${fmtUsd(st.p10_usd)}`],
             ["Median (Observed P50)", fmtUsd(st.p50_usd), `Mean: ${fmtUsd(st.mean_usd)}`],
@@ -1458,13 +2215,23 @@
         const badge = fieldProvBadges[key];
         if (!badge) return;
         const p = modelerProvenance[key] || "estimate";
-        badge.className = `fb-prov-pill ${p === "calibrated" ? "calibrated" : "estimate"}`;
-        badge.textContent = p === "calibrated" ? "Calibrated" : "Estimate";
+        const isCal = p === "calibrated";
+        badge.className = `fb-prov-pill compact ${isCal ? "calibrated" : "estimate"}`;
+        badge.textContent = isCal ? "Cal." : "Est.";
+        badge.setAttribute("title", isCal ? "Calibrated from private internal inputs" : "Model estimate — edit or load calibrated rates");
       };
 
       const numField = (label, key, step = "1") => {
         const p = modelerProvenance[key] || "estimate";
-        const badge = el("span", { className: `fb-prov-pill ${p === "calibrated" ? "calibrated" : "estimate"}` }, p === "calibrated" ? "Calibrated" : "Estimate");
+        const isCal = p === "calibrated";
+        const badge = el(
+          "span",
+          {
+            className: `fb-prov-pill compact ${isCal ? "calibrated" : "estimate"}`,
+            title: isCal ? "Calibrated from private internal inputs" : "Model estimate — edit or load calibrated rates",
+          },
+          isCal ? "Cal." : "Est."
+        );
         fieldProvBadges[key] = badge;
         const inp = el("input", {
           type: "number",
@@ -1484,7 +2251,7 @@
         return el(
           "div",
           { className: "fb-field" },
-          el("div", { className: "fb-field-head" }, el("label", null, label), badge),
+          el("div", { className: "fb-field-head" }, el("label", { title: label }, label), badge),
           inp
         );
       };
@@ -1587,9 +2354,12 @@
           return;
         }
 
-        const defaultTitle = `${capFirst(modelerState.caliberGroup)}${modelerState.roundModel ? ` ${modelerState.roundModel}` : ""} Bid — ${fmtInt(sim.qty)} units`;
+        const defaultTitle = modelerTargetOppTitle
+          ? `${modelerTargetOppTitle.slice(0, 58)} — ${fmtInt(sim.qty)} units`
+          : `${capFirst(modelerState.caliberGroup)}${modelerState.roundModel ? ` ${modelerState.roundModel}` : ""} Bid — ${fmtInt(sim.qty)} units`;
         const titleIn = el("input", { type: "text", className: "fb-ptw-input fb-u-full", value: defaultTitle, placeholder: "Scenario title..." });
         const oppSel = el("select", { className: "fb-ptw-select fb-u-full" }, el("option", { value: "" }, "— Loading opportunities... —"));
+        activeSaveOppSel = oppSel;
         const decSel = el(
           "select",
           { className: "fb-ptw-select fb-u-full" },
@@ -1688,7 +2458,19 @@
         oppSel.append(el("option", { value: "" }, "— None (standalone scenario) —"));
         for (const o of opportunities) {
           const lbl = `${o.opp_id || "?"} · ${(o.title || o.product || o.family || "").slice(0, 56)}`;
-          oppSel.append(el("option", { value: o.opp_id || "" }, lbl));
+          const opt = el("option", { value: o.opp_id || "" }, lbl);
+          if (modelerTargetOppId && o.opp_id === modelerTargetOppId) {
+            opt.selected = true;
+          }
+          oppSel.append(opt);
+        }
+        if (modelerTargetOppId) {
+          if (!opportunities.some((o) => o.opp_id === modelerTargetOppId)) {
+            const fallbackOpt = el("option", { value: modelerTargetOppId }, `${modelerTargetOppId}${modelerTargetOppTitle ? ` · ${modelerTargetOppTitle.slice(0, 56)}` : ""}`);
+            fallbackOpt.selected = true;
+            oppSel.append(fallbackOpt);
+          }
+          oppSel.value = modelerTargetOppId;
         }
       };
 
@@ -1718,21 +2500,21 @@
         el(
           "div",
           { className: "fb-form-grid" },
-          numField("Target Quantity (units)", "qty", "100"),
-          numField("Direct Material ($/unit)", "directMaterial", "1"),
-          numField("Direct Labor ($/unit)", "directLabor", "1"),
-          numField("Fringe Rate (%)", "fringePct", "0.5"),
+          numField("Quantity", "qty", "100"),
+          numField("Direct Material ($)", "directMaterial", "1"),
+          numField("Direct Labor ($)", "directLabor", "1"),
+          numField("Fringe (%)", "fringePct", "0.5"),
           numField("Mfg Overhead (%)", "overheadPct", "0.5"),
-          numField("G&A Rate (%)", "gaPct", "0.5"),
+          numField("G&A (%)", "gaPct", "0.5"),
           numField("Cost of Money (%)", "comPct", "0.1"),
-          numField("Target Margin / Fee (%)", "targetFeePct", "0.5"),
-          numField("Walk-Away Margin (%)", "walkAwayPct", "0.5")
+          numField("Target Margin (%)", "targetFeePct", "0.5"),
+          numField("Walk-Away (%)", "walkAwayPct", "0.5")
         ),
         simOutSlot,
         saveHost
       );
 
-      container.append(el("div", { className: "fb-intel-grid-modeler" }, leftPanel, rightPanel));
+      container.append(el("div", { className: "fb-intel-grid-modeler fb-modeler-grid" }, leftPanel, rightPanel));
       redrawSim();
 
       // Comparable Awarded Contracts below
@@ -1743,6 +2525,8 @@
         );
         const ctb = el("tbody");
         for (const ct of data.recent_contracts) {
+          const comp = formatCompetedShort(ct);
+          const pricing = formatPricingTypeShort(ct.pricing_type);
           ctb.append(
             el(
               "tr",
@@ -1750,10 +2534,23 @@
               el("td", null, ct.date_signed || "—"),
               el("td", { className: "fb-ptw-mono" }, ct.piid || ct.contract_id || "—"),
               el("td", null, ct.contractor || "—"),
-              el("td", null, el("span", { className: "fb-ptw-pill" }, ct.pricing_type || "—")),
+              el(
+                "td",
+                null,
+                pricing.label !== "—"
+                  ? el("span", { className: "fb-ptw-pill fb-pill-nowrap", title: pricing.full }, pricing.label)
+                  : "—"
+              ),
               el("td", { className: "fb-ptw-num" }, fmtUsd(ct.obligated_usd)),
               el("td", { className: "fb-ptw-num" }, fmtUsd(ct.potential_value_usd)),
-              el("td", null, [ct.extent_competed, ct.offers_received ? `${ct.offers_received} offers` : ""].filter(Boolean).join(" · ") || "—")
+              el(
+                "td",
+                null,
+                comp.label !== "—"
+                  ? el("span", { className: comp.tone ? `fb-ptw-badge ${comp.tone} fb-pill-nowrap` : "fb-ptw-pill fb-pill-nowrap", title: comp.full }, comp.label)
+                  : "—",
+                ct.offers_received ? el("span", { className: "fb-ptw-sub" }, ` · ${ct.offers_received} offers`) : null
+              )
             )
           );
         }
@@ -1763,7 +2560,7 @@
             "div",
             { className: "fb-intel-panel" },
             el("div", { className: "fb-intel-panel-head" }, el("h3", null, `Comparable Awarded Contracts (${data.recent_contracts.length})`)),
-            el("div", { className: "fb-ptw-table-wrap fb-u-mb0" }, ctbl)
+            el("div", { className: "fb-ptw-table-wrap fb-table-wrap fb-u-mb0" }, ctbl)
           )
         );
       }
@@ -1873,7 +2670,9 @@
 
       const listSlot = el("div", { className: "fb-bid-list fb-no-print" });
       const detailSlot = el("div");
-      container.append(filterBar, el("div", { className: "fb-bids-layout" }, listSlot, detailSlot));
+      const bidsLayoutEl = el("div", { className: "fb-bids-layout" }, listSlot, detailSlot);
+      const emptyStartSlot = el("div", { className: "fb-no-print", hidden: "" });
+      container.append(filterBar, emptyStartSlot, bidsLayoutEl);
 
       const formatVsP50 = (targetPrice, p50, pct) => {
         if (!(p50 > 0) || !(targetPrice > 0)) return "Benchmark N/A";
@@ -2034,7 +2833,7 @@
           brief.append(
             el(
               "div",
-              { className: "fb-ptw-kpis" },
+              { className: "fb-ptw-kpis fb-kpis-4" },
               ...[
                 [
                   "Target Unit Price",
@@ -2089,7 +2888,7 @@
           );
           brief.append(
             el("h3", { className: "fb-u-h3-sub" }, "Cost Buildup & Pricing Summary"),
-            el("div", { className: "fb-ptw-table-wrap" }, costTbl)
+            el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, costTbl)
           );
 
           // Linked Opportunity Card
@@ -2381,6 +3180,54 @@
 
       const drawMasterList = (drawOpts = {}) => {
         clear(listSlot);
+        clear(emptyStartSlot);
+
+        // Unified Quick-Start Empty State when there are 0 total scenarios unfiltered
+        if (!bidsList.length) {
+          bidsLayoutEl.setAttribute("hidden", "");
+          emptyStartSlot.removeAttribute("hidden");
+          emptyStartSlot.append(
+            el(
+              "section",
+              { className: "fb-empty-quickstart" },
+              el(
+                "h3",
+                null,
+                includeArchived ? "No Saved or Archived Bid Scenarios Yet" : "Start Your First Bid Workspace",
+                el("span", { className: "fb-ptw-badge" }, "Private FORCE RLS")
+              ),
+              el(
+                "p",
+                null,
+                "Model bottom-up CAS 410 cost floors and target bid prices against observed P-5/P-5a price curves, link active pipeline opportunities, record Go/No-Go decisions with full revision history, and print 1-page executive briefs."
+              ),
+              el(
+                "div",
+                { className: "fb-ptw-bar fb-u-mb0" },
+                el(
+                  "button",
+                  { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace("modeler") },
+                  "Launch PTW Bid Modeler"
+                ),
+                el(
+                  "button",
+                  { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("pipeline") },
+                  "Browse Pipeline Opportunities"
+                ),
+                el(
+                  "button",
+                  { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("calibration") },
+                  "Configure Calibration Inputs"
+                )
+              )
+            )
+          );
+          return;
+        }
+
+        emptyStartSlot.setAttribute("hidden", "");
+        bidsLayoutEl.removeAttribute("hidden");
+
         const filtered = bidsList.filter((b) => {
           if (statusFilter !== "all" && b.go_no_go !== statusFilter) return false;
           if (familyFilter !== "all" && (b.caliber_group || "").toLowerCase() !== familyFilter) return false;
@@ -2396,8 +3243,25 @@
             el(
               "div",
               { className: "fb-ptw-card" },
-              el("strong", null, "No bid scenarios match."),
-              el("p", { className: "fb-ptw-sub fb-u-mb0" }, "Use the PTW Bid Modeler to save your first bid scenario, or widen the filters above.")
+              el("strong", null, "No bid scenarios match current filters."),
+              el("p", { className: "fb-ptw-sub" }, "Widen or reset your filters to view saved scenarios."),
+              el(
+                "button",
+                {
+                  type: "button",
+                  className: "fb-ptw-btn fb-btn-sm",
+                  onClick: () => {
+                    statusFilter = "all";
+                    familyFilter = "all";
+                    queryFilter = "";
+                    statusSel.value = "all";
+                    familySel.value = "all";
+                    qInput.value = "";
+                    drawMasterList();
+                  },
+                },
+                "Reset Filters"
+              )
             )
           );
           if (!selectedBidId && !drawOpts.skipDetail) renderDetail(null);
@@ -2479,7 +3343,9 @@
 
         if (focusBidId !== undefined) selectedBidId = focusBidId;
         drawMasterList({ skipDetail: true });
-        if (selectedBidId && bidsList.some((b) => b.bid_id === selectedBidId)) {
+        if (!bidsList.length) {
+          clear(detailSlot);
+        } else if (selectedBidId && bidsList.some((b) => b.bid_id === selectedBidId)) {
           await renderDetail(selectedBidId);
         } else {
           await renderDetail(null);
@@ -2562,14 +3428,72 @@
       clear(container);
 
       let tierFilter = "all";
+      let familyFilter = "all";
       let qFilter = "";
       const wrap = el("div");
+      const chipGroup = el("div", { className: "fb-chip-group", role: "group", "aria-label": "Filter competitors by product family" });
+      const compareBtn = el(
+        "button",
+        {
+          type: "button",
+          className: "fb-ptw-btn fb-ptw-btn-primary fb-u-nowrap",
+          onClick: () => {
+            if (opts.onCompareJump) opts.onCompareJump();
+            else renderCompareView(container);
+          },
+        },
+        `Compare Selected (${selectedCompareIds.length}/4)`
+      );
+
+      const chipDefs = [
+        { key: "all", label: "All" },
+        { key: "artillery", label: "Artillery" },
+        { key: "mortar", label: "Mortar" },
+        { key: "medium", label: "Medium" },
+        { key: "tank", label: "Tank" },
+        { key: "small", label: "Small" },
+        { key: "grenade", label: "Grenade" },
+      ];
+
+      const matchesFamilyFilter = (firm, famKey) => {
+        if (famKey === "all") return true;
+        const cov = (firm && firm.coverage) || {};
+        if (cov[famKey]) return true;
+        for (const [k, v] of Object.entries(cov)) {
+          if (v && k.toLowerCase().includes(famKey)) return true;
+        }
+        return false;
+      };
+
+      const drawChips = () => {
+        clear(chipGroup);
+        for (const ch of chipDefs) {
+          chipGroup.append(
+            el(
+              "button",
+              {
+                type: "button",
+                className: `fb-chip${familyFilter === ch.key ? " active" : ""}`,
+                "aria-pressed": familyFilter === ch.key ? "true" : "false",
+                onClick: () => {
+                  familyFilter = ch.key;
+                  drawChips();
+                  drawTable();
+                },
+              },
+              ch.label
+            )
+          );
+        }
+      };
 
       const drawTable = () => {
         clear(wrap);
+        compareBtn.textContent = `Compare Selected (${selectedCompareIds.length}/4)`;
         const fams = data.families || [];
         const rows = (data.firms || []).filter((f) => {
           if (tierFilter !== "all" && (f.tier || "").toLowerCase() !== tierFilter) return false;
+          if (!matchesFamilyFilter(f, familyFilter)) return false;
           if (qFilter) {
             const hay = `${f.display_name} ${f.parent || ""} ${f.firm_id}`.toLowerCase();
             if (!hay.includes(qFilter.toLowerCase())) return false;
@@ -2594,6 +3518,11 @@
           )
         );
         const tb = el("tbody");
+        if (!rows.length) {
+          tb.append(
+            el("tr", null, el("td", { colspan: String(4 + fams.length), className: "fb-ptw-sub" }, "No competitors match the current family and search filters."))
+          );
+        }
         for (const f of rows) {
           const isChecked = selectedCompareIds.includes(f.firm_id);
           const cb = el("input", {
@@ -2611,6 +3540,7 @@
               drawTable();
             },
           });
+          const parentInfo = formatParentDisplay(f.parent);
           tb.append(
             el(
               "tr",
@@ -2623,14 +3553,18 @@
                   "button",
                   {
                     type: "button",
-                    className: "fb-ptw-btn",
+                    className: "fb-link-btn",
+                    title: `Open cited dossier for ${f.display_name}`,
                     onClick: () => openDrawerOn((c) => renderCompetitorDossier(c, f.firm_id)),
                   },
-                  f.display_name
+                  el("span", null, f.display_name),
+                  el("span", { className: "fb-link-cue", "aria-hidden": "true" }, "→")
                 ),
-                f.parent ? el("div", { className: "fb-ptw-sub" }, f.parent) : null
+                parentInfo.text
+                  ? el("div", { className: `fb-ptw-sub${parentInfo.unverified ? " fb-muted-italic" : ""}` }, parentInfo.text)
+                  : null
               ),
-              el("td", null, el("span", { className: "fb-ptw-pill" }, f.tier || "—")),
+              el("td", null, el("span", { className: "fb-ptw-pill fb-pill-nowrap" }, f.tier || "—")),
               ...fams.map((fam) =>
                 el(
                   "td",
@@ -2643,7 +3577,7 @@
           );
         }
         tbl.append(tb);
-        wrap.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+        wrap.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
       };
 
       const searchIn = el("input", {
@@ -2669,24 +3603,15 @@
         el("option", { value: "minor" }, "Minor / specialty")
       );
 
+      drawChips();
       container.append(
         el(
           "div",
           { className: "fb-ptw-bar" },
           searchIn,
           tierSel,
-          el(
-            "button",
-            {
-              type: "button",
-              className: "fb-ptw-btn fb-ptw-btn-primary",
-              onClick: () => {
-                if (opts.onCompareJump) opts.onCompareJump();
-                else renderCompareView(container);
-              },
-            },
-            `Compare Selected (${selectedCompareIds.length}/4)`
-          )
+          chipGroup,
+          compareBtn
         ),
         wrap
       );
@@ -2729,10 +3654,12 @@
                   "button",
                   {
                     type: "button",
-                    className: "fb-ptw-btn",
+                    className: "fb-link-btn",
+                    title: `Open cited dossier for ${it.competitor.display_name}`,
                     onClick: () => openDrawerOn((c) => renderCompetitorDossier(c, it.competitor.firm_id)),
                   },
-                  it.competitor.display_name
+                  el("span", null, it.competitor.display_name),
+                  el("span", { className: "fb-link-cue", "aria-hidden": "true" }, "→")
                 )
               )
             )
@@ -2744,7 +3671,11 @@
       const tb = el(
         "tbody",
         null,
-        metricRow("Parent / Country", (it) => `${it.competitor.parent || "—"} (${it.competitor.parent_country || "—"})`),
+        metricRow("Parent / Country", (it) => {
+          const pInfo = formatParentDisplay(it.competitor.parent);
+          const pText = pInfo.text || "—";
+          return it.competitor.parent_country ? `${pText} (${it.competitor.parent_country})` : pText;
+        }),
         metricRow("Tier & Families", (it) => `${it.competitor.tier || "—"} · ${it.competitor.families || "—"}`),
         metricRow("Cited Claims", (it) => fmtInt(it.competitor.existing_claim_count)),
         metricRow("Unit Prices (Min / Med / Max)", (it) => {
@@ -2769,7 +3700,7 @@
         })
       );
       tbl.append(tb);
-      container.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+      container.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
     } catch (err) {
       renderError(container, err);
     }
@@ -2800,17 +3731,21 @@
         );
       }
 
-      const pricingItems = (cmd.pricing_type_mix || []).map((p) => ({
-        label: p.pricing_bucket,
-        value: p.n,
-        valueText: `${p.n} (${fmtUsd(p.obligated_usd)})`,
-      }));
+      const pricingItems = (cmd.pricing_type_mix || []).map((p) => {
+        const pretty = formatPricingBucketLabel(p.pricing_bucket);
+        return {
+          label: pretty,
+          fullLabel: p.pricing_bucket || pretty,
+          value: p.n,
+          valueText: `${p.n} (${fmtUsd(p.obligated_usd)})`,
+        };
+      });
       container.append(
         el(
           "div",
           { className: "fb-intel-panel fb-u-mb14" },
           el("div", { className: "fb-intel-panel-head" }, el("h3", null, "Award Pricing-Type Distribution"), el("span", { className: "fb-ptw-sub" }, `Total ceiling: ${fmtUsd(cmd.total_potential_usd)}`)),
-          el("div", { className: "fb-chart-wrap fb-u-mb0" }, buildHorizontalBarSvg(pricingItems, { padL: 195, padR: 115, rowH: 26 }))
+          el("div", { className: "fb-chart-wrap fb-u-mb0" }, buildHorizontalBarSvg(pricingItems, { width: 740, padL: 245, padR: 122, rowH: 28, ariaLabel: "Award pricing-type distribution" }))
         )
       );
 
@@ -2871,17 +3806,21 @@
           )
         );
       }
-      const mixItems = (cmd.facility_mix || []).map((m) => ({
-        label: m.bucket,
-        value: m.n,
-        valueText: `${m.n} sites`,
-      }));
+      const mixItems = (cmd.facility_mix || []).map((m) => {
+        const pretty = formatArrangementBucketLabel(m.bucket);
+        return {
+          label: pretty,
+          fullLabel: m.bucket || pretty,
+          value: m.n,
+          valueText: `${m.n} sites`,
+        };
+      });
       container.append(
         el(
           "div",
           { className: "fb-intel-panel fb-u-mb14" },
           el("div", { className: "fb-intel-panel-head" }, el("h3", null, "Operating Arrangement Breakdown")),
-          el("div", { className: "fb-chart-wrap fb-u-mb0" }, buildHorizontalBarSvg(mixItems, { padL: 245, padR: 80, rowH: 26 }))
+          el("div", { className: "fb-chart-wrap fb-u-mb0" }, buildHorizontalBarSvg(mixItems, { width: 740, padL: 255, padR: 96, rowH: 28, ariaLabel: "Operating arrangement breakdown" }))
         )
       );
       const tableHost = el("div");
@@ -2917,6 +3856,7 @@
       }
       const marginItems = (cmd.peer_margins || []).map((m) => ({
         label: m.parent,
+        fullLabel: m.parent,
         value: m.latest_margin_pct,
         valueText: `${fmtPct(m.latest_margin_pct)} (${m.latest_fy})`,
         tone: m.latest_margin_pct >= 20 ? "ok" : m.latest_margin_pct >= 13 ? "accent" : "warn",
@@ -2926,7 +3866,7 @@
           "div",
           { className: "fb-intel-panel fb-u-mb14" },
           el("div", { className: "fb-intel-panel-head" }, el("h3", null, "Latest Reported Segment Operating Margin")),
-          el("div", { className: "fb-chart-wrap fb-u-mb0" }, buildHorizontalBarSvg(marginItems, { padL: 185, padR: 96 }))
+          el("div", { className: "fb-chart-wrap fb-u-mb0" }, buildHorizontalBarSvg(marginItems, { width: 740, padL: 255, padR: 116, rowH: 28, ariaLabel: "Latest reported segment operating margin" }))
         )
       );
       const tableHost = el("div");
@@ -2997,7 +3937,7 @@
             )
           );
         }
-        if (sub === "cal") renderCalibrationView(body);
+        if (sub === "cal") renderCalibrationView(body, opts);
         else renderContradictionsView(body);
       };
       container.append(tabs, body);
@@ -3009,38 +3949,155 @@
 
   async function renderAuditWorkspace(container) {
     renderLoading(container, "Loading hash-chained audit trail...");
+    const categories = [
+      { id: "all", label: "All" },
+      { id: "writes", label: "Writes & Mutations" },
+      { id: "ask", label: "Local Ask" },
+      { id: "ingest", label: "Ingestions" },
+      { id: "reads", label: "Reads" },
+    ];
+    let activeCategory = "all";
+    let fetchSeq = 0;
+
     try {
-      const data = await api("/api/ptw/audit?limit=60");
       clear(container);
+      const chainBadge = el("span", { className: "fb-ptw-badge" }, "SHA-256 Hash-Chained");
+      const chipGroup = el("div", { className: "fb-chip-group", role: "group", "aria-label": "Filter audit entries by category" });
+      const countNote = el("span", { className: "fb-ptw-sub" }, "");
+      const tableHost = el("div");
+
       container.append(
         el(
           "section",
           { className: "fb-intel-hero" },
-          el("div", null, el("h1", null, "Private Broker Audit Log", el("span", { className: "fb-ptw-badge" }, "SHA-256 Hash-Chained")), el("p", null, "Owner-only append-only record of every authenticated private data query, export, and mutation."))
-        )
-      );
-      const tbl = el("table", { className: "fb-ptw-table" });
-      tbl.append(
-        el("thead", null, el("tr", null, el("th", null, "Seq"), el("th", null, "Time"), el("th", null, "Actor"), el("th", null, "Role"), el("th", null, "Action"), el("th", { className: "fb-ptw-num" }, "Rows"), el("th", null, "Hash")))
-      );
-      const tb = el("tbody");
-      for (const e of data.entries || []) {
-        tb.append(
           el(
-            "tr",
+            "div",
             null,
-            el("td", { className: "fb-ptw-mono" }, e.seq),
-            el("td", { className: "fb-ptw-mono" }, String(e.created_at || "").slice(0, 19).replace("T", " ")),
-            el("td", null, e.actor),
-            el("td", null, el("span", { className: "fb-ptw-pill" }, e.actor_role)),
-            el("td", null, e.action),
-            el("td", { className: "fb-ptw-num" }, e.row_count),
-            el("td", { className: "fb-ptw-mono" }, String(e.entry_hash || "").slice(0, 14))
+            el("h1", null, "Private Broker Audit Log", chainBadge),
+            el("p", null, "Owner-only append-only record of every authenticated private data query, export, local synthesis, ingestion, and mutation.")
           )
-        );
-      }
-      tbl.append(tb);
-      container.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+        ),
+        el("div", { className: "fb-ptw-bar" }, chipGroup, countNote),
+        tableHost
+      );
+
+      const drawChips = () => {
+        clear(chipGroup);
+        for (const cat of categories) {
+          chipGroup.append(
+            el(
+              "button",
+              {
+                type: "button",
+                className: `fb-chip${activeCategory === cat.id ? " active" : ""}`,
+                "aria-pressed": activeCategory === cat.id ? "true" : "false",
+                onClick: () => {
+                  if (activeCategory === cat.id) return;
+                  activeCategory = cat.id;
+                  drawChips();
+                  loadAudit(activeCategory);
+                },
+              },
+              cat.label
+            )
+          );
+        }
+      };
+
+      const loadAudit = async (cat) => {
+        const mySeq = ++fetchSeq;
+        renderLoading(tableHost, "Loading audit entries...");
+        try {
+          const qs = cat && cat !== "all" ? `?limit=80&category=${encodeURIComponent(cat)}` : "?limit=80";
+          let data;
+          try {
+            data = await api(`/api/ptw/audit${qs}`);
+          } catch (catErr) {
+            if (cat && cat !== "all") {
+              data = await api("/api/ptw/audit?limit=80");
+            } else {
+              throw catErr;
+            }
+          }
+          if (mySeq !== fetchSeq) return;
+
+          const allEntries = Array.isArray(data && data.entries) ? data.entries : [];
+          const totalCount =
+            (data && (data.total_entries ?? data.chain_length ?? data.total)) ?? allEntries.length;
+
+          if (data && data.chain_verified === true) {
+            chainBadge.className = "fb-ptw-badge ok";
+            chainBadge.textContent = `✓ SHA-256 Chain Verified · ${fmtInt(totalCount)} entries`;
+          } else if (data && data.chain_verified === false) {
+            chainBadge.className = "fb-ptw-badge bad";
+            chainBadge.textContent = "⚠ SHA-256 Chain Check Failed";
+          } else {
+            chainBadge.className = "fb-ptw-badge";
+            chainBadge.textContent = `SHA-256 Hash-Chained · ${fmtInt(totalCount)} entries`;
+          }
+
+          const serverFiltered = Boolean(
+            cat !== "all" &&
+              data &&
+              (data.category === cat || data.filtered_category === cat || data.category_applied === cat)
+          );
+          const visible =
+            cat === "all" || serverFiltered
+              ? allEntries
+              : allEntries.filter((e) => {
+                  const rowCat = String(e.category || "").toLowerCase();
+                  if (rowCat && rowCat === cat) return true;
+                  return classifyAuditAction(e.action).category === cat;
+                });
+
+          countNote.textContent = `Showing ${fmtInt(visible.length)} entr${visible.length === 1 ? "y" : "ies"}`;
+          clear(tableHost);
+
+          const tbl = el("table", { className: "fb-ptw-table" });
+          tbl.append(
+            el("thead", null, el("tr", null, el("th", null, "Seq"), el("th", null, "Time"), el("th", null, "Actor"), el("th", null, "Role"), el("th", null, "Action"), el("th", { className: "fb-ptw-num" }, "Rows"), el("th", null, "Hash")))
+          );
+          const tb = el("tbody");
+          if (!visible.length) {
+            tb.append(el("tr", null, el("td", { colspan: "7", className: "fb-ptw-sub" }, "No audit entries match this category.")));
+          }
+          for (const e of visible) {
+            const act = classifyAuditAction(e.action);
+            tb.append(
+              el(
+                "tr",
+                null,
+                el("td", { className: "fb-ptw-mono" }, e.seq),
+                el("td", { className: "fb-ptw-mono fb-u-nowrap" }, String(e.created_at || "").slice(0, 19).replace("T", " ")),
+                el("td", null, e.actor),
+                el("td", null, el("span", { className: "fb-ptw-pill fb-pill-nowrap" }, e.actor_role)),
+                el(
+                  "td",
+                  null,
+                  el(
+                    "span",
+                    {
+                      className: act.tone ? `fb-ptw-badge ${act.tone} fb-pill-nowrap` : "fb-ptw-pill fb-pill-nowrap",
+                      title: act.raw || act.label,
+                    },
+                    act.label
+                  )
+                ),
+                el("td", { className: "fb-ptw-num" }, e.row_count),
+                el("td", { className: "fb-ptw-mono" }, String(e.entry_hash || "").slice(0, 14))
+              )
+            );
+          }
+          tbl.append(tb);
+          tableHost.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
+        } catch (err) {
+          if (mySeq !== fetchSeq) return;
+          renderError(tableHost, err);
+        }
+      };
+
+      drawChips();
+      await loadAudit(activeCategory);
     } catch (err) {
       renderError(container, err);
     }
@@ -3058,6 +4115,7 @@
       const c = data.competitor;
       clear(container);
 
+      const parentInfo = formatParentDisplay(c.parent);
       container.append(
         el(
           "div",
@@ -3081,7 +4139,7 @@
           "div",
           { className: "fb-ptw-card" },
           el("h3", { className: "fb-u-h3" }, c.display_name),
-          el("p", { className: "fb-ptw-sub" }, `ID: ${c.firm_id} · Parent: ${c.parent || "—"} (${c.parent_country || "—"}) · Tier: ${c.tier || "—"} · Families: ${c.families || "—"}`),
+          el("p", { className: "fb-ptw-sub" }, `ID: ${c.firm_id} · Parent: ${parentInfo.text || "—"} (${c.parent_country || "—"}) · Tier: ${c.tier || "—"} · Families: ${c.families || "—"}`),
           c.notes ? el("p", null, c.notes) : null
         )
       );
@@ -3109,7 +4167,7 @@
           );
         }
         tbl.append(tb);
-        container.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+        container.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
       }
 
       if (data.claims && data.claims.length) {
@@ -3275,7 +4333,7 @@
         );
       }
       tbl.append(tb);
-      container.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+      container.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
     } catch (err) {
       renderError(container, err);
     }
@@ -3293,7 +4351,8 @@
         clear(wrap);
         const rows = (data.items || []).filter((o) => {
           if (!stageQ) return true;
-          const hay = `${o.opp_id} ${o.title || ""} ${o.family || ""} ${o.stage || ""} ${o.incumbent || ""}`.toLowerCase();
+          const famInfo = resolveOpportunityFamily(o);
+          const hay = `${o.opp_id} ${o.title || ""} ${o.family || ""} ${famInfo.label} ${o.stage || ""} ${o.incumbent || ""}`.toLowerCase();
           return hay.includes(stageQ.toLowerCase());
         });
         const tbl = el("table", { className: "fb-ptw-table" });
@@ -3302,36 +4361,50 @@
         );
         const tb = el("tbody");
         for (const o of rows) {
-          const fam = (o.family || "").toLowerCase();
-          const modelFam = ["artillery", "mortar", "medium", "tank", "small", "grenade"].find((f) => fam.includes(f));
+          const famInfo = resolveOpportunityFamily(o);
+          const stageFull = o.stage || "Watch";
+          const stageShort = formatStageShort(stageFull);
           const samHref = safeExternalHref(o.sam_url);
           tb.append(
             el(
               "tr",
               null,
-              el("td", { className: "fb-ptw-mono" }, o.opp_id || "—"),
+              el("td", { className: "fb-ptw-mono fb-u-nowrap" }, o.opp_id || "—"),
               el(
                 "td",
                 null,
                 el("strong", null, o.title || o.product || "—"),
                 samHref ? el("div", null, el("a", { href: samHref, target: "_blank", rel: "noopener noreferrer", className: "fb-ptw-sub" }, "SAM notice ↗")) : null
               ),
-              el("td", null, o.family || "—"),
-              el("td", null, el("span", { className: "fb-ptw-pill" }, o.stage || "watch")),
+              el("td", null, el("span", { className: "fb-ptw-pill fb-pill-nowrap" }, famInfo.label)),
+              el("td", null, el("span", { className: "fb-ptw-pill fb-stage-pill", title: stageFull }, stageShort)),
               el("td", null, o.incumbent || "—"),
               el("td", { className: "fb-ptw-mono" }, o.response_deadline || o.dates || "—"),
               el(
                 "td",
                 null,
-                modelFam
-                  ? el("button", { type: "button", className: "fb-ptw-btn", onClick: () => navigateWorkspace("modeler", { caliberGroup: modelFam, roundModel: "" }) }, "Model bid")
-                  : "—"
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "fb-ptw-btn fb-btn-sm fb-u-nowrap",
+                    title: `Open PTW Bid Modeler for ${famInfo.label}${o.opp_id ? ` (${o.opp_id})` : ""}`,
+                    onClick: () =>
+                      navigateWorkspace("modeler", {
+                        caliberGroup: famInfo.key,
+                        roundModel: "",
+                        oppId: o.opp_id || "",
+                        oppTitle: o.title || o.product || "",
+                      }),
+                  },
+                  "Model Bid →"
+                )
               )
             )
           );
         }
         tbl.append(tb);
-        wrap.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+        wrap.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
       };
 
       const inp = el("input", {
@@ -3369,23 +4442,45 @@
       );
       const tb = el("tbody");
       for (const ct of data.items || []) {
+        const famLabel = formatFamilyDisplay(ct);
+        const comp = formatCompetedShort(ct);
+        const pricing = formatPricingTypeShort(ct.pricing_type);
         tb.append(
           el(
             "tr",
             null,
-            el("td", null, ct.date_signed || "—"),
-            el("td", { className: "fb-ptw-mono" }, ct.piid || ct.contract_id || "—"),
+            el("td", { className: "fb-u-nowrap" }, ct.date_signed || "—"),
+            el("td", { className: "fb-ptw-mono fb-u-nowrap" }, ct.piid || ct.contract_id || "—"),
             el("td", null, ct.contractor || "—"),
-            el("td", null, ct.family || ct.caliber_class || "—"),
-            el("td", null, el("span", { className: "fb-ptw-pill" }, ct.pricing_type || "—")),
+            el("td", { className: "fb-u-nowrap" }, famLabel),
+            el(
+              "td",
+              null,
+              pricing.label !== "—"
+                ? el("span", { className: "fb-ptw-pill fb-pill-nowrap", title: pricing.full }, pricing.label)
+                : "—"
+            ),
             el("td", { className: "fb-ptw-num" }, fmtUsd(ct.obligated_usd)),
             el("td", { className: "fb-ptw-num" }, fmtUsd(ct.potential_value_usd)),
-            el("td", null, ct.extent_competed || "—")
+            el(
+              "td",
+              null,
+              comp.label !== "—"
+                ? el(
+                    "span",
+                    {
+                      className: comp.tone ? `fb-ptw-badge ${comp.tone} fb-pill-nowrap` : "fb-ptw-pill fb-pill-nowrap",
+                      title: comp.full,
+                    },
+                    comp.label
+                  )
+                : "—"
+            )
           )
         );
       }
       tbl.append(tb);
-      container.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+      container.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
     } catch (err) {
       renderError(container, err);
     }
@@ -3402,7 +4497,10 @@
         clear(wrap);
         const rows = (data.items || []).filter((f) => {
           if (!q) return true;
-          return `${f.facility_name || ""} ${f.location || ""} ${f.operator || ""} ${f.owner || ""} ${f.products || ""} ${f.operating_arrangement || ""}`.toLowerCase().includes(q.toLowerCase());
+          const op = formatOperatorDisplay(f);
+          const own = formatOwnerDisplay(f);
+          const arr = classifyArrangementCategory(f);
+          return `${f.facility_name || ""} ${f.location || ""} ${f.operator || ""} ${op.text} ${f.owner || ""} ${own.text} ${f.products || ""} ${f.products_display || ""} ${f.operating_arrangement || ""} ${arr.label}`.toLowerCase().includes(q.toLowerCase());
         });
         const tbl = el("table", { className: "fb-ptw-table" });
         tbl.append(
@@ -3410,21 +4508,67 @@
         );
         const tb = el("tbody");
         for (const f of rows) {
+          const arr = classifyArrangementCategory(f);
+          const op = formatOperatorDisplay(f);
+          const own = formatOwnerDisplay(f);
+          const rawOpLow = String(f.operator || "").trim().toLowerCase();
+          const rawOwnLow = String(f.owner || "").trim().toLowerCase();
+          const opTextLow = op.text.toLowerCase();
+          const ownTextLow = own.text.toLowerCase();
+          const showOwner = Boolean(
+            own.text &&
+              ownTextLow !== opTextLow &&
+              ownTextLow !== rawOpLow &&
+              (!rawOwnLow || (rawOwnLow !== opTextLow && rawOwnLow !== rawOpLow))
+          );
+          const products = parseProductsList(f);
+          const useChips = products.length > 0 && products.length <= 6 && products.every((p) => p.length <= 36);
+          const arrBadgeClass =
+            arr.tone === "accent"
+              ? "fb-ptw-badge fb-pill-nowrap"
+              : arr.tone
+                ? `fb-ptw-badge ${arr.tone} fb-pill-nowrap`
+                : "fb-ptw-pill fb-pill-nowrap";
+
           tb.append(
             el(
               "tr",
               null,
               el("td", null, el("strong", null, f.facility_name || f.facility_id || "—")),
               el("td", null, f.location || "—"),
-              el("td", null, f.operating_arrangement || "—"),
-              el("td", null, [f.operator, f.owner].filter(Boolean).join(" / ") || "—"),
-              el("td", null, f.products || "—"),
-              el("td", null, f.status || "—")
+              el(
+                "td",
+                null,
+                el("span", { className: arrBadgeClass }, arr.label),
+                arr.detail ? el("div", { className: "fb-ptw-sub fb-cell-note" }, arr.detail) : null
+              ),
+              el(
+                "td",
+                null,
+                op.text
+                  ? el("div", { className: op.mono ? "fb-ptw-mono" : null, title: op.title }, op.text)
+                  : own.text
+                    ? el("div", { className: own.mono ? "fb-ptw-mono" : null, title: own.title }, own.text)
+                    : el("div", null, "—"),
+                op.text && showOwner
+                  ? el("div", { className: own.mono ? "fb-ptw-sub fb-ptw-mono" : "fb-ptw-sub", title: own.title }, `Owner: ${own.text}`)
+                  : null
+              ),
+              el(
+                "td",
+                null,
+                !products.length
+                  ? "—"
+                  : useChips
+                    ? el("div", { className: "fb-tag-list" }, ...products.map((p) => el("span", { className: "fb-tag-chip" }, p)))
+                    : products.join(", ")
+              ),
+              el("td", null, f.status ? el("span", { className: "fb-ptw-pill fb-pill-nowrap" }, f.status) : "—")
             )
           );
         }
         tbl.append(tb);
-        wrap.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+        wrap.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
       };
       const inp = el("input", { type: "search", className: "fb-ptw-input", placeholder: "Filter site, GOCO, operator, product...", onInput: (ev) => { q = ev.target.value; draw(); } });
       container.append(el("div", { className: "fb-ptw-bar" }, inp, el("span", { className: "fb-ptw-sub" }, `${(data.items || []).length} facilities`)), wrap);
@@ -3446,23 +4590,39 @@
       );
       const tb = el("tbody");
       for (const m of data.items || []) {
-        const unit = [m.currency, m.unit].filter(Boolean).join(" ");
+        const salesFormatted = formatCurrencyAmount(m.sales, m.currency, m.unit);
+        const incomeFormatted = formatCurrencyAmount(m.operating_income, m.currency, m.unit);
+        const measure = parseMarginMeasure(m.income_measure);
         tb.append(
           el(
             "tr",
             null,
             el("td", null, el("strong", null, m.parent || "—")),
             el("td", null, m.segment || "—"),
-            el("td", null, m.fiscal_year || "—"),
-            el("td", { className: "fb-ptw-num" }, m.sales ? `${m.sales}${unit ? ` ${unit}` : ""}` : "—"),
-            el("td", { className: "fb-ptw-num" }, m.operating_income || "—"),
+            el("td", { className: "fb-u-nowrap" }, m.fiscal_year || "—"),
+            el("td", { className: "fb-ptw-num" }, salesFormatted),
+            el("td", { className: "fb-ptw-num" }, incomeFormatted),
             el("td", { className: "fb-ptw-num" }, el("strong", null, fmtPct(m.margin_pct))),
-            el("td", null, el("span", { className: "fb-ptw-pill" }, m.income_measure || "—"))
+            el(
+              "td",
+              null,
+              measure.badge !== "—"
+                ? el(
+                    "span",
+                    {
+                      className: measure.tone ? `fb-ptw-badge ${measure.tone} fb-pill-nowrap` : "fb-ptw-pill fb-pill-nowrap",
+                      title: measure.full || measure.badge,
+                    },
+                    measure.badge
+                  )
+                : "—",
+              measure.footnote ? el("div", { className: "fb-ptw-sub fb-measure-note" }, measure.footnote) : null
+            )
           )
         );
       }
       tbl.append(tb);
-      container.append(el("div", { className: "fb-ptw-table-wrap" }, tbl));
+      container.append(el("div", { className: "fb-ptw-table-wrap fb-table-wrap" }, tbl));
     } catch (err) {
       renderError(container, err);
     }
@@ -3563,7 +4723,7 @@
     }
   }
 
-  async function renderCalibrationView(container) {
+  async function renderCalibrationView(container, opts = {}) {
     renderLoading(container, "Loading private calibration questions...");
     try {
       await getCommandData().catch(() => {});
@@ -3572,47 +4732,91 @@
       container.append(
         el("div", { className: "fb-ptw-note" }, "Internal calibration inputs save directly to your private Postgres database behind FORCE RLS and never enter public git.")
       );
+      const grid = el("div", { className: "fb-cal-grid" });
+      let firstOpenTa = null;
+      const canEdit = currentRole === "owner" || currentRole === "lead";
+
       for (const q of data.items || []) {
-        const ta = el("textarea", { className: "fb-ptw-textarea", placeholder: "Enter internal cost, capacity, rate, or bid calibration input..." });
+        const ta = el("textarea", {
+          rows: "2",
+          className: "fb-ptw-textarea fb-cal-textarea",
+          placeholder: "Enter internal value, rate, capacity, or assumption...",
+        });
         ta.value = q.answer || "";
-        const statusMsg = el("span", { className: "fb-ptw-sub" }, q.answered_by ? `Last updated by ${q.answered_by}` : "");
-        container.append(
+        if (!firstOpenTa && q.status === "open") firstOpenTa = ta;
+
+        const statusBadge = el("span", { className: `fb-ptw-badge ${q.status === "open" ? "warn" : "ok"} fb-pill-nowrap` }, q.status || "open");
+        const feedsBadge = feedsPtwModeler(q)
+          ? el(
+              "span",
+              { className: "fb-ptw-badge fb-feeds-badge", title: "Populates calibrated rates in the PTW Bid Modeler" },
+              "Feeds → PTW Modeler"
+            )
+          : null;
+        const statusMsg = el("span", { className: "fb-ptw-sub" }, q.answered_by ? `Updated by ${q.answered_by}` : "");
+
+        const card = el(
+          "div",
+          {
+            className: "fb-cal-card",
+            onClick: (ev) => {
+              if (ev.target && ev.target.closest("button, a, textarea, input, select")) return;
+              ta.focus();
+            },
+          },
           el(
             "div",
-            { className: "fb-ptw-card" },
-            el("div", null, el("strong", null, `${q.question_id}: ${q.input_name}`), " ", el("span", { className: `fb-ptw-badge ${q.status === "open" ? "warn" : "ok"}` }, q.status)),
-            q.why_it_matters ? el("p", { className: "fb-ptw-sub" }, `Unlocks: ${q.why_it_matters}`) : null,
-            ta,
-            el(
-              "div",
-              { className: "fb-ptw-bar fb-u-mb0" },
-              currentRole === "owner" || currentRole === "lead"
-                ? el(
-                    "button",
-                    {
-                      type: "button",
-                      className: "fb-ptw-btn fb-ptw-btn-primary",
-                      onClick: async () => {
-                        statusMsg.textContent = "Saving...";
-                        try {
-                          await api(`/api/ptw/calibration/${encodeURIComponent(q.question_id)}`, {
-                            method: "PUT",
-                            body: { status: ta.value.trim() ? "answered" : "open", answer: ta.value, notes: "" },
-                          });
-                          cachedCommand = null;
-                          statusMsg.textContent = "Saved to private DB";
-                        } catch (err) {
-                          statusMsg.textContent = `Save failed: ${(err && err.message) || err}`;
-                        }
-                      },
+            { className: "fb-cal-head" },
+            el("span", { className: "fb-cal-title" }, `${q.question_id}: ${q.input_name}`),
+            el("div", { className: "fb-u-gap-sm" }, feedsBadge, statusBadge)
+          ),
+          q.why_it_matters ? el("p", { className: "fb-cal-why" }, `Unlocks: ${q.why_it_matters}`) : null,
+          ta,
+          el(
+            "div",
+            { className: "fb-cal-foot" },
+            canEdit
+              ? el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "fb-ptw-btn fb-ptw-btn-primary fb-btn-sm",
+                    onClick: async () => {
+                      statusMsg.textContent = "Saving...";
+                      try {
+                        const nextStatus = ta.value.trim() ? "answered" : "open";
+                        await api(`/api/ptw/calibration/${encodeURIComponent(q.question_id)}`, {
+                          method: "PUT",
+                          body: { status: nextStatus, answer: ta.value, notes: "" },
+                        });
+                        q.status = nextStatus;
+                        statusBadge.className = `fb-ptw-badge ${nextStatus === "open" ? "warn" : "ok"} fb-pill-nowrap`;
+                        statusBadge.textContent = nextStatus;
+                        cachedCommand = null;
+                        statusMsg.textContent = "Saved to private DB";
+                      } catch (err) {
+                        statusMsg.textContent = `Save failed: ${(err && err.message) || err}`;
+                      }
                     },
-                    "Save privately"
-                  )
-                : null,
-              statusMsg
-            )
+                  },
+                  "Save"
+                )
+              : null,
+            statusMsg
           )
         );
+        grid.append(card);
+      }
+      container.append(grid);
+      const shouldAutoFocus =
+        Boolean(opts && opts.fullPage) &&
+        (!document.activeElement || document.activeElement === document.body);
+      if (shouldAutoFocus && firstOpenTa && canEdit && typeof firstOpenTa.focus === "function") {
+        try {
+          firstOpenTa.focus({ preventScroll: true });
+        } catch {
+          // Ignore focus errors in non-interactive environments.
+        }
       }
     } catch (err) {
       renderError(container, err);
@@ -3746,7 +4950,7 @@
       }
       tbl.append(tb);
       box.append(
-        el("div", { className: "fb-ptw-table-wrap fb-u-mb0" }, tbl),
+        el("div", { className: "fb-ptw-table-wrap fb-table-wrap fb-u-mb0" }, tbl),
         preview.length > 10 ? el("div", { className: "fb-ptw-sub fb-u-mt6" }, `Showing first 10 of ${preview.length} preview rows.`) : null
       );
     } else if (!errors.length) {
@@ -4206,7 +5410,7 @@
         watchlistSlot
       );
 
-      container.append(el("div", { className: "fb-intel-grid-2" }, manualPanel, usaPanel), runsSlot);
+      container.append(el("div", { className: "fb-intel-grid-2 fb-ingest-grid" }, manualPanel, usaPanel), runsSlot);
 
       const refreshIngestStatus = async () => {
         const st = await api("/api/ptw/ingest/status");
@@ -4232,7 +5436,7 @@
         statusSlot.append(
           el(
             "div",
-            { className: "fb-ptw-kpis" },
+            { className: "fb-ptw-kpis fb-kpis-4" },
             ...[
               ["Awarded Contracts", fmtInt(cInfo.count), cInfo.latest_date ? `Latest signed: ${cInfo.latest_date}` : "Latest date unknown"],
               ["Unit-Price Ledger", fmtInt(pInfo.count), pInfo.latest_fy ? `Latest FY: ${pInfo.latest_fy}` : "Latest FY unknown"],
@@ -4380,7 +5584,7 @@
               el("h2", null, `Recent Ingestion Runs Audit (${runs.length})`),
               el("span", { className: "fb-ptw-sub" }, "All dry-run and committed runs logged under Postgres FORCE RLS")
             ),
-            el("div", { className: "fb-ptw-table-wrap fb-u-mb0" }, rTbl)
+            el("div", { className: "fb-ptw-table-wrap fb-table-wrap fb-u-mb0" }, rTbl)
           )
         );
       };
@@ -4428,7 +5632,7 @@
     const ul = el("ul", { "aria-label": "Intelligence Workspace" });
 
     for (const r of WORKSPACE_ROUTES) {
-      const em = el("em", null, "");
+      const em = el("em", { className: "fb-intel-nav-badge" }, "");
       if (r.countKey) sidebarCountEls[r.countKey] = em;
       ul.append(
         el(
@@ -4452,6 +5656,20 @@
       );
     }
 
+    // Wire Home sidebar link on Home page so returning from #intel/* restores Home smoothly
+    if (document.querySelector(".wk-home")) {
+      const homeLink = sidebar.querySelector('a[href$="index.html"]:not(.wk-brand)');
+      if (homeLink) {
+        homeLink.addEventListener("click", (ev) => {
+          if (window.location.hash && window.location.hash.startsWith("#intel/")) {
+            ev.preventDefault();
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            showStaticMain();
+          }
+        });
+      }
+    }
+
     // Insert right before "Reference Knowledgebase"
     if (areasHead) {
       sidebar.insertBefore(head, areasHead);
@@ -4459,6 +5677,12 @@
     } else {
       sidebar.append(head);
       sidebar.append(ul);
+    }
+
+    // Sync active highlight immediately if loaded directly on an #intel/* hash
+    const initHashMatch = (window.location.hash || "").match(/^#intel\/([a-z0-9-]+)$/);
+    if (initHashMatch) {
+      updateSidebarActive(initHashMatch[1]);
     }
 
     // Populate live counts + owner audit link asynchronously
@@ -4493,10 +5717,14 @@
                 },
               },
               el("span", null, "Audit Log"),
-              el("em", null, "owner")
+              el("em", { className: "fb-intel-nav-badge" }, "owner")
             )
           )
         );
+        const curHashMatch = (window.location.hash || "").match(/^#intel\/([a-z0-9-]+)$/);
+        if (curHashMatch) {
+          updateSidebarActive(curHashMatch[1]);
+        }
       }
     } catch {
       // Unauthenticated or unreachable: keep clean nav without counts.
@@ -4590,6 +5818,38 @@
       }
     };
 
+    let collapsed = false;
+    const sectionBody = el(
+      "div",
+      { className: "fb-ptw-section-body" },
+      spec.panels.length > 1 ? subtabsBar : null,
+      panelBody
+    );
+    const collapseBtn = el(
+      "button",
+      {
+        type: "button",
+        className: "fb-ptw-btn fb-btn-sm",
+        "aria-expanded": "true",
+        title: "Collapse or expand live intelligence panel to read reference articles below",
+        onClick: () => {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sectionBody.setAttribute("hidden", "");
+            section.classList.add("collapsed");
+            collapseBtn.setAttribute("aria-expanded", "false");
+            collapseBtn.textContent = "Expand";
+          } else {
+            sectionBody.removeAttribute("hidden");
+            section.classList.remove("collapsed");
+            collapseBtn.setAttribute("aria-expanded", "true");
+            collapseBtn.textContent = "Collapse";
+          }
+        },
+      },
+      "Collapse"
+    );
+
     const section = el(
       "section",
       { className: "fb-ptw-section", "aria-label": spec.title },
@@ -4597,10 +5857,14 @@
         "div",
         { className: "fb-ptw-section-head" },
         el("h2", { className: "fb-ptw-section-title" }, spec.title, el("span", { className: "fb-ptw-badge" }, "Live Private DB")),
-        el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary", onClick: () => navigateWorkspace(spec.workspace) }, "Expand full workspace")
+        el(
+          "div",
+          { className: "fb-ptw-section-actions" },
+          collapseBtn,
+          el("button", { type: "button", className: "fb-ptw-btn fb-ptw-btn-primary fb-btn-sm", onClick: () => navigateWorkspace(spec.workspace) }, "Expand full workspace")
+        )
       ),
-      spec.panels.length > 1 ? subtabsBar : null,
-      panelBody
+      sectionBody
     );
 
     const anchor = areaEl.querySelector(".wk-jump") || areaEl.querySelector(".wk-lead") || areaEl.querySelector(".wk-h1");
