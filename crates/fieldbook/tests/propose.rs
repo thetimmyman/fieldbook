@@ -1342,3 +1342,132 @@ fn selected_extractor_typed_refusal_and_malformed_staging() {
     };
     assert!(proposal.origin.is_some());
 }
+
+#[test]
+fn staged_extraction_marking_banner_is_refused_by_propose() {
+    // 1. Binary/compressed candidate whose raw bytes carry no marking text, paired with a
+    //    verified staged@1 extraction containing a built-in marking banner -> refused with FB0400,
+    //    NO `labels = ["public"]` proposal written!
+    let (_root, state, inbox, world) = fresh_env();
+    let pdf_bytes = b"%PDF-1.4\n% Synthetic opaque binary payload without markings.\n";
+    let sha = Sha256::digest(pdf_bytes);
+    std::fs::write(inbox.join("scanned-banner.pdf"), pdf_bytes).expect("write pdf");
+
+    let staged_text = "CONTROLLED UNCLASSIFIED INFORMATION\nSynthetic staged text for tests.\n";
+    let staged_ext = extraction::Extraction {
+        method: extraction::methods::SUPPLIED,
+        pages: vec![extraction::PageText {
+            number: 1,
+            text: staged_text.to_owned(),
+        }],
+        table: None,
+    };
+    let rec = extraction::build_record(
+        &staged_ext,
+        "supplied",
+        "1",
+        sha.as_str(),
+        &std::collections::BTreeMap::new(),
+    );
+    let stage_dir = state.join("staging").join(sha.as_str());
+    std::fs::create_dir_all(&stage_dir).expect("create staging dir");
+    std::fs::write(stage_dir.join("p0001.txt"), staged_text.as_bytes()).expect("write p0001.txt");
+    std::fs::write(stage_dir.join("extraction.toml"), rec.render().as_bytes())
+        .expect("write extraction.toml");
+
+    let out = fieldbook::run(
+        &[
+            "add".to_owned(),
+            inbox.to_string_lossy().into_owned(),
+            "--propose".to_owned(),
+            "--confirm-public".to_owned(),
+        ],
+        &world,
+    );
+    assert_eq!(out.code, 1, "marked staged@1 extraction must exit 1");
+    assert!(
+        out.stdout.contains("refused   FB0400  scanned-banner.pdf"),
+        "expected FB0400 refusal, got stdout={} stderr={}",
+        out.stdout,
+        out.stderr
+    );
+    assert!(
+        !state.join("queue/P-0001.toml").exists(),
+        "marked staged@1 candidate must never write a proposal"
+    );
+    let events = fieldbook::io::journal::read_valid_events_prefix(&state);
+    assert!(
+        events.iter().any(|ev| matches!(
+            &ev.payload,
+            EventPayload::Refuse { code, .. } if *code == Code::Fb0400
+        )),
+        "expected FB0400 refuse event in journal"
+    );
+
+    // 2. Policy [[marking]] rule matching staged@1 text maps to non-public `np-0007` ->
+    //    refused with FB0410 under public Corpus and writes no proposal!
+    let (_root2, state2, inbox2, world2) = fresh_env();
+    let pdf_bytes2 = b"%PDF-1.4\n% Synthetic opaque binary payload two.\n";
+    let sha2 = Sha256::digest(pdf_bytes2);
+    std::fs::write(inbox2.join("policy-marked.pdf"), pdf_bytes2).expect("write pdf2");
+
+    let staged_text2 = "SYNTHETIC RESTRICTED CLAUSE\nSynthetic staged text two.\n";
+    let staged_ext2 = extraction::Extraction {
+        method: extraction::methods::SUPPLIED,
+        pages: vec![extraction::PageText {
+            number: 1,
+            text: staged_text2.to_owned(),
+        }],
+        table: None,
+    };
+    let rec2 = extraction::build_record(
+        &staged_ext2,
+        "supplied",
+        "1",
+        sha2.as_str(),
+        &std::collections::BTreeMap::new(),
+    );
+    let stage_dir2 = state2.join("staging").join(sha2.as_str());
+    std::fs::create_dir_all(&stage_dir2).expect("create staging dir 2");
+    std::fs::write(stage_dir2.join("p0001.txt"), staged_text2.as_bytes())
+        .expect("write p0001.txt 2");
+    std::fs::write(stage_dir2.join("extraction.toml"), rec2.render().as_bytes())
+        .expect("write extraction.toml 2");
+
+    let policy_toml = r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic restricted label"
+banner = "NP-0007"
+restricted = true
+
+[[marking]]
+match = "SYNTHETIC RESTRICTED CLAUSE"
+labels = ["np-0007"]
+"#;
+    let policy = Policy::parse(policy_toml, None).expect("parse marking policy");
+    let out2 = fieldbook::propose::run_with_policy_and_authz(
+        &propose_args(&inbox2, true, false),
+        &world2,
+        &policy,
+        &AllowAllAuthz,
+        None,
+    );
+    assert_eq!(
+        out2.code, 1,
+        "policy-marked staged@1 extraction must exit 1"
+    );
+    assert!(
+        out2.stdout.contains("refused   FB0410  policy-marked.pdf"),
+        "expected FB0410 refusal, got stdout={} stderr={}",
+        out2.stdout,
+        out2.stderr
+    );
+    assert!(
+        !state2.join("queue/P-0001.toml").exists(),
+        "policy-marked staged@1 candidate must never write a proposal"
+    );
+}

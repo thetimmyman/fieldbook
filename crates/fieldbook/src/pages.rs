@@ -395,6 +395,13 @@ fn resolve_proposal_desk_labels(
     if let Some(found) = labels::markings_in(raw_text, rules) {
         labels = labels.union(&found);
     }
+    if let fieldbook_core::report::QueueShowPreview::Available { files, .. } = &show.preview {
+        for file in files {
+            if let Some(found) = labels::markings_in(&file.shown, rules) {
+                labels = labels.union(&found);
+            }
+        }
+    }
 
     if let Some(ai) = &proposal.ai {
         labels = labels.union(&ai.request_labels);

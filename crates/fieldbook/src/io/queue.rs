@@ -641,15 +641,24 @@ pub fn read_waiting_count(state_dir: &Path) -> usize {
 /// Reads a single proposal by `id` from `queue/<id>.toml` or `queue/done/<id>.toml` through
 /// `world.read_file`.
 ///
+/// Validates `id` with [`ProposalId::parse`] up front before constructing any filesystem path.
 /// Returns `Ok(Some((proposal, raw_bytes, is_done)))`, or `Ok(None)` when absent in both folders.
 ///
 /// # Errors
 ///
-/// Returns [`WorldError`] on I/O failure, invalid UTF-8, or strict proposal parse failure.
+/// Returns [`WorldError`] on invalid proposal id, I/O failure, invalid UTF-8, or strict proposal
+/// parse failure.
 pub fn read_proposal(
     world: &dyn World,
     id: &str,
 ) -> Result<Option<(Proposal, Vec<u8>, bool)>, WorldError> {
+    let parsed_id = ProposalId::parse(id).map_err(|err| {
+        WorldError::new(
+            world.state_dir().join("queue"),
+            format!("invalid proposal id `{id}`: {err}"),
+        )
+    })?;
+    let id = parsed_id.as_str();
     let w_path = waiting_path(world.state_dir(), id);
     if let Some(bytes) = world.read_file(&w_path)? {
         let text = String::from_utf8(bytes.clone())
@@ -713,7 +722,13 @@ pub fn write_proposal(
     audited: &Audited,
     proposal: &Proposal,
 ) -> Result<Sha256, WorldError> {
-    let path = waiting_path(world.state_dir(), &proposal.id);
+    let parsed_id = ProposalId::parse(&proposal.id).map_err(|err| {
+        WorldError::new(
+            world.state_dir().join("queue"),
+            format!("invalid proposal id `{}`: {err}", proposal.id),
+        )
+    })?;
+    let path = waiting_path(world.state_dir(), parsed_id.as_str());
     let rendered = proposal.render();
     world.write_file(audited, &path, rendered.as_bytes())
 }
@@ -842,36 +857,65 @@ pub fn extraction_from_verified(
     })
 }
 
-/// Moves a finished proposal (`accepted` or `rejected`) from `queue/` to `queue/done/` with
-/// one audited state-only rename.
+/// Moves a finished proposal (`accepted` or `rejected`) from `queue/` to `queue/done/` without
+/// mutating `queue/<id>.toml` in place.
+///
+/// Writes `finished.render()` to a staged sibling temp file inside `queue/done/`, atomically
+/// renames that staged file into `queue/done/<id>.toml` via `world.rename`, and only after the
+/// done copy is durable removes the original waiting `queue/<id>.toml`.
 ///
 /// Idempotent during crash recovery: if `queue/done/<id>.toml` already exists with matching
-/// bytes and `queue/<id>.toml` is absent, succeeds without error.
+/// bytes, retires any leftover waiting copy and staged temp file and succeeds without error.
 ///
 /// # Errors
 ///
-/// Returns [`WorldError`] if writing or renaming fails, or if an unrelated file already stands
+/// Returns [`WorldError`] if the proposal id is invalid, writing or renaming fails, the waiting
+/// proposal is missing when `queue/done/<id>.toml` is absent, or an unrelated file already stands
 /// at `queue/done/<id>.toml`.
 pub fn move_to_done(
     world: &dyn World,
     audited: &Audited,
     finished: &Proposal,
 ) -> Result<(), WorldError> {
-    let from = waiting_path(world.state_dir(), &finished.id);
-    let to = done_path(world.state_dir(), &finished.id);
+    let parsed_id = ProposalId::parse(&finished.id).map_err(|err| {
+        WorldError::new(
+            world.state_dir().join("queue"),
+            format!("invalid proposal id `{}`: {err}", finished.id),
+        )
+    })?;
+    let id = parsed_id.as_str();
+    let from = waiting_path(world.state_dir(), id);
+    let to = done_path(world.state_dir(), id);
+    let staged_name = format!(".{id}.done.tmp");
+    let staged = world
+        .state_dir()
+        .join("queue")
+        .join("done")
+        .join(&staged_name);
     let rendered = finished.render();
+    let disk = Disk::with_state(world.tree_root(), world.state_dir());
+    let from_rel = Path::new("queue").join(format!("{id}.toml"));
+    let staged_rel = Path::new("queue").join("done").join(&staged_name);
 
-    if !world.exists(&from)
-        && let Some(existing) = world.read_file(&to)?
-    {
+    if let Some(existing) = world.read_file(&to)? {
         if existing == rendered.as_bytes() {
+            crate::io::dirs::remove_state_file(audited, &disk.roots().state, &from_rel)?;
+            crate::io::dirs::remove_state_file(audited, &disk.roots().state, &staged_rel)?;
             return Ok(());
         }
         return Err(Error::OutOfScope(to));
     }
 
-    world.write_file(audited, &from, rendered.as_bytes())?;
-    world.rename(audited, &from, &to)
+    if !world.exists(&from) {
+        return Err(WorldError::new(&from, "waiting proposal file is missing"));
+    }
+
+    world.write_file(audited, &staged, rendered.as_bytes())?;
+    if let Err(err) = world.rename(audited, &staged, &to) {
+        let _ = crate::io::dirs::remove_state_file(audited, &disk.roots().state, &staged_rel);
+        return Err(err);
+    }
+    crate::io::dirs::remove_state_file(audited, &disk.roots().state, &from_rel)
 }
 
 /// Removes `<state>/staging/<sha256>/` under `audited` (no-op if already absent).
@@ -1046,7 +1090,13 @@ pub fn read_confirmed_snapshot(
     world: &dyn World,
     id: &str,
 ) -> Result<Option<(ConfirmedSnapshot, Sha256)>, WorldError> {
-    let path = confirmed_snapshot_path(world.state_dir(), id);
+    let parsed_id = ProposalId::parse(id).map_err(|err| {
+        WorldError::new(
+            world.state_dir().join(CONFIRMED_DIR_REL),
+            format!("invalid proposal id `{id}`: {err}"),
+        )
+    })?;
+    let path = confirmed_snapshot_path(world.state_dir(), parsed_id.as_str());
     let Some(bytes) = world.read_file(&path)? else {
         return Ok(None);
     };
@@ -1068,8 +1118,14 @@ pub fn remove_confirmed_snapshot(
     audited: &Audited,
     id: &str,
 ) -> Result<(), WorldError> {
+    let parsed_id = ProposalId::parse(id).map_err(|err| {
+        WorldError::new(
+            world.state_dir().join(CONFIRMED_DIR_REL),
+            format!("invalid proposal id `{id}`: {err}"),
+        )
+    })?;
     let disk = Disk::with_state(world.tree_root(), world.state_dir());
-    let rel = Path::new(CONFIRMED_DIR_REL).join(format!("{id}.toml"));
+    let rel = Path::new(CONFIRMED_DIR_REL).join(format!("{}.toml", parsed_id.as_str()));
     crate::io::dirs::remove_state_file(audited, &disk.roots().state, &rel)
 }
 

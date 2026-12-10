@@ -1175,3 +1175,100 @@ fn queue_page_state_admission_refuses_and_preserves_existing_pages() {
         before_p1
     );
 }
+
+#[test]
+fn desk_pages_refuse_fb0412_when_staged_preview_matches_marking_rule() {
+    let root = temp_copy(&repo_root().join("tests/fixtures/corpus-mini"));
+    let state = root.path().join("state");
+    support::copy_dir_recursive(&repo_root().join("tests/fixtures/state-queue"), &state)
+        .expect("copy state-queue");
+    let world = TestWorld::with_state(root.path(), &state);
+
+    // Baseline write succeeds on Home floor.
+    let ok = write_pages(&world);
+    assert_eq!(ok.code, 0, "stderr: {}", ok.stderr);
+    let before_queue =
+        std::fs::read_to_string(state.join("pages/queue.html")).expect("before queue.html");
+    let before_p1 =
+        std::fs::read_to_string(state.join("pages/queue/P-0001.html")).expect("before P-0001.html");
+
+    // Verify the marking phrase appears ONLY in P-0001's staged extraction preview, NOT in P-0001.toml.
+    let p1_raw = std::fs::read_to_string(state.join("queue/P-0001.toml")).expect("P-0001.toml");
+    assert!(
+        !p1_raw.contains("under CC0-1.0"),
+        "phrase must come solely from staged preview text, not P-0001.toml"
+    );
+    assert!(
+        before_p1.contains("under CC0-1.0"),
+        "baseline P-0001.html preview contains staged page text"
+    );
+
+    // Configure a policy [[marking]] rule matching text inside P-0001's staged extraction preview
+    // and mapping it to `np-0007` (which State does not hold) -> FB0412!
+    let policy_toml = r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic restricted label"
+banner = "NP-0007"
+restricted = true
+
+[[marking]]
+match = "under CC0-1.0"
+labels = ["np-0007"]
+
+[[store]]
+id = "state"
+holds = ["public", "unlabelled", "owner-supplied"]
+"#;
+    let parsed = fieldbook_core::policy::Policy::parse(policy_toml, None).expect("parse policy");
+    let eff = EffectivePolicy::new(
+        &fieldbook_core::policy::PolicyState::Loaded(parsed),
+        &fieldbook_core::policy::OwnerSettings::unset(),
+    );
+    world.set_effective_policy(eff);
+
+    let refused = write_pages(&world);
+    assert_eq!(refused.code, 3, "FB0412 must exit 3: {}", refused.stderr);
+    assert!(
+        refused.stderr.contains("FB0412"),
+        "expected FB0412 for marked staged preview, got: {}",
+        refused.stderr
+    );
+    assert_eq!(
+        std::fs::read_to_string(state.join("pages/queue.html")).expect("preserved queue.html"),
+        before_queue
+    );
+    assert_eq!(
+        std::fs::read_to_string(state.join("pages/queue/P-0001.html"))
+            .expect("preserved P-0001.html"),
+        before_p1
+    );
+
+    // Also verify on a fresh state with no prior pages/ that marked staged preview NEVER writes
+    // `pages/queue/P-0001.html` at all.
+    let root2 = temp_copy(&repo_root().join("tests/fixtures/corpus-mini"));
+    let state2 = root2.path().join("state");
+    support::copy_dir_recursive(&repo_root().join("tests/fixtures/state-queue"), &state2)
+        .expect("copy state-queue 2");
+    let world2 = TestWorld::with_state(root2.path(), &state2);
+    let parsed2 = fieldbook_core::policy::Policy::parse(policy_toml, None).expect("parse policy 2");
+    world2.set_effective_policy(EffectivePolicy::new(
+        &fieldbook_core::policy::PolicyState::Loaded(parsed2),
+        &fieldbook_core::policy::OwnerSettings::unset(),
+    ));
+
+    let refused2 = write_pages(&world2);
+    assert_eq!(refused2.code, 3, "FB0412 must exit 3: {}", refused2.stderr);
+    assert!(
+        refused2.stderr.contains("FB0412"),
+        "expected FB0412 on fresh state, got: {}",
+        refused2.stderr
+    );
+    assert!(
+        !state2.join("pages/queue/P-0001.html").exists(),
+        "marked staged preview text must never be written into pages/queue/P-0001.html"
+    );
+}

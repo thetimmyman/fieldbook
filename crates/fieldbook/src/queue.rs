@@ -685,7 +685,11 @@ fn run_show(
     eff: &EffectivePolicy,
     kinds: &[KindRow],
 ) -> Outcome {
-    let (proposal, _, _) = match crate::io::queue::read_proposal(world, &args.id) {
+    let id = match parse_proposal_id_arg(&args.id) {
+        Ok(id) => id,
+        Err(out) => return out,
+    };
+    let (proposal, _, _) = match crate::io::queue::read_proposal(world, id.as_str()) {
         Ok(Some(found)) => found,
         Ok(None) => {
             return Outcome {
@@ -726,7 +730,11 @@ fn run_show(
 }
 
 fn run_reject(args: &QueueRejectArgs, world: &dyn World, authz: &dyn Authz) -> Outcome {
-    let proposal_opt = match crate::io::queue::read_proposal(world, &args.id) {
+    let id = match parse_proposal_id_arg(&args.id) {
+        Ok(id) => id,
+        Err(out) => return out,
+    };
+    let proposal_opt = match crate::io::queue::read_proposal(world, id.as_str()) {
         Ok(opt) => opt,
         Err(err) => return io_err(&err),
     };
@@ -1086,6 +1094,10 @@ fn run_accept(
     authz: &dyn Authz,
     kinds: &[KindRow],
 ) -> Outcome {
+    let id = match parse_proposal_id_arg(&args.id) {
+        Ok(id) => id,
+        Err(out) => return out,
+    };
     let cli_source_choice = match args.source_choice.as_deref() {
         Some(raw) => match parse_source_choice_arg(raw) {
             Ok(sc) => Some(sc),
@@ -1100,7 +1112,7 @@ fn run_accept(
         None => None,
     };
 
-    let proposal_opt = match crate::io::queue::read_proposal(world, &args.id) {
+    let proposal_opt = match crate::io::queue::read_proposal(world, id.as_str()) {
         Ok(opt) => opt,
         Err(err) => return io_err(&err),
     };
@@ -1311,7 +1323,13 @@ fn accept_after_gate(
 
     // Interactive MissingField completion + Step 28 edited-text marking scan BEFORE confirmation.
     let (displayed_files, displayed_affected, displayed_labels) = loop {
-        let eff_labels = scan_effective_labels(proposal, &edits, &model, &marking_rules);
+        let eff_labels = scan_effective_labels(
+            proposal,
+            &edits,
+            &model,
+            &marking_rules,
+            verified_ext.as_ref(),
+        );
         if let Err(refusal) = labels::admit(&eff_labels, &StoreRule::corpus()) {
             let about = RefuseAbout {
                 labels: Some(refusal.labels.clone()),
@@ -1568,9 +1586,39 @@ fn accept_after_gate(
         }
     };
 
+    let locked_ext = if reloaded_prop.kind.is_source_bearing() && reloaded_prop.extraction.is_some()
+    {
+        let Some(cand) = &reloaded_prop.candidate else {
+            return Outcome {
+                stdout: String::new(),
+                stderr: "error[FB0820]: proposal candidate missing under lease\n".to_owned(),
+                code: EXIT_FINDINGS,
+            };
+        };
+        match crate::io::queue::read_verified_extraction(world, &cand.sha256) {
+            Ok(v) => Some(v),
+            Err(err) => {
+                return Outcome {
+                    stdout: String::new(),
+                    stderr: format!(
+                        "error[FB0820]: staged extraction changed under lease: {err}\n"
+                    ),
+                    code: EXIT_FINDINGS,
+                };
+            }
+        }
+    } else {
+        None
+    };
+
     // Refresh authorization, markings, source freshness, and provenance under the lease!
-    let locked_labels =
-        scan_effective_labels(&reloaded_prop, &edits, &locked_model, &marking_rules);
+    let locked_labels = scan_effective_labels(
+        &reloaded_prop,
+        &edits,
+        &locked_model,
+        &marking_rules,
+        locked_ext.as_ref(),
+    );
     let locked_scope = Scope::new(StoreId::Corpus, locked_labels.clone());
     let locked_about = RefuseAbout {
         labels: Some(locked_labels.clone()),
@@ -1608,31 +1656,6 @@ fn accept_after_gate(
             code: EXIT_FINDINGS,
         };
     }
-
-    let locked_ext = if reloaded_prop.kind.is_source_bearing() && reloaded_prop.extraction.is_some()
-    {
-        let Some(cand) = &reloaded_prop.candidate else {
-            return Outcome {
-                stdout: String::new(),
-                stderr: "error[FB0820]: proposal candidate missing under lease\n".to_owned(),
-                code: EXIT_FINDINGS,
-            };
-        };
-        match crate::io::queue::read_verified_extraction(world, &cand.sha256) {
-            Ok(v) => Some(v),
-            Err(err) => {
-                return Outcome {
-                    stdout: String::new(),
-                    stderr: format!(
-                        "error[FB0820]: staged extraction changed under lease: {err}\n"
-                    ),
-                    code: EXIT_FINDINGS,
-                };
-            }
-        }
-    } else {
-        None
-    };
 
     if let Err(refusal) = labels::admit(&locked_labels, &StoreRule::corpus()) {
         let _ = journal.refuse(
@@ -1932,11 +1955,25 @@ fn recover_acceptance(
     };
 
     if !is_done && Sha256::digest(&prop_bytes) != snapshot.proposal_sha256 {
-        return Outcome {
-            stdout: String::new(),
-            stderr: "error[FB0820]: proposal bytes changed during recovery\n".to_owned(),
-            code: EXIT_FINDINGS,
-        };
+        let already_finished_in_place = intent.phase >= AcceptancePhase::Accepted
+            && proposal.state == ProposalState::Accepted
+            && proposal.kind.as_str() == intent.proposal_kind
+            && proposal
+                .candidate
+                .as_ref()
+                .and_then(|c| Sha256::parse(&c.sha256).ok())
+                == intent.candidate_sha256
+            && finish_accept(&proposal, &snapshot.edits)
+                .render()
+                .as_bytes()
+                == prop_bytes;
+        if !already_finished_in_place {
+            return Outcome {
+                stdout: String::new(),
+                stderr: "error[FB0820]: proposal bytes changed during recovery\n".to_owned(),
+                code: EXIT_FINDINGS,
+            };
+        }
     }
 
     let Some(row) = find_kind_in(kinds, proposal.kind.as_str()) else {
@@ -1965,9 +2002,46 @@ fn recover_acceptance(
         .unwrap_or_else(|| Policy::floor(FloorKind::for_machine(world.has_company_store())));
     let marking_rules = policy.marking_rules();
 
+    // Load verified staged extraction when still present (required before after_accept cleanup;
+    // once after_accept has retired staging, the extracted text is already committed in corpus).
+    let recovery_ext = if proposal.kind.is_source_bearing() && proposal.extraction.is_some() {
+        let Some(cand) = &proposal.candidate else {
+            return Outcome {
+                stdout: String::new(),
+                stderr: "error[FB0820]: missing candidate during recovery\n".to_owned(),
+                code: EXIT_FINDINGS,
+            };
+        };
+        if intent.phase <= AcceptancePhase::WriteEnded
+            || crate::io::queue::has_staging(world, &cand.sha256)
+        {
+            match crate::io::queue::read_verified_extraction(world, &cand.sha256) {
+                Ok(v) => Some(v),
+                Err(err) => {
+                    return Outcome {
+                        stdout: String::new(),
+                        stderr: format!(
+                            "error[FB0820]: staged extraction invalid during recovery: {err}\n"
+                        ),
+                        code: EXIT_FINDINGS,
+                    };
+                }
+            }
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
     // Repeat Step 28 marking scan and Step 26 authorization/provenance recheck during recovery!
-    let eff_labels =
-        scan_effective_labels(&proposal, &snapshot.edits, &locked_model, &marking_rules);
+    let eff_labels = scan_effective_labels(
+        &proposal,
+        &snapshot.edits,
+        &locked_model,
+        &marking_rules,
+        recovery_ext.as_ref(),
+    );
     if eff_labels != intent.labels || eff_labels != snapshot.labels {
         return Outcome {
             stdout: String::new(),
@@ -2030,98 +2104,72 @@ fn recover_acceptance(
     }
 
     // Reconstruct PlannedWrites only if phase == Confirmed and content writes have not finished.
-    let reconstructed_writes = if intent.phase == AcceptancePhase::Confirmed
-        && !intent.files.is_empty()
-    {
-        let already_committed = journal.pending_key(&lease).ok().flatten().is_none()
-            && all_files_committed_in_journal(&events, intent.store, &intent.files);
-        if already_committed {
-            intent.phase = AcceptancePhase::WriteEnded;
-            None
-        } else {
-            let verified_ext = if proposal.kind.is_source_bearing() && proposal.extraction.is_some()
-            {
-                let Some(cand) = &proposal.candidate else {
+    let reconstructed_writes =
+        if intent.phase == AcceptancePhase::Confirmed && !intent.files.is_empty() {
+            let already_committed = journal.pending_key(&lease).ok().flatten().is_none()
+                && all_files_committed_in_journal(&events, intent.store, &intent.files);
+            if already_committed {
+                intent.phase = AcceptancePhase::WriteEnded;
+                None
+            } else {
+                // Verify normalized request hash still matches!
+                let admit_id = intent
+                    .adapters
+                    .admit
+                    .as_ref()
+                    .map_or("corpus-add@1", AdapterId::as_str);
+                let recomputed_req = accept_request_sha256(
+                    &snapshot.proposal_sha256,
+                    &proposal,
+                    recovery_ext.as_ref(),
+                    &snapshot.edits,
+                    &eff_labels,
+                    intent.store,
+                    admit_id,
+                );
+                if recomputed_req != intent.request_sha256 {
                     return Outcome {
                         stdout: String::new(),
-                        stderr: "error[FB0820]: missing candidate during recovery\n".to_owned(),
+                        stderr: "error[FB0820]: recovery request digest does not match intent\n"
+                            .to_owned(),
                         code: EXIT_FINDINGS,
                     };
-                };
-                match crate::io::queue::read_verified_extraction(world, &cand.sha256) {
-                    Ok(v) => Some(v),
-                    Err(err) => {
+                }
+
+                let planned = match replan_source_for_recovery(
+                    &locked_model,
+                    &proposal,
+                    &snapshot.edits,
+                    recovery_ext.as_ref(),
+                    &intent,
+                ) {
+                    Ok(p) => p,
+                    Err(msg) => {
                         return Outcome {
                             stdout: String::new(),
                             stderr: format!(
-                                "error[FB0820]: staged extraction invalid during recovery: {err}\n"
+                                "error[FB0820]: could not reconstruct recovery plan: {msg}\n"
                             ),
                             code: EXIT_FINDINGS,
                         };
                     }
-                }
-            } else {
-                None
-            };
-
-            // Verify normalized request hash still matches!
-            let admit_id = intent
-                .adapters
-                .admit
-                .as_ref()
-                .map_or("corpus-add@1", AdapterId::as_str);
-            let recomputed_req = accept_request_sha256(
-                &snapshot.proposal_sha256,
-                &proposal,
-                verified_ext.as_ref(),
-                &snapshot.edits,
-                &eff_labels,
-                intent.store,
-                admit_id,
-            );
-            if recomputed_req != intent.request_sha256 {
-                return Outcome {
-                    stdout: String::new(),
-                    stderr: "error[FB0820]: recovery request digest does not match intent\n"
-                        .to_owned(),
-                    code: EXIT_FINDINGS,
                 };
-            }
-
-            let planned = match replan_source_for_recovery(
-                &locked_model,
-                &proposal,
-                &snapshot.edits,
-                verified_ext.as_ref(),
-                &intent,
-            ) {
-                Ok(p) => p,
-                Err(msg) => {
+                let recomputed_plan_hash =
+                    compute_planned_hash(&planned, &intent.allocated_ids, &intent.labels);
+                if recomputed_plan_hash != intent.planned_hash {
                     return Outcome {
-                        stdout: String::new(),
-                        stderr: format!(
-                            "error[FB0820]: could not reconstruct recovery plan: {msg}\n"
-                        ),
-                        code: EXIT_FINDINGS,
-                    };
-                }
-            };
-            let recomputed_plan_hash =
-                compute_planned_hash(&planned, &intent.allocated_ids, &intent.labels);
-            if recomputed_plan_hash != intent.planned_hash {
-                return Outcome {
                     stdout: String::new(),
                     stderr:
                         "error[FB0820]: reconstructed recovery plan differs from stored intent\n"
                             .to_owned(),
                     code: EXIT_FINDINGS,
                 };
+                }
+                Some(planned)
             }
-            Some(planned)
-        }
-    } else {
-        None
-    };
+        } else {
+            None
+        };
 
     execute_acceptance_phases(
         world,
@@ -2333,7 +2381,12 @@ fn execute_acceptance_phases(
 
     // Phase 4: Move finished proposal to `queue/done/` (CleanedUp -> MovedDone).
     let finished = finish_accept(proposal, edits);
-    if intent.phase <= AcceptancePhase::CleanedUp {
+    if intent.phase <= AcceptancePhase::CleanedUp
+        || world.exists(&crate::io::queue::waiting_path(
+            world.state_dir(),
+            &finished.id,
+        ))
+    {
         let state_audited = match journal.state_scope(lease) {
             Ok(a) => a,
             Err(err) => return journal_err(&err),
@@ -2532,14 +2585,27 @@ pub fn parse_source_choice_arg(raw: &str) -> Result<SourceChoice, String> {
         .map_err(|_| "expected `new` or a source id like `S-0001`".to_owned())
 }
 
-/// Scans final merged field text with `labels::markings_in` and unions any found labels with the
-/// proposal's labels and current effective input labels (`review-queue` step 28).
+/// Validates a CLI proposal identifier argument (`P-nnnn`) before any queue path resolution.
+fn parse_proposal_id_arg(raw: &str) -> Result<ProposalId, Outcome> {
+    ProposalId::parse(raw).map_err(|_| Outcome {
+        stdout: String::new(),
+        stderr: format!(
+            "error: invalid proposal id `{raw}`; expected a proposal id like `P-0001`\n"
+        ),
+        code: EXIT_USAGE,
+    })
+}
+
+/// Scans final merged field text and any verified staged extraction pages with
+/// `labels::markings_in`, unioning found labels with the proposal's labels and current effective
+/// input labels (`review-queue` step 28).
 #[must_use]
 pub fn scan_effective_labels(
     proposal: &Proposal,
     edits: &Edits,
     model: &Model,
     rules: &MarkingRules,
+    verified_ext: Option<&VerifiedExtraction>,
 ) -> LabelSet {
     let mut labels = proposal.labels.clone();
     let graph = InputGraph::new(model);
@@ -2585,6 +2651,13 @@ pub fn scan_effective_labels(
 
     if let Some(found) = labels::markings_in(&merged_text, rules) {
         labels = labels.union(&found);
+    }
+    if let Some(verified) = verified_ext {
+        for page in &verified.extraction().pages {
+            if let Some(found) = labels::markings_in(&page.text, rules) {
+                labels = labels.union(&found);
+            }
+        }
     }
     labels
 }

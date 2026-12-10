@@ -3109,3 +3109,383 @@ fn edited_marking_is_refused_before_persistence() {
     );
     assert!(state2.join("queue/done/P-0001.toml").is_file());
 }
+
+// =========================================================================
+// Security & recovery regression tests
+// =========================================================================
+
+#[test]
+fn queue_accept_refuses_marked_staged_extraction_under_policy_rule() {
+    let (_root, state, world) = copy_queue_env();
+    let p1_raw = std::fs::read_to_string(state.join("queue/P-0001.toml")).expect("read P-0001");
+    assert!(
+        !p1_raw.contains("under CC0-1.0"),
+        "marking phrase must appear solely in staged p0001.txt, not P-0001.toml"
+    );
+
+    let policy_toml = r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic restricted label"
+banner = "NP-0007"
+restricted = true
+
+[[marking]]
+match = "under CC0-1.0"
+labels = ["np-0007"]
+
+[[store]]
+id = "state"
+holds = ["public", "unlabelled", "owner-supplied"]
+"#;
+    let parsed = Policy::parse(policy_toml, None).expect("parse policy");
+    let eff = EffectivePolicy::new(
+        &fieldbook_core::policy::PolicyState::Loaded(parsed),
+        &fieldbook_core::policy::OwnerSettings::unset(),
+    );
+    world.set_effective_policy(eff);
+
+    let before = world.read_tree().expect("tree before");
+    world.set_stdin_terminal(true);
+    world.set_stdout_terminal(true);
+    world.push_input_line("y");
+
+    let refused = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &world,
+    );
+    assert_eq!(
+        refused.code, 1,
+        "policy-marked staged page must refuse accept: stdout={} stderr={}",
+        refused.stdout, refused.stderr
+    );
+    assert!(
+        refused.stderr.contains("FB0410"),
+        "expected FB0410 refusal on np-0007 staged marking, got: {}",
+        refused.stderr
+    );
+    assert_eq!(
+        world.read_tree().expect("tree unchanged"),
+        before,
+        "nothing written to corpus/ on staged marking refusal"
+    );
+    assert!(state.join("queue/P-0001.toml").is_file());
+    assert!(!state.join("queue/done/P-0001.toml").exists());
+    assert!(!state.join("queue/confirmed/P-0001.toml").exists());
+}
+
+#[test]
+fn accept_recovers_after_rename_fault_in_move_to_done() {
+    let (root, state, inner) = copy_queue_env();
+    let before = fieldbook::io::journal::read_valid_events_prefix(&state).len();
+    let original_p1_bytes = std::fs::read(state.join("queue/P-0001.toml")).expect("read P-0001");
+    inner.set_stdin_terminal(true);
+    inner.set_stdout_terminal(true);
+    inner.push_input_line("y");
+
+    // 1st hit on basename `P-0001.toml` is writing `queue/confirmed/P-0001.toml`.
+    // 2nd hit on basename `P-0001.toml` is `world.rename` into `queue/done/P-0001.toml` inside `move_to_done`!
+    let faulty = FaultyWorld::new(
+        inner,
+        Fault::FailOnNthName {
+            name: "P-0001.toml",
+            nth: 2,
+            kind: FaultKind::Io,
+        },
+    );
+    let crashed = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &faulty,
+    );
+    assert_eq!(
+        crashed.code, 3,
+        "rename fault inside move_to_done must exit 3: stderr={}",
+        crashed.stderr
+    );
+
+    // Waiting `queue/P-0001.toml` MUST remain completely untouched (never overwritten in place with `accepted`)!
+    assert_eq!(
+        std::fs::read(state.join("queue/P-0001.toml")).expect("waiting P-0001 after fault"),
+        original_p1_bytes,
+        "queue/P-0001.toml must not be mutated in place before rename succeeds"
+    );
+    assert!(!state.join("queue/done/P-0001.toml").exists());
+    assert!(!state.join("queue/done/.P-0001.done.tmp").exists());
+    assert!(state.join("queue/acceptance.toml").is_file());
+
+    // Rerunning `queue accept P-0001` recovers cleanly without FB0820!
+    let fresh = TestWorld::with_state(root.path(), &state);
+    fresh.set_stdin_terminal(true);
+    fresh.set_stdout_terminal(true);
+    let recovered = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &fresh,
+    );
+    assert_eq!(
+        recovered.code, 0,
+        "recovery after rename fault failed: stdout={} stderr={}",
+        recovered.stdout, recovered.stderr
+    );
+    assert_single_accept_completion(&state, before);
+    assert!(state.join("queue/done/P-0001.toml").is_file());
+    assert!(!state.join("queue/P-0001.toml").exists());
+    assert!(!state.join("queue/acceptance.toml").exists());
+
+    // Queue is completely unwedged: accepting the next waiting proposal (`P-0004`) succeeds cleanly!
+    fresh.push_input_line("y");
+    let next_ok = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0004".to_owned()],
+        &fresh,
+    );
+    assert_eq!(
+        next_ok.code, 0,
+        "next proposal P-0004 must accept cleanly after recovery: stdout={} stderr={}",
+        next_ok.stdout, next_ok.stderr
+    );
+    assert!(state.join("queue/done/P-0004.toml").is_file());
+
+    // Also verify crash-between-rename-and-unlink state (both `queue/P-0001.toml` and
+    // `queue/done/P-0001.toml` exist while `acceptance.toml` is at `cleaned_up`) recovers cleanly.
+    let (root2, state2, inner2) = copy_queue_env();
+    let before2 = fieldbook::io::journal::read_valid_events_prefix(&state2).len();
+    inner2.set_stdin_terminal(true);
+    inner2.set_stdout_terminal(true);
+    inner2.push_input_line("y");
+    let faulty2 = FaultyWorld::new(
+        inner2,
+        Fault::FailOnNthName {
+            name: "P-0001.toml",
+            nth: 2,
+            kind: FaultKind::Io,
+        },
+    );
+    assert_eq!(
+        fieldbook::run(
+            &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+            &faulty2
+        )
+        .code,
+        3
+    );
+    let p1 = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state2.join("queue/P-0001.toml")).expect("p1"),
+    )
+    .expect("parse p1");
+    let finished_p1 = fieldbook_core::pipeline::queue::finish_accept(&p1, &Edits::default());
+    std::fs::write(
+        state2.join("queue/done/P-0001.toml"),
+        finished_p1.render().as_bytes(),
+    )
+    .expect("simulate completed rename before unlink");
+
+    let fresh2 = TestWorld::with_state(root2.path(), &state2);
+    fresh2.set_stdin_terminal(true);
+    fresh2.set_stdout_terminal(true);
+    let recovered2 = fieldbook::run(
+        &["queue".to_owned(), "accept".to_owned(), "P-0001".to_owned()],
+        &fresh2,
+    );
+    assert_eq!(
+        recovered2.code, 0,
+        "recovery with both waiting and done files failed: stdout={} stderr={}",
+        recovered2.stdout, recovered2.stderr
+    );
+    assert_single_accept_completion(&state2, before2);
+    assert!(!state2.join("queue/P-0001.toml").exists());
+    assert!(state2.join("queue/done/P-0001.toml").is_file());
+}
+
+#[cfg(unix)]
+#[test]
+fn intra_state_symlinks_are_rejected_as_out_of_scope() {
+    use std::os::unix::fs::symlink;
+
+    let (root, state, world) = copy_queue_env();
+    let lease = world.write_lease().expect("lease");
+    let journal = fieldbook::io::state::open(&world, &state, Via::Cli).expect("journal");
+    let audited = journal.state_scope(&lease).expect("state scope");
+    let disk = fieldbook::io::Disk::with_state(root.path(), &state);
+
+    let settings_path = state.join("settings.toml");
+    let settings_before = std::fs::read(&settings_path).expect("settings before");
+    let journal_path = state.join("audit/journal.jsonl");
+    let journal_before = std::fs::read(&journal_path).expect("journal before");
+
+    // 1. `<state>/queue/P-0001.toml -> <state>/settings.toml` rejected by both rename and remove_state_file.
+    let p1_path = state.join("queue/P-0001.toml");
+    std::fs::remove_file(&p1_path).expect("rm original P-0001");
+    symlink(&settings_path, &p1_path).expect("symlink P-0001 -> settings.toml");
+
+    let rename_from_err = world
+        .rename(&audited, &p1_path, &state.join("queue/done/P-0001.toml"))
+        .expect_err("rename from intra-state symlink must fail");
+    assert!(
+        matches!(rename_from_err, fieldbook::Error::OutOfScope(_)),
+        "expected OutOfScope for symlinked source, got: {rename_from_err:?}"
+    );
+    assert_eq!(
+        std::fs::read(&settings_path).expect("settings intact after rename"),
+        settings_before
+    );
+    assert!(!state.join("queue/done/P-0001.toml").exists());
+
+    let rm_file_err = fieldbook::io::dirs::remove_state_file(
+        &audited,
+        &disk.roots().state,
+        Path::new("queue/P-0001.toml"),
+    )
+    .expect_err("remove_state_file on intra-state symlink must fail");
+    assert!(
+        matches!(rm_file_err, fieldbook::Error::OutOfScope(_)),
+        "expected OutOfScope for remove_state_file symlink, got: {rm_file_err:?}"
+    );
+    assert_eq!(
+        std::fs::read(&settings_path).expect("settings intact after remove_state_file"),
+        settings_before
+    );
+
+    // 2. `<state>/queue/done -> <state>/audit` rejected by rename.
+    let done_dir = state.join("queue/done");
+    std::fs::remove_dir_all(&done_dir).expect("rm queue/done");
+    symlink(state.join("audit"), &done_dir).expect("symlink queue/done -> audit");
+
+    let rename_to_err = world
+        .rename(
+            &audited,
+            &state.join("queue/P-0004.toml"),
+            &state.join("queue/done/P-0004.toml"),
+        )
+        .expect_err("rename through intra-state dir symlink must fail");
+    assert!(
+        matches!(rename_to_err, fieldbook::Error::OutOfScope(_)),
+        "expected OutOfScope for symlinked target parent, got: {rename_to_err:?}"
+    );
+    assert!(state.join("queue/P-0004.toml").is_file());
+    assert!(!state.join("audit/P-0004.toml").exists());
+    assert_eq!(
+        std::fs::read(&journal_path).expect("journal intact"),
+        journal_before
+    );
+
+    // 3. `<state>/staging/<sha> -> <state>/audit` rejected by remove_state_dir / remove_staging_dir.
+    let fake_sha = "a".repeat(64);
+    let stage_link = state.join("staging").join(&fake_sha);
+    symlink(state.join("audit"), &stage_link).expect("symlink staging/<sha> -> audit");
+
+    let rm_dir_err = fieldbook::io::queue::remove_staging_dir(&world, &audited, &fake_sha)
+        .expect_err("remove_staging_dir on intra-state dir symlink must fail");
+    assert!(
+        matches!(rm_dir_err, fieldbook::Error::OutOfScope(_)),
+        "expected OutOfScope for symlinked staging dir, got: {rm_dir_err:?}"
+    );
+    assert!(state.join("audit").is_dir());
+    assert_eq!(
+        std::fs::read(&journal_path).expect("journal intact after remove_staging_dir"),
+        journal_before
+    );
+}
+
+#[test]
+fn invalid_proposal_ids_are_rejected_up_front() {
+    let (_root, state, world) = copy_queue_env();
+    world.set_stdin_terminal(true);
+    world.set_stdout_terminal(true);
+
+    // 1. External absolute path must NEVER be read by `queue show` or `io::queue::read_proposal`.
+    let external_dir = tempfile::tempdir().expect("external temp dir");
+    let external_file = external_dir.path().join("external-secret.toml");
+    let p1_text = std::fs::read_to_string(state.join("queue/P-0001.toml")).expect("read P-0001");
+    let external_text = p1_text.replace(
+        "Synthetic Regulation Text, part one",
+        "DO-NOT-READ-EXTERNAL-CANARY",
+    );
+    std::fs::write(&external_file, external_text).expect("write external file");
+    let external_arg = external_dir
+        .path()
+        .join("external-secret")
+        .to_string_lossy()
+        .into_owned();
+
+    let show_ext = fieldbook::run(
+        &["queue".to_owned(), "show".to_owned(), external_arg.clone()],
+        &world,
+    );
+    assert_ne!(show_ext.code, 0, "external path proposal id must fail");
+    assert!(
+        show_ext.stdout.is_empty(),
+        "must not leak external file contents: {}",
+        show_ext.stdout
+    );
+    assert!(!show_ext.stderr.contains("DO-NOT-READ-EXTERNAL-CANARY"));
+    assert!(
+        fieldbook::io::queue::read_proposal(&world, &external_arg).is_err(),
+        "io::queue::read_proposal must reject external path up front"
+    );
+
+    // 2. `done/P-0007` must be cleanly rejected up front by show, accept, reject, and read_proposal
+    //    so it can never bypass `is_done`!
+    let before_tree = world.read_tree().expect("tree before");
+    let events_before = fieldbook::io::journal::read_valid_events_prefix(&state).len();
+    let done_p7_before = std::fs::read(state.join("queue/done/P-0007.toml")).expect("P-0007");
+
+    let show_done = fieldbook::run(
+        &[
+            "queue".to_owned(),
+            "show".to_owned(),
+            "done/P-0007".to_owned(),
+        ],
+        &world,
+    );
+    assert_ne!(show_done.code, 0, "queue show done/P-0007 must be rejected");
+    assert!(show_done.stdout.is_empty());
+
+    world.push_input_line("y");
+    let accept_done = fieldbook::run(
+        &[
+            "queue".to_owned(),
+            "accept".to_owned(),
+            "done/P-0007".to_owned(),
+        ],
+        &world,
+    );
+    assert_ne!(
+        accept_done.code, 0,
+        "queue accept done/P-0007 must be rejected"
+    );
+    assert!(accept_done.stdout.is_empty());
+
+    let reject_done = fieldbook::run(
+        &[
+            "queue".to_owned(),
+            "reject".to_owned(),
+            "done/P-0007".to_owned(),
+            "--reason".to_owned(),
+            "duplicate".to_owned(),
+        ],
+        &world,
+    );
+    assert_ne!(
+        reject_done.code, 0,
+        "queue reject done/P-0007 must be rejected"
+    );
+    assert!(reject_done.stdout.is_empty());
+
+    assert!(
+        fieldbook::io::queue::read_proposal(&world, "done/P-0007").is_err(),
+        "io::queue::read_proposal must reject done/P-0007 up front"
+    );
+    assert_eq!(world.read_tree().expect("tree unchanged"), before_tree);
+    assert_eq!(
+        fieldbook::io::journal::read_valid_events_prefix(&state).len(),
+        events_before,
+        "invalid proposal id must not append journal events"
+    );
+    assert_eq!(
+        std::fs::read(state.join("queue/done/P-0007.toml")).expect("P-0007 unchanged"),
+        done_p7_before
+    );
+}

@@ -236,44 +236,9 @@ pub fn run_with_policy_and_authz(
             continue;
         }
 
-        // 2. Labeller and Corpus admission (FB0400 / FB0410) BEFORE waiting/rejected/present lookup.
+        // 2. Labeller and Corpus admission (FB0400 / FB0410 / FB0415) BEFORE waiting/rejected/present lookup.
         let mut labels = raw_candidate_labels(&inbox_rel, &bytes, policy, &label_ctx);
-        if let Err(refusal) = labels::admit(&labels, &StoreRule::corpus()) {
-            if let Err(err) = record_add_refusal(
-                &journal,
-                refusal.code,
-                Some(file_sha.clone()),
-                Some(name_sha),
-                Some(refusal.labels.clone()),
-            ) {
-                return journal_err(&err);
-            }
-            had_refused_or_failed = true;
-            let _ = writeln!(
-                text_out,
-                "refused   {}  {}",
-                refusal.code.id(),
-                cand.rel_name
-            );
-            entries.push(FileReportEntry {
-                file: AddFileReport {
-                    name: cand.rel_name.clone(),
-                    result: AddFileResult::Refused,
-                    id: None,
-                    proposal: None,
-                    ticket: None,
-                    sha256: file_sha.as_str().to_owned(),
-                    bytes: byte_len,
-                    needs_extraction: false,
-                    code: Some(refusal.code.id().to_owned()),
-                    adapter: None,
-                    cause: None,
-                },
-                observed_labels: Some(refusal.labels),
-            });
-            continue;
-        }
-        if let Err(refusal) = labels::git_guard(&labels, git_ctx) {
+        if let Err(refusal) = check_corpus_labels(&labels, git_ctx) {
             if let Err(err) = record_add_refusal(
                 &journal,
                 refusal.code,
@@ -409,7 +374,51 @@ pub fn run_with_policy_and_authz(
                             &verified,
                             world.state_dir(),
                         ) {
-                            Ok(e) => (Some(e), Some("staged@1".to_owned())),
+                            Ok(extracted) => {
+                                // Scan staged extraction text for markings just like live extractors.
+                                let ext_labels = Candidate::labels_for_extraction(
+                                    Some(&extracted),
+                                    &marking_rules,
+                                    &label_ctx,
+                                );
+                                labels = labels.union(&ext_labels);
+                                if let Err(refusal) = check_corpus_labels(&labels, git_ctx) {
+                                    if let Err(err) = record_add_refusal(
+                                        &journal,
+                                        refusal.code,
+                                        Some(file_sha.clone()),
+                                        Some(name_sha),
+                                        Some(refusal.labels.clone()),
+                                    ) {
+                                        return journal_err(&err);
+                                    }
+                                    had_refused_or_failed = true;
+                                    let _ = writeln!(
+                                        text_out,
+                                        "refused   {}  {}",
+                                        refusal.code.id(),
+                                        cand.rel_name
+                                    );
+                                    entries.push(FileReportEntry {
+                                        file: AddFileReport {
+                                            name: cand.rel_name.clone(),
+                                            result: AddFileResult::Refused,
+                                            id: None,
+                                            proposal: None,
+                                            ticket: None,
+                                            sha256: file_sha.as_str().to_owned(),
+                                            bytes: byte_len,
+                                            needs_extraction: false,
+                                            code: Some(refusal.code.id().to_owned()),
+                                            adapter: None,
+                                            cause: None,
+                                        },
+                                        observed_labels: Some(refusal.labels),
+                                    });
+                                    continue;
+                                }
+                                (Some(extracted), Some("staged@1".to_owned()))
+                            }
                             Err(err) => {
                                 had_refused_or_failed = true;
                                 let cause = err.to_string();
@@ -472,7 +481,7 @@ pub fn run_with_policy_and_authz(
                             &label_ctx,
                         );
                         labels = labels.union(&ext_labels);
-                        if let Err(refusal) = labels::admit(&labels, &StoreRule::corpus()) {
+                        if let Err(refusal) = check_corpus_labels(&labels, git_ctx) {
                             if let Err(err) = record_add_refusal(
                                 &journal,
                                 refusal.code,
@@ -783,6 +792,15 @@ fn build_propose_payload(
             decide: None,
         },
     })
+}
+
+fn check_corpus_labels(
+    labels: &LabelSet,
+    git_ctx: fieldbook_core::labels::GitContext,
+) -> Result<(), fieldbook_core::labels::Refusal> {
+    labels::admit(labels, &StoreRule::corpus())?;
+    labels::git_guard(labels, git_ctx)?;
+    Ok(())
 }
 
 fn raw_candidate_labels(
