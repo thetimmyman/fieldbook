@@ -28,10 +28,38 @@ const ALLOWED_PTW_PATHS = [
   /^\/api\/ptw\/analytics\/price-curve$/,
   /^\/api\/ptw\/analytics\/compare$/,
   /^\/api\/ptw\/analytics\/landscape$/,
+  /^\/api\/ptw\/bids$/,
+  /^\/api\/ptw\/bids\/calibration-defaults$/,
+  /^\/api\/ptw\/bids\/[A-Za-z0-9._-]+$/,
+  /^\/api\/ptw\/ask-synthesize\/status$/,
+  /^\/api\/ptw\/ask-synthesize$/,
+  /^\/api\/ptw\/ingest\/status$/,
+  /^\/api\/ptw\/ingest\/manual$/,
+  /^\/api\/ptw\/ingest\/usaspending$/,
+  /^\/api\/ptw\/ingest\/watchlist$/,
+  /^\/api\/ptw\/ingest\/watchlist\/[A-Za-z0-9._-]+$/,
 ];
 
 const MAX_PTW_BODY_BYTES = 64 * 1024;
+const MAX_PTW_MANUAL_INGEST_BODY_BYTES = 512 * 1024;
 const UPSTREAM_TIMEOUT_MS = 30_000;
+const LONG_UPSTREAM_TIMEOUT_MS = 90_000;
+
+export function maxBodyBytesForPath(pathname) {
+  return pathname === "/api/ptw/ingest/manual"
+    ? MAX_PTW_MANUAL_INGEST_BODY_BYTES
+    : MAX_PTW_BODY_BYTES;
+}
+
+export function upstreamTimeoutMsForPath(pathname) {
+  if (
+    pathname === "/api/ptw/ask-synthesize" ||
+    pathname === "/api/ptw/ingest/usaspending"
+  ) {
+    return LONG_UPSTREAM_TIMEOUT_MS;
+  }
+  return UPSTREAM_TIMEOUT_MS;
+}
 
 export function isPtwEnabled(env) {
   return Boolean(env && env.PTW_BROKER_URL && env.PTW_BROKER_TOKEN);
@@ -60,6 +88,10 @@ function isAllowedUpstreamContentType(ct) {
 }
 
 export function isAllowedPtwPath(pathname) {
+  if (typeof pathname !== "string") return false;
+  if (pathname.split("/").some((seg) => seg === "." || seg === "..")) {
+    return false;
+  }
   return ALLOWED_PTW_PATHS.some((re) => re.test(pathname));
 }
 
@@ -112,19 +144,23 @@ export async function proxyPtwRequest(request, env, actor, securityHeaders, cspH
     headers: outHeaders,
     redirect: "manual",
   };
+  const timeoutMs = upstreamTimeoutMsForPath(url.pathname);
   if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-    init.signal = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+    init.signal = AbortSignal.timeout(timeoutMs);
   }
   if (method !== "GET" && method !== "HEAD") {
+    const maxBodyBytes = maxBodyBytesForPath(url.pathname);
     const contentLength = request.headers.get("Content-Length");
-    if (contentLength && Number(contentLength) > MAX_PTW_BODY_BYTES) {
+    if (contentLength && Number(contentLength) > maxBodyBytes) {
       return errorJson(413, "Request body too large");
     }
     const bodyText = await request.text();
-    if (new TextEncoder().encode(bodyText).length > MAX_PTW_BODY_BYTES) {
+    if (new TextEncoder().encode(bodyText).length > maxBodyBytes) {
       return errorJson(413, "Request body too large");
     }
-    init.body = bodyText;
+    if (bodyText.length > 0 || method !== "DELETE") {
+      init.body = bodyText;
+    }
   }
 
   let upstreamResp;
