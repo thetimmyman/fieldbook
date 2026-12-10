@@ -22,7 +22,8 @@ use fieldbook_core::assist::CiteReport;
 use fieldbook_core::audit::kind::{ProposalId, QueueAdapters, QueuePayload};
 use fieldbook_core::audit::vocab::PROPOSAL_KIND_WORDS;
 use fieldbook_core::audit::{EventPayload, RefuseAbout, Sha256, Via, Word};
-use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet};
+use fieldbook_core::check::Code;
+use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet, OWNER_SUPPLIED, StoreId};
 use fieldbook_core::pipeline::proposal::{
     AiCall, AiRecord, Links, Proposal, ProposalBody, ProposalKind, ProposalState,
 };
@@ -71,13 +72,17 @@ pub enum NoteOutcome {
     },
     /// Answer did not pass citation verification; nothing was written.
     Refused(String),
+    /// Proposal was refused by destination store admission (`FB0412`); nothing was written to `queue/`.
+    StoreRefused(String),
     /// Proposal was refused at the Git boundary (`FB0415`); nothing was written to `queue/`.
     GitRefused(String),
 }
 
 /// Files `input` as a waiting `note` proposal in `queue/P-nnnn.toml` when its citation report has
 /// zero unresolved citations, at least one verified citation (or abstention where
-/// `!report.nothing_verifies()`), and the proposal's effective labels pass `labels::git_guard`.
+/// `!report.nothing_verifies()`), an eligible destination content store can hold the proposal's
+/// effective labels under ADR 0004 transit admission (`FB0412`), and the effective labels pass
+/// `labels::git_guard` (`FB0415`).
 ///
 /// # Errors
 ///
@@ -122,6 +127,45 @@ pub fn write_note(
     let path = crate::io::queue::waiting_path(world.state_dir(), &new_id);
 
     let output_sha = Sha256::digest(input.body.as_bytes());
+
+    // ADR 0004 §4 transit admission: `state/queue` is a transit store, so a proposal is admitted
+    // only when at least one eligible destination content store (`corpus`, `working`, and `overlay`
+    // when a company store is present) can hold its non-request labels. `owner-supplied` is
+    // request-only and never appears in content-store `holds`.
+    let non_request: Vec<LabelId> = effective_labels
+        .ids()
+        .iter()
+        .filter(|id| **id != OWNER_SUPPLIED)
+        .cloned()
+        .collect();
+    let content_labels = if non_request.is_empty() {
+        LabelSet::public()
+    } else {
+        LabelSet::from_ids(non_request)
+    };
+    let mut eligible_stores = vec![StoreId::Corpus, StoreId::Working];
+    if world.has_company_store() {
+        eligible_stores.push(StoreId::Overlay);
+    }
+    let admitted_by_any = eligible_stores
+        .iter()
+        .any(|store| labels::admit(&content_labels, &effective.store_rule(store)).is_ok());
+    if !admitted_by_any {
+        let about = RefuseAbout {
+            sha256: Some(output_sha),
+            labels: Some(effective_labels.clone()),
+            ..RefuseAbout::default()
+        };
+        journal
+            .refuse(Some("ask"), Code::Fb0412, Word::new_static("store"), &about)
+            .map_err(|err| err.to_string())?;
+        return Ok(NoteOutcome::StoreRefused(format!(
+            "error[{}]: note proposal refused by store admission (no eligible store holds {})",
+            Code::Fb0412.id(),
+            content_labels.to_cell()
+        )));
+    }
+
     let git_ctx = crate::io::root::git_context(world, &path).map_err(|err| err.to_string())?;
     if let Err(refusal) = labels::git_guard(&effective_labels, git_ctx) {
         let about = RefuseAbout {

@@ -24,8 +24,8 @@ use fieldbook::adapters::doubles::{
     MemCalls, MemJournal, ScriptedModel, ScriptedPace, test_policy,
 };
 use fieldbook::adapters::model::{
-    Attempt, AttemptError, Deps, Finish, KeepSettings, ModelAdapter, ModelOutcome, ModelPort,
-    PolicySnapshot, RawReply, RunBudget, Transient,
+    Attempt, AttemptError, CallStore, Deps, Finish, KeepSettings, ModelAdapter, ModelOutcome,
+    ModelPort, PolicySnapshot, RawReply, RunBudget, TicketMeta, Transient,
 };
 use fieldbook::adapters::registry::{ADAPTERS, Build, Needs, Port, Row, Sees, State};
 use fieldbook::adapters::router::Router;
@@ -127,6 +127,7 @@ struct AskTestWorld {
     inner: TestWorld,
     stdin_bytes: Option<Vec<u8>>,
     extra_files: Vec<(String, Vec<u8>)>,
+    company_store: Option<bool>,
 }
 
 impl AskTestWorld {
@@ -135,6 +136,7 @@ impl AskTestWorld {
             inner: TestWorld::with_state(corpus, state),
             stdin_bytes: None,
             extra_files: Vec::new(),
+            company_store: None,
         }
     }
 
@@ -145,6 +147,11 @@ impl AskTestWorld {
 
     fn with_in_memory_file(mut self, rel: impl Into<String>, bytes: impl Into<Vec<u8>>) -> Self {
         self.extra_files.push((rel.into(), bytes.into()));
+        self
+    }
+
+    fn with_company_store(mut self, has_company: bool) -> Self {
+        self.company_store = Some(has_company);
         self
     }
 }
@@ -194,7 +201,8 @@ impl World for AskTestWorld {
     }
 
     fn has_company_store(&self) -> bool {
-        self.inner.has_company_store()
+        self.company_store
+            .unwrap_or_else(|| self.inner.has_company_store())
     }
 
     fn today(&self) -> CivilDate {
@@ -305,6 +313,20 @@ fn router_with_scripted(
     shipped: Shipped,
     model: Arc<ScriptedModel>,
 ) -> Router {
+    router_with_scripted_and_budget(
+        corpus_dir, state_dir, settings, policy_ctx, shipped, model, None,
+    )
+}
+
+fn router_with_scripted_and_budget(
+    corpus_dir: &Path,
+    state_dir: &Path,
+    settings: &Settings,
+    policy_ctx: &PolicyCtx,
+    shipped: Shipped,
+    model: Arc<ScriptedModel>,
+    max_pack_chars: Option<usize>,
+) -> Router {
     let effective = EffectivePolicy::new(&policy_ctx.state, &settings.owner());
     let snap = Arc::new(Mutex::new(PolicySnapshot {
         policy: effective.clone(),
@@ -315,12 +337,16 @@ fn router_with_scripted(
 
     let world_arc: Arc<dyn World + Send + Sync> =
         Arc::new(TestWorld::with_state(corpus_dir, state_dir));
-    let journal = Arc::new(AiJournalWriter::new(world_arc, state_dir));
+    let journal = Arc::new(AiJournalWriter::new(Arc::clone(&world_arc), state_dir));
     let eff_for_store = effective;
-    let store = Arc::new(DiskCallStore::with_state_rule_provider(
-        Disk::with_state(corpus_dir, state_dir),
-        Arc::new(move || eff_for_store.store_rule(&StoreId::State)),
-    ));
+    let store = Arc::new(
+        DiskCallStore::with_state_rule_provider(
+            Disk::with_state(corpus_dir, state_dir),
+            Arc::new(move || eff_for_store.store_rule(&StoreId::State)),
+        )
+        .with_world(world_arc)
+        .with_max_pack_chars(max_pack_chars),
+    );
 
     thread_local! {
         static NEXT_SCRIPTED: std::cell::RefCell<Option<Arc<ScriptedModel>>> =
@@ -2774,9 +2800,55 @@ fn note_tightens_proposal_and_journal_labels_from_reply_markings() {
     )
     .expect("write CUI reply");
 
+    // 1a. Under Floor A (no eligible content store holds `marked`), a CUI-marked reply must be
+    //     refused by transit destination admission (FB0412) with an audited refusal and no queue file.
     let mut r_h = resume_ask_args("H-0001", &reply_cui.to_string_lossy());
     r_h.note = true;
-    let out_h = run_ask(&r_h, &ctx_h, &world_h);
+    let out_refused_marked = run_ask(&r_h, &ctx_h, &world_h);
+    assert_eq!(
+        out_refused_marked.code, 1,
+        "Floor A must refuse marked note with FB0412: stdout={}\nstderr={}",
+        out_refused_marked.stdout, out_refused_marked.stderr
+    );
+    assert!(
+        out_refused_marked.stderr.contains("FB0412"),
+        "expected FB0412 on stderr, got: {}",
+        out_refused_marked.stderr
+    );
+    assert!(
+        !state_h.join("queue").exists(),
+        "no queue/ file may be written on FB0412 refusal"
+    );
+    let events_refused_marked = read_valid_events_prefix(&state_h);
+    assert!(
+        events_refused_marked.iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0412,
+                reason,
+                verb: Some(v),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "store" && v.as_str() == "ask" && lbls.contains(&MARKED)
+        )),
+        "expected audited FB0412 store refusal for marked reply"
+    );
+
+    // 1b. When `working` holds `marked` under the active policy, the CUI-marked reply IS admitted
+    //     to the transit queue with tightened `proposal.labels = [marked, owner-supplied]` while
+    //     keeping `[note].request_labels` and `[ai].request_labels` intact.
+    let working_marked_policy = Policy::parse(
+        &format!(
+            "{ASK_POLICY_TOML}\n[[store]]\nid = \"working\"\nholds = [\"public\", \"unlabelled\", \"marked\"]\n"
+        ),
+        None,
+    )
+    .expect("parse working-marked policy");
+    let ctx_marked_ok = PolicyCtx::loaded(working_marked_policy);
+    assert_eq!(run_ask(&q_h, &ctx_marked_ok, &world_h).code, 0);
+    let mut r_h2 = resume_ask_args("H-0002", &reply_cui.to_string_lossy());
+    r_h2.note = true;
+    let out_h = run_ask(&r_h2, &ctx_marked_ok, &world_h);
     assert_eq!(
         out_h.code, 0,
         "stdout:\n{}\nstderr:\n{}",
@@ -2830,12 +2902,11 @@ fn note_tightens_proposal_and_journal_labels_from_reply_markings() {
         "queue.propose labels must carry tightened effective labels"
     );
 
-    // 2. Endpoint reply carrying a policy `[[marking]]` banner (`synthetic np banner` -> `np-0007`)
-    //    tightens top-level `proposal.labels` and `queue.propose` labels to include `np-0007`
-    //    while keeping `[note].request_labels` and `[ai].request_labels` intact.
-    let tmp_e = temp_copy(&corpus_mini());
-    let state_e = tmp_e.path().join("state");
-    std::fs::create_dir_all(&state_e).expect("state_e");
+    // 2a. Under `ask.toml` (where no content store holds `np-0007`), an endpoint reply carrying
+    //     `synthetic np banner` -> `np-0007` must be refused with FB0412 and write no queue file.
+    let tmp_e0 = temp_copy(&corpus_mini());
+    let state_e0 = tmp_e0.path().join("state");
+    std::fs::create_dir_all(&state_e0).expect("state_e0");
     let settings = Settings::parse(
         r#"
 [model]
@@ -2850,8 +2921,58 @@ allow = ["public", "owner-supplied"]
         &rows_with_scripted(),
     )
     .expect("settings");
-    let ctx_e = PolicyCtx::loaded(loaded_ask_policy());
     let marked_body = "Synthetic compliance reviews apply (synthetic np banner) [@S-0001-v1, sec. 1]. Secondary review controls apply [@S-0001-v1, sec. 2].\n";
+    let ctx_e0 = PolicyCtx::loaded(loaded_ask_policy());
+    let router0 = router_with_scripted(
+        tmp_e0.path(),
+        &state_e0,
+        &settings,
+        &ctx_e0,
+        Shipped::Hours(1),
+        Arc::new(ScriptedModel::new(marked_body)),
+    );
+    let world_e0 = AskTestWorld::new(tmp_e0.path(), &state_e0);
+    let mut q_e = default_ask_args("synthetic");
+    q_e.scope = Some("area:cmp".to_owned());
+    q_e.via = Some("work".to_owned());
+    q_e.note = true;
+    let out_e0 = run_ask_with_port(&q_e, &ctx_e0, &settings, &world_e0, &router0);
+    assert_eq!(
+        out_e0.code, 1,
+        "ask.toml without working/overlay np-0007 must refuse with FB0412: stderr={}",
+        out_e0.stderr
+    );
+    assert!(out_e0.stderr.contains("FB0412"), "{}", out_e0.stderr);
+    assert!(!state_e0.join("queue").exists());
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    assert!(
+        read_valid_events_prefix(&state_e0).iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0412,
+                reason,
+                verb: Some(v),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "store" && v.as_str() == "ask" && lbls.contains(&np_id)
+        )),
+        "expected audited FB0412 refusal carrying np-0007"
+    );
+
+    // 2b. When `working` holds `np-0007` under the policy, the same endpoint reply IS admitted
+    //     with tightened `proposal.labels = [np-0007, owner-supplied]` while keeping
+    //     `[note].request_labels` and `[ai].request_labels` intact.
+    let tmp_e = temp_copy(&corpus_mini());
+    let state_e = tmp_e.path().join("state");
+    std::fs::create_dir_all(&state_e).expect("state_e");
+    let working_np_policy = Policy::parse(
+        &format!(
+            "{ASK_POLICY_TOML}\n[[store]]\nid = \"working\"\nholds = [\"public\", \"unlabelled\", \"np-0007\"]\nreaders = 'EXAMPLE\\Fieldbook-Readers'\n"
+        ),
+        None,
+    )
+    .expect("parse working-np policy");
+    let ctx_e = PolicyCtx::loaded(working_np_policy);
     let model = Arc::new(ScriptedModel::new(marked_body));
     let router = router_with_scripted(
         tmp_e.path(),
@@ -2862,11 +2983,6 @@ allow = ["public", "owner-supplied"]
         model,
     );
     let world_e = AskTestWorld::new(tmp_e.path(), &state_e);
-
-    let mut q_e = default_ask_args("synthetic");
-    q_e.scope = Some("area:cmp".to_owned());
-    q_e.via = Some("work".to_owned());
-    q_e.note = true;
     let out_e = run_ask_with_port(&q_e, &ctx_e, &settings, &world_e, &router);
     assert_eq!(
         out_e.code, 0,
@@ -2874,8 +2990,7 @@ allow = ["public", "owner-supplied"]
         out_e.stdout, out_e.stderr
     );
 
-    let np_id = LabelId::parse("np-0007").expect("np-0007");
-    let expected_np = LabelSet::from_ids([np_id, OWNER_SUPPLIED]);
+    let expected_np = LabelSet::from_ids([np_id.clone(), OWNER_SUPPLIED]);
     let prop_e = Proposal::parse(
         "P-0001",
         &std::fs::read_to_string(state_e.join("queue/P-0001.toml")).expect("read endpoint P-0001"),
@@ -2921,6 +3036,55 @@ allow = ["public", "owner-supplied"]
         propose_ev_e.labels, expected_np,
         "endpoint queue.propose labels must carry tightened effective labels"
     );
+
+    // 2c. Overlay-only `np-0007` policy: refused (FB0412) when `has_company_store == false`,
+    //     admitted when `has_company_store == true`.
+    let overlay_np_policy = Policy::parse(
+        &format!(
+            "{ASK_POLICY_TOML}\n[[store]]\nid = \"overlay\"\nholds = [\"public\", \"unlabelled\", \"np-0007\"]\nreaders = 'EXAMPLE\\Fieldbook-Readers'\n"
+        ),
+        None,
+    )
+    .expect("parse overlay-np policy");
+    let ctx_ov = PolicyCtx::loaded(overlay_np_policy);
+
+    let tmp_ov_no = temp_copy(&corpus_mini());
+    let state_ov_no = tmp_ov_no.path().join("state");
+    std::fs::create_dir_all(&state_ov_no).expect("state_ov_no");
+    let router_ov_no = router_with_scripted(
+        tmp_ov_no.path(),
+        &state_ov_no,
+        &settings,
+        &ctx_ov,
+        Shipped::Hours(1),
+        Arc::new(ScriptedModel::new(marked_body)),
+    );
+    let world_ov_no = AskTestWorld::new(tmp_ov_no.path(), &state_ov_no).with_company_store(false);
+    let out_ov_no = run_ask_with_port(&q_e, &ctx_ov, &settings, &world_ov_no, &router_ov_no);
+    assert_eq!(out_ov_no.code, 1, "stderr={}", out_ov_no.stderr);
+    assert!(out_ov_no.stderr.contains("FB0412"), "{}", out_ov_no.stderr);
+    assert!(!state_ov_no.join("queue").exists());
+
+    let tmp_ov_yes = temp_copy(&corpus_mini());
+    let state_ov_yes = tmp_ov_yes.path().join("state");
+    std::fs::create_dir_all(&state_ov_yes).expect("state_ov_yes");
+    let router_ov_yes = router_with_scripted(
+        tmp_ov_yes.path(),
+        &state_ov_yes,
+        &settings,
+        &ctx_ov,
+        Shipped::Hours(1),
+        Arc::new(ScriptedModel::new(marked_body)),
+    );
+    let world_ov_yes = AskTestWorld::new(tmp_ov_yes.path(), &state_ov_yes).with_company_store(true);
+    let out_ov_yes = run_ask_with_port(&q_e, &ctx_ov, &settings, &world_ov_yes, &router_ov_yes);
+    assert_eq!(out_ov_yes.code, 0, "stderr={}", out_ov_yes.stderr);
+    let prop_ov = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state_ov_yes.join("queue/P-0001.toml")).expect("read ov P-0001"),
+    )
+    .expect("parse ov P-0001");
+    assert_eq!(prop_ov.labels, expected_np);
 }
 
 #[test]
@@ -2993,9 +3157,17 @@ fn note_refuses_fb0415_under_git_boundary_without_writing_queue() {
     );
     assert!(state.join("queue/P-0001.toml").is_file());
 
-    // 3. Even inside ignored Home `.fieldbook/`, a reply carrying a marking banner (`np-0007`)
-    //    is refused with FB0415 and writes no `queue/P-0002.toml` or `queue.propose`.
-    let ctx_policy = PolicyCtx::loaded(loaded_ask_policy());
+    // 3. Even inside ignored Home `.fieldbook/` and even when `working` holds `np-0007`, a reply
+    //    carrying a marking banner (`np-0007`) is refused with FB0415 and writes no `queue/P-0002.toml`
+    //    or `queue.propose`.
+    let working_np_policy = Policy::parse(
+        &format!(
+            "{ASK_POLICY_TOML}\n[[store]]\nid = \"working\"\nholds = [\"public\", \"unlabelled\", \"np-0007\"]\nreaders = 'EXAMPLE\\Fieldbook-Readers'\n"
+        ),
+        None,
+    )
+    .expect("working-np policy");
+    let ctx_policy = PolicyCtx::loaded(working_np_policy);
     let np_id = LabelId::parse("np-0007").expect("np-0007");
     assert_eq!(run_ask(&q1, &ctx_policy, &world).code, 0);
 
@@ -3049,13 +3221,16 @@ fn note_refuses_fb0415_under_git_boundary_without_writing_queue() {
     //    ticket is later resumed under `.git` with an unmarked reply, `ask --note` independently
     //    refuses with FB0415 and writes no `queue/P-0002.toml`.
     let policy_np_state = Policy::parse(
-        &ASK_POLICY_TOML.replace(
-            "holds = [\"public\", \"unlabelled\", \"owner-supplied\"]",
-            "holds = [\"public\", \"unlabelled\", \"owner-supplied\", \"np-0007\"]",
+        &format!(
+            "{}\n[[store]]\nid = \"working\"\nholds = [\"public\", \"unlabelled\", \"np-0007\"]\nreaders = 'EXAMPLE\\Fieldbook-Readers'\n",
+            ASK_POLICY_TOML.replace(
+                "holds = [\"public\", \"unlabelled\", \"owner-supplied\"]",
+                "holds = [\"public\", \"unlabelled\", \"owner-supplied\", \"np-0007\"]",
+            )
         ),
         None,
     )
-    .expect("policy with np-0007 in state holds");
+    .expect("policy with np-0007 in state and working holds");
     let ctx_np_state = PolicyCtx::loaded(policy_np_state);
     let world_np = AskTestWorld::new(tmp.path(), &state).with_in_memory_file(
         "corpus/pages/compliance/business-systems/cmp-np-git.md",
@@ -3599,5 +3774,194 @@ fn request_framing_is_budgeted_and_enforced_within_pack_budget_chars() {
     assert!(
         written_scalars <= tight_budget,
         "delivered Handoff pack ({written_scalars} scalars) must not exceed pack_budget_chars ({tight_budget})"
+    );
+}
+
+#[test]
+fn shared_handoff_sink_enforces_git_boundary_and_pack_budget() {
+    // 1. Direct `DiskCallStore::put_pack` under tracked non-ignored Git state refuses with FB0415
+    //    and writes NEITHER H-0001.txt NOR H-0001.toml.
+    let tmp = temp_copy(&corpus_mini());
+    std::fs::create_dir_all(tmp.path().join(".git")).expect("create .git");
+    let tracked_state = tmp.path().join("tracked-state");
+    let store = DiskCallStore::new(Disk::with_state(tmp.path(), &tracked_state));
+    let meta = TicketMeta {
+        response_schema: None,
+        pack_seq: 1,
+        template: "ask@1".to_owned(),
+        labels: LabelSet::owner_supplied(),
+        context_ids: Vec::new(),
+        inputs: Vec::new(),
+    };
+    let git_err = store
+        .put_pack(b"Labels: owner-supplied\n\nsynthetic pack\n", &meta)
+        .expect_err("put_pack must enforce Git boundary FB0415");
+    assert!(
+        git_err.contains("FB0415"),
+        "expected FB0415 from put_pack, got: {git_err}"
+    );
+    assert!(
+        !tracked_state.join("handoff").exists(),
+        "put_pack must not write H-0001.txt or H-0001.toml on FB0415 refusal"
+    );
+    assert!(
+        read_valid_events_prefix(&tracked_state)
+            .iter()
+            .any(|e| matches!(
+                &e.payload,
+                EventPayload::Refuse {
+                    code: Code::Fb0415,
+                    reason,
+                    dest: Some(DestKind::Handoff),
+                    ..
+                } if reason.as_str() == "git"
+            )),
+        "expected FB0415 handoff refuse audit event from shared put_pack sink"
+    );
+
+    // 2. Availability fallback (`work` endpoint fails -> Router falls back to Handoff) inside a
+    //    tracked non-ignored Git checkout is blocked at `DiskCallStore::put_pack` (FB0415),
+    //    writing NONE of H-0001.txt, H-0001.toml, or H-0001.ask.toml and advertising no resume.
+    let tmp_fb = temp_copy(&corpus_mini());
+    std::fs::create_dir_all(tmp_fb.path().join(".git")).expect("create .git");
+    let tracked_fb_state = tmp_fb.path().join("tracked-fb");
+    std::fs::create_dir_all(&tracked_fb_state).expect("create tracked_fb_state");
+    let settings = Settings::parse(
+        r#"
+[model]
+order = ["work", "handoff"]
+
+[model.endpoint.work]
+adapter = "scripted@1"
+base_url = "https://work.example/v1"
+model = "synthetic-model"
+allow = ["public", "owner-supplied"]
+"#,
+        &rows_with_scripted(),
+    )
+    .expect("settings");
+    let ctx = PolicyCtx::loaded(loaded_ask_policy());
+    let fail_model = Arc::new(
+        ScriptedModel::with_caps(Caps::new(true, true, false, false, 1_000_000))
+            .push(Err(AttemptError::Transient(Transient::Connect))),
+    );
+    let router_fb = router_with_scripted(
+        tmp_fb.path(),
+        &tracked_fb_state,
+        &settings,
+        &ctx,
+        Shipped::Hours(1),
+        fail_model,
+    );
+    let world_fb = AskTestWorld::new(tmp_fb.path(), &tracked_fb_state);
+    let fb_out = run_ask_with_port(
+        &default_ask_args("synthetic"),
+        &ctx,
+        &settings,
+        &world_fb,
+        &router_fb,
+    );
+    assert_eq!(fb_out.code, 3, "preserves endpoint error exit 3");
+    assert!(
+        !tracked_fb_state.join("handoff").exists(),
+        "availability fallback must write no handoff artifacts under tracked Git state"
+    );
+    assert!(
+        !fb_out.stdout.contains("--resume"),
+        "refused fallback must not advertise a resume command:\n{}",
+        fb_out.stdout
+    );
+    assert!(
+        read_valid_events_prefix(&tracked_fb_state)
+            .iter()
+            .any(|e| matches!(
+                &e.payload,
+                EventPayload::Refuse {
+                    code: Code::Fb0415,
+                    reason,
+                    dest: Some(DestKind::Handoff),
+                    ..
+                } if reason.as_str() == "git"
+            )),
+        "expected FB0415 handoff refuse event on availability fallback"
+    );
+
+    // 3. Direct `DiskCallStore::put_pack` with `with_max_pack_chars` rejects a serialized pack 1
+    //    Unicode scalar over the budget (writing neither pack nor ticket) and accepts exact limit.
+    let tmp_bud = temp_copy(&corpus_mini());
+    let state_bud = tmp_bud.path().join("state");
+    let pack_exact = "Labels: owner-supplied\n\nsynthetic é\n";
+    let exact_scalars = pack_exact.chars().count();
+    let store_bud = DiskCallStore::new(Disk::with_state(tmp_bud.path(), &state_bud))
+        .with_max_pack_chars(Some(exact_scalars));
+
+    let pack_over = format!("{pack_exact}é");
+    let bud_err = store_bud
+        .put_pack(pack_over.as_bytes(), &meta)
+        .expect_err("put_pack must reject pack 1 scalar over configured budget");
+    assert!(
+        bud_err.contains("exceeds pack budget"),
+        "expected pack budget error, got: {bud_err}"
+    );
+    assert!(
+        !state_bud.join("handoff").exists(),
+        "oversized put_pack must write neither H-0001.txt nor H-0001.toml"
+    );
+
+    let ok_ticket = store_bud
+        .put_pack(pack_exact.as_bytes(), &meta)
+        .expect("exact-budget pack must succeed");
+    assert_eq!(ok_ticket.id.format(), "H-0001");
+    assert!(state_bud.join("handoff/H-0001.txt").is_file());
+    assert!(state_bud.join("handoff/H-0001.toml").is_file());
+
+    // 4. Availability fallback whose endpoint request fits `pack_budget_chars`, while the Handoff
+    //    fallback pack (with added `Labels:` header) exceeds `pack_budget_chars`, is rejected at
+    //    the shared Handoff sink with zero handoff files written.
+    let tmp_fb_bud = temp_copy(&corpus_mini());
+    let state_fb_bud = tmp_fb_bud.path().join("state");
+    std::fs::create_dir_all(&state_fb_bud).expect("state_fb_bud");
+    let q_fb = "zzzzunmatchedboundarytoken";
+    let handoff_zero_total = exact_zero_context_total(tmp_fb_bud.path(), q_fb);
+    // Handoff pack adds `Labels: owner-supplied, public\n\n` (~30+ chars) on top of endpoint
+    // `system() + prompt()`, so `handoff_zero_total - 5` fits the endpoint request while the
+    // fallback Handoff pack overshoots the budget by ~5 scalars.
+    let endpoint_fits_handoff_over = handoff_zero_total - 5;
+    set_pack_budget_chars(tmp_fb_bud.path(), endpoint_fits_handoff_over);
+
+    let fail_model2 = Arc::new(
+        ScriptedModel::with_caps(Caps::new(true, true, false, false, 1_000_000))
+            .push(Err(AttemptError::Transient(Transient::Connect))),
+    );
+    let router_fb_bud = router_with_scripted_and_budget(
+        tmp_fb_bud.path(),
+        &state_fb_bud,
+        &settings,
+        &ctx,
+        Shipped::Hours(1),
+        fail_model2,
+        Some(endpoint_fits_handoff_over),
+    );
+    let world_fb_bud = AskTestWorld::new(tmp_fb_bud.path(), &state_fb_bud);
+    let fb_bud_out = run_ask_with_port(
+        &default_ask_args(q_fb),
+        &ctx,
+        &settings,
+        &world_fb_bud,
+        &router_fb_bud,
+    );
+    assert_eq!(
+        fb_bud_out.code, 3,
+        "endpoint ran and returned availability error exit 3: stderr={}",
+        fb_bud_out.stderr
+    );
+    assert!(
+        !state_fb_bud.join("handoff").exists(),
+        "oversized fallback Handoff pack must be rejected at put_pack with zero handoff files written"
+    );
+    assert!(
+        !fb_bud_out.stdout.contains("--resume"),
+        "oversized fallback pack must not advertise a resume command:\n{}",
+        fb_bud_out.stdout
     );
 }

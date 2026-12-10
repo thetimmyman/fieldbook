@@ -334,6 +334,26 @@ pub(crate) fn load_settings(world: &dyn World, rows: &[Row]) -> Result<Settings,
     }
 }
 
+fn configured_pack_budget(world: &dyn World) -> usize {
+    let path = world.tree_root().join("corpus/corpus.toml");
+    let Ok(Some(bytes)) = world.read_file(&path) else {
+        return DEFAULT_BUDGET;
+    };
+    let Ok(text) = std::str::from_utf8(&bytes) else {
+        return DEFAULT_BUDGET;
+    };
+    let Ok(value) = toml::from_str::<toml::Value>(text) else {
+        return DEFAULT_BUDGET;
+    };
+    value
+        .get("assistant")
+        .and_then(|a| a.get("pack_budget_chars"))
+        .and_then(toml::Value::as_integer)
+        .and_then(|n| usize::try_from(n).ok())
+        .filter(|&n| n > 0)
+        .unwrap_or(DEFAULT_BUDGET)
+}
+
 /// Builds a production [`Router`] wired to the disk journal, call store, keys, pacer, and active
 /// policy snapshot.
 ///
@@ -346,6 +366,23 @@ pub fn build_router(
     world: &dyn World,
     rows: &[Row],
     factories: &[Factory],
+) -> Result<Router, ModelError> {
+    build_router_with_budget(settings, policy_ctx, world, rows, factories, None)
+}
+
+/// Builds a production [`Router`] whose shared [`DiskCallStore`] also enforces `max_pack_chars`
+/// on every serialized Handoff pack written at the Handoff sink.
+///
+/// # Errors
+///
+/// Returns [`ModelError`] (`FB0900`) when a configured endpoint names no built adapter or factory.
+pub fn build_router_with_budget(
+    settings: &Settings,
+    policy_ctx: &PolicyCtx,
+    world: &dyn World,
+    rows: &[Row],
+    factories: &[Factory],
+    max_pack_chars: Option<usize>,
 ) -> Result<Router, ModelError> {
     let effective = EffectivePolicy::new(&policy_ctx.state, &settings.owner());
     let snap_world = Arc::new(SnapshotWorld::capture(world, effective.clone()));
@@ -369,7 +406,8 @@ pub fn build_router(
         Disk::with_state(world.tree_root(), world.state_dir()),
         Arc::new(move || eff_for_store.store_rule(&StoreId::State)),
     )
-    .with_world(Arc::clone(&snap_world) as Arc<dyn World + Send + Sync>);
+    .with_world(Arc::clone(&snap_world) as Arc<dyn World + Send + Sync>)
+    .with_max_pack_chars(max_pack_chars);
 
     let deps = Deps {
         journal: Arc::new(AiJournalWriter::new(snap_world, state_dir)),
@@ -413,7 +451,15 @@ pub fn run_with_options(
         Ok(s) => s,
         Err(outcome) => return outcome,
     };
-    let router = match build_router(&settings, policy_ctx, world, ADAPTERS, FACTORIES) {
+    let budget_limit = configured_pack_budget(world);
+    let router = match build_router_with_budget(
+        &settings,
+        policy_ctx,
+        world,
+        ADAPTERS,
+        FACTORIES,
+        Some(budget_limit),
+    ) {
         Ok(r) => r,
         Err(err) => {
             return Outcome {
@@ -1307,7 +1353,7 @@ fn handle_answer(
                     code: EXIT_FINDINGS,
                 };
             }
-            Ok(NoteOutcome::GitRefused(msg)) => {
+            Ok(NoteOutcome::StoreRefused(msg) | NoteOutcome::GitRefused(msg)) => {
                 let _ = writeln!(stderr, "{msg}");
                 return Outcome {
                     stdout,
