@@ -697,12 +697,15 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
     if (!csrf.ok) {
       return errorResponse(csrf.status, csrf.error);
     }
-    const auth = await authenticateRequest(request, env, fetchImpl);
+    const isPtwRoute = url.pathname.startsWith("/api/ptw/");
+    const auth = await authenticateRequest(request, env, fetchImpl, Date.now(), {
+      requireJwt: isPtwRoute,
+    });
     if (!auth.ok) {
       return errorResponse(auth.status, auth.error);
     }
 
-    if (url.pathname.startsWith("/api/ptw/")) {
+    if (isPtwRoute) {
       return await proxyPtwRequest(
         request,
         env,
@@ -772,9 +775,12 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   if (assetResp.ok && contentType.includes("text/html")) {
     let resp = editOn ? await rewriteHtmlResponse(assetResp) : assetResp;
     if (ptwOn) {
-      const html = injectPtwAssets(await resp.text());
+      const html = injectPtwAssets(
+        (await resp.text()).replace("connect-src 'none'", "connect-src 'self'")
+      );
       const headers = new Headers(resp.headers);
       headers.set("Content-Security-Policy", CSP_EDIT_HEADER);
+      headers.set("Cache-Control", "private, no-cache");
       headers.delete("Content-Length");
       headers.delete("ETag");
       resp = new Response(html, { status: resp.status, headers });

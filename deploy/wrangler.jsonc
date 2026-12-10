@@ -16,7 +16,7 @@
     "binding": "ASSETS",
     // The script runs for pages and /api/* only. Non-page static files are served
     // directly by the assets service with _headers rules.
-    "run_worker_first": ["/*", "!/assets/*", "!/originals/*", "!/data/*", "!/_ask/*", "!/_edit/*", "!/robots.txt"]
+    "run_worker_first": ["/*", "!/assets/*", "!/originals/*", "!/data/*", "!/_ask/*", "!/_edit/*", "!/_ptw/*", "!/robots.txt"]
   },
   // workers.dev and preview URLs are disabled and must stay disabled.
   // Cloudflare Access protects the custom domain in the owner's zone.

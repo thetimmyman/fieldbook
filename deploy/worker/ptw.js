@@ -23,16 +23,22 @@ const ALLOWED_PTW_PATHS = [
   /^\/api\/ptw\/audit$/,
 ];
 
+const MAX_PTW_BODY_BYTES = 64 * 1024;
+const UPSTREAM_TIMEOUT_MS = 30_000;
+
 export function isPtwEnabled(env) {
   return Boolean(env && env.PTW_BROKER_URL && env.PTW_BROKER_TOKEN);
 }
 
 export function resolvePtwRole(actor, env) {
   const email = String(actor || "").trim().toLowerCase();
+  if (!email) {
+    return "reader";
+  }
   const ownersRaw = String((env && env.PTW_OWNER_EMAILS) || "").trim();
   const leadsRaw = String((env && env.PTW_LEAD_EMAILS) || "").trim();
   if (!ownersRaw && !leadsRaw) {
-    return "owner";
+    return "reader";
   }
   const owners = ownersRaw.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (owners.includes(email)) return "owner";
@@ -41,14 +47,19 @@ export function resolvePtwRole(actor, env) {
   return "reader";
 }
 
+function isAllowedUpstreamContentType(ct) {
+  const base = String(ct || "").split(";")[0].trim().toLowerCase();
+  return base === "application/json" || base === "text/csv";
+}
+
 export function isAllowedPtwPath(pathname) {
   return ALLOWED_PTW_PATHS.some((re) => re.test(pathname));
 }
 
 export async function proxyPtwRequest(request, env, actor, securityHeaders, cspHeader, fetchImpl = fetch) {
-  if (!isPtwEnabled(env)) {
-    return new Response(JSON.stringify({ error: "Private data broker is not configured" }), {
-      status: 404,
+  const errorJson = (status, message) =>
+    new Response(JSON.stringify({ error: message }), {
+      status,
       headers: {
         ...securityHeaders,
         "Content-Security-Policy": cspHeader,
@@ -56,19 +67,14 @@ export async function proxyPtwRequest(request, env, actor, securityHeaders, cspH
         "Content-Type": "application/json; charset=utf-8",
       },
     });
+
+  if (!isPtwEnabled(env)) {
+    return errorJson(404, "Private data broker is not configured");
   }
 
   const url = new URL(request.url);
   if (!isAllowedPtwPath(url.pathname)) {
-    return new Response(JSON.stringify({ error: "Unknown private broker route" }), {
-      status: 404,
-      headers: {
-        ...securityHeaders,
-        "Content-Security-Policy": cspHeader,
-        "Cache-Control": "private, no-store",
-        "Content-Type": "application/json; charset=utf-8",
-      },
-    });
+    return errorJson(404, "Unknown private broker route");
   }
 
   const brokerPath = "/v1" + url.pathname.slice("/api".length);
@@ -94,31 +100,46 @@ export async function proxyPtwRequest(request, env, actor, securityHeaders, cspH
   }
 
   const method = request.method.toUpperCase();
-  const init = { method, headers: outHeaders };
+  const init = {
+    method,
+    headers: outHeaders,
+    redirect: "manual",
+  };
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    init.signal = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+  }
   if (method !== "GET" && method !== "HEAD") {
-    init.body = await request.text();
+    const contentLength = request.headers.get("Content-Length");
+    if (contentLength && Number(contentLength) > MAX_PTW_BODY_BYTES) {
+      return errorJson(413, "Request body too large");
+    }
+    const bodyText = await request.text();
+    if (new TextEncoder().encode(bodyText).length > MAX_PTW_BODY_BYTES) {
+      return errorJson(413, "Request body too large");
+    }
+    init.body = bodyText;
   }
 
   let upstreamResp;
   try {
     upstreamResp = await fetchImpl(upstreamUrl, init);
   } catch {
-    return new Response(JSON.stringify({ error: "Private data broker unavailable" }), {
-      status: 502,
-      headers: {
-        ...securityHeaders,
-        "Content-Security-Policy": cspHeader,
-        "Cache-Control": "private, no-store",
-        "Content-Type": "application/json; charset=utf-8",
-      },
-    });
+    return errorJson(502, "Private data broker unavailable");
+  }
+
+  if (upstreamResp.status >= 300 && upstreamResp.status < 400) {
+    return errorJson(502, "Private data broker returned unexpected redirect");
+  }
+
+  const upstreamCt = upstreamResp.headers.get("Content-Type") || "";
+  if (upstreamCt && !isAllowedUpstreamContentType(upstreamCt)) {
+    return errorJson(502, "Private data broker returned unexpected content type");
   }
 
   const respHeaders = new Headers(securityHeaders);
   respHeaders.set("Content-Security-Policy", cspHeader);
   respHeaders.set("Cache-Control", "private, no-store");
-  const upstreamCt = upstreamResp.headers.get("Content-Type") || "application/json; charset=utf-8";
-  respHeaders.set("Content-Type", upstreamCt);
+  respHeaders.set("Content-Type", upstreamCt || "application/json; charset=utf-8");
   const disp = upstreamResp.headers.get("Content-Disposition");
   if (disp) {
     respHeaders.set("Content-Disposition", disp);

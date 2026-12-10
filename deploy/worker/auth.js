@@ -108,13 +108,24 @@ export async function verifyAccessJwt(token, teamDomain, expectedAud, fetchImpl 
     return { ok: false, status: 401, error: "Access JWT verification failed" };
   }
 
+  const actor = String(payload.email || payload.sub || "").trim();
+  if (!actor) {
+    return { ok: false, status: 401, error: "Access JWT missing subject" };
+  }
+
   return {
     ok: true,
-    actor: payload.email || payload.sub || "owner",
+    actor,
   };
 }
 
-export async function authenticateRequest(request, env, fetchImpl = fetch, nowMs = Date.now()) {
+export async function authenticateRequest(
+  request,
+  env,
+  fetchImpl = fetch,
+  nowMs = Date.now(),
+  options = {}
+) {
   if (env.CF_ACCESS_TEAM_DOMAIN && env.CF_ACCESS_AUD) {
     const token = request.headers.get("Cf-Access-Jwt-Assertion");
     return verifyAccessJwt(
@@ -124,6 +135,17 @@ export async function authenticateRequest(request, env, fetchImpl = fetch, nowMs
       fetchImpl,
       nowMs
     );
+  }
+
+  if (options && options.requireJwt) {
+    if (env.ALLOW_UNVERIFIED_DEV === "1") {
+      return { ok: true, actor: "local-dev" };
+    }
+    return {
+      ok: false,
+      status: 503,
+      error: "Access JWT verification is required for private broker routes",
+    };
   }
 
   // Fallback when Access sits in front of the custom domain and JWT env vars
