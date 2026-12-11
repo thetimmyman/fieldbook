@@ -15,21 +15,25 @@
 //! check before appending `queue.propose` or writing `queue/P-nnnn.toml`. Never writes under
 //! `corpus/`.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use fieldbook_core::asked::{self, InputGraph};
+use fieldbook_core::asked;
 use fieldbook_core::assist::CiteReport;
 use fieldbook_core::audit::kind::{ProposalId, QueueAdapters, QueuePayload};
 use fieldbook_core::audit::vocab::PROPOSAL_KIND_WORDS;
 use fieldbook_core::audit::{EventPayload, RefuseAbout, Sha256, Via, Word};
 use fieldbook_core::check::{Code, Model};
-use fieldbook_core::labels::{self, ItemRef, LabelId, LabelSet, OWNER_SUPPLIED, StoreId};
+use fieldbook_core::cite::KeyKind;
+use fieldbook_core::labels::{
+    self, ItemRef, LabelGraph, LabelId, LabelNode, LabelSet, Ledger, OWNER_SUPPLIED, StoreId,
+};
 use fieldbook_core::pipeline::proposal::{
     AiCall, AiRecord, Links, Proposal, ProposalBody, ProposalKind, ProposalState,
 };
 use fieldbook_core::pipeline::queue::next_id;
 use fieldbook_core::policy::EffectivePolicy;
+use fieldbook_core::schema::RefId;
 
 use crate::World;
 
@@ -79,6 +83,205 @@ pub enum NoteOutcome {
     GitRefused(String),
 }
 
+/// Acyclic label dependency graph over a live [`Model`] for note admission.
+///
+/// Mirrors [`fieldbook_core::egress::LabelledView`]'s dependency hierarchy strictly downward
+/// (`Fragment -> Page -> (Glossary | Conflict) -> Claim -> (Source | Question)`) so every
+/// linked dependency (including conflict `claim_ids`, `evidence`, and `question_id`, glossary
+/// `source_ref`, and page citations/terms/questions/conflicts) propagates its live effective
+/// labels without introducing mutual-reference cycles.
+struct NoteLabelGraph<'a> {
+    model: &'a Model,
+    ledgers: BTreeMap<StoreId, Ledger>,
+    empty: Ledger,
+}
+
+impl<'a> NoteLabelGraph<'a> {
+    fn new(model: &'a Model) -> Self {
+        let mut ledgers = BTreeMap::new();
+        for store in StoreId::ALL {
+            let rel = format!("{}/labels.csv", store.as_str());
+            let ledger = match model.tree().get_bytes(&rel) {
+                Some(bytes) => match std::str::from_utf8(bytes) {
+                    Ok(text) => Ledger::parse(text).unwrap_or_else(Ledger::broken),
+                    Err(_) => Ledger::parse("\0").unwrap_or_else(Ledger::broken),
+                },
+                None => Ledger::empty(),
+            };
+            ledgers.insert(store, ledger);
+        }
+        Self {
+            model,
+            ledgers,
+            empty: Ledger::default(),
+        }
+    }
+}
+
+fn parse_handling(items: &[String]) -> LabelSet {
+    if items.is_empty() {
+        return LabelSet::unlabelled();
+    }
+    let mut ids = Vec::with_capacity(items.len());
+    for item in items {
+        let Ok(id) = LabelId::parse(item) else {
+            return LabelSet::unlabelled();
+        };
+        ids.push(id);
+    }
+    LabelSet::from_ids(ids)
+}
+
+fn push_ref_id(deps: &mut BTreeSet<ItemRef>, r: &RefId) {
+    match r {
+        RefId::Claim(cid) => {
+            deps.insert(ItemRef::new(StoreId::Corpus, cid.as_str().to_owned()));
+        }
+        RefId::SourceVersion(vid) => {
+            deps.insert(ItemRef::new(StoreId::Corpus, vid.as_str().to_owned()));
+        }
+    }
+}
+
+impl LabelGraph for NoteLabelGraph<'_> {
+    fn node(&self, item: &ItemRef) -> Option<LabelNode> {
+        if item.store != StoreId::Corpus {
+            return None;
+        }
+        if let Some((base, _)) = item.id.split_once('#') {
+            let base = ItemRef::new(StoreId::Corpus, base.to_owned());
+            self.node(&base)?;
+            return Some(LabelNode::new(LabelSet::public(), vec![base]));
+        }
+        let id = item.id.as_str();
+        let model = self.model;
+
+        // 1. Sources and source versions (leaf).
+        let versions: Vec<LabelSet> = model
+            .sources()
+            .iter()
+            .filter(|s| {
+                s.value.source_id.as_str() == id
+                    || format!("{}-v{}", s.value.source_id, s.value.version) == id
+            })
+            .map(|s| parse_handling(&s.value.handling))
+            .collect();
+        if let Some(first) = versions.first() {
+            let own = versions
+                .iter()
+                .fold(first.clone(), |acc, set| acc.union(set));
+            return Some(LabelNode::new(own, Vec::new()));
+        }
+
+        // 2. Questions (leaf).
+        if model
+            .questions()
+            .iter()
+            .any(|q| q.value.question_id.as_str() == id)
+        {
+            return Some(LabelNode::new(LabelSet::public(), Vec::new()));
+        }
+
+        // 3. Claims -> source version / source + question.
+        if let Some(claim) = model
+            .claims()
+            .iter()
+            .find(|c| c.value.claim_id.as_str() == id)
+        {
+            let mut deps = BTreeSet::new();
+            match (&claim.value.source_id, claim.value.version) {
+                (Some(source), Some(version)) => {
+                    deps.insert(ItemRef::new(
+                        StoreId::Corpus,
+                        format!("{source}-v{version}"),
+                    ));
+                }
+                (Some(source), None) => {
+                    deps.insert(ItemRef::new(StoreId::Corpus, source.as_str().to_owned()));
+                }
+                (None, _) => {}
+            }
+            if let Some(ref qid) = claim.value.question_id {
+                deps.insert(ItemRef::new(StoreId::Corpus, qid.as_str().to_owned()));
+            }
+            return Some(LabelNode::new(
+                LabelSet::public(),
+                deps.into_iter().collect(),
+            ));
+        }
+
+        // 4. Conflicts -> linked claim_ids, evidence (claims + source versions), and question_id.
+        if let Some(conflict) = model
+            .conflicts()
+            .iter()
+            .find(|c| c.value.conflict_id.as_str() == id)
+        {
+            let mut deps = BTreeSet::new();
+            for cid in &conflict.value.claim_ids {
+                deps.insert(ItemRef::new(StoreId::Corpus, cid.as_str().to_owned()));
+            }
+            for ev in &conflict.value.evidence {
+                push_ref_id(&mut deps, ev);
+            }
+            if let Some(ref qid) = conflict.value.question_id {
+                deps.insert(ItemRef::new(StoreId::Corpus, qid.as_str().to_owned()));
+            }
+            return Some(LabelNode::new(
+                LabelSet::public(),
+                deps.into_iter().collect(),
+            ));
+        }
+
+        // 5. Glossary terms -> source_ref (claims + source versions).
+        if let Some(term) = model
+            .glossary()
+            .iter()
+            .find(|t| t.value.term_id.as_str() == id)
+        {
+            let mut deps = BTreeSet::new();
+            for r in &term.value.source_ref {
+                push_ref_id(&mut deps, r);
+            }
+            return Some(LabelNode::new(
+                LabelSet::public(),
+                deps.into_iter().collect(),
+            ));
+        }
+
+        // 6. Pages -> own handling + terms, questions, conflicts, and inline citations.
+        if let Some(page) = model.pages().iter().find(|p| p.id.as_str() == id) {
+            let mut deps = BTreeSet::new();
+            for tid in &page.meta.terms {
+                deps.insert(ItemRef::new(StoreId::Corpus, tid.as_str().to_owned()));
+            }
+            for qid in &page.meta.questions {
+                deps.insert(ItemRef::new(StoreId::Corpus, qid.as_str().to_owned()));
+            }
+            for xid in &page.meta.conflicts {
+                deps.insert(ItemRef::new(StoreId::Corpus, xid.as_str().to_owned()));
+            }
+            for cite in model.citations(&page.id) {
+                match cite.key_kind {
+                    KeyKind::Version | KeyKind::Claim | KeyKind::Question | KeyKind::Conflict => {
+                        deps.insert(ItemRef::new(StoreId::Corpus, cite.key.clone()));
+                    }
+                    KeyKind::Note => {}
+                }
+            }
+            return Some(LabelNode::new(
+                parse_handling(&page.meta.handling),
+                deps.into_iter().collect(),
+            ));
+        }
+
+        None
+    }
+
+    fn ledger(&self, store: StoreId) -> &Ledger {
+        self.ledgers.get(&store).unwrap_or(&self.empty)
+    }
+}
+
 /// Files `input` as a waiting `note` proposal in `queue/P-nnnn.toml` when its citation report has
 /// zero unresolved citations, at least one verified citation (or abstention where
 /// `!report.nothing_verifies()`), its effective labels (saved request labels united with current
@@ -109,10 +312,11 @@ pub fn write_note(
         )));
     }
 
-    // Never loosen saved `request_labels`: resolve every saved provenance input against the
-    // current label graph (adding `unlabelled` for any unresolved reference or corrupt ledger),
-    // and union any markings found in the reply body or question under the active policy.
-    let graph = InputGraph::new(model);
+    // Never loosen saved `request_labels`: resolve every saved provenance input (including linked
+    // conflict claims/evidence, glossary source refs, and page citations) against the current
+    // label graph, adding `unlabelled` for any unresolved reference or corrupt ledger, and union
+    // any markings found in the reply body or question under the active policy.
+    let graph = NoteLabelGraph::new(model);
     let marking_rules = effective.marking_rules();
     let mut effective_labels = asked::resolve(input.request_labels, input.provenance, &graph);
     if let Some(found) = labels::markings_in(input.body, &marking_rules) {

@@ -491,10 +491,16 @@ impl Guarded {
             Ok(ticket) => Step::Done(ModelOutcome::Deferred(ticket)),
             Err(warning) => {
                 // No ticket is invented: an id that was not stored could name another pack.
-                let is_git_refusal = warning.contains(Code::Fb0415.id());
+                let policy_code = if warning.contains(Code::Fb0415.id()) {
+                    Some(Code::Fb0415)
+                } else if warning.contains(Code::Fb0412.id()) {
+                    Some(Code::Fb0412)
+                } else {
+                    None
+                };
                 state.warnings.push(warning);
-                if is_git_refusal {
-                    Step::Failed(self.policy_error(Code::Fb0415))
+                if let Some(code) = policy_code {
+                    Step::Failed(self.policy_error(code))
                 } else {
                     Step::Failed(self.invalid_error(Code::Fb0916))
                 }

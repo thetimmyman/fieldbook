@@ -4152,3 +4152,202 @@ fn resumed_note_resolves_current_input_labels_from_graph() {
     assert!(out5.stderr.contains("FB0412"), "{}", out5.stderr);
     assert!(!state5.join("queue").exists());
 }
+
+#[test]
+fn resumed_note_inherits_linked_evidence_labels_through_conflict() {
+    let abstention_reply = format!("{}\n", fieldbook_core::strings::abstention());
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    let expected_np = LabelSet::from_ids([np_id.clone(), OWNER_SUPPLIED]);
+    let working_np_policy = Policy::parse(
+        &format!(
+            "{ASK_POLICY_TOML}\n[[store]]\nid = \"working\"\nholds = [\"public\", \"unlabelled\", \"np-0007\"]\nreaders = 'EXAMPLE\\Fieldbook-Readers'\n"
+        ),
+        None,
+    )
+    .expect("parse working-np policy");
+    let ctx_ask = PolicyCtx::loaded(loaded_ask_policy());
+    let ctx_working_np = PolicyCtx::loaded(working_np_policy);
+
+    // Replace `[[inputs]]` in H-0001.toml so ONLY `XC-01` appears in saved provenance, isolating
+    // transitive label inheritance through conflict `claim_ids` / `evidence`.
+    let rewrite_ticket_to_only_conflict = |ticket_path: &Path, conflict_id: &str| {
+        let raw = std::fs::read_to_string(ticket_path).expect("read H-0001.toml");
+        let mut val: toml::Value = toml::from_str(&raw).expect("parse H-0001.toml");
+        let tbl = val.as_table_mut().expect("ticket table");
+        let mut entry = toml::Table::new();
+        entry.insert("store".to_owned(), toml::Value::String("corpus".to_owned()));
+        entry.insert("id".to_owned(), toml::Value::String(conflict_id.to_owned()));
+        tbl.insert(
+            "inputs".to_owned(),
+            toml::Value::Array(vec![toml::Value::Table(entry)]),
+        );
+        std::fs::write(
+            ticket_path,
+            toml::to_string(&val).expect("serialize ticket"),
+        )
+        .expect("write ticket");
+    };
+
+    // 1. Conflict `XC-01` links to `CL-CMP-0001` -> `S-0001-v1`. Relabelling `S-0001-v1` to
+    //    `np-0007` in `corpus/labels.csv` after pack creation causes `ask --resume --note` under
+    //    `ask.toml` (no store holds `np-0007`) to refuse with FB0412.
+    let tmp1 = temp_copy(&corpus_mini());
+    let state1 = tmp1.path().join("state");
+    let world1 = AskTestWorld::new(tmp1.path(), &state1);
+    let mut q = default_ask_args("synthetic withholding check timing");
+    q.scope = Some("area:cmp".to_owned());
+    assert_eq!(run_ask(&q, &ctx_ask, &world1).code, 0);
+    rewrite_ticket_to_only_conflict(&state1.join("handoff/H-0001.toml"), "XC-01");
+    std::fs::write(
+        tmp1.path().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write labels.csv");
+    let reply1 = tmp1.path().join("reply-abstain.txt");
+    std::fs::write(&reply1, &abstention_reply).expect("write abstention");
+    let mut r1 = resume_ask_args("H-0001", &reply1.to_string_lossy());
+    r1.note = true;
+    let out1 = run_ask(&r1, &ctx_ask, &world1);
+    assert_eq!(
+        out1.code, 1,
+        "conflict linked to relabelled evidence must refuse with FB0412: stderr={}",
+        out1.stderr
+    );
+    assert!(out1.stderr.contains("FB0412"), "{}", out1.stderr);
+    assert!(!state1.join("queue").exists());
+    assert!(
+        read_valid_events_prefix(&state1).iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0412,
+                reason,
+                verb: Some(v),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "store" && v.as_str() == "ask" && lbls.contains(&np_id)
+        )),
+        "expected audited FB0412 refusal carrying np-0007 inherited through XC-01"
+    );
+
+    // 2. When `working` holds `np-0007` (outside Git), the resumed proposal and `queue.propose`
+    //    inherit `np-0007` through `XC-01`'s linked evidence.
+    let tmp2 = temp_copy(&corpus_mini());
+    let state2 = tmp2.path().join("state");
+    let world2 = AskTestWorld::new(tmp2.path(), &state2);
+    assert_eq!(run_ask(&q, &ctx_working_np, &world2).code, 0);
+    rewrite_ticket_to_only_conflict(&state2.join("handoff/H-0001.toml"), "XC-01");
+    std::fs::write(
+        tmp2.path().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write labels.csv");
+    let reply2 = tmp2.path().join("reply-abstain.txt");
+    std::fs::write(&reply2, &abstention_reply).expect("write abstention");
+    let mut r2 = resume_ask_args("H-0001", &reply2.to_string_lossy());
+    r2.note = true;
+    let out2 = run_ask(&r2, &ctx_working_np, &world2);
+    assert_eq!(out2.code, 0, "stderr={}", out2.stderr);
+    let prop2 = Proposal::parse(
+        "P-0001",
+        &std::fs::read_to_string(state2.join("queue/P-0001.toml")).expect("read P-0001"),
+    )
+    .expect("parse P-0001");
+    assert_eq!(
+        prop2.labels, expected_np,
+        "durable proposal.labels must inherit np-0007 through conflict XC-01"
+    );
+    let propose_ev2 = read_valid_events_prefix(&state2)
+        .into_iter()
+        .find_map(|e| match e.payload {
+            EventPayload::QueuePropose { queue } if queue.proposal.as_str() == "P-0001" => {
+                Some(queue)
+            }
+            _ => None,
+        })
+        .expect("queue.propose event for P-0001");
+    assert_eq!(
+        propose_ev2.labels, expected_np,
+        "queue.propose must inherit np-0007 through conflict XC-01"
+    );
+
+    // 3. Inside ignored Home `.fieldbook/` under `.git`, direct conflict `evidence = S-0001-v1`
+    //    (even with no `claim_ids`) propagates `np-0007` and triggers FB0415 Git refusal.
+    let tmp3 = temp_copy(&corpus_mini());
+    std::fs::create_dir_all(tmp3.path().join(".git")).expect("create .git");
+    std::fs::write(tmp3.path().join(".gitignore"), "/.fieldbook/\n").expect("write .gitignore");
+    let conflicts_csv = tmp3.path().join("corpus/registers/conflicts.csv");
+    let mut conflicts_text = std::fs::read_to_string(&conflicts_csv).expect("read conflicts.csv");
+    conflicts_text.push_str(
+        "XC-02,cmp,Synthetic evidence-only conflict,Option A|Option B,,,S-0001-v1,,unresolved,,Q-001\n",
+    );
+    std::fs::write(&conflicts_csv, conflicts_text).expect("write conflicts.csv");
+    let state3 = tmp3.path().join(".fieldbook");
+    let world3 = AskTestWorld::new(tmp3.path(), &state3);
+    assert_eq!(run_ask(&q, &ctx_working_np, &world3).code, 0);
+    rewrite_ticket_to_only_conflict(&state3.join("handoff/H-0001.toml"), "XC-02");
+    std::fs::write(
+        tmp3.path().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write labels.csv");
+    let reply3 = tmp3.path().join("reply-abstain.txt");
+    std::fs::write(&reply3, &abstention_reply).expect("write abstention");
+    let mut r3 = resume_ask_args("H-0001", &reply3.to_string_lossy());
+    r3.note = true;
+    let out3 = run_ask(&r3, &ctx_working_np, &world3);
+    assert_eq!(out3.code, 1, "stderr={}", out3.stderr);
+    assert!(out3.stderr.contains("FB0415"), "{}", out3.stderr);
+    assert!(!state3.join("queue").exists());
+}
+
+#[test]
+fn handoff_state_store_refusal_propagates_fb0412() {
+    // Under `ask.toml`, Handoff allows `np-0007`, while `state` store holds only
+    // `["public", "unlabelled", "owner-supplied"]`. A Handoff pack carrying `np-0007` must
+    // fail with FB0412 (not FB0916), audit a `store` refusal on `dest = handoff`, and write
+    // neither H-0001.txt nor H-0001.toml.
+    let tmp = temp_copy(&corpus_mini());
+    let state = tmp.path().join("state");
+    let ctx = PolicyCtx::loaded(loaded_ask_policy());
+    let world = AskTestWorld::new(tmp.path(), &state).with_in_memory_file(
+        "corpus/pages/compliance/business-systems/cmp-np-store.md",
+        np_page_markdown("cmp-np-store", "SYNTHETIC_NP_STORE_412"),
+    );
+    let mut q = default_ask_args("synthetic");
+    q.scope = Some("area:cmp".to_owned());
+
+    let out = run_ask(&q, &ctx, &world);
+    assert_eq!(
+        out.code, 2,
+        "state store admission refusal on Handoff pack must exit 2: stdout={} stderr={}",
+        out.stdout, out.stderr
+    );
+    assert!(
+        out.stderr.contains("FB0412"),
+        "expected FB0412 diagnostic instead of FB0916, got: {}",
+        out.stderr
+    );
+    assert!(
+        !out.stderr.contains("FB0916"),
+        "must not mask FB0412 as FB0916: {}",
+        out.stderr
+    );
+    assert!(
+        !state.join("handoff").exists(),
+        "no handoff files may be written on FB0412 store refusal"
+    );
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    assert!(
+        read_valid_events_prefix(&state).iter().any(|e| matches!(
+            &e.payload,
+            EventPayload::Refuse {
+                code: Code::Fb0412,
+                reason,
+                dest: Some(DestKind::Handoff),
+                labels: Some(lbls),
+                ..
+            } if reason.as_str() == "store" && lbls.contains(&np_id)
+        )),
+        "expected audited FB0412 store refusal event on dest=handoff"
+    );
+}

@@ -311,11 +311,20 @@ impl CallStore for DiskCallStore {
         // A pack holds labelled company text, so the state store must be able to hold its labels,
         // as for a call record.
         let rule = self.current_state_rule();
-        if fieldbook_core::labels::admit(&meta.labels, &rule).is_err() {
-            return Err(
-                "warning: the Handoff pack was not written (the state store cannot hold the request's labels)"
-                    .to_owned(),
-            );
+        if let Err(refusal) = fieldbook_core::labels::admit(&meta.labels, &rule) {
+            if let Ok(journal) = Journal::open(self.journal_world(), self.state_dir(), Via::Cli) {
+                let about = RefuseAbout {
+                    sha256: Some(Sha256::digest(pack)),
+                    labels: Some(refusal.labels.clone()),
+                    dest: Some(DestKind::Handoff),
+                    ..RefuseAbout::default()
+                };
+                let _ = journal.refuse(None, refusal.code, Word::new_static("store"), &about);
+            }
+            return Err(format!(
+                "error[{}]: the Handoff pack was not written (the state store cannot hold the request's labels)",
+                refusal.code.id()
+            ));
         }
         // Enforce any configured serialized pack budget at the actual Handoff sink before writing
         // either the pack or ticket artifact.
