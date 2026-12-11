@@ -1157,7 +1157,7 @@ fn question_log_file(
     path: &str,
     bytes: &[u8],
 ) -> CopiedFile {
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let labels = fieldbook_core::backup::labels::question_log_labels(
         bytes,
         graph
@@ -1196,7 +1196,7 @@ fn call_record_file(
     let Some(value) = parsed else {
         return CopiedFile::new(path, BackupFileKind::CallRecord, LabelSet::unlabelled());
     };
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let labels = fieldbook_core::backup::labels::call_record_labels(
         &value,
         graph
@@ -1223,7 +1223,7 @@ fn handoff_file(
     if sub.contains('/') {
         return CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled());
     }
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let graph_ref = graph
         .as_ref()
         .map(|graph| graph as &dyn fieldbook_core::labels::LabelGraph);
@@ -1279,7 +1279,7 @@ fn queue_file(
         return CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled());
     };
     let rules = eff.marking_rules();
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
 
     if sub == "acceptance.toml" {
         let Ok(text) = std::str::from_utf8(bytes) else {
@@ -1370,7 +1370,7 @@ fn proposal_backup_file(
         return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
     };
     let rules = eff.marking_rules();
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let mut labels = proposal.labels.clone();
     if let Some(found) = fieldbook_core::labels::markings_in(text, &rules) {
         labels = labels.union(&found);

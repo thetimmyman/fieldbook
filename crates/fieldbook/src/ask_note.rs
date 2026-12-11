@@ -83,21 +83,22 @@ pub enum NoteOutcome {
     GitRefused(String),
 }
 
-/// Acyclic label dependency graph over a live [`Model`] for note admission.
+/// Acyclic label dependency graph over a live [`Model`] shared by note admission and backup
+/// classification of Ask/Handoff/queue/call artifacts.
 ///
 /// Mirrors [`fieldbook_core::egress::LabelledView`]'s dependency hierarchy strictly downward
 /// (`Fragment -> Page -> (Glossary | Conflict) -> Claim -> (Source | Question)`) so every
 /// linked dependency (including conflict `claim_ids`, `evidence`, and `question_id`, glossary
 /// `source_ref`, and page citations/terms/questions/conflicts) propagates its live effective
 /// labels without introducing mutual-reference cycles.
-struct NoteLabelGraph<'a> {
+pub(crate) struct ProvenanceLabelGraph<'a> {
     model: &'a Model,
     ledgers: BTreeMap<StoreId, Ledger>,
     empty: Ledger,
 }
 
-impl<'a> NoteLabelGraph<'a> {
-    fn new(model: &'a Model) -> Self {
+impl<'a> ProvenanceLabelGraph<'a> {
+    pub(crate) fn new(model: &'a Model) -> Self {
         let mut ledgers = BTreeMap::new();
         for store in StoreId::ALL {
             let rel = format!("{}/labels.csv", store.as_str());
@@ -143,7 +144,7 @@ fn push_ref_id(deps: &mut BTreeSet<ItemRef>, r: &RefId) {
     }
 }
 
-impl LabelGraph for NoteLabelGraph<'_> {
+impl LabelGraph for ProvenanceLabelGraph<'_> {
     fn node(&self, item: &ItemRef) -> Option<LabelNode> {
         if item.store != StoreId::Corpus {
             return None;
@@ -316,7 +317,7 @@ pub fn write_note(
     // conflict claims/evidence, glossary source refs, and page citations) against the current
     // label graph, adding `unlabelled` for any unresolved reference or corrupt ledger, and union
     // any markings found in the reply body or question under the active policy.
-    let graph = NoteLabelGraph::new(model);
+    let graph = ProvenanceLabelGraph::new(model);
     let marking_rules = effective.marking_rules();
     let mut effective_labels = asked::resolve(input.request_labels, input.provenance, &graph);
     if let Some(found) = labels::markings_in(input.body, &marking_rules) {
