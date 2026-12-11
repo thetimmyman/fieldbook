@@ -1,0 +1,7 @@
+# Synthetic compatibility input c3 for model/handoff@1 (refusal on wrong delivery channel target).
+template = "ask@1"
+question = "Synthetic refusal question."
+question_labels = ["owner-supplied"]
+target = "wrong-channel"
+
+[banners]

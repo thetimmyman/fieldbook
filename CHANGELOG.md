@@ -4,6 +4,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Added: ask, over copy and paste, with a citation check.
 - Added: add --propose and the review queue (queue list, show, review, accept, reject).
 - Changed: the quote match on a consequential claim and the number-unit lint are errors.
 - Added: the xlsx-sheets extraction method; sheet and sheet-qualified rec locators on a workbook are resolved and their quotes checked, and a workbook that may hold stale figures says so.

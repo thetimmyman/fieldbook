@@ -498,15 +498,16 @@ impl AiJournal for MemJournal {
         Ok(tx)
     }
 
-    fn finish(&self, tx: u64, event: CallEvent) -> Result<(), ModelError> {
+    fn finish(&self, tx: u64, event: CallEvent) -> Result<u64, ModelError> {
         let count = self.finish_count.fetch_add(1, Ordering::SeqCst) + 1;
         if count == self.fail_finish_on.load(Ordering::SeqCst) {
             return Err(ModelError::new(Code::Fb0904, ErrorKind::Availability));
         }
+        let seq = self.next.fetch_add(1, Ordering::SeqCst) + 1;
         if let Ok(mut calls) = self.calls.lock() {
             calls.push((tx, event));
         }
-        Ok(())
+        Ok(seq)
     }
 
     fn refuse(
@@ -532,10 +533,11 @@ impl AiJournal for MemJournal {
         pack_seq: Option<u64>,
         output_sha256: Sha256,
         labels: &LabelSet,
-    ) -> Result<(), ModelError> {
+    ) -> Result<u64, ModelError> {
         if !self.audited.load(Ordering::SeqCst) {
             return Err(ModelError::new(Code::Fb0904, ErrorKind::Availability));
         }
+        let seq = self.next.fetch_add(1, Ordering::SeqCst) + 1;
         if let Ok(mut pastes) = self.pastes.lock() {
             pastes.push(PasteRecord {
                 pack_seq,
@@ -543,7 +545,7 @@ impl AiJournal for MemJournal {
                 labels: labels.clone(),
             });
         }
-        Ok(())
+        Ok(seq)
     }
 
     fn audited(&self) -> bool {
@@ -588,7 +590,7 @@ impl AiJournal for FaultyJournal {
         self.inner.begin(record)
     }
 
-    fn finish(&self, tx: u64, event: CallEvent) -> Result<(), ModelError> {
+    fn finish(&self, tx: u64, event: CallEvent) -> Result<u64, ModelError> {
         self.inner.finish(tx, event)
     }
 
@@ -607,7 +609,7 @@ impl AiJournal for FaultyJournal {
         pack_seq: Option<u64>,
         output_sha256: Sha256,
         labels: &LabelSet,
-    ) -> Result<(), ModelError> {
+    ) -> Result<u64, ModelError> {
         self.inner.paste(pack_seq, output_sha256, labels)
     }
 
@@ -874,11 +876,16 @@ pub fn answer(text: impl Into<String>, labels: LabelSet) -> ModelAnswer {
         text: text.into(),
         request_labels: labels,
         inputs: Vec::new(),
+        context_ids: Vec::new(),
         provenance: Provenance {
             adapter: "scripted@1".to_owned(),
             endpoint: "work".to_owned(),
             model: "test-model".to_owned(),
         },
+        call_seq: 1,
+        tokens_in: 0,
+        tokens_out: 0,
+        attempts: 1,
         ticket: None,
         warnings: Vec::new(),
     }

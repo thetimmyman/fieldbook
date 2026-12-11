@@ -1,0 +1,3 @@
+# Synthetic known-bad FB0901 fixture: empty handoff allow leaves no covering route.
+[model.handoff]
+allow = []

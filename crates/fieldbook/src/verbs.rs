@@ -72,4 +72,6 @@ pub const AI_VERB_FILES: &[&str] = &[
     "io/pace.rs",
     "io/call_store.rs",
     "propose.rs",
+    "ask.rs",
+    "ai_test.rs",
 ];

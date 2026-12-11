@@ -148,8 +148,16 @@ fn state_ai_events() -> Vec<EventPayload> {
 }
 
 fn rows_with_model(include_handoff: bool) -> Vec<Row> {
-    let mut rows = ADAPTERS.to_vec();
-    if include_handoff {
+    let mut rows: Vec<Row> = ADAPTERS
+        .iter()
+        .copied()
+        .filter(|r| include_handoff || !(r.port == Port::Model && r.id == "handoff@1"))
+        .collect();
+    if include_handoff
+        && !rows
+            .iter()
+            .any(|r| r.port == Port::Model && r.id == "handoff@1")
+    {
         rows.push(Row {
             port: Port::Model,
             id: "handoff@1",
@@ -160,9 +168,9 @@ fn rows_with_model(include_handoff: bool) -> Vec<Row> {
             needs: Needs::None,
             sees: Sees::Labelled,
             calls_model: false,
-            settings_keys: &[],
+            settings_keys: &["model.handoff.allow", "model.handoff.assistant_label"],
             fixtures: "tests/fixtures/ports/model/handoff@1/",
-            suite: "model_suite",
+            suite: "model_contract",
             doc: "model-handoff1",
         });
     }
@@ -235,8 +243,8 @@ fn shows_handoff_as_the_default() {
     let (_tmp, corpus, state, _policy_dir) = setup_temp_env();
     let world = TestWorld::with_state(&corpus, &state);
 
-    // 1. Production ADAPTERS (no Model adapter built yet): shows configured order only,
-    //    and reports no unbuilt Model adapter as usable.
+    // 1. Production ADAPTERS (handoff@1 is Built): shows configured order and reports
+    //    `model handoff@1` in `ConnState::Handoff` (never `ConnState::Ready`).
     let out = fieldbook::run(
         &[
             "ai".to_owned(),
@@ -249,10 +257,37 @@ fn shows_handoff_as_the_default() {
     assert_eq!(out.code, 0, "stderr: {}", out.stderr);
     assert!(out.stdout.contains("order: handoff\n"), "{}", out.stdout);
     assert!(
-        !out.stdout.contains("model handoff@1"),
-        "production status must not report unbuilt handoff@1 as usable: {}",
+        out.stdout.contains("model handoff@1"),
+        "production status must report built handoff@1: {}",
         out.stdout
     );
+
+    let out_prod_json = fieldbook::run(
+        &[
+            "ai".to_owned(),
+            "status".to_owned(),
+            "--json".to_owned(),
+            "--state".to_owned(),
+            state.to_string_lossy().into_owned(),
+        ],
+        &world,
+    );
+    assert_eq!(out_prod_json.code, 0, "stderr: {}", out_prod_json.stderr);
+    let prod_parsed: AiStatus =
+        serde_json::from_str(&out_prod_json.stdout).expect("parse production AiStatus");
+    let prod_handoff = prod_parsed
+        .adapters
+        .iter()
+        .find(|a| a.port == "model" && a.adapter == "handoff@1")
+        .expect("production handoff@1 entry");
+    assert_eq!(prod_handoff.endpoint.as_deref(), Some("handoff"));
+    assert_eq!(
+        prod_handoff.state,
+        ConnState::Handoff,
+        "production handoff@1 must be ConnState::Handoff, not Ready"
+    );
+    assert_ne!(prod_handoff.state, ConnState::Ready);
+    assert_eq!(prod_handoff.key, KeyState::NotNeeded);
 
     // 2. Injected Built handoff@1 row: shows Handoff state with effective allow set.
     let ctx = resolve_with_source(

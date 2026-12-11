@@ -1,0 +1,5 @@
+adapter = "handoff@1"
+cases = ["public", "owner-supplied", "np-0007"]
+max_prompt_chars = 120000
+max_reply_bytes = 65536
+network = false

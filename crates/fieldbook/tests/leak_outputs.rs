@@ -79,6 +79,7 @@ const BUILT_SINKS: &[&str] = &[
     "changes_page",
     "audit_export",
     "call_record",
+    "handoff",
 ];
 
 /// Registered real-output surfaces (`core-policy` step 17).
@@ -142,6 +143,10 @@ pub const SURFACES: &[Surface] = &[
     Surface {
         name: "call_record",
         run: run_call_record_surface,
+    },
+    Surface {
+        name: "handoff",
+        run: run_handoff_surface,
     },
 ];
 
@@ -3725,4 +3730,290 @@ require_fresh_export = false
         effective_item(&relabelled_graph, &call_item)
             .contains(&LabelId::parse("np-0007").expect("np-0007"))
     );
+}
+
+fn run_handoff_surface() {
+    use fieldbook::adapters::FACTORIES;
+    use fieldbook::adapters::handoff::{Handoff, TARGET_CHANNEL};
+    use fieldbook::adapters::model::{CallStore, ModelAdapter, PreparedAttempt};
+    use fieldbook::adapters::registry::ADAPTERS;
+    use fieldbook::adapters::router::handoff_route;
+    use fieldbook::ask::{build_router, run_with_port};
+    use fieldbook::cli::AskArgs;
+    use fieldbook::io::Disk;
+    use fieldbook::io::call_store::DiskCallStore;
+    use fieldbook::io::reply::AskSidecar;
+    use fieldbook::settings::Settings;
+    use fieldbook_core::ports::HandoffId;
+
+    let fixture = load_fixture();
+    let tmp = temp_copy(&corpus_mini());
+    let state = tmp.path().join(".fieldbook");
+    std::fs::create_dir_all(&state).expect("create state");
+
+    let public_canary = fixture
+        .record
+        .iter()
+        .find(|r| r.label == "public")
+        .expect("public canary")
+        .canary
+        .clone();
+    let np_canary = fixture
+        .record
+        .iter()
+        .find(|r| r.label == "np-0007")
+        .expect("np-0007 canary")
+        .canary
+        .clone();
+    let bid_canary = fixture
+        .record
+        .iter()
+        .find(|r| r.label == "bid-0003")
+        .expect("bid-0003 canary")
+        .canary
+        .clone();
+
+    // Plant three synthetic pages matching the question word `handoffcanary`:
+    // 1. public (permitted)
+    // 2. np-0007 (permitted by the handoff destination row and state store)
+    // 3. bid-0003 (forbidden by the handoff destination row)
+    let page_dir = tmp.path().join("corpus/pages/compliance/business-systems");
+    std::fs::create_dir_all(&page_dir).expect("page dir");
+    let write_page = |slug: &str, handling: &str, canary: &str| {
+        let body = format!(
+            "+++\nid = \"{slug}\"\ntitle = \"Synthetic handoffcanary {slug}\"\narea = \"cmp\"\nsubarea = \"business-systems\"\ntype = \"concept\"\nstage = 1\nreadiness = \"SYNTHETIC-NOW\"\nstatus = \"draft\"\nas_of = 2026-03-01\nhandling = [\"{handling}\"]\nterms = []\nquestions = []\nconflicts = []\nvolatility = \"V2\"\n+++\n\n## Purpose\n\nSynthetic handoffcanary record carrying {canary}.\n\n## The rule\n\nSynthetic rule.\n\n## How it works\n\nSynthetic detail.\n\n## Worked example\n\nSynthetic example.\n\n## Never confuse\n\nSynthetic note.\n\n## Company calibration\n\nSynthetic note.\n\n## Sources\n\n## Change note\n\n- NEW_KNOWLEDGE, 2026-03-01: Synthetic.\n"
+        );
+        std::fs::write(page_dir.join(format!("{slug}.md")), body).expect("write canary page");
+    };
+    write_page("cmp-handoff-public", "public", &public_canary);
+    write_page("cmp-handoff-np", "np-0007", &np_canary);
+    write_page("cmp-handoff-bid", "bid-0003", &bid_canary);
+
+    const HANDOFF_SURFACE_POLICY: &str = r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic supplier terms (fixture)"
+banner = "SYNTHETIC BANNER NP-0007"
+
+[[label]]
+id = "bid-0003"
+title = "Synthetic bid terms (fixture)"
+banner = "SYNTHETIC BANNER BID-0003"
+
+[[store]]
+id = "state"
+holds = ["public", "unlabelled", "owner-supplied", "np-0007"]
+
+[[destination]]
+kind = "handoff"
+name = "approved-assistant"
+allow = ["public", "owner-supplied", "np-0007"]
+
+[audit]
+require_fresh_export = false
+"#;
+
+    let policy = Policy::parse(HANDOFF_SURFACE_POLICY, None).expect("parse handoff surface policy");
+    let eff = EffectivePolicy::new(
+        &PolicyState::Loaded(policy.clone()),
+        &OwnerSettings::unset(),
+    );
+    let policy_ctx = PolicyCtx::loaded(policy);
+    let world = TestWorld::with_state(tmp.path(), &state);
+    let settings = Settings::default();
+    let router = build_router(&settings, &policy_ctx, &world, ADAPTERS, FACTORIES).expect("router");
+
+    // 1. Run the real `ask` handler through the real Handoff adapter and DiskCallStore sink.
+    let out = run_with_port(
+        &AskArgs {
+            question: Some("handoffcanary".to_owned()),
+            scope: Some("area:cmp".to_owned()),
+            via: None,
+            note: false,
+            resume: None,
+            from: None,
+            assistant: None,
+        },
+        &policy_ctx,
+        &settings,
+        &world,
+        &router,
+    );
+    assert_eq!(
+        out.code, 0,
+        "handoff ask failed: stdout={} stderr={}",
+        out.stdout, out.stderr
+    );
+
+    // 2. Verify delivered pack bytes keep permitted canaries and exclude forbidden canaries.
+    let pack_text =
+        std::fs::read_to_string(state.join("handoff/H-0001.txt")).expect("read H-0001.txt");
+    assert!(
+        pack_text.starts_with("Labels: np-0007, owner-supplied\nSYNTHETIC BANNER NP-0007\n"),
+        "pack must carry label header and banner: {pack_text}"
+    );
+    assert!(
+        pack_text.contains(&public_canary),
+        "permitted public canary must reach Handoff pack"
+    );
+    assert!(
+        pack_text.contains(&np_canary),
+        "permitted np-0007 canary must reach Handoff pack"
+    );
+    assert!(
+        !pack_text.contains(&bid_canary),
+        "forbidden bid-0003 canary must NEVER reach Handoff pack"
+    );
+    assert!(
+        pack_text.contains("Left out (policy): 1 records"),
+        "forbidden page must be counted as left out by policy"
+    );
+    for rec in &fixture.record {
+        if rec.label != "public" && rec.label != "owner-supplied" && rec.label != "np-0007" {
+            assert!(
+                !pack_text.contains(&rec.canary),
+                "forbidden canary `{}` ({}) leaked into Handoff pack",
+                rec.canary,
+                rec.label
+            );
+        }
+    }
+
+    // 3. Check destination and payload binding directly at Handoff::attempt.
+    let adapter = Handoff::new(None);
+    let route = handoff_route();
+    let bound_bytes = pack_text.as_bytes().to_vec();
+    let now = default_now();
+    let np_id = LabelId::parse("np-0007").expect("np-0007");
+    let req_labels = LabelSet::from_ids([
+        np_id.clone(),
+        fieldbook_core::labels::OWNER_SUPPLIED.clone(),
+    ]);
+    let Decision::Allowed(allowed) = check(
+        &eff,
+        &Dest::Handoff,
+        Some(&req_labels),
+        Some(&Delivery::new(
+            vec![Transfer::reply(TARGET_CHANNEL, &bound_bytes)],
+            None,
+        )),
+        now,
+        Shipped::Never,
+    ) else {
+        panic!("expected Allowed for Handoff");
+    };
+    let mut mutated = PreparedAttempt {
+        target: Target::Reply(TARGET_CHANNEL.to_owned()),
+        bytes: bound_bytes.clone(),
+        content_type: "text/plain; charset=utf-8".to_owned(),
+    };
+    mutated.bytes.extend_from_slice(bid_canary.as_bytes());
+    assert!(
+        adapter.attempt(&allowed, &mutated, &route).is_err(),
+        "tampered bytes must be refused at Handoff::attempt"
+    );
+    let wrong_target = PreparedAttempt {
+        target: Target::Reply("rogue-channel".to_owned()),
+        bytes: bound_bytes,
+        content_type: "text/plain; charset=utf-8".to_owned(),
+    };
+    assert!(
+        adapter.attempt(&allowed, &wrong_target, &route).is_err(),
+        "tampered target must be refused at Handoff::attempt"
+    );
+    let Decision::Allowed(selection_only) =
+        check(&eff, &Dest::Handoff, None, None, now, Shipped::Never)
+    else {
+        panic!("expected selection token");
+    };
+    let valid_prepared = PreparedAttempt {
+        target: Target::Reply(TARGET_CHANNEL.to_owned()),
+        bytes: pack_text.as_bytes().to_vec(),
+        content_type: "text/plain; charset=utf-8".to_owned(),
+    };
+    assert!(
+        adapter
+            .attempt(&selection_only, &valid_prepared, &route)
+            .is_err(),
+        "selection-only token must be refused at Handoff::attempt"
+    );
+
+    // 4. Verify persisted ticket and sidecar retain input ItemRefs and reopening after source
+    //    relabelling re-evaluates them through `labels::effective_item`.
+    let sidecar_bytes =
+        std::fs::read(state.join("handoff/H-0001.ask.toml")).expect("read H-0001.ask.toml");
+    let sidecar = AskSidecar::parse(&sidecar_bytes).expect("parse H-0001.ask.toml");
+    assert!(
+        sidecar
+            .provenance
+            .iter()
+            .any(|item| item.store == StoreId::Corpus && item.id == "cmp-handoff-public"),
+        "sidecar must persist input ItemRef for cmp-handoff-public: {:?}",
+        sidecar.provenance
+    );
+    let disk_store = DiskCallStore::new(Disk::with_state(tmp.path(), &state));
+    let stored_ticket = disk_store
+        .get_ticket(HandoffId::parse("H-0001").expect("H-0001"))
+        .expect("read ticket")
+        .expect("ticket exists");
+    assert_eq!(stored_ticket.meta.inputs, sidecar.provenance);
+
+    let handoff_item = ItemRef::new(StoreId::State, "H-0001");
+    let mut nodes = BTreeMap::new();
+    for inp in &sidecar.provenance {
+        let initial = if inp.id == "cmp-handoff-np" {
+            LabelSet::from_ids([np_id.clone()])
+        } else {
+            LabelSet::public()
+        };
+        nodes.insert(inp.clone(), LabelNode::new(initial, Vec::new()));
+    }
+    nodes.insert(
+        handoff_item.clone(),
+        LabelNode::new(sidecar.request_labels.clone(), sidecar.provenance.clone()),
+    );
+    let initial_graph = TestProvenanceGraph {
+        nodes: nodes.clone(),
+        ledger: Ledger::default(),
+    };
+    let initial_eff = effective_item(&initial_graph, &handoff_item);
+    assert!(matches!(
+        check(
+            &eff,
+            &Dest::Handoff,
+            Some(&initial_eff),
+            None,
+            now,
+            Shipped::Never
+        ),
+        Decision::Allowed(_)
+    ));
+
+    // Relabel `cmp-handoff-public` to `bid-0003`: effective_item picks up bid-0003 and Handoff
+    // now denies it.
+    let bid_id = LabelId::parse("bid-0003").expect("bid-0003");
+    nodes.insert(
+        ItemRef::new(StoreId::Corpus, "cmp-handoff-public"),
+        LabelNode::new(LabelSet::from_ids([bid_id.clone()]), Vec::new()),
+    );
+    let relabelled_graph = TestProvenanceGraph {
+        nodes,
+        ledger: Ledger::default(),
+    };
+    let relabelled_eff = effective_item(&relabelled_graph, &handoff_item);
+    assert!(relabelled_eff.contains(&bid_id));
+    assert!(matches!(
+        check(
+            &eff,
+            &Dest::Handoff,
+            Some(&relabelled_eff),
+            None,
+            now,
+            Shipped::Never
+        ),
+        Decision::Denied(_)
+    ));
 }

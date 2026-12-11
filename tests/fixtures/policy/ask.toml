@@ -1,0 +1,37 @@
+# Synthetic policy fixture for `fieldbook ask` tests (`model-handoff-ask`).
+
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic supplier terms (fixture)"
+banner = "SYNTHETIC BANNER NP-0007"
+
+[[marking]]
+match = "synthetic np banner"
+labels = ["np-0007"]
+
+[[store]]
+id = "state"
+holds = ["public", "unlabelled", "owner-supplied"]
+
+[[destination]]
+kind = "handoff"
+name = "approved-assistant"
+allow = ["public", "owner-supplied", "np-0007"]
+ref = "CHG-0201"
+
+[[destination]]
+kind = "model"
+name = "work"
+url = "https://work.example/v1"
+allow = ["public", "owner-supplied"]
+expires = 2099-12-31
+keep_calls_days_max = 14
+ref = "CHG-0202"
+
+[audit]
+sink = "/srv/company/audit"
+require_fresh_export = true
+max_unshipped_hours = 24

@@ -1,0 +1,7 @@
+verb = "ask"
+args = ["synthetic"]
+state = "state-known-bad/FB0901"
+
+[expect]
+code = "FB0901"
+status = 2

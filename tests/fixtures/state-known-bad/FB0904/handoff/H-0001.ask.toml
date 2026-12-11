@@ -1,0 +1,8 @@
+ask_version = 1
+question = "synthetic"
+scope = "all"
+request_labels = ["owner-supplied"]
+
+[[provenance]]
+store = "corpus"
+id = "S-0001-v1"

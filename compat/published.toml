@@ -627,6 +627,58 @@ sha256 = "efab3e59b90131eb435d831389af93845d94e8dddbe5ad4c3b473b64c84874ba"
 
 [[binding]]
 kind = "adapter"
+port = "model"
+id = "handoff@1"
+runner = "adapter"
+
+[[binding.files]]
+role = "contract"
+path = "compat/adapter/model/handoff@1/contract.toml"
+sha256 = "bf654b0ddfd663a5d355fcceb8b362920b89c347fdba224cdf80b7df87fd2bbb"
+
+[[binding.files]]
+role = "expected"
+case = "c1"
+path = "compat/adapter/model/handoff@1/c1.out.txt"
+sha256 = "5d46e91814c1e088472e82138a7a4767399d72a541e63daafbe9817f2f741ff4"
+
+[[binding.files]]
+role = "expected"
+case = "c2"
+path = "compat/adapter/model/handoff@1/c2.out.txt"
+sha256 = "a4c15b98ff6b94f2a42c6028b2ea974ba3603d19f0946726eecba8682a1e08ac"
+
+[[binding.files]]
+role = "expected"
+case = "c3"
+path = "compat/adapter/model/handoff@1/c3.out.txt"
+sha256 = "79df30985fcea487e3097bd887add77db8c6274b5e551627960aa3012f310043"
+
+[[binding.files]]
+role = "implementation"
+path = "crates/fieldbook/src/io/versions/handoff_v1.rs"
+sha256 = "9a9cf5b1dcd21cffcccaf5d1ae44eea1ce3e34fb17c856736f888c36342b818e"
+
+[[binding.files]]
+role = "input"
+case = "c1"
+path = "compat/adapter/model/handoff@1/c1.in.toml"
+sha256 = "88ae8e12859c6f6aa6f4b634f6a38f882c6c918a86d05bb5d0fa15cc1911e49b"
+
+[[binding.files]]
+role = "input"
+case = "c2"
+path = "compat/adapter/model/handoff@1/c2.in.toml"
+sha256 = "6a37556f092fc424b8243d582193659040b0ccd0b759f3c34abc1e73237afcf6"
+
+[[binding.files]]
+role = "input"
+case = "c3"
+path = "compat/adapter/model/handoff@1/c3.in.toml"
+sha256 = "ff2dabdbc7c1931648601aa417902b1b6ec6aa966389b2ce6e2f356ba204f4a7"
+
+[[binding]]
+kind = "adapter"
 port = "store"
 id = "folder@1"
 runner = "adapter"

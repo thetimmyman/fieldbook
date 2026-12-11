@@ -1,0 +1,3 @@
+Labels: owner-supplied
+
+Synthetic pack fixture for FB0904.

@@ -1341,6 +1341,12 @@ fn scan_impls_in_file(
             }
             "Authz" => Port::Authz,
             "BackupTarget" => Port::Backup,
+            "ModelAdapter" => {
+                if type_name == "Arc" {
+                    continue;
+                }
+                Port::Model
+            }
             "World" => {
                 if type_name == "Disk" {
                     Port::Store
@@ -1637,8 +1643,13 @@ fn adapters_match_registry_docs_and_fixtures() {
 fn drift_passes_on_real_repo_with_synthetic_ports_md() {
     let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let ports_md = synthetic_ports_md(ADAPTERS);
-    registry_drift(ADAPTERS, &repo_root, &ports_md, Some(&[]))
-        .expect("drift check should pass on real repo with synthetic ports_md");
+    registry_drift(
+        ADAPTERS,
+        &repo_root,
+        &ports_md,
+        Some(&["model.handoff.allow", "model.handoff.assistant_label"]),
+    )
+    .expect("drift check should pass on real repo with synthetic ports_md");
 }
 
 #[test]

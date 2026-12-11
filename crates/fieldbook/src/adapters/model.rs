@@ -56,7 +56,7 @@ pub enum Finish {
 }
 
 /// A model reply, before schema validation.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct RawReply {
     /// Reply body text.
     pub body: String,
@@ -68,11 +68,30 @@ pub struct RawReply {
     pub finish: Finish,
 }
 
+impl fmt::Debug for RawReply {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("RawReply")
+            .field("body_bytes", &self.body.len())
+            .field("tokens_in", &self.tokens_in)
+            .field("tokens_out", &self.tokens_out)
+            .field("finish", &self.finish)
+            .finish()
+    }
+}
+
 /// The text of a Handoff pack.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct PackText {
     /// Exact pack text.
     pub text: String,
+}
+
+impl fmt::Debug for PackText {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("PackText")
+            .field("bytes", &self.text.len())
+            .finish()
+    }
 }
 
 impl PackText {
@@ -187,7 +206,7 @@ pub struct PreparationContext {
 }
 
 /// The exact outbound body an adapter prepared for its attempt.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct PreparedAttempt {
     /// Canonical target of the prepared bytes.
     pub target: Target,
@@ -195,6 +214,16 @@ pub struct PreparedAttempt {
     pub bytes: Vec<u8>,
     /// Content type of the body.
     pub content_type: String,
+}
+
+impl fmt::Debug for PreparedAttempt {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("PreparedAttempt")
+            .field("target", &self.target)
+            .field("bytes_len", &self.bytes.len())
+            .field("content_type", &self.content_type)
+            .finish()
+    }
 }
 
 /// A model adapter: one implementation of the Model port.
@@ -300,6 +329,10 @@ pub trait ModelPort {
 
 /// The gate's public decision: an answer, or a Handoff pack waiting for a paste.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[expect(
+    clippy::large_enum_variant,
+    reason = "ModelOutcome is returned once per model call; keeping Answer unboxed preserves the model-gate public API"
+)]
 pub enum ModelOutcome {
     /// A validated reply.
     Answer(ModelAnswer),
@@ -336,14 +369,37 @@ impl Provenance {
 }
 
 /// A validated model answer with its provenance and request facts.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct ModelAnswer {
     pub(crate) text: String,
     pub(crate) request_labels: LabelSet,
     pub(crate) inputs: Vec<ItemRef>,
+    pub(crate) context_ids: Vec<String>,
     pub(crate) provenance: Provenance,
+    pub(crate) call_seq: u64,
+    pub(crate) tokens_in: u64,
+    pub(crate) tokens_out: u64,
+    pub(crate) attempts: u64,
     pub(crate) ticket: Option<HandoffTicket>,
     pub(crate) warnings: Vec<String>,
+}
+
+impl fmt::Debug for ModelAnswer {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("ModelAnswer")
+            .field("text_bytes", &self.text.len())
+            .field("request_labels", &self.request_labels)
+            .field("inputs", &self.inputs)
+            .field("context_ids", &self.context_ids)
+            .field("provenance", &self.provenance)
+            .field("call_seq", &self.call_seq)
+            .field("tokens_in", &self.tokens_in)
+            .field("tokens_out", &self.tokens_out)
+            .field("attempts", &self.attempts)
+            .field("ticket", &self.ticket)
+            .field("warnings", &self.warnings)
+            .finish()
+    }
 }
 
 impl ModelAnswer {
@@ -365,10 +421,40 @@ impl ModelAnswer {
         &self.inputs
     }
 
+    /// Returns the sorted context unit identifiers of the request or resumed ticket.
+    #[must_use]
+    pub fn context_ids(&self) -> &[String] {
+        &self.context_ids
+    }
+
     /// Returns where the answer came from.
     #[must_use]
     pub fn provenance(&self) -> &Provenance {
         &self.provenance
+    }
+
+    /// Returns the journal sequence number of the `ai.call` or `ai.paste` event.
+    #[must_use]
+    pub const fn call_seq(&self) -> u64 {
+        self.call_seq
+    }
+
+    /// Returns the input token count reported by the endpoint (`0` for Handoff resume).
+    #[must_use]
+    pub const fn tokens_in(&self) -> u64 {
+        self.tokens_in
+    }
+
+    /// Returns the output token count reported by the endpoint (`0` for Handoff resume).
+    #[must_use]
+    pub const fn tokens_out(&self) -> u64 {
+        self.tokens_out
+    }
+
+    /// Returns the number of transport attempts made (`0` for Handoff resume).
+    #[must_use]
+    pub const fn attempts(&self) -> u64 {
+        self.attempts
     }
 
     /// Returns the Handoff ticket of a resumed answer, when there is one.
@@ -474,12 +560,35 @@ impl ModelError {
         self
     }
 
-    /// Returns the exit code of a program that ends on this error.
+    /// Returns the exit code of a program that ends on this error (`docs/reference/errors.md`).
     #[must_use]
     pub const fn exit_code(&self) -> u8 {
-        match self.kind {
-            ErrorKind::Policy | ErrorKind::Invalid => 2,
-            ErrorKind::Availability => 3,
+        match self.code {
+            Code::Fb0909 => 1,
+            Code::Fb0903
+            | Code::Fb0904
+            | Code::Fb0905
+            | Code::Fb0906
+            | Code::Fb0908
+            | Code::Fb0910
+            | Code::Fb0919 => 3,
+            Code::Fb0413
+            | Code::Fb0900
+            | Code::Fb0901
+            | Code::Fb0902
+            | Code::Fb0907
+            | Code::Fb0911
+            | Code::Fb0912
+            | Code::Fb0913
+            | Code::Fb0914
+            | Code::Fb0915
+            | Code::Fb0916
+            | Code::Fb0918
+            | Code::Fb0925 => 2,
+            _ => match self.kind {
+                ErrorKind::Policy | ErrorKind::Invalid => 2,
+                ErrorKind::Availability => 3,
+            },
         }
     }
 
@@ -593,12 +702,12 @@ pub trait AiJournal: Send + Sync {
     /// Returns `FB0903` when the append fails.
     fn begin(&self, record: BeginRecord) -> Result<Tx, ModelError>;
 
-    /// Appends the `ai.call` of `tx`.
+    /// Appends the `ai.call` of `tx` and returns its journal sequence number.
     ///
     /// # Errors
     ///
     /// Returns `FB0904` when the append fails.
-    fn finish(&self, tx: Tx, event: CallEvent) -> Result<(), ModelError>;
+    fn finish(&self, tx: Tx, event: CallEvent) -> Result<u64, ModelError>;
 
     /// Appends a `refuse` event for a policy denial.
     ///
@@ -613,7 +722,8 @@ pub trait AiJournal: Send + Sync {
         reason: Word,
     ) -> Result<(), ModelError>;
 
-    /// Appends an `ai.paste` event for a resumed Handoff round trip.
+    /// Appends an `ai.paste` event for a resumed Handoff round trip and returns its journal
+    /// sequence number.
     ///
     /// # Errors
     ///
@@ -623,7 +733,7 @@ pub trait AiJournal: Send + Sync {
         pack_seq: Option<u64>,
         output_sha256: Sha256,
         labels: &LabelSet,
-    ) -> Result<(), ModelError>;
+    ) -> Result<u64, ModelError>;
 
     /// Returns `true` when the journal can take the record a route writes.
     fn audited(&self) -> bool;

@@ -1,0 +1,7 @@
+verb = "ask"
+args = ["CUI// CONTROLLED UNCLASSIFIED INFORMATION"]
+state = "state-known-bad/FB0902"
+
+[expect]
+code = "FB0902"
+status = 2

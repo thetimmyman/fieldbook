@@ -1,0 +1,11 @@
+ticket_version = 1
+id = "H-0001"
+pack_seq = 2
+template = "ask@1"
+used = false
+labels = ["owner-supplied"]
+context_ids = ["S-0001-v1"]
+
+[[inputs]]
+store = "corpus"
+id = "S-0001-v1"
