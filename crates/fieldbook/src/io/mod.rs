@@ -16,6 +16,7 @@ pub mod atomic;
 pub mod audit_export;
 pub mod backup_classify;
 pub mod backup_folder;
+pub mod brand;
 pub mod call_store;
 pub mod dirs;
 pub mod journal;
@@ -622,29 +623,18 @@ pub fn run_process() -> ExitCode {
         .skip(1)
         .map(|arg| arg.to_string_lossy().into_owned())
         .collect();
-    if let Some((flag, build_args)) = crate::build_watch_args(&args) {
+    if crate::build_watch_args(&args).is_some() {
         match Disk::current() {
             Ok(disk) => {
                 let info = build_info_from_env();
                 let mut poll = watch::DiskPoll::new(disk.tree_root());
                 let mut out = std::io::stdout().lock();
-                let code = if let Some(flag) = flag.as_deref() {
-                    let state_dir = state::resolve(disk.tree_root(), disk.cwd(), Some(flag));
-                    let overridden = crate::StateOverrideWorld {
-                        inner: &disk,
-                        state_dir,
-                    };
-                    crate::build::watch_with_info(
-                        &build_args,
-                        &overridden,
-                        &info,
-                        &mut poll,
-                        &mut out,
-                    )
-                } else {
-                    crate::build::watch_with_info(&build_args, &disk, &info, &mut poll, &mut out)
-                };
-                return ExitCode::from(code);
+                let mut err = std::io::stderr().lock();
+                if let Some(code) =
+                    crate::run_build_watch(&args, &disk, &info, &mut poll, &mut out, &mut err)
+                {
+                    return ExitCode::from(code);
+                }
             }
             Err(err) => {
                 let mut err_stream = std::io::stderr().lock();

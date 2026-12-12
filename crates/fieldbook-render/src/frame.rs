@@ -188,6 +188,7 @@ struct AreaView<'a> {
     label: &'a str,
     href: &'a str,
     count: usize,
+    icon_svg: &'static str,
     /// `page` for the area's own page, `true` for a page inside it, else none.
     current: Option<&'static str>,
     subs: Vec<SubView<'a>>,
@@ -198,6 +199,10 @@ struct AreaView<'a> {
 struct BaseTemplate<'a> {
     csp: &'a str,
     product: &'a str,
+    subtitle: &'a str,
+    brand_logo: Option<&'a str>,
+    brand_logo_alt: &'a str,
+    brand_logo_replaces_title: bool,
     title: &'a str,
     output_path: &'a str,
     page_id: Option<&'a str>,
@@ -236,6 +241,7 @@ pub fn render_page(input: &FrameInput<'_>) -> String {
                 label: &area.label,
                 href: &area.href,
                 count: area.count,
+                icon_svg: crate::svg::area_icon_paths(&area.code),
                 current: if own_page {
                     Some("page")
                 } else if inside {
@@ -266,9 +272,14 @@ pub fn render_page(input: &FrameInput<'_>) -> String {
         |_| edition::header_label(input.edition),
     );
 
+    let brand = &input.nav.wiki.brand;
     let tpl = BaseTemplate {
         csp: CSP_STATIC,
-        product: PRODUCT_TITLE,
+        product: &brand.name,
+        subtitle: &brand.subtitle,
+        brand_logo: brand.logo_path.as_deref(),
+        brand_logo_alt: &brand.logo_alt,
+        brand_logo_replaces_title: brand.logo_replaces_title,
         title: input.title,
         output_path: input.output_path,
         page_id: page_id_of(input.output_path),

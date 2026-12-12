@@ -1,6 +1,92 @@
 <div class="wk-area" data-area="{{ code }}">
-  <h1 class="wk-h1">{{ name }}</h1>
-  {% if !lead.is_empty() %}<p class="wk-lead">{{ lead }}</p>{% endif %}
+  <header class="wk-area-head">
+    <span class="wk-area-ic {{ tone }}" aria-hidden="true"><svg class="wk-ic" viewBox="0 0 16 16">{{ icon_svg|safe }}</svg></span>
+    <div class="wk-area-head-copy">
+      <div class="wk-eyebrow">{{ eyebrow }}</div>
+      <h1 class="wk-h1">{{ name }}</h1>
+      {% if !lead.is_empty() %}<p class="wk-lead">{{ lead }}</p>{% endif %}
+    </div>
+  </header>
+
+  {% if !kpis.is_empty() %}
+  <section class="wk-kpis" aria-label="Area summary">
+    {% for k in &kpis %}
+    <div class="wk-kpi {{ k.tone }}">
+      <div class="wk-kpi-head">
+        <span class="wk-kpi-lbl">{{ k.label }}</span>
+      </div>
+      <strong class="wk-kpi-val">{{ k.value }}</strong>
+      <span class="wk-kpi-sub">{{ k.sub }}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if !subarea_bars.is_empty() || !donut_legend.is_empty() %}
+  <section class="wk-viz-grid" aria-label="Area charts">
+    {% if !subarea_bars.is_empty() %}
+    <div class="wk-viz-card">
+      <div class="wk-viz-head">
+        <h2>Pages by subarea</h2>
+        <span class="wk-viz-meta">Distribution</span>
+      </div>
+      <ul class="wk-bar-list">
+        {% for b in &subarea_bars %}
+        <li>
+          <span class="wk-bar-lbl"><a href="#{{ b.id }}">{{ b.label }}</a></span>
+          {{ b.bar_svg|safe }}
+          <span class="wk-bar-val">{{ b.count_text }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if !donut_legend.is_empty() %}
+    <div class="wk-viz-card">
+      <div class="wk-viz-head">
+        <h2>Content mix</h2>
+        <span class="wk-viz-meta">Pages by type</span>
+      </div>
+      <div class="wk-donut-wrap">
+        <div class="wk-donut-box">
+          {{ donut_svg|safe }}
+          <div class="wk-donut-center" aria-hidden="true">
+            <strong>{{ donut_total }}</strong>
+            <span>pages</span>
+          </div>
+        </div>
+        <ul class="wk-donut-legend">
+          {% for item in &donut_legend %}
+          <li>
+            <span class="wk-swatch {{ item.swatch_class }}" aria-hidden="true"></span>
+            <span class="wk-dl-lbl">{{ item.label }}</span>
+            <span class="wk-dl-val">{{ item.count_text }} <em>({{ item.pct_text }})</em></span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% if has_claims %}
+      <div class="wk-viz-foot">
+        <div class="wk-viz-foot-head">
+          <span>{{ coverage_heading }}</span>
+          <span>{{ coverage_summary }}</span>
+        </div>
+        {{ coverage_bar_html|safe }}
+        {{ coverage_legend_html|safe }}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if !charts_html.is_empty() %}
+  <section class="wk-area-charts" aria-label="Worked calculation charts">
+    {{ charts_html|safe }}
+  </section>
+  {% endif %}
+
   {% if !jumps.is_empty() %}
   <nav class="wk-jump" aria-label="In this area">
     <ul>

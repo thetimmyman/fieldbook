@@ -1,14 +1,25 @@
 <aside class="wk-side" id="fb:sidebar" aria-label="Navigation">
-  <a class="wk-brand" href="{{ root_prefix }}index.html"><i aria-hidden="true">F</i><span><b>{{ product }}</b><small>Finance knowledge book</small></span></a>
+  <a class="wk-brand" href="{{ root_prefix }}index.html">
+    {% if let Some(logo) = brand_logo %}
+    <img class="wk-brand-logo{% if brand_logo_replaces_title %} wk-brand-logo-wide{% endif %}" src="{{ root_prefix }}{{ logo }}" alt="{{ brand_logo_alt }}">
+    {% if brand_logo_replaces_title %}
+    <span class="wk-brand-sub-only"><small>{{ subtitle }}</small></span>
+    {% else %}
+    <span><b>{{ product }}</b><small>{{ subtitle }}</small></span>
+    {% endif %}
+    {% else %}
+    <i aria-hidden="true">F</i><span><b>{{ product }}</b><small>{{ subtitle }}</small></span>
+    {% endif %}
+  </a>
   <ul>
-    <li><a href="{{ root_prefix }}index.html"{% if home_current %} aria-current="page"{% endif %}>Home</a></li>
-    <li><a href="{{ root_prefix }}{{ ask_href }}">Ask the library</a></li>
+    <li><a href="{{ root_prefix }}index.html"{% if home_current %} aria-current="page"{% endif %}><span class="wk-nav-lbl"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 2.5l5.5 5M4 6.5V13.5h8V6.5"/></svg>Home</span></a></li>
+    <li><a href="{{ root_prefix }}{{ ask_href }}"><span class="wk-nav-lbl"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z"/></svg>Ask the library</span></a></li>
   </ul>
   <div class="wk-side-h" id="fb:areasHead">Subject areas</div>
   <ul aria-labelledby="fb:areasHead">
     {% for area in areas %}
     <li>
-      <a href="{{ root_prefix }}{{ area.href }}"{% if let Some(current) = area.current %} aria-current="{{ current }}"{% endif %}>{{ area.label }} <em>{{ area.count }}</em></a>
+      <a href="{{ root_prefix }}{{ area.href }}"{% if let Some(current) = area.current %} aria-current="{{ current }}"{% endif %}><span class="wk-nav-lbl"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true">{{ area.icon_svg|safe }}</svg>{{ area.label }}</span> <em>{{ area.count }}</em></a>
       {% if !area.subs.is_empty() %}
       <ul class="wk-subs">
         {% for sub in area.subs %}
@@ -20,14 +31,19 @@
     {% endfor %}
   </ul>
   {% if let Some((href, open)) = review %}
+  <div class="wk-side-h">Operations</div>
   <ul>
-    <li><a href="{{ root_prefix }}{{ href }}"{% if review_current %} aria-current="page"{% endif %}>Review <em>{{ open }}</em></a></li>
+    <li><a href="{{ root_prefix }}{{ href }}"{% if review_current %} aria-current="page"{% endif %}><span class="wk-nav-lbl"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.2 11.5 13 4.5"/></svg>Review</span> <em>{{ open }}</em></a></li>
+    {% if let Some(ahref) = about_href %}
+    <li><a href="{{ root_prefix }}{{ ahref }}"{% if about_current %} aria-current="page"{% endif %}><span class="wk-nav-lbl"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 7v4M8 5h.01"/></svg>About this book</span></a></li>
+    {% endif %}
   </ul>
-  {% endif %}
+  {% else %}
   {% if let Some(href) = about_href %}
   <ul>
-    <li><a href="{{ root_prefix }}{{ href }}"{% if about_current %} aria-current="page"{% endif %}>About this book</a></li>
+    <li><a href="{{ root_prefix }}{{ href }}"{% if about_current %} aria-current="page"{% endif %}><span class="wk-nav-lbl"><svg class="wk-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 7v4M8 5h.01"/></svg>About this book</span></a></li>
   </ul>
+  {% endif %}
   {% endif %}
   {% if let Some(foot) = store_foot %}
   <p class="wk-foot">{{ foot }}</p>

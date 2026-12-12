@@ -430,6 +430,8 @@ pub struct AreaNav {
 /// The wiki sidebar: Home, Ask, About and the areas with counts (design revision 29).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WikiNav {
+    /// Brand title, subtitle, and optional logo for the sidebar header.
+    pub brand: crate::brand::BrandHeader,
     /// Where the Ask link goes: the assistant page when built, else the home page (the Ask box takes it over there).
     pub ask_href: String,
     /// The About page, when built.
@@ -550,6 +552,7 @@ fn wiki_nav(view: &LabelledView, planned: &PlannedPaths) -> WikiNav {
         }
     }
     WikiNav {
+        brand: crate::brand::BrandHeader::default(),
         ask_href,
         about_href,
         review,

@@ -387,4 +387,61 @@ mod home {
             }
         }
     }
+
+    #[test]
+    fn home_claim_kpi_shows_actual_verification_state_when_zero_supported() {
+        let tree = tree_with(|toml, claims| {
+            (
+                toml.to_owned(),
+                claims.replace("primary_source_supported", "unchecked"),
+            )
+        });
+        let site = built(tree);
+        let html = page(&site, "index.html");
+        let main = main_of(&html);
+        assert!(
+            !main.contains("Primary-source backed") && !main.contains("Linked to primary locators"),
+            "home KPI must not overstate claim verification when 0 are supported: {main}"
+        );
+        assert!(
+            main.contains("<span class=\"wk-kpi-sub\">0 supported · 5 unchecked</span>"),
+            "expected exact verification state on home KPI: {main}"
+        );
+    }
+
+    #[test]
+    fn home_discovery_questions_kpi_excludes_withdrawn_questions() {
+        let corpus =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/corpus-mini/corpus");
+        let base_questions =
+            std::fs::read_to_string(corpus.join("registers/questions.csv")).unwrap();
+        let with_withdrawn = format!(
+            "{base_questions}Q-003,est,Synthetic withdrawn discovery question?,,,,,,false,withdrawn,,,\n"
+        );
+
+        let mut tree = fixture_tree();
+        tree.insert_bytes(
+            "corpus/registers/questions.csv",
+            with_withdrawn.into_bytes(),
+        );
+        let (_model, view) = load_view(tree);
+        assert_eq!(
+            view.questions().len(),
+            3,
+            "withdrawn public question remains admitted in LabelledView"
+        );
+        let site = render(&view, &BuildInfo::default()).unwrap();
+        let html = page(&site, "index.html");
+        let main = main_of(&html);
+        let start = main.find("Discovery questions").unwrap();
+        let card = &main[start..start + main[start..].find("</a>").unwrap()];
+        assert!(
+            card.contains("<strong class=\"wk-kpi-val\">2</strong>"),
+            "Discovery questions KPI must count only open questions (2), not withdrawn (3): {card}"
+        );
+        assert!(
+            card.contains("<span class=\"wk-kpi-sub\">Open items for Day 1+</span>"),
+            "{card}"
+        );
+    }
 }

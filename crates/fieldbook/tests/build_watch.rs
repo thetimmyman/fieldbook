@@ -189,6 +189,7 @@ fn watch_builds_once_then_waits_while_nothing_changes() {
         out: out_dir,
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
     let mut poll = ScriptedPoll::new(tmp.path().to_path_buf());
@@ -218,6 +219,7 @@ fn watch_rebuilds_after_a_changed_page() {
         out: out_dir.clone(),
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
     let page_path = tmp
@@ -267,6 +269,7 @@ fn watch_waits_for_a_change_to_settle() {
         out: out_dir,
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
     let page_path = tmp
@@ -310,6 +313,7 @@ fn watch_rebuild_equals_a_plain_build() {
         out: out_watch.clone(),
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
     let sentence = "Byte equality sentence between watch rebuild and plain build.";
@@ -335,6 +339,7 @@ fn watch_rebuild_equals_a_plain_build() {
         out: out_plain.clone(),
         watch: false,
         since: None,
+        brand: None,
     };
     let page_plain = tmp_plain.path().join(page_rel);
     add_sentence(&page_plain, sentence);
@@ -357,6 +362,7 @@ fn a_failed_build_keeps_the_old_edition_and_the_watch_goes_on() {
         out: out_dir.clone(),
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
     let page_path = tmp
@@ -438,6 +444,7 @@ fn an_edit_during_a_build_is_built_next() {
         out: out_dir.clone(),
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
     let page_path = tmp
@@ -481,6 +488,7 @@ fn out_is_not_watched() {
         out: out_dir.clone(),
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
 
@@ -519,6 +527,7 @@ fn a_fingerprint_error_ends_the_watch_with_exit_3() {
         out: out_dir,
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
 
@@ -546,6 +555,7 @@ fn the_watch_journals_under_the_state_flag() {
         out: out_dir,
         watch: true,
         since: None,
+        brand: None,
     };
     let info = BuildInfo::default();
 
@@ -678,4 +688,175 @@ fn fingerprint_ignores_git_and_reads_no_content() {
             "corpus_fingerprint must read metadata only, not content, succeeding on mode 000 files"
         );
     }
+}
+
+#[test]
+fn watch_mode_enforces_company_store_brand_admission_parity() {
+    let tmp = temp_copy(&fixture_root());
+    let brand_dir = tmp.path().join("public-brand");
+    std::fs::create_dir_all(&brand_dir).unwrap();
+    std::fs::write(
+        brand_dir.join("brand.toml"),
+        concat!(
+            "name = \"Acme Public\"\n\n",
+            "[provenance]\n",
+            "handling = [\"public\"]\n",
+            "source = \"Synthetic public brand fixture\"\n",
+            "licence = \"CC0-1.0\"\n",
+        ),
+    )
+    .unwrap();
+
+    // 1. On a Home layout (no overlay/store.toml beside state_dir), self-declared public brand builds.
+    let home_state = tmp.path().join("home-root").join("state");
+    let home_out = tmp.path().join("out-home-watch");
+    let home_world = TestWorld::with_state(tmp.path(), &home_state);
+    let home_args = vec![
+        "--state".to_string(),
+        home_state.display().to_string(),
+        "build".to_string(),
+        "--watch".to_string(),
+        "--out".to_string(),
+        home_out.display().to_string(),
+        "--brand".to_string(),
+        brand_dir.display().to_string(),
+    ];
+    let info = BuildInfo::default();
+    let mut poll_home = ScriptedPoll::new(tmp.path().to_path_buf());
+    poll_home.idle();
+    let mut stdout_home = Vec::new();
+    let mut stderr_home = Vec::new();
+    let home_code = fieldbook::run_build_watch(
+        &home_args,
+        &home_world,
+        &info,
+        &mut poll_home,
+        &mut stdout_home,
+        &mut stderr_home,
+    );
+    assert_eq!(home_code, Some(0));
+    assert_eq!(
+        count_built_lines(&stdout_home),
+        1,
+        "home watch build with public brand should succeed, stdout={}",
+        String::from_utf8_lossy(&stdout_home)
+    );
+    assert!(home_out.join("edition/index.html").exists());
+    assert!(home_out.join("edition/assets/brand.css").exists());
+
+    // 2. On a company-store layout (overlay/store.toml beside state_dir), watch mode MUST enforce
+    //    the same company-store policy [[source]] admission as ordinary `fieldbook build` and refuse
+    //    self-declared provenance without a policy source row (FB0901).
+    let company_root = tmp.path().join("company-root");
+    let company_state = company_root.join("state");
+    std::fs::create_dir_all(company_root.join("overlay")).unwrap();
+    std::fs::write(
+        company_root.join("overlay").join("store.toml"),
+        "id = \"overlay\"\n",
+    )
+    .unwrap();
+
+    let company_out = tmp.path().join("out-company-watch");
+    let company_world = TestWorld::with_state(tmp.path(), &company_state);
+    let company_args = vec![
+        "--state".to_string(),
+        company_state.display().to_string(),
+        "build".to_string(),
+        "--watch".to_string(),
+        "--out".to_string(),
+        company_out.display().to_string(),
+        "--brand".to_string(),
+        brand_dir.display().to_string(),
+    ];
+    let mut poll_company = ScriptedPoll::new(tmp.path().to_path_buf());
+    poll_company.idle();
+    let mut stdout_company = Vec::new();
+    let mut stderr_company = Vec::new();
+    let company_code = fieldbook::run_build_watch(
+        &company_args,
+        &company_world,
+        &info,
+        &mut poll_company,
+        &mut stdout_company,
+        &mut stderr_company,
+    );
+    assert_eq!(company_code, Some(0));
+    let out_str = String::from_utf8_lossy(&stdout_company);
+    assert_eq!(
+        count_built_lines(&stdout_company),
+        0,
+        "company-store watch build without policy [[source]] must refuse self-declared brand, stdout={out_str}"
+    );
+    assert!(
+        out_str.contains("build failed"),
+        "expected build failed summary on company-store brand refusal, stdout={out_str}"
+    );
+    assert!(
+        !company_out.exists(),
+        "refused company-store watch build must write no edition output"
+    );
+
+    // 3. Single-session transition: a watch started on Home layout that later sees `overlay/store.toml`
+    //    appear beside `state_dir` MUST refresh policy/store state before the next rebuild, refuse
+    //    the self-declared brand (FB0901), and preserve the previous edition untouched.
+    let trans_root = tmp.path().join("transition-root");
+    let trans_state = trans_root.join("state");
+    let trans_out = tmp.path().join("out-transition-watch");
+    let trans_world = TestWorld::with_state(tmp.path(), &trans_state);
+    let trans_args = vec![
+        "--state".to_string(),
+        trans_state.display().to_string(),
+        "build".to_string(),
+        "--watch".to_string(),
+        "--out".to_string(),
+        trans_out.display().to_string(),
+        "--brand".to_string(),
+        brand_dir.display().to_string(),
+    ];
+    let page_path = tmp
+        .path()
+        .join("corpus/pages/estimating/pricing/est-calc-01.md");
+    let overlay_dir = trans_root.join("overlay");
+    let mut poll_trans = ScriptedPoll::new(tmp.path().to_path_buf());
+    let forbidden_sentence = "Mid-watch transition edit that must not land in edition.";
+    poll_trans.step(move || {
+        std::fs::create_dir_all(&overlay_dir).unwrap();
+        std::fs::write(overlay_dir.join("store.toml"), "id = \"overlay\"\n").unwrap();
+        add_sentence(&page_path, forbidden_sentence);
+    });
+    poll_trans.idle();
+
+    let mut stdout_trans = Vec::new();
+    let mut stderr_trans = Vec::new();
+    let trans_code = fieldbook::run_build_watch(
+        &trans_args,
+        &trans_world,
+        &info,
+        &mut poll_trans,
+        &mut stdout_trans,
+        &mut stderr_trans,
+    );
+    assert_eq!(trans_code, Some(0));
+    let trans_out_str = String::from_utf8_lossy(&stdout_trans);
+    assert_eq!(
+        count_built_lines(&stdout_trans),
+        1,
+        "only the initial Home build may succeed; post-transition rebuild must fail: {trans_out_str}"
+    );
+    assert!(
+        trans_out_str.contains("build failed"),
+        "post-transition company-store rebuild must print build failed: {trans_out_str}"
+    );
+    let preserved = collect_tree_bytes(&trans_out.join("edition"));
+    assert!(
+        preserved.contains_key("index.html") && preserved.contains_key("assets/brand.css"),
+        "previous branded edition must remain intact after refused mid-watch rebuild"
+    );
+    let leaked_edit = preserved
+        .values()
+        .any(|b| String::from_utf8_lossy(b).contains(forbidden_sentence));
+    assert!(
+        !leaked_edit,
+        "refused post-transition rebuild must not overwrite the previous edition with new content"
+    );
 }

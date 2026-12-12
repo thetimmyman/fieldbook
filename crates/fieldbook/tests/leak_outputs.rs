@@ -2801,6 +2801,7 @@ fn run_changes_page_surface() {
             out: tmp.path().join("out"),
             watch: false,
             since: Some(since_path.to_string_lossy().into_owned()),
+            brand: None,
         },
         &world,
         &BuildInfo::default(),
