@@ -3782,4 +3782,128 @@ mod brand_admission {
         );
         assert!(!out_env.exists());
     }
+
+    #[test]
+    fn brand_loader_rejects_remote_drive_reparse_and_sync_root_before_opening_filesystem() {
+        use fieldbook::io::brand::{BrandAdmissionContext, load_brand_dir_with_place};
+        use fieldbook_core::labels::PlaceFacts;
+
+        let ctx = BrandAdmissionContext::home_floor();
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let valid_brand = tmp.path().join("valid-brand");
+        std::fs::create_dir_all(&valid_brand).expect("mkdir valid-brand");
+        std::fs::write(
+            valid_brand.join("brand.toml"),
+            concat!(
+                "name = \"Acme\"\n\n",
+                "[provenance]\n",
+                "handling = [\"public\"]\n",
+                "source = \"Public brand kit\"\n",
+                "licence = \"CC0-1.0\"\n",
+            ),
+        )
+        .expect("write brand.toml");
+        let nonexistent_mapped = tmp.path().join("does-not-exist-mapped-drive");
+
+        let cases = [
+            (
+                "remote-drive",
+                PlaceFacts {
+                    reparse: false,
+                    sync_root: false,
+                    network: true,
+                },
+                "network/remote drive",
+            ),
+            (
+                "intermediate-reparse",
+                PlaceFacts {
+                    reparse: true,
+                    sync_root: false,
+                    network: false,
+                },
+                "reparse point",
+            ),
+            (
+                "cloud-sync-root",
+                PlaceFacts {
+                    reparse: false,
+                    sync_root: true,
+                    network: false,
+                },
+                "cloud sync root",
+            ),
+        ];
+
+        for (label, facts, expected_msg) in cases {
+            // Even for a nonexistent path, placement refusal MUST happen BEFORE `symlink_metadata`
+            // so a mapped `DRIVE_REMOTE` drive or intermediate reparse point cannot trigger SMB auth.
+            let err_missing = load_brand_dir_with_place(&nonexistent_mapped, &ctx, |_| facts)
+                .expect_err(&format!(
+                    "{label}: nonexistent path must fail placement first"
+                ));
+            assert_eq!(err_missing.code, 2, "{label}: expected EXIT_USAGE");
+            assert!(
+                err_missing.stderr.contains(expected_msg),
+                "{label}: expected `{expected_msg}` before symlink_metadata, got: {}",
+                err_missing.stderr
+            );
+
+            // And for an existing valid brand dir, placement refusal still blocks loading.
+            let err_existing = load_brand_dir_with_place(&valid_brand, &ctx, |_| facts)
+                .expect_err(&format!("{label}: existing brand dir must fail placement"));
+            assert_eq!(err_existing.code, 2, "{label}: expected EXIT_USAGE");
+            assert!(
+                err_existing.stderr.contains(expected_msg),
+                "{label}: expected `{expected_msg}`, got: {}",
+                err_existing.stderr
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn symlinked_policy_source_root_canonicalizes_for_brand_admission() {
+        use fieldbook::io::brand::{BrandAdmissionContext, load_brand_dir};
+        use fieldbook_core::labels::MarkingRules;
+        use fieldbook_core::policy::Policy;
+
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let real_root = tmp.path().join("real-public");
+        let brand_dir = real_root.join("brand");
+        std::fs::create_dir_all(&brand_dir).expect("mkdir brand");
+        std::fs::write(
+            brand_dir.join("brand.toml"),
+            concat!(
+                "name = \"Acme\"\n\n",
+                "[provenance]\n",
+                "handling = [\"public\"]\n",
+                "source = \"Public brand kit\"\n",
+                "licence = \"CC0-1.0\"\n",
+                "policy_source = \"pub-brand\"\n",
+            ),
+        )
+        .expect("write brand.toml");
+        let link_root = tmp.path().join("link-public");
+        std::os::unix::fs::symlink(&real_root, &link_root).expect("symlink root");
+
+        let policy_text = format!(
+            "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"pub-brand\"\nroot = '{}'\ndefault = [\"public\"]\n",
+            link_root.display()
+        );
+        let policy = Policy::parse(&policy_text, None).expect("parse policy");
+        let ctx = BrandAdmissionContext {
+            marking_rules: MarkingRules::default(),
+            has_company_store: true,
+            policy: Some(&policy),
+        };
+
+        let loaded =
+            load_brand_dir(&brand_dir, &ctx).expect("load brand via symlinked policy root");
+        assert!(
+            loaded.labels().is_public(),
+            "brand under symlinked [[source]].root should admit as public, got {:?}",
+            loaded.labels()
+        );
+    }
 }

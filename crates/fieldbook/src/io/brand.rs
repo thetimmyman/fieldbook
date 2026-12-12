@@ -13,7 +13,7 @@
 use std::path::{Component, Path, PathBuf, Prefix};
 
 use fieldbook_core::audit::{LabelId, LabelSet, Sha256};
-use fieldbook_core::labels::{self, MarkingRules, PublicAct};
+use fieldbook_core::labels::{self, MarkingRules, PlaceFacts, PublicAct};
 use fieldbook_core::policy::Policy;
 use fieldbook_render::brand::{BrandConfig, BrandLogo, BrandPalette, validate_brand_stylesheet};
 
@@ -175,8 +175,26 @@ fn is_lower_hex_64(s: &str) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-/// Validates that `rel` is a clean relative path strictly inside `dir` with no symlinks on any
-/// path component or on the file itself, then reads its bytes and canonical path.
+/// Returns `true` if `meta` is a symlink or (on Windows) any reparse point (junction, mount,
+/// symlink) so Windows directory junctions inside a brand folder cannot escape or hit SMB.
+fn is_symlink_or_reparse(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt as _;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+/// Validates that `rel` is a clean relative path strictly inside `dir` with no symlinks or Windows
+/// reparse points on any path component or on the file itself, then reads its bytes and canonical
+/// path.
 fn read_confined_file(
     dir: &Path,
     canonical_dir: &Path,
@@ -202,9 +220,9 @@ fn read_confined_file(
                 cur.push(seg);
                 let meta = std::fs::symlink_metadata(&cur)
                     .map_err(|e| io_err(format!("could not stat `{}`: {e}", cur.display())))?;
-                if meta.file_type().is_symlink() {
+                if is_symlink_or_reparse(&meta) {
                     return Err(usage_err(format!(
-                        "brand asset path `{rel}` must not traverse or target a symlink"
+                        "brand asset path `{rel}` must not traverse or target a symlink or reparse point"
                     )));
                 }
             }
@@ -337,6 +355,7 @@ fn resolve_policy_source_labels(
     canonical_file: &Path,
     policy_source_id: Option<&str>,
     ctx: &BrandAdmissionContext<'_>,
+    place_fn: &impl Fn(&Path) -> PlaceFacts,
 ) -> Option<LabelSet> {
     let policy = ctx.policy?;
     let sys_id = policy_source_id.map(str::trim).filter(|s| !s.is_empty())?;
@@ -346,9 +365,11 @@ fn resolve_policy_source_labels(
     }
     let raw_root = Path::new(&row.root);
     reject_remote_brand_root(raw_root).ok()?;
+    check_local_brand_place(raw_root, place_fn).ok()?;
     let norm_root = match std::fs::canonicalize(raw_root) {
         Ok(canon) => {
             reject_remote_brand_root(&canon).ok()?;
+            check_local_brand_place(&canon, place_fn).ok()?;
             normalize_local_disk_path(&canon)
         }
         Err(_) => normalize_local_disk_path(raw_root),
@@ -382,6 +403,7 @@ fn evaluate_input_admission(
     expected_sha256: Option<Option<&str>>,
     policy_source_id: Option<&str>,
     ctx: &BrandAdmissionContext<'_>,
+    place_fn: &impl Fn(&Path) -> PlaceFacts,
 ) -> Result<BrandInputAdmission, Outcome> {
     let actual_sha = Sha256::digest(bytes).as_str().to_owned();
     let mut issues = Vec::new();
@@ -426,7 +448,13 @@ fn evaluate_input_admission(
     }
 
     if ctx.has_company_store {
-        match resolve_policy_source_labels(canonical_dir, canonical_file, policy_source_id, ctx) {
+        match resolve_policy_source_labels(
+            canonical_dir,
+            canonical_file,
+            policy_source_id,
+            ctx,
+            place_fn,
+        ) {
             Some(src_labels) => {
                 if !src_labels.is_public() {
                     issues.push("policy `[[source]]` row does not admit public redistribution");
@@ -440,9 +468,13 @@ fn evaluate_input_admission(
                 labels = labels.union(&LabelSet::unlabelled());
             }
         }
-    } else if let Some(src_labels) =
-        resolve_policy_source_labels(canonical_dir, canonical_file, policy_source_id, ctx)
-    {
+    } else if let Some(src_labels) = resolve_policy_source_labels(
+        canonical_dir,
+        canonical_file,
+        policy_source_id,
+        ctx,
+        place_fn,
+    ) {
         labels = labels.union(&src_labels);
     }
 
@@ -465,14 +497,44 @@ fn evaluate_input_admission(
     })
 }
 
+/// Enforces OS placement facts (`DRIVE_REMOTE` mapped drives, intermediate reparse points, and
+/// cloud sync roots) before any filesystem metadata or file-open call.
+fn check_local_brand_place(
+    path: &Path,
+    place_fn: &impl Fn(&Path) -> PlaceFacts,
+) -> Result<(), Outcome> {
+    let facts = place_fn(path);
+    if facts.network || facts.reparse || facts.sync_root {
+        let mut reasons = Vec::new();
+        if facts.network {
+            reasons.push("network/remote drive or share");
+        }
+        if facts.reparse {
+            reasons.push("reparse point or symlinked ancestor");
+        }
+        if facts.sync_root {
+            reasons.push("cloud sync root");
+        }
+        return Err(usage_err(format!(
+            "brand directory `{}` must be a local filesystem path ({} refused)",
+            path.display(),
+            reasons.join(", ")
+        )));
+    }
+    Ok(())
+}
+
 /// Rejects Windows UNC, verbatim-UNC, device-namespace, NT `\??\`, mixed-slash remote roots,
-/// and URI schemes (`file://`, `smb://`, `https://`, etc.) BEFORE any filesystem syscall so
-/// `--brand` / `FIELDBOOK_BRAND_DIR` cannot trigger outbound SMB authentication on Windows.
+/// drive-relative roots, and URI schemes (`file://`, `smb://`, `https://`, etc.) BEFORE any
+/// filesystem syscall so `--brand` / `FIELDBOOK_BRAND_DIR` cannot trigger outbound SMB
+/// authentication on Windows.
 fn reject_remote_brand_root(path: &Path) -> Result<(), Outcome> {
+    let mut saw_disk_prefix = false;
+    let mut saw_root_dir = false;
     for component in path.components() {
-        if let Component::Prefix(prefix) = component {
-            match prefix.kind() {
-                Prefix::Disk(_) | Prefix::VerbatimDisk(_) => {}
+        match component {
+            Component::Prefix(prefix) => match prefix.kind() {
+                Prefix::Disk(_) | Prefix::VerbatimDisk(_) => saw_disk_prefix = true,
                 Prefix::UNC(..)
                 | Prefix::VerbatimUNC(..)
                 | Prefix::DeviceNS(..)
@@ -482,8 +544,16 @@ fn reject_remote_brand_root(path: &Path) -> Result<(), Outcome> {
                         path.display()
                     )));
                 }
-            }
+            },
+            Component::RootDir => saw_root_dir = true,
+            _ => {}
         }
+    }
+    if saw_disk_prefix && !saw_root_dir {
+        return Err(usage_err(format!(
+            "brand directory `{}` must be an absolute local filesystem path (drive-relative paths are refused)",
+            path.display()
+        )));
     }
 
     let raw = path.to_string_lossy();
@@ -561,12 +631,39 @@ fn reject_remote_brand_root(path: &Path) -> Result<(), Outcome> {
 /// symlinked, remote/UNC, malformed, or references an invalid/unsafe asset path, unsupported logo
 /// type, or remote URL.
 pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<LoadedBrand, Outcome> {
+    load_brand_dir_with_place(dir, ctx, crate::io::win::place)
+}
+
+/// Loads a [`LoadedBrand`] from `dir` using `place_fn` to enforce OS placement boundaries
+/// (`DRIVE_REMOTE` mapped drives, intermediate reparse points, and cloud sync roots) BEFORE the
+/// first filesystem metadata or open call.
+///
+/// # Errors
+///
+/// Returns an [`Outcome`] with `EXIT_USAGE` or `EXIT_IO` if `dir` or `brand.toml` is missing,
+/// symlinked, remote/UNC, on a remote drive/reparse point/sync root, malformed, or references an
+/// invalid/unsafe asset path, unsupported logo type, or remote URL.
+pub fn load_brand_dir_with_place(
+    dir: &Path,
+    ctx: &BrandAdmissionContext<'_>,
+    place_fn: impl Fn(&Path) -> PlaceFacts,
+) -> Result<LoadedBrand, Outcome> {
     reject_remote_brand_root(dir)?;
-    if dir.is_relative()
-        && let Ok(cwd) = std::env::current_dir()
-    {
+    let abs_dir = if dir.is_relative() {
+        let cwd = std::env::current_dir().map_err(|e| {
+            io_err(format!(
+                "could not resolve current directory for brand path `{}`: {e}",
+                dir.display()
+            ))
+        })?;
         reject_remote_brand_root(&cwd)?;
-    }
+        let joined = cwd.join(dir);
+        reject_remote_brand_root(&joined)?;
+        joined
+    } else {
+        dir.to_path_buf()
+    };
+    check_local_brand_place(&abs_dir, &place_fn)?;
 
     let dir_meta = std::fs::symlink_metadata(dir).map_err(|_| {
         usage_err(format!(
@@ -574,9 +671,9 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
             dir.display()
         ))
     })?;
-    if dir_meta.file_type().is_symlink() {
+    if is_symlink_or_reparse(&dir_meta) {
         return Err(usage_err(format!(
-            "brand directory `{}` must not be a symlink",
+            "brand directory `{}` must not be a symlink or reparse point",
             dir.display()
         )));
     }
@@ -593,6 +690,7 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
         ))
     })?;
     reject_remote_brand_root(&canonical_dir)?;
+    check_local_brand_place(&canonical_dir, &place_fn)?;
 
     let toml_path = dir.join("brand.toml");
     let toml_meta = std::fs::symlink_metadata(&toml_path).map_err(|_| {
@@ -601,9 +699,9 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
             dir.display()
         ))
     })?;
-    if toml_meta.file_type().is_symlink() || !toml_meta.file_type().is_file() {
+    if is_symlink_or_reparse(&toml_meta) || !toml_meta.file_type().is_file() {
         return Err(usage_err(format!(
-            "`{}` must be a regular file (not a symlink)",
+            "`{}` must be a regular file (not a symlink or reparse point)",
             toml_path.display()
         )));
     }
@@ -632,6 +730,7 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
             None,
             policy_source_id,
             ctx,
+            &place_fn,
         )?,
         None => {
             let mut labels = LabelSet::unlabelled();
@@ -672,6 +771,7 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
             Some(logo_spec.sha256.as_deref()),
             policy_source_id,
             ctx,
+            &place_fn,
         )?;
         let Some(logo) = BrandLogo::from_ext(ext, alt, bytes) else {
             return Err(usage_err(format!(
@@ -707,6 +807,7 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
             Some(css_spec.sha256.as_deref()),
             policy_source_id,
             ctx,
+            &place_fn,
         )?;
         inputs.push(css_admission);
         Some(css_text)
@@ -754,6 +855,10 @@ mod tests {
     use super::*;
     use fieldbook_core::policy::Policy;
 
+    fn local_place(_: &Path) -> PlaceFacts {
+        PlaceFacts::local()
+    }
+
     #[test]
     fn windows_verbatim_disk_brand_matches_configured_drive_policy_source_root() {
         let policy = Policy::parse(
@@ -771,6 +876,7 @@ mod tests {
             Path::new(r"\\?\C:\public\brand\brand.toml"),
             Some("pub-brand"),
             &ctx,
+            &local_place,
         );
         assert!(
             labels.as_ref().is_some_and(LabelSet::is_public),
@@ -782,6 +888,7 @@ mod tests {
             Path::new(r"\\?\C:\public-other\brand\brand.toml"),
             Some("pub-brand"),
             &ctx,
+            &local_place,
         );
         assert!(
             outside.is_none(),
@@ -793,6 +900,7 @@ mod tests {
             Path::new(r"\\?\UNC\server\share\public\brand\brand.toml"),
             Some("pub-brand"),
             &ctx,
+            &local_place,
         );
         assert!(
             unc.is_none(),
@@ -831,6 +939,7 @@ mod tests {
             Path::new(r"\\?\C:\public\Brand\brand.toml"),
             Some("pub-brand"),
             &ctx,
+            &local_place,
         );
         assert!(
             public_file.as_ref().is_some_and(LabelSet::is_public),
@@ -842,6 +951,7 @@ mod tests {
             Path::new(r"\\?\C:\public\Brand\Restricted\extra.css"),
             Some("pub-brand"),
             &ctx,
+            &local_place,
         );
         assert!(
             restricted_file.as_ref().is_some_and(|l| !l.is_public()),
@@ -850,61 +960,54 @@ mod tests {
     }
 
     #[test]
-    fn unc_policy_source_root_is_rejected_before_admission() {
-        let policy = Policy::parse(
+    fn unc_and_remote_drive_policy_source_roots_are_rejected_before_admission() {
+        let unc_policy = Policy::parse(
             "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"unc-brand\"\nroot = '\\\\server\\share\\public'\ndefault = [\"public\"]\n",
             None,
         )
         .unwrap_or_else(|e| panic!("parse policy: {e}"));
-        let ctx = BrandAdmissionContext {
+        let unc_ctx = BrandAdmissionContext {
             marking_rules: MarkingRules::default(),
             has_company_store: true,
-            policy: Some(&policy),
+            policy: Some(&unc_policy),
         };
         let labels = resolve_policy_source_labels(
             Path::new(r"\\server\share\public\brand"),
             Path::new(r"\\server\share\public\brand\brand.toml"),
             Some("unc-brand"),
-            &ctx,
+            &unc_ctx,
+            &local_place,
         );
         assert!(
             labels.is_none(),
             "UNC policy source root must be refused for brand admission"
         );
-    }
 
-    #[cfg(unix)]
-    #[test]
-    fn symlinked_policy_source_root_canonicalizes_for_brand_admission() {
-        let tmp = tempfile::tempdir().unwrap_or_else(|e| panic!("tempdir: {e}"));
-        let real_root = tmp.path().join("real-public");
-        let brand_dir = real_root.join("brand");
-        std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("mkdir: {e}"));
-        let brand_toml = brand_dir.join("brand.toml");
-        std::fs::write(&brand_toml, "name = \"Acme\"\n").unwrap_or_else(|e| panic!("write: {e}"));
-        let link_root = tmp.path().join("link-public");
-        std::os::unix::fs::symlink(&real_root, &link_root)
-            .unwrap_or_else(|e| panic!("symlink: {e}"));
-
-        let policy_text = format!(
-            "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"pub-brand\"\nroot = '{}'\ndefault = [\"public\"]\n",
-            link_root.display()
-        );
-        let policy =
-            Policy::parse(&policy_text, None).unwrap_or_else(|e| panic!("parse policy: {e}"));
-        let ctx = BrandAdmissionContext {
+        let drive_policy = Policy::parse(
+            "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"mapped-brand\"\nroot = 'Z:\\public'\ndefault = [\"public\"]\n",
+            None,
+        )
+        .unwrap_or_else(|e| panic!("parse policy: {e}"));
+        let drive_ctx = BrandAdmissionContext {
             marking_rules: MarkingRules::default(),
             has_company_store: true,
-            policy: Some(&policy),
+            policy: Some(&drive_policy),
         };
-
-        let canon_dir = std::fs::canonicalize(&brand_dir).unwrap_or_else(|e| panic!("canon: {e}"));
-        let canon_file =
-            std::fs::canonicalize(&brand_toml).unwrap_or_else(|e| panic!("canon: {e}"));
-        let labels = resolve_policy_source_labels(&canon_dir, &canon_file, Some("pub-brand"), &ctx);
+        let remote_drive_place = |_: &Path| PlaceFacts {
+            reparse: false,
+            sync_root: false,
+            network: true,
+        };
+        let mapped = resolve_policy_source_labels(
+            Path::new(r"Z:\public\brand"),
+            Path::new(r"Z:\public\brand\brand.toml"),
+            Some("mapped-brand"),
+            &drive_ctx,
+            &remote_drive_place,
+        );
         assert!(
-            labels.as_ref().is_some_and(LabelSet::is_public),
-            "symlinked policy source root must canonicalize to match canonical brand directory, got: {labels:?}"
+            mapped.is_none(),
+            "DRIVE_REMOTE policy source root must be refused before canonicalize/admission"
         );
     }
 }

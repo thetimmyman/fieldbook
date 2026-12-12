@@ -575,7 +575,7 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
                 has_company_store: world.has_company_store(),
                 policy: loaded_policy,
             };
-            match crate::io::brand::load_brand_dir(dir, &ctx) {
+            match crate::io::brand::load_brand_dir_with_place(dir, &ctx, |p| world.place(p)) {
                 Ok(b) => Some(b),
                 Err(outcome) => return outcome,
             }

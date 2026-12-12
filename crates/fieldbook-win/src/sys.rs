@@ -340,44 +340,67 @@ pub(crate) fn interactive_logons() -> Result<u32, WinError> {
     Ok(interactive)
 }
 
-fn nearest_existing_ancestor(path: &Path) -> Result<PathBuf, WinError> {
-    let mut cur = Some(path);
+/// Checks whether `path`'s prefix is a UNC share or a mapped remote drive (`DRIVE_REMOTE`)
+/// using only local Windows prefix / Mount Manager queries (`GetDriveTypeW`), without opening
+/// or touching any remote share.
+fn check_prefix_remote(path: &Path) -> Option<bool> {
+    if let Some(Component::Prefix(prefix_component)) = path.components().next() {
+        match prefix_component.kind() {
+            Prefix::UNC(_, _) | Prefix::VerbatimUNC(_, _) => return Some(true),
+            Prefix::Disk(drive_byte) | Prefix::VerbatimDisk(drive_byte) => {
+                let root = format!("{}:\\", char::from(drive_byte));
+                let wide = to_wide_null(OsStr::new(&root));
+                // SAFETY: `wide` is a NUL-terminated drive root (`X:\`).
+                let drive_type = unsafe { GetDriveTypeW(wide.as_ptr()) };
+                return Some(drive_type == DRIVE_REMOTE_CODE);
+            }
+            Prefix::Verbatim(_) | Prefix::DeviceNS(_) => {}
+        }
+    }
+    None
+}
+
+/// Walks `path` from its root downward, inspecting each existing prefix with `GetFileAttributesW`
+/// (which inspects a reparse point itself without traversing into its target). Stops immediately
+/// on the first reparse point so an intermediate junction or symlink targeting a UNC share is
+/// never dereferenced.
+fn inspect_prefixes_top_down(path: &Path) -> Result<(PathBuf, bool), WinError> {
+    let mut cur = PathBuf::new();
+    let mut last_existing: Option<PathBuf> = None;
     let mut last_missing = WinError {
         call: "GetFileAttributesW",
         code: ERROR_PATH_NOT_FOUND,
     };
-    while let Some(candidate) = cur {
-        let wide = to_wide_null(candidate.as_os_str());
-        // SAFETY: `wide` is a valid NUL-terminated UTF-16 path string.
-        let attrs = unsafe { GetFileAttributesW(wide.as_ptr()) };
-        if attrs != INVALID_FILE_ATTRIBUTES {
-            return Ok(candidate.to_path_buf());
-        }
-        let err = last_error("GetFileAttributesW");
-        if err.code != ERROR_FILE_NOT_FOUND && err.code != ERROR_PATH_NOT_FOUND {
-            return Err(err);
-        }
-        last_missing = err;
-        cur = candidate.parent().filter(|p| !p.as_os_str().is_empty());
-    }
-    Err(last_missing)
-}
 
-fn check_reparse_chain(existing: &Path) -> Result<bool, WinError> {
-    let mut cur = Some(existing);
-    while let Some(folder) = cur {
-        let wide = to_wide_null(folder.as_os_str());
+    for comp in path.components() {
+        match comp {
+            Component::Prefix(p) => {
+                cur.push(p.as_os_str());
+                continue;
+            }
+            Component::CurDir => continue,
+            Component::RootDir | Component::ParentDir | Component::Normal(_) => {
+                cur.push(comp.as_os_str());
+            }
+        }
+        let wide = to_wide_null(cur.as_os_str());
         // SAFETY: `wide` is a valid NUL-terminated UTF-16 path string.
         let attrs = unsafe { GetFileAttributesW(wide.as_ptr()) };
         if attrs == INVALID_FILE_ATTRIBUTES {
-            return Err(last_error("GetFileAttributesW"));
+            let err = last_error("GetFileAttributesW");
+            if err.code == ERROR_FILE_NOT_FOUND || err.code == ERROR_PATH_NOT_FOUND {
+                last_missing = err;
+                break;
+            }
+            return Err(err);
         }
         if (attrs & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
-            return Ok(true);
+            return Ok((cur, true));
         }
-        cur = folder.parent().filter(|p| !p.as_os_str().is_empty());
+        last_existing = Some(cur.clone());
     }
-    Ok(false)
+
+    last_existing.map_or(Err(last_missing), |existing| Ok((existing, false)))
 }
 
 fn check_sync_root(existing: &Path) -> Result<bool, WinError> {
@@ -414,18 +437,8 @@ fn check_sync_root(existing: &Path) -> Result<bool, WinError> {
 }
 
 fn check_network(path: &Path, existing: Option<&Path>) -> Result<bool, WinError> {
-    if let Some(Component::Prefix(prefix_component)) = path.components().next() {
-        match prefix_component.kind() {
-            Prefix::UNC(_, _) | Prefix::VerbatimUNC(_, _) => return Ok(true),
-            Prefix::Disk(drive_byte) | Prefix::VerbatimDisk(drive_byte) => {
-                let root = format!("{}:\\", char::from(drive_byte));
-                let wide = to_wide_null(OsStr::new(&root));
-                // SAFETY: `wide` is a NUL-terminated drive root (`X:\`).
-                let drive_type = unsafe { GetDriveTypeW(wide.as_ptr()) };
-                return Ok(drive_type == DRIVE_REMOTE_CODE);
-            }
-            Prefix::Verbatim(_) | Prefix::DeviceNS(_) => {}
-        }
+    if let Some(is_remote) = check_prefix_remote(path) {
+        return Ok(is_remote);
     }
 
     let query_path = existing.unwrap_or(path);
@@ -448,12 +461,9 @@ fn check_network(path: &Path, existing: Option<&Path>) -> Result<bool, WinError>
 }
 
 pub(crate) fn place(path: &Path) -> Result<Place, WinError> {
-    if let Some(Component::Prefix(prefix_component)) = path.components().next()
-        && matches!(
-            prefix_component.kind(),
-            Prefix::UNC(_, _) | Prefix::VerbatimUNC(_, _)
-        )
-    {
+    // Check UNC prefixes and mapped `DRIVE_REMOTE` drive letters BEFORE any `GetFileAttributesW`
+    // call so a remote-backed drive letter cannot trigger outbound SMB authentication.
+    if check_prefix_remote(path) == Some(true) {
         return Ok(Place {
             reparse: false,
             sync_root: false,
@@ -461,12 +471,18 @@ pub(crate) fn place(path: &Path) -> Result<Place, WinError> {
         });
     }
 
-    let existing = nearest_existing_ancestor(path)?;
-    let reparse = check_reparse_chain(&existing)?;
+    let (existing, reparse) = inspect_prefixes_top_down(path)?;
+    if reparse {
+        return Ok(Place {
+            reparse: true,
+            sync_root: false,
+            network: false,
+        });
+    }
     let sync_root = check_sync_root(&existing)?;
     let network = check_network(path, Some(&existing))?;
     Ok(Place {
-        reparse,
+        reparse: false,
         sync_root,
         network,
     })
