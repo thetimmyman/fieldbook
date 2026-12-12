@@ -873,7 +873,12 @@ fn print_fingerprint_error(err: &crate::io::WorldError) {
     let _ = err_stream.flush();
 }
 
-fn build_once(args: &BuildArgs, world: &dyn World, info: &BuildInfo, out: &mut dyn Write) -> bool {
+pub(crate) fn build_once(
+    args: &BuildArgs,
+    world: &dyn World,
+    info: &BuildInfo,
+    out: &mut dyn Write,
+) -> bool {
     let outcome = run_with_info(args, world, info);
     if out.write_all(outcome.stdout.as_bytes()).is_err() || out.flush().is_err() {
         return false;
@@ -893,15 +898,19 @@ fn build_once(args: &BuildArgs, world: &dyn World, info: &BuildInfo, out: &mut d
     true
 }
 
-/// Rebuild the edition when the Corpus changes, polling through `poll`.
+/// Rebuild the edition when the Corpus changes, invoking `run_build` for each build cycle so
+/// callers such as `run_build_watch` can refresh policy and store state before every outward
+/// build (`docs/reference/policy.md`).
 #[must_use]
-pub fn watch_with_info(
+pub(crate) fn watch_with_builder<F>(
     args: &BuildArgs,
-    world: &dyn World,
-    info: &BuildInfo,
     poll: &mut dyn crate::io::watch::Poll,
     out: &mut dyn Write,
-) -> u8 {
+    mut run_build: F,
+) -> u8
+where
+    F: FnMut(&BuildArgs, &mut dyn Write) -> bool,
+{
     let mut last = match poll.fingerprint() {
         Ok(fp) => fp,
         Err(err) => {
@@ -910,7 +919,7 @@ pub fn watch_with_info(
         }
     };
 
-    if !build_once(args, world, info, out) {
+    if !run_build(args, out) {
         return EXIT_IO;
     }
 
@@ -950,10 +959,24 @@ pub fn watch_with_info(
         }
 
         last = cur;
-        if !build_once(args, world, info, out) {
+        if !run_build(args, out) {
             return EXIT_IO;
         }
     }
+}
+
+/// Rebuild the edition when the Corpus changes, polling through `poll`.
+#[must_use]
+pub fn watch_with_info(
+    args: &BuildArgs,
+    world: &dyn World,
+    info: &BuildInfo,
+    poll: &mut dyn crate::io::watch::Poll,
+    out: &mut dyn Write,
+) -> u8 {
+    watch_with_builder(args, poll, out, |build_args, writer| {
+        build_once(build_args, world, info, writer)
+    })
 }
 
 #[cfg(test)]

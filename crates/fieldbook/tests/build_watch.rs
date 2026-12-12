@@ -795,4 +795,68 @@ fn watch_mode_enforces_company_store_brand_admission_parity() {
         !company_out.exists(),
         "refused company-store watch build must write no edition output"
     );
+
+    // 3. Single-session transition: a watch started on Home layout that later sees `overlay/store.toml`
+    //    appear beside `state_dir` MUST refresh policy/store state before the next rebuild, refuse
+    //    the self-declared brand (FB0901), and preserve the previous edition untouched.
+    let trans_root = tmp.path().join("transition-root");
+    let trans_state = trans_root.join("state");
+    let trans_out = tmp.path().join("out-transition-watch");
+    let trans_world = TestWorld::with_state(tmp.path(), &trans_state);
+    let trans_args = vec![
+        "--state".to_string(),
+        trans_state.display().to_string(),
+        "build".to_string(),
+        "--watch".to_string(),
+        "--out".to_string(),
+        trans_out.display().to_string(),
+        "--brand".to_string(),
+        brand_dir.display().to_string(),
+    ];
+    let page_path = tmp
+        .path()
+        .join("corpus/pages/estimating/pricing/est-calc-01.md");
+    let overlay_dir = trans_root.join("overlay");
+    let mut poll_trans = ScriptedPoll::new(tmp.path().to_path_buf());
+    let forbidden_sentence = "Mid-watch transition edit that must not land in edition.";
+    poll_trans.step(move || {
+        std::fs::create_dir_all(&overlay_dir).unwrap();
+        std::fs::write(overlay_dir.join("store.toml"), "id = \"overlay\"\n").unwrap();
+        add_sentence(&page_path, forbidden_sentence);
+    });
+    poll_trans.idle();
+
+    let mut stdout_trans = Vec::new();
+    let mut stderr_trans = Vec::new();
+    let trans_code = fieldbook::run_build_watch(
+        &trans_args,
+        &trans_world,
+        &info,
+        &mut poll_trans,
+        &mut stdout_trans,
+        &mut stderr_trans,
+    );
+    assert_eq!(trans_code, Some(0));
+    let trans_out_str = String::from_utf8_lossy(&stdout_trans);
+    assert_eq!(
+        count_built_lines(&stdout_trans),
+        1,
+        "only the initial Home build may succeed; post-transition rebuild must fail: {trans_out_str}"
+    );
+    assert!(
+        trans_out_str.contains("build failed"),
+        "post-transition company-store rebuild must print build failed: {trans_out_str}"
+    );
+    let preserved = collect_tree_bytes(&trans_out.join("edition"));
+    assert!(
+        preserved.contains_key("index.html") && preserved.contains_key("assets/brand.css"),
+        "previous branded edition must remain intact after refused mid-watch rebuild"
+    );
+    let leaked_edit = preserved
+        .values()
+        .any(|b| String::from_utf8_lossy(b).contains(forbidden_sentence));
+    assert!(
+        !leaked_edit,
+        "refused post-transition rebuild must not overwrite the previous edition with new content"
+    );
 }

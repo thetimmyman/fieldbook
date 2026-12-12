@@ -854,6 +854,7 @@ a.wk-kpi:hover {
   :root,
   :root:not([data-theme="light"]),
   :root[data-theme="dark"] {
+    --brand-highlight: Highlight;
     --chart-2: LinkText;
     --chart-3: Highlight;
     --chart-4: CanvasText;
@@ -862,6 +863,11 @@ a.wk-kpi:hover {
     --chart-7: CanvasText;
     --chart-8: LinkText;
     --chart-9: Highlight;
+  }
+  .wk-hero .wk-big:focus-within {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
   .wk-side,
   .wk-hero,

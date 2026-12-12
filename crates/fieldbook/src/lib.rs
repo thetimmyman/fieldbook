@@ -339,52 +339,67 @@ pub fn run_build_watch(
     };
 
     #[cfg(feature = "test-hooks")]
-    let policy_source = io::policy::PolicySource::discover_with_flags(
-        world,
-        false,
-        parsed.policy.as_deref(),
-        parsed.program_data.as_deref(),
-    );
+    let policy_flag = parsed.policy;
+    #[cfg(feature = "test-hooks")]
+    let program_data_flag = parsed.program_data;
 
-    #[cfg(not(feature = "test-hooks"))]
-    let policy_source = io::policy::PolicySource::discover(world, false);
+    // Refresh policy and company-store detection before EVERY outward build in the watch loop
+    // (`docs/reference/policy.md`: policy refreshes before outward operations).
+    Some(build::watch_with_builder(
+        &build_args,
+        poll,
+        out,
+        |current_args, writer| {
+            #[cfg(feature = "test-hooks")]
+            let policy_source = io::policy::PolicySource::discover_with_flags(
+                world,
+                false,
+                policy_flag.as_deref(),
+                program_data_flag.as_deref(),
+            );
 
-    let policy_ctx = match policy::resolve_with_source(
-        world,
-        &state_dir,
-        world.tree_root(),
-        false,
-        policy_source,
-    ) {
-        Ok(ctx) => ctx,
-        Err(place_refusal) => {
-            let _ = writeln!(err, "{place_refusal}");
-            let _ = err.flush();
-            return Some(EXIT_USAGE);
-        }
-    };
+            #[cfg(not(feature = "test-hooks"))]
+            let policy_source = io::policy::PolicySource::discover(world, false);
 
-    let company_store =
-        world.has_company_store() || io::policy::company_store_beside(world, &state_dir);
-    let eff = if policy_ctx.source == fieldbook_core::policy::Source::None
-        && policy_ctx.seen_read.is_none()
-        && !company_store
-    {
-        world.effective_policy()
-    } else {
-        policy_ctx.effective_policy(world)
-    };
+            let policy_ctx = match policy::resolve_with_source(
+                world,
+                &state_dir,
+                world.tree_root(),
+                false,
+                policy_source,
+            ) {
+                Ok(ctx) => ctx,
+                Err(place_refusal) => {
+                    let _ = writeln!(err, "{place_refusal}");
+                    let _ = err.flush();
+                    let summary = format!("build failed (exit {EXIT_USAGE})\n");
+                    return writer.write_all(summary.as_bytes()).is_ok() && writer.flush().is_ok();
+                }
+            };
 
-    let run_world = PolicyRunWorld {
-        inner: world,
-        state_dir,
-        effective_policy: eff,
-        has_company_store: company_store,
-    };
+            let company_store =
+                world.has_company_store() || io::policy::company_store_beside(world, &state_dir);
+            let eff = if policy_ctx.source == fieldbook_core::policy::Source::None
+                && policy_ctx.seen_read.is_none()
+                && !company_store
+            {
+                world.effective_policy()
+            } else {
+                policy_ctx.effective_policy(world)
+            };
 
-    Some(policy::with_active_policy(&policy_ctx, || {
-        build::watch_with_info(&build_args, &run_world, info, poll, out)
-    }))
+            let run_world = PolicyRunWorld {
+                inner: world,
+                state_dir: state_dir.clone(),
+                effective_policy: eff,
+                has_company_store: company_store,
+            };
+
+            policy::with_active_policy(&policy_ctx, || {
+                build::build_once(current_args, &run_world, info, writer)
+            })
+        },
+    ))
 }
 
 /// Run the command named by `args` (the arguments after the program name) against `world`.
