@@ -380,6 +380,10 @@ pub struct BuildArgs {
     /// Path of an earlier edition's folder or `edition.toml`, for `changes.html`.
     #[arg(long, value_name = "EDITION")]
     pub since: Option<String>,
+
+    /// Optional brand directory (`brand.toml` with explicit public provenance, optional raster logo and stylesheet) to customize palette and logo.
+    #[arg(long, value_name = "DIR")]
+    pub brand: Option<PathBuf>,
 }
 
 /// Arguments for `fieldbook add`.

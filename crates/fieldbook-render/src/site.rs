@@ -15,8 +15,8 @@ use fieldbook_core::version::SCHEMA_VERSION_MAX;
 use crate::cite::OriginalAvailability;
 use crate::meta::{BuildInfo, BuildProfile, MetadataError, RenderContext};
 use crate::{
-    about, area, changes, csv_copy, day_one, decision, edition, home, ids, map, nav, register,
-    review, search_index, search_page, source, templates_xlsx, xlsx,
+    about, area, brand, changes, csv_copy, day_one, decision, edition, home, ids, map, nav,
+    register, review, search_index, search_page, source, templates_xlsx, xlsx,
 };
 
 const APP_CSS_TEXT: &str = include_str!("../assets/app.css");
@@ -179,8 +179,18 @@ pub fn render_context(
 /// Returns the deterministic set of relative output paths planned for `view`.
 #[must_use]
 pub fn planned_paths(view: &LabelledView) -> PlannedPaths {
+    planned_paths_with_brand(view, None)
+}
+
+/// Returns the deterministic set of relative output paths planned for `view` with an optional [`brand::BrandConfig`].
+#[must_use]
+pub fn planned_paths_with_brand(
+    view: &LabelledView,
+    brand_cfg: Option<&brand::BrandConfig>,
+) -> PlannedPaths {
     let mut paths = vec![
         APP_CSS_PATH.to_owned(),
+        brand::BRAND_CSS_PATH.to_owned(),
         "assets/app.js".to_owned(),
         DAY_JS_PATH.to_owned(),
         search_index::OUTPUT_PATH.to_owned(),
@@ -225,6 +235,9 @@ pub fn planned_paths(view: &LabelledView) -> PlannedPaths {
     }
     paths.push(review::OUTPUT_PATH.to_owned());
     paths.extend(review::page_paths(view));
+    if let Some(logo) = brand_cfg.and_then(|b| b.logo.as_ref()) {
+        paths.push(logo.path.clone());
+    }
     PlannedPaths::from_owned(paths)
 }
 
@@ -240,8 +253,27 @@ pub fn render_with_previous(
     info: &BuildInfo,
     previous: Option<&EditionInfo>,
 ) -> Result<Site, crate::xlsx::WorkbookError> {
-    let planned = planned_paths(view);
-    let navigation = nav::build(view, &planned);
+    render_with_brand(view, ctx, info, previous, None)
+}
+
+/// Renders a [`Site`] from `view`, a validated [`RenderContext`], [`BuildInfo`], an optional
+/// earlier [`EditionInfo`] for `changes.html`, and an optional [`brand::BrandConfig`].
+///
+/// # Errors
+///
+/// Returns [`WorkbookError`] if any register cell exceeds the Excel cell character limit.
+pub fn render_with_brand(
+    view: &LabelledView,
+    ctx: &RenderContext,
+    info: &BuildInfo,
+    previous: Option<&EditionInfo>,
+    brand_cfg: Option<&brand::BrandConfig>,
+) -> Result<Site, crate::xlsx::WorkbookError> {
+    let planned = planned_paths_with_brand(view, brand_cfg);
+    let mut navigation = nav::build(view, &planned);
+    if let Some(cfg) = brand_cfg {
+        navigation.wiki.brand = cfg.header();
+    }
     let mut site = Site::new();
     let index_html = home::render_page(view, ctx, &navigation, &planned);
     site.insert(home::OUTPUT_PATH, index_html.into_bytes());
@@ -329,6 +361,14 @@ pub fn render_with_previous(
     );
     site.insert("assets/strings.js", strings::js().into_bytes());
     site.insert("assets/app.css", APP_CSS.as_bytes().to_vec());
+    let brand_css = brand_cfg.map_or_else(
+        || brand::DEFAULT_BRAND_CSS.to_owned(),
+        brand::BrandConfig::render_css,
+    );
+    site.insert(brand::BRAND_CSS_PATH, brand_css.into_bytes());
+    if let Some(logo) = brand_cfg.and_then(|b| b.logo.as_ref()) {
+        site.insert(&logo.path, logo.bytes.clone());
+    }
     site.insert("assets/app.js", APP_JS.as_bytes().to_vec());
     site.insert(DAY_JS_PATH, DAY_JS.as_bytes().to_vec());
     site.insert(xlsx::OUTPUT_PATH, xlsx::render(view, info.workbook_epoch)?);

@@ -281,11 +281,203 @@ mod charts {
         for (path, bytes) in site.files() {
             if path.starts_with("a/") && path.ends_with(".html") {
                 let html = std::str::from_utf8(bytes).unwrap();
-                assert!(!html.contains("chart-row"), "{path} is a category page");
+                if path == "a/rte.html" {
+                    assert!(
+                        html.contains("chart-row"),
+                        "{path} renders CALC-02 waterfall"
+                    );
+                } else {
+                    assert!(!html.contains("chart-row"), "{path} has no calc waterfall");
+                }
                 for bad in ["<text", "<script>", " style=\""] {
                     assert!(!html.contains(bad), "{path} has {bad}");
                 }
             }
+        }
+    }
+
+    fn synthetic_typed_page(id: &str, area: &str, subarea: &str, kind: &str) -> String {
+        format!(
+            "+++\nid = \"{id}\"\ntitle = \"Synthetic {kind} page {id}\"\narea = \"{area}\"\nsubarea = \"{subarea}\"\ntype = \"{kind}\"\nstage = 1\nreadiness = \"SYNTHETIC-NOW\"\nstatus = \"draft\"\nas_of = 2026-03-01\nhandling = [\"public\"]\nterms = []\nquestions = []\nconflicts = []\nvolatility = \"V2\"\n+++\n\n## Purpose\n\nSynthetic purpose of {id}.\n\n## The rule\n\nSynthetic rule.\n\n## How it works\n\nSynthetic body.\n\n## Worked example\n\nSynthetic example.\n\n## Never confuse\n\nSynthetic distinction.\n\n## Company calibration\n\nSynthetic calibration.\n\n## Sources\n\n## Change note\n\n- NEW_KNOWLEDGE, 2026-03-01: Added synthetic page.\n"
+        )
+    }
+
+    /// Parses `<title>Label: Count</title>` entries inside `<svg class="wk-donut" ...>`.
+    fn donut_slice_counts(html: &str) -> Vec<(String, usize)> {
+        let start = html.find("<svg class=\"wk-donut\"").unwrap();
+        let svg_tail = &html[start..];
+        let svg = &svg_tail[..svg_tail.find("</svg>").unwrap()];
+        svg.split("<title>")
+            .skip(1)
+            .map(|chunk| {
+                let title = chunk.split("</title>").next().unwrap();
+                let (label, count) = title.rsplit_once(": ").unwrap();
+                (label.to_owned(), count.parse::<usize>().unwrap())
+            })
+            .collect()
+    }
+
+    /// Parses `<div class="wk-donut-center" ...><strong>N</strong>` total.
+    fn donut_center_total(html: &str) -> usize {
+        let start = html.find("class=\"wk-donut-center\"").unwrap();
+        let tail = &html[start..];
+        let after_strong = &tail[tail.find("<strong>").unwrap() + "<strong>".len()..];
+        let raw = after_strong.split("</strong>").next().unwrap();
+        raw.replace(',', "").parse::<usize>().unwrap()
+    }
+
+    /// Parses legend counts from `<ul class="wk-donut-legend">...</ul>`.
+    fn donut_legend_entries(html: &str) -> Vec<(String, usize, String)> {
+        let start = html.find("<ul class=\"wk-donut-legend\">").unwrap();
+        let tail = &html[start..];
+        let list = &tail[..tail.find("</ul>").unwrap()];
+        list.split("<li>")
+            .skip(1)
+            .map(|li| {
+                let swatch_marker = "class=\"wk-swatch ";
+                let sw_start = li.find(swatch_marker).unwrap() + swatch_marker.len();
+                let swatch = li[sw_start..].split('"').next().unwrap().to_owned();
+                let lbl_marker = "<span class=\"wk-dl-lbl\">";
+                let lbl_start = li.find(lbl_marker).unwrap() + lbl_marker.len();
+                let label = li[lbl_start..].split("</span>").next().unwrap().to_owned();
+                let val_marker = "<span class=\"wk-dl-val\">";
+                let val_start = li.find(val_marker).unwrap() + val_marker.len();
+                let val_raw = li[val_start..].split(' ').next().unwrap();
+                let count = val_raw.replace(',', "").parse::<usize>().unwrap();
+                (label, count, swatch)
+            })
+            .collect()
+    }
+
+    #[test]
+    fn page_type_donuts_count_all_nine_page_types_and_match_center_total() {
+        const ALL_AREA: &str = "\n[[area]]\ncode = \"all\"\nslug = \"all-types\"\nname = \"All types\"\nsummary = \"Synthetic area holding every page type\"\nsubareas = [\"mix\"]\n";
+        let mut tree = tree_with(|toml, claims| (format!("{toml}{ALL_AREA}"), claims.to_owned()));
+        tree.insert_dir("corpus/pages/all-types");
+        tree.insert_dir("corpus/pages/all-types/mix");
+
+        let all_types = [
+            ("concept", "Overview"),
+            ("procedure", "Procedure"),
+            ("reference", "Reference"),
+            ("case", "Case study"),
+            ("clause-card", "Rule summary"),
+            ("calc", "Worked calculation"),
+            ("checklist", "Checklist"),
+            ("template", "Template"),
+            ("brief", "Decision brief"),
+        ];
+        for (idx, (ty, _)) in all_types.iter().enumerate() {
+            let id = format!("all-mix-{:02}", idx + 1);
+            tree.insert_bytes(
+                format!("corpus/pages/all-types/mix/{id}.md"),
+                synthetic_typed_page(&id, "all", "mix", ty).into_bytes(),
+            );
+        }
+
+        let (_model, view) = load_view(tree);
+        let expected_home_total = view.pages().len();
+        let site = render(&view, &BuildInfo::default()).unwrap();
+        let brand_css = page(&site, "assets/brand.css");
+
+        // 1. Home donut counts every page in the library across all 9 page types.
+        let home_html = page(&site, "index.html");
+        let home_center = donut_center_total(&home_html);
+        let home_slices = donut_slice_counts(&home_html);
+        let home_legend = donut_legend_entries(&home_html);
+        assert_eq!(home_center, expected_home_total);
+        assert_eq!(
+            home_slices.iter().map(|(_, n)| *n).sum::<usize>(),
+            home_center,
+            "home donut slices must sum to center total: slices={home_slices:?}"
+        );
+        assert_eq!(
+            home_legend.iter().map(|(_, n, _)| *n).sum::<usize>(),
+            home_center,
+            "home donut legend must sum to center total: legend={home_legend:?}"
+        );
+        for (_, label) in all_types {
+            assert!(
+                home_slices.iter().any(|(l, n)| l == label && *n >= 1),
+                "home donut missing `{label}` slice: {home_slices:?}"
+            );
+            assert!(
+                home_legend.iter().any(|(l, n, _)| l == label && *n >= 1),
+                "home legend missing `{label}` entry: {home_legend:?}"
+            );
+        }
+
+        // 2. Area donut counts all 9 page types in `a/all.html` with exact sum and styled swatches.
+        let area_html = page(&site, "a/all.html");
+        let area_center = donut_center_total(&area_html);
+        let area_slices = donut_slice_counts(&area_html);
+        let area_legend = donut_legend_entries(&area_html);
+        assert_eq!(area_center, 9);
+        assert_eq!(
+            area_slices.iter().map(|(_, n)| *n).sum::<usize>(),
+            9,
+            "area donut slices must sum to 9: slices={area_slices:?}"
+        );
+        assert_eq!(
+            area_legend.iter().map(|(_, n, _)| *n).sum::<usize>(),
+            9,
+            "area donut legend must sum to 9: legend={area_legend:?}"
+        );
+        for (_, label) in all_types {
+            assert!(
+                area_slices.iter().any(|(l, n)| l == label && *n == 1),
+                "area donut missing `{label}` slice: {area_slices:?}"
+            );
+            let entry = area_legend
+                .iter()
+                .find(|(l, _, _)| l == label)
+                .unwrap_or_else(|| panic!("area legend missing `{label}`: {area_legend:?}"));
+            assert_eq!(entry.1, 1);
+            assert!(
+                brand_css.contains(&format!(".wk-donut-seg.{}", entry.2)),
+                "brand.css missing .wk-donut-seg.{}",
+                entry.2
+            );
+            assert!(
+                brand_css.contains(&format!(".wk-swatch.{}", entry.2)),
+                "brand.css missing .wk-swatch.{}",
+                entry.2
+            );
+        }
+    }
+
+    #[test]
+    fn forced_colors_defines_fallbacks_for_all_nine_donut_series() {
+        let theme_css = include_str!("../assets/theme.css");
+        let forced_start = theme_css
+            .find("@media (forced-colors: active)")
+            .expect("theme.css must include @media (forced-colors: active)");
+        let forced_tail = &theme_css[forced_start..];
+        let forced_end = forced_tail
+            .find("@media print")
+            .unwrap_or(forced_tail.len());
+        let forced_block = &forced_tail[..forced_end];
+
+        for n in 2..=9 {
+            let token = format!("--chart-{n}:");
+            assert!(
+                forced_block.contains(&token),
+                "theme.css @media (forced-colors: active) missing {token} fallback"
+            );
+        }
+        for n in 1..=9 {
+            assert!(
+                theme_css.contains(&format!(
+                    ".wk-donut-seg.c{n} {{ stroke: var(--chart-{n}, CanvasText); }}"
+                )),
+                "theme.css .wk-donut-seg.c{n} must specify a CanvasText stroke fallback"
+            );
+            assert!(
+                theme_css.contains(&format!(
+                    ".wk-swatch.c{n} {{ background-color: var(--chart-{n}, CanvasText); }}"
+                )),
+                "theme.css .wk-swatch.c{n} must specify a CanvasText background fallback"
+            );
         }
     }
 }

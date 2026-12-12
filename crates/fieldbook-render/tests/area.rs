@@ -308,4 +308,41 @@ mod area {
         );
         assert!(!crumbs.contains("Areas"), "{crumbs}");
     }
+
+    #[test]
+    fn area_claim_kpi_shows_actual_verification_state_and_never_misstates_zero_supported() {
+        let site = built();
+
+        // `est` has 3 unchecked claims and 0 supported claims in corpus-mini.
+        let est = page(&site, "a/est.html");
+        let est_main = main_of(&est);
+        assert!(
+            !est_main.contains("Primary-source backed"),
+            "area with 0 supported claims must not display Primary-source backed: {est_main}"
+        );
+        assert!(
+            est_main.contains("<span class=\"wk-kpi-sub\">0 supported · 3 unchecked</span>"),
+            "expected actual verification state in est KPI: {est_main}"
+        );
+
+        // `cmp` has 1 supported and 1 unchecked claim in corpus-mini.
+        let cmp = page(&site, "a/cmp.html");
+        let cmp_main = main_of(&cmp);
+        assert!(
+            cmp_main.contains("<span class=\"wk-kpi-sub\">1 supported · 1 unchecked</span>"),
+            "expected mixed verification state in cmp KPI: {cmp_main}"
+        );
+
+        // `tst` has 0 claims.
+        let tst = page(&site, "a/tst.html");
+        let tst_main = main_of(&tst);
+        assert!(
+            !tst_main.contains("Primary-source backed"),
+            "area with 0 claims must not display Primary-source backed: {tst_main}"
+        );
+        assert!(
+            tst_main.contains("<span class=\"wk-kpi-sub\">No claims</span>"),
+            "expected No claims in tst KPI: {tst_main}"
+        );
+    }
 }

@@ -658,17 +658,28 @@ mod frame {
             &[],
         );
         for area in areas {
-            let link = format!(
-                "<a href=\"{}\">{} <em>{}</em></a>",
-                area.href, area.label, area.count
+            let href_attr = format!("href=\"{}\"", area.href);
+            let pos = home
+                .find(&href_attr)
+                .unwrap_or_else(|| panic!("sidebar lacks `{href_attr}`"));
+            let end = home[pos..].find("</a>").map_or(home.len(), |off| pos + off);
+            let entry = &home[pos..end];
+            assert!(
+                entry.contains(&area.label) && entry.contains(&format!("<em>{}</em>", area.count)),
+                "sidebar entry `{}` lacks label `{}` or count `{}`: {entry}",
+                area.href,
+                area.label,
+                area.count
             );
-            assert!(home.contains(&link), "sidebar lacks `{link}`");
         }
         assert!(
             !home.contains("class=\"wk-subs\""),
             "no area is current on home"
         );
-        assert!(home.contains("<a href=\"index.html\" aria-current=\"page\">Home</a>"));
+        assert!(
+            home.contains("<a href=\"index.html\" aria-current=\"page\">")
+                && home.contains("Home</span></a>")
+        );
 
         let est = areas.iter().find(|a| a.code == "est").unwrap();
         assert!(!est.subareas.is_empty());
@@ -682,9 +693,10 @@ mod frame {
             &[],
         );
         assert!(on_area.contains(&format!(
-            "<a href=\"../{}\" aria-current=\"page\">{} <em>{}</em></a>",
-            est.href, est.label, est.count
+            "<a href=\"../{}\" aria-current=\"page\">",
+            est.href
         )));
+        assert!(on_area.contains(&format!("{}</span> <em>{}</em></a>", est.label, est.count)));
         assert_eq!(on_area.matches("class=\"wk-subs\"").count(), 1);
         for sub in &est.subareas {
             assert!(on_area.contains(&format!("{} <em>{}</em>", sub.label, sub.count)));
