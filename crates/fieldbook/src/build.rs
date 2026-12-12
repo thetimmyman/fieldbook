@@ -14,15 +14,15 @@ use fieldbook_core::edition::EditionInfo;
 use fieldbook_core::egress::{
     self, Allowed, Decision, Delivery, Denial, Dest, LabelledView, Shipped, Transfer,
 };
-use fieldbook_core::labels::{self, ItemRef, MarkingRules};
+use fieldbook_core::labels::{self, ItemRef};
 use fieldbook_core::policy::EffectivePolicy;
-use fieldbook_render::brand::BrandConfig;
 use fieldbook_render::lint::{self, OriginalNames};
 use fieldbook_render::meta::{BuildInfo, MetadataError, RenderContext};
 use fieldbook_render::site::{self, Site};
 use fieldbook_render::source;
 
 use crate::cli::{BuildArgs, EXIT_FINDINGS, EXIT_IO, EXIT_OK, EXIT_USAGE};
+use crate::io::brand::{BrandAdmissionContext, LoadedBrand};
 use crate::io::dirs::{self, BuildRoot};
 use crate::io::{Audited, Error, out, state, tree};
 use crate::since::{self, SinceError};
@@ -187,7 +187,7 @@ fn build_plan_from_site(
         Sha256::digest(&marker_bytes).as_str().to_owned(),
     ));
 
-    let rules = MarkingRules::default();
+    let rules = eff.marking_rules();
     let mut markings: Option<LabelSet> = None;
     let mut note_markings = |bytes: &[u8]| {
         if let Ok(text) = std::str::from_utf8(bytes)
@@ -347,9 +347,12 @@ pub fn plan_edition_with_previous(
     )
 }
 
+/// Like [`plan_edition_with_previous`], applying an optional [`LoadedBrand`] overlay after
+/// admitting its combined provenance [`LabelSet`] against [`Dest::Edition`] before any branded
+/// rendering occurs.
 #[expect(
     clippy::too_many_arguments,
-    reason = "shares the plan_edition_with_previous arguments plus an optional brand overlay"
+    reason = "shares the plan_edition_with_previous arguments plus an optional admitted brand overlay"
 )]
 pub fn plan_edition_with_brand(
     view: &LabelledView,
@@ -361,8 +364,24 @@ pub fn plan_edition_with_brand(
     shipped: Shipped,
     originals: BTreeMap<String, Vec<u8>>,
     previous: Option<&EditionInfo>,
-    brand_cfg: Option<&BrandConfig>,
+    brand: Option<&LoadedBrand>,
 ) -> Result<Result<BuildPlan, Denial>, BuildPlanError> {
+    let effective_labels = match brand {
+        Some(loaded) => labels.union(loaded.labels()),
+        None => labels.clone(),
+    };
+    // Admit the combined Corpus + brand overlay label set before rendering any branded bytes.
+    if let Decision::Denied(denial) = egress::check(
+        eff,
+        &Dest::Edition,
+        Some(&effective_labels),
+        None,
+        now,
+        shipped,
+    ) {
+        return Ok(Err(denial));
+    }
+    let brand_cfg = brand.map(LoadedBrand::config);
     let context = site::render_context(view, info).map_err(BuildPlanError::Metadata)?;
     let site = site::render_with_brand(view, &context, info, previous, brand_cfg).map_err(|e| {
         BuildPlanError::Lint(vec![Diagnostic::new(
@@ -376,7 +395,16 @@ pub fn plan_edition_with_brand(
     })?;
     let names = OriginalNames(originals.keys().cloned().collect());
     build_plan_from_site(
-        view, context, site, originals, &names, out_dir, eff, labels, now, shipped,
+        view,
+        context,
+        site,
+        originals,
+        &names,
+        out_dir,
+        eff,
+        &effective_labels,
+        now,
+        shipped,
     )
 }
 
@@ -535,13 +563,24 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
             .filter(|v| !v.is_empty())
             .map(PathBuf::from)
     });
-    let brand_cfg = match brand_dir
-        .as_deref()
-        .map(crate::io::brand::load_brand_dir)
-        .transpose()
-    {
-        Ok(b) => b,
-        Err(outcome) => return outcome,
+    let world_policy = world.effective_policy();
+    let loaded_brand = match brand_dir.as_deref() {
+        Some(dir) => {
+            let loaded_policy = match world_policy.state() {
+                fieldbook_core::policy::PolicyState::Loaded(p) => Some(p),
+                _ => None,
+            };
+            let ctx = BrandAdmissionContext {
+                marking_rules: world_policy.marking_rules(),
+                has_company_store: world.has_company_store(),
+                policy: loaded_policy,
+            };
+            match crate::io::brand::load_brand_dir(dir, &ctx) {
+                Ok(b) => Some(b),
+                Err(outcome) => return outcome,
+            }
+        }
+        None => None,
     };
 
     // 0. Read `--since` before any write: a refused value must leave the tree and the journal
@@ -637,7 +676,11 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
     };
     let now = world.now();
     let shipped = egress::shipped(journal.last_time_of(Kind::AuditExport), now);
-    let eff = EffectivePolicy::floor(false);
+    let eff = if loaded_brand.is_some() {
+        world_policy
+    } else {
+        EffectivePolicy::floor(false)
+    };
 
     // 5. Select the edition view (`Dest::Edition`).
     let selection = match egress::check(&eff, &Dest::Edition, None, None, now, shipped) {
@@ -687,7 +730,7 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
         shipped,
         originals,
         previous.as_ref(),
-        brand_cfg.as_ref(),
+        loaded_brand.as_ref(),
     ) {
         Ok(Ok(plan)) => plan,
         Ok(Err(denial)) => {
@@ -706,12 +749,23 @@ pub fn run_with_info(args: &BuildArgs, world: &dyn World, info: &BuildInfo) -> O
                     code: j_err.exit_code(),
                 };
             }
+            let mut stderr = format!(
+                "error[{}]: edition build refused ({})\n",
+                denial.code, denial.reason
+            );
+            if let Some(brand) = &loaded_brand {
+                for input in brand.inputs() {
+                    if let Some(issue) = input.issue() {
+                        stderr.push_str(&format!(
+                            "note: brand overlay input `{}`: {issue}\n",
+                            input.input_name()
+                        ));
+                    }
+                }
+            }
             return Outcome {
                 stdout: String::new(),
-                stderr: format!(
-                    "error[{}]: edition build refused ({})\n",
-                    denial.code, denial.reason
-                ),
+                stderr,
                 code: EXIT_USAGE,
             };
         }

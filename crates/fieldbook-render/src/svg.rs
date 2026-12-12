@@ -5,6 +5,10 @@
 //! labels, values and the legend are HTML beside the plot.
 
 use fieldbook_core::schema::Verification;
+use fieldbook_core::schema::vocab::PageType;
+use fieldbook_core::strings;
+
+use crate::meta::format_comma_separated;
 
 /// Hundredths of a viewBox unit across the 100-unit track, so widths sum exactly.
 const TRACK_HUNDREDTHS: usize = 10_000;
@@ -53,6 +57,31 @@ impl CoverageCounts {
             "No claims".to_owned()
         } else {
             format!("{} of {} supported", self.supported, self.total())
+        }
+    }
+
+    /// Honest KPI subtitle naming the actual verification state (never claims support when zero).
+    #[must_use]
+    pub fn kpi_subtitle(&self) -> String {
+        if self.total() == 0 {
+            return "No claims".to_owned();
+        }
+        let supported = format!("{} supported", format_comma_separated(self.supported));
+        let mut others = Vec::new();
+        for (count, word) in [
+            (self.unchecked, "unchecked"),
+            (self.contradicted, "contradicted"),
+            (self.stale, "stale"),
+            (self.unresolved, "unresolved"),
+        ] {
+            if count > 0 {
+                others.push(format!("{} {word}", format_comma_separated(count)));
+            }
+        }
+        if others.is_empty() {
+            supported
+        } else {
+            format!("{supported} · {}", others.join(", "))
         }
     }
 
@@ -334,22 +363,35 @@ pub fn horizontal_bar_svg(value: usize, max: usize, tone_class: &str) -> String 
 /// via `pathLength="100"` so `stroke-dasharray` and `stroke-dashoffset` are exact percentages).
 #[must_use]
 pub fn donut_svg(slices: &[(&str, usize, &str)], aria_label: &str) -> String {
+    /// Minimum hundredths-of-a-circle slot reserved for each nonzero slice when multiple slices
+    /// exist, so rare page types (e.g. 4 procedures among 1,809 pages) stay visible without
+    /// rounding to zero or drifting past 100.
+    const MIN_DONUT_HUNDREDTHS: usize = 100;
+
     let esc_label = crate::links::escape_html(aria_label);
     let total: usize = slices.iter().map(|(_, c, _)| *c).sum();
     let mut out = format!(
         "<svg class=\"wk-donut\" viewBox=\"0 0 120 120\" focusable=\"false\" role=\"img\" aria-label=\"{esc_label}\"><circle class=\"wk-donut-track\" cx=\"60\" cy=\"60\" r=\"42\" pathLength=\"100\"/>"
     );
     if total > 0 {
-        let mut offset_h: usize = 0;
         let nonzero: Vec<&(&str, usize, &str)> = slices.iter().filter(|(_, c, _)| *c > 0).collect();
-        for (idx, (name, count, class)) in nonzero.iter().enumerate() {
-            let len_h = if idx + 1 == nonzero.len() {
-                TRACK_HUNDREDTHS.saturating_sub(offset_h)
-            } else {
-                ((*count).saturating_mul(TRACK_HUNDREDTHS) + total / 2)
-                    .checked_div(total)
-                    .unwrap_or(0)
-            };
+        let floor_h = if nonzero.len() > 1
+            && nonzero.len().saturating_mul(MIN_DONUT_HUNDREDTHS) < TRACK_HUNDREDTHS
+        {
+            MIN_DONUT_HUNDREDTHS
+        } else {
+            0
+        };
+        let share = TRACK_HUNDREDTHS.saturating_sub(nonzero.len().saturating_mul(floor_h));
+        let mut running = 0usize;
+        let mut floors = 0usize;
+        let mut at = 0usize;
+        for (name, count, class) in &nonzero {
+            running = running.saturating_add(*count);
+            floors = floors.saturating_add(floor_h);
+            // Round each edge from the cumulative running count so slices never drift past 100.
+            let edge = floors + (2 * running * share + total) / (2 * total);
+            let len_h = edge.saturating_sub(at);
             if len_h == 0 {
                 continue;
             }
@@ -360,19 +402,106 @@ pub fn donut_svg(slices: &[(&str, usize, &str)], aria_label: &str) -> String {
                 len_h
             };
             let rest_h = TRACK_HUNDREDTHS.saturating_sub(draw_h);
-            // Offset starts at 12 o'clock (transform="rotate(-90 60 60)" on the SVG or circle).
+            // Offset starts at 12 o'clock (transform="rotate(-90 60 60)" on the circle).
             let esc_name = crate::links::escape_html(name);
             out.push_str(&format!(
                 "<circle class=\"wk-donut-seg {class}\" cx=\"60\" cy=\"60\" r=\"42\" pathLength=\"100\" transform=\"rotate(-90 60 60)\" stroke-dasharray=\"{} {}\" stroke-dashoffset=\"-{}\"><title>{esc_name}: {count}</title></circle>",
                 units(draw_h),
                 units(rest_h),
-                units(offset_h),
+                units(at),
             ));
-            offset_h = offset_h.saturating_add(len_h).min(TRACK_HUNDREDTHS);
+            at = edge;
         }
     }
     out.push_str("</svg>");
     out
+}
+
+/// One row in the HTML legend beside a page-type donut chart.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DonutLegendItem {
+    /// Plain display name of the page type.
+    pub label: &'static str,
+    /// Comma-separated count of pages of this type.
+    pub count_text: String,
+    /// Whole-percent share of the chart denominator (e.g. `"42%"`).
+    pub pct_text: String,
+    /// Swatch and SVG slice CSS class (`"c1"`..`"c9"`).
+    pub swatch_class: &'static str,
+}
+
+/// Swatch CSS class for each of the nine v1 [`PageType`] variants.
+const fn page_type_swatch(pt: PageType) -> &'static str {
+    match pt {
+        PageType::Concept => "c1",
+        PageType::ClauseCard => "c2",
+        PageType::Reference => "c3",
+        PageType::Brief => "c4",
+        PageType::Checklist => "c5",
+        PageType::Case => "c6",
+        PageType::Procedure => "c7",
+        PageType::Calc => "c8",
+        PageType::Template => "c9",
+    }
+}
+
+/// Builds the page-type donut SVG, formatted center total, and legend over EVERY supported
+/// [`PageType`] so the slices, center total, and legend percentages always share the exact same
+/// denominator.
+#[must_use]
+pub fn page_type_donut(
+    page_types: impl IntoIterator<Item = PageType>,
+    aria_prefix: &str,
+) -> (String, String, Vec<DonutLegendItem>) {
+    let mut counts = [0usize; PageType::ALL.len()];
+    let mut total = 0usize;
+    for pt in page_types {
+        total += 1;
+        if let Some(idx) = PageType::ALL.iter().position(|&candidate| candidate == pt) {
+            counts[idx] += 1;
+        }
+    }
+
+    let mut raw: Vec<(&'static str, usize, &'static str)> = PageType::ALL
+        .iter()
+        .enumerate()
+        .filter_map(|(idx, &pt)| {
+            let count = counts[idx];
+            (count > 0).then_some((strings::page_type_name(pt), count, page_type_swatch(pt)))
+        })
+        .collect();
+    raw.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(b.0)));
+
+    let slice_sum: usize = raw.iter().map(|(_, n, _)| *n).sum();
+    debug_assert_eq!(slice_sum, total);
+
+    let aria = format!(
+        "{aria_prefix}: {}",
+        raw.iter()
+            .map(|(lbl, n, _)| format!("{n} {lbl}"))
+            .collect::<Vec<_>>()
+            .join(", ")
+    );
+    let svg = if slice_sum == 0 {
+        String::new()
+    } else {
+        donut_svg(&raw, &aria)
+    };
+    let legend = raw
+        .iter()
+        .map(|&(label, count, swatch_class)| {
+            let pct = (count.saturating_mul(100) + slice_sum / 2)
+                .checked_div(slice_sum)
+                .unwrap_or(0);
+            DonutLegendItem {
+                label,
+                count_text: format_comma_separated(count),
+                pct_text: format!("{pct}%"),
+                swatch_class,
+            }
+        })
+        .collect();
+    (svg, format_comma_separated(slice_sum), legend)
 }
 
 #[cfg(test)]
@@ -409,5 +538,57 @@ mod tests {
         let hbar = horizontal_bar_svg(40, 100, "tone-blue");
         assert!(hbar.contains("aria-hidden=\"true\""));
         assert!(!hbar.contains("style="));
+    }
+
+    #[test]
+    fn donut_keeps_rare_slice_visible() {
+        use fieldbook_core::schema::vocab::PageType;
+        use fieldbook_core::strings;
+
+        let proc_name = strings::page_type_name(PageType::Procedure);
+        // 4 procedures among 1,809 total pages (0.22%) must still produce a drawn <circle>.
+        let donut = donut_svg(
+            &[
+                (strings::page_type_name(PageType::ClauseCard), 1_200, "c2"),
+                (strings::page_type_name(PageType::Concept), 605, "c1"),
+                (proc_name, 4, "c7"),
+            ],
+            "Mix",
+        );
+        assert_eq!(donut.matches("<circle class=\"wk-donut-seg ").count(), 3);
+        assert!(donut.contains(&format!("<title>{proc_name}: 4</title>")));
+    }
+
+    #[test]
+    fn kpi_subtitle_reports_exact_verification_states() {
+        use super::CoverageCounts;
+        assert_eq!(CoverageCounts::default().kpi_subtitle(), "No claims");
+        assert_eq!(
+            CoverageCounts {
+                supported: 12,
+                ..Default::default()
+            }
+            .kpi_subtitle(),
+            "12 supported"
+        );
+        assert_eq!(
+            CoverageCounts {
+                unchecked: 610,
+                ..Default::default()
+            }
+            .kpi_subtitle(),
+            "0 supported · 610 unchecked"
+        );
+        assert_eq!(
+            CoverageCounts {
+                supported: 3,
+                unchecked: 4,
+                contradicted: 1,
+                stale: 2,
+                unresolved: 1,
+            }
+            .kpi_subtitle(),
+            "3 supported · 4 unchecked, 1 contradicted, 2 stale, 1 unresolved"
+        );
     }
 }

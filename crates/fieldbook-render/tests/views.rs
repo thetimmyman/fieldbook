@@ -320,4 +320,85 @@ mod views {
             );
         }
     }
+
+    #[test]
+    fn filtered_views_scope_claims_and_questions_to_their_pages_and_show_actual_verification() {
+        // Add a cited claim and linked open question to `mkt-program-one` (PGM view), while
+        // `mkt-peer-alpha` (CPT view) cites `CL-EST-0003` and `mkt-company-one` (CPY view)
+        // cites nothing and links no question.
+        let mut tree = mkt_tree();
+        let pgm_page = synthetic_page(
+            "mkt-program-one",
+            "Synthetic page mkt-program-one",
+            "mkt",
+            "programs",
+            "concept",
+            "1",
+            "Synthetic program rule [@CL-EST-0001; @CL-EST-0003].",
+        )
+        .replace("questions = []", "questions = [\"Q-001\"]");
+        insert_page(
+            &mut tree,
+            "corpus/pages/markets/programs",
+            "mkt-program-one",
+            pgm_page,
+        );
+
+        let site = built(tree);
+
+        // PGM view over MKT: eyebrow names the view over MKT; counts its 2 cited unchecked claims
+        // and 1 linked open question instead of comparing "PGM" against register `area`.
+        let pgm = page(&site, "a/pgm.html");
+        let pgm_main = main_of(&pgm);
+        assert!(
+            pgm_main.contains("<div class=\"wk-eyebrow\">PGM · VIEW OVER MKT</div>"),
+            "filtered view eyebrow must name its target area: {pgm_main}"
+        );
+        assert!(
+            !pgm_main.contains("Primary-source backed"),
+            "filtered view with 0 supported claims must not claim Primary-source backed: {pgm_main}"
+        );
+        assert!(
+            pgm_main.contains("<span class=\"wk-kpi-lbl\">Cited claims</span>")
+                && pgm_main.contains("<strong class=\"wk-kpi-val\">2</strong>")
+                && pgm_main.contains("<span class=\"wk-kpi-sub\">0 supported · 2 unchecked</span>"),
+            "PGM must report its 2 cited unchecked claims: {pgm_main}"
+        );
+        assert!(
+            pgm_main.contains("<span>Claims cited in this view</span>"),
+            "PGM coverage footer must explicitly scope coverage to the view: {pgm_main}"
+        );
+        assert!(
+            pgm_main.contains("<span class=\"wk-kpi-lbl\">Linked questions</span>")
+                && pgm_main.contains("<strong class=\"wk-kpi-val\">1</strong>")
+                && pgm_main.contains("<span class=\"wk-kpi-sub\">Linked in this view</span>"),
+            "PGM must report its 1 linked open question: {pgm_main}"
+        );
+
+        // CPT view over MKT cites 1 unchecked claim (`CL-EST-0003`) and 0 questions.
+        let cpt = page(&site, "a/cpt.html");
+        let cpt_main = main_of(&cpt);
+        assert!(
+            cpt_main.contains("<div class=\"wk-eyebrow\">CPT · VIEW OVER MKT</div>"),
+            "{cpt_main}"
+        );
+        assert!(
+            cpt_main.contains("<span class=\"wk-kpi-sub\">0 supported · 1 unchecked</span>"),
+            "CPT must report its 1 cited unchecked claim: {cpt_main}"
+        );
+
+        // CPY view over MKT cites 0 claims and links 0 questions: must state so plainly without
+        // claiming "Primary-source backed" and without rendering an empty coverage bar.
+        let cpy = page(&site, "a/cpy.html");
+        let cpy_main = main_of(&cpy);
+        assert!(!cpy_main.contains("Primary-source backed"), "{cpy_main}");
+        assert!(
+            cpy_main.contains("<span class=\"wk-kpi-sub\">No claims cited in view</span>"),
+            "{cpy_main}"
+        );
+        assert!(
+            !cpy_main.contains("wk-viz-foot"),
+            "view with 0 cited claims must omit coverage footer: {cpy_main}"
+        );
+    }
 }

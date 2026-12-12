@@ -3218,6 +3218,197 @@ mod tests {
         assert!(!repo.path().join("out/dist").exists(), "out/dist exists");
     }
 
+    #[test]
+    fn real_branded_build_packages_through_site_allowlist_and_links_assets() {
+        /// Minimal valid synthetic 1x1 PNG image bytes.
+        const SYNTHETIC_PNG: &[u8] = &[
+            0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48,
+            0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00,
+            0x00, 0x1f, 0x15, 0xc4, 0x89, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x44, 0x41, 0x54, 0x78,
+            0x9c, 0x63, 0x60, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0xe5, 0x27, 0xde, 0xfc, 0x00,
+            0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
+        ];
+        const SYNTHETIC_CSS: &str =
+            "/* synthetic public brand stylesheet */\n.wk-brand b { letter-spacing: 0.02em; }\n";
+
+        struct RealBrandedStage {
+            brand_dir: std::path::PathBuf,
+            browser: String,
+        }
+
+        impl Stage for RealBrandedStage {
+            fn git(&mut self, root: &Path, args: &[&str]) -> Result<String, String> {
+                Ok(crate::proc::git(root, args)?.trim().to_owned())
+            }
+
+            fn check(&mut self, _root: &Path, _today: &str) -> Result<RunOutput, String> {
+                Ok(RunOutput {
+                    code: 0,
+                    stdout: b"synthetic check output\n".to_vec(),
+                    stderr: Vec::new(),
+                })
+            }
+
+            fn build(&mut self, root: &Path, epoch: i64, sha: &str) -> Result<RunOutput, String> {
+                let now = civil_utc(epoch).map_err(|e| e.to_string())?;
+                let info = fieldbook_render::meta::BuildInfo {
+                    built: Some(now.date),
+                    commit: Some(sha.to_owned()),
+                    workbook_epoch: epoch,
+                    profile: fieldbook_render::meta::BuildProfile::Silent,
+                };
+                let world = fieldbook::io::tree::Disk::with_state(root, root.join(".fieldbook"));
+                let args = fieldbook::cli::BuildArgs {
+                    out: std::path::PathBuf::from("out"),
+                    watch: false,
+                    since: None,
+                    brand: Some(self.brand_dir.clone()),
+                };
+                let outcome = fieldbook::build::run_with_info(&args, &world, &info);
+                Ok(RunOutput {
+                    code: i32::from(outcome.code),
+                    stdout: outcome.stdout.into_bytes(),
+                    stderr: outcome.stderr.into_bytes(),
+                })
+            }
+
+            fn harness(&mut self, root: &Path) -> Result<RunOutput, String> {
+                let site = read_disk_tree(&root.join("out/edition")).map_err(|e| e.to_string())?;
+                let originals =
+                    read_disk_tree(&root.join("out/originals")).map_err(|e| e.to_string())?;
+                let pages = site.keys().filter(|p| p.ends_with(".html")).count();
+                let texts = originals
+                    .keys()
+                    .filter(|p| p.ends_with(".html.txt"))
+                    .count();
+                write(
+                    root,
+                    "out/harness/network-silence-summary.txt",
+                    summary_for("edition-001", &self.browser, pages, texts).as_bytes(),
+                );
+                Ok(RunOutput {
+                    code: 0,
+                    stdout: Vec::new(),
+                    stderr: Vec::new(),
+                })
+            }
+        }
+
+        let repo = fixture_repo();
+        // Add the three workbook template CSVs from corpus-mini so the real `fieldbook build`
+        // renders every file required by `REQUIRED_FILES` (`templates/*.xlsx`).
+        let templates_src = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../tests/fixtures/corpus-mini/corpus/templates/workbooks");
+        for name in [
+            "90-day-plan.csv",
+            "assumption-register.csv",
+            "discovery-log.csv",
+        ] {
+            let bytes = fs::read(templates_src.join(name)).expect("read template csv");
+            write(
+                repo.path(),
+                &format!("corpus/templates/workbooks/{name}"),
+                &bytes,
+            );
+        }
+        commit_all(repo.path());
+
+        let brand_tmp = tempfile::tempdir().expect("brand tempdir");
+        let brand_dir = brand_tmp.path().join("public-brand");
+        fs::create_dir_all(&brand_dir).expect("mkdir brand");
+        fs::write(brand_dir.join("logo.png"), SYNTHETIC_PNG).expect("write logo");
+        fs::write(brand_dir.join("brand.css"), SYNTHETIC_CSS).expect("write css");
+        let logo_sha = sha256_hex(SYNTHETIC_PNG);
+        let css_sha = sha256_hex(SYNTHETIC_CSS.as_bytes());
+        let toml = format!(
+            "name = \"Synthetic Packaged Brand\"\n\
+             subtitle = \"Synthetic packaged handbook\"\n\
+             logo_replaces_title = false\n\
+             \n\
+             [provenance]\n\
+             handling = [\"public\"]\n\
+             source = \"Synthetic packaging fixture\"\n\
+             licence = \"Synthetic CC0-1.0\"\n\
+             \n\
+             [logo]\n\
+             path = \"logo.png\"\n\
+             alt = \"Synthetic Packaged Mark\"\n\
+             sha256 = \"{logo_sha}\"\n\
+             handling = [\"public\"]\n\
+             source = \"Synthetic packaging fixture\"\n\
+             licence = \"Synthetic CC0-1.0\"\n\
+             \n\
+             [stylesheet]\n\
+             path = \"brand.css\"\n\
+             sha256 = \"{css_sha}\"\n\
+             handling = [\"public\"]\n\
+             source = \"Synthetic packaging fixture\"\n\
+             licence = \"Synthetic CC0-1.0\"\n\
+             \n\
+             [palette]\n\
+             accent = \"#1A4764\"\n\
+             brand_highlight = \"#0D9488\"\n"
+        );
+        fs::write(brand_dir.join("brand.toml"), toml).expect("write brand.toml");
+
+        let mut stage = RealBrandedStage {
+            brand_dir,
+            browser: "Microsoft Edge 130.0.2849.46".to_owned(),
+        };
+        let pkg = edition(repo.path(), &mut stage, Some(CONTACT))
+            .expect("real branded build must pass Site allowlist and package cleanly");
+        let delivery = delivery_from_files(&pkg.files).expect("delivery");
+        verify_delivery(&delivery).expect("packaged branded delivery must verify");
+
+        // Verify emitted branded assets inside the packaged edition ZIP.
+        let css_bytes = delivery
+            .edition
+            .get("assets/brand.css")
+            .expect("packaged edition must include assets/brand.css");
+        let css_text = text(css_bytes);
+        assert!(css_text.contains("--color-accent: #1A4764;"));
+        assert!(css_text.contains("--brand-highlight: #0D9488;"));
+        assert!(css_text.contains("letter-spacing: 0.02em;"));
+
+        let logo_bytes = delivery
+            .edition
+            .get("assets/brand-logo.png")
+            .expect("packaged edition must include assets/brand-logo.png");
+        assert_eq!(logo_bytes.as_slice(), SYNTHETIC_PNG);
+
+        // Verify rendered links and brand header at both root and nested page depths.
+        let index_html = text(delivery.edition.get("index.html").expect("index.html"));
+        assert!(index_html.contains("Synthetic Packaged Brand"));
+        assert!(index_html.contains("Synthetic packaged handbook"));
+        assert!(index_html.contains("href=\"assets/brand.css\""));
+        assert!(index_html.contains("src=\"assets/brand-logo.png\""));
+        assert!(index_html.contains("alt=\"Synthetic Packaged Mark\""));
+
+        let nested_html = text(
+            delivery
+                .edition
+                .get("a/cmp.html")
+                .expect("a/cmp.html must be rendered and packaged"),
+        );
+        assert!(nested_html.contains("href=\"../assets/brand.css\""));
+        assert!(nested_html.contains("src=\"../assets/brand-logo.png\""));
+    }
+
+    #[test]
+    fn planted_brand_logo_svg_is_still_refused_by_site_allowlist() {
+        let repo = fixture_repo();
+        let mut stage = Scripted::new();
+        stage.planted.push((
+            "edition/assets/brand-logo.svg".to_owned(),
+            b"<svg viewBox=\"0 0 16 16\"><rect width=\"16\" height=\"16\"/></svg>".to_vec(),
+        ));
+        let msg = refused(edition(repo.path(), &mut stage, Some(CONTACT)));
+        assert!(
+            msg.contains("FB0601") && msg.contains("assets/brand-logo.svg"),
+            "expected FB0601 refusal for standalone brand-logo.svg, got: {msg}"
+        );
+    }
+
     /// The child half of `two_runs_give_identical_zips`: it builds the fixture named by the
     /// environment and copies `out/dist` to the folder named by the environment. It does nothing
     /// when run by itself.

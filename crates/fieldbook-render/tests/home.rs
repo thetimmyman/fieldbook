@@ -387,4 +387,25 @@ mod home {
             }
         }
     }
+
+    #[test]
+    fn home_claim_kpi_shows_actual_verification_state_when_zero_supported() {
+        let tree = tree_with(|toml, claims| {
+            (
+                toml.to_owned(),
+                claims.replace("primary_source_supported", "unchecked"),
+            )
+        });
+        let site = built(tree);
+        let html = page(&site, "index.html");
+        let main = main_of(&html);
+        assert!(
+            !main.contains("Primary-source backed") && !main.contains("Linked to primary locators"),
+            "home KPI must not overstate claim verification when 0 are supported: {main}"
+        );
+        assert!(
+            main.contains("<span class=\"wk-kpi-sub\">0 supported · 5 unchecked</span>"),
+            "expected exact verification state on home KPI: {main}"
+        );
+    }
 }

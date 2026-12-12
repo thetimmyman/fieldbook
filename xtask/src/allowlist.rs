@@ -1030,7 +1030,6 @@ fn check_site_profile_path(path: &str) -> Result<(), AllowlistViolation> {
                 | "changes.html"
                 | "assets/app.css"
                 | "assets/brand.css"
-                | "assets/brand-logo.svg"
                 | "assets/brand-logo.png"
                 | "assets/brand-logo.webp"
                 | "assets/brand-logo.jpg"

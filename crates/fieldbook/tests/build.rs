@@ -3035,3 +3035,475 @@ fn rendered_profile_matches_build_features() {
         "the rendered edition must name `{expected_text}`"
     );
 }
+
+mod brand_admission {
+    use super::*;
+    use fieldbook_core::hash::sha256_hex;
+
+    /// Minimal valid synthetic 1x1 PNG image bytes (public synthetic fixture).
+    const SYNTHETIC_PNG: &[u8] = &[
+        0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44,
+        0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1f,
+        0x15, 0xc4, 0x89, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c, 0x63, 0x60,
+        0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0xe5, 0x27, 0xde, 0xfc, 0x00, 0x00, 0x00, 0x00, 0x49,
+        0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
+    ];
+
+    const SYNTHETIC_CSS: &str =
+        "/* synthetic public brand override */\n.wk-brand b { letter-spacing: 0.01em; }\n";
+
+    fn write_public_brand_dir(dir: &Path) {
+        std::fs::create_dir_all(dir).unwrap_or_else(|e| panic!("mkdir brand: {e}"));
+        std::fs::write(dir.join("logo.png"), SYNTHETIC_PNG)
+            .unwrap_or_else(|e| panic!("write logo: {e}"));
+        std::fs::write(dir.join("brand.css"), SYNTHETIC_CSS)
+            .unwrap_or_else(|e| panic!("write css: {e}"));
+        let logo_sha = sha256_hex(SYNTHETIC_PNG);
+        let css_sha = sha256_hex(SYNTHETIC_CSS.as_bytes());
+        let toml = format!(
+            "name = \"Synthetic Edition\"\n\
+             subtitle = \"Synthetic public handbook\"\n\
+             logo_replaces_title = false\n\
+             \n\
+             [provenance]\n\
+             handling = [\"public\"]\n\
+             source = \"Synthetic test brand fixture\"\n\
+             licence = \"Synthetic CC0-1.0\"\n\
+             \n\
+             [logo]\n\
+             path = \"logo.png\"\n\
+             alt = \"Synthetic Brand Mark\"\n\
+             sha256 = \"{logo_sha}\"\n\
+             handling = [\"public\"]\n\
+             source = \"Synthetic test brand fixture\"\n\
+             licence = \"Synthetic CC0-1.0\"\n\
+             \n\
+             [stylesheet]\n\
+             path = \"brand.css\"\n\
+             sha256 = \"{css_sha}\"\n\
+             handling = [\"public\"]\n\
+             source = \"Synthetic test brand fixture\"\n\
+             licence = \"Synthetic CC0-1.0\"\n\
+             \n\
+             [palette]\n\
+             accent = \"#1A4764\"\n\
+             brand_highlight = \"#0D9488\"\n"
+        );
+        std::fs::write(dir.join("brand.toml"), toml)
+            .unwrap_or_else(|e| panic!("write brand.toml: {e}"));
+    }
+
+    #[test]
+    fn brand_without_provenance_is_refused_and_writes_no_edition() {
+        let tmp = temp_copy(&fixture_root());
+        let brand_dir = tmp.path().join("uncleared-brand");
+        std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("mkdir: {e}"));
+        std::fs::write(
+            brand_dir.join("brand.toml"),
+            "name = \"Uncleared Org\"\nsubtitle = \"Internal draft\"\n[palette]\naccent = \"#1A4764\"\n",
+        )
+        .unwrap_or_else(|e| panic!("write brand.toml: {e}"));
+
+        let out_dir = tmp.path().join("out-refused");
+        let brand_str = brand_dir.to_string_lossy().into_owned();
+        let out_str = out_dir.to_string_lossy().into_owned();
+        let output = run_bin(
+            tmp.path(),
+            &[],
+            &["build", "--brand", &brand_str, "--out", &out_str],
+        );
+
+        assert_eq!(
+            output.status.code(),
+            Some(2),
+            "uncleared brand overlay must be refused with exit 2, stdout:\n{}\nstderr:\n{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(
+            stderr.contains(Code::Fb0901.id()),
+            "refusal must carry FB0901, got:\n{stderr}"
+        );
+        assert!(
+            !out_dir.exists(),
+            "refused brand build must not create output directory"
+        );
+        let events = read_journal_events(&tmp.path().join(".fieldbook"));
+        assert!(
+            events.iter().any(|e| e.kind() == Kind::Refuse),
+            "refused brand build must record a refuse event in the journal: {events:?}"
+        );
+        assert!(
+            !events.iter().any(|e| e.kind() == Kind::WriteBegin),
+            "refused brand build must never emit write.begin"
+        );
+    }
+
+    #[test]
+    fn brand_with_non_public_handling_or_mismatched_sha_or_undeclared_css_is_refused() {
+        // Case A: non-public handling label on brand.toml provenance.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-nonpublic");
+            write_public_brand_dir(&brand_dir);
+            let toml = std::fs::read_to_string(brand_dir.join("brand.toml"))
+                .unwrap_or_else(|e| panic!("{e}"))
+                .replacen("handling = [\"public\"]", "handling = [\"np-0007\"]", 1);
+            std::fs::write(brand_dir.join("brand.toml"), toml).unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-np");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(String::from_utf8_lossy(&output.stderr).contains(Code::Fb0901.id()));
+            assert!(!out_dir.exists());
+        }
+
+        // Case B: tampered logo bytes whose SHA-256 no longer matches declared provenance.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-bad-sha");
+            write_public_brand_dir(&brand_dir);
+            let mut tampered = SYNTHETIC_PNG.to_vec();
+            tampered.push(0x00);
+            std::fs::write(brand_dir.join("logo.png"), tampered).unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-bad-sha");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(String::from_utf8_lossy(&output.stderr).contains(Code::Fb0901.id()));
+            assert!(!out_dir.exists());
+        }
+
+        // Case C: undeclared brand.css sitting beside brand.toml without [stylesheet] provenance.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-undeclared-css");
+            std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("{e}"));
+            std::fs::write(
+                brand_dir.join("brand.toml"),
+                "name = \"Synthetic\"\n[provenance]\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n",
+            )
+            .unwrap_or_else(|e| panic!("{e}"));
+            std::fs::write(brand_dir.join("brand.css"), SYNTHETIC_CSS)
+                .unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-undeclared-css");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(String::from_utf8_lossy(&output.stderr).contains(Code::Fb0901.id()));
+            assert!(!out_dir.exists());
+        }
+
+        // Case D: stylesheet carrying a built-in marking banner is refused as marked.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-marked-css");
+            write_public_brand_dir(&brand_dir);
+            let marked_css = "/* PROPRIETARY synthetic test banner */\nbody { color: inherit; }\n";
+            let marked_sha = sha256_hex(marked_css.as_bytes());
+            std::fs::write(brand_dir.join("brand.css"), marked_css)
+                .unwrap_or_else(|e| panic!("{e}"));
+            let toml = std::fs::read_to_string(brand_dir.join("brand.toml"))
+                .unwrap_or_else(|e| panic!("{e}"))
+                .replace(&sha256_hex(SYNTHETIC_CSS.as_bytes()), &marked_sha);
+            std::fs::write(brand_dir.join("brand.toml"), toml).unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-marked");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            assert!(
+                stderr.contains(Code::Fb0901.id()) && stderr.contains("marked"),
+                "marked stylesheet must refuse with FB0901 (marked), got:\n{stderr}"
+            );
+            assert!(!out_dir.exists());
+        }
+
+        // Case E: stylesheet containing a remote URL is refused.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-remote-css");
+            write_public_brand_dir(&brand_dir);
+            let remote_css = ".wk-brand { background: url(https://example.invalid/logo.png); }\n";
+            let remote_sha = sha256_hex(remote_css.as_bytes());
+            std::fs::write(brand_dir.join("brand.css"), remote_css)
+                .unwrap_or_else(|e| panic!("{e}"));
+            let toml = std::fs::read_to_string(brand_dir.join("brand.toml"))
+                .unwrap_or_else(|e| panic!("{e}"))
+                .replace(&sha256_hex(SYNTHETIC_CSS.as_bytes()), &remote_sha);
+            std::fs::write(brand_dir.join("brand.toml"), toml).unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-remote");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(!out_dir.exists());
+        }
+    }
+
+    #[test]
+    fn brand_with_explicit_public_provenance_builds_assets_and_links() {
+        let tmp = temp_copy(&fixture_root());
+        let brand_dir = tmp.path().join("brand-public");
+        write_public_brand_dir(&brand_dir);
+        let out_dir = tmp.path().join("out-branded");
+        let output = run_bin(
+            tmp.path(),
+            &[],
+            &[
+                "build",
+                "--brand",
+                &brand_dir.to_string_lossy(),
+                "--out",
+                &out_dir.to_string_lossy(),
+            ],
+        );
+        assert_eq!(
+            output.status.code(),
+            Some(0),
+            "cleared public brand build failed, stderr:\n{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+
+        let edition = out_dir.join("edition");
+        let css = std::fs::read_to_string(edition.join("assets/brand.css"))
+            .unwrap_or_else(|e| panic!("read brand.css: {e}"));
+        assert!(css.contains("--color-accent: #1A4764;"));
+        assert!(css.contains("--brand-highlight: #0D9488;"));
+        assert!(css.contains("letter-spacing: 0.01em;"));
+
+        let logo_bytes = std::fs::read(edition.join("assets/brand-logo.png"))
+            .unwrap_or_else(|e| panic!("read logo: {e}"));
+        assert_eq!(logo_bytes, SYNTHETIC_PNG);
+
+        let index = std::fs::read_to_string(edition.join("index.html"))
+            .unwrap_or_else(|e| panic!("read index: {e}"));
+        assert!(index.contains("Synthetic Edition"));
+        assert!(index.contains("Synthetic public handbook"));
+        assert!(index.contains("href=\"assets/brand.css\""));
+        assert!(index.contains("src=\"assets/brand-logo.png\""));
+        assert!(index.contains("alt=\"Synthetic Brand Mark\""));
+
+        let area = std::fs::read_to_string(edition.join("a/est.html"))
+            .unwrap_or_else(|e| panic!("read a/est.html: {e}"));
+        assert!(area.contains("href=\"../assets/brand.css\""));
+        assert!(area.contains("src=\"../assets/brand-logo.png\""));
+    }
+
+    #[test]
+    fn brand_refuses_svg_logo_path_traversal_and_missing_manifest() {
+        // 1. Standalone SVG logo is refused (renderable markup banned by FB0601).
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-svg");
+            std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("{e}"));
+            let svg = b"<svg viewBox=\"0 0 16 16\"><rect width=\"16\" height=\"16\"/></svg>";
+            let svg_sha = sha256_hex(svg);
+            std::fs::write(brand_dir.join("logo.svg"), svg).unwrap_or_else(|e| panic!("{e}"));
+            std::fs::write(
+                brand_dir.join("brand.toml"),
+                format!(
+                    "[provenance]\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n\
+                     [logo]\npath = \"logo.svg\"\nsha256 = \"{svg_sha}\"\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n"
+                ),
+            )
+            .unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-svg");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(!out_dir.exists());
+        }
+
+        // 2. Path traversal outside brand directory is refused.
+        {
+            let tmp = temp_copy(&fixture_root());
+            std::fs::write(tmp.path().join("outside.png"), SYNTHETIC_PNG)
+                .unwrap_or_else(|e| panic!("{e}"));
+            let brand_dir = tmp.path().join("brand-escape");
+            std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("{e}"));
+            let png_sha = sha256_hex(SYNTHETIC_PNG);
+            std::fs::write(
+                brand_dir.join("brand.toml"),
+                format!(
+                    "[provenance]\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n\
+                     [logo]\npath = \"../outside.png\"\nsha256 = \"{png_sha}\"\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n"
+                ),
+            )
+            .unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-escape");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(!out_dir.exists());
+        }
+
+        // 3. Missing brand.toml (directory with only a stray brand.css) is refused.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-no-toml");
+            std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("{e}"));
+            std::fs::write(brand_dir.join("brand.css"), SYNTHETIC_CSS)
+                .unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-no-toml");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(output.status.code(), Some(2));
+            assert!(!out_dir.exists());
+        }
+    }
+
+    #[test]
+    fn plan_edition_with_brand_refuses_uncleared_overlay_and_company_store_bare_claim() {
+        use fieldbook::build::plan_edition_with_brand;
+        use fieldbook::io::brand::{BrandAdmissionContext, load_brand_dir};
+
+        let tmp = temp_copy(&fixture_root());
+        let world = TestWorld::new(tmp.path());
+        let tree = world.read_tree().unwrap_or_else(|e| panic!("{e}"));
+        let (model, report) = load(&Host::new(tree, world.today()), &Options::new(false));
+        assert!(report.is_ok());
+
+        let eff = EffectivePolicy::floor(false);
+        let now = world.now();
+        let shipped = Shipped::Hours(1);
+        let Decision::Allowed(sel) = check(&eff, &Dest::Edition, None, None, now, shipped) else {
+            panic!("expected selection Allowed");
+        };
+        let view = LabelledView::new(&model, &sel, &ReadableStores::corpus());
+
+        // 1. Direct plan_edition_with_brand seam denies an uncleared brand overlay with FB0901.
+        let uncleared_dir = tmp.path().join("direct-uncleared");
+        std::fs::create_dir_all(&uncleared_dir).unwrap_or_else(|e| panic!("{e}"));
+        std::fs::write(uncleared_dir.join("brand.toml"), "name = \"Uncleared\"\n")
+            .unwrap_or_else(|e| panic!("{e}"));
+        let loaded_uncleared = load_brand_dir(&uncleared_dir, &BrandAdmissionContext::home_floor())
+            .unwrap_or_else(|e| panic!("load should evaluate provenance: {}", e.stderr));
+        assert!(!loaded_uncleared.labels().is_public());
+        let out_a = tmp.path().join("out-direct-uncleared");
+        let denied = match plan_edition_with_brand(
+            &view,
+            &BuildInfo::default(),
+            &out_a,
+            &eff,
+            &LabelSet::public(),
+            now,
+            shipped,
+            BTreeMap::new(),
+            None,
+            Some(&loaded_uncleared),
+        ) {
+            Ok(Err(d)) => d,
+            other => panic!("uncleared brand must be denied before rendering, got {other:?}"),
+        };
+        assert_eq!(denied.code, Code::Fb0901);
+        assert!(!out_a.exists());
+
+        // 2. On a company-store machine without a policy [[source]] public root, self-declared
+        //    `handling = ["public"]` is NOT sufficient and evaluates to unlabelled -> FB0901.
+        let self_declared_dir = tmp.path().join("company-bare-brand");
+        write_public_brand_dir(&self_declared_dir);
+        let company_ctx = BrandAdmissionContext {
+            marking_rules: fieldbook_core::labels::MarkingRules::default(),
+            has_company_store: true,
+            policy: None,
+        };
+        let loaded_company = load_brand_dir(&self_declared_dir, &company_ctx)
+            .unwrap_or_else(|e| panic!("load: {}", e.stderr));
+        assert!(
+            !loaded_company.labels().is_public(),
+            "company-store machine must not trust self-declared public without policy source row"
+        );
+        let out_b = tmp.path().join("out-company-denied");
+        let company_eff = EffectivePolicy::floor(true);
+        let denied_company = match plan_edition_with_brand(
+            &view,
+            &BuildInfo::default(),
+            &out_b,
+            &company_eff,
+            &LabelSet::public(),
+            now,
+            shipped,
+            BTreeMap::new(),
+            None,
+            Some(&loaded_company),
+        ) {
+            Ok(Err(d)) => d,
+            other => panic!("company-store bare self-declared brand must be denied, got {other:?}"),
+        };
+        assert_eq!(denied_company.code, Code::Fb0901);
+        assert!(!out_b.exists());
+    }
+}

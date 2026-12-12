@@ -2,7 +2,7 @@
   <header class="wk-area-head">
     <span class="wk-area-ic {{ tone }}" aria-hidden="true"><svg class="wk-ic" viewBox="0 0 16 16">{{ icon_svg|safe }}</svg></span>
     <div class="wk-area-head-copy">
-      <div class="wk-eyebrow">{{ code }} · SUBJECT AREA</div>
+      <div class="wk-eyebrow">{{ eyebrow }}</div>
       <h1 class="wk-h1">{{ name }}</h1>
       {% if !lead.is_empty() %}<p class="wk-lead">{{ lead }}</p>{% endif %}
     </div>
@@ -69,7 +69,7 @@
       {% if has_claims %}
       <div class="wk-viz-foot">
         <div class="wk-viz-foot-head">
-          <span>Area claim coverage</span>
+          <span>{{ coverage_heading }}</span>
           <span>{{ coverage_summary }}</span>
         </div>
         {{ coverage_bar_html|safe }}

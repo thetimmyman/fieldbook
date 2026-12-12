@@ -20,8 +20,8 @@ use crate::nav::Navigation;
 use crate::register;
 use crate::site::PlannedPaths;
 use crate::svg::{
-    CoverageCounts, area_icon_paths, area_tone, coverage_bar, coverage_legend, donut_svg,
-    horizontal_bar_svg,
+    CoverageCounts, DonutLegendItem, area_icon_paths, area_tone, coverage_bar, coverage_legend,
+    horizontal_bar_svg, page_type_donut as build_page_type_donut,
 };
 
 /// Site-relative output path of the home page.
@@ -47,13 +47,6 @@ struct AreaBar {
     icon_svg: &'static str,
     bar_svg: String,
     count_text: String,
-}
-
-struct DonutLegendItem {
-    label: &'static str,
-    count_text: String,
-    pct_text: String,
-    swatch_class: &'static str,
 }
 
 struct BriefRow {
@@ -187,11 +180,7 @@ fn kpi_cards(
     cards.push(KpiCard {
         label: "Cited claims",
         value: format_comma_separated(claim_count),
-        sub: if coverage.supported > 0 {
-            format!("{} supported", format_comma_separated(coverage.supported))
-        } else {
-            "Linked to primary locators".to_owned()
-        },
+        sub: coverage.kpi_subtitle(),
         tone: "tone-emerald",
         icon_svg: "<path d=\"M3 8.5 6.2 11.5 13 4.5\"/>",
         href: href_if_planned(
@@ -220,49 +209,11 @@ fn kpi_cards(
 }
 
 fn page_type_donut(view: &LabelledView) -> (String, String, Vec<DonutLegendItem>) {
-    let types: [(PageType, &str); 6] = [
-        (PageType::Concept, "c1"),
-        (PageType::ClauseCard, "c2"),
-        (PageType::Reference, "c3"),
-        (PageType::Brief, "c4"),
-        (PageType::Checklist, "c5"),
-        (PageType::Case, "c6"),
-    ];
-    let total = view.pages().len();
-    let mut raw: Vec<(&'static str, usize, &'static str)> = types
-        .iter()
-        .map(|&(pt, cls)| {
-            let count = view.pages().iter().filter(|p| p.meta.r#type == pt).count();
-            (strings::page_type_name(pt), count, cls)
-        })
-        .filter(|(_, count, _)| *count > 0)
-        .collect();
-    raw.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(b.0)));
-
-    let aria = format!(
-        "Library composition across {} pages: {}",
-        format_comma_separated(total),
-        raw.iter()
-            .map(|(lbl, n, _)| format!("{n} {lbl}"))
-            .collect::<Vec<_>>()
-            .join(", ")
+    let prefix = format!(
+        "Library composition across {} pages",
+        format_comma_separated(view.pages().len())
     );
-    let svg = donut_svg(&raw, &aria);
-    let legend = raw
-        .iter()
-        .map(|&(label, count, swatch_class)| {
-            let pct = (count.saturating_mul(100) + total / 2)
-                .checked_div(total)
-                .unwrap_or(0);
-            DonutLegendItem {
-                label,
-                count_text: format_comma_separated(count),
-                pct_text: format!("{pct}%"),
-                swatch_class,
-            }
-        })
-        .collect();
-    (svg, format_comma_separated(total), legend)
+    build_page_type_donut(view.pages().iter().map(|p| p.meta.r#type), &prefix)
 }
 
 fn brief_rows(view: &LabelledView, planned: &PlannedPaths) -> Vec<BriefRow> {

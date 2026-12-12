@@ -18,8 +18,8 @@ pub const BRAND_CSS_PATH: &str = "assets/brand.css";
 /// Default bytes written to `assets/brand.css` when no brand layer is supplied.
 pub const DEFAULT_BRAND_CSS: &str = include_str!("../assets/theme.css");
 
-/// Allowed file extensions for a supplied brand logo.
-const ALLOWED_LOGO_EXTS: [&str; 5] = ["svg", "png", "webp", "jpg", "jpeg"];
+/// Allowed raster image extensions for a supplied brand logo (no `.svg` renderable markup, `FB0601`).
+const ALLOWED_LOGO_EXTS: [&str; 4] = ["png", "webp", "jpg", "jpeg"];
 
 /// Brand logo bytes and site-relative output path (`assets/brand-logo.<ext>`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -52,7 +52,7 @@ impl BrandLogo {
 ///
 /// Values must pass [`is_safe_css_color`] so untrusted strings cannot break out of CSS rules.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct BrandPalette {
     /// Sidebar background color (light mode).
     pub sidebar_bg: Option<String>,
@@ -352,7 +352,10 @@ mod tests {
     #[test]
     fn logo_extension_validation() {
         assert!(BrandLogo::from_ext("png", "Org", vec![1, 2, 3]).is_some());
-        assert!(BrandLogo::from_ext("svg", "Org", vec![1, 2, 3]).is_some());
+        assert!(BrandLogo::from_ext("webp", "Org", vec![1, 2, 3]).is_some());
+        assert!(BrandLogo::from_ext("jpg", "Org", vec![1, 2, 3]).is_some());
+        assert!(BrandLogo::from_ext("jpeg", "Org", vec![1, 2, 3]).is_some());
+        assert!(BrandLogo::from_ext("svg", "Org", vec![1, 2, 3]).is_none());
         assert!(BrandLogo::from_ext("js", "Org", vec![1, 2, 3]).is_none());
         assert!(BrandLogo::from_ext("png", "Org", Vec::new()).is_none());
     }

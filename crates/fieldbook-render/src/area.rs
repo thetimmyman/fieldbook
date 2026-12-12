@@ -11,12 +11,14 @@
 //! A view page `a/<code>.html`, one per `[[view]]` (`views-and-day-n`), is the same page over the
 //! one subarea its filter names: the same lead, jump box and groups, with the view's own name.
 
+use std::collections::BTreeSet;
+
 use askama::Template;
 
 use fieldbook_core::check::PageEntry;
 use fieldbook_core::egress::LabelledView;
 use fieldbook_core::schema::corpus_toml::{AreaDef, ViewDef};
-use fieldbook_core::schema::vocab::PageType;
+use fieldbook_core::schema::vocab::{PageType, QuestionStatus};
 use fieldbook_core::strings;
 
 use crate::charts;
@@ -25,10 +27,11 @@ use crate::inline::first_sentence_of_purpose;
 use crate::links::{escape_html, render_page_link};
 use crate::meta::{RenderContext, format_comma_separated};
 use crate::nav::{Navigation, subarea_label};
+use crate::review;
 use crate::site::PlannedPaths;
 use crate::svg::{
-    CoverageCounts, area_icon_paths, area_tone, coverage_bar, coverage_legend, donut_svg,
-    horizontal_bar_svg,
+    CoverageCounts, DonutLegendItem, area_icon_paths, area_tone, coverage_bar, coverage_legend,
+    horizontal_bar_svg, page_type_donut,
 };
 
 /// The output path of the area with `code`.
@@ -121,17 +124,11 @@ struct SubareaBar {
     count_text: String,
 }
 
-struct AreaDonutItem {
-    label: &'static str,
-    count_text: String,
-    pct_text: String,
-    swatch_class: &'static str,
-}
-
 #[derive(Template)]
 #[template(path = "area.html")]
 struct AreaTemplate {
     code: String,
+    eyebrow: String,
     name: String,
     lead: String,
     icon_svg: &'static str,
@@ -140,7 +137,8 @@ struct AreaTemplate {
     subarea_bars: Vec<SubareaBar>,
     donut_svg: String,
     donut_total: String,
-    donut_legend: Vec<AreaDonutItem>,
+    donut_legend: Vec<DonutLegendItem>,
+    coverage_heading: &'static str,
     coverage_bar_html: String,
     coverage_summary: String,
     coverage_legend_html: String,
@@ -148,6 +146,14 @@ struct AreaTemplate {
     charts_html: String,
     jumps: Vec<Jump>,
     groups: Vec<Group>,
+}
+
+/// Distinguishes a full subject-area page (register rows scoped by `area`) from a filtered view
+/// page (register counts scoped explicitly to claims cited and questions linked by the view's pages).
+#[derive(Debug, Clone, Copy)]
+enum CategoryScope<'a> {
+    Area(&'a str),
+    View { filter_area: &'a str },
 }
 
 fn row(page: &PageEntry, from_path: &str, planned: &PlannedPaths) -> Row {
@@ -301,6 +307,7 @@ fn lead_of(summary: Option<&str>, pages: usize, subareas: usize, has_overview: b
 )]
 fn category(
     code: &str,
+    scope: CategoryScope<'_>,
     name: &str,
     summary: Option<&str>,
     pages: &[&PageEntry],
@@ -330,11 +337,71 @@ fn category(
     };
 
     let mut coverage = CoverageCounts::default();
-    for c in view.claims() {
-        if c.value.area.as_str().eq_ignore_ascii_case(code) {
-            coverage.add(c.value.verification);
-        }
-    }
+    let (eyebrow, coverage_heading, claim_sub, question_label, question_sub, question_count) =
+        match scope {
+            CategoryScope::Area(area_code) => {
+                for c in view.claims() {
+                    if c.value.area.as_str().eq_ignore_ascii_case(area_code) {
+                        coverage.add(c.value.verification);
+                    }
+                }
+                let q_count = view
+                    .questions()
+                    .iter()
+                    .filter(|q| {
+                        q.value.status == QuestionStatus::Open
+                            && q.value.area.as_str().eq_ignore_ascii_case(area_code)
+                    })
+                    .count();
+                (
+                    format!("{} · SUBJECT AREA", code.to_ascii_uppercase()),
+                    "Area claim coverage",
+                    coverage.kpi_subtitle(),
+                    "Open questions",
+                    "Discovery items",
+                    q_count,
+                )
+            }
+            CategoryScope::View { filter_area } => {
+                let mut seen_claims: BTreeSet<&str> = BTreeSet::new();
+                let mut linked_qids: BTreeSet<&str> = BTreeSet::new();
+                for page in pages {
+                    for claim in review::cited_claims(view, page) {
+                        if seen_claims.insert(claim.claim_id.as_str()) {
+                            coverage.add(claim.verification);
+                        }
+                    }
+                    for qid in &page.meta.questions {
+                        linked_qids.insert(qid.as_str());
+                    }
+                }
+                let q_count = view
+                    .questions()
+                    .iter()
+                    .filter(|q| {
+                        q.value.status == QuestionStatus::Open
+                            && linked_qids.contains(q.value.question_id.as_str())
+                    })
+                    .count();
+                let sub = if coverage.total() == 0 {
+                    "No claims cited in view".to_owned()
+                } else {
+                    coverage.kpi_subtitle()
+                };
+                (
+                    format!(
+                        "{} · VIEW OVER {}",
+                        code.to_ascii_uppercase(),
+                        filter_area.to_ascii_uppercase()
+                    ),
+                    "Claims cited in this view",
+                    sub,
+                    "Linked questions",
+                    "Linked in this view",
+                    q_count,
+                )
+            }
+        };
     let has_claims = coverage.total() > 0;
     let tone = area_tone(code);
 
@@ -355,22 +422,13 @@ fn category(
         kpis.push(AreaKpi {
             label: "Cited claims",
             value: format_comma_separated(coverage.total()),
-            sub: if coverage.supported > 0 {
-                format!("{} supported", format_comma_separated(coverage.supported))
-            } else {
-                "Primary-source backed".to_owned()
-            },
+            sub: claim_sub,
             tone: "tone-emerald",
         });
-        let question_count = view
-            .questions()
-            .iter()
-            .filter(|q| q.value.area.as_str().eq_ignore_ascii_case(code))
-            .count();
         kpis.push(AreaKpi {
-            label: "Open questions",
+            label: question_label,
             value: format_comma_separated(question_count),
-            sub: "Discovery items".to_owned(),
+            sub: question_sub.to_owned(),
             tone: "tone-amber",
         });
     }
@@ -392,54 +450,13 @@ fn category(
         Vec::new()
     };
 
-    let types: [(PageType, &str); 6] = [
-        (PageType::Concept, "c1"),
-        (PageType::ClauseCard, "c2"),
-        (PageType::Reference, "c3"),
-        (PageType::Brief, "c4"),
-        (PageType::Checklist, "c5"),
-        (PageType::Case, "c6"),
-    ];
-    let mut raw_slices: Vec<(&'static str, usize, &'static str)> = types
-        .iter()
-        .map(|&(pt, cls)| {
-            let count = pages.iter().filter(|p| p.meta.r#type == pt).count();
-            (strings::page_type_name(pt), count, cls)
-        })
-        .filter(|(_, count, _)| *count > 0)
-        .collect();
-    raw_slices.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(b.0)));
-
-    let donut_aria = format!(
-        "Page types in {name}: {}",
-        raw_slices
-            .iter()
-            .map(|(l, n, _)| format!("{n} {l}"))
-            .collect::<Vec<_>>()
-            .join(", ")
-    );
-    let donut_svg_html = if pages.is_empty() {
-        String::new()
-    } else {
-        donut_svg(&raw_slices, &donut_aria)
-    };
-    let donut_legend: Vec<AreaDonutItem> = raw_slices
-        .iter()
-        .map(|&(label, count, swatch_class)| {
-            let pct = (count.saturating_mul(100) + pages.len() / 2)
-                .checked_div(pages.len())
-                .unwrap_or(0);
-            AreaDonutItem {
-                label,
-                count_text: format_comma_separated(count),
-                pct_text: format!("{pct}%"),
-                swatch_class,
-            }
-        })
-        .collect();
+    let donut_prefix = format!("Page types in {name}");
+    let (donut_svg_html, donut_total, donut_legend) =
+        page_type_donut(pages.iter().map(|p| p.meta.r#type), &donut_prefix);
 
     AreaTemplate {
         code: code.to_ascii_uppercase(),
+        eyebrow,
         name: name.to_owned(),
         lead: lead_of(summary, pages.len(), subareas, has_overview),
         icon_svg: area_icon_paths(code),
@@ -447,8 +464,9 @@ fn category(
         kpis,
         subarea_bars,
         donut_svg: donut_svg_html,
-        donut_total: format_comma_separated(pages.len()),
+        donut_total,
         donut_legend,
+        coverage_heading,
         coverage_bar_html: coverage_bar(&coverage),
         coverage_summary: coverage.summary(),
         coverage_legend_html: coverage_legend(Some(&coverage)),
@@ -469,6 +487,7 @@ fn render_main(area: &AreaDef, view: &LabelledView, planned: &PlannedPaths) -> S
     let label_of = |slug: &str| subarea_name(view, planned, &area.code, slug);
     category(
         &area.code,
+        CategoryScope::Area(&area.code),
         &area.name,
         Some(&area.summary),
         &pages,
@@ -515,7 +534,17 @@ fn render_view_main(def: &ViewDef, view: &LabelledView, planned: &PlannedPaths) 
     let summary = view_area(view, def).map(|a| a.summary.as_str());
     let label_of = |slug: &str| subarea_label(slug);
     category(
-        &def.code, &def.name, summary, &pages, view, &from_path, planned, &label_of,
+        &def.code,
+        CategoryScope::View {
+            filter_area: &def.filter.area,
+        },
+        &def.name,
+        summary,
+        &pages,
+        view,
+        &from_path,
+        planned,
+        &label_of,
     )
     .render()
     .unwrap_or_else(|e| unreachable!("area.html is infallible: {e}"))

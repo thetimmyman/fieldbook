@@ -24,6 +24,9 @@
     --chart-4: #7c3aed;
     --chart-5: #dc2626;
     --chart-6: #475569;
+    --chart-7: #0284c7;
+    --chart-8: #15803d;
+    --chart-9: #be185d;
     --tone-blue-fg: #1d4ed8;
     --tone-blue-bg: #e8f0fe;
     --tone-teal-fg: #0f766e;
@@ -62,6 +65,9 @@
       --chart-4: #a78bfa;
       --chart-5: #f87171;
       --chart-6: #94a3b8;
+      --chart-7: #38bdf8;
+      --chart-8: #4ade80;
+      --chart-9: #f472b6;
       --tone-blue-fg: #7ab3ff;
       --tone-blue-bg: #16263f;
       --tone-teal-fg: #5eead4;
@@ -101,6 +107,9 @@
       --chart-4: #a78bfa;
       --chart-5: #f87171;
       --chart-6: #94a3b8;
+      --chart-7: #38bdf8;
+      --chart-8: #4ade80;
+      --chart-9: #f472b6;
       --tone-blue-fg: #7ab3ff;
       --tone-blue-bg: #16263f;
       --tone-teal-fg: #5eead4;
@@ -563,6 +572,9 @@ a.wk-kpi:hover {
 .wk-donut-seg.c4 { stroke: var(--chart-4); }
 .wk-donut-seg.c5 { stroke: var(--chart-5); }
 .wk-donut-seg.c6 { stroke: var(--chart-6); }
+.wk-donut-seg.c7 { stroke: var(--chart-7); }
+.wk-donut-seg.c8 { stroke: var(--chart-8); }
+.wk-donut-seg.c9 { stroke: var(--chart-9); }
 
 .wk-donut-center {
   position: absolute;
@@ -618,6 +630,9 @@ a.wk-kpi:hover {
 .wk-swatch.c4 { background-color: var(--chart-4); }
 .wk-swatch.c5 { background-color: var(--chart-5); }
 .wk-swatch.c6 { background-color: var(--chart-6); }
+.wk-swatch.c7 { background-color: var(--chart-7); }
+.wk-swatch.c8 { background-color: var(--chart-8); }
+.wk-swatch.c9 { background-color: var(--chart-9); }
 
 .wk-dl-lbl {
   flex: 1;

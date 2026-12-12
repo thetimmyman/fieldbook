@@ -381,7 +381,7 @@ pub struct BuildArgs {
     #[arg(long, value_name = "EDITION")]
     pub since: Option<String>,
 
-    /// Optional brand directory (`brand.toml`, optional logo and `brand.css`) to customize palette and logo.
+    /// Optional brand directory (`brand.toml` with explicit public provenance, optional raster logo and stylesheet) to customize palette and logo.
     #[arg(long, value_name = "DIR")]
     pub brand: Option<PathBuf>,
 }
