@@ -251,6 +251,85 @@ fn check_stylesheet_network_silence(
         .map_err(|reason| usage_err(format!("brand stylesheet `{path}` {reason}")))
 }
 
+/// Strips the exact Windows verbatim local disk prefix (`\\?\C:\...` -> `C:\...`) so canonicalized
+/// Windows paths compare cleanly against configured `[[source]]` roots (`C:\...`).
+/// Never strips non-local verbatim prefixes such as `\\?\UNC\...` or `\\?\GlobalRoot\...`.
+fn normalize_local_disk_path(path: &Path) -> PathBuf {
+    if let Some(raw) = path.to_str() {
+        let bytes = raw.as_bytes();
+        if bytes.len() >= 7
+            && bytes[0] == b'\\'
+            && bytes[1] == b'\\'
+            && bytes[2] == b'?'
+            && bytes[3] == b'\\'
+            && bytes[4].is_ascii_alphabetic()
+            && bytes[5] == b':'
+            && bytes[6] == b'\\'
+        {
+            return PathBuf::from(&raw[4..]);
+        }
+    }
+    path.to_path_buf()
+}
+
+/// Parses an absolute local POSIX (`/a/b`) or Windows drive (`C:\a\b`, `C:/a/b`) path into
+/// `(is_windows, components)` while preserving component case for relative key extraction.
+fn normalized_local_components(path: &Path) -> Option<(bool, Vec<String>)> {
+    let raw = path.to_str()?;
+    let bytes = raw.as_bytes();
+    let (is_windows, prefix, rest) = if let Some(stripped) = raw.strip_prefix('/') {
+        (false, "/".to_owned(), stripped)
+    } else if bytes.len() >= 3
+        && bytes[0].is_ascii_alphabetic()
+        && bytes[1] == b':'
+        && (bytes[2] == b'\\' || bytes[2] == b'/')
+    {
+        let drive = format!("{}:", bytes[0].to_ascii_lowercase() as char);
+        (true, drive, &raw[3..])
+    } else {
+        return None;
+    };
+
+    let mut comps = vec![prefix];
+    let iter: Vec<&str> = if is_windows {
+        rest.split(['/', '\\']).collect()
+    } else {
+        rest.split('/').collect()
+    };
+    for seg in iter {
+        if seg.is_empty() {
+            continue;
+        }
+        if seg == "." || seg == ".." {
+            return None;
+        }
+        comps.push(seg.to_owned());
+    }
+    Some((is_windows, comps))
+}
+
+/// Returns the `/`-separated key of `file` relative to `root` when `file` lies under `root`
+/// on whole path components (case-folded on Windows drive paths, case-preserved for the returned
+/// relative key so `[[source.rule]]` prefixes remain case-sensitive per policy spec).
+fn relative_key_under_root(file: &Path, root: &Path) -> Option<String> {
+    let (file_win, file_comps) = normalized_local_components(file)?;
+    let (root_win, root_comps) = normalized_local_components(root)?;
+    if file_win != root_win || file_comps.len() < root_comps.len() {
+        return None;
+    }
+    let matches = file_comps.iter().zip(root_comps.iter()).all(|(f, r)| {
+        if file_win {
+            f.eq_ignore_ascii_case(r)
+        } else {
+            f == r
+        }
+    });
+    if !matches {
+        return None;
+    }
+    Some(file_comps[root_comps.len()..].join("/"))
+}
+
 /// Resolves policy `[[source]]` labels for `canonical_file` when a policy source row governs the
 /// brand directory (required when `ctx.has_company_store` is true).
 fn resolve_policy_source_labels(
@@ -262,23 +341,26 @@ fn resolve_policy_source_labels(
     let policy = ctx.policy?;
     let sys_id = policy_source_id.map(str::trim).filter(|s| !s.is_empty())?;
     let row = policy.source(sys_id)?;
-    let _act = PublicAct::source_row(canonical_dir, &row.root)?;
+    if row.root == "drop" {
+        return None;
+    }
+    let raw_root = Path::new(&row.root);
+    reject_remote_brand_root(raw_root).ok()?;
+    let norm_root = match std::fs::canonicalize(raw_root) {
+        Ok(canon) => {
+            reject_remote_brand_root(&canon).ok()?;
+            normalize_local_disk_path(&canon)
+        }
+        Err(_) => normalize_local_disk_path(raw_root),
+    };
+    let norm_dir = normalize_local_disk_path(canonical_dir);
+    let norm_file = normalize_local_disk_path(canonical_file);
+    let _act = PublicAct::source_row(&norm_dir, &norm_root)?;
+    let rel_slash = relative_key_under_root(&norm_file, &norm_root)?;
     let mut labels = row.default.clone();
-    let canonical_root =
-        std::fs::canonicalize(&row.root).unwrap_or_else(|_| PathBuf::from(&row.root));
-    if let Ok(rel) = canonical_file.strip_prefix(&canonical_root) {
-        let rel_slash = rel
-            .components()
-            .filter_map(|c| match c {
-                Component::Normal(s) => Some(s.to_string_lossy().into_owned()),
-                _ => None,
-            })
-            .collect::<Vec<_>>()
-            .join("/");
-        for rule in &row.rules {
-            if rel_slash.starts_with(&rule.prefix) {
-                labels = labels.union(&rule.labels);
-            }
+    for rule in &row.rules {
+        if rel_slash.starts_with(&rule.prefix) {
+            labels = labels.union(&rule.labels);
         }
     }
     Some(labels)
@@ -451,14 +533,14 @@ fn reject_remote_brand_root(path: &Path) -> Result<(), Outcome> {
     // `\\.\...`, `\\?\UNC\...`, `\\?\GlobalRoot\...`), permitting ONLY exact Windows verbatim
     // local disk roots `\\?\<Drive>:\...` (produced by `std::fs::canonicalize` on Windows).
     if bytes.len() >= 2 && is_sep(bytes[0]) && is_sep(bytes[1]) {
-        let is_verbatim_local_disk = bytes.len() >= 6
+        let is_verbatim_local_disk = bytes.len() >= 7
             && bytes[0] == b'\\'
             && bytes[1] == b'\\'
             && bytes[2] == b'?'
             && bytes[3] == b'\\'
             && bytes[4].is_ascii_alphabetic()
             && bytes[5] == b':'
-            && (bytes.len() == 6 || bytes[6] == b'\\');
+            && bytes[6] == b'\\';
         if !is_verbatim_local_disk {
             return Err(usage_err(format!(
                 "brand directory `{}` must be a local filesystem path (network/remote UNC and device roots are refused)",
@@ -665,4 +747,164 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
         inputs,
         labels: combined,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fieldbook_core::policy::Policy;
+
+    #[test]
+    fn windows_verbatim_disk_brand_matches_configured_drive_policy_source_root() {
+        let policy = Policy::parse(
+            "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"pub-brand\"\nroot = 'C:\\public'\ndefault = [\"public\"]\n",
+            None,
+        )
+        .unwrap_or_else(|e| panic!("parse policy: {e}"));
+        let ctx = BrandAdmissionContext {
+            marking_rules: MarkingRules::default(),
+            has_company_store: true,
+            policy: Some(&policy),
+        };
+        let labels = resolve_policy_source_labels(
+            Path::new(r"\\?\C:\public\brand"),
+            Path::new(r"\\?\C:\public\brand\brand.toml"),
+            Some("pub-brand"),
+            &ctx,
+        );
+        assert!(
+            labels.as_ref().is_some_and(LabelSet::is_public),
+            "verbatim Windows disk path under C:\\public must match configured policy root, got: {labels:?}"
+        );
+
+        let outside = resolve_policy_source_labels(
+            Path::new(r"\\?\C:\public-other\brand"),
+            Path::new(r"\\?\C:\public-other\brand\brand.toml"),
+            Some("pub-brand"),
+            &ctx,
+        );
+        assert!(
+            outside.is_none(),
+            "sibling folder outside C:\\public must not match policy source root, got: {outside:?}"
+        );
+
+        let unc = resolve_policy_source_labels(
+            Path::new(r"\\?\UNC\server\share\public\brand"),
+            Path::new(r"\\?\UNC\server\share\public\brand\brand.toml"),
+            Some("pub-brand"),
+            &ctx,
+        );
+        assert!(
+            unc.is_none(),
+            "verbatim UNC path must never normalize to a local drive policy root, got: {unc:?}"
+        );
+    }
+
+    #[test]
+    fn windows_verbatim_disk_brand_applies_source_prefix_rules_with_case_and_slash_variants() {
+        let policy = Policy::parse(
+            concat!(
+                "policy_schema = 1\n",
+                "revision = 1\n\n",
+                "[[label]]\n",
+                "id = \"co-0001\"\n",
+                "title = \"Internal\"\n\n",
+                "[[source]]\n",
+                "id = \"pub-brand\"\n",
+                "root = 'C:/Public'\n",
+                "default = [\"public\"]\n\n",
+                "[[source.rule]]\n",
+                "prefix = \"Brand/Restricted/\"\n",
+                "labels = [\"co-0001\"]\n",
+            ),
+            None,
+        )
+        .unwrap_or_else(|e| panic!("parse policy: {e}"));
+        let ctx = BrandAdmissionContext {
+            marking_rules: MarkingRules::default(),
+            has_company_store: true,
+            policy: Some(&policy),
+        };
+
+        let public_file = resolve_policy_source_labels(
+            Path::new(r"\\?\C:\public\Brand"),
+            Path::new(r"\\?\C:\public\Brand\brand.toml"),
+            Some("pub-brand"),
+            &ctx,
+        );
+        assert!(
+            public_file.as_ref().is_some_and(LabelSet::is_public),
+            "ordinary file under Brand/ should inherit public default, got: {public_file:?}"
+        );
+
+        let restricted_file = resolve_policy_source_labels(
+            Path::new(r"\\?\C:\public\Brand"),
+            Path::new(r"\\?\C:\public\Brand\Restricted\extra.css"),
+            Some("pub-brand"),
+            &ctx,
+        );
+        assert!(
+            restricted_file.as_ref().is_some_and(|l| !l.is_public()),
+            "[[source.rule]] prefix must still fire on verbatim Windows path with root case/slash variants, got: {restricted_file:?}"
+        );
+    }
+
+    #[test]
+    fn unc_policy_source_root_is_rejected_before_admission() {
+        let policy = Policy::parse(
+            "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"unc-brand\"\nroot = '\\\\server\\share\\public'\ndefault = [\"public\"]\n",
+            None,
+        )
+        .unwrap_or_else(|e| panic!("parse policy: {e}"));
+        let ctx = BrandAdmissionContext {
+            marking_rules: MarkingRules::default(),
+            has_company_store: true,
+            policy: Some(&policy),
+        };
+        let labels = resolve_policy_source_labels(
+            Path::new(r"\\server\share\public\brand"),
+            Path::new(r"\\server\share\public\brand\brand.toml"),
+            Some("unc-brand"),
+            &ctx,
+        );
+        assert!(
+            labels.is_none(),
+            "UNC policy source root must be refused for brand admission"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn symlinked_policy_source_root_canonicalizes_for_brand_admission() {
+        let tmp = tempfile::tempdir().unwrap_or_else(|e| panic!("tempdir: {e}"));
+        let real_root = tmp.path().join("real-public");
+        let brand_dir = real_root.join("brand");
+        std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("mkdir: {e}"));
+        let brand_toml = brand_dir.join("brand.toml");
+        std::fs::write(&brand_toml, "name = \"Acme\"\n").unwrap_or_else(|e| panic!("write: {e}"));
+        let link_root = tmp.path().join("link-public");
+        std::os::unix::fs::symlink(&real_root, &link_root)
+            .unwrap_or_else(|e| panic!("symlink: {e}"));
+
+        let policy_text = format!(
+            "policy_schema = 1\nrevision = 1\n\n[[source]]\nid = \"pub-brand\"\nroot = '{}'\ndefault = [\"public\"]\n",
+            link_root.display()
+        );
+        let policy =
+            Policy::parse(&policy_text, None).unwrap_or_else(|e| panic!("parse policy: {e}"));
+        let ctx = BrandAdmissionContext {
+            marking_rules: MarkingRules::default(),
+            has_company_store: true,
+            policy: Some(&policy),
+        };
+
+        let canon_dir = std::fs::canonicalize(&brand_dir).unwrap_or_else(|e| panic!("canon: {e}"));
+        let canon_file =
+            std::fs::canonicalize(&brand_toml).unwrap_or_else(|e| panic!("canon: {e}"));
+        let labels = resolve_policy_source_labels(&canon_dir, &canon_file, Some("pub-brand"), &ctx);
+        assert!(
+            labels.as_ref().is_some_and(LabelSet::is_public),
+            "symlinked policy source root must canonicalize to match canonical brand directory, got: {labels:?}"
+        );
+    }
 }
