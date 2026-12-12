@@ -566,15 +566,15 @@ a.wk-kpi:hover {
   stroke-linecap: butt;
 }
 
-.wk-donut-seg.c1 { stroke: var(--chart-1); }
-.wk-donut-seg.c2 { stroke: var(--chart-2); }
-.wk-donut-seg.c3 { stroke: var(--chart-3); }
-.wk-donut-seg.c4 { stroke: var(--chart-4); }
-.wk-donut-seg.c5 { stroke: var(--chart-5); }
-.wk-donut-seg.c6 { stroke: var(--chart-6); }
-.wk-donut-seg.c7 { stroke: var(--chart-7); }
-.wk-donut-seg.c8 { stroke: var(--chart-8); }
-.wk-donut-seg.c9 { stroke: var(--chart-9); }
+.wk-donut-seg.c1 { stroke: var(--chart-1, CanvasText); }
+.wk-donut-seg.c2 { stroke: var(--chart-2, CanvasText); }
+.wk-donut-seg.c3 { stroke: var(--chart-3, CanvasText); }
+.wk-donut-seg.c4 { stroke: var(--chart-4, CanvasText); }
+.wk-donut-seg.c5 { stroke: var(--chart-5, CanvasText); }
+.wk-donut-seg.c6 { stroke: var(--chart-6, CanvasText); }
+.wk-donut-seg.c7 { stroke: var(--chart-7, CanvasText); }
+.wk-donut-seg.c8 { stroke: var(--chart-8, CanvasText); }
+.wk-donut-seg.c9 { stroke: var(--chart-9, CanvasText); }
 
 .wk-donut-center {
   position: absolute;
@@ -624,15 +624,15 @@ a.wk-kpi:hover {
   flex: none;
 }
 
-.wk-swatch.c1 { background-color: var(--chart-1); }
-.wk-swatch.c2 { background-color: var(--chart-2); }
-.wk-swatch.c3 { background-color: var(--chart-3); }
-.wk-swatch.c4 { background-color: var(--chart-4); }
-.wk-swatch.c5 { background-color: var(--chart-5); }
-.wk-swatch.c6 { background-color: var(--chart-6); }
-.wk-swatch.c7 { background-color: var(--chart-7); }
-.wk-swatch.c8 { background-color: var(--chart-8); }
-.wk-swatch.c9 { background-color: var(--chart-9); }
+.wk-swatch.c1 { background-color: var(--chart-1, CanvasText); }
+.wk-swatch.c2 { background-color: var(--chart-2, CanvasText); }
+.wk-swatch.c3 { background-color: var(--chart-3, CanvasText); }
+.wk-swatch.c4 { background-color: var(--chart-4, CanvasText); }
+.wk-swatch.c5 { background-color: var(--chart-5, CanvasText); }
+.wk-swatch.c6 { background-color: var(--chart-6, CanvasText); }
+.wk-swatch.c7 { background-color: var(--chart-7, CanvasText); }
+.wk-swatch.c8 { background-color: var(--chart-8, CanvasText); }
+.wk-swatch.c9 { background-color: var(--chart-9, CanvasText); }
 
 .wk-dl-lbl {
   flex: 1;
@@ -845,6 +845,18 @@ a.wk-kpi:hover {
 }
 
 @media (forced-colors: active) {
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    --chart-2: LinkText;
+    --chart-3: Highlight;
+    --chart-4: CanvasText;
+    --chart-5: LinkText;
+    --chart-6: Highlight;
+    --chart-7: CanvasText;
+    --chart-8: LinkText;
+    --chart-9: Highlight;
+  }
   .wk-side,
   .wk-hero,
   .wk-kpi,
@@ -855,6 +867,12 @@ a.wk-kpi:hover {
     color: CanvasText;
     border-color: CanvasText;
     box-shadow: none;
+  }
+  .wk-donut-track {
+    stroke: Canvas;
+  }
+  .wk-swatch {
+    border: 1px solid CanvasText;
   }
 }
 

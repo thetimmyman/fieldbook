@@ -445,4 +445,39 @@ mod charts {
             );
         }
     }
+
+    #[test]
+    fn forced_colors_defines_fallbacks_for_all_nine_donut_series() {
+        let theme_css = include_str!("../assets/theme.css");
+        let forced_start = theme_css
+            .find("@media (forced-colors: active)")
+            .expect("theme.css must include @media (forced-colors: active)");
+        let forced_tail = &theme_css[forced_start..];
+        let forced_end = forced_tail
+            .find("@media print")
+            .unwrap_or(forced_tail.len());
+        let forced_block = &forced_tail[..forced_end];
+
+        for n in 2..=9 {
+            let token = format!("--chart-{n}:");
+            assert!(
+                forced_block.contains(&token),
+                "theme.css @media (forced-colors: active) missing {token} fallback"
+            );
+        }
+        for n in 1..=9 {
+            assert!(
+                theme_css.contains(&format!(
+                    ".wk-donut-seg.c{n} {{ stroke: var(--chart-{n}, CanvasText); }}"
+                )),
+                "theme.css .wk-donut-seg.c{n} must specify a CanvasText stroke fallback"
+            );
+            assert!(
+                theme_css.contains(&format!(
+                    ".wk-swatch.c{n} {{ background-color: var(--chart-{n}, CanvasText); }}"
+                )),
+                "theme.css .wk-swatch.c{n} must specify a CanvasText background fallback"
+            );
+        }
+    }
 }
