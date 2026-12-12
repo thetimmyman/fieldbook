@@ -311,6 +311,82 @@ pub fn build_watch_args(args: &[String]) -> Option<(Option<PathBuf>, crate::cli:
     }
 }
 
+/// Run `build --watch` with the same state directory, company-store detection, and policy
+/// resolution as ordinary `build`, returning `None` when `args` does not invoke `build --watch`.
+#[must_use]
+pub fn run_build_watch(
+    args: &[String],
+    world: &dyn World,
+    info: &fieldbook_core::edition::BuildInfo,
+    poll: &mut dyn io::watch::Poll,
+    out: &mut dyn std::io::Write,
+    err: &mut dyn std::io::Write,
+) -> Option<u8> {
+    let argv =
+        std::iter::once(fieldbook_core::strings::binary()).chain(args.iter().map(String::as_str));
+    let parsed = Cli::try_parse_from(argv).ok()?;
+    let Commands::Build(build_args) = parsed.command else {
+        return None;
+    };
+    if !build_args.watch {
+        return None;
+    }
+
+    let state_dir = if let Some(flag) = parsed.state.as_deref() {
+        io::state::resolve(world.tree_root(), world.cwd(), Some(flag))
+    } else {
+        world.state_dir().to_path_buf()
+    };
+
+    #[cfg(feature = "test-hooks")]
+    let policy_source = io::policy::PolicySource::discover_with_flags(
+        world,
+        false,
+        parsed.policy.as_deref(),
+        parsed.program_data.as_deref(),
+    );
+
+    #[cfg(not(feature = "test-hooks"))]
+    let policy_source = io::policy::PolicySource::discover(world, false);
+
+    let policy_ctx = match policy::resolve_with_source(
+        world,
+        &state_dir,
+        world.tree_root(),
+        false,
+        policy_source,
+    ) {
+        Ok(ctx) => ctx,
+        Err(place_refusal) => {
+            let _ = writeln!(err, "{place_refusal}");
+            let _ = err.flush();
+            return Some(EXIT_USAGE);
+        }
+    };
+
+    let company_store =
+        world.has_company_store() || io::policy::company_store_beside(world, &state_dir);
+    let eff = if policy_ctx.source == fieldbook_core::policy::Source::None
+        && policy_ctx.seen_read.is_none()
+        && !company_store
+    {
+        world.effective_policy()
+    } else {
+        policy_ctx.effective_policy(world)
+    };
+
+    let run_world = PolicyRunWorld {
+        inner: world,
+        state_dir,
+        effective_policy: eff,
+        has_company_store: company_store,
+    };
+
+    Some(policy::with_active_policy(&policy_ctx, || {
+        build::watch_with_info(&build_args, &run_world, info, poll, out)
+    }))
+}
+
 /// Run the command named by `args` (the arguments after the program name) against `world`.
 #[must_use]
 pub fn run(args: &[String], world: &dyn World) -> Outcome {

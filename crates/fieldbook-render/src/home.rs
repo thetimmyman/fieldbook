@@ -9,7 +9,7 @@
 use askama::Template;
 use fieldbook_core::egress::LabelledView;
 use fieldbook_core::schema::Register;
-use fieldbook_core::schema::vocab::{PageType, QuestionStatus};
+use fieldbook_core::schema::vocab::{PageType, QuestionStatus, SourceRole};
 use fieldbook_core::strings;
 
 use crate::frame::{FrameInput, PRODUCT_TITLE, StoreContext, render_page as render_frame_page};
@@ -162,7 +162,26 @@ fn kpi_cards(
     let page_count = view.pages().len();
     let area_count = view.corpus().map_or(0, |c| c.area.len());
     let claim_count = coverage.total();
-    let source_count = view.sources().len();
+    let total_sources = view.sources().len();
+    let primary_source_count = view
+        .sources()
+        .iter()
+        .filter(|s| s.value.source_role == SourceRole::PrimaryEvidence)
+        .count();
+    let non_primary_sources = total_sources.saturating_sub(primary_source_count);
+    let source_sub = if non_primary_sources == 0 {
+        "Public primary evidence".to_owned()
+    } else {
+        format!(
+            "Plus {} non-primary {}",
+            format_comma_separated(non_primary_sources),
+            if non_primary_sources == 1 {
+                "source"
+            } else {
+                "sources"
+            }
+        )
+    };
     let question_count = view
         .questions()
         .iter()
@@ -182,7 +201,7 @@ fn kpi_cards(
         href: href_if_planned(OUTPUT_PATH, crate::ids::OUTPUT_PATH, planned),
     });
     cards.push(KpiCard {
-        label: "Cited claims",
+        label: "Registered claims",
         value: format_comma_separated(claim_count),
         sub: coverage.kpi_subtitle(),
         tone: "tone-emerald",
@@ -195,8 +214,8 @@ fn kpi_cards(
     });
     cards.push(KpiCard {
         label: "Primary sources",
-        value: format_comma_separated(source_count),
-        sub: "Public regulations & guidance".to_owned(),
+        value: format_comma_separated(primary_source_count),
+        sub: source_sub,
         tone: "tone-teal",
         icon_svg: "<path d=\"M8 2.5 13.5 5.5 8 8.5 2.5 5.5z\"/><path d=\"M2.5 8.5 8 11.5l5.5-3M2.5 11.2 8 14.2l5.5-3\"/>",
         href: href_if_planned(OUTPUT_PATH, register::output_path(Register::Sources), planned),

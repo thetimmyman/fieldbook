@@ -400,5 +400,49 @@ mod views {
             !cpy_main.contains("wk-viz-foot"),
             "view with 0 cited claims must omit coverage footer: {cpy_main}"
         );
+
+        // Home and subject-area pages report register counts honestly as "Registered claims"
+        // (not "Cited claims"), while filtered views keep "Cited claims".
+        let home = page(&site, "index.html");
+        assert!(
+            home.contains("<span class=\"wk-kpi-lbl\">Registered claims</span>")
+                && !home.contains("<span class=\"wk-kpi-lbl\">Cited claims</span>"),
+            "home KPI must label register counts as Registered claims: {home}"
+        );
+        let est = page(&site, "a/est.html");
+        assert!(
+            est.contains("<span class=\"wk-kpi-lbl\">Registered claims</span>")
+                && !est.contains("<span class=\"wk-kpi-lbl\">Cited claims</span>"),
+            "area KPI must label area register counts as Registered claims: {est}"
+        );
+    }
+
+    #[test]
+    fn home_primary_sources_kpi_counts_primary_evidence_only() {
+        let mut tree = mkt_tree();
+        let corpus =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/corpus-mini/corpus");
+        let orig = std::fs::read_to_string(corpus.join("registers/sources.csv"))
+            .expect("read fixture sources.csv");
+        let mut lines = orig.lines();
+        let header = lines.next().expect("header");
+        let first_row = lines.next().expect("first source row");
+        // Keep one primary_evidence row and add one accepted_interpretation row.
+        let non_primary = first_row.replacen("S-0001", "S-9001", 1).replacen(
+            "primary_evidence",
+            "accepted_interpretation",
+            1,
+        );
+        let updated = format!("{header}\n{first_row}\n{non_primary}\n");
+        tree.insert_bytes("corpus/registers/sources.csv", updated.into_bytes());
+
+        let site = built(tree);
+        let home = page(&site, "index.html");
+        assert!(
+            home.contains("<span class=\"wk-kpi-lbl\">Primary sources</span>")
+                && home.contains("<strong class=\"wk-kpi-val\">1</strong>")
+                && home.contains("<span class=\"wk-kpi-sub\">Plus 1 non-primary source</span>"),
+            "home Primary sources KPI must count primary_evidence rows only and note non-primary sources: {home}"
+        );
     }
 }

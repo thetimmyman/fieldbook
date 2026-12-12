@@ -689,3 +689,110 @@ fn fingerprint_ignores_git_and_reads_no_content() {
         );
     }
 }
+
+#[test]
+fn watch_mode_enforces_company_store_brand_admission_parity() {
+    let tmp = temp_copy(&fixture_root());
+    let brand_dir = tmp.path().join("public-brand");
+    std::fs::create_dir_all(&brand_dir).unwrap();
+    std::fs::write(
+        brand_dir.join("brand.toml"),
+        concat!(
+            "name = \"Acme Public\"\n\n",
+            "[provenance]\n",
+            "handling = [\"public\"]\n",
+            "source = \"Synthetic public brand fixture\"\n",
+            "licence = \"CC0-1.0\"\n",
+        ),
+    )
+    .unwrap();
+
+    // 1. On a Home layout (no overlay/store.toml beside state_dir), self-declared public brand builds.
+    let home_state = tmp.path().join("home-root").join("state");
+    let home_out = tmp.path().join("out-home-watch");
+    let home_world = TestWorld::with_state(tmp.path(), &home_state);
+    let home_args = vec![
+        "--state".to_string(),
+        home_state.display().to_string(),
+        "build".to_string(),
+        "--watch".to_string(),
+        "--out".to_string(),
+        home_out.display().to_string(),
+        "--brand".to_string(),
+        brand_dir.display().to_string(),
+    ];
+    let info = BuildInfo::default();
+    let mut poll_home = ScriptedPoll::new(tmp.path().to_path_buf());
+    poll_home.idle();
+    let mut stdout_home = Vec::new();
+    let mut stderr_home = Vec::new();
+    let home_code = fieldbook::run_build_watch(
+        &home_args,
+        &home_world,
+        &info,
+        &mut poll_home,
+        &mut stdout_home,
+        &mut stderr_home,
+    );
+    assert_eq!(home_code, Some(0));
+    assert_eq!(
+        count_built_lines(&stdout_home),
+        1,
+        "home watch build with public brand should succeed, stdout={}",
+        String::from_utf8_lossy(&stdout_home)
+    );
+    assert!(home_out.join("edition/index.html").exists());
+    assert!(home_out.join("edition/assets/brand.css").exists());
+
+    // 2. On a company-store layout (overlay/store.toml beside state_dir), watch mode MUST enforce
+    //    the same company-store policy [[source]] admission as ordinary `fieldbook build` and refuse
+    //    self-declared provenance without a policy source row (FB0901).
+    let company_root = tmp.path().join("company-root");
+    let company_state = company_root.join("state");
+    std::fs::create_dir_all(company_root.join("overlay")).unwrap();
+    std::fs::write(
+        company_root.join("overlay").join("store.toml"),
+        "id = \"overlay\"\n",
+    )
+    .unwrap();
+
+    let company_out = tmp.path().join("out-company-watch");
+    let company_world = TestWorld::with_state(tmp.path(), &company_state);
+    let company_args = vec![
+        "--state".to_string(),
+        company_state.display().to_string(),
+        "build".to_string(),
+        "--watch".to_string(),
+        "--out".to_string(),
+        company_out.display().to_string(),
+        "--brand".to_string(),
+        brand_dir.display().to_string(),
+    ];
+    let mut poll_company = ScriptedPoll::new(tmp.path().to_path_buf());
+    poll_company.idle();
+    let mut stdout_company = Vec::new();
+    let mut stderr_company = Vec::new();
+    let company_code = fieldbook::run_build_watch(
+        &company_args,
+        &company_world,
+        &info,
+        &mut poll_company,
+        &mut stdout_company,
+        &mut stderr_company,
+    );
+    assert_eq!(company_code, Some(0));
+    let out_str = String::from_utf8_lossy(&stdout_company);
+    assert_eq!(
+        count_built_lines(&stdout_company),
+        0,
+        "company-store watch build without policy [[source]] must refuse self-declared brand, stdout={out_str}"
+    );
+    assert!(
+        out_str.contains("build failed"),
+        "expected build failed summary on company-store brand refusal, stdout={out_str}"
+    );
+    assert!(
+        !company_out.exists(),
+        "refused company-store watch build must write no edition output"
+    );
+}

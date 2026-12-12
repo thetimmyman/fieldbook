@@ -337,71 +337,80 @@ fn category(
     };
 
     let mut coverage = CoverageCounts::default();
-    let (eyebrow, coverage_heading, claim_sub, question_label, question_sub, question_count) =
-        match scope {
-            CategoryScope::Area(area_code) => {
-                for c in view.claims() {
-                    if c.value.area.as_str().eq_ignore_ascii_case(area_code) {
-                        coverage.add(c.value.verification);
+    let (
+        eyebrow,
+        coverage_heading,
+        claim_label,
+        claim_sub,
+        question_label,
+        question_sub,
+        question_count,
+    ) = match scope {
+        CategoryScope::Area(area_code) => {
+            for c in view.claims() {
+                if c.value.area.as_str().eq_ignore_ascii_case(area_code) {
+                    coverage.add(c.value.verification);
+                }
+            }
+            let q_count = view
+                .questions()
+                .iter()
+                .filter(|q| {
+                    q.value.status == QuestionStatus::Open
+                        && q.value.area.as_str().eq_ignore_ascii_case(area_code)
+                })
+                .count();
+            (
+                format!("{} · SUBJECT AREA", code.to_ascii_uppercase()),
+                "Area claim coverage",
+                "Registered claims",
+                coverage.kpi_subtitle(),
+                "Open questions",
+                "Discovery items",
+                q_count,
+            )
+        }
+        CategoryScope::View { filter_area } => {
+            let mut seen_claims: BTreeSet<&str> = BTreeSet::new();
+            let mut linked_qids: BTreeSet<&str> = BTreeSet::new();
+            for page in pages {
+                for claim in review::cited_claims(view, page) {
+                    if seen_claims.insert(claim.claim_id.as_str()) {
+                        coverage.add(claim.verification);
                     }
                 }
-                let q_count = view
-                    .questions()
-                    .iter()
-                    .filter(|q| {
-                        q.value.status == QuestionStatus::Open
-                            && q.value.area.as_str().eq_ignore_ascii_case(area_code)
-                    })
-                    .count();
-                (
-                    format!("{} · SUBJECT AREA", code.to_ascii_uppercase()),
-                    "Area claim coverage",
-                    coverage.kpi_subtitle(),
-                    "Open questions",
-                    "Discovery items",
-                    q_count,
-                )
-            }
-            CategoryScope::View { filter_area } => {
-                let mut seen_claims: BTreeSet<&str> = BTreeSet::new();
-                let mut linked_qids: BTreeSet<&str> = BTreeSet::new();
-                for page in pages {
-                    for claim in review::cited_claims(view, page) {
-                        if seen_claims.insert(claim.claim_id.as_str()) {
-                            coverage.add(claim.verification);
-                        }
-                    }
-                    for qid in &page.meta.questions {
-                        linked_qids.insert(qid.as_str());
-                    }
+                for qid in &page.meta.questions {
+                    linked_qids.insert(qid.as_str());
                 }
-                let q_count = view
-                    .questions()
-                    .iter()
-                    .filter(|q| {
-                        q.value.status == QuestionStatus::Open
-                            && linked_qids.contains(q.value.question_id.as_str())
-                    })
-                    .count();
-                let sub = if coverage.total() == 0 {
-                    "No claims cited in view".to_owned()
-                } else {
-                    coverage.kpi_subtitle()
-                };
-                (
-                    format!(
-                        "{} · VIEW OVER {}",
-                        code.to_ascii_uppercase(),
-                        filter_area.to_ascii_uppercase()
-                    ),
-                    "Claims cited in this view",
-                    sub,
-                    "Linked questions",
-                    "Linked in this view",
-                    q_count,
-                )
             }
-        };
+            let q_count = view
+                .questions()
+                .iter()
+                .filter(|q| {
+                    q.value.status == QuestionStatus::Open
+                        && linked_qids.contains(q.value.question_id.as_str())
+                })
+                .count();
+            let sub = if coverage.total() == 0 {
+                "No claims cited in view".to_owned()
+            } else {
+                coverage.kpi_subtitle()
+            };
+            (
+                format!(
+                    "{} · VIEW OVER {}",
+                    code.to_ascii_uppercase(),
+                    filter_area.to_ascii_uppercase()
+                ),
+                "Claims cited in this view",
+                "Cited claims",
+                sub,
+                "Linked questions",
+                "Linked in this view",
+                q_count,
+            )
+        }
+    };
     let has_claims = coverage.total() > 0;
     let tone = area_tone(code);
 
@@ -420,7 +429,7 @@ fn category(
             tone: "tone-blue",
         });
         kpis.push(AreaKpi {
-            label: "Cited claims",
+            label: claim_label,
             value: format_comma_separated(coverage.total()),
             sub: claim_sub,
             tone: "tone-emerald",

@@ -288,6 +288,12 @@
   box-shadow: var(--shadow-pop);
 }
 
+.wk-hero .wk-big:focus-within {
+  border-color: var(--brand-highlight);
+  outline: 2px solid var(--brand-highlight);
+  outline-offset: 2px;
+}
+
 .wk-hero .wk-ask {
   margin-top: var(--space-4);
   background-color: var(--hero-panel);
