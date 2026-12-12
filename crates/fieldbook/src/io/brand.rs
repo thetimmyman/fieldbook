@@ -15,7 +15,7 @@ use std::path::{Component, Path, PathBuf};
 use fieldbook_core::audit::{LabelId, LabelSet, Sha256};
 use fieldbook_core::labels::{self, MarkingRules, PublicAct};
 use fieldbook_core::policy::Policy;
-use fieldbook_render::brand::{BrandConfig, BrandLogo, BrandPalette};
+use fieldbook_render::brand::{BrandConfig, BrandLogo, BrandPalette, validate_brand_stylesheet};
 
 use crate::Outcome;
 use crate::cli::{EXIT_IO, EXIT_USAGE};
@@ -240,21 +240,15 @@ fn read_confined_file(
     Ok((canonical, bytes))
 }
 
-/// Checks that a custom stylesheet contains no remote URL or `@import` directive (`FB0601` / AD-12).
-fn check_stylesheet_network_silence(path: &str, css: &str) -> Result<(), Outcome> {
-    let lower = css.to_ascii_lowercase();
-    if lower.contains("http://")
-        || lower.contains("https://")
-        || lower.contains("@import")
-        || lower.contains("url(//")
-        || lower.contains("url(\"//")
-        || lower.contains("url('//")
-    {
-        return Err(usage_err(format!(
-            "brand stylesheet `{path}` contains a remote URL or @import directive (prohibited by network silence)"
-        )));
-    }
-    Ok(())
+/// Checks that a custom stylesheet contains no remote/file/non-packaged URL or `@import`
+/// directive (`FB0601` / AD-12).
+fn check_stylesheet_network_silence(
+    path: &str,
+    css: &str,
+    packaged_logo_file: Option<&str>,
+) -> Result<(), Outcome> {
+    validate_brand_stylesheet(css, packaged_logo_file)
+        .map_err(|reason| usage_err(format!("brand stylesheet `{path}` {reason}")))
 }
 
 /// Resolves policy `[[source]]` labels for `canonical_file` when a policy source row governs the
@@ -522,7 +516,8 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
                 css_spec.path
             ))
         })?;
-        check_stylesheet_network_silence(&css_spec.path, &css_text)?;
+        let packaged_logo_file = logo.as_ref().and_then(|l| l.path.strip_prefix("assets/"));
+        check_stylesheet_network_silence(&css_spec.path, &css_text, packaged_logo_file)?;
         let css_admission = evaluate_input_admission(
             &css_spec.path,
             &canonical_css,

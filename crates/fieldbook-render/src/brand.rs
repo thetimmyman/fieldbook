@@ -167,6 +167,508 @@ pub fn is_safe_css_color(value: &str) -> bool {
     false
 }
 
+/// Validates a custom brand stylesheet against network-silence and local-packaging rules
+/// (`FB0601` / AD-12).
+///
+/// Parses CSS tokens per CSS Syntax Level 3 (handling comments, backslash/hex escapes, and
+/// string line continuations), rejects any `@import` directive (including escaped forms) and
+/// any literal `http://` or `https://` reference, and inspects every resource-loading reference
+/// (`url(...)`, `src(...)`, `image(...)`, `image-set(...)`, `-webkit-image-set(...)`).
+///
+/// Only clean relative references to the packaged brand logo file in `assets/` (for example
+/// `"brand-logo.png"` or `"./brand-logo.png"` when `packaged_logo_file` is
+/// `Some("brand-logo.png")`) are permitted; all URL schemes (`file:`, `http:`, `https:`, `ftp:`,
+/// `smb:`, `data:`, `javascript:`, etc.), scheme-relative URLs (`//...`), Windows UNC or drive
+/// paths, absolute paths, parent-directory traversals, dynamic `var(...)`/`env(...)`/`attr(...)`
+/// URL functions, and non-packaged references are rejected.
+///
+/// # Errors
+///
+/// Returns a diagnostic explanation naming why the stylesheet was refused.
+pub fn validate_brand_stylesheet(
+    css: &str,
+    packaged_logo_file: Option<&str>,
+) -> Result<(), String> {
+    if css.contains('\0') {
+        return Err("contains a NUL byte".to_owned());
+    }
+    let normalized = preprocess_css(css);
+    let lower = normalized.to_ascii_lowercase();
+    if lower.contains("http://") || lower.contains("https://") {
+        return Err(
+            "contains an http:// or https:// reference (prohibited by network silence)".to_owned(),
+        );
+    }
+    let mut scanner = CssScanner::new(&normalized);
+    scanner.scan_stylesheet(packaged_logo_file)
+}
+
+/// Maximum nesting depth for parenthesized expressions inside CSS image functions.
+const MAX_CSS_IMAGE_FN_DEPTH: usize = 32;
+
+/// Normalizes leading UTF-8 BOM and CRLF, CR, and FF to LF per CSS Syntax Level 3 §3.2–3.3.
+fn preprocess_css(css: &str) -> String {
+    let css = css.strip_prefix('\u{FEFF}').unwrap_or(css);
+    let mut out = String::with_capacity(css.len());
+    let mut chars = css.chars().peekable();
+    while let Some(ch) = chars.next() {
+        match ch {
+            '\r' => {
+                if chars.peek() == Some(&'\n') {
+                    let _ = chars.next();
+                }
+                out.push('\n');
+            }
+            '\x0c' => out.push('\n'),
+            other => out.push(other),
+        }
+    }
+    out
+}
+
+fn validate_css_url_target(raw: &str, packaged_logo: Option<&str>) -> Result<(), String> {
+    let target = raw.trim_matches(' ');
+    if target.is_empty() {
+        return Err("contains an empty CSS URL reference".to_owned());
+    }
+    if !target.is_ascii()
+        || target
+            .bytes()
+            .any(|b| b < 0x20 || b == 0x7f || b.is_ascii_whitespace())
+    {
+        return Err(format!(
+            "contains an invalid CSS URL reference `{target}` (control, whitespace, or non-ASCII characters are prohibited)"
+        ));
+    }
+    if target.contains('\\') {
+        return Err(format!(
+            "contains a backslash or UNC CSS URL reference `{target}` (prohibited by network silence)"
+        ));
+    }
+    if target.starts_with("//") {
+        return Err(format!(
+            "contains a scheme-relative CSS URL `{target}` (prohibited by network silence)"
+        ));
+    }
+    if target.starts_with('/') {
+        return Err(format!(
+            "contains an absolute CSS URL path `{target}` (only packaged relative brand assets are permitted)"
+        ));
+    }
+    if target.contains(':') {
+        return Err(format!(
+            "contains a schemed or drive-qualified CSS URL `{target}` (prohibited by network silence)"
+        ));
+    }
+    if target.contains('%') || target.contains('?') || target.contains('#') {
+        return Err(format!(
+            "contains a non-canonical CSS URL `{target}` (percent-encoding, queries, and fragments are prohibited)"
+        ));
+    }
+    let stripped = target.strip_prefix("./").unwrap_or(target);
+    if stripped.is_empty()
+        || stripped.contains('/')
+        || stripped == "."
+        || stripped == ".."
+        || target.split('/').any(|seg| seg == "..")
+    {
+        return Err(format!(
+            "contains a directory traversal or non-packaged CSS URL path `{target}`"
+        ));
+    }
+    match packaged_logo {
+        Some(expected) if stripped == expected => Ok(()),
+        Some(expected) => Err(format!(
+            "references non-packaged asset `{target}` (only packaged `{expected}` may be referenced)"
+        )),
+        None => Err(format!(
+            "references non-packaged asset `{target}` (no packaged brand logo asset is configured)"
+        )),
+    }
+}
+
+struct CssScanner<'a> {
+    src: &'a str,
+    pos: usize,
+}
+
+impl<'a> CssScanner<'a> {
+    const fn new(src: &'a str) -> Self {
+        Self { src, pos: 0 }
+    }
+
+    fn peek(&self) -> Option<char> {
+        self.src[self.pos..].chars().next()
+    }
+
+    fn peek_at(&self, byte_offset: usize) -> Option<char> {
+        self.src.get(self.pos + byte_offset..)?.chars().next()
+    }
+
+    fn starts_with(&self, prefix: &str) -> bool {
+        self.src[self.pos..].starts_with(prefix)
+    }
+
+    fn next_char(&mut self) -> Option<char> {
+        let ch = self.peek()?;
+        self.pos += ch.len_utf8();
+        Some(ch)
+    }
+
+    const fn is_whitespace(ch: char) -> bool {
+        matches!(ch, ' ' | '\t' | '\n')
+    }
+
+    const fn is_ident_start_char(ch: char) -> bool {
+        ch.is_ascii_alphabetic() || ch == '_' || !ch.is_ascii()
+    }
+
+    const fn is_ident_char(ch: char) -> bool {
+        Self::is_ident_start_char(ch) || ch.is_ascii_digit() || ch == '-'
+    }
+
+    fn starts_ident_sequence(&self) -> bool {
+        let Some(first) = self.peek() else {
+            return false;
+        };
+        if Self::is_ident_start_char(first) {
+            return true;
+        }
+        if first == '\\' {
+            return self.peek_at(1) != Some('\n');
+        }
+        if first == '-' {
+            let Some(second) = self.peek_at(1) else {
+                return false;
+            };
+            if Self::is_ident_start_char(second) || second == '-' {
+                return true;
+            }
+            if second == '\\' {
+                return self.peek_at(2) != Some('\n');
+            }
+        }
+        false
+    }
+
+    fn consume_whitespace(&mut self) {
+        while self.peek().is_some_and(Self::is_whitespace) {
+            let _ = self.next_char();
+        }
+    }
+
+    fn consume_comment(&mut self) -> Result<(), String> {
+        self.pos += 2;
+        let Some(end_rel) = self.src[self.pos..].find("*/") else {
+            return Err("contains an unterminated CSS comment".to_owned());
+        };
+        self.pos += end_rel + 2;
+        Ok(())
+    }
+
+    fn consume_whitespace_and_comments(&mut self) -> Result<(), String> {
+        loop {
+            self.consume_whitespace();
+            if self.starts_with("/*") {
+                self.consume_comment()?;
+            } else {
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    /// Consumes an escaped code point after the leading `\` per CSS Syntax Level 3 §4.3.7.
+    fn consume_escape(&mut self) -> Result<char, String> {
+        let Some(first) = self.peek() else {
+            return Err("contains an unterminated CSS escape sequence".to_owned());
+        };
+        if first == '\n' {
+            return Err("contains an invalid CSS escape before newline".to_owned());
+        }
+        if first.is_ascii_hexdigit() {
+            let mut value: u32 = 0;
+            let mut digits = 0usize;
+            while digits < 6 {
+                let Some(ch) = self.peek() else {
+                    break;
+                };
+                let Some(d) = ch.to_digit(16) else {
+                    break;
+                };
+                let _ = self.next_char();
+                value = (value << 4) | d;
+                digits += 1;
+            }
+            if self.peek().is_some_and(Self::is_whitespace) {
+                let _ = self.next_char();
+            }
+            let decoded = if value == 0 || value > 0x10_FFFF || (0xD800..=0xDFFF).contains(&value) {
+                '\u{FFFD}'
+            } else {
+                char::from_u32(value).unwrap_or('\u{FFFD}')
+            };
+            return Ok(decoded);
+        }
+        Ok(self.next_char().unwrap_or('\u{FFFD}'))
+    }
+
+    /// Consumes a CSS identifier sequence with full escape decoding per §4.3.11.
+    fn consume_ident(&mut self) -> Result<String, String> {
+        let mut out = String::new();
+        while let Some(ch) = self.peek() {
+            if Self::is_ident_char(ch) {
+                let _ = self.next_char();
+                out.push(ch);
+            } else if ch == '\\' && self.peek_at(1) != Some('\n') {
+                let _ = self.next_char();
+                out.push(self.consume_escape()?);
+            } else {
+                break;
+            }
+        }
+        Ok(out)
+    }
+
+    /// Consumes a quoted CSS string literal after the opening quote per §4.3.5.
+    fn consume_string(&mut self, quote: char) -> Result<String, String> {
+        let mut out = String::new();
+        while let Some(ch) = self.next_char() {
+            if ch == quote {
+                return Ok(out);
+            }
+            if ch == '\n' {
+                return Err(
+                    "contains an unterminated CSS string literal (unescaped newline)".to_owned(),
+                );
+            }
+            if ch == '\\' {
+                match self.peek() {
+                    None => return Err("contains an unterminated CSS string escape".to_owned()),
+                    Some('\n') => {
+                        let _ = self.next_char();
+                    }
+                    Some(_) => out.push(self.consume_escape()?),
+                }
+            } else {
+                out.push(ch);
+            }
+        }
+        Err("contains an unterminated CSS string literal".to_owned())
+    }
+
+    /// Consumes the body and closing `)` of a `url(...)` token or function.
+    fn consume_url_invocation(&mut self, packaged_logo: Option<&str>) -> Result<(), String> {
+        self.consume_whitespace();
+        match self.peek() {
+            Some(q @ ('"' | '\'')) => {
+                let _ = self.next_char();
+                let target = self.consume_string(q)?;
+                validate_css_url_target(&target, packaged_logo)?;
+                self.consume_whitespace_and_comments()?;
+                if self.next_char() != Some(')') {
+                    return Err("contains malformed or unexpected arguments in url(...)".to_owned());
+                }
+                Ok(())
+            }
+            Some(_) => {
+                let mut target = String::new();
+                loop {
+                    let Some(ch) = self.next_char() else {
+                        return Err("contains an unterminated url(...)".to_owned());
+                    };
+                    if ch == ')' {
+                        break;
+                    }
+                    if Self::is_whitespace(ch) {
+                        self.consume_whitespace();
+                        if self.next_char() != Some(')') {
+                            return Err("contains a malformed unquoted url(...)".to_owned());
+                        }
+                        break;
+                    }
+                    if matches!(ch, '"' | '\'' | '(')
+                        || matches!(ch as u32, 0x00..=0x08 | 0x0B | 0x0E..=0x1F | 0x7F)
+                    {
+                        return Err("contains a malformed unquoted url(...)".to_owned());
+                    }
+                    if ch == '\\' {
+                        target.push(self.consume_escape()?);
+                    } else {
+                        target.push(ch);
+                    }
+                }
+                validate_css_url_target(&target, packaged_logo)
+            }
+            None => Err("contains an unterminated url(...)".to_owned()),
+        }
+    }
+
+    /// Consumes the body and closing `)` of a CSS Values 4 `src(...)` function.
+    fn consume_src_invocation(&mut self, packaged_logo: Option<&str>) -> Result<(), String> {
+        self.consume_whitespace_and_comments()?;
+        let Some(q @ ('"' | '\'')) = self.next_char() else {
+            return Err(
+                "CSS src(...) must contain a single quoted packaged asset string".to_owned(),
+            );
+        };
+        let target = self.consume_string(q)?;
+        validate_css_url_target(&target, packaged_logo)?;
+        self.consume_whitespace_and_comments()?;
+        if self.next_char() != Some(')') {
+            return Err("contains malformed or unexpected arguments in src(...)".to_owned());
+        }
+        Ok(())
+    }
+
+    /// Consumes `type("image/...")` inside `image-set(...)`.
+    fn consume_type_invocation(&mut self) -> Result<(), String> {
+        self.consume_whitespace_and_comments()?;
+        let Some(q @ ('"' | '\'')) = self.next_char() else {
+            return Err(
+                "CSS type(...) inside image-set must contain a quoted MIME type".to_owned(),
+            );
+        };
+        let mime = self.consume_string(q)?;
+        let trimmed = mime.trim();
+        let allowed = matches!(
+            trimmed.to_ascii_lowercase().as_str(),
+            "image/png" | "image/webp" | "image/jpeg"
+        );
+        if !allowed {
+            return Err(format!(
+                "contains unsupported image-set MIME type `{trimmed}` (only image/png, image/webp, image/jpeg are permitted)"
+            ));
+        }
+        self.consume_whitespace_and_comments()?;
+        if self.next_char() != Some(')') {
+            return Err("contains malformed arguments in type(...)".to_owned());
+        }
+        Ok(())
+    }
+
+    /// Consumes the body and closing `)` of `image(...)`, `image-set(...)`, or
+    /// `-webkit-image-set(...)`, validating every bare string and nested URL reference and
+    /// rejecting dynamic `var(...)`/`env(...)`/`attr(...)` indirection.
+    fn consume_image_function_invocation(
+        &mut self,
+        fn_name: &str,
+        packaged_logo: Option<&str>,
+        depth: usize,
+    ) -> Result<(), String> {
+        if depth > MAX_CSS_IMAGE_FN_DEPTH {
+            return Err("exceeds maximum CSS function nesting depth".to_owned());
+        }
+        while let Some(ch) = self.peek() {
+            if self.starts_with("/*") {
+                self.consume_comment()?;
+            } else if self.starts_with("<!--") {
+                self.pos += 4;
+            } else if self.starts_with("-->") {
+                self.pos += 3;
+            } else if ch == ')' {
+                let _ = self.next_char();
+                return Ok(());
+            } else if ch == '"' || ch == '\'' {
+                let _ = self.next_char();
+                let target = self.consume_string(ch)?;
+                validate_css_url_target(&target, packaged_logo)?;
+            } else if ch == '@' {
+                let _ = self.next_char();
+                if self.starts_ident_sequence() {
+                    let kw = self.consume_ident()?;
+                    if kw.eq_ignore_ascii_case("import") {
+                        return Err(
+                            "contains an @import directive (prohibited by network silence)"
+                                .to_owned(),
+                        );
+                    }
+                }
+            } else if self.starts_ident_sequence() {
+                let ident = self.consume_ident()?;
+                if self.peek() == Some('(') {
+                    let _ = self.next_char();
+                    let lower = ident.to_ascii_lowercase();
+                    match lower.as_str() {
+                        "url" => self.consume_url_invocation(packaged_logo)?,
+                        "src" => self.consume_src_invocation(packaged_logo)?,
+                        "type" => self.consume_type_invocation()?,
+                        "var" | "env" | "attr" => {
+                            return Err(format!(
+                                "contains dynamic `{lower}(...)` inside `{fn_name}(...)` (prohibited by network silence)"
+                            ));
+                        }
+                        _ => self.consume_image_function_invocation(
+                            &lower,
+                            packaged_logo,
+                            depth + 1,
+                        )?,
+                    }
+                }
+            } else if ch == '(' {
+                let _ = self.next_char();
+                self.consume_image_function_invocation(fn_name, packaged_logo, depth + 1)?;
+            } else if ch == '\\' {
+                let _ = self.next_char();
+                if self.peek().is_some_and(|c| c != '\n') {
+                    let _ = self.consume_escape()?;
+                }
+            } else {
+                let _ = self.next_char();
+            }
+        }
+        Err(format!("contains an unterminated `{fn_name}(...)`"))
+    }
+
+    fn scan_stylesheet(&mut self, packaged_logo: Option<&str>) -> Result<(), String> {
+        while let Some(ch) = self.peek() {
+            if self.starts_with("/*") {
+                self.consume_comment()?;
+            } else if self.starts_with("<!--") {
+                self.pos += 4;
+            } else if self.starts_with("-->") {
+                self.pos += 3;
+            } else if ch == '"' || ch == '\'' {
+                let _ = self.next_char();
+                let _ = self.consume_string(ch)?;
+            } else if ch == '@' {
+                let _ = self.next_char();
+                if self.starts_ident_sequence() {
+                    let kw = self.consume_ident()?;
+                    if kw.eq_ignore_ascii_case("import") {
+                        return Err(
+                            "contains an @import directive (prohibited by network silence)"
+                                .to_owned(),
+                        );
+                    }
+                }
+            } else if self.starts_ident_sequence() {
+                let ident = self.consume_ident()?;
+                if self.peek() == Some('(') {
+                    let _ = self.next_char();
+                    let lower = ident.to_ascii_lowercase();
+                    match lower.as_str() {
+                        "url" => self.consume_url_invocation(packaged_logo)?,
+                        "src" => self.consume_src_invocation(packaged_logo)?,
+                        "image" | "image-set" | "-webkit-image-set" => {
+                            self.consume_image_function_invocation(&lower, packaged_logo, 0)?;
+                        }
+                        _ => {}
+                    }
+                }
+            } else if ch == '\\' {
+                let _ = self.next_char();
+                if self.peek().is_some_and(|c| c != '\n') {
+                    let _ = self.consume_escape()?;
+                }
+            } else {
+                let _ = self.next_char();
+            }
+        }
+        Ok(())
+    }
+}
+
 fn push_var(out: &mut String, prop: &str, val: Option<&str>) {
     if let Some(raw) = val {
         let trimmed = raw.trim();
@@ -274,11 +776,15 @@ impl BrandConfig {
         push_var(&mut dark, "--chart-1", p.chart_1_dark.as_deref());
         push_var(&mut dark, "--chart-2", p.chart_2_dark.as_deref());
 
+        let packaged_logo = self
+            .logo
+            .as_ref()
+            .and_then(|l| l.path.strip_prefix("assets/"));
         let extra = self
             .extra_css
             .as_deref()
             .map(str::trim)
-            .filter(|s| !s.is_empty());
+            .filter(|s| !s.is_empty() && validate_brand_stylesheet(s, packaged_logo).is_ok());
 
         if light.is_empty() && dark.is_empty() && extra.is_none() {
             return DEFAULT_BRAND_CSS.to_owned();
@@ -358,5 +864,103 @@ mod tests {
         assert!(BrandLogo::from_ext("svg", "Org", vec![1, 2, 3]).is_none());
         assert!(BrandLogo::from_ext("js", "Org", vec![1, 2, 3]).is_none());
         assert!(BrandLogo::from_ext("png", "Org", Vec::new()).is_none());
+    }
+
+    #[test]
+    fn stylesheet_validator_rejects_css_bypass_vectors_and_allows_packaged_logo() {
+        let disallowed = [
+            "body { background: url(file://attacker/share/logo.png); }",
+            "body { background: url(\"file:///C:/Windows/System32/x\"); }",
+            "body { background: url(\\\\\\\\attacker\\\\share\\\\logo.png); }",
+            "body { background: url(\"\\\\\\\\attacker\\\\share\\\\logo.png\"); }",
+            "body { background: url(\\66 ile://attacker/share/logo.png); }",
+            "body { background: url(\"\\000066ile://attacker/share/logo.png\"); }",
+            "body { background: url(\"fi\\\r\nle://attacker/share/logo.png\"); }",
+            "body { background: u\\72 l(file://attacker/share/logo.png); }",
+            "body { background: \\75\\72\\6c(\"file://attacker/share/logo.png\"); }",
+            "<!--url(file://attacker/share/logo.png)-->",
+            concat!("<!--@\\69 ", "m", "port \"x.css\";-->"),
+            "\u{feff}url(file://attacker/share/logo.png)",
+            "body { background: url(\"\\09 brand-logo.png\"); }",
+            "body { background: url(//attacker/x.png); }",
+            "body { background: url(https://attacker/x.png); }",
+            "body { background: url(http://attacker/x.png); }",
+            "body { background: url(smb://attacker/share/x.png); }",
+            "body { background: url(data:image/svg+xml,<svg/>); }",
+            "body { background: url(javascript:alert(1)); }",
+            "body { background: url(C:/Windows/win.ini); }",
+            "body { background: url(../secret.png); }",
+            "body { background: url(/etc/passwd); }",
+            "body { background: url(\"brand-logo.png?x=1\"); }",
+            "body { background: url(\"brand-logo.png#frag\"); }",
+            "body { background: url(\"%2e%2e/secret.png\"); }",
+            "body { background: url(); }",
+            "body { background: url(/* comment */ \"file://attacker/share/x.png\"); }",
+            "@import \"x.css\";",
+            concat!("@\\69 ", "m", "port \"x.css\";"),
+            "body { background: image-set(\"file://attacker/share/logo.png\" 1x); }",
+            "body { background: -webkit-image-set(\"\\66 ile://attacker/share/logo.png\" 1x); }",
+            "body { background: -\\77 ebkit-image-set(\"file://attacker/share/logo.png\" 1x); }",
+            "body { background: image-set(var(--evil) 1x); }",
+            "body { background: image-set(v\\61 r(--evil) 1x); }",
+            "body { background: image-set(\"brand-logo.png\" 1x type(\"image/svg+xml\")); }",
+            "body { background: src(\"file://attacker/share/logo.png\"); }",
+            "body { background: src(var(--evil)); }",
+            "body { background: image(\"file://attacker/share/logo.png\", white); }",
+            "body { background: url(\"other-unpacked.png\"); }",
+            "/* unterminated comment",
+            "body { content: \"unterminated string; }",
+        ];
+        for css in disallowed {
+            assert!(
+                validate_brand_stylesheet(css, Some("brand-logo.png")).is_err(),
+                "expected stylesheet to be rejected: {css}"
+            );
+        }
+
+        // Packaged logo URL is rejected when no logo is configured.
+        assert!(
+            validate_brand_stylesheet(".wk-brand { background: url(\"brand-logo.png\"); }", None)
+                .is_err()
+        );
+        // Mismatched logo extension is rejected.
+        assert!(
+            validate_brand_stylesheet(
+                ".wk-brand { background: url(\"brand-logo.png\"); }",
+                Some("brand-logo.webp")
+            )
+            .is_err()
+        );
+
+        // Positive controls: custom properties, comments, safe relative packaged logo URLs.
+        let allowed = [
+            "/* clean */\n:root { --brand-ink: #1a4764; }\n.wk-note::before { content: \"Note: ok\"; }",
+            ".wk-brand { background: url(\"brand-logo.png\"); }",
+            ".wk-brand { background: url('./brand-logo.png'); }",
+            ".wk-brand { background: url(brand-logo.png); }",
+            ".wk-brand { background: url(./brand-logo.png); }",
+            ".wk-brand { background: image-set(\"brand-logo.png\" 1x type(\"image/png\")); }",
+            ".wk-brand { background: src(\"brand-logo.png\"); }",
+            "@font-face { font-family: BrandSans; src: local(\"Segoe UI\"); }",
+        ];
+        for css in allowed {
+            assert!(
+                validate_brand_stylesheet(css, Some("brand-logo.png")).is_ok(),
+                "expected stylesheet to pass: {css}"
+            );
+        }
+    }
+
+    #[test]
+    fn render_css_omits_unsafe_extra_css_as_defense_in_depth() {
+        let cfg = BrandConfig {
+            extra_css: Some(
+                ".wk-brand { background: url(file://attacker/share/logo.png); }".to_owned(),
+            ),
+            ..BrandConfig::default()
+        };
+        let rendered = cfg.render_css();
+        assert!(!rendered.contains("attacker"));
+        assert!(!rendered.contains("file://"));
     }
 }

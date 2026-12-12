@@ -9,7 +9,7 @@
 use askama::Template;
 use fieldbook_core::egress::LabelledView;
 use fieldbook_core::schema::Register;
-use fieldbook_core::schema::vocab::PageType;
+use fieldbook_core::schema::vocab::{PageType, QuestionStatus};
 use fieldbook_core::strings;
 
 use crate::frame::{FrameInput, PRODUCT_TITLE, StoreContext, render_page as render_frame_page};
@@ -163,7 +163,11 @@ fn kpi_cards(
     let area_count = view.corpus().map_or(0, |c| c.area.len());
     let claim_count = coverage.total();
     let source_count = view.sources().len();
-    let question_count = view.questions().len();
+    let question_count = view
+        .questions()
+        .iter()
+        .filter(|q| q.value.status == QuestionStatus::Open)
+        .count();
 
     let mut cards = Vec::with_capacity(4);
     cards.push(KpiCard {

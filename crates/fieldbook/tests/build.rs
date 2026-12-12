@@ -3336,6 +3336,196 @@ mod brand_admission {
     }
 
     #[test]
+    fn brand_stylesheet_rejects_remote_file_unc_escaped_and_non_packaged_urls() {
+        let cases: &[(&str, &str)] = &[
+            (
+                "file-unc",
+                ".wk-brand { background: url(file://attacker/share/logo.png); }\n",
+            ),
+            (
+                "file-local-drive",
+                ".wk-brand { background: url(\"file:///C:/Windows/System32/x\"); }\n",
+            ),
+            (
+                "unc-unquoted",
+                ".wk-brand { background: url(\\\\\\\\attacker\\\\share\\\\logo.png); }\n",
+            ),
+            (
+                "unc-quoted",
+                ".wk-brand { background: url(\"\\\\\\\\attacker\\\\share\\\\logo.png\"); }\n",
+            ),
+            (
+                "hex-escaped-scheme",
+                ".wk-brand { background: url(\\66 ile://attacker/share/logo.png); }\n",
+            ),
+            (
+                "hex-escaped-url-fn",
+                ".wk-brand { background: u\\72 l(file://attacker/share/logo.png); }\n",
+            ),
+            (
+                "scheme-relative",
+                ".wk-brand { background: url(//attacker/x.png); }\n",
+            ),
+            (
+                "https-remote",
+                ".wk-brand { background: url(https://attacker/x.png); }\n",
+            ),
+            (
+                "data-svg",
+                ".wk-brand { background: url(data:image/svg+xml,<svg/>); }\n",
+            ),
+            (
+                "parent-traversal",
+                ".wk-brand { background: url(../secret.png); }\n",
+            ),
+            (
+                "absolute-path",
+                ".wk-brand { background: url(/etc/passwd); }\n",
+            ),
+            (
+                "escaped-import",
+                concat!("@\\69 ", "m", "port \"x.css\";\n"),
+            ),
+            (
+                "image-set-file",
+                ".wk-brand { background-image: image-set(\"file://attacker/share/logo.png\" 1x); }\n",
+            ),
+            (
+                "webkit-image-set-escaped",
+                ".wk-brand { background-image: -webkit-image-set(\"\\66 ile://attacker/share/logo.png\" 1x); }\n",
+            ),
+            (
+                "src-file",
+                ".wk-brand { background-image: src(\"file://attacker/share/logo.png\"); }\n",
+            ),
+            (
+                "non-packaged-relative",
+                ".wk-brand { background: url(\"not-packaged.png\"); }\n",
+            ),
+        ];
+
+        for &(label, bad_css) in cases {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join(format!("brand-{label}"));
+            write_public_brand_dir(&brand_dir);
+            let bad_sha = sha256_hex(bad_css.as_bytes());
+            std::fs::write(brand_dir.join("brand.css"), bad_css)
+                .unwrap_or_else(|e| panic!("write {label} css: {e}"));
+            let toml = std::fs::read_to_string(brand_dir.join("brand.toml"))
+                .unwrap_or_else(|e| panic!("read {label} toml: {e}"))
+                .replace(&sha256_hex(SYNTHETIC_CSS.as_bytes()), &bad_sha);
+            std::fs::write(brand_dir.join("brand.toml"), toml)
+                .unwrap_or_else(|e| panic!("write {label} toml: {e}"));
+            let out_dir = tmp.path().join(format!("out-{label}"));
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(
+                output.status.code(),
+                Some(2),
+                "case `{label}` must be refused with exit 2, stdout:\n{}\nstderr:\n{}",
+                String::from_utf8_lossy(&output.stdout),
+                String::from_utf8_lossy(&output.stderr)
+            );
+            assert!(
+                !out_dir.exists(),
+                "case `{label}` must not write output directory"
+            );
+        }
+
+        // Referencing `brand-logo.png` when no [logo] is packaged must also be refused.
+        {
+            let tmp = temp_copy(&fixture_root());
+            let brand_dir = tmp.path().join("brand-no-logo-url");
+            std::fs::create_dir_all(&brand_dir).unwrap_or_else(|e| panic!("mkdir: {e}"));
+            let css = ".wk-brand { background: url(\"brand-logo.png\"); }\n";
+            let css_sha = sha256_hex(css.as_bytes());
+            std::fs::write(brand_dir.join("brand.css"), css).unwrap_or_else(|e| panic!("{e}"));
+            std::fs::write(
+                brand_dir.join("brand.toml"),
+                format!(
+                    "name = \"Synthetic No Logo\"\n\
+                     [provenance]\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n\
+                     [stylesheet]\npath = \"brand.css\"\nsha256 = \"{css_sha}\"\nhandling = [\"public\"]\nsource = \"Synthetic\"\nlicence = \"CC0-1.0\"\n"
+                ),
+            )
+            .unwrap_or_else(|e| panic!("{e}"));
+            let out_dir = tmp.path().join("out-no-logo-url");
+            let output = run_bin(
+                tmp.path(),
+                &[],
+                &[
+                    "build",
+                    "--brand",
+                    &brand_dir.to_string_lossy(),
+                    "--out",
+                    &out_dir.to_string_lossy(),
+                ],
+            );
+            assert_eq!(
+                output.status.code(),
+                Some(2),
+                "brand-logo.png URL without packaged logo must be refused"
+            );
+            assert!(!out_dir.exists());
+        }
+    }
+
+    #[test]
+    fn brand_stylesheet_allows_custom_properties_and_packaged_brand_logo_url() {
+        let tmp = temp_copy(&fixture_root());
+        let brand_dir = tmp.path().join("brand-safe-css");
+        write_public_brand_dir(&brand_dir);
+        let safe_css = concat!(
+            "/* synthetic public brand stylesheet */\n",
+            ":root { --brand-custom-gap: 0.75rem; --brand-ink: #1a4764; }\n",
+            ".wk-brand { font-family: \"Segoe UI\", sans-serif; }\n",
+            ".wk-brand-mark { background-image: url(\"brand-logo.png\"); }\n",
+            ".wk-brand-alt { background-image: url(\"./brand-logo.png\"); }\n",
+        );
+        let safe_sha = sha256_hex(safe_css.as_bytes());
+        std::fs::write(brand_dir.join("brand.css"), safe_css)
+            .unwrap_or_else(|e| panic!("write safe css: {e}"));
+        let toml = std::fs::read_to_string(brand_dir.join("brand.toml"))
+            .unwrap_or_else(|e| panic!("read toml: {e}"))
+            .replace(&sha256_hex(SYNTHETIC_CSS.as_bytes()), &safe_sha);
+        std::fs::write(brand_dir.join("brand.toml"), toml)
+            .unwrap_or_else(|e| panic!("write toml: {e}"));
+
+        let out_dir = tmp.path().join("out-safe-css");
+        let output = run_bin(
+            tmp.path(),
+            &[],
+            &[
+                "build",
+                "--brand",
+                &brand_dir.to_string_lossy(),
+                "--out",
+                &out_dir.to_string_lossy(),
+            ],
+        );
+        assert_eq!(
+            output.status.code(),
+            Some(0),
+            "safe packaged brand stylesheet must build cleanly, stderr:\n{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let emitted_css = std::fs::read_to_string(out_dir.join("edition/assets/brand.css"))
+            .unwrap_or_else(|e| panic!("read emitted brand.css: {e}"));
+        assert!(emitted_css.contains("--brand-custom-gap: 0.75rem;"));
+        assert!(emitted_css.contains("url(\"brand-logo.png\")"));
+        assert!(emitted_css.contains("url(\"./brand-logo.png\")"));
+    }
+
+    #[test]
     fn brand_refuses_svg_logo_path_traversal_and_missing_manifest() {
         // 1. Standalone SVG logo is refused (renderable markup banned by FB0601).
         {
