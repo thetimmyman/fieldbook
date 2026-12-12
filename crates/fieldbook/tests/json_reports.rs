@@ -40,6 +40,8 @@ const REPORTS: &[(&str, ReportGenerator)] = &[
     ("ai-status", generate_ai_status_report),
     ("context", generate_context_report),
     ("cite-check", generate_cite_check_report),
+    ("queue-list", generate_queue_list_report),
+    ("queue-show", generate_queue_show_report),
 ];
 
 fn repo_root() -> PathBuf {
@@ -289,6 +291,39 @@ fn generate_cite_check_report() -> String {
         outcome.code, 1,
         "cite-check --json expected exit 1, got {}: {}",
         outcome.code, outcome.stderr
+    );
+    outcome.stdout
+}
+
+fn generate_queue_list_report() -> String {
+    let root = support::canonical_path(&repo_root());
+    let state_queue = root.join("tests/fixtures/state-queue");
+    let world = TestWorld::with_state(&root.join("tests/fixtures/corpus-mini"), &state_queue);
+    let args = vec!["queue".to_owned(), "list".to_owned(), "--json".to_owned()];
+    let outcome = fieldbook::run(&args, &world);
+    assert_eq!(
+        outcome.code, 0,
+        "queue list --json failed: {}",
+        outcome.stderr
+    );
+    outcome.stdout
+}
+
+fn generate_queue_show_report() -> String {
+    let root = support::canonical_path(&repo_root());
+    let state_queue = root.join("tests/fixtures/state-queue");
+    let world = TestWorld::with_state(&root.join("tests/fixtures/corpus-mini"), &state_queue);
+    let args = vec![
+        "queue".to_owned(),
+        "show".to_owned(),
+        "P-0001".to_owned(),
+        "--json".to_owned(),
+    ];
+    let outcome = fieldbook::run(&args, &world);
+    assert_eq!(
+        outcome.code, 0,
+        "queue show --json failed: {}",
+        outcome.stderr
     );
     outcome.stdout
 }

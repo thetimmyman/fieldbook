@@ -554,6 +554,8 @@ pub fn run_backup(world: &dyn World, eff: &EffectivePolicy, options: &BackupOpti
             call_record_file(model.as_ref(), eff, file_rel, &bytes)
         } else if file_rel.starts_with(HANDOFF_PREFIX) {
             handoff_file(world, model.as_ref(), eff, file_rel, &bytes)
+        } else if file_rel.starts_with(QUEUE_PREFIX) {
+            queue_file(world, model.as_ref(), eff, file_rel, &bytes)
         } else {
             classify_file(&support_facts, model.as_ref(), eff, file_rel, &bytes)
         };
@@ -1143,6 +1145,9 @@ const CALL_RECORD_PREFIX: &str = "state/ai/calls/";
 /// The Handoff pack and ticket folder in the backup layout (`model-gate`).
 const HANDOFF_PREFIX: &str = "state/handoff/";
 
+/// The review queue folder in the backup layout (`review-queue`).
+const QUEUE_PREFIX: &str = "state/queue/";
+
 /// The question log as a copied file: each row's own labels, the markings in its question and
 /// the current labels of its inputs in `model`; `unlabelled` when the log does not parse or an
 /// input cannot be resolved.
@@ -1152,7 +1157,7 @@ fn question_log_file(
     path: &str,
     bytes: &[u8],
 ) -> CopiedFile {
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let labels = fieldbook_core::backup::labels::question_log_labels(
         bytes,
         graph
@@ -1191,7 +1196,7 @@ fn call_record_file(
     let Some(value) = parsed else {
         return CopiedFile::new(path, BackupFileKind::CallRecord, LabelSet::unlabelled());
     };
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let labels = fieldbook_core::backup::labels::call_record_labels(
         &value,
         graph
@@ -1218,7 +1223,7 @@ fn handoff_file(
     if sub.contains('/') {
         return CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled());
     }
-    let graph = model.map(fieldbook_core::asked::InputGraph::new);
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
     let graph_ref = graph
         .as_ref()
         .map(|graph| graph as &dyn fieldbook_core::labels::LabelGraph);
@@ -1241,6 +1246,13 @@ fn handoff_file(
         return CopiedFile::new(path, BackupFileKind::HandoffPack, labels);
     }
 
+    if let Some(stem) = sub.strip_suffix(".ask.toml")
+        && fieldbook_core::ports::HandoffId::parse(stem).is_ok()
+    {
+        let labels = fieldbook_core::backup::labels::ask_sidecar_labels(bytes, graph_ref, &rules);
+        return CopiedFile::new(path, BackupFileKind::AskSidecar, labels);
+    }
+
     if let Some(stem) = sub.strip_suffix(".toml")
         && fieldbook_core::ports::HandoffId::parse(stem).is_ok()
     {
@@ -1251,6 +1263,132 @@ fn handoff_file(
     }
 
     CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled())
+}
+
+/// Review-queue proposals (`state/queue/P-nnnn.toml`, `state/queue/done/P-nnnn.toml`), confirmed
+/// acceptance snapshots (`state/queue/confirmed/P-nnnn.toml`), and the text-free acceptance
+/// intent (`state/queue/acceptance.toml`) classified as copied backup files (`review-queue` step 26).
+fn queue_file(
+    world: &dyn World,
+    model: Option<&Model>,
+    eff: &EffectivePolicy,
+    path: &str,
+    bytes: &[u8],
+) -> CopiedFile {
+    let Some(sub) = path.strip_prefix(QUEUE_PREFIX) else {
+        return CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled());
+    };
+    let rules = eff.marking_rules();
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
+
+    if sub == "acceptance.toml" {
+        let Ok(text) = std::str::from_utf8(bytes) else {
+            return CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled());
+        };
+        let Ok(intent) = crate::io::queue::AcceptanceIntent::parse_toml(text) else {
+            return CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled());
+        };
+        let mut labels = intent.labels;
+        if let Some(ref g) = graph {
+            for rec in &intent.allocated_ids {
+                let item = fieldbook_core::labels::ItemRef::new(rec.store(), rec.id().as_str());
+                labels = labels.union(&fieldbook_core::labels::effective_item(g, &item));
+            }
+        }
+        return CopiedFile::new(path, BackupFileKind::PendingWrite, labels);
+    }
+
+    if let Some(conf_name) = sub.strip_prefix("confirmed/")
+        && !conf_name.contains('/')
+    {
+        let Some(stem) = conf_name.strip_suffix(".toml") else {
+            return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+        };
+        if fieldbook_core::audit::vocab::ProposalId::parse(stem).is_err() {
+            return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+        }
+        let Ok(text) = std::str::from_utf8(bytes) else {
+            return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+        };
+        let Ok(snap) = crate::io::queue::ConfirmedSnapshot::parse_toml(text) else {
+            return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+        };
+        if snap.proposal.as_str() != stem {
+            return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+        }
+        let mut labels = snap.labels;
+        for val in snap.edits.fields.values() {
+            if let Some(found) = fieldbook_core::labels::markings_in(val, &rules) {
+                labels = labels.union(&found);
+            }
+        }
+        for input in &snap.inputs {
+            match graph.as_ref() {
+                Some(g) => {
+                    labels = labels.union(&fieldbook_core::labels::effective_item(g, input));
+                }
+                None => {
+                    labels = labels.union(&LabelSet::unlabelled());
+                }
+            }
+        }
+        for companion_rel in [
+            format!("{QUEUE_PREFIX}{stem}.toml"),
+            format!("{QUEUE_PREFIX}done/{stem}.toml"),
+        ] {
+            if let Ok(prop_bytes) = read_file_content(world, &companion_rel) {
+                let prop_cf = proposal_backup_file(model, eff, &companion_rel, stem, &prop_bytes);
+                labels = labels.union(&prop_cf.labels);
+                break;
+            }
+        }
+        return CopiedFile::new(path, BackupFileKind::QueueProposal, labels);
+    }
+
+    let prop_name = sub.strip_prefix("done/").unwrap_or(sub);
+    if !prop_name.contains('/')
+        && let Some(stem) = prop_name.strip_suffix(".toml")
+        && fieldbook_core::audit::vocab::ProposalId::parse(stem).is_ok()
+    {
+        return proposal_backup_file(model, eff, path, stem, bytes);
+    }
+
+    CopiedFile::new(path, BackupFileKind::Stray, LabelSet::unlabelled())
+}
+
+fn proposal_backup_file(
+    model: Option<&Model>,
+    eff: &EffectivePolicy,
+    path: &str,
+    id: &str,
+    bytes: &[u8],
+) -> CopiedFile {
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+    };
+    let Ok(proposal) = fieldbook_core::pipeline::Proposal::parse(id, text) else {
+        return CopiedFile::new(path, BackupFileKind::QueueProposal, LabelSet::unlabelled());
+    };
+    let rules = eff.marking_rules();
+    let graph = model.map(crate::ask_note::ProvenanceLabelGraph::new);
+    let mut labels = proposal.labels.clone();
+    if let Some(found) = fieldbook_core::labels::markings_in(text, &rules) {
+        labels = labels.union(&found);
+    }
+    if let Some(ai) = &proposal.ai {
+        labels = labels.union(&ai.request_labels);
+        for input in &ai.inputs {
+            match graph.as_ref() {
+                Some(g) => {
+                    labels = labels.union(&fieldbook_core::labels::effective_item(g, input));
+                }
+                None => {
+                    labels = labels.union(&LabelSet::unlabelled());
+                }
+            }
+        }
+    }
+    CopiedFile::new(path, BackupFileKind::QueueProposal, labels)
 }
 
 fn load_model_if_available(

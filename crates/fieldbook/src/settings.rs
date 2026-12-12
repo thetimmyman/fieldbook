@@ -86,7 +86,7 @@ pub const KEY_TABLE: &[KeySpec] = &[
     KeySpec {
         table: "[model]",
         key: "max_calls_per_run",
-        ty: "integer (>= 1)",
+        ty: "integer (>= 0)",
         default: "100",
         adapter: "-",
         meets_policy: false,
@@ -646,9 +646,9 @@ fn parse_model_table(
                     value,
                     &full,
                     line,
-                    1,
+                    0,
                     u32::MAX,
-                    "max_calls_per_run must be a positive integer",
+                    "max_calls_per_run must be a non-negative integer",
                     errors,
                 ) {
                     out.max_calls_per_run = v;

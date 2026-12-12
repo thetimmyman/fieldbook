@@ -1850,6 +1850,107 @@ fn run_vector(
                         Err(err) => format!("refuse {err:?}\n"),
                     }
                 }
+                ("model", "handoff@1") => {
+                    #[derive(Deserialize)]
+                    #[serde(deny_unknown_fields)]
+                    struct HandoffCaseInput {
+                        template: String,
+                        #[serde(default)]
+                        rules: Option<String>,
+                        #[serde(default)]
+                        context: Option<String>,
+                        #[serde(default)]
+                        context_labels: Vec<String>,
+                        question: String,
+                        question_labels: Vec<String>,
+                        #[serde(default)]
+                        target: Option<String>,
+                        #[serde(default)]
+                        banners: BTreeMap<String, String>,
+                    }
+                    let parsed: HandoffCaseInput = toml::from_str(input_str).map_err(|e| {
+                        format!(
+                            "binding `{}` case `{case_id}` invalid handoff input: {e}",
+                            binding.id
+                        )
+                    })?;
+                    let template =
+                        fieldbook_core::ports::Template::new(&parsed.template).map_err(|e| {
+                            format!(
+                                "binding `{}` case `{case_id}` invalid template: {e}",
+                                binding.id
+                            )
+                        })?;
+                    let parse_set =
+                        |raw: &[String]| -> Result<fieldbook_core::labels::LabelSet, String> {
+                            let mut ids = Vec::with_capacity(raw.len());
+                            for label in raw {
+                                let id = fieldbook_core::labels::LabelId::parse(label).map_err(|e| {
+                                format!(
+                                    "binding `{}` case `{case_id}` invalid label `{label}`: {e}",
+                                    binding.id
+                                )
+                            })?;
+                                ids.push(id);
+                            }
+                            Ok(fieldbook_core::labels::LabelSet::from_ids(ids))
+                        };
+                    let mut parts = Vec::new();
+                    if let Some(rules) = parsed.rules {
+                        parts.push(fieldbook_core::ports::Part::rules(rules));
+                    }
+                    if let Some(context) = parsed.context {
+                        let labels = parse_set(&parsed.context_labels)?;
+                        parts.push(fieldbook_core::ports::Part::new(
+                            fieldbook_core::ports::PartKind::Context,
+                            labels,
+                            context,
+                            Vec::new(),
+                        ));
+                    }
+                    let q_labels = parse_set(&parsed.question_labels)?;
+                    parts.push(fieldbook_core::ports::Part::new(
+                        fieldbook_core::ports::PartKind::Question,
+                        q_labels,
+                        parsed.question,
+                        Vec::new(),
+                    ));
+                    let req = fieldbook_core::ports::ModelRequest::new(
+                        fieldbook_core::ports::Purpose::Ask,
+                        template,
+                        parts,
+                        None,
+                        fieldbook_core::ports::Limits::new(1500, 60),
+                    )
+                    .map_err(|e| {
+                        format!(
+                            "binding `{}` case `{case_id}` invalid request: {e}",
+                            binding.id
+                        )
+                    })?;
+                    let mut banners = BTreeMap::new();
+                    for (k, v) in parsed.banners {
+                        let id = fieldbook_core::labels::LabelId::parse(&k).map_err(|e| {
+                            format!(
+                                "binding `{}` case `{case_id}` invalid banner label `{k}`: {e}",
+                                binding.id
+                            )
+                        })?;
+                        banners.insert(id, v);
+                    }
+                    let rendered = fieldbook::io::versions::handoff_v1::render_pack(&req, &banners);
+                    let target = parsed
+                        .target
+                        .as_deref()
+                        .unwrap_or(fieldbook::io::versions::handoff_v1::TARGET_CHANNEL);
+                    match fieldbook::io::versions::handoff_v1::validate_prepared(
+                        target,
+                        rendered.as_bytes(),
+                    ) {
+                        Ok(pack) => pack,
+                        Err(reason) => format!("refuse {reason}\n"),
+                    }
+                }
                 _ => {
                     return Err(format!(
                         "unknown adapter binding `{}` in runner dispatch",

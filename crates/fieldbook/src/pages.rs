@@ -14,13 +14,18 @@
 
 use std::path::Path;
 
+use fieldbook_core::asked::InputGraph;
 use fieldbook_core::audit::chain::RawJsonValue;
-use fieldbook_core::audit::{LabelSet, Via};
+use fieldbook_core::audit::{LabelSet, RecordRef, Via};
 use fieldbook_core::backup::BACKUP_TARGET_TEMPLATE;
-use fieldbook_core::labels::{self, StoreId};
+use fieldbook_core::labels::{self, ItemRef, LabelGraph, StoreId, effective_item};
+use fieldbook_core::pipeline::proposal::{Proposal, ProposalState, SourceChoice};
+use fieldbook_core::pipeline::queue::header_from_proposal;
 use fieldbook_core::policy::EffectivePolicy;
-use fieldbook_core::report::{AddReport, AuditShowReport, BackupList, ReportSource};
-use fieldbook_render::desk::{self, activity, backup, import};
+use fieldbook_core::report::{
+    AddReport, AuditShowReport, BackupList, QueueList, QueueShow, ReportSource,
+};
+use fieldbook_render::desk::{self, activity, backup, import, queue};
 
 use crate::World;
 
@@ -82,10 +87,12 @@ pub fn write_desk_pages(
     let show_source = crate::audit::desk_show(&state_dir, PAGE_EVENTS);
     let verify_source = crate::audit::desk_verify(&state_dir);
     let backup_source = read_backup(world);
+    let queue_data = load_desk_queue(world, &coherent_model, policy);
     let source_failed = matches!(import_source, ReportSource::Unavailable { .. })
         || matches!(show_source, ReportSource::Unavailable { .. })
         || matches!(verify_source, ReportSource::Unavailable { .. })
-        || matches!(backup_source, ReportSource::Unavailable { .. });
+        || matches!(backup_source, ReportSource::Unavailable { .. })
+        || queue_data.source_failed;
 
     let rule = policy.store_rule(&StoreId::State);
     let ready_add = match &import_source {
@@ -131,6 +138,9 @@ pub fn write_desk_pages(
     {
         carried = carried.union(&labels);
     }
+    if let Some(labels) = &queue_data.carried_labels {
+        carried = carried.union(labels);
+    }
     if let Err(refusal) = labels::admit(&carried, &rule) {
         return Err(format!(
             "error[{}]: status --page refused: the desk content carries a label the State store does not hold\n",
@@ -138,10 +148,21 @@ pub fn write_desk_pages(
         ));
     }
 
+    let expanded_detail_paths: Vec<String> = queue_data
+        .details
+        .iter()
+        .map(|(id, _)| queue::detail_path(id))
+        .collect();
     for path in desk::assets()
         .iter()
         .map(|(path, _)| *path)
-        .chain(desk::PAGES.iter().map(|page| page.path))
+        .chain(
+            desk::PAGES
+                .iter()
+                .filter(|page| !page.path.contains("P-nnnn"))
+                .map(|page| page.path),
+        )
+        .chain(expanded_detail_paths.iter().map(String::as_str))
     {
         let ctx = crate::io::root::git_context(world, &state_dir.join(path))
             .map_err(|err| format!("{err}\n"))?;
@@ -168,27 +189,52 @@ pub fn write_desk_pages(
 
     let written = world.now().to_string();
     let render = |title: &str, body: String| desk::frame::frame(title, &written, &body);
-    let pages: [(&str, String); 3] = [
+    let ready_details: Vec<(&str, &QueueShow)> = queue_data
+        .details
+        .iter()
+        .filter_map(|(id, src)| match src {
+            ReportSource::Ready(show) => Some((id.as_str(), show)),
+            _ => None,
+        })
+        .collect();
+
+    let mut pages: Vec<(String, String)> = vec![
         (
-            import::PATH,
+            import::PATH.to_owned(),
             render(import::TITLE, import::render(&import_source)),
         ),
         (
-            activity::PATH,
+            activity::PATH.to_owned(),
             render(
                 activity::TITLE,
                 activity::render(&show_source, &verify_source),
             ),
         ),
         (
-            backup::PATH,
+            backup::PATH.to_owned(),
             render(backup::TITLE, backup::render(&backup_source)),
         ),
+        (
+            queue::PATH.to_owned(),
+            render(
+                queue::TITLE,
+                queue::render_list_with_details(&queue_data.list, &ready_details),
+            ),
+        ),
     ];
+    for (id, detail_source) in &queue_data.details {
+        let path = queue::detail_path(id);
+        let html = desk::frame::frame_detail(
+            &queue::detail_title(id),
+            &written,
+            &queue::render_detail(detail_source),
+        );
+        pages.push((path, html));
+    }
 
     let mut lines = Vec::with_capacity(pages.len());
     for (path, html) in pages {
-        let full = state_dir.join(path);
+        let full = state_dir.join(&path);
         world
             .write_file(&audited, &full, html.as_bytes())
             .map_err(|err| format!("{err}\n"))?;
@@ -198,6 +244,230 @@ pub fn write_desk_pages(
         lines,
         source_failed,
     })
+}
+
+struct DeskQueueData {
+    list: ReportSource<QueueList>,
+    details: Vec<(String, ReportSource<QueueShow>)>,
+    carried_labels: Option<LabelSet>,
+    source_failed: bool,
+}
+
+fn load_desk_queue(
+    world: &dyn World,
+    model: &fieldbook_core::check::Model,
+    policy: &EffectivePolicy,
+) -> DeskQueueData {
+    let state_dir = world.state_dir();
+    let Ok((waiting_ids, done_ids)) = crate::io::queue::list_proposal_ids(state_dir) else {
+        return DeskQueueData {
+            list: ReportSource::Unavailable {
+                diagnostic: "Review queue directory could not be read".to_owned(),
+            },
+            details: Vec::new(),
+            carried_labels: None,
+            source_failed: true,
+        };
+    };
+
+    if waiting_ids.is_empty() && done_ids.is_empty() {
+        return DeskQueueData {
+            list: ReportSource::Ready(QueueList::from_headers(&[], true)),
+            details: Vec::new(),
+            carried_labels: None,
+            source_failed: false,
+        };
+    }
+
+    let events = crate::io::journal::read_valid_events_prefix(state_dir);
+    let graph = InputGraph::new(model);
+    let rules = policy.marking_rules();
+
+    let mut headers = Vec::new();
+    let mut details = Vec::new();
+    let mut carried: Option<LabelSet> = None;
+    let mut source_failed = false;
+    let mut list_unavailable = false;
+
+    let mut ordered_entries: Vec<(String, bool)> =
+        Vec::with_capacity(waiting_ids.len() + done_ids.len());
+    for id in waiting_ids {
+        ordered_entries.push((id, false));
+    }
+    for id in done_ids {
+        ordered_entries.push((id, true));
+    }
+
+    for (id, is_done) in ordered_entries {
+        let path = if is_done {
+            state_dir.join("queue/done").join(format!("{id}.toml"))
+        } else {
+            state_dir.join("queue").join(format!("{id}.toml"))
+        };
+        let Ok(raw_text) = std::fs::read_to_string(&path) else {
+            source_failed = true;
+            list_unavailable = true;
+            details.push((
+                id,
+                ReportSource::Unavailable {
+                    diagnostic: "Proposal file could not be read".to_owned(),
+                },
+            ));
+            continue;
+        };
+        let Ok(proposal) = Proposal::parse(&id, &raw_text) else {
+            source_failed = true;
+            list_unavailable = true;
+            details.push((
+                id,
+                ReportSource::Unavailable {
+                    diagnostic: "Proposal is not readable".to_owned(),
+                },
+            ));
+            continue;
+        };
+
+        let (checks, show) = crate::queue::build_queue_show(
+            world,
+            model,
+            policy,
+            &events,
+            &proposal,
+            crate::kinds::KINDS,
+        );
+
+        let Some(prop_labels) =
+            resolve_proposal_desk_labels(state_dir, &proposal, &raw_text, &show, &graph, &rules)
+        else {
+            source_failed = true;
+            list_unavailable = true;
+            details.push((
+                id,
+                ReportSource::Unavailable {
+                    diagnostic: "Proposal provenance is unavailable".to_owned(),
+                },
+            ));
+            continue;
+        };
+
+        carried = Some(match carried {
+            Some(prev) => prev.union(&prop_labels),
+            None => prop_labels,
+        });
+
+        let mut hdr = header_from_proposal(&proposal);
+        if hdr.state == ProposalState::Proposed && checks.is_stale() {
+            hdr.state = ProposalState::Stale;
+        }
+        headers.push(hdr);
+        details.push((id, ReportSource::Ready(show)));
+    }
+
+    let list = if list_unavailable {
+        ReportSource::Unavailable {
+            diagnostic: "Review queue contains an unreadable or unverified-provenance proposal"
+                .to_owned(),
+        }
+    } else {
+        ReportSource::Ready(QueueList::from_headers(&headers, true))
+    };
+
+    DeskQueueData {
+        list,
+        details,
+        carried_labels: carried,
+        source_failed,
+    }
+}
+
+fn resolve_proposal_desk_labels(
+    state_dir: &Path,
+    proposal: &Proposal,
+    raw_text: &str,
+    show: &QueueShow,
+    graph: &InputGraph<'_>,
+    rules: &fieldbook_core::labels::MarkingRules,
+) -> Option<LabelSet> {
+    if proposal.labels.ids().is_empty() {
+        return None;
+    }
+    let mut labels = proposal.labels.clone();
+    if let Some(found) = labels::markings_in(raw_text, rules) {
+        labels = labels.union(&found);
+    }
+    if let fieldbook_core::report::QueueShowPreview::Available { files, .. } = &show.preview {
+        for file in files {
+            if let Some(found) = labels::markings_in(&file.shown, rules) {
+                labels = labels.union(&found);
+            }
+        }
+    }
+
+    if let Some(ai) = &proposal.ai {
+        labels = labels.union(&ai.request_labels);
+        for input in &ai.inputs {
+            graph.node(input)?;
+            labels = labels.union(&effective_item(graph, input));
+        }
+    }
+
+    for src_id in &proposal.links.version_of {
+        let item = ItemRef::new(StoreId::Corpus, src_id.as_str());
+        if graph.node(&item).is_some() {
+            labels = labels.union(&effective_item(graph, &item));
+        }
+    }
+    if let Some(SourceChoice::Existing(src_id)) = &proposal.source_choice {
+        let item = ItemRef::new(StoreId::Corpus, src_id.as_str());
+        if graph.node(&item).is_some() {
+            labels = labels.union(&effective_item(graph, &item));
+        }
+    }
+    for rel in &proposal.links.related {
+        let item = ItemRef::new(StoreId::Corpus, rel.target.as_str());
+        if graph.node(&item).is_some() {
+            labels = labels.union(&effective_item(graph, &item));
+        }
+    }
+    for qid in &proposal.links.answers {
+        let item = ItemRef::new(StoreId::Corpus, qid.as_str());
+        if graph.node(&item).is_some() {
+            labels = labels.union(&effective_item(graph, &item));
+        }
+    }
+    if let Some(comp) = &show.completion {
+        for rec_str in &comp.ids {
+            if let Ok(rec) = RecordRef::parse(rec_str) {
+                let item = ItemRef::new(rec.store(), rec.id().as_str());
+                if graph.node(&item).is_some() {
+                    labels = labels.union(&effective_item(graph, &item));
+                }
+            }
+        }
+    }
+
+    // Include retained confirmed-snapshot labels/markings if one exists for this proposal.
+    let confirmed_path = state_dir
+        .join("queue/confirmed")
+        .join(format!("{}.toml", proposal.id));
+    if let Ok(conf_text) = std::fs::read_to_string(&confirmed_path) {
+        if let Ok(snap) = crate::io::queue::ConfirmedSnapshot::parse_toml(&conf_text) {
+            labels = labels.union(&snap.labels);
+            for val in snap.edits.fields.values() {
+                if let Some(found) = labels::markings_in(val, rules) {
+                    labels = labels.union(&found);
+                }
+            }
+            for input in &snap.inputs {
+                graph.node(input)?;
+                labels = labels.union(&effective_item(graph, input));
+            }
+        } else {
+            labels = labels.union(&LabelSet::unlabelled());
+        }
+    }
+
+    Some(labels)
 }
 
 fn read_add_report(state_dir: &Path) -> ReportSource<AddReport> {
@@ -313,7 +583,14 @@ pub const fn role_lines() -> [&'static str; 2] {
 /// Returns whether `PAGES` still holds every desk page the writer renders.
 #[must_use]
 pub fn pages_are_complete() -> bool {
-    desk::PAGES
-        .iter()
-        .all(|page| [import::PATH, activity::PATH, backup::PATH].contains(&page.path))
+    desk::PAGES.iter().all(|page| {
+        [
+            import::PATH,
+            activity::PATH,
+            backup::PATH,
+            queue::PATH,
+            queue::DETAIL_PATH,
+        ]
+        .contains(&page.path)
+    })
 }

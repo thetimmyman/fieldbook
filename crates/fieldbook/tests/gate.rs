@@ -3307,7 +3307,7 @@ impl AiJournal for PasteFailsOnce {
         &self,
         tx: u64,
         event: fieldbook::adapters::model::CallEvent,
-    ) -> Result<(), ModelError> {
+    ) -> Result<u64, ModelError> {
         self.inner.finish(tx, event)
     }
 
@@ -3326,7 +3326,7 @@ impl AiJournal for PasteFailsOnce {
         pack_seq: Option<u64>,
         output_sha256: Sha256,
         labels: &LabelSet,
-    ) -> Result<(), ModelError> {
+    ) -> Result<u64, ModelError> {
         if self.fail.load(std::sync::atomic::Ordering::SeqCst) {
             return Err(ModelError::new(
                 CheckCode::Fb0904,

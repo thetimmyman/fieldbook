@@ -1,0 +1,5 @@
+P-0001  proposed  new_source       a-cost-rule.txt  1 page
+P-0002  stale     new_version      b-pricing-v3.txt  1 page
+P-0003  proposed  new_source       c-unverified-model.txt  1 page
+P-0004  proposed  new_source       d-verified-model.txt  1 page
+P-0005  proposed  new_source       e-scan.pdf  no extraction

@@ -1,4 +1,4 @@
-//! Suite M: the model adapter contract (`model-gate` step 9).
+//! Suite M: the model adapter contract (`model-gate` step 9, `model-handoff-ask` step 16).
 //!
 //! Each adapter card calls `suite_m` from its own `contract_model_<id>` test.
 
@@ -18,16 +18,19 @@ mod rng;
 
 use std::sync::{Arc, Mutex};
 
-use fieldbook::adapters::doubles::{MemCalls, MemJournal, ScriptedModel, ScriptedPace};
+use fieldbook::adapters::doubles::{
+    MemCalls, MemJournal, ScriptedModel, ScriptedPace, pick_schema,
+};
 use fieldbook::adapters::gate::Guarded;
 use fieldbook::adapters::model::{
-    Attempt, AttemptError, Deps, KeepSettings, ModelAdapter, ModelOutcome, ModelPort,
-    PolicySnapshot, RawReply, Route, RunBudget, Transient,
+    Attempt, AttemptError, BeginRecord, Deps, KeepSettings, ModelAdapter, ModelOutcome, ModelPort,
+    PolicySnapshot, PreparationContext, PreparedAttempt, RawReply, Route, RunBudget, Transient,
 };
+use fieldbook::adapters::router::handoff_route;
 use fieldbook::io::keys::ScriptedKeys;
 use fieldbook::io::net::Avail;
 use fieldbook_core::CivilDate;
-use fieldbook_core::audit::Now;
+use fieldbook_core::audit::{Now, Sha256};
 use fieldbook_core::check::Code;
 use fieldbook_core::egress::Shipped;
 use fieldbook_core::labels::{LabelId, LabelSet};
@@ -44,6 +47,10 @@ name = "work"
 url = "https://work.example/v1"
 allow = ["public"]
 keep_calls_days_max = 0
+
+[[destination]]
+kind = "handoff"
+allow = ["public", "owner-supplied"]
 
 [audit]
 require_fresh_export = false
@@ -78,7 +85,69 @@ fn request() -> ModelRequest {
     .expect("request")
 }
 
-fn gate_with(adapter: Box<dyn ModelAdapter + Send + Sync>) -> Guarded {
+struct RecordingAdapter {
+    inner: Box<dyn ModelAdapter + Send + Sync>,
+    prepared_hashes: Arc<Mutex<Vec<Sha256>>>,
+    delivered_hashes: Arc<Mutex<Vec<Sha256>>>,
+}
+
+impl ModelAdapter for RecordingAdapter {
+    fn id(&self) -> &'static str {
+        self.inner.id()
+    }
+
+    fn caps(&self) -> Caps {
+        self.inner.caps()
+    }
+
+    fn prepare(
+        &self,
+        req: &ModelRequest,
+        route: &Route,
+        context: &PreparationContext,
+    ) -> Result<PreparedAttempt, AttemptError> {
+        let prepared = self.inner.prepare(req, route, context)?;
+        self.prepared_hashes
+            .lock()
+            .expect("prepared lock")
+            .push(Sha256::digest(&prepared.bytes));
+        Ok(prepared)
+    }
+
+    fn attempt(
+        &self,
+        allowed: &fieldbook_core::egress::Allowed,
+        prepared: &PreparedAttempt,
+        route: &Route,
+    ) -> Result<Attempt, AttemptError> {
+        let result = self.inner.attempt(allowed, prepared, route);
+        let delivered = match &result {
+            Ok(Attempt::Pack(pack)) => Sha256::digest(pack.bytes()),
+            _ => Sha256::digest(&prepared.bytes),
+        };
+        self.delivered_hashes
+            .lock()
+            .expect("delivered lock")
+            .push(delivered);
+        result
+    }
+}
+
+struct GateHarness {
+    gate: Guarded,
+    journal: Arc<MemJournal>,
+    store: Arc<MemCalls>,
+    prepared_hashes: Arc<Mutex<Vec<Sha256>>>,
+    delivered_hashes: Arc<Mutex<Vec<Sha256>>>,
+}
+
+fn gate_with_harness(adapter: Box<dyn ModelAdapter + Send + Sync>, retries: u32) -> GateHarness {
+    let is_network = adapter.caps().network;
+    let route = if is_network {
+        work_route()
+    } else {
+        handoff_route()
+    };
     let policy = Policy::parse(POLICY, None).expect("policy");
     let eff = EffectivePolicy::new(&PolicyState::Loaded(policy), &owner());
     let snapshot = Arc::new(Mutex::new(PolicySnapshot {
@@ -87,12 +156,21 @@ fn gate_with(adapter: Box<dyn ModelAdapter + Send + Sync>) -> Guarded {
         shipped: Shipped::Never,
     }));
     let snap = Arc::clone(&snapshot);
+    let journal = Arc::new(MemJournal::new());
+    let store = Arc::new(MemCalls::new());
+    let prepared_hashes = Arc::new(Mutex::new(Vec::new()));
+    let delivered_hashes = Arc::new(Mutex::new(Vec::new()));
+    let wrapped = RecordingAdapter {
+        inner: adapter,
+        prepared_hashes: Arc::clone(&prepared_hashes),
+        delivered_hashes: Arc::clone(&delivered_hashes),
+    };
     let deps = Deps {
-        journal: Arc::new(MemJournal::new()),
+        journal: Arc::clone(&journal) as Arc<dyn fieldbook::adapters::model::AiJournal>,
         keys: Arc::new(ScriptedKeys::new()),
         pace: Arc::new(ScriptedPace::default()),
         policy_provider: Arc::new(move || snap.lock().expect("snapshot").clone()),
-        store: Arc::new(MemCalls::new()),
+        store: Arc::clone(&store) as Arc<dyn fieldbook::adapters::model::CallStore>,
         keep: KeepSettings {
             calls: false,
             days: 0,
@@ -103,10 +181,27 @@ fn gate_with(adapter: Box<dyn ModelAdapter + Send + Sync>) -> Guarded {
             bridge_built: false,
             cpu_ok: true,
         },
-        retries: 0,
+        retries,
         http: None,
     };
-    Guarded::new(adapter, work_route(), deps)
+    GateHarness {
+        gate: Guarded::new(Box::new(wrapped), route, deps),
+        journal,
+        store,
+        prepared_hashes,
+        delivered_hashes,
+    }
+}
+
+fn audited_hashes(journal: &MemJournal) -> Vec<Sha256> {
+    journal
+        .begins()
+        .into_iter()
+        .map(|rec| match rec {
+            BeginRecord::Model(ev) => ev.prompt_sha256,
+            BeginRecord::Handoff(ev) => ev.prompt_sha256,
+        })
+        .collect()
 }
 
 fn work_route() -> Route {
@@ -124,24 +219,68 @@ fn work_route() -> Route {
 pub fn suite_m(make: &dyn Fn() -> Box<dyn ModelAdapter + Send + Sync>) {
     let req = request();
 
-    let first = gate_with(make());
-    let second = gate_with(make());
-    let a = run(&first, &req);
-    let b = run(&second, &req);
+    let first = gate_with_harness(make(), 0);
+    let second = gate_with_harness(make(), 0);
+    let a = run(&first.gate, &req);
+    let b = run(&second.gate, &req);
     assert_eq!(
         req.prompt_sha256(),
         request().prompt_sha256(),
         "the same request gives the same prompt hash"
     );
+
+    // Step 16: prepared, audited and delivered hashes must match identically on both runs.
+    let first_prepared = first.prepared_hashes.lock().expect("prep").clone();
+    let first_audited = audited_hashes(&first.journal);
+    let first_delivered = first.delivered_hashes.lock().expect("deliv").clone();
+    assert_eq!(
+        first_prepared.len(),
+        1,
+        "serialized exactly once per attempt"
+    );
+    assert_eq!(
+        first_prepared, first_audited,
+        "prepared hash matches audited hash"
+    );
+    assert_eq!(
+        first_audited, first_delivered,
+        "audited hash matches delivered hash"
+    );
+
+    let second_prepared = second.prepared_hashes.lock().expect("prep").clone();
+    let second_audited = audited_hashes(&second.journal);
+    let second_delivered = second.delivered_hashes.lock().expect("deliv").clone();
+    assert_eq!(
+        second_prepared, first_prepared,
+        "deterministic prepare hash"
+    );
+    assert_eq!(second_audited, first_audited, "deterministic audit hash");
+    assert_eq!(
+        second_delivered, first_delivered,
+        "deterministic delivered hash"
+    );
+
     match (a, b) {
         (ModelOutcome::Answer(a), ModelOutcome::Answer(b)) => assert_eq!(a.text(), b.text()),
-        _ => panic!("a deterministic adapter replies twice"),
+        (ModelOutcome::Deferred(t1), ModelOutcome::Deferred(t2)) => {
+            let p1 = first.store.pack(t1.id).expect("stored pack 1");
+            let p2 = second.store.pack(t2.id).expect("stored pack 2");
+            assert_eq!(p1, p2, "deterministic Handoff pack bytes");
+            assert_eq!(
+                Sha256::digest(&p1),
+                first_prepared[0],
+                "stored pack bytes match prepared hash"
+            );
+            assert_eq!(t1.pack_sha256, first_audited[0]);
+        }
+        _ => panic!("a deterministic adapter yields the same outcome kind twice"),
     }
 
     let adapter = make();
     let id = adapter.id();
-    let gate = gate_with(adapter);
-    let refusal = gate
+    let refused_harness = gate_with_harness(adapter, 0);
+    let refusal = refused_harness
+        .gate
         .run(
             &ModelRequest::new(
                 Purpose::Ask,
@@ -165,6 +304,14 @@ pub fn suite_m(make: &dyn Fn() -> Box<dyn ModelAdapter + Send + Sync>) {
     assert!(
         refusal.to_string().contains(id),
         "the refusal names the adapter"
+    );
+    assert!(
+        refused_harness
+            .delivered_hashes
+            .lock()
+            .expect("deliv")
+            .is_empty(),
+        "a refused request never reaches attempt"
     );
 
     random_and_mutated_bytes_never_panic(make);
@@ -206,34 +353,7 @@ fn random_and_mutated_bytes_never_panic(make: &dyn Fn() -> Box<dyn ModelAdapter 
 }
 
 fn gate_with_model(model: Arc<ScriptedModel>) -> Guarded {
-    let policy = Policy::parse(POLICY, None).expect("policy");
-    let eff = EffectivePolicy::new(&PolicyState::Loaded(policy), &owner());
-    let snapshot = Arc::new(Mutex::new(PolicySnapshot {
-        policy: eff,
-        now: now(),
-        shipped: Shipped::Never,
-    }));
-    let snap = Arc::clone(&snapshot);
-    let deps = Deps {
-        journal: Arc::new(MemJournal::new()),
-        keys: Arc::new(ScriptedKeys::new()),
-        pace: Arc::new(ScriptedPace::default()),
-        policy_provider: Arc::new(move || snap.lock().expect("snapshot").clone()),
-        store: Arc::new(MemCalls::new()),
-        keep: KeepSettings {
-            calls: false,
-            days: 0,
-        },
-        budget: Arc::new(RunBudget::new(10_000)),
-        avail: Avail {
-            net_built: true,
-            bridge_built: false,
-            cpu_ok: true,
-        },
-        retries: 0,
-        http: None,
-    };
-    Guarded::new(Box::new(model), work_route(), deps)
+    gate_with_harness(Box::new(model), 0).gate
 }
 
 fn run(gate: &Guarded, req: &ModelRequest) -> ModelOutcome {
@@ -253,6 +373,59 @@ fn contract_model_scripted_1() {
         );
         Box::new(model)
     });
+}
+
+#[test]
+fn prepared_audited_and_delivered_hashes_match_across_retry_and_repair() {
+    let model = ScriptedModel::with_caps(Caps::new(true, true, false, false, 1_000_000))
+        // Attempt 1: transient failure -> retried with same prepared bytes.
+        .push(Err(AttemptError::Transient(Transient::Connect)))
+        // Attempt 2: non-JSON -> triggers one repair pass with a new prepared body.
+        .push_reply("not json at all")
+        // Attempt 3: valid schema-conforming reply after repair.
+        .push_reply("{\"answer\":\"yes\"}");
+
+    let h = gate_with_harness(Box::new(model), 1);
+    let schema_req = ModelRequest::new(
+        Purpose::Ask,
+        Template::new("ask@1").expect("template"),
+        vec![Part::new(
+            PartKind::Question,
+            LabelSet::public(),
+            "Synthetic retry and repair question",
+            Vec::new(),
+        )],
+        Some(pick_schema()),
+        Limits::new(10, 10),
+    )
+    .expect("schema request");
+
+    let outcome = h
+        .gate
+        .run(&schema_req, None, &|| false)
+        .expect("succeeds after retry and repair");
+    assert!(matches!(outcome, ModelOutcome::Answer(_)));
+
+    let prepared = h.prepared_hashes.lock().expect("prepared").clone();
+    let audited = audited_hashes(&h.journal);
+    let delivered = h.delivered_hashes.lock().expect("delivered").clone();
+    assert_eq!(prepared.len(), 3, "initial + retry + repair = 3 attempts");
+    assert_eq!(
+        prepared, audited,
+        "every attempt prepared hash == audited hash"
+    );
+    assert_eq!(
+        audited, delivered,
+        "every attempt audited hash == delivered hash"
+    );
+    assert_eq!(
+        prepared[0], prepared[1],
+        "retry sends identical prepared body"
+    );
+    assert_ne!(
+        prepared[1], prepared[2],
+        "repair prepares a distinct body carrying the repair diagnostic"
+    );
 }
 
 #[test]

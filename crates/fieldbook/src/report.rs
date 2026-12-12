@@ -91,6 +91,11 @@ pub fn build_add_report(
             AddFileResult::Added => counts.added += 1,
             AddFileResult::Present => counts.present += 1,
             AddFileResult::Refused => counts.refused += 1,
+            AddFileResult::Proposed => counts.proposed += 1,
+            AddFileResult::Waiting => counts.waiting += 1,
+            AddFileResult::Rejected => counts.rejected += 1,
+            AddFileResult::Failed => counts.failed += 1,
+            AddFileResult::Deferred => counts.deferred += 1,
         }
         if entry.file.needs_extraction {
             counts.needs_extraction += 1;
@@ -117,7 +122,11 @@ pub fn render_add_text(report: &AddReport) -> String {
     for file in &report.files {
         let mid = match file.result {
             AddFileResult::Added | AddFileResult::Present => file.id.as_deref().unwrap_or(""),
-            AddFileResult::Refused => file.code.as_deref().unwrap_or(""),
+            AddFileResult::Proposed | AddFileResult::Waiting | AddFileResult::Rejected => {
+                file.proposal.as_deref().unwrap_or("")
+            }
+            AddFileResult::Refused | AddFileResult::Failed => file.code.as_deref().unwrap_or(""),
+            AddFileResult::Deferred => file.ticket.as_deref().unwrap_or(""),
         };
         let _ = writeln!(out, "{:<10}{mid}  {}", file.result.as_str(), file.name);
     }

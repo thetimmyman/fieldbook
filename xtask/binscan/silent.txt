@@ -179,6 +179,8 @@ fdopendir
 flock
 # pinned XLSX drawing geometry (CRT math)
 floor
+# pinned XLSX workbook extraction via calamine (CRT math)
+fmod
 free
 fstat64
 fstatat64
@@ -242,6 +244,8 @@ strlen
 syscall
 sysconf
 terminate
+# pinned XLSX workbook extraction via calamine (CRT math)
+trunc
 unlink
 unlinkat
 wcslen

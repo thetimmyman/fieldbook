@@ -6,20 +6,8 @@ code = "FB0808"
 card = "r2-state-and-journal"
 
 [[pending]]
-code = "FB0820"
-card = "review-queue"
-
-[[pending]]
-code = "FB0822"
-card = "review-queue"
-
-[[pending]]
 code = "FB0823"
 card = "pipeline-model-adapters"
-
-[[pending]]
-code = "FB0825"
-card = "review-queue"
 
 [[pending]]
 code = "FB0830"
@@ -36,22 +24,6 @@ card = "r2-pull-and-sync"
 [[pending]]
 code = "FB0836"
 card = "r2-company-ids"
-
-[[pending]]
-code = "FB0901"
-card = "model-handoff-ask"
-
-[[pending]]
-code = "FB0902"
-card = "model-handoff-ask"
-
-[[pending]]
-code = "FB0903"
-card = "model-handoff-ask"
-
-[[pending]]
-code = "FB0904"
-card = "model-handoff-ask"
 
 [[pending]]
 code = "FB0905"
@@ -94,22 +66,6 @@ code = "FB0914"
 card = "model-adapter-openai"
 
 [[pending]]
-code = "FB0915"
-card = "model-handoff-ask"
-
-[[pending]]
-code = "FB0916"
-card = "model-handoff-ask"
-
-[[pending]]
-code = "FB0917"
-card = "review-queue"
-
-[[pending]]
-code = "FB0919"
-card = "model-handoff-ask"
-
-[[pending]]
 code = "FB0920"
 card = "decide-port"
 
@@ -128,10 +84,6 @@ card = "decide-port"
 [[pending]]
 code = "FB0924"
 card = "decide-port"
-
-[[pending]]
-code = "FB0925"
-card = "model-handoff-ask"
 
 [[pending]]
 code = "FB0930"

@@ -13,10 +13,12 @@
     reason = "the call store reads and removes its own files under the state root"
 )]
 
+use std::fmt;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
-use fieldbook_core::audit::{Count, EventPayload, Sha256, Via, Word};
-use fieldbook_core::labels::{ItemRef, LabelId, LabelSet, StoreId, UNLABELLED};
+use fieldbook_core::audit::{Count, DestKind, EventPayload, RefuseAbout, Sha256, Via, Word};
+use fieldbook_core::labels::{ItemRef, LabelId, LabelSet, StoreId, StoreRule, UNLABELLED};
 use fieldbook_core::ports::{HandoffId, HandoffTicket, Template};
 use fieldbook_core::schema_json::SchemaToml;
 
@@ -27,10 +29,15 @@ use crate::io::Disk;
 use crate::io::atomic;
 use crate::io::journal::Journal;
 
+/// Dynamic provider for the active `state` store admission rule.
+pub type StateRuleProvider = Arc<dyn Fn() -> StoreRule + Send + Sync>;
+
 /// A call store over the state folder of a [`Disk`].
-#[derive(Debug)]
 pub struct DiskCallStore {
     disk: Disk,
+    world: Option<Arc<dyn World + Send + Sync>>,
+    state_rule: Option<StateRuleProvider>,
+    max_pack_chars: Option<usize>,
     /// Runs once just before the store takes the write lease, as another writer that committed
     /// between an unlocked look and the lease does.
     #[cfg(any(test, feature = "test-hooks"))]
@@ -44,10 +51,24 @@ pub struct DiskCallStore {
     before_purge_unlink: std::sync::Mutex<Option<fn(&Path)>>,
 }
 
+impl fmt::Debug for DiskCallStore {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("DiskCallStore")
+            .field("disk", &self.disk)
+            .field("custom_world", &self.world.is_some())
+            .field("custom_state_rule", &self.state_rule.is_some())
+            .field("max_pack_chars", &self.max_pack_chars)
+            .finish()
+    }
+}
+
 impl Clone for DiskCallStore {
     fn clone(&self) -> Self {
         Self {
             disk: self.disk.clone(),
+            world: self.world.clone(),
+            state_rule: self.state_rule.clone(),
+            max_pack_chars: self.max_pack_chars,
             #[cfg(any(test, feature = "test-hooks"))]
             before_write_lease: std::sync::Mutex::new(None),
             #[cfg(any(test, feature = "test-hooks"))]
@@ -59,11 +80,14 @@ impl Clone for DiskCallStore {
 }
 
 impl DiskCallStore {
-    /// Constructs a store over `disk`.
+    /// Constructs a store over `disk` using the floor-A state store rule.
     #[must_use]
     pub const fn new(disk: Disk) -> Self {
         Self {
             disk,
+            world: None,
+            state_rule: None,
+            max_pack_chars: None,
             #[cfg(any(test, feature = "test-hooks"))]
             before_write_lease: std::sync::Mutex::new(None),
             #[cfg(any(test, feature = "test-hooks"))]
@@ -71,6 +95,49 @@ impl DiskCallStore {
             #[cfg(any(test, feature = "test-hooks"))]
             before_purge_unlink: std::sync::Mutex::new(None),
         }
+    }
+
+    /// Constructs a store over `disk` whose `state` admission rule follows `state_rule`.
+    #[must_use]
+    pub fn with_state_rule_provider(disk: Disk, state_rule: StateRuleProvider) -> Self {
+        Self {
+            disk,
+            world: None,
+            state_rule: Some(state_rule),
+            max_pack_chars: None,
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_write_lease: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_append: std::sync::Mutex::new(None),
+            #[cfg(any(test, feature = "test-hooks"))]
+            before_purge_unlink: std::sync::Mutex::new(None),
+        }
+    }
+
+    /// Overrides the [`World`] passed to [`Journal::open`] (preserving a run's clock and principal).
+    #[must_use]
+    pub fn with_world(mut self, world: Arc<dyn World + Send + Sync>) -> Self {
+        self.world = Some(world);
+        self
+    }
+
+    /// Sets an optional Unicode-scalar ceiling enforced on the final serialized Handoff pack
+    /// written by [`CallStore::put_pack`].
+    #[must_use]
+    pub const fn with_max_pack_chars(mut self, limit: Option<usize>) -> Self {
+        self.max_pack_chars = limit;
+        self
+    }
+
+    fn journal_world(&self) -> &dyn World {
+        self.world.as_deref().unwrap_or(&self.disk)
+    }
+
+    fn current_state_rule(&self) -> StoreRule {
+        self.state_rule.as_ref().map_or_else(
+            || StoreRule::floor(StoreId::State, false),
+            |provider| provider(),
+        )
     }
 
     /// Run `action` once, just before the next write lease is acquired.
@@ -120,7 +187,7 @@ impl DiskCallStore {
     }
 
     fn write_state_file(&self, lease: &StoreLease, rel: &str, bytes: &[u8]) -> Result<(), String> {
-        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+        let journal = Journal::open(self.journal_world(), self.state_dir(), Via::Cli)
             .map_err(|err| format!("warning: {err}"))?;
         let audited = journal
             .state_scope(lease)
@@ -198,7 +265,7 @@ struct CallsScan {
 
 impl CallStore for DiskCallStore {
     fn put_call(&self, record: &CallRecord) -> Result<(), String> {
-        let rule = fieldbook_core::labels::StoreRule::floor(StoreId::State, false);
+        let rule = self.current_state_rule();
         if fieldbook_core::labels::admit(&record.labels, &rule).is_err() {
             return Err(
                 "warning: the call record was not written (the state store cannot hold the request's labels)"
@@ -223,7 +290,7 @@ impl CallStore for DiskCallStore {
         let text = serde_json::to_string_pretty(&file)
             .map_err(|_| "warning: the call record could not be serialized".to_owned())?;
 
-        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+        let journal = Journal::open(self.journal_world(), self.state_dir(), Via::Cli)
             .map_err(|err| format!("warning: {err}"))?;
         let audited = journal
             .state_scope(&lease)
@@ -243,12 +310,32 @@ impl CallStore for DiskCallStore {
     fn put_pack(&self, pack: &[u8], meta: &TicketMeta) -> Result<HandoffTicket, String> {
         // A pack holds labelled company text, so the state store must be able to hold its labels,
         // as for a call record.
-        let rule = fieldbook_core::labels::StoreRule::floor(StoreId::State, false);
-        if fieldbook_core::labels::admit(&meta.labels, &rule).is_err() {
-            return Err(
-                "warning: the Handoff pack was not written (the state store cannot hold the request's labels)"
-                    .to_owned(),
-            );
+        let rule = self.current_state_rule();
+        if let Err(refusal) = fieldbook_core::labels::admit(&meta.labels, &rule) {
+            if let Ok(journal) = Journal::open(self.journal_world(), self.state_dir(), Via::Cli) {
+                let about = RefuseAbout {
+                    sha256: Some(Sha256::digest(pack)),
+                    labels: Some(refusal.labels.clone()),
+                    dest: Some(DestKind::Handoff),
+                    ..RefuseAbout::default()
+                };
+                let _ = journal.refuse(None, refusal.code, Word::new_static("store"), &about);
+            }
+            return Err(format!(
+                "error[{}]: the Handoff pack was not written (the state store cannot hold the request's labels)",
+                refusal.code.id()
+            ));
+        }
+        // Enforce any configured serialized pack budget at the actual Handoff sink before writing
+        // either the pack or ticket artifact.
+        if let Some(limit) = self.max_pack_chars {
+            let pack_chars = std::str::from_utf8(pack).map_or(pack.len(), |s| s.chars().count());
+            if pack_chars > limit {
+                return Err(format!(
+                    "error: handoff pack exceeds pack budget of {limit} characters by {} characters",
+                    pack_chars - limit
+                ));
+            }
         }
         // The ticket id is chosen under the same lease that writes the pack and its metadata, so
         // a second writer cannot choose it as well.
@@ -283,8 +370,26 @@ impl CallStore for DiskCallStore {
         };
         let text = toml::to_string(&file)
             .map_err(|_| "warning: the ticket could not be serialized".to_owned())?;
-        let journal = Journal::open(&self.disk, self.state_dir(), Via::Cli)
+        let journal = Journal::open(self.journal_world(), self.state_dir(), Via::Cli)
             .map_err(|err| format!("warning: {err}"))?;
+        // Enforce Git placement boundary at the shared Handoff sink before writing either
+        // `handoff/H-nnnn.txt` or `handoff/H-nnnn.toml`.
+        let pack_dest = self.state_dir().join(format!("handoff/{name}.txt"));
+        let git_ctx = crate::io::root::git_context(self.journal_world(), &pack_dest)
+            .map_err(|err| format!("warning: {err}"))?;
+        if let Err(refusal) = fieldbook_core::labels::git_guard(&meta.labels, git_ctx) {
+            let about = RefuseAbout {
+                sha256: Some(Sha256::digest(pack)),
+                labels: Some(refusal.labels.clone()),
+                dest: Some(DestKind::Handoff),
+                ..RefuseAbout::default()
+            };
+            let _ = journal.refuse(None, refusal.code, Word::new_static("git"), &about);
+            return Err(format!(
+                "error[{}]: handoff pack refused by Git boundary",
+                refusal.code.id()
+            ));
+        }
         let audited = journal
             .state_scope(&lease)
             .map_err(|err| format!("warning: {err}"))?;
@@ -465,7 +570,8 @@ fn next_handoff_id(state_dir: &Path) -> Option<HandoffId> {
                 continue;
             };
             let stem = name
-                .strip_suffix(".TOML")
+                .strip_suffix(".ASK.TOML")
+                .or_else(|| name.strip_suffix(".TOML"))
                 .or_else(|| name.strip_suffix(".TXT"));
             if let Some(id) = stem.and_then(|stem| HandoffId::parse(stem).ok()) {
                 max = max.max(id.value());

@@ -36,12 +36,7 @@ const NO_CHIP: &[&str] = &[
 
 const PENDING: &str = r#"
 fieldbook new note --ai-drafted --confirm-public --area <a> --from <file>
-fieldbook add <folder> --propose
-fieldbook queue review
-fieldbook queue accept <proposal-id>
-fieldbook queue reject <proposal-id> --reason <word>
 fieldbook queue flag
-fieldbook ask "<question>"
 fieldbook decide <file>
 fieldbook build --overlay
 fieldbook sync --dry-run
@@ -311,11 +306,12 @@ fn add_chip_cases_refuse_unconfirmed_and_add_when_confirmed() {
         .iter()
         .filter(|c| c.chip.starts_with("fieldbook add "))
         .collect();
-    assert_eq!(add_cases.len(), 3);
+    assert_eq!(add_cases.len(), 4);
 
     for case in add_cases {
         let fixture_path = repo_root.join(case.fixture);
         let is_folder_chip = case.chip.contains("<folder>");
+        let is_propose_chip = case.chip.contains("--propose");
 
         // 1. Literal base chip without --confirm-public exits 1 with FB0410 and unchanged Corpus.
         let unconfirmed_tmp = temp_copy(&fixture_path);
@@ -337,12 +333,44 @@ fn add_chip_cases_refuse_unconfirmed_and_add_when_confirmed() {
         let args: Vec<String> = argv_full.into_iter().skip(1).collect();
         let out = fieldbook::run(&args, &world_before);
         assert_eq!(out.code, 1, "unconfirmed chip `{}` must exit 1", case.chip);
-        assert!(
-            out.stderr.contains("FB0410"),
-            "unconfirmed chip `{}` must report FB0410: {}",
-            case.chip,
-            out.stderr
-        );
+        if is_propose_chip {
+            assert!(
+                out.stdout.contains("refused   FB0410"),
+                "unconfirmed propose chip `{}` must print refused FB0410: stdout={} stderr={}",
+                case.chip,
+                out.stdout,
+                out.stderr
+            );
+            assert!(
+                !unconfirmed_tmp
+                    .path()
+                    .join(".fieldbook/queue/P-0001.toml")
+                    .exists(),
+                "unconfirmed propose chip must write no proposal in queue/"
+            );
+            let events = fieldbook::io::journal::read_valid_events_prefix(
+                &unconfirmed_tmp.path().join(".fieldbook"),
+            );
+            let has_unlabelled_refuse = events.iter().any(|ev| {
+                matches!(
+                    &ev.payload,
+                    fieldbook_core::audit::EventPayload::Refuse { code, reason, .. }
+                        if *code == fieldbook_core::check::Code::Fb0410
+                            && reason.as_str() == "unlabelled"
+                )
+            });
+            assert!(
+                has_unlabelled_refuse,
+                "unconfirmed propose chip must append refuse event with reason unlabelled"
+            );
+        } else {
+            assert!(
+                out.stderr.contains("FB0410"),
+                "unconfirmed chip `{}` must report FB0410: {}",
+                case.chip,
+                out.stderr
+            );
+        }
         if is_folder_chip {
             assert!(
                 out.stdout.contains("done: 1 refused\n"),
@@ -358,7 +386,7 @@ fn add_chip_cases_refuse_unconfirmed_and_add_when_confirmed() {
             case.chip
         );
 
-        // 2. Confirmed variant on another fresh copy adds successfully.
+        // 2. Confirmed variant on another fresh copy adds or proposes successfully.
         let confirmed_tmp = temp_copy(&fixture_path);
         for &rel in case.setup {
             let p = confirmed_tmp.path().join(rel);
@@ -372,6 +400,9 @@ fn add_chip_cases_refuse_unconfirmed_and_add_when_confirmed() {
             }
         }
         let world_confirmed = TestWorld::new(confirmed_tmp.path());
+        let tree_before_confirmed = world_confirmed
+            .read_tree()
+            .expect("read tree before confirmed");
         let mut confirmed_args = args;
         confirmed_args.push("--confirm-public".to_owned());
         let out_ok = fieldbook::run(&confirmed_args, &world_confirmed);
@@ -380,19 +411,63 @@ fn add_chip_cases_refuse_unconfirmed_and_add_when_confirmed() {
             "confirmed chip `{}` must exit 0: stderr={}",
             case.chip, out_ok.stderr
         );
-        assert!(
-            out_ok.stdout.starts_with("added "),
-            "confirmed chip `{}` must print added: stdout={}",
-            case.chip,
-            out_ok.stdout
-        );
-        if is_folder_chip {
+        if is_propose_chip {
             assert!(
-                out_ok.stdout.contains("done: 1 added\n"),
-                "confirmed folder chip `{}` must print folder summary: {}",
+                out_ok.stdout.contains("proposed  P-0001  new_source"),
+                "confirmed propose chip must print proposed P-0001 new_source: stdout={}",
+                out_ok.stdout
+            );
+            assert!(
+                out_ok.stdout.contains("done: 1 proposed\n"),
+                "confirmed propose chip must print done: 1 proposed: stdout={}",
+                out_ok.stdout
+            );
+            let prop_text =
+                std::fs::read_to_string(confirmed_tmp.path().join(".fieldbook/queue/P-0001.toml"))
+                    .expect("proposal P-0001.toml written");
+            let parsed = fieldbook_core::pipeline::Proposal::parse("P-0001", &prop_text)
+                .expect("parse P-0001");
+            assert_eq!(
+                parsed.labels,
+                fieldbook_core::labels::LabelSet::public(),
+                "confirmed propose chip must label P-0001 public"
+            );
+            let events = fieldbook::io::journal::read_valid_events_prefix(
+                &confirmed_tmp.path().join(".fieldbook"),
+            );
+            assert_eq!(
+                events
+                    .iter()
+                    .filter(|ev| matches!(
+                        ev.payload,
+                        fieldbook_core::audit::EventPayload::QueuePropose { .. }
+                    ))
+                    .count(),
+                1,
+                "confirmed propose chip must append one queue.propose event"
+            );
+            assert_eq!(
+                world_confirmed
+                    .read_tree()
+                    .expect("read tree after propose"),
+                tree_before_confirmed,
+                "confirmed propose chip must write no file under corpus/"
+            );
+        } else {
+            assert!(
+                out_ok.stdout.starts_with("added "),
+                "confirmed chip `{}` must print added: stdout={}",
                 case.chip,
                 out_ok.stdout
             );
+            if is_folder_chip {
+                assert!(
+                    out_ok.stdout.contains("done: 1 added\n"),
+                    "confirmed folder chip `{}` must print folder summary: {}",
+                    case.chip,
+                    out_ok.stdout
+                );
+            }
         }
     }
 }
@@ -475,10 +550,17 @@ fn terminal_chip_cases_need_a_terminal_and_write_nothing() {
         .iter()
         .filter(|c| matches!(c.outcome, ChipOutcome::Terminal))
         .collect();
-    assert_eq!(terminal_cases.len(), 2);
+    assert_eq!(terminal_cases.len(), 5);
 
     for case in terminal_cases {
         let tmp = temp_copy(&repo_root.join(case.fixture));
+        if case.setup.contains(&"state-queue") {
+            support::copy_dir_recursive(
+                &repo_root.join("tests/fixtures/state-queue"),
+                &tmp.path().join(".fieldbook"),
+            )
+            .expect("copy state-queue into .fieldbook");
+        }
         let world = TestWorld::new(tmp.path());
         if let Ok(tree) = fieldbook::io::read_tree(tmp.path())
             && let Ok(cat) = fieldbook_core::manifest::SupportCatalogue::from_public_source(

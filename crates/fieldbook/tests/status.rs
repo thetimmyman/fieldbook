@@ -508,7 +508,7 @@ fn status_chips_run_on_a_fresh_copy() {
             .lines()
             .filter(|line| line.starts_with("wrote pages/"))
             .count(),
-        3
+        4
     );
 }
 

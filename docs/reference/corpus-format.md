@@ -1362,8 +1362,8 @@ Every check has a code: `FB` and four digits. A code never changes meaning and i
 | FB0305 | error | A locator follows a claim, question or conflict key | `[@CL-CMP-0011, p. 3]` |
 | FB0306 | error | A consequential claim has no fine locator | A threshold with `no_fine_locator` |
 | FB0307 | error | A consequential claim has no quote | A rate claim with an empty `quote` |
-| FB0308 | warning, error from Day 30 | A claim's quote is not found in the extracted text at its locator. The error applies to a consequential claim. A quote on any other claim stays a warning | A quote with one word changed |
-| FB0309 | warning, error from Day 30 | The number-unit lint: a figure outside the exempt places has no claim citation in its sentence. A sentence ends at `.`, `!` or `?` followed by whitespace or the end of the block; a decimal point does not end one | "The threshold is 15 percent." with no citation |
+| FB0308 | error on a consequential claim, warning on any other claim | A claim's quote is not found in the extracted text at its locator. The error applies to a consequential claim. A quote on any other claim stays a warning | A quote with one word changed |
+| FB0309 | error | The number-unit lint: a figure outside the exempt places has no claim citation in its sentence. A sentence ends at `.`, `!` or `?` followed by whitespace or the end of the block; a decimal point does not end one | "The threshold is 15 percent." with no citation |
 | FB0310 | warning | A page cites a superseded or withdrawn source version, a quarantined version or a superseded claim | A page that cites a claim with `superseded_by` set |
 | FB0311 | error | A `rec` locator names a data row that the version's table extraction (`csv-rows` or `xlsx-sheets`) does not have, a `sheet` locator names a sheet, a cell or a range that its `xlsx-sheets` extraction does not have, or a `field` locator names a column that the record version does not have or whose cell is empty | `rec 400` for a table of 300 rows |
 | FB0320 | strict | A `stable` page cites a consequential claim whose `verification` is not `primary_source_supported` | A stable page on an unchecked claim |
@@ -1373,7 +1373,7 @@ Every check has a code: `FB` and four digits. A code never changes meaning and i
 
 **Notes on the 03 range.**
 - **Locators and extraction.** FB0304 and FB0308 need the extraction of the cited version. A version with no extraction (a metadata-only version, a type with no extractor, a version not yet extracted) is not resolved or matched, and `status` lists it. FB0306 and FB0307 apply either way.
-- **Number-unit lint.** A *figure* is a number with a currency sign or code, a percent sign, a unit word (`days`, `weeks`, `months`, `years`, `hours`, `dollars`, `million`, `billion`, `thousand`, `percent`) or a `K`, `M` or `B` suffix. A figure is exempt inside `Worked example`, a `Precise:` blockquote, `Change note`, a code block and a citation. Any other figure needs a claim citation in its sentence. From Day 30 the finding is an error for every uncited figure.
+- **Number-unit lint.** A *figure* is a number with a currency sign or an ISO 4217 currency code, a percent sign, a unit word (`days`, `weeks`, `months`, `years`, `hours`, `dollars`, `million`, `billion`, `thousand`, `percent`) or a `K`, `M` or `B` suffix. A figure is exempt inside `Worked example`, a `Precise:` blockquote, `Change note`, a code block and a citation. Any other figure needs a claim citation in its sentence. The finding is an error for every uncited figure.
 - **Quote matching** is described under [Sources](#extraction).
 
 ### 04: scans, labels and stores

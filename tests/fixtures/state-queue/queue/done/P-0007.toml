@@ -1,0 +1,24 @@
+proposal_version = 1
+state = "rejected"
+kind = "new_source"
+labels = ["public"]
+writer = 0
+
+[candidate]
+file = "g-rejected.txt"
+sha256 = "7777777777777777777777777777777777777777777777777777777777777777"
+bytes = 48
+
+[extraction]
+adapter = "plain@1"
+method = "plain"
+pages = 1
+thin_pages = []
+
+[source_choice]
+kind = "new"
+
+[row.title]
+value = "Synthetic Rejected Draft"
+by = "rules@1"
+because = "Synthetic Rejected Draft"

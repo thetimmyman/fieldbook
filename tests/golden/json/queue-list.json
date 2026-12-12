@@ -1,0 +1,71 @@
+{
+  "report_version": 1,
+  "verb": "queue list",
+  "proposals": [
+    {
+      "id": "P-0001",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "a-cost-rule.txt",
+      "sha256": "6bc6219e31282b3fe8e8a5ad43b4fc2de56dd677f0c958fae9dbd43187542642",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0002",
+      "state": "stale",
+      "kind": "new_version",
+      "labels": [
+        "public"
+      ],
+      "file": "b-pricing-v3.txt",
+      "sha256": "fc9cb2289ad6526c27db48e26cc46c8747778ed2fbd50e11802615b6230d7bc4",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0003",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "c-unverified-model.txt",
+      "sha256": "9181d6e5336d8534d95aad00c5aee692b3e880c4ea3026d0e05a9f828c60f98c",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0004",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "d-verified-model.txt",
+      "sha256": "5e655ed617230b7d5b012c63c73c390dbe4a1abc3f45d19f1d3ebd7d3374c80b",
+      "pages": 1,
+      "thin_pages": 0
+    },
+    {
+      "id": "P-0005",
+      "state": "proposed",
+      "kind": "new_source",
+      "labels": [
+        "public"
+      ],
+      "file": "e-scan.pdf",
+      "sha256": "2fb411633c6d9d45794a08d1e416543839480009b14b3a4de776f6639c6f9c5e"
+    }
+  ],
+  "counts": {
+    "proposed": 4,
+    "accepted": 1,
+    "rejected": 1,
+    "stale": 1
+  },
+  "exit": 0
+}

@@ -208,7 +208,7 @@ test = ""
 [[elsewhere]]
 code = "FB0807"
 card = "review-queue"
-test = ""
+test = "authz_denial_on_accept_is_fb0807_and_writes_nothing"
 
 [[elsewhere]]
 code = "FB0833"

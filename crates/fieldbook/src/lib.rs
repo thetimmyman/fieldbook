@@ -12,6 +12,9 @@
 pub mod adapters;
 pub mod add;
 pub mod ai_status;
+pub mod ai_test;
+pub mod ask;
+pub mod ask_note;
 pub mod asked;
 pub mod audit;
 pub mod backup;
@@ -22,9 +25,12 @@ pub mod context;
 pub mod ctx;
 mod fmt;
 pub mod io;
+pub mod kinds;
 pub mod new;
 pub mod pages;
 pub mod policy;
+pub mod propose;
+pub mod queue;
 pub mod report;
 pub mod restore;
 pub mod search;
@@ -141,6 +147,23 @@ pub trait World {
 
     /// Return whether standard input is connected to an interactive terminal.
     fn stdin_is_terminal(&self) -> bool;
+
+    /// Return whether standard output is connected to an interactive terminal.
+    fn stdout_is_terminal(&self) -> bool {
+        io::stdout_is_terminal()
+    }
+
+    /// Atomically rename a regular file inside the state root under `audited`.
+    ///
+    /// Both `from` and `to` must lie inside the same state root, and `to` must not already exist.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`WorldError`] if either path escapes the state root, `to` already exists, or the
+    /// rename fails.
+    fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), WorldError> {
+        io::Disk::with_state(self.tree_root(), self.state_dir()).rename(audited, from, to)
+    }
 
     /// Read one line from standard input, without its line ending; empty at end of input.
     fn read_line(&self) -> String;
@@ -291,6 +314,25 @@ pub fn build_watch_args(args: &[String]) -> Option<(Option<PathBuf>, crate::cli:
 /// Run the command named by `args` (the arguments after the program name) against `world`.
 #[must_use]
 pub fn run(args: &[String], world: &dyn World) -> Outcome {
+    run_inner(args, world, None)
+}
+
+/// Run the command named by `args` against `world`, streaming pre-send stderr lines (such as the
+/// `ask` preview) directly to `live_stderr` and flushing before invoking a model port.
+#[must_use]
+pub fn run_with_live_stderr(
+    args: &[String],
+    world: &dyn World,
+    live_stderr: &mut dyn std::io::Write,
+) -> Outcome {
+    run_inner(args, world, Some(live_stderr))
+}
+
+fn run_inner(
+    args: &[String],
+    world: &dyn World,
+    live_stderr: Option<&mut dyn std::io::Write>,
+) -> Outcome {
     if let [only] = args
         && only == "--version"
     {
@@ -396,12 +438,18 @@ pub fn run(args: &[String], world: &dyn World) -> Outcome {
         Commands::Check(check_args) => run_check(&check_args, &run_world),
         Commands::Fmt(fmt_args) => fmt::run(&fmt_args, &run_world),
         Commands::Add(add_args) => {
-            let add_policy = eff.state().policy().unwrap_or_else(|| {
-                fieldbook_core::policy::Policy::floor(
-                    fieldbook_core::policy::FloorKind::for_machine(run_world.has_company_store()),
-                )
-            });
-            add::run_with_policy(&add_args, &run_world, &add_policy)
+            if add_args.propose {
+                propose::run(&add_args, &run_world, &eff)
+            } else {
+                let add_policy = eff.state().policy().unwrap_or_else(|| {
+                    fieldbook_core::policy::Policy::floor(
+                        fieldbook_core::policy::FloorKind::for_machine(
+                            run_world.has_company_store(),
+                        ),
+                    )
+                });
+                add::run_with_policy(&add_args, &run_world, &add_policy)
+            }
         }
         Commands::Build(build_args) => {
             if build_args.watch {
@@ -446,9 +494,22 @@ pub fn run(args: &[String], world: &dyn World) -> Outcome {
         Commands::Policy(policy_args) => {
             policy::run(&policy_args, &policy_ctx, &state_dir, &run_world)
         }
-        Commands::Ai(ai_args) => ai_status::run(&ai_args, &policy_ctx, &state_dir, &run_world),
+        Commands::Ai(ai_args) => match &ai_args.command {
+            cli::AiSubcommand::Status(_) => {
+                ai_status::run(&ai_args, &policy_ctx, &state_dir, &run_world)
+            }
+            cli::AiSubcommand::Test(test_args) => ai_test::run(test_args, &policy_ctx, &run_world),
+        },
         Commands::Context(context_args) => context::run(&context_args, &policy_ctx, &run_world),
         Commands::CiteCheck(cc_args) => cite_check::run(&cc_args, &policy_ctx, &run_world),
+        Commands::Ask(ask_args) => ask::run_with_options(
+            &ask_args,
+            parsed.state.as_deref(),
+            &policy_ctx,
+            &run_world,
+            live_stderr,
+        ),
+        Commands::Queue(queue_args) => queue::run(&queue_args, &run_world, &policy_ctx, &eff),
     });
 
     if !is_closed_warn_exempt && let Some(warn_line) = policy_ctx.closed_warning_line() {
@@ -543,6 +604,15 @@ impl World for StateOverrideWorld<'_> {
 
     fn stdin_is_terminal(&self) -> bool {
         self.inner.stdin_is_terminal()
+    }
+
+    fn stdout_is_terminal(&self) -> bool {
+        self.inner.stdout_is_terminal()
+    }
+
+    fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), WorldError> {
+        let disk = io::Disk::with_state(self.inner.tree_root(), &self.state_dir);
+        disk.rename(audited, from, to)
     }
 
     fn read_line(&self) -> String {
@@ -683,6 +753,15 @@ impl World for PolicyRunWorld<'_> {
         self.inner.write_outside(allowed, audited, path, bytes)
     }
 
+    fn rename(&self, audited: &Audited, from: &Path, to: &Path) -> Result<(), WorldError> {
+        if self.state_dir == self.inner.state_dir() {
+            self.inner.rename(audited, from, to)
+        } else {
+            let disk = io::Disk::with_state(self.inner.tree_root(), &self.state_dir);
+            disk.rename(audited, from, to)
+        }
+    }
+
     fn has_company_store(&self) -> bool {
         self.has_company_store || self.inner.has_company_store()
     }
@@ -713,6 +792,10 @@ impl World for PolicyRunWorld<'_> {
 
     fn stdin_is_terminal(&self) -> bool {
         self.inner.stdin_is_terminal()
+    }
+
+    fn stdout_is_terminal(&self) -> bool {
+        self.inner.stdout_is_terminal()
     }
 
     fn read_line(&self) -> String {

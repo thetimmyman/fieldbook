@@ -1,0 +1,29 @@
+proposal_version = 1
+state = "accepted"
+kind = "new_source"
+labels = ["public"]
+writer = 0
+
+[candidate]
+file = "f-accepted.txt"
+sha256 = "6666666666666666666666666666666666666666666666666666666666666666"
+bytes = 64
+
+[extraction]
+adapter = "plain@1"
+method = "plain"
+pages = 1
+thin_pages = []
+
+[source_choice]
+kind = "new"
+
+[row.title]
+value = "Synthetic Accepted Source"
+by = "rules@1"
+because = "Synthetic Accepted Source"
+
+[row.source_kind]
+value = "primary_law"
+by = "rules@1"
+because = "Synthetic Accepted Source"

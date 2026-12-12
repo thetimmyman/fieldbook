@@ -1,0 +1,9 @@
+Proposal P-0004  new_source  labels public  d-verified-model.txt  1 page, 0 thin
+  title           Synthetic Verified Model Regulation  [model:fake-adapter:model-x]  Synthetic Verified Model Regulation.
+  publisher       Synthetic Standards Board  [model:fake-adapter:model-x]  Synthetic Verified Model Regulation.
+  source_kind     primary_law  [model:fake-adapter:model-x]  Synthetic Verified Model Regulation.
+  authority_tier  A  [model:fake-adapter:model-x]  Synthetic Verified Model Regulation.
+  licence         Synthetic CC0-1.0  [model:fake-adapter:model-x]  Made up for tests.
+  volatility      V2  [model:fake-adapter:model-x]  Synthetic Verified Model Regulation.
+ai  1 call (seq 4 openai-compatible@1/classify@1 verified), 0 dropped
+not suggested: source_role (stays unknown), source_family, family_basis, as_of, lifecycle, handling

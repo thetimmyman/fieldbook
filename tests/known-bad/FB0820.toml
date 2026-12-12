@@ -1,0 +1,7 @@
+verb = "queue show"
+args = ["P-0002"]
+state = "state-queue"
+
+[expect]
+code = "FB0820"
+status = 1

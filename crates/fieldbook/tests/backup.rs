@@ -3187,6 +3187,7 @@ paths = ["{target_str}"]
             metadata_only: false,
             confirm_public: true,
             recursive: false,
+            propose: false,
             json: false,
         },
         &fix.world,
@@ -3251,6 +3252,7 @@ paths = ["{target_str}"]
             metadata_only: false,
             confirm_public: true,
             recursive: false,
+            propose: false,
             json: false,
         },
         &fix.world,
@@ -7652,4 +7654,466 @@ fn backup_saved_model_outputs_recheck_inputs() {
         );
         assert!(!fix.target_path().join("fieldbook-backup-0002").exists());
     }
+}
+
+#[test]
+fn confirmed_proposal_snapshot_retains_effective_labels_in_backup() {
+    let fix = TestFixture::new();
+    let state = fix.state_dir();
+    let confirmed_dir = state.join("queue/confirmed");
+    std::fs::create_dir_all(&confirmed_dir).expect("create confirmed dir");
+
+    // Save a confirmed proposal recovery snapshot referencing S-0001-v1 and an edited title.
+    let snap = fieldbook::io::queue::ConfirmedSnapshot {
+        schema: 1,
+        proposal: fieldbook_core::audit::vocab::ProposalId::parse("P-0001").expect("P-0001"),
+        proposal_sha256: fieldbook_core::audit::Sha256::digest(b"synthetic proposal bytes"),
+        request_sha256: fieldbook_core::audit::Sha256::digest(b"synthetic req"),
+        labels: fieldbook_core::labels::LabelSet::public(),
+        inputs: vec![fieldbook_core::labels::ItemRef::new(
+            fieldbook_core::audit::StoreId::Corpus,
+            "S-0001-v1",
+        )],
+        edits: fieldbook_core::pipeline::admit::Edits {
+            fields: [(
+                fieldbook_core::pipeline::candidate::SuggestField::Title,
+                "Synthetic Confirmed Title".to_owned(),
+            )]
+            .into_iter()
+            .collect(),
+            source_choice: Some(fieldbook_core::pipeline::proposal::SourceChoice::New),
+        },
+    };
+    std::fs::write(confirmed_dir.join("P-0001.toml"), snap.to_toml())
+        .expect("write confirmed snapshot");
+
+    let options = BackupOptions {
+        target: Some("main".to_string()),
+        to: None,
+        dry_run: false,
+    };
+
+    // 1. Public confirmed snapshot backs up cleanly on Home floor.
+    let ok = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        ok.code, 0,
+        "public confirmed snapshot backup failed: {}",
+        ok.stderr
+    );
+    let sums = std::fs::read_to_string(fix.target_path().join("fieldbook-backup-0001/SHA256SUMS"))
+        .expect("read SHA256SUMS");
+    assert!(sums.contains("state/queue/confirmed/P-0001.toml"), "{sums}");
+
+    // 2. Relabel input S-0001-v1 to np-0007 -> confirmed snapshot retains effective label and
+    //    refuses backup on Home floor (FB0901) without creating snapshot 2!
+    relabel_s0001_to_np0007(&fix);
+    let refused = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        refused.code, 2,
+        "relabelled confirmed snapshot input must refuse backup: stdout={} stderr={}",
+        refused.stdout, refused.stderr
+    );
+    assert!(
+        refused.stderr.contains("FB0901"),
+        "stderr: {}",
+        refused.stderr
+    );
+    assert!(!fix.target_path().join("fieldbook-backup-0002").exists());
+}
+
+#[test]
+fn backup_keeps_ask_sidecar_labels() {
+    let fix = TestFixture::new();
+    let handoff_dir = fix.state_dir().join("handoff");
+    std::fs::create_dir_all(&handoff_dir).expect("create handoff dir");
+
+    // 1. Permitted target: owner-supplied sidecar referencing public S-0001-v1 backs up cleanly
+    //    on Floor A (which allows public and owner-supplied on folder backup targets).
+    let public_sidecar = fieldbook::io::reply::AskSidecar {
+        asked: None,
+        question: "Synthetic public compliance question".to_owned(),
+        scope: fieldbook_core::assist::Scope::All,
+        area: Some("cmp".to_owned()),
+        request_labels: LabelSet::owner_supplied(),
+        provenance: vec![fieldbook_core::labels::ItemRef::new(
+            fieldbook_core::audit::StoreId::Corpus,
+            "S-0001-v1",
+        )],
+    };
+    let sidecar_path = handoff_dir.join("H-0001.ask.toml");
+    std::fs::write(
+        &sidecar_path,
+        public_sidecar.to_toml().expect("render public sidecar"),
+    )
+    .expect("write public sidecar");
+
+    let options = BackupOptions {
+        target: Some("main".to_string()),
+        to: None,
+        dry_run: false,
+    };
+    let ok = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        ok.code, 0,
+        "permitted ask sidecar backup should succeed: stdout={} stderr={}",
+        ok.stdout, ok.stderr
+    );
+    let sums = std::fs::read_to_string(fix.target_path().join("fieldbook-backup-0001/SHA256SUMS"))
+        .expect("read SHA256SUMS");
+    assert!(sums.contains("state/handoff/H-0001.ask.toml"), "{sums}");
+
+    // 2. Refused target: sidecar carrying np-0007 is refused for a public-only backup target
+    //    under a loaded policy whose backup row allows only public + owner-supplied (and allowed
+    //    when a target row lists np-0007).
+    let np = fieldbook_core::labels::LabelId::parse("np-0007").expect("np-0007");
+    let np_sidecar = fieldbook::io::reply::AskSidecar {
+        asked: None,
+        question: "Synthetic controlled question".to_owned(),
+        scope: fieldbook_core::assist::Scope::Area("cmp".to_owned()),
+        area: Some("cmp".to_owned()),
+        request_labels: LabelSet::from_ids([
+            np.clone(),
+            fieldbook_core::labels::OWNER_SUPPLIED.clone(),
+        ]),
+        provenance: vec![fieldbook_core::labels::ItemRef::new(
+            fieldbook_core::audit::StoreId::Corpus,
+            "S-0001-v1",
+        )],
+    };
+    std::fs::write(
+        handoff_dir.join("H-0002.ask.toml"),
+        np_sidecar.to_toml().expect("render np sidecar"),
+    )
+    .expect("write np sidecar");
+
+    let target_str = fix.policy_target();
+    let public_only_policy = Policy::parse(
+        &format!(
+            r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic controlled"
+banner = "SYNTHETIC BANNER NP-0007"
+
+[[destination]]
+kind = "backup"
+allow = ["public", "owner-supplied"]
+paths = ["{target_str}"]
+"#
+        ),
+        None,
+    )
+    .expect("parse public-only policy");
+    let eff_refuse = EffectivePolicy::new(
+        &PolicyState::Loaded(public_only_policy),
+        &OwnerSettings::unset(),
+    );
+    let refused = run_backup(&fix.world, &eff_refuse, &options);
+    assert_eq!(
+        refused.code, 2,
+        "backup must refuse np-0007 ask sidecar on public-only target: stdout={} stderr={}",
+        refused.stdout, refused.stderr
+    );
+    assert!(refused.stderr.contains("FB0901"), "{}", refused.stderr);
+    assert!(!fix.target_path().join("fieldbook-backup-0002").exists());
+
+    // Now allow np-0007 on the backup destination row: snapshot 2 succeeds and preserves np-0007
+    // in backup.toml.
+    let np_allowed_policy = Policy::parse(
+        &format!(
+            r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic controlled"
+banner = "SYNTHETIC BANNER NP-0007"
+
+[[destination]]
+kind = "backup"
+allow = ["public", "owner-supplied", "np-0007"]
+paths = ["{target_str}"]
+"#
+        ),
+        None,
+    )
+    .expect("parse np-allowed policy");
+    let eff_allow = EffectivePolicy::new(
+        &PolicyState::Loaded(np_allowed_policy),
+        &OwnerSettings::unset(),
+    );
+    let allowed = run_backup(&fix.world, &eff_allow, &options);
+    assert_eq!(
+        allowed.code, 0,
+        "backup allowing np-0007 should succeed: stdout={} stderr={}",
+        allowed.stdout, allowed.stderr
+    );
+    let meta = std::fs::read_to_string(fix.target_path().join("fieldbook-backup-0002/backup.toml"))
+        .expect("read backup.toml");
+    assert!(meta.contains("np-0007"), "{meta}");
+}
+
+#[test]
+fn backup_refuses_sidecar_with_missing_metadata() {
+    let bad_sidecars: &[(&str, &str)] = &[
+        (
+            "missing request_labels",
+            "ask_version = 1\nquestion = \"synthetic\"\nscope = \"all\"\nprovenance = []\n",
+        ),
+        (
+            "missing provenance",
+            "ask_version = 1\nquestion = \"synthetic\"\nscope = \"all\"\nrequest_labels = [\"owner-supplied\"]\n",
+        ),
+        (
+            "wrong ask_version",
+            "ask_version = 2\nquestion = \"synthetic\"\nscope = \"all\"\nrequest_labels = [\"owner-supplied\"]\nprovenance = []\n",
+        ),
+        (
+            "unknown key",
+            "ask_version = 1\nquestion = \"synthetic\"\nscope = \"all\"\nrequest_labels = [\"owner-supplied\"]\nprovenance = []\nextra = true\n",
+        ),
+        (
+            "unlabelled request_labels",
+            "ask_version = 1\nquestion = \"synthetic\"\nscope = \"all\"\nrequest_labels = [\"unlabelled\"]\nprovenance = []\n",
+        ),
+        (
+            "unresolved provenance input",
+            "ask_version = 1\nquestion = \"synthetic\"\nscope = \"all\"\nrequest_labels = [\"owner-supplied\"]\n\n[[provenance]]\nstore = \"corpus\"\nid = \"S-9999-v1\"\n",
+        ),
+        ("malformed toml", "ask_version = [unterminated"),
+    ];
+
+    for (name, content) in bad_sidecars {
+        let fix = TestFixture::new();
+        let handoff_dir = fix.state_dir().join("handoff");
+        std::fs::create_dir_all(&handoff_dir).expect("create handoff dir");
+        std::fs::write(handoff_dir.join("H-0001.ask.toml"), content)
+            .expect("write malformed sidecar");
+
+        let options = BackupOptions {
+            target: Some("main".to_string()),
+            to: None,
+            dry_run: false,
+        };
+        let res = run_backup(&fix.world, &floor_a_effective(), &options);
+        assert_eq!(
+            res.code, 2,
+            "case `{name}` must be refused (unlabelled) on public backup target: stdout={} stderr={}",
+            res.stdout, res.stderr
+        );
+        assert!(
+            res.stderr.contains("FB0901"),
+            "case `{name}` expected FB0901, got: {}",
+            res.stderr
+        );
+        assert!(
+            !fix.target_path().join("fieldbook-backup-0001").exists(),
+            "case `{name}` must not create a backup snapshot"
+        );
+    }
+}
+
+#[test]
+fn backup_rechecks_sidecar_inputs() {
+    let fix = TestFixture::new();
+    let policy_ctx = fieldbook::policy::resolve_with_source(
+        &fix.world,
+        fix.state_dir(),
+        fix.tree_root(),
+        false,
+        fieldbook_core::policy::Source::None,
+    )
+    .expect("floor policy ctx");
+
+    // 1. Run a real Handoff `ask "synthetic"` so H-0001.txt, H-0001.toml, and H-0001.ask.toml
+    //    are created through the real handler with store-qualified provenance including S-0001-v1.
+    let ask_out = fieldbook::ask::run(
+        &fieldbook::cli::AskArgs {
+            question: Some("synthetic".to_owned()),
+            scope: None,
+            via: None,
+            note: false,
+            resume: None,
+            from: None,
+            assistant: None,
+        },
+        &policy_ctx,
+        &fix.world,
+    );
+    assert_eq!(
+        ask_out.code, 0,
+        "initial ask must defer cleanly: stdout={} stderr={}",
+        ask_out.stdout, ask_out.stderr
+    );
+    let sidecar_path = fix.state_dir().join("handoff/H-0001.ask.toml");
+    assert!(sidecar_path.is_file(), "H-0001.ask.toml must exist");
+    let sidecar_text = std::fs::read_to_string(&sidecar_path).expect("read sidecar");
+    assert!(
+        sidecar_text.contains("S-0001-v1"),
+        "sidecar provenance must reference S-0001-v1: {sidecar_text}"
+    );
+
+    let options = model_outputs_target(&fix, &["handoff"]);
+
+    // Baseline backup succeeds while S-0001-v1 is public.
+    let ok = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(ok.code, 0, "baseline backup failed: {}", ok.stderr);
+    assert!(fix.target_path().join("fieldbook-backup-0001").is_dir());
+
+    // 2. Remove H-0001.txt, H-0001.toml, and asked/asked.csv so ONLY H-0001.ask.toml carries the
+    //    S-0001-v1 reference in state/ (proving the sidecar itself re-evaluates its provenance
+    //    inputs rather than riding on the ticket or question log!).
+    std::fs::remove_file(fix.state_dir().join("handoff/H-0001.txt")).expect("remove pack");
+    std::fs::remove_file(fix.state_dir().join("handoff/H-0001.toml")).expect("remove ticket");
+    let asked_csv = fix.state_dir().join("asked/asked.csv");
+    if asked_csv.exists() {
+        std::fs::remove_file(&asked_csv).expect("remove asked.csv");
+    }
+
+    // 3. Change ONLY the input's ledger (`corpus/labels.csv`) to attach np-0007 to S-0001-v1.
+    relabel_s0001_to_np0007(&fix);
+
+    // 4. Real backup MUST refuse the old public target before writing snapshot 2!
+    let refused = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        refused.code, 2,
+        "backup must refuse sidecar after input relabelling in ledger: stdout={} stderr={}",
+        refused.stdout, refused.stderr
+    );
+    assert!(refused.stderr.contains("FB0901"), "{}", refused.stderr);
+    assert!(
+        !fix.target_path().join("fieldbook-backup-0002").exists(),
+        "refused backup must not create snapshot 2"
+    );
+}
+
+#[test]
+fn backup_rechecks_sidecar_and_handoff_conflict_evidence_labels() {
+    let fix = TestFixture::new();
+    let handoff_dir = fix.state_dir().join("handoff");
+    std::fs::create_dir_all(&handoff_dir).expect("create handoff dir");
+
+    // 1. Write an Ask sidecar (`H-0001.ask.toml`) whose ONLY provenance entry is conflict `XC-01`
+    //    (which links via `claim_ids` to `CL-CMP-0001` -> `S-0001-v1`), plus matching pack/ticket
+    //    (`H-0001.txt`, `H-0001.toml`) whose ONLY input is `XC-01`.
+    let sidecar = fieldbook::io::reply::AskSidecar {
+        asked: None,
+        question: "Synthetic conflict provenance question".to_owned(),
+        scope: fieldbook_core::assist::Scope::Area("cmp".to_owned()),
+        area: Some("cmp".to_owned()),
+        request_labels: LabelSet::owner_supplied(),
+        provenance: vec![fieldbook_core::labels::ItemRef::new(
+            fieldbook_core::audit::StoreId::Corpus,
+            "XC-01",
+        )],
+    };
+    std::fs::write(
+        handoff_dir.join("H-0001.ask.toml"),
+        sidecar.to_toml().expect("render conflict sidecar"),
+    )
+    .expect("write H-0001.ask.toml");
+    std::fs::write(
+        handoff_dir.join("H-0001.txt"),
+        "Labels: owner-supplied\n\nsynthetic conflict pack\n",
+    )
+    .expect("write H-0001.txt");
+    std::fs::write(
+        handoff_dir.join("H-0001.toml"),
+        "ticket_version = 1\nid = \"H-0001\"\npack_seq = 1\ntemplate = \"ask@1\"\nused = false\nlabels = [\"owner-supplied\"]\ncontext_ids = [\"XC-01\"]\n\n[[inputs]]\nstore = \"corpus\"\nid = \"XC-01\"\n",
+    )
+    .expect("write H-0001.toml");
+
+    let options = model_outputs_target(&fix, &["handoff"]);
+
+    // Baseline backup succeeds while S-0001-v1 (transitively referenced through XC-01) is public.
+    let ok = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(ok.code, 0, "baseline backup failed: {}", ok.stderr);
+    assert!(fix.target_path().join("fieldbook-backup-0001").is_dir());
+
+    // 2. Relabel ONLY S-0001-v1 to `np-0007` via `corpus/labels.csv`: backup MUST refuse on the
+    //    public Floor A target (FB0901) before writing snapshot 2 for BOTH the Handoff pack/ticket
+    //    AND the sidecar alone.
+    std::fs::write(
+        fix.tree_root().join("corpus/labels.csv"),
+        "seq,item_id,kind,labels,origin\n1,S-0001-v1,add,np-0007,person\n",
+    )
+    .expect("write corpus/labels.csv");
+
+    let refused_all = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        refused_all.code, 2,
+        "backup must refuse Handoff artifacts after conflict linked evidence relabelling: stdout={} stderr={}",
+        refused_all.stdout, refused_all.stderr
+    );
+    assert!(
+        refused_all.stderr.contains("FB0901"),
+        "{}",
+        refused_all.stderr
+    );
+    assert!(
+        !fix.target_path().join("fieldbook-backup-0002").exists(),
+        "refused backup must not create snapshot 2"
+    );
+
+    // Remove H-0001.txt and H-0001.toml so ONLY H-0001.ask.toml remains: sidecar alone must also
+    // inherit np-0007 through XC-01 and refuse before writing snapshot 2.
+    std::fs::remove_file(handoff_dir.join("H-0001.txt")).expect("remove pack");
+    std::fs::remove_file(handoff_dir.join("H-0001.toml")).expect("remove ticket");
+
+    let refused_sidecar = run_backup(&fix.world, &floor_a_effective(), &options);
+    assert_eq!(
+        refused_sidecar.code, 2,
+        "sidecar-only backup must refuse after conflict linked evidence relabelling: stdout={} stderr={}",
+        refused_sidecar.stdout, refused_sidecar.stderr
+    );
+    assert!(
+        refused_sidecar.stderr.contains("FB0901"),
+        "{}",
+        refused_sidecar.stderr
+    );
+    assert!(
+        !fix.target_path().join("fieldbook-backup-0002").exists(),
+        "refused sidecar-only backup must not create snapshot 2"
+    );
+
+    // 3. Paired positive control: a backup policy permitting `np-0007` succeeds and records
+    //    `np-0007` in `backup.toml`.
+    let target_str = fix.policy_target();
+    let allow_np_policy = Policy::parse(
+        &format!(
+            r#"
+policy_schema = 1
+revision = 1
+
+[[label]]
+id = "np-0007"
+title = "Synthetic controlled"
+banner = "SYNTHETIC BANNER NP-0007"
+
+[[destination]]
+kind = "backup"
+allow = ["public", "owner-supplied", "np-0007"]
+paths = ["{target_str}"]
+"#
+        ),
+        None,
+    )
+    .expect("parse np-allowed policy");
+    let eff_allow = EffectivePolicy::new(
+        &PolicyState::Loaded(allow_np_policy),
+        &OwnerSettings::unset(),
+    );
+    let allowed = run_backup(&fix.world, &eff_allow, &options);
+    assert_eq!(
+        allowed.code, 0,
+        "backup allowing np-0007 should succeed: stdout={} stderr={}",
+        allowed.stdout, allowed.stderr
+    );
+    let meta = std::fs::read_to_string(fix.target_path().join("fieldbook-backup-0002/backup.toml"))
+        .expect("read backup.toml");
+    assert!(meta.contains("np-0007"), "{meta}");
 }

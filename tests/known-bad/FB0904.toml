@@ -1,0 +1,7 @@
+verb = "ask"
+args = ["--resume", "H-0001", "--from", "../state/reply.txt"]
+state = "state-known-bad/FB0904"
+
+[expect]
+code = "FB0904"
+status = 3

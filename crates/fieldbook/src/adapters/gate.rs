@@ -158,7 +158,7 @@ impl Guarded {
         output_sha256: Option<Sha256>,
         tokens_in: u64,
         tokens_out: u64,
-    ) -> Result<(), ModelError> {
+    ) -> Result<u64, ModelError> {
         self.deps.journal.finish(
             tx,
             CallEvent {
@@ -402,20 +402,17 @@ impl Guarded {
 
                 // G9 Audit.
                 let output_sha = Sha256::digest(raw.body.as_bytes());
-                if self
-                    .finish_call(
-                        tx,
-                        "ok",
-                        None,
-                        state.attempts,
-                        Some(output_sha),
-                        raw.tokens_in,
-                        raw.tokens_out,
-                    )
-                    .is_err()
-                {
+                let Ok(call_seq) = self.finish_call(
+                    tx,
+                    "ok",
+                    None,
+                    state.attempts,
+                    Some(output_sha),
+                    raw.tokens_in,
+                    raw.tokens_out,
+                ) else {
                     return Step::Failed(self.invalid_error(Code::Fb0904));
-                }
+                };
 
                 // G10 Keep.
                 self.keep_call(req, &snapshot, &raw, prompt_sha256, state);
@@ -425,11 +422,16 @@ impl Guarded {
                     text: raw.body,
                     request_labels: req.labels(),
                     inputs: req.input_refs(),
+                    context_ids: req.context_ids(),
                     provenance: Provenance {
                         adapter: self.adapter.id().to_owned(),
                         endpoint: self.route.name.as_str().to_owned(),
                         model: self.route.model.as_str().to_owned(),
                     },
+                    call_seq,
+                    tokens_in: raw.tokens_in,
+                    tokens_out: raw.tokens_out,
+                    attempts: state.attempts,
                     ticket: None,
                     warnings: std::mem::take(&mut state.warnings),
                 }))
@@ -489,8 +491,19 @@ impl Guarded {
             Ok(ticket) => Step::Done(ModelOutcome::Deferred(ticket)),
             Err(warning) => {
                 // No ticket is invented: an id that was not stored could name another pack.
+                let policy_code = if warning.contains(Code::Fb0415.id()) {
+                    Some(Code::Fb0415)
+                } else if warning.contains(Code::Fb0412.id()) {
+                    Some(Code::Fb0412)
+                } else {
+                    None
+                };
                 state.warnings.push(warning);
-                Step::Failed(self.invalid_error(Code::Fb0916))
+                if let Some(code) = policy_code {
+                    Step::Failed(self.policy_error(code))
+                } else {
+                    Step::Failed(self.invalid_error(Code::Fb0916))
+                }
             }
         }
     }
@@ -593,24 +606,28 @@ impl Guarded {
         // the claim is given back under the store's lease so the caller can retry: a spent ticket
         // with no `ai.paste` would be unusable and unaudited. If the release itself fails the
         // ticket stays used (fail closed); the caller gets the same journal error either way.
-        if self
-            .deps
-            .journal
-            .paste(Some(stored.meta.pack_seq), output, &stored.meta.labels)
-            .is_err()
-        {
+        let Ok(paste_seq) =
+            self.deps
+                .journal
+                .paste(Some(stored.meta.pack_seq), output, &stored.meta.labels)
+        else {
             let _ = self.deps.store.release_claim(id);
             return Err(self.invalid_error(Code::Fb0904));
-        }
+        };
         Ok(ModelAnswer {
             text: pasted.to_owned(),
             request_labels: stored.meta.labels,
             inputs: stored.meta.inputs,
+            context_ids: stored.meta.context_ids,
             provenance: Provenance {
                 adapter: self.adapter.id().to_owned(),
                 endpoint: self.route.name.as_str().to_owned(),
                 model: label.unwrap_or("unrecorded").to_owned(),
             },
+            call_seq: paste_seq,
+            tokens_in: 0,
+            tokens_out: 0,
+            attempts: 0,
             ticket: None,
             warnings: Vec::new(),
         })

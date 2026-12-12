@@ -179,6 +179,18 @@ const ENTRIES: &[Entry] = &[
         fixture: "corpus-mini",
         builds: false,
     },
+    Entry {
+        verb: "queue list",
+        args: &[],
+        fixture: "state-queue",
+        builds: false,
+    },
+    Entry {
+        verb: "queue show",
+        args: &["P-0001"],
+        fixture: "state-queue",
+        builds: false,
+    },
 ];
 
 /// Built deterministic verbs with no runnable row, and the one-line reason.
@@ -204,6 +216,9 @@ const NO_ENTRY: &[(&str, &str)] = &[
         "audit export",
         "it needs the sink folder the policy names, which a fixed argument list cannot supply",
     ),
+    ("queue review", "it asks for confirmation on a terminal"),
+    ("queue accept", "it asks for confirmation on a terminal"),
+    ("queue reject", "it asks for confirmation on a terminal"),
 ];
 
 fn repo_root() -> PathBuf {

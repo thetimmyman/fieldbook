@@ -485,8 +485,14 @@ fn settings_keys_have_merge_rules() {
 fn settings_keys_match_docs() {
     let root = repo_root();
 
-    // 1. Every settings key named by a registry row must be in KEY_TABLE.
-    let key_names: BTreeSet<&str> = KEY_TABLE.iter().map(|s| s.key).collect();
+    // 1. Every settings key named by a registry row must be in KEY_TABLE (either bare `key` or
+    //    qualified `<table_path>.<key>` such as `model.handoff.allow`).
+    let mut key_names: BTreeSet<String> = BTreeSet::new();
+    for s in KEY_TABLE {
+        key_names.insert(s.key.to_owned());
+        let table_path = s.table.trim_start_matches('[').trim_end_matches(']');
+        key_names.insert(format!("{table_path}.{}", s.key));
+    }
     for row in ADAPTERS {
         for &k in row.settings_keys {
             assert!(
