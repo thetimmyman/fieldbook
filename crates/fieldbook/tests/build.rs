@@ -3696,4 +3696,90 @@ mod brand_admission {
         assert_eq!(denied_company.code, Code::Fb0901);
         assert!(!out_b.exists());
     }
+
+    #[test]
+    fn brand_loader_rejects_network_and_unc_roots_before_opening_filesystem() {
+        use fieldbook::io::brand::{BrandAdmissionContext, load_brand_dir};
+
+        let ctx = BrandAdmissionContext::home_floor();
+        let remote_cases = [
+            ("unc", r"\\attacker.example\share\brand"),
+            ("verbatim-unc", r"\\?\UNC\attacker.example\share\brand"),
+            (
+                "verbatim-unc-lower",
+                r"\\?\unc\attacker.example\share\brand",
+            ),
+            ("device-unc", r"\\.\UNC\attacker.example\share\brand"),
+            ("device-pipe", r"\\.\pipe\attacker"),
+            (
+                "verbatim-globalroot",
+                r"\\?\GlobalRoot\Device\Mup\attacker\s",
+            ),
+            ("nt-prefix", r"\??\UNC\attacker.example\share\brand"),
+            ("slash-unc", "//attacker.example/share/brand"),
+            ("mixed-slash-a", r"/\attacker.example\share\brand"),
+            ("mixed-slash-b", r"\/attacker.example/share/brand"),
+            ("file-uri", "file://attacker.example/share/brand"),
+            ("smb-uri", "smb://attacker.example/share/brand"),
+            ("http-uri", "https://attacker.example/brand"),
+        ];
+
+        for (label, raw) in remote_cases {
+            let err = load_brand_dir(Path::new(raw), &ctx)
+                .expect_err(&format!("{label}: remote brand path `{raw}` must fail"));
+            assert_eq!(err.code, 2, "{label}: expected EXIT_USAGE, got {err:?}");
+            assert!(
+                err.stderr.contains("network/remote"),
+                "{label}: expected pre-filesystem network/remote refusal (not symlink_metadata error), got: {}",
+                err.stderr
+            );
+        }
+
+        // CLI `--brand` and `FIELDBOOK_BRAND_DIR` must refuse UNC paths before opening them.
+        let tmp = temp_copy(&fixture_root());
+        let out_flag = tmp.path().join("out-unc-flag");
+        let output_flag = run_bin(
+            tmp.path(),
+            &[],
+            &[
+                "build",
+                "--out",
+                out_flag.to_str().unwrap_or(""),
+                "--brand",
+                r"\\attacker.example\share\brand",
+            ],
+        );
+        let stderr_flag = String::from_utf8_lossy(&output_flag.stderr);
+        assert_eq!(
+            output_flag.status.code(),
+            Some(2),
+            "CLI --brand UNC must exit 2, stderr: {stderr_flag}"
+        );
+        assert!(
+            stderr_flag.contains("network/remote"),
+            "CLI --brand UNC must report network/remote refusal: {stderr_flag}"
+        );
+        assert!(!out_flag.exists());
+
+        let out_env = tmp.path().join("out-unc-env");
+        let output_env = run_bin(
+            tmp.path(),
+            &[(
+                "FIELDBOOK_BRAND_DIR",
+                r"\\?\UNC\attacker.example\share\brand",
+            )],
+            &["build", "--out", out_env.to_str().unwrap_or("")],
+        );
+        let stderr_env = String::from_utf8_lossy(&output_env.stderr);
+        assert_eq!(
+            output_env.status.code(),
+            Some(2),
+            "FIELDBOOK_BRAND_DIR UNC must exit 2, stderr: {stderr_env}"
+        );
+        assert!(
+            stderr_env.contains("network/remote"),
+            "FIELDBOOK_BRAND_DIR UNC must report network/remote refusal: {stderr_env}"
+        );
+        assert!(!out_env.exists());
+    }
 }

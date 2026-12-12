@@ -10,7 +10,7 @@
     reason = "reads operator-supplied brand overlay files at the process boundary"
 )]
 
-use std::path::{Component, Path, PathBuf};
+use std::path::{Component, Path, PathBuf, Prefix};
 
 use fieldbook_core::audit::{LabelId, LabelSet, Sha256};
 use fieldbook_core::labels::{self, MarkingRules, PublicAct};
@@ -383,15 +383,109 @@ fn evaluate_input_admission(
     })
 }
 
+/// Rejects Windows UNC, verbatim-UNC, device-namespace, NT `\??\`, mixed-slash remote roots,
+/// and URI schemes (`file://`, `smb://`, `https://`, etc.) BEFORE any filesystem syscall so
+/// `--brand` / `FIELDBOOK_BRAND_DIR` cannot trigger outbound SMB authentication on Windows.
+fn reject_remote_brand_root(path: &Path) -> Result<(), Outcome> {
+    for component in path.components() {
+        if let Component::Prefix(prefix) = component {
+            match prefix.kind() {
+                Prefix::Disk(_) | Prefix::VerbatimDisk(_) => {}
+                Prefix::UNC(..)
+                | Prefix::VerbatimUNC(..)
+                | Prefix::DeviceNS(..)
+                | Prefix::Verbatim(_) => {
+                    return Err(usage_err(format!(
+                        "brand directory `{}` must be a local filesystem path (network/remote UNC and device roots are refused)",
+                        path.display()
+                    )));
+                }
+            }
+        }
+    }
+
+    let raw = path.to_string_lossy();
+    let trimmed = raw.trim_start();
+    if trimmed.is_empty() {
+        return Err(usage_err("brand directory path must not be empty"));
+    }
+
+    // Refuse URI schemes such as `file://`, `smb://`, `http://`, `https://`, or `file:/...`.
+    // Single-letter ASCII prefixes (`C:\...`, `D:/...`) are Windows drive roots, not URI schemes.
+    if let Some((scheme, _rest)) = trimmed.split_once(':')
+        && scheme.len() >= 2
+        && scheme.as_bytes()[0].is_ascii_alphabetic()
+        && scheme
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'-' | b'.'))
+    {
+        return Err(usage_err(format!(
+            "brand directory `{}` must be a local filesystem path (network/remote URI schemes are refused)",
+            path.display()
+        )));
+    }
+    if trimmed.contains("://") {
+        return Err(usage_err(format!(
+            "brand directory `{}` must be a local filesystem path (network/remote URI schemes are refused)",
+            path.display()
+        )));
+    }
+
+    let bytes = trimmed.as_bytes();
+    let is_sep = |b: u8| b == b'/' || b == b'\\';
+
+    // Refuse NT object-manager prefix `\??\...` / `/??/...`.
+    if bytes.len() >= 4
+        && is_sep(bytes[0])
+        && bytes[1] == b'?'
+        && bytes[2] == b'?'
+        && is_sep(bytes[3])
+    {
+        return Err(usage_err(format!(
+            "brand directory `{}` must be a local filesystem path (network/remote NT device paths are refused)",
+            path.display()
+        )));
+    }
+
+    // Refuse any double-separator root (`\\server\share`, `//server/share`, `/\...`, `\/...`,
+    // `\\.\...`, `\\?\UNC\...`, `\\?\GlobalRoot\...`), permitting ONLY exact Windows verbatim
+    // local disk roots `\\?\<Drive>:\...` (produced by `std::fs::canonicalize` on Windows).
+    if bytes.len() >= 2 && is_sep(bytes[0]) && is_sep(bytes[1]) {
+        let is_verbatim_local_disk = bytes.len() >= 6
+            && bytes[0] == b'\\'
+            && bytes[1] == b'\\'
+            && bytes[2] == b'?'
+            && bytes[3] == b'\\'
+            && bytes[4].is_ascii_alphabetic()
+            && bytes[5] == b':'
+            && (bytes.len() == 6 || bytes[6] == b'\\');
+        if !is_verbatim_local_disk {
+            return Err(usage_err(format!(
+                "brand directory `{}` must be a local filesystem path (network/remote UNC and device roots are refused)",
+                path.display()
+            )));
+        }
+    }
+
+    Ok(())
+}
+
 /// Loads a [`LoadedBrand`] from `dir` (`brand.toml`, optional raster logo, optional stylesheet)
 /// and evaluates explicit public provenance and markings for every overlay input.
 ///
 /// # Errors
 ///
 /// Returns an [`Outcome`] with `EXIT_USAGE` or `EXIT_IO` if `dir` or `brand.toml` is missing,
-/// symlinked, malformed, or references an invalid/unsafe asset path, unsupported logo type,
-/// or remote URL.
+/// symlinked, remote/UNC, malformed, or references an invalid/unsafe asset path, unsupported logo
+/// type, or remote URL.
 pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<LoadedBrand, Outcome> {
+    reject_remote_brand_root(dir)?;
+    if dir.is_relative()
+        && let Ok(cwd) = std::env::current_dir()
+    {
+        reject_remote_brand_root(&cwd)?;
+    }
+
     let dir_meta = std::fs::symlink_metadata(dir).map_err(|_| {
         usage_err(format!(
             "brand directory `{}` does not exist",
@@ -416,6 +510,7 @@ pub fn load_brand_dir(dir: &Path, ctx: &BrandAdmissionContext<'_>) -> Result<Loa
             dir.display()
         ))
     })?;
+    reject_remote_brand_root(&canonical_dir)?;
 
     let toml_path = dir.join("brand.toml");
     let toml_meta = std::fs::symlink_metadata(&toml_path).map_err(|_| {
