@@ -627,8 +627,9 @@ fn lookup_assumption(col: char, id: &str, last_row: usize) -> String {
 }
 
 fn lookup_cost_build(col: char, label: &str, last_row: usize) -> String {
+    // Return an expression, like lookup_assumption, so it can also be nested in IF.
     format!(
-        "=INDEX('{SHEET_COST_BUILD}'!${col}$2:${col}${last_row},MATCH(\"{label}\",'{SHEET_COST_BUILD}'!$A$2:$A${last_row},0))"
+        "INDEX('{SHEET_COST_BUILD}'!${col}$2:${col}${last_row},MATCH(\"{label}\",'{SHEET_COST_BUILD}'!$A$2:$A${last_row},0))"
     )
 }
 
@@ -761,6 +762,21 @@ fn write_summary_sheet(
     let v2_burdened = format_value(eval.v2_lines[5].value);
     let v2_poc = format_value(eval.v2_lines[8].value);
 
+    // Keep the saved result and the live formula tied to the same three checks.
+    let mut reconciliation = "\"OK\"".to_owned();
+    let mut cached_reconciliation = "OK";
+    for (col, result) in [
+        ('B', eval.v1_check),
+        ('C', eval.v2_check),
+        ('D', eval.change_check),
+    ] {
+        let check = lookup_cost_build(col, LINE_CHECK, cost_last_row);
+        reconciliation = format!(r#"IF({check}="OK",{reconciliation},"MISMATCH")"#);
+        if result != "OK" {
+            cached_reconciliation = "MISMATCH";
+        }
+    }
+
     let key_figures: [(&str, String, String, &str); 6] = [
         (
             "Unit price, v1 (USD per unit)",
@@ -794,8 +810,8 @@ fn write_summary_sheet(
         ),
         (
             "Self-check (Cost build reconciliation)",
-            lookup_cost_build('B', LINE_CHECK, cost_last_row),
-            eval.v1_check.to_owned(),
+            reconciliation,
+            cached_reconciliation.to_owned(),
             computed,
         ),
     ];

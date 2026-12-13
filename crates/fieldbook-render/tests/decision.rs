@@ -908,6 +908,25 @@ fn self_check_cell_is_ok() {
 }
 
 #[test]
+fn summary_reconciliation_checks_both_prices_and_their_change() {
+    let bytes = decision::render(&released_edition(), DEFAULT_WORKBOOK_EPOCH).unwrap();
+    let sheets = read_workbook(&bytes);
+    let (formula, _) = cell_formula_cached(sheet_by_name(&sheets, SHEET_SUMMARY), "B17");
+    // All three caches say OK in the example. Check the links a working copy
+    // will actually recalculate if one of the columns stops reconciling.
+    for col in ["B", "C", "D"] {
+        let check = format!(
+            r#"IF(INDEX('Cost build'!${col}$2:${col}$11,MATCH("Check",'Cost build'!$A$2:$A$11,0))="OK","#
+        );
+        assert!(
+            formula.contains(&check),
+            "Summary!B17 must include the check in Cost build!{col}11, got {formula}"
+        );
+    }
+    assert!(formula.contains("\"MISMATCH\""));
+}
+
+#[test]
 fn zero_denominator_reads_n_a_and_no_iferror() {
     let mut input = synthetic_example();
     for a in &mut input.assumptions {
