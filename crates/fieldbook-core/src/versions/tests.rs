@@ -5,7 +5,7 @@ use std::error::Error;
 use crate::audit::Word;
 use crate::authz::{Act, AuthzDecision, Groups};
 use crate::extraction::{ExtractError, Extractor, HtmlStrip, Plain};
-use crate::versions::{extractor_v1, html_strip_v1, plain_v1, policy_readers_v1};
+use crate::versions::{extractor_v1, html_entities_v1, html_strip_v1, plain_v1, policy_readers_v1};
 
 const SAMPLE_HTML: &[u8] =
     include_bytes!("../../../../tests/fixtures/extract/html-strip/sample.html");
@@ -128,9 +128,23 @@ fn extractor_v1_dispatch_knows_only_the_published_ids() -> Result<(), Box<dyn Er
         assert_eq!(f(INVALID_UTF8), html_strip_v1::extract(INVALID_UTF8));
     }
 
+    let html_entities_fn = extractor_v1("html-entities@1");
+    assert!(
+        html_entities_fn.is_some(),
+        "html-entities@1 must be known to extractor_v1"
+    );
+    if let Some(f) = html_entities_fn {
+        assert_eq!(f(SAMPLE_HTML), html_entities_v1::extract(SAMPLE_HTML));
+        assert_eq!(f(INVALID_UTF8), html_entities_v1::extract(INVALID_UTF8));
+    }
+
     assert!(
         extractor_v1("pdftotext-layout@1").is_none(),
         "pdftotext-layout@1 must be None in fieldbook-core"
+    );
+    assert!(
+        extractor_v1("pdftotext-reading@1").is_none(),
+        "pdftotext-reading@1 must be None in fieldbook-core"
     );
     assert!(
         extractor_v1("plain@2").is_none(),

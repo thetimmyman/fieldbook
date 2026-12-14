@@ -1,0 +1,4 @@
+ok
+method html-entities@1
+page 1
+Contractor’s — “café” & ‘ok’

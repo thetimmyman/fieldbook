@@ -1317,7 +1317,9 @@ fn published_adapters_and_templates_replay() {
     let required = [
         ("adapter", Some("extractor"), "plain@1"),
         ("adapter", Some("extractor"), "html-strip@1"),
+        ("adapter", Some("extractor"), "html-entities@1"),
         ("adapter", Some("extractor"), "pdftotext-layout@1"),
+        ("adapter", Some("extractor"), "pdftotext-reading@1"),
         ("adapter", Some("backup"), "folder@1"),
         ("adapter", Some("store"), "folder@1"),
         ("adapter", Some("authz"), "policy-readers@1"),

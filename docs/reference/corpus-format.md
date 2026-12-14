@@ -1060,7 +1060,7 @@ p0003 = "<64 lowercase hex characters>"
 
 | Key | Meaning |
 |---|---|
-| `tool`, `tool_version`, `method` | What produced the text. `method` is `pdftotext-layout`, `html-strip`, `plain`, `csv-rows`, `xlsx-sheets` or `supplied` |
+| `tool`, `tool_version`, `method` | What produced the text. `method` is `pdftotext-layout`, `pdftotext-reading`, `html-strip`, `html-entities`, `plain`, `csv-rows`, `xlsx-sheets` or `supplied` |
 | `page_count` | The number of text files. For a PDF it also equals the original's page count. At most 9,999, because a page file is named `pNNNN.txt`; a run with more pages refuses and writes nothing |
 | `thin_pages` | The numbers of the pages whose text has under 40 characters once whitespace is trimmed, ascending; `[]` when there are none. `extract` writes it. An image-only page shows up here: its text file is empty, and its hash still matches |
 | `original_sha256` | Equals the version row's `sha256` |
