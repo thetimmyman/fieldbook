@@ -99,6 +99,7 @@ Record that the owner (or lead) verified a claim, at a terminal
 | `<CLAIM-ID>` | `CLAIM-ID` | - | The claims to verify (`CL-AAA-nnnn`), one or several |
 | `--page` | `PAGE-ID` | - | A page whose unchecked claims are verified; repeat it for several pages |
 | `--except` | `CLAIM-ID` | - | Claims of the named pages to leave unchecked |
+| `--contradicted` | - | - | Record the named claim as contradicted and append its conflict row |
 | `--on` | `YYYY-MM-DD` | - | The calendar date (YYYY-MM-DD) the original was read at the locator |
 
 ### `fieldbook backup`
