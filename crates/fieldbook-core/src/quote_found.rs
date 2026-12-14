@@ -47,7 +47,7 @@ pub fn of(tree: &Tree, claim: &ClaimRow) -> Option<QuoteFound> {
         .quote
         .as_deref()
         .filter(|q| !quote::normalise(q).is_empty())?;
-    Some(look_for(tree, claim, quote_str, None).unwrap_or(QuoteFound::NotChecked))
+    Some(look_for(tree, claim, quote_str, None, None).unwrap_or(QuoteFound::NotChecked))
 }
 
 /// [`of`] with the extraction record of the claim's source version already read (`None` when
@@ -62,7 +62,26 @@ pub fn of_with(
         .quote
         .as_deref()
         .filter(|q| !quote::normalise(q).is_empty())?;
-    Some(look_for(tree, claim, quote_str, Some(extraction)).unwrap_or(QuoteFound::NotChecked))
+    Some(look_for(tree, claim, quote_str, Some(extraction), None).unwrap_or(QuoteFound::NotChecked))
+}
+
+/// [`of_with`] backed by a shared [`quote::PageCache`] so repeated claims against the same
+/// extracted pages normalise each page once.
+#[must_use]
+pub fn of_with_cache(
+    tree: &Tree,
+    claim: &ClaimRow,
+    extraction: Option<&ExtractionToml>,
+    cache: &mut quote::PageCache,
+) -> Option<QuoteFound> {
+    let quote_str = claim
+        .quote
+        .as_deref()
+        .filter(|q| !quote::normalise(q).is_empty())?;
+    Some(
+        look_for(tree, claim, quote_str, Some(extraction), Some(cache))
+            .unwrap_or(QuoteFound::NotChecked),
+    )
 }
 
 fn look_for(
@@ -70,6 +89,7 @@ fn look_for(
     claim: &ClaimRow,
     quote_str: &str,
     known: Option<Option<&ExtractionToml>>,
+    cache: Option<&mut quote::PageCache>,
 ) -> Option<QuoteFound> {
     let sid = claim.source_id.as_ref()?;
     let ver = claim.version?;
@@ -91,7 +111,11 @@ fn look_for(
     };
     let range = quote::locator_resolves(extraction, locator).ok()??;
     let pages = read_pages(tree, &vid, range.clone())?;
-    if quote::find(quote_str, &pages, range.clone()).is_some() {
+    let matched = match cache {
+        Some(page_cache) => page_cache.find_cached(&vid, quote_str, &pages, range.clone()),
+        None => quote::find(quote_str, &pages, range.clone()),
+    };
+    if matched.is_some() {
         return Some(QuoteFound::Found);
     }
     if range.clone().all(|p| extraction.thin_pages.contains(&p)) {
@@ -210,12 +234,27 @@ mod tests {
         let tree = tree_with(HELD);
         let vid = VersionId::parse("S-0001-v1").unwrap();
         let record = read_extraction(&tree, &vid);
+        let mut cache = quote::PageCache::new();
         for text in ["reviews occur every 30 days", "reviews occur every 45 days"] {
             let row = claim(Some(text));
-            assert_eq!(of_with(&tree, &row, record.as_ref()), of(&tree, &row));
+            let expected = of(&tree, &row);
+            assert_eq!(of_with(&tree, &row, record.as_ref()), expected);
+            assert_eq!(
+                of_with_cache(&tree, &row, record.as_ref(), &mut cache),
+                expected
+            );
+            // Second pass hits the populated cache and agrees with uncached lookup.
+            assert_eq!(
+                of_with_cache(&tree, &row, record.as_ref(), &mut cache),
+                expected
+            );
         }
         let row = claim(Some("reviews occur every 30 days"));
         assert_eq!(of_with(&tree, &row, None), Some(QuoteFound::NotChecked));
+        assert_eq!(
+            of_with_cache(&tree, &row, None, &mut cache),
+            Some(QuoteFound::NotChecked)
+        );
     }
 
     #[test]
