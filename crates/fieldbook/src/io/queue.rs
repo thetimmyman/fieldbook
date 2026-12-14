@@ -21,7 +21,8 @@ use fieldbook_core::audit::{
     CorpusPath, LabelId, LabelSet, RecordRef, Sha256, StoreId, Verb, WriteFile,
 };
 use fieldbook_core::extraction::{
-    Extraction, ExtractionToml, PageText, TableMeta, Unit, build_record, methods, page_stem,
+    Extraction, ExtractionMethod, ExtractionToml, PageText, TableMeta, Unit, build_record, methods,
+    page_stem,
 };
 use fieldbook_core::ids::SourceId;
 use fieldbook_core::labels::dependencies::ItemRef;
@@ -830,13 +831,9 @@ pub fn extraction_from_verified(
         })?;
         pages.push(PageText { number: num, text });
     }
-    let method: &'static str = match rec.method.name() {
-        methods::HTML_STRIP => methods::HTML_STRIP,
-        methods::CSV_ROWS => methods::CSV_ROWS,
-        methods::XLSX_SHEETS => methods::XLSX_SHEETS,
-        methods::PDFTOTEXT_LAYOUT => methods::PDFTOTEXT_LAYOUT,
-        methods::SUPPLIED => methods::SUPPLIED,
-        _ => methods::PLAIN,
+    let method: &'static str = match &rec.method {
+        ExtractionMethod::Known(m) => m.name,
+        ExtractionMethod::Unsupported(_) => methods::PLAIN,
     };
     let table = if rec.unit == Unit::Window {
         Some(TableMeta {

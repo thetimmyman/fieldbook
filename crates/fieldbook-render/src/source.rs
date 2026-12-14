@@ -446,6 +446,9 @@ fn match_section_prefix(line: &str) -> Option<&str> {
 
 fn line_matches_section_label(line: &str, label: &str) -> bool {
     let trimmed = line.trim();
+    if let Some(heading) = fieldbook_core::extraction::bare_section_heading(trimmed) {
+        return heading == label;
+    }
     let Some(rest) = match_section_prefix(trimmed) else {
         return false;
     };

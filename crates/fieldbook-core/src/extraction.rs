@@ -11,7 +11,7 @@ pub mod csv_rows;
 pub mod methods;
 pub mod xlsx_sheets;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use unicode_normalization::UnicodeNormalization;
@@ -377,6 +377,27 @@ impl Extractor for HtmlStrip {
     }
 }
 
+/// HTML text extractor stripping markup, decoding standard named HTML entities, and normalizing whitespace.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct HtmlEntities;
+
+impl Extractor for HtmlEntities {
+    fn id(&self) -> &'static str {
+        methods::HTML_ENTITIES_ID
+    }
+
+    fn accepts(&self, ext: &str, _head: &[u8]) -> bool {
+        matches!(
+            ext.to_ascii_lowercase().as_str(),
+            "html" | "htm" | "xhtml" | "svg"
+        )
+    }
+
+    fn extract(&self, bytes: &[u8], _ext: &str) -> Result<Extraction, ExtractError> {
+        crate::versions::html_entities_v1::extract(bytes)
+    }
+}
+
 static PLAIN: Plain = Plain;
 static HTML_STRIP: HtmlStrip = HtmlStrip;
 static CSV_ROWS: CsvRows = CsvRows::new(csv_rows::WINDOW_ROWS);
@@ -467,9 +488,24 @@ pub struct LocatorPages {
 /// any other label by hand.
 pub fn recognise_locators(pages: &[PageText]) -> BTreeMap<String, LocatorPages> {
     let mut locators = BTreeMap::new();
+    let mut seen_anchors = BTreeSet::new();
     for page in pages {
         for line in page.text.lines() {
             let trimmed = line.trim();
+            if let Some(label) = bare_section_heading(trimmed) {
+                let norm_label: String = label.nfc().collect();
+                let anchor = section_anchor(&norm_label);
+                if seen_anchors.insert(anchor) {
+                    locators.insert(
+                        norm_label,
+                        LocatorPages {
+                            first: page.number,
+                            last: page.number,
+                        },
+                    );
+                }
+                continue;
+            }
             let remainder = match_section_prefix(trimmed);
             let Some(rest) = remainder else { continue };
             let Some(token) = rest.split_whitespace().next() else {
@@ -495,13 +531,98 @@ pub fn recognise_locators(pages: &[PageText]) -> BTreeMap<String, LocatorPages> 
                 continue;
             }
             let norm_label: String = label.nfc().collect();
-            locators.entry(norm_label).or_insert(LocatorPages {
-                first: page.number,
-                last: page.number,
-            });
+            let anchor = section_anchor(&norm_label);
+            if seen_anchors.insert(anchor) {
+                locators.insert(
+                    norm_label,
+                    LocatorPages {
+                        first: page.number,
+                        last: page.number,
+                    },
+                );
+            }
         }
     }
     locators
+}
+
+struct DottedSectionShape {
+    dot_groups: usize,
+    second_group_len: usize,
+    has_dash: bool,
+}
+
+/// The section number a heading line opens with, where the line carries no section word:
+/// `42.302 Contract administration functions.` names `42.302`, and `31.106 [Reserved]` names
+/// `31.106`, as codified regulations print their headings.
+///
+/// The number is two or more dot-separated groups of pure ASCII digits (with a non-zero leading
+/// digit in the first group) and optional `-digits` (or `-digits.digits`) suffixes (`52.245-1`,
+/// `9904.401-40`, `9904.412-60.1`, `252.245-7003`). When text follows on the same line, it must
+/// open with an uppercase letter or `[` (`[Reserved]`), so prose like `3.5 percent of the amount`
+/// or `42.302(a) to the extent` names nothing. On a standalone line with no trailing heading text,
+/// a short two-group number (`1.15`, `393.75`) is rejected to avoid numeric table cells; standalone
+/// lines require a `-suffix`, three or more dot groups, or a 3-to-4-digit second group (`42.302`,
+/// `9904.407`, `203.1004`).
+#[must_use]
+pub fn bare_section_heading(line: &str) -> Option<&str> {
+    let mut parts = line.splitn(2, char::is_whitespace);
+    let token = parts.next()?;
+    let label = token.strip_suffix('.').unwrap_or(token);
+    if label.len() > 40 {
+        return None;
+    }
+    let shape = dotted_section_shape(label)?;
+    match parts.next().map(str::trim_start) {
+        None | Some("") => {
+            (shape.has_dash || shape.dot_groups >= 3 || (3..=4).contains(&shape.second_group_len))
+                .then_some(label)
+        }
+        Some(rest) => rest
+            .chars()
+            .next()
+            .is_some_and(|ch| ch.is_uppercase() || ch == '[')
+            .then_some(label),
+    }
+}
+
+/// Shape of a dotted section number, or `None` if `label` does not match: see [`bare_section_heading`].
+fn dotted_section_shape(label: &str) -> Option<DottedSectionShape> {
+    let mut suffixes = label.split('-');
+    let number = suffixes.next()?;
+    let mut dot_groups = 0_usize;
+    let mut second_group_len = 0_usize;
+    for group in number.split('.') {
+        if group.is_empty() || !group.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        if dot_groups == 0 && group.starts_with('0') {
+            return None;
+        }
+        if dot_groups == 1 {
+            second_group_len = group.len();
+        }
+        dot_groups = dot_groups.saturating_add(1);
+    }
+    if dot_groups < 2 {
+        return None;
+    }
+    let mut has_dash = false;
+    for suffix in suffixes {
+        has_dash = true;
+        if suffix.is_empty()
+            || !suffix
+                .split('.')
+                .all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()))
+        {
+            return None;
+        }
+    }
+    Some(DottedSectionShape {
+        dot_groups,
+        second_group_len,
+        has_dash,
+    })
 }
 
 /// Whether `label` looks like a section identifier rather than a word of prose.
@@ -834,9 +955,16 @@ pub fn build_record(
                 kept_locators.clone(),
             )
         } else {
-            let mut locs = recognise_locators(&extraction.pages);
+            let mut locs = BTreeMap::new();
+            let mut seen_anchors = BTreeSet::new();
             for (label, loc) in kept_locators {
+                seen_anchors.insert(section_anchor(label));
                 locs.insert(label.clone(), *loc);
+            }
+            for (label, loc) in recognise_locators(&extraction.pages) {
+                if seen_anchors.insert(section_anchor(&label)) {
+                    locs.insert(label, loc);
+                }
             }
             (
                 Unit::Page,
@@ -1725,6 +1853,117 @@ mod tests {
         assert_eq!(locators.get("5"), Some(&LocatorPages { first: 2, last: 2 }));
         assert!(!locators.contains_key("The"));
         assert_eq!(locators.len(), 3);
+    }
+
+    #[test]
+    fn recognise_locators_reads_bare_codified_and_reserved_headings() {
+        let pages = vec![PageText {
+            number: 1,
+            text: "42.302 Contract administration functions.\n52.245-1 Government Property.\n\
+                   9904.401-40 Fundamental requirement.\n9904.412-60.1 Illustrations.\n\
+                   252.245-7003\n42.302\n9904.407\n203.1004\n31.205-6. Compensation\n\
+                   117.1 Purpose.\n31.106 [Reserved]\n42.001 [Reserved]\n"
+                .to_owned(),
+        }];
+        let locators = recognise_locators(&pages);
+        for label in [
+            "42.302",
+            "52.245-1",
+            "9904.401-40",
+            "9904.412-60.1",
+            "252.245-7003",
+            "9904.407",
+            "203.1004",
+            "31.205-6",
+            "117.1",
+            "31.106",
+            "42.001",
+        ] {
+            assert!(locators.contains_key(label), "{label} in {locators:?}");
+        }
+        assert_eq!(locators.len(), 11);
+    }
+
+    #[test]
+    fn recognise_locators_ignores_prose_sentences_opening_with_numbers() {
+        for line in [
+            "3.5 percent of the amount billed",
+            "42.302(a) to the extent that they apply",
+            "42.302(b); and",
+            "2026 Annual report",
+            "1. Scope",
+            "10.5.x Release notes",
+            "4.2- Draft",
+            "9904.412-60..1 Illustrations",
+            "v1.2 Notes",
+            "0.5",
+            "0.5 Percent",
+            "0.0128",
+            "1.15",
+            "393.75",
+            "15.57895",
+            "1.5M Revenue",
+            "1a.2b Heading",
+            "15.4A Reserved",
+        ] {
+            let pages = vec![PageText {
+                number: 1,
+                text: format!("{line}\n"),
+            }];
+            assert!(
+                recognise_locators(&pages).is_empty(),
+                "`{line}` must propose no locator"
+            );
+        }
+    }
+
+    #[test]
+    fn recognise_locators_and_build_record_deduplicate_anchor_collisions() {
+        let pages = vec![PageText {
+            number: 1,
+            text: "4.2.1 First heading.\n4.2-1 Colliding dash form.\n\
+                   Section 15.4A Uppercase.\nSection 15.4a Lowercase.\n\
+                   Sufficient prose to ensure the page is not thin.\n"
+                .to_owned(),
+        }];
+        let recognised = recognise_locators(&pages);
+        assert!(recognised.contains_key("4.2.1"), "{recognised:?}");
+        assert!(!recognised.contains_key("4.2-1"), "{recognised:?}");
+        assert!(recognised.contains_key("15.4A"), "{recognised:?}");
+        assert!(!recognised.contains_key("15.4a"), "{recognised:?}");
+
+        let extraction = Extraction {
+            method: methods::PLAIN,
+            pages,
+            table: None,
+        };
+        let mut kept = BTreeMap::new();
+        kept.insert("4.2-1".to_owned(), LocatorPages { first: 1, last: 1 });
+        let sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let record = build_record(&extraction, "test-tool", "1.0", sha, &kept);
+        assert!(
+            record.locators_are_valid(),
+            "built record must have unique section anchors: {:?}",
+            record.locators
+        );
+        assert!(record.locators.contains_key("4.2-1"));
+        assert!(!record.locators.contains_key("4.2.1"));
+        assert!(record.locators.contains_key("15.4A"));
+        assert!(!record.locators.contains_key("15.4a"));
+    }
+
+    #[test]
+    fn html_entities_decodes_named_entities_while_html_strip_stays_frozen() {
+        let raw = b"<p>Contractor&rsquo;s cost&mdash;&ldquo;direct&rdquo; &amp; r&eacute;sum&eacute; 2&times;3&minus;1&hellip; &reg; &larr;</p>";
+        let v1 = HtmlStrip.extract(raw, "html").expect("html-strip");
+        let v2 = HtmlEntities.extract(raw, "html").expect("html-entities");
+        assert_eq!(v1.method, "html-strip");
+        assert_eq!(v2.method, "html-entities");
+        assert!(v1.pages[0].text.contains("&rsquo;"));
+        assert_eq!(
+            v2.pages[0].text,
+            "Contractor\u{2019}s cost\u{2014}\u{201C}direct\u{201D} & r\u{00E9}sum\u{00E9} 2\u{00D7}3\u{2212}1\u{2026} \u{00AE} \u{2190}\n"
+        );
     }
 
     #[test]

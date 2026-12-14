@@ -22,7 +22,7 @@
 //! - `harness [--edition DIR]`: open every page of an edition in headless Edge (or Chromium) with a net-log.
 //! - `hosted-limits DIR`: fail if a file in DIR is over 25 MiB or DIR holds more than 20,000 files (Cloudflare Workers static assets limits).
 //! - `print-count <pdf>`: check that a brief PDF prints on one page (FB0607).
-//! - `extract VERSION...` and `extract --source VERSION --text FILE`: write corpus/sources/text/<VERSION>/ (one text file per page and extraction.toml) from the stored original, at home; the second form attaches supplied text.
+//! - `extract [--method METHOD] VERSION...` and `extract --source VERSION --text FILE`: write corpus/sources/text/<VERSION>/ (one text file per page and extraction.toml) from the stored original, at home; `--method` selects an explicit compatible method (`html-entities`, `pdftotext-reading`, ...), and the second form attaches supplied text.
 //! - `scale [--sizes 1,5,20] [--base FILE] [--bin PATH]`: time check, build and search over synthetic Corpora (advisory; fails nothing).
 //! - `scans`: fail a socket type outside io/net* (NS-05) and a model name in a deterministic verb (DT-05).
 //!
@@ -158,7 +158,8 @@ const USAGE: &str = "usage: cargo xtask <command>
   harness [--edition DIR]           open every page and renderable original in headless Edge (or Chromium) with a net-log
   hosted-limits DIR                 fail if a file in DIR is over 25 MiB or DIR holds more than 20,000 files (Cloudflare Workers static assets limits)
   print-count <pdf>                 check that a brief PDF prints on one page (FB0607)
-  extract VERSION...                write the text pages and extraction.toml of stored originals (home only; PDFs need pdftotext)
+  extract [--method METHOD] VERSION...
+                                    write the text pages and extraction.toml of stored originals (home only; PDFs need pdftotext)
   extract --source VERSION --text FILE
                                     attach supplied UTF-8 text to a stored original of any type (method supplied)
   scale [--sizes 1,5,20] [--base FILE] [--bin PATH]   time check, build and search over synthetic Corpora (advisory; fails nothing)
@@ -218,10 +219,15 @@ fn main() -> ExitCode {
         ["extract", "--source", version, "--text", file] => {
             extract::command_supplied(&root, version, &PathBuf::from(file))
         }
+        ["extract", "--method", method, versions @ ..]
+            if !versions.is_empty() && versions.iter().all(|v| !v.starts_with('-')) =>
+        {
+            extract::command(&root, versions, Some(method))
+        }
         ["extract", versions @ ..]
             if !versions.is_empty() && versions.iter().all(|v| !v.starts_with('-')) =>
         {
-            extract::command(&root, versions)
+            extract::command(&root, versions, None)
         }
         _ => {
             eprintln!("{USAGE}");

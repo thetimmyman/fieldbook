@@ -313,6 +313,59 @@ role = "input"
 case = "c3"
 path = "compat/adapter/extractor/csv-rows@1/c3.in.toml"
 sha256 = "e94f1fe4f814b3ebc612c309ca47bb10d960a518d54da84045e2c31374f7b425"
+
+[[binding]]
+kind = "adapter"
+port = "extractor"
+id = "html-entities@1"
+runner = "adapter"
+
+[[binding.files]]
+role = "contract"
+path = "compat/adapter/extractor/html-entities@1/contract.toml"
+sha256 = "f17eff380c6dfe1f255cba15eb344c90dd5ab15104afbb019210425c97bc3a2a"
+
+[[binding.files]]
+role = "expected"
+case = "c1"
+path = "compat/adapter/extractor/html-entities@1/c1.out.txt"
+sha256 = "2efd97e29f74d6def8745d847d3b08c3bcf46dbae6bf0b06c958bd59463129b2"
+
+[[binding.files]]
+role = "expected"
+case = "c2"
+path = "compat/adapter/extractor/html-entities@1/c2.out.txt"
+sha256 = "5e37f9ee2616ec179f7f74caffe6e3c5e45a67b5a495b61c27eeab97c9e2b7ad"
+
+[[binding.files]]
+role = "expected"
+case = "c3"
+path = "compat/adapter/extractor/html-entities@1/c3.out.txt"
+sha256 = "6988fab479706f16be30823363186ff33f3d2eea3c784c4161a5a514e18b86f9"
+
+[[binding.files]]
+role = "implementation"
+path = "crates/fieldbook-core/src/versions/html_entities_v1.rs"
+sha256 = "bbc26348ac1ebb495737227674efd19b3c7d5dfb981c6a53a7306a26965fc9cd"
+
+[[binding.files]]
+role = "input"
+case = "c1"
+path = "compat/adapter/extractor/html-entities@1/c1.in.toml"
+sha256 = "39b3923967a2f8df39730a695004ae831d342cae697d00281056710abed394d3"
+
+[[binding.files]]
+role = "input"
+case = "c2"
+path = "compat/adapter/extractor/html-entities@1/c2.in.toml"
+sha256 = "a826cf0942b4d5b67bc3b6a346892f161e28cef4997053038c24dd57ef6b35ce"
+
+[[binding.files]]
+role = "input"
+case = "c3"
+path = "compat/adapter/extractor/html-entities@1/c3.in.toml"
+sha256 = "539a2b9b1e9710de108c04f83912dc69258d88b4330fb0fc434adc6d3c78d89a"
+
 [[binding]]
 kind = "adapter"
 port = "extractor"
@@ -415,6 +468,58 @@ sha256 = "75fef0a82fd5c000a97557d5006e28bbb4a1b498ac458b39a2514f865c978e2c"
 role = "input"
 case = "c3"
 path = "compat/adapter/extractor/pdftotext-layout@1/c3.in.toml"
+sha256 = "c3e1e537a0cc69d8348020959c4e64f51d251ab8903090ea632b9d3538e705fa"
+
+[[binding]]
+kind = "adapter"
+port = "extractor"
+id = "pdftotext-reading@1"
+runner = "adapter"
+
+[[binding.files]]
+role = "contract"
+path = "compat/adapter/extractor/pdftotext-reading@1/contract.toml"
+sha256 = "97c7e496bb2697c378fd6e1d2260af961652f4d1c16af8e787ef33299cec68ab"
+
+[[binding.files]]
+role = "expected"
+case = "c1"
+path = "compat/adapter/extractor/pdftotext-reading@1/c1.out.txt"
+sha256 = "7472d258083d406ae61d18786e7499669b57b0165ef21ee267b02e99d3e4811d"
+
+[[binding.files]]
+role = "expected"
+case = "c2"
+path = "compat/adapter/extractor/pdftotext-reading@1/c2.out.txt"
+sha256 = "996a525f6d9c7e455e30bd564b0ea6e21af04f8a4546642172ce156c025dc287"
+
+[[binding.files]]
+role = "expected"
+case = "c3"
+path = "compat/adapter/extractor/pdftotext-reading@1/c3.out.txt"
+sha256 = "24cddbd748e173847ac920ea90230e8aa36ecdf294fcaa77ac6b9ec34303fc0f"
+
+[[binding.files]]
+role = "implementation"
+path = "xtask/src/versions/pdftotext_reading_v1.rs"
+sha256 = "f8d9b17311440646b8f60a19c255c9d208df72c2893f8c5d4c786815bd60a110"
+
+[[binding.files]]
+role = "input"
+case = "c1"
+path = "compat/adapter/extractor/pdftotext-reading@1/c1.in.toml"
+sha256 = "b5ecbd2c57aacdc021ff0c111d28ab27c38e1c2ec2f0fd4053dcd768efc41e7a"
+
+[[binding.files]]
+role = "input"
+case = "c2"
+path = "compat/adapter/extractor/pdftotext-reading@1/c2.in.toml"
+sha256 = "75fef0a82fd5c000a97557d5006e28bbb4a1b498ac458b39a2514f865c978e2c"
+
+[[binding.files]]
+role = "input"
+case = "c3"
+path = "compat/adapter/extractor/pdftotext-reading@1/c3.in.toml"
 sha256 = "c3e1e537a0cc69d8348020959c4e64f51d251ab8903090ea632b9d3538e705fa"
 
 [[binding]]

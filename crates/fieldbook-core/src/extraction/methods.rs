@@ -29,6 +29,10 @@ pub const SUPPLIED: &str = "supplied";
 pub const CSV_ROWS: &str = "csv-rows";
 /// The `xlsx-sheets` method name.
 pub const XLSX_SHEETS: &str = "xlsx-sheets";
+/// The `html-entities` method name.
+pub const HTML_ENTITIES: &str = "html-entities";
+/// The `pdftotext-reading` method name.
+pub const PDFTOTEXT_READING: &str = "pdftotext-reading";
 
 /// Adapter ID for the `pdftotext-layout` extractor.
 pub const PDFTOTEXT_LAYOUT_ID: &str = "pdftotext-layout@1";
@@ -40,6 +44,10 @@ pub const PLAIN_ID: &str = "plain@1";
 pub const CSV_ROWS_ID: &str = "csv-rows@1";
 /// Adapter ID for the `xlsx-sheets` extractor.
 pub const XLSX_SHEETS_ID: &str = "xlsx-sheets@1";
+/// Adapter ID for the `html-entities` extractor.
+pub const HTML_ENTITIES_ID: &str = "html-entities@1";
+/// Adapter ID for the `pdftotext-reading` extractor.
+pub const PDFTOTEXT_READING_ID: &str = "pdftotext-reading@1";
 
 /// Keys allowed in a `csv-rows` extraction record.
 pub const CSV_ROWS_KEYS: &[&str] = &[
@@ -157,6 +165,22 @@ pub const METHODS: &[Method] = &[
         keys: XLSX_SHEETS_KEYS,
         extractor: Some(XLSX_SHEETS_ID),
         fixture: "tests/fixtures/extract/xlsx-sheets/",
+    },
+    Method {
+        name: HTML_ENTITIES,
+        types: &["html", "htm", "xhtml", "svg"],
+        locator: "p",
+        keys: COMMON_KEYS,
+        extractor: Some(HTML_ENTITIES_ID),
+        fixture: "tests/fixtures/extract/html-entities/sample.html",
+    },
+    Method {
+        name: PDFTOTEXT_READING,
+        types: &["pdf"],
+        locator: "p",
+        keys: COMMON_KEYS,
+        extractor: Some(PDFTOTEXT_READING_ID),
+        fixture: "xtask/tests/fixtures/synthetic-two-pages.pdf",
     },
 ];
 

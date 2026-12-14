@@ -1174,4 +1174,87 @@ mod source {
         let html_pg = page_text(&site_pg, "S-0001-v1");
         assert!(html_pg.contains("<div class=\"loc-pageno mono\">p. 1</div>"));
     }
+
+    #[test]
+    fn bare_codified_headings_attach_section_anchors_to_their_own_lines() {
+        let p1_text = "Title 48 — Federal Acquisition Regulations\n\
+                       Introductory note on administration.\n\
+                       42.302 Contract administration functions.\n\
+                       The cognizant contract administration office performs these functions.\n\
+                       52.245-1 Government Property.\n\
+                       As prescribed in 45.107(a), insert the following clause.\n\
+                       31.106 [Reserved]\n";
+        let orig_bytes = p1_text.as_bytes();
+        let orig_sha = sha(orig_bytes);
+        let extraction = fieldbook_core::extraction::Extraction {
+            method: fieldbook_core::extraction::methods::HTML_ENTITIES,
+            pages: vec![fieldbook_core::extraction::PageText {
+                number: 1,
+                text: p1_text.to_owned(),
+            }],
+            table: None,
+        };
+        let record = fieldbook_core::extraction::build_record(
+            &extraction,
+            "fieldbook-core",
+            "0.1.0",
+            &orig_sha,
+            &std::collections::BTreeMap::new(),
+        );
+        assert!(record.locators.contains_key("42.302"));
+        assert!(record.locators.contains_key("52.245-1"));
+        assert!(record.locators.contains_key("31.106"));
+
+        let rows = row("0004", 1, "S-0004-v1.html", &orig_sha, "active", "", "");
+        let mut tree = tree_with(&rows, &[("S-0004-v1.html", orig_bytes)]);
+        for dir in ["corpus/sources/text", "corpus/sources/text/S-0004-v1"] {
+            tree.insert_dir(dir);
+        }
+        tree.insert_bytes(
+            "corpus/sources/text/S-0004-v1/extraction.toml",
+            record.render().as_bytes(),
+        );
+        tree.insert_bytes("corpus/sources/text/S-0004-v1/p0001.txt", orig_bytes);
+
+        let (_model, view) = load_view(tree);
+        let site = render_site(&view);
+        let html = page_text(&site, "S-0004-v1");
+
+        // Line 1 must NOT carry the bare heading anchors.
+        let line1 = html
+            .lines()
+            .find(|l| l.contains("Title 48"))
+            .expect("line 1 present");
+        assert!(
+            !line1.contains("id=\"sec-42-302\"")
+                && !line1.contains("id=\"sec-52-245-1\"")
+                && !line1.contains("id=\"sec-31-106\""),
+            "line 1 must not receive fallback anchors:\n{line1}"
+        );
+        // Each bare heading anchor must appear on its own heading line.
+        let line_42 = html
+            .lines()
+            .find(|l| l.contains("42.302 Contract administration functions."))
+            .expect("42.302 line present");
+        assert!(
+            line_42.contains("id=\"sec-42-302\""),
+            "42.302 anchor must attach to line 3:\n{line_42}"
+        );
+        let line_52 = html
+            .lines()
+            .find(|l| l.contains("52.245-1 Government Property."))
+            .expect("52.245-1 line present");
+        assert!(
+            line_52.contains("id=\"sec-52-245-1\""),
+            "52.245-1 anchor must attach to line 5:\n{line_52}"
+        );
+        let line_31 = html
+            .lines()
+            .find(|l| l.contains("31.106 [Reserved]"))
+            .expect("31.106 line present");
+        assert!(
+            line_31.contains("id=\"sec-31-106\""),
+            "31.106 anchor must attach to line 7:\n{line_31}"
+        );
+    }
 }

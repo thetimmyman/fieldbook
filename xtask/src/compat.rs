@@ -1305,6 +1305,7 @@ fn run_vector(
             match (port, id) {
                 ("extractor", "plain@1")
                 | ("extractor", "html-strip@1")
+                | ("extractor", "html-entities@1")
                 | ("extractor", "csv-rows@1")
                 | ("extractor", "xlsx-sheets@1") => {
                     let parsed: ExtractorCaseInput = toml::from_str(input_str).map_err(|e| {
@@ -1540,7 +1541,7 @@ fn run_vector(
                         Err(e) => format!("refuse {e}\n"),
                     }
                 }
-                ("extractor", "pdftotext-layout@1") => {
+                ("extractor", "pdftotext-layout@1") | ("extractor", "pdftotext-reading@1") => {
                     let parsed: PdftotextCaseInput = toml::from_str(input_str).map_err(|e| {
                         format!(
                             "binding `{}` case `{case_id}` invalid pdftotext input: {e}",
@@ -1553,12 +1554,18 @@ fn run_vector(
                             binding.id
                         )
                     })?;
-                    let pages =
-                        crate::versions::pdftotext_layout_v1::pages_from_stdout(&stdout_bytes);
-                    let mut out = format!(
-                        "ok\nargv {}\n",
-                        crate::versions::pdftotext_layout_v1::ARGS.join(" ")
-                    );
+                    let (args, pages) = if id == "pdftotext-reading@1" {
+                        (
+                            crate::versions::pdftotext_reading_v1::ARGS.as_slice(),
+                            crate::versions::pdftotext_reading_v1::pages_from_stdout(&stdout_bytes),
+                        )
+                    } else {
+                        (
+                            crate::versions::pdftotext_layout_v1::ARGS.as_slice(),
+                            crate::versions::pdftotext_layout_v1::pages_from_stdout(&stdout_bytes),
+                        )
+                    };
+                    let mut out = format!("ok\nargv {}\n", args.join(" "));
                     for (i, page_text) in pages.iter().enumerate() {
                         let number = i + 1;
                         out.push_str(&format!("page {number}\n"));
@@ -2088,7 +2095,10 @@ fn check_binding_vectors(
 
     if binding.runner == RunnerKind::Adapter || binding.runner == RunnerKind::Template {
         let is_pdftotext = binding.id.port.as_deref() == Some("extractor")
-            && binding.id.id == "pdftotext-layout@1";
+            && matches!(
+                binding.id.id.as_str(),
+                "pdftotext-layout@1" | "pdftotext-reading@1"
+            );
         if is_pdftotext {
             if !has_positive || inputs.len() < 2 {
                 return Err(format!(

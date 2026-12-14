@@ -49,3 +49,5 @@ identifer = "identifer"
 commerical = "commerical"
 # "_seh_filter_exe", the Windows CRT structured-exception-handling symbol in xtask/binscan/*.txt.
 seh = "seh"
+# HTML named entity &curren; (U+00A4 currency sign) decoded by html-entities@1.
+curren = "curren"

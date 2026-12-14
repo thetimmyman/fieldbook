@@ -12,13 +12,14 @@ use std::process::{Command, Stdio};
 
 use fieldbook_core::extraction::csv_rows::CsvRows;
 use fieldbook_core::extraction::methods::{
-    CSV_ROWS, CSV_ROWS_ID, PDFTOTEXT_LAYOUT, PDFTOTEXT_LAYOUT_ID, XLSX_SHEETS, XLSX_SHEETS_ID,
+    CSV_ROWS, CSV_ROWS_ID, HTML_ENTITIES, HTML_STRIP, PDFTOTEXT_LAYOUT, PDFTOTEXT_LAYOUT_ID,
+    PDFTOTEXT_READING, PDFTOTEXT_READING_ID, XLSX_SHEETS, XLSX_SHEETS_ID,
 };
 use fieldbook_core::extraction::xlsx_sheets::XlsxSheets;
 use fieldbook_core::extraction::{
-    ExtractError, Extraction, ExtractionToml, Extractor, LocatorPages, MAX_ORIGINAL_BYTES,
-    PageText, SUPPLIED_TOOL, SUPPLIED_TOOL_VERSION, build_record, page_file_name,
-    page_limit_refusal, select,
+    ExtractError, Extraction, ExtractionToml, Extractor, HtmlEntities, HtmlStrip, LocatorPages,
+    MAX_ORIGINAL_BYTES, PageText, SUPPLIED_TOOL, SUPPLIED_TOOL_VERSION, build_record,
+    page_file_name, page_limit_refusal, select,
 };
 use fieldbook_core::ids::VersionId;
 
@@ -95,6 +96,45 @@ impl Default for PdftotextLayout {
     }
 }
 
+fn run_pdftotext(program: &str, args: &[&str], bytes: &[u8]) -> Result<Vec<u8>, ExtractError> {
+    let len = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
+    if len > MAX_ORIGINAL_BYTES {
+        return Err(ExtractError::TooLarge { bytes: len });
+    }
+
+    let mut child = Command::new(program)
+        .args(args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|err| {
+            if err.kind() == std::io::ErrorKind::NotFound {
+                ExtractError::ToolMissing(program.to_owned())
+            } else {
+                ExtractError::ToolFailed { status: -1 }
+            }
+        })?;
+
+    let output = std::thread::scope(|s| {
+        let stdin = child.stdin.take();
+        s.spawn(move || {
+            if let Some(mut pipe) = stdin {
+                use std::io::Write;
+                let _ = pipe.write_all(bytes);
+            }
+        });
+        child.wait_with_output()
+    });
+
+    let out = output.map_err(|_| ExtractError::ToolFailed { status: -1 })?;
+    match out.status.code() {
+        Some(0) => Ok(out.stdout),
+        Some(code) => Err(ExtractError::ToolFailed { status: code }),
+        None => Err(ExtractError::ToolFailed { status: -1 }),
+    }
+}
+
 impl Extractor for PdftotextLayout {
     fn id(&self) -> &'static str {
         PDFTOTEXT_LAYOUT_ID
@@ -105,44 +145,12 @@ impl Extractor for PdftotextLayout {
     }
 
     fn extract(&self, bytes: &[u8], _ext: &str) -> Result<Extraction, ExtractError> {
-        let len = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
-        if len > MAX_ORIGINAL_BYTES {
-            return Err(ExtractError::TooLarge { bytes: len });
-        }
-
-        let mut child = Command::new(&self.program)
-            .args(crate::versions::pdftotext_layout_v1::ARGS)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|err| {
-                if err.kind() == std::io::ErrorKind::NotFound {
-                    ExtractError::ToolMissing(self.program.clone())
-                } else {
-                    ExtractError::ToolFailed { status: -1 }
-                }
-            })?;
-
-        let output = std::thread::scope(|s| {
-            let stdin = child.stdin.take();
-            s.spawn(move || {
-                if let Some(mut pipe) = stdin {
-                    use std::io::Write;
-                    let _ = pipe.write_all(bytes);
-                }
-            });
-            child.wait_with_output()
-        });
-
-        let out = output.map_err(|_| ExtractError::ToolFailed { status: -1 })?;
-        match out.status.code() {
-            Some(0) => {}
-            Some(code) => return Err(ExtractError::ToolFailed { status: code }),
-            None => return Err(ExtractError::ToolFailed { status: -1 }),
-        }
-
-        let parts = crate::versions::pdftotext_layout_v1::pages_from_stdout(&out.stdout);
+        let stdout = run_pdftotext(
+            &self.program,
+            &crate::versions::pdftotext_layout_v1::ARGS,
+            bytes,
+        )?;
+        let parts = crate::versions::pdftotext_layout_v1::pages_from_stdout(&stdout);
         if parts.is_empty() {
             return Err(ExtractError::ToolFailed { status: 0 });
         }
@@ -155,6 +163,68 @@ impl Extractor for PdftotextLayout {
 
         Ok(Extraction {
             method: PDFTOTEXT_LAYOUT,
+            pages,
+            table: None,
+        })
+    }
+}
+
+/// PDF text extractor using `pdftotext` in reading order with line-end hyphens preserved.
+#[derive(Debug, Clone)]
+pub struct PdftotextReading {
+    program: String,
+}
+
+impl PdftotextReading {
+    /// Construct a new PDF reading-order extractor using the default `pdftotext` binary.
+    pub fn new() -> Self {
+        Self {
+            program: "pdftotext".to_owned(),
+        }
+    }
+
+    /// Construct a PDF reading-order extractor using a specified executable name.
+    pub fn with_program(name: &str) -> Self {
+        Self {
+            program: name.to_owned(),
+        }
+    }
+}
+
+impl Default for PdftotextReading {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Extractor for PdftotextReading {
+    fn id(&self) -> &'static str {
+        PDFTOTEXT_READING_ID
+    }
+
+    fn accepts(&self, ext: &str, _head: &[u8]) -> bool {
+        ext.eq_ignore_ascii_case("pdf")
+    }
+
+    fn extract(&self, bytes: &[u8], _ext: &str) -> Result<Extraction, ExtractError> {
+        let stdout = run_pdftotext(
+            &self.program,
+            &crate::versions::pdftotext_reading_v1::ARGS,
+            bytes,
+        )?;
+        let parts = crate::versions::pdftotext_reading_v1::pages_from_stdout(&stdout);
+        if parts.is_empty() {
+            return Err(ExtractError::ToolFailed { status: 0 });
+        }
+
+        let mut pages = Vec::with_capacity(parts.len());
+        for (i, text) in parts.into_iter().enumerate() {
+            let number = u32::try_from(i.saturating_add(1)).unwrap_or(u32::MAX);
+            pages.push(PageText { number, text });
+        }
+
+        Ok(Extraction {
+            method: PDFTOTEXT_READING,
             pages,
             table: None,
         })
@@ -298,6 +368,7 @@ fn extract_one_with(
     id: &str,
     settings: &Settings,
     override_extractor: Option<&dyn Extractor>,
+    requested_method: Option<&str>,
     out: &mut Vec<String>,
     err: &mut Vec<String>,
 ) -> OneOutcome {
@@ -373,8 +444,71 @@ fn extract_one_with(
         .and_then(|rec| rec.window_rows)
         .map(XlsxSheets::new);
 
+    let pdf_reading = PdftotextReading::with_program(&settings.pdf.program);
+    let html_entities = HtmlEntities;
+    let html_strip = HtmlStrip;
+
     let (extractor, is_pdf): (&dyn Extractor, bool) = if let Some(extor) = override_extractor {
         (extor, false)
+    } else if let Some(method_name) = requested_method {
+        match method_name {
+            HTML_ENTITIES => {
+                if !html_entities.accepts(&lower_ext, head) {
+                    err.push(format!(
+                        "{}: method `{method_name}` does not accept `.{lower_ext}`",
+                        orig.file_name
+                    ));
+                    return OneOutcome::Failure;
+                }
+                (&html_entities, false)
+            }
+            HTML_STRIP => {
+                if !html_strip.accepts(&lower_ext, head) {
+                    err.push(format!(
+                        "{}: method `{method_name}` does not accept `.{lower_ext}`",
+                        orig.file_name
+                    ));
+                    return OneOutcome::Failure;
+                }
+                (&html_strip, false)
+            }
+            PDFTOTEXT_READING => {
+                if !pdf_reading.accepts(&lower_ext, head) {
+                    err.push(format!(
+                        "{}: method `{method_name}` does not accept `.{lower_ext}`",
+                        orig.file_name
+                    ));
+                    return OneOutcome::Failure;
+                }
+                (&pdf_reading, true)
+            }
+            PDFTOTEXT_LAYOUT => {
+                if !settings.pdf.accepts(&lower_ext, head) {
+                    err.push(format!(
+                        "{}: method `{method_name}` does not accept `.{lower_ext}`",
+                        orig.file_name
+                    ));
+                    return OneOutcome::Failure;
+                }
+                (&settings.pdf, true)
+            }
+            other => {
+                err.push(format!("{id}: unsupported --method `{other}`"));
+                return OneOutcome::Failure;
+            }
+        }
+    } else if existing
+        .as_ref()
+        .is_some_and(|rec| rec.method.name() == HTML_ENTITIES)
+        && html_entities.accepts(&lower_ext, head)
+    {
+        (&html_entities, false)
+    } else if existing
+        .as_ref()
+        .is_some_and(|rec| rec.method.name() == PDFTOTEXT_READING)
+        && pdf_reading.accepts(&lower_ext, head)
+    {
+        (&pdf_reading, true)
     } else if let Some(ref csv) = custom_csv {
         (csv, false)
     } else if let Some(ref xlsx) = custom_xlsx {
@@ -468,6 +602,7 @@ fn run_inner(
     versions: &[&str],
     settings: &Settings,
     override_extractor: Option<&dyn Extractor>,
+    requested_method: Option<&str>,
 ) -> Outcome {
     let mut out = Vec::new();
     let mut err = Vec::new();
@@ -479,6 +614,7 @@ fn run_inner(
             version,
             settings,
             override_extractor,
+            requested_method,
             &mut out,
             &mut err,
         ) {
@@ -499,7 +635,17 @@ fn run_inner(
 
 /// Extract text and record metadata for a list of source versions.
 pub fn run(root: &Path, versions: &[&str], settings: &Settings) -> Outcome {
-    run_inner(root, versions, settings, None)
+    run_inner(root, versions, settings, None, None)
+}
+
+/// Extract text and record metadata for a list of source versions using an explicit method name.
+pub fn run_with_method(
+    root: &Path,
+    versions: &[&str],
+    settings: &Settings,
+    method: Option<&str>,
+) -> Outcome {
+    run_inner(root, versions, settings, None, method)
 }
 
 /// Attach supplied text to a stored original version.
@@ -656,13 +802,16 @@ fn handle_outcome(outcome: &Outcome) -> Result<bool, String> {
     }
 }
 
-/// The `cargo xtask extract VERSION...` entry point.
-pub fn command(root: &Path, versions: &[&str]) -> Result<bool, String> {
+/// The `cargo xtask extract [--method METHOD] VERSION...` entry point.
+pub fn command(root: &Path, versions: &[&str], method: Option<&str>) -> Result<bool, String> {
     let settings = Settings {
         pdf: PdftotextLayout::new(),
         pin: crate::tools::poppler_pin(root).ok(),
     };
-    let outcome = run(root, versions, &settings);
+    let outcome = match method {
+        None => run(root, versions, &settings),
+        Some(m) => run_with_method(root, versions, &settings, Some(m)),
+    };
     handle_outcome(&outcome)
 }
 
@@ -1550,6 +1699,138 @@ Synthetic section text for the extraction tests, long enough that no page is thi
     }
 
     #[test]
+    #[ignore = "needs pdftotext"]
+    fn contract_extractor_pdftotext_reading_1() {
+        let input_bytes =
+            include_bytes!("../../tests/fixtures/ports/extractor/pdftotext-reading@1/input.pdf");
+        let expect_toml =
+            include_str!("../../tests/fixtures/ports/extractor/pdftotext-reading@1/expect.toml");
+
+        #[derive(serde::Deserialize)]
+        struct ExpectFixture {
+            method: String,
+            pages: usize,
+            thin_pages: Vec<u32>,
+        }
+
+        let expect: ExpectFixture = toml::from_str(expect_toml).expect("parse expect.toml");
+        let extractor = PdftotextReading::new();
+
+        let vectors = [super::extractor_suite::Vector {
+            name: "contract_extractor_pdftotext_reading_1",
+            input: input_bytes.to_vec(),
+            expect: super::extractor_suite::Expect::Pages {
+                pages: expect.pages,
+                thin: expect.thin_pages.clone(),
+            },
+        }];
+
+        super::extractor_suite::extractor_contract(&extractor, "pdf", &vectors, &|e| {
+            if e.method == expect.method {
+                Ok(())
+            } else {
+                Err(format!("unexpected method {}", e.method))
+            }
+        });
+
+        let extraction = extractor.extract(input_bytes, "pdf").expect("extract");
+        assert_eq!(extraction.method, expect.method);
+        assert_eq!(extraction.pages.len(), expect.pages);
+        assert_eq!(
+            fieldbook_core::extraction::thin_page_numbers(&extraction.pages),
+            expect.thin_pages
+        );
+    }
+
+    #[test]
+    fn explicit_method_selects_html_entities_and_preserves_it_on_reextract() {
+        let sample_html = include_bytes!("../../tests/fixtures/extract/html-entities/sample.html");
+        let expected_txt =
+            include_str!("../../tests/fixtures/extract/html-entities/sample.expected.txt");
+        let dir = corpus_with("S-0001-v1", "html", sample_html);
+
+        let outcome = run_with_method(
+            dir.path(),
+            &["S-0001-v1"],
+            &settings(),
+            Some("html-entities"),
+        );
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let text_dir = dir.path().join("corpus/sources/text/S-0001-v1");
+        let record = ExtractionToml::parse(
+            &std::fs::read_to_string(text_dir.join("extraction.toml")).expect("read toml"),
+        )
+        .expect("parse toml");
+        assert_eq!(record.method.name(), "html-entities");
+        assert_eq!(record.tool, "html-entities");
+        assert_eq!(
+            std::fs::read_to_string(text_dir.join("p0001.txt")).expect("read p0001"),
+            expected_txt
+        );
+        assert!(record.locators.contains_key("42.302"));
+        assert!(record.locators.contains_key("31.106"));
+
+        // Re-running without --method preserves html-entities from the existing extraction.toml.
+        let rerun = run(dir.path(), &["S-0001-v1"], &settings());
+        assert_eq!(rerun.exit, 0, "err: {:?}", rerun.err);
+        let record2 = ExtractionToml::parse(
+            &std::fs::read_to_string(text_dir.join("extraction.toml")).expect("read toml"),
+        )
+        .expect("parse toml");
+        assert_eq!(record2.method.name(), "html-entities");
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn explicit_method_selects_pdftotext_reading_and_refuses_mismatched_extension() {
+        let dir = corpus_with("S-0001-v1", "pdf", b"%PDF-1.4\n");
+        let standin = stand_in_program(
+            dir.path(),
+            "#!/bin/sh\n\
+             if [ \"$1\" = \"-v\" ]; then\n\
+               printf 'pdftotext version 26.10.0\\n' >&2\n\
+               exit 0\n\
+             fi\n\
+             if [ \"$1\" = \"-remove-hyphens\" ] && [ \"$2\" = \"none\" ]; then\n\
+               printf 'Reading order labor-\\nhour page with plenty of synthetic characters for check.\\f'\n\
+               exit 0\n\
+             fi\n\
+             exit 2\n",
+        );
+        let s = Settings {
+            pdf: PdftotextLayout::with_program(standin.to_str().expect("utf8")),
+            pin: Some("26.10.0".to_owned()),
+        };
+
+        let outcome = run_with_method(dir.path(), &["S-0001-v1"], &s, Some("pdftotext-reading"));
+        assert_eq!(outcome.exit, 0, "err: {:?}", outcome.err);
+
+        let text_dir = dir.path().join("corpus/sources/text/S-0001-v1");
+        let record = ExtractionToml::parse(
+            &std::fs::read_to_string(text_dir.join("extraction.toml")).expect("read toml"),
+        )
+        .expect("parse toml");
+        assert_eq!(record.method.name(), "pdftotext-reading");
+        assert_eq!(record.tool, "pdftotext");
+
+        // Re-running without --method preserves pdftotext-reading.
+        let rerun = run(dir.path(), &["S-0001-v1"], &s);
+        assert_eq!(rerun.exit, 0, "err: {:?}", rerun.err);
+        let record2 = ExtractionToml::parse(
+            &std::fs::read_to_string(text_dir.join("extraction.toml")).expect("read toml"),
+        )
+        .expect("parse toml");
+        assert_eq!(record2.method.name(), "pdftotext-reading");
+
+        // Negative controls: mismatched extension and unknown method refuse cleanly.
+        let wrong_ext = run_with_method(dir.path(), &["S-0001-v1"], &s, Some("html-entities"));
+        assert_eq!(wrong_ext.exit, 1);
+        let unknown = run_with_method(dir.path(), &["S-0001-v1"], &s, Some("bogus-method"));
+        assert_eq!(unknown.exit, 1);
+    }
+
+    #[test]
     fn pdf_extractor_survives_seeded_bytes() {
         let mut rng = super::rng::Rng::new(1);
         let extractor = PdftotextLayout::with_program("fieldbook-no-such-program");
@@ -1588,6 +1869,7 @@ Synthetic section text for the extraction tests, long enough that no page is thi
             &["S-0001-v1"],
             &settings(),
             Some(&MissingExtractor),
+            None,
         );
         assert_eq!(outcome.exit, 1);
         assert!(outcome.out.is_empty());
