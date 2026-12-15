@@ -1,0 +1,45 @@
+5.1
+
+GUIDELINE 17: CALCULATE SCHEDULE VARIANCE AND COST VARIANCE
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4a
+At least on a monthly basis, generate the following information for the control account and
+higher levels, as necessary for management control, using actual cost data from or
+reconcilable with the accounting system:
+1. Comparison of the amount of planned budget and the amount of budget earned for work
+accomplished. This comparison provides the schedule variance.
+2. Comparison of the amount of the budget earned and the actual (applied where
+appropriate) direct costs for the same work. This comparison provides the cost
+variance.
+DoD Strategic Intent
+Purpose of Guideline: To ensure accurate cost and schedule performance data is available.
+This ensures program management has timely, accurate, reliable, and auditable data to
+make assessments of program progress and the impacts of the technical, schedule, and cost
+deviations from the baseline.
+Management Value: The Earned Value Management (EVM) System (EVMS) data is
+reliable and ensures that the variances calculated each month are a valid reflection of
+program status. Calculating and analyzing cost and schedule variances allows program
+management to assess the impact of deviations from the Performance Measurement
+Baseline (PMB) and to determine the necessity for corrective action(s) to achieve program
+objectives.
+Intent of Guideline: The calculation of cost and schedule variances enables program
+management to assess deviations from the PMB. At a minimum, cost and schedule
+variances are calculated at the control account level on a monthly basis for analysis and
+variance reporting.
+As work is progressed based on earned value techniques, the corresponding budget value
+is “earned” and is represented as the Budgeted Cost for Work Performed (BCWP) (see
+Guidelines 10 and 14). BCWP is the primary data element for which Budgeted Cost for
+Work Scheduled (BCWS) and Actual Cost of Work Performed (ACWP) (see Guideline
+15) are compared to determine schedule and cost performance status. The performance
+data used for variance analysis is generated from the EVMS.
+A schedule variance is the mathematical difference between BCWP and BCWS.
+
+
+Schedule Variance (SV) = BCWP - BCWS
+
+A cost variance is equal to the difference between BCWP and ACWP.
+
+
+Cost Variance (CV) = BCWP - ACWP
+Page 56 of 92
+

@@ -1,0 +1,233 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+59412
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+cautious interpretations of what
+constitutes a ‘‘minor’’ error in an
+attempt to avoid protest and unfair
+treatment of offerors. However, this
+caution can also prevent an offeror from
+easily correcting a minor mistake and
+receiving an award as the result of an
+otherwise competitive proposal.
+Further, when the Government is
+establishing a competitive range of
+proposals, and an offeror has past
+performance information that is the
+determining factor preventing them
+from being included in the competitive
+range, the existing process requires
+contracting officers to give the offeror an
+opportunity to address adverse past
+performance information to which the
+offeror has not previously had an
+opportunity to respond.
+The proposed rule would simplify
+these two types of exchanges by
+eliminating the process for exchanging
+information with offerors before
+establishing the competitive range,
+expand the use of clarifications to also
+apply to competitive negotiated
+acquisitions, and revise the clarification
+process to also include addressing
+adverse past performance information to
+which the offeror has not previously
+had an opportunity to respond. The
+proposed rule would also expand the
+clarification process to situations in
+which the ambiguities of the proposal,
+or other concerns, such as perceived
+deficiencies or mistakes, needs to be
+explained. The proposed text would
+advise that clarifications are not
+required, may occur at the contracting
+officer’s discretion, and would not
+permit offerors to revise their proposal
+or use clarifications to change the
+material elements of the proposal or
+cure a material omission in the
+proposal. As a result, contracting
+officers could, but would no longer
+required as a matter of policy, to address
+adverse past performance information to
+which the offeror has not previously
+responded before establishing the
+competitive range. Instead, the rule
+would permit clarifications at any time
+up until contract award. As a result,
+contracting officers would retain the
+tools to review, interpret, and evaluate
+proposals through a clear and simple
+process. The proposed rule would also
+add a basic definition of ‘‘clarification’’
+to support the simplification of this
+process.
+4. Simplifying the acceptance of late
+proposals.
+When a proposal is received after the
+date and time specified in the RFP for
+receipt of proposals, it is considered
+‘‘late’’ and cannot considered for award,
+unless certain conditions exist. If a late
+proposal is received prior to award, the
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+contracting officer may accept the
+proposal if doing so would not unduly
+delay the acquisition, and: (1) it was the
+only proposal received; or (2) it was
+submitted electronically and there is
+evidence to establish that it was
+received at the initial point of entry to
+the Government’s infrastructure by 5:00
+p.m. one working day prior to the date
+and time specified in the RFP.
+The proposed rule would simplify
+this policy by permitting contracting
+officers to accept late proposals when
+they determine that doing so is in the
+Government’s best interest and would
+not unduly delay the contract award.
+This change would provide contracting
+officers with greater leeway in deciding
+whether to accept a late proposal and
+offerors with a simpler policy to follow
+when submitting proposals to the
+Government.
+5. Broadening the competitive range.
+When contracting officers intend to
+conduct negotiations with offerors
+responding to a competitive RFP, statute
+requires agencies to conduct
+negotiations with all responsible
+offerors who submit proposals within
+the competitive range, unless the range
+is further reduced to the highest rated
+proposals for purposes of efficiency.
+The FAR then requires, as a matter of
+policy, the competitive range to be
+comprised of all of the most highly rated
+proposals.
+The proposed rule would no longer
+require the competitive range to contain
+all of the most highly rated proposals
+and instead clarify that the range should
+include those proposals best suited for
+further negotiation. This change would
+acknowledge that, while not the highest
+rated proposal, offerors may propose
+solutions or terms that make a proposal
+otherwise well suited for negotiation.
+This change would allow contracting
+officers to consider those offers for
+inclusion in the competitive range, and
+focus their time and effort in
+negotiations on the offers that are most
+advantageous to the Government, while
+minimizing the time and effort offerors
+spend pursuing a contract award they
+are less likely to win.
+Contracting officers would be able
+continue to reduce the competitive
+range to a number of proposals that will
+permit an efficient competition among
+the most highly evaluated proposals.
+The rule would exchange the
+terminology of ‘‘highest rated’’
+proposals with ‘‘highest evaluated’’
+proposals to be included in the
+competitive range, when reduced for
+efficient competition. This change
+would formally acknowledge that a
+rating system is not required when
+evaluating competitive proposals, and
+
+PO 00000
+
+Frm 00008
+
+Fmt 4701
+
+Sfmt 4702
+
+instead, the intent of the statute is to
+ensure that, if a competitive range is
+narrowed for efficiency, only the most
+highly evaluated proposals remain in
+the competitive range. The proposed
+rule would also add a basic definition
+of ‘‘competitive range’’ to support the
+simplification of this process.
+6. Formalizing additional source
+selection and evaluation approaches.
+The proposed rule would formally
+recognize an additional way, highest
+technically rated with a fair and
+reasonable price, to evaluate the best
+value in the FAR. This approach would
+focus on getting the best technical
+solution at a fair and reasonable price.
+Specifically, the contracting officer
+would evaluate proposals based on the
+non-cost/price factors outlined in the
+RFP. Upon identifying the highest
+technically rated proposal, the
+contracting officer would evaluate the
+cost/price of the proposal to determine
+if it is fair and reasonable. A contracting
+officer would not make tradeoffs
+between cost/price and non-cost/price
+factors. If the cost/price is determined
+reasonable, the contracting officer
+would make an award to the offeror. If
+the cost/price is not found to be fair and
+reasonable, the next highest rated
+proposal would be identified and its
+price would be evaluated for fairness
+and reasonableness. This process would
+continue until award is made to the
+offeror with the highest technically
+rated proposal with a fair and
+reasonable price.
+The proposed rule would also
+formally recognizes phased evaluations,
+or a down-select process, as an efficient
+way to evaluate proposals, when
+necessary. Phased evaluations would
+apply evaluation factors in stages.
+Offerors would be asked to address
+certain, but not all, evaluation factors
+with their initial proposal and address
+remaining evaluation factors in
+subsequent proposal submissions.
+7. Restriction on the use of LPTA for
+munitions response services.
+Section 822 of the Servicemember
+Quality of Life Improvement and
+National Defense Authorization Act
+(NDAA) for fiscal year (FY) 2025 (Pub.
+L. 118–159) amends section 880(c)(1) of
+the John S. McCain NDAA for FY 2019
+(41 U.S.C. 3701 note) to add munitions
+response services to the list of services
+that, to the maximum extent practicable,
+should not be obtained using a LPTA
+source selection approach. In response,
+the proposed rule would add munitions
+response services to the list of services
+that should avoid using a LPTA
+approach at FAR 15.102–2(c)(2)(i).
+8. Other Changes.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

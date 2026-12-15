@@ -1,0 +1,232 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(i) Such services are procured for
+support of a commercial product, as
+defined in this section, regardless of
+whether such services are provided by
+the same source or at the same time as
+the commercial product; and
+(ii) The source of such services
+provides similar services at the same
+time to the general public under terms
+and conditions similar to those offered
+to the Government;
+(2) Services, including construction,
+of a type offered and sold competitively
+in substantial quantities in the
+commercial marketplace based on
+established catalog or market prices for
+specific tasks performed or specific
+outcomes to be achieved and under
+standard commercial terms and
+conditions. For purposes of these
+services—
+(i) Catalog price means a price
+included in a catalog, price list,
+schedule, or other form that the
+manufacturer or vendor regularly
+maintains, customers can inspect, is
+either published or otherwise available
+for inspection by customers, and states
+prices at which sales are currently, or
+were last, made to a significant number
+of buyers constituting the general
+public; and
+(ii) Market prices means current
+prices that are established in the course
+of ordinary trade between buyers and
+sellers free to bargain and that can be
+substantiated through competition or
+from sources independent of the
+offerors; or
+(3) A service referred to in paragraph
+(1) or (2) of this definition, even though
+the service is transferred between or
+among separate divisions, subsidiaries,
+or affiliates of a contractor.
+Commercially available off-the-shelf
+(COTS) item—
+(1) Means any item of supply that is—
+(i) A commercial product (as defined
+in paragraph (1) of the definition of
+‘‘commercial product’’ in this section);
+(ii) Sold in substantial quantities in
+the commercial marketplace; and
+(iii) Offered to the Government
+without modification, in the same form
+in which it is sold in the commercial
+marketplace; but
+(2) Does not include bulk cargo, as
+defined in 46 U.S.C. 40102(4), such as
+agricultural products and petroleum
+products.
+Common item means material that is
+common to the applicable Government
+contract and the contractor’s other work,
+except that for use in the clause at
+52.246–26, see the definition in
+paragraph (a) of that clause.
+Component means any item supplied
+to the Government as part of an end
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+item or of another component, except
+that for use in—
+(1) Part 25, see the definition in
+25.002;
+(2) 52.225–1 and 52.225–3, see the
+definition in 52.225–1(a) and 52.225–
+3(a);
+(3) 52.225–9 and 52.225–11, see the
+definition in 52.225–9(a) and 52.225–
+11(a); and
+(4) 52.225–21 and 52.225–23, see the
+definition in 52.225–21(a) and 52.225–
+23(a).
+Computer database or database
+means a collection of recorded
+information in a form capable of, and for
+the purpose of, being stored in,
+processed, and operated on by a
+computer. The term does not include
+computer software.
+Computer software means computer
+programs, source code, source code
+listings, object code listings, design
+details, algorithms, processes, flow
+charts, formulae and related material
+that would enable the software to be
+reproduced, recreated, or recompiled.
+Computer software does not include
+computer databases or computer
+software documentation.
+Computer software documentation
+means owner’s manuals, user’s manuals,
+installation instructions, operating
+instructions, and other similar items,
+regardless of storage medium, that
+explain the capabilities of the computer
+software or provide instructions for
+using the software.
+Consent to subcontract means the
+contracting officer’s written consent for
+the prime contractor to enter into a
+particular subcontract.
+Consolidation or consolidated
+requirement—
+(1) Means a solicitation for a single
+contract, a multiple-award contract, a
+task order, or a delivery order to
+satisfy—
+(i) Two or more requirements of the
+Federal agency for supplies or services
+that have been provided to or performed
+for the Federal agency under two or
+more separate contracts, each of which
+was lower in cost than the total cost of
+the contract for which offers are
+solicited, the total cost of which exceeds
+$2 million (including options); or
+(ii) Requirements of the Federal
+agency for construction projects to be
+performed at two or more discrete sites.
+(2) Separate contract as used in this
+definition, means a contract that has
+been performed by any business,
+including small and other than small
+business concerns.
+Construction means construction,
+alteration, or repair (including dredging,
+excavating, and painting) of buildings,
+structures, or other real property. For
+
+PO 00000
+
+Frm 00027
+
+Fmt 4701
+
+Sfmt 4702
+
+37575
+
+purposes of this definition, the terms
+‘‘buildings, structures, or other real
+property’’ include, but are not limited
+to, improvements of all types, such as
+bridges, dams, plants, highways,
+parkways, streets, subways, tunnels,
+sewers, mains, power lines, cemeteries,
+pumping stations, railways, airport
+facilities, terminals, docks, piers,
+wharves, ways, lighthouses, buoys,
+jetties, breakwaters, levees, canals, and
+channels. Construction does not include
+the manufacture, production,
+furnishing, construction, alteration,
+repair, processing, or assembling of
+vessels, aircraft, or other kinds of
+personal property (except that for use in
+subpart 22.5, see the definition at
+22.501).
+Contiguous United States (CONUS)
+means the 48 contiguous States and the
+District of Columbia.
+Contingency operation (10 U.S.C.
+101(a)(13)) means a military operation
+that—
+(1) Is designated by the Secretary of
+Defense as an operation in which
+members of the armed forces are or may
+become involved in military actions,
+operations, or hostilities against an
+enemy of the United States or against an
+opposing military force; or
+(2) Results in the call or order to, or
+retention on, active duty of members of
+the uniformed services under sections
+688, 12301(a), 12302, 12304, 12304a,
+12305, or 12406 of title 10 of the United
+States Code, Chapter 13 of title 10 of the
+United States Code, and section 3713 of
+title 14 of the United States Code, or any
+other provision of law during a war or
+during a national emergency declared
+by the President or Congress.
+Continued portion of the contract
+means the portion of a contract that the
+contractor must continue to perform
+following a partial termination.
+Contract means a mutually binding
+legal relationship obligating the seller to
+furnish the supplies or services
+(including construction) and the buyer
+to pay for them. It includes all types of
+commitments that obligate the
+Government to an expenditure of
+appropriated funds and that, except as
+otherwise authorized, are in writing. In
+addition to bilateral instruments,
+contracts include (but are not limited to)
+awards and notices of awards; job orders
+or task letters issued under basic
+ordering agreements; letter contracts;
+orders, such as purchase orders, under
+which the contract becomes effective by
+written acceptance or performance; and
+bilateral contract modifications.
+Contracts do not include grants and
+cooperative agreements covered by 31
+U.S.C. 6301, et seq. For discussion of
+various types of contracts, see part 16.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

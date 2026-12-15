@@ -1,0 +1,42 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+232.072-3 Cash flow forecasts.
+(a) Contractors are required to sustain a sufficient cash flow to perform the contract.
+If the contractor’s cashflow is questionable, the contracting officer should require the
+contractor to submit a cash flow forecast covering the duration of the contract.
+(b) A contractor’s inability or refusal to prepare and provide cash flow forecasts or to
+reconcile actual cash flow with previous forecasts is a strong indicator of serious
+managerial deficiencies or potential contract cost or performance problems.
+(c) Single or one-time cash flow forecasts are of limited forecasting power and should
+be limited to preaward survey situations. Establish reliable cash flow forecasts by
+comparing a series of previous actual cash flows with the corresponding forecasts and
+examining the causes of any differences.
+(d) See PGI 232.072-3(d) for cash flow forecast requirements
+(e) See PGI 232.072-3(e) for guidance on cash flow forecast assumptions.
+(f) The contracting officer should review the assumptions underlying the cash flow
+forecasts. In determining whether the assumptions are reasonable and realistic, the
+contracting officer should consult with
+(1) The contractor;
+(2) Government personnel in the areas of finance, engineering, production, cost,
+and price analysis; or
+(3) Prospective supply, subcontract, and loan or credit sources.
+SUBPART 232.1—FINANCING FOR OTHER THAN A COMMERCIAL
+PURCHASE
+232.102 Description of contract financing methods.
+(e)(2) Progress payments based on percentage or stage of completion are authorized
+only for contracts for construction (as defined in FAR 36.102), shipbuilding, and ship
+conversion, alteration, or repair. However, percentage or stage of completion methods
+of measuring contractor performance may be used for performance-based payments in
+accordance with FAR Subpart 32.10.
+232.102-70 Provisional delivery payments.
+See PGI 232.102-70 if provisional delivery payments are contemplated.
+232.104 Providing contract financing.
+For fixed-price contracts with a period of performance in excess of a year that meet the
+dollar thresholds established in FAR 32.104(d), and for solicitations expected to result
+in such contracts, in lieu of the requirement at FAR 32.104(d)(1)(ii) for the contractor to
+demonstrate actual financial need or the unavailability of private financing, DoD has
+determined that—
+Page 5 of 36
+

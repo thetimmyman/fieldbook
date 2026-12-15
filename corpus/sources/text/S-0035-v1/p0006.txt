@@ -1,0 +1,233 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+substantially streamline the content
+(similar to the proposed changes in FAR
+part 12) to more clearly communicate to
+the contracting officer and focus on
+minimum and simpler compliance
+requirements.
+3. Solicitation provisions and contract
+clauses.
+Proposed FAR section 13.204 would
+maintain the structure whereby
+contracting officers are expected to
+incorporate solicitation provisions and
+contract clauses in contracts valued at
+or below the SAT based on thresholds
+(or the absence of thresholds) included
+in prescriptions for provisions and
+clauses throughout the FAR. This
+section would also continue to prescribe
+FAR clause 52.213–4, Terms and
+Conditions—Simplified Acquisitions
+(Noncommercial), which provides a
+streamlined set of terms and conditions
+for inspection/acceptance, excusable
+delays, terminations, and warranties.
+However, the proposed text at FAR
+13.204(b) would make clear that the
+content in the clause is used in lieu of
+similar clauses prescribed for these
+purposes. If the contracting officer
+would prefer to include a standalone
+clause instead, then they must tailor
+52.213–4 to remove the associated
+content.
+4. FAST Pay procedures.
+FAR part 13 previously included
+procedures for FAST payment. Since
+these procedures are related to
+payments and apply to both FAR parts
+12 and 13, as proposed in this rule, this
+content will be transferred to a
+standalone subpart in FAR part 32. The
+RFO rulemaking for FAR part 32 will
+address any changes to FAST payment
+procedures, which will apply to both
+commercial and noncommercial
+acquisitions valued at or below the SAT.
+5. Plain language.
+Finally, the content of FAR part 13
+and the contract clause at FAR 52.213–
+4 would be rewritten in plain language
+to make the content clearer and easier
+to follow. Like the proposed revisions in
+FAR part 12, the phrase ‘‘the contracting
+officer shall’’ would be replaced with
+clear directives to the contracting officer
+in simplified language wherever
+possible. The clause at 52.213–4 would
+also use the terms ‘‘must’’ or ‘‘will’’
+instead of the more formal term ‘‘shall.’’
+E. Summary of Changes to FAR Part 15
+Part 15 would be revised to simplify
+and streamline the policies and
+procedures used in negotiated
+acquisitions. The revisions would
+simplify how the Government interacts
+with offerors by focusing on negotiation
+instead of discussions; reduce
+complexity around communicating with
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+offerors by revising the definition of
+‘‘deficiency’’, eliminating the
+procedures for exchanges with offerors
+before establishing a competitive range,
+and expanding on the use of
+clarifications; and enhance the
+acquisition process by formalizing
+another source selection approach.
+Specifically, the rule proposes to revise
+part 15, by:
+1. Focusing on negotiations, instead of
+discussions.
+In practice, the current discussion
+process is often limited to fixing
+problems in an offeror’s proposal,
+instead of truly negotiating to get the
+best possible deal to meet the
+Government’s requirement. When this
+happens, offerors focus their proposals
+on meeting the minimum requirements
+of the Government to avoid being
+removed from competition, and
+agencies forgo simple clarifications to
+avoid inadvertently crossing the
+boundary into a discussion and creating
+a protest risk. This practice limits
+innovation and both parties miss the
+opportunity for meaningful negotiations
+that can lead to a more advantageous
+contract award and a more competitive
+position in future proposal submissions.
+The proposed rule still requires a
+meaningful negotiation with each
+offeror in the competitive range where,
+at a minimum, each offeror’s
+deficiencies and significant weaknesses
+must be addressed. However, it
+acknowledges that meaningful
+discussions do not look the same across
+every offeror in the competitive range.
+The proposed rule would clarify that, if
+necessary, contracting officers may have
+more than one negotiation with a
+particular offeror in the competitive
+range, without having to do so with all
+other offerors. This would simplify the
+process to encourage offerors to
+propose, and contracting officers to
+consider, solutions that exceed
+minimum requirements, while
+prompting contracting officers to
+proactively bargain on terms and
+conditions, such as intellectual property
+rights, licensing agreements, pricing,
+and other material aspects of the
+proposal, that would lead to a more
+advantageous contract award. The
+proposed rule would also add a basic
+definition of ‘‘negotiation’’ to support
+the simplification of this process.
+2. Clarifying the definition of
+‘‘deficiency’’.
+The FAR defines a ‘‘deficiency’’ as a
+material failure of a proposal to meet a
+Government requirement, or a
+combination of significant weaknesses
+that increase the risk of unsuccessful
+contract performance to an unacceptable
+level. If negotiations occur in
+
+PO 00000
+
+Frm 00007
+
+Fmt 4701
+
+Sfmt 4702
+
+59411
+
+competitive acquisitions, contracting
+officers must address each offeror’s
+proposal deficiencies during the
+negotiation. In practice, this definition
+results in subjective interpretations of
+what a material failure of a proposal is,
+whether a weakness is truly significant,
+and/or whether a combination of
+significant weaknesses creates a
+deficiency that requires exclusion from
+the competition. This subjectivity
+results in protests and challenges that
+dispute the line between what could be
+fixed through clarifications and what is
+a deficiency that warrants exclusion.
+The proposed rule would revise the
+definition to clarify that a deficiency is
+simply a part of a proposal that does not
+conform to a material term of the RFP.
+The definition would then explain that
+a material term is one that affects price,
+quantity, quality, or delivery, or a
+prerequisite that the RFP requires to be
+met at the time of proposal submission.
+Together, these two changes would
+reduce the subjective nature of the
+current definition and provide
+contracting officers with the leeway to
+address significant weaknesses directly
+with an offeror through negotiation,
+without the uncertainty of whether
+those weaknesses, when combined,
+increase the contract performance risk
+to an ‘‘unacceptable’’ level warranting
+exclusion from the competition.
+3. Simplifying exchanges with offerors
+after receipt of proposals.
+When conducting a competitive
+acquisition under part 15, the FAR
+currently prescribes several processes
+for interacting with offerors at different
+phases of the source selection process.
+Specifically, there is a process for
+clarifying certain aspects of a proposal
+without holding discussions with
+offerors, a process to help the
+Government better understand an
+offeror’s adverse past performance
+information before establishing the
+competitive range of proposals to be
+included in the discussion process, and
+a process for discussions with offerors
+whose proposals are in the competitive
+range.
+When the Government intends to
+make a competitive award without
+discussions but needs an offeror to
+clarify certain aspects of their proposal
+or resolve minor or clerical errors,
+contracting officers currently rely on the
+clarification process to do so. However,
+what is ‘‘minor’’ or ‘‘clerical’’ is
+subjective and the line between what is
+a ‘‘minor’’ error that can be remedied
+through a clarification and a material
+error that requires a discussion is often
+unclear for contracting officers and
+offerors alike. This ambiguity can lead
+contracting officers to adhere to
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

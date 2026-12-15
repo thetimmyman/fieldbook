@@ -1,0 +1,54 @@
+Material work scope and budgets may be planned discretely in a variety of ways. Material
+is segregated from other elements of cost, planned in support of the need dates for the
+material items, and time-phased by dollar amount suitable for the type of material category
+(see Figure 8: Notional EVMS and Material Process Relationships).
+A material management process addresses the following characteristics for planning
+material categories and supporting performance measurement:
+
+
+
+Comparison of earned value (BCWP) to material budgets (BCWS) and Actual Cost
+of Work Performed (ACWP) requires that the appropriate point of performance
+measurement be established.
+Generally acceptable points for measuring material item performance are:
+o Point of receipt, inspection, and acceptance
+o Note: BCWP for discrete material items may be claimed upon receipt,
+inspection, and acceptance, provided the material items are placed into use
+within a reasonable time or are specifically identified to a serially numbered
+end item.
+o Point of stock
+o Point of issue to work in process for use in an end item
+o Point of issuance directly to the user
+
+The Program Evaluation and Review Technique (PERT) Cost Formula is a non-discrete
+EVT. This method calculates BCWP by comparing the actual cost of received material
+(ACWP) to the expected total cost for that material (Estimate at Completion (EAC)) and
+applying the resulting percentage to the originally budgeted value for the material (Budget
+at Completion (BAC)), BCWP = (ACWP/EAC) x BAC. The use of this method requires
+that the EAC be evaluated and updated every month. PERT is only appropriate for high
+quantity, low-value and low-risk material items where measurement is impracticable (e.g.,
+material that is consumable such as bolts, fasteners, welding rods, etc.). Any material items
+identified as non-discrete must have defined controls regarding price and quantity
+considerations and ensure performance measurement will not be skewed without adequate
+consideration of price variability, price ranges, as well as, similar or like categories of
+material.
+Attributes
+
+
+
+
+
+
+Discrete measurement techniques are pre-determined, documented, and include any
+necessary supporting documents required to objectively measure and track monthly
+progress.
+Work packages planned as LOE contain efforts of a general or supportive nature that
+do not produce technical content leading to an end item or product.
+LOE work packages have work scope supported by sound rationale and time-phased
+budgets that reflect when the work will be accomplished.
+Work package EVTs are identifiable within the system.
+Establishment of EVTs for material are consistent with the manner in which material
+is planned.
+
+Page 39 of 92
+

@@ -1,0 +1,227 @@
+56058
+
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+
+III. Statutory Thresholds
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+a. Overview and Conclusion
+As detailed in the NPRM, OMB
+developed a legislative proposal to
+decouple the basic CAS monetary
+threshold from the Truthful Cost or
+Pricing Data statute, and raise it to a
+stated dollar amount of $35 million. The
+proposal also eliminated the $7.5
+million trigger contract threshold as it
+would no longer be necessary with a
+higher applicability threshold. The
+proposal was transmitted to Congress in
+June of 2025 for consideration in the
+2026 National Defense Authorization
+Act (NDAA). As discussed in the NPRM
+the Board’s analysis estimated these
+changes would reduce the number of
+CAS-covered business segments by
+approximately 60 percent, while still
+maintaining over 90 percent of the
+current dollars subject to CAS coverage.
+Section 1806 of the 2026 NDAA fully
+codified the OMB legislative proposal,
+and this final rule revises 9903.201–1
+CAS applicability to implement these
+changes.
+Based on public comments this final
+rule also modifies the three statutory
+CAS exemptions at 9903.201–1(b) to
+align them with the amendments made
+by Section 1806(d) of the 2026 NDAA.
+Section 1806(d) added language to the
+three statutory CAS exemptions in 41
+U.S.C. 1502 to make them applicable to
+portions of contracts and subcontracts.
+These changes address contract
+arrangements that include multiple
+contract types (i.e., hybrid contracts).
+b. Summary of Public Comments
+Comments strongly supported OMB’s
+legislative proposal and the Board’s
+provisional conclusions in the NPRM to
+raise the statutory thresholds as a result
+of the 2026 NDAA codification of the
+OMB proposal. A number of comments
+related to additional provisions of the
+2026 NDAA were made as follows:
+Comment: Commenters pointed out
+that the proposed rule did not address
+other CAS related provisions included
+in the 2026 NDAA. Specifically changes
+to the contract price adjustments
+requirements in 41 U.S.C. 1503, and the
+Section 1806(d) amendments to the
+statutory exemptions to accommodate
+hybrid contract arrangements.
+Response: The Board recognizes the
+importance of the remaining 2026
+NDAA provisions. The Board has
+updated the statutory exemptions
+included 9903.201–1(b) to align them
+with the 2026 NDAA revisions to apply
+those exemptions to portions of
+contracts and subcontracts (i.e.,
+hybrids). However, attempting to
+incorporate the complex issues related
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+Jkt 268001
+
+to the contract price adjustments
+requirements in 41 U.S.C. 1503 would
+require additional notice and comment.
+As noted in its July 2, 2025 notice of
+agenda topics, (90 FR 29048) the Board
+has already begun review of contract
+price adjustments requirements and has
+established a separate case which will
+incorporate the direction provided in
+the 2026 NDAA.
+IV. Agency Head Waiver Authority
+a. Overview and Conclusion
+CAS 9903.201–5 currently provides
+the head of an executive agency the
+authority to waive CAS on their own for
+contracts valued up to $15 million
+without seeking approval from the
+Board, but they must notify the Board of
+the waiver. This final rule raises this
+threshold to $100 million. This increase
+implements changes made to 41 U.S.C.
+1502(b)(3) by Section 820 of the 2017
+NDAA.
+b. Summary of Public Comments
+Comments strongly supported the
+Board updating its regulations to
+accurately reflect the increased waiver
+authority for the head of an executive
+agency as a result of the 2017 NDAA
+change.
+V. Application of CAS to Indefinite
+Delivery Contracts
+a. Overview and Conclusion
+Indefinite delivery contracts (IDCs)
+are contracts where work is awarded
+through the placement of individual
+task and delivery orders as requirements
+arise, with a minimum guaranteed order
+value and a ceiling amount reflecting
+the maximum total value of orders that
+can be placed under the contract. They
+include the Federal Supply Schedule
+(FSS) program and government-wide
+acquisition contracts (GWACs).
+Obligations under the FSSs and GWACs
+are tracked separately from other task
+and delivery order contracts in the
+Federal Procurement Data System
+(FPDS).
+As detailed in the NPRM, analysis of
+FPDS data indicates the use of IDCs has
+continued to increase in both size and
+as a percentage of overall contract
+obligations. Although there is a
+statutory preference to award IDCs to
+multiple contractors, they may also be
+awarded to a single contractor. The
+prevalence of obligations on task and
+delivery orders against IDCs awarded to
+a single contractor has also increased,
+reaching $262 billion in Fiscal Year (FY)
+2024. This represented over one-third of
+all contract obligations in FY2024.
+Preliminary data for FY 2025 indicated
+
+PO 00000
+
+Frm 00058
+
+Fmt 4700
+
+Sfmt 4700
+
+a similar dispersion of contract
+obligations.
+The Board has concluded that, unlike
+multiple-award IDCs, the information
+required to determine CAS exemptions
+and consistently apply CAS to single-
+award IDCs is available at the time of
+award of the single-award IDC. For these
+reasons, this final rule amends
+9903.202–1 to make clear that
+application of CAS to multiple-award
+IDCs including all exemptions is
+determined at the task or delivery order
+level. For multiple-award IDCs CAS
+would apply only to those individual
+task or delivery orders whose values
+meet the monetary threshold for CAS
+coverage and do not qualify for another
+CAS exemption.
+This final rule also amends 9903.202–
+1 to make clear that application of CAS
+applicability to single-award IDCs is
+determined at the time of award of the
+IDC using the ceiling value to assess if
+the monetary threshold has been met.
+Based on input from public comments,
+this final rule adds additional language
+to clarify that a single-award IDC can be
+exempt if the entire IDC meets one of
+the other exemptions in 9903.202–1(b)
+(i.e., the IDC is awarded to a small
+business, the IDC only provides for
+orders of commercial products or
+commercial services, or the IDC only
+allows for orders that are firm-fixed-
+price and the IDC was awarded on the
+basis of adequate price competition
+without the submission of certified cost
+or pricing data).
+This final rule is consistent with the
+criteria the Board identified for
+evaluating alternatives: it helps each
+contract party manage risk; it is
+expected to reduce regulatory burden,
+and promote competition by minimizing
+complexity and providing guidance that
+is clear and straightforward. Having a
+clear and predictable rule promotes
+consistency in the application of CAS
+and avoids friction and disputes. Public
+comments did not provide any
+additional alternatives or criteria for the
+Board to consider.
+b. Summary of Public Comments
+Comments strongly supported the
+Board’s provisional conclusions in the
+NPRM to apply CAS exemptions at the
+task or delivery order level for multiple-
+award IDCs. However, comments did
+not support the Board’s provisional
+conclusions in the NPRM to apply CAS
+exemptions at the IDC level for single-
+award IDCs. Comments preferred that
+CAS applicability for all IDCs should be
+determined at the task or delivery order
+level as proposed by the Board for
+multiple-award IDCs. Although the
+Board was not persuaded by these
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

@@ -1,0 +1,213 @@
+37554
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+FAR Council specifically invites
+feedback on potential impacts and
+changes in burden resulting from this
+substantial change in business process.
+The proposed changes to FAR part 4
+contemplate two clear paths for
+collecting information from entities
+interested in obtaining Government
+contracts. If SAM registration is
+required, the revised solicitation
+provision at FAR 52.204–7, proposed to
+
+be titled ‘‘System for Award
+Management-Registration,’’ and the
+revised contract clause at FAR 52.204–
+13, System for Award Management-
+Maintenance, consolidate entity level
+information (already being collected in
+SAM) from five provisions and its
+required maintenance from 2 clauses,
+respectively. If SAM registration is not
+required, the new solicitation provision
+at FAR 52.204–XX, Offeror
+
+FAR provision/clause
+
+Rationale for proposed removal
+
+52.204–1, Approval of Contract ...............................................................
+52.204–3, Taxpayer Identification ............................................................
+52.204–6, Unique Entity Identifier ............................................................
+52.204–8, Annual Representations and Certifications .............................
+
+Obsolete content.
+Consolidated under FAR 52.204–7(b)(2) or 52.204–XX(c).
+Consolidated under FAR 52.204–7(b)(1) or 52.204–XX(b).
+Only entity level representations and certifications will remain in SAM,
+see FAR 4.208(c)(1)(ii) or 52.204–7(c).
+Consolidated under FAR 52.204–13(e) or 52.204–YY(b).
+Consolidated under FAR 52.204–7(b)(3) or 52.204–XX(d)(1).
+Consolidated under FAR 52.204–7(b)(3) or 52.204–XX(d)(2).
+Consolidated under FAR 52.204–13(f) or 52.204–YY(c).
+Consolidated under FAR 52.204–7(b)(3) or 52.204–XX(d)(2).
+Obsolete content.
+
+52.204–12, Unique Entity Identifier Maintenance ....................................
+52.204–16, Commercial and Government Entity Code Reporting ..........
+52.204–17, Ownership or Control of Offeror ............................................
+52.204–18, Commercial and Government Entity Code Maintenance .....
+52.204–20, Predecessor of Offeror ..........................................................
+52.204–22, Alternative Line Item Proposal ..............................................
+
+E. Summary of Changes to FAR Part 33
+1. Purpose Statement
+This rule proposes to add FAR 33.100,
+Purpose of the bid protest system. The
+purpose statement sets forth objectives
+and expectations for the bid protest
+system. The primary goals of the bid
+protest process are to ensure efficient
+resolution of protests, minimize
+disruption to contract award, correct
+procurement errors quickly, and
+safeguard the rights of interested parties
+to an independent review of the alleged
+violations. The process is also intended
+to deter abuse and promote integrity in
+the FAR system. The protest process is
+not meant to serve as an alternate
+method for offerors to obtain post-award
+explanations, or debriefings, which can
+be addressed through other established
+procedures in the FAR (e.g., FAR part
+15).
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Identification, and the new contract
+clause at FAR 52.204–YY, Contractor
+Identification, consolidate entity level
+information from five provisions and its
+required maintenance from 2 clauses,
+respectively.
+This rule proposes to remove the FAR
+part 4 provisions and clauses described
+in the following table:
+
+2. Agency Protest Changes
+This rule proposes to require
+contracting officers to report protests to
+the head of the contracting activity, see
+FAR 33.104–4(a)(4)(ii). This language
+was added as a step towards increasing
+confidence in agency protests,
+increasing the ability to capture data at
+the agency level on protests filed with
+contracting officers, and for agency
+management to respond to procurement
+issues raised in protests.
+For protesters that elect an
+independent review by an official at a
+level above the contracting officer, this
+rule proposes to allow the disclosure of
+a redacted copy of the agency’s final
+technical evaluation of the protester’s
+proposal and a redacted copy of the
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+source selection decision, see FAR
+33.104–4(a)(5)(ii)(B). The disclosure of
+this information is available for any type
+of procurement (e.g., FAR part 8, 12,
+15). Additionally, this rule proposes to
+allow the protester to raise additional
+protest grounds, within a reasonable
+time set by the independent review
+official. These changes are intended to
+provide fuller disclosure, to build
+confidence in agency protests, and
+resolve more protests at the agency level
+(see FAR 33.104–4(a)(5)(ii)(C)).
+3. Government Accountability Office
+Protests
+This rule proposes to significantly
+streamline the FAR to remove regulatory
+text that repeats or summarizes
+Government Accountability Office
+(GAO) protest regulations, and instead
+points the contracting officer to the
+applicable GAO regulations at 4 CFR
+part 21. These changes make this FAR
+part more concise and easier to navigate
+for contracting officers while
+minimizing the risk of discrepancies
+between the different regulations and
+reducing the need for additional
+rulemaking.
+4. Changes to FAR 52.233–1, Disputes
+This rule contemplates revising FAR
+52.233–1, Disputes, by removing
+paragraph (i) and replacing it with
+paragraph (i) in Alternate I. It is
+believed that the language in paragraph
+(i) was based on the state of law as it
+existed prior to the enactment of the
+Contract Disputes Act, when agencies
+could only require performance to
+continue if the claim at issue was
+arising under the contract. After the
+
+PO 00000
+
+Frm 00006
+
+Fmt 4701
+
+Sfmt 4702
+
+enactment of the Contract Disputes Act,
+agencies were then able to require
+performance to continue regardless of
+whether the claim arises under or
+related to the contract.
+Public comments are particularly
+invited on whether the removal of
+paragraph (i) and replacement of
+paragraph (i) in Alternate I would have
+any unintended consequences.
+F. Summary of Changes to FAR Part 39
+1. Deletion of FAR 39.105, Privacy, and
+52.239–1, Privacy or Security
+Safeguards
+This rule proposes to remove the
+requirements at FAR 39.105, Privacy
+and FAR clause 52.239–1, Privacy or
+security safeguards since the
+requirements are inconsistently used
+and are no longer needed to safeguard
+privacy or security. The FAR contains
+other security controls that restrict the
+publication or disclosure regarding the
+details of any safeguards that are
+Federal contract information (see FAR
+52.240–5, Covered Federal Information).
+Other controls exist that restrict
+disclosure of certain information and
+provide safeguards for Federal
+information systems (e.g., a system
+security plan is protected from
+disclosure under National Institute of
+Standards and Technology (NIST)
+control PM–1: Information Security
+Program Plan, and a supply chain risk
+management plan is protected from
+disclosure under NIST control SR–2:
+Supply Chain Risk Management Plan).
+Further, FAR 52.239–1 does not
+provide sufficient specificity regarding
+what Government access would be
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

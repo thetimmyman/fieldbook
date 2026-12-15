@@ -1,0 +1,258 @@
+59458
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+Commercial Products and Commercial
+Services, flow down to subcontracts for
+commercial products and commercial
+services as indicated in the specific
+clause. Do not require a contractor or
+subcontractor to apply to any of its
+divisions, subsidiaries, affiliates,
+subcontractors, or suppliers that are
+furnishing commercial products,
+commercial components, or commercial
+services a clause that is not listed in
+52.244–6.
+(c) Inapplicable laws. A list of laws
+that do not apply to subcontracts for the
+acquisition of commercial products,
+including commercially available off-
+the-shelf items, or commercial services
+is available at www.acquisition.gov/
+inapplicablelaws.
+44.403
+
+Contract clause.
+
+Insert the clause at 52.244–6,
+Subcontracts for Commercial Products
+and Commercial Services, in
+solicitations and contracts, including
+those for commercial products (other
+than commercially available off-the-
+shelf (COTS) items) and commercial
+services.
+PART 51 [Removed and Reserved]
+■ 4. Remove and reserve part 51,
+
+consisting of section 51.000 and
+subparts 51.1 and 51.2.
+PART 52—SOLICITATION PROVISIONS
+AND CONTRACT CLAUSES
+
+(End of clause)
+■ 8. Add sections 52.208–XX and
+52.208–YY to read as follows:
+
+■ 5. The authority citation for 48 CFR
+
+52.208–XX
+
+Part 52 continues to read as follows:
+
+As prescribed in 8.105–2(c), insert the
+following clause:
+
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+52.208–4 through 52.208–7
+Reserved]
+
+[Removed and
+
+■ 6. Remove and reserve sections
+
+52.208–4 through 52.208–7.
+■ 7. Revise section 52.208–9 to read as
+
+follows:
+52.208–9 Contractor Use of Mandatory
+Sources of Supply or Services.
+
+As prescribed in 8.105–1(b), insert the
+following clause:
+Contractor Use of Mandatory Sources
+of Supply or Services (DATE)
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Services Administration (GSA), or the
+Department of Veterans Affairs (VA). The
+Contractor must obtain mandatory supplies
+or services to be provided for Government
+use under this contract from the specific
+sources indicated in the contract schedule.
+(b) The Contractor must immediately notify
+the Contracting Officer if a mandatory source
+is unable to provide the supplies or services
+by the time required, or if the quality of
+supplies or services provided by the
+mandatory source is unsatisfactory. The
+Contractor must not purchase the supplies or
+services from other sources until the
+Contracting Officer has notified the
+Contractor that the Committee or an
+AbilityOne central nonprofit agency has
+authorized purchase from other sources.
+(c) Price and delivery information for the
+mandatory supplies is available from the
+Contracting Officer for the supplies obtained
+through the DLA/GSA/VA distribution
+facilities. For mandatory supplies or services
+that are not available from DLA/GSA/VA,
+price and delivery information is available
+from the appropriate central nonprofit
+agency. Payments must be made directly to
+the source making delivery. Points of contact
+for AbilityOne central nonprofit agencies are:
+(1) National Industries for the Blind
+(www.NIB.org), 3000 Potomac Avenue,
+Alexandria, VA 22305, (703) 310–0500; and
+(2) SourceAmerica
+(www.SourceAmerica.org) (formerly known
+as the National Industries for the Severely
+Handicapped), 8401 Old Courthouse Road,
+Vienna, VA 22182, (571) 226–4660.
+
+(a) Certain supplies or services to be
+provided under this contract for use by the
+Government are required by law to be
+obtained from nonprofit agencies
+participating in the program operated by the
+Committee for Purchase From People Who
+Are Blind or Severely Disabled (the
+Committee) under 41 U.S.C. 8504. The
+Committee operates under the name
+AbilityOne Commission. Additionally, some
+of these supplies are available from the
+Defense Logistics Agency (DLA), the General
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+Government Supply Sources.
+
+Government Supply Sources (DATE)
+The Contracting Officer may issue the
+Contractor an authorization to use
+Government supply sources in the
+performance of this contract. Title to all
+property acquired by the Contractor under
+such an authorization vests in the
+Government unless otherwise specified in
+the contract. The provisions of the clause at
+FAR 52.245–1, Government Property, apply
+to all property acquired under such
+authorization.
+
+(End of clause)
+52.208–YY
+Services.
+
+GSA Fleet Vehicles and Related
+
+As prescribed in 8.105–3(c), insert the
+following clause:
+GSA Fleet Vehicles and Related
+Services (DATE)
+The Contracting Officer may issue the
+Contractor an authorization to obtain GSA
+Fleet vehicles and related services for use in
+the performance of this contract. The use,
+service, and maintenance of GSA Fleet
+vehicles and the use of related services by the
+Contractor must be in accordance with 41
+CFR 101–39 and 41 CFR 102–34.
+
+PO 00000
+
+Frm 00054
+
+Fmt 4701
+
+Sfmt 4702
+
+(End of clause)
+■ 9. Revise sections 52.212–1 and
+
+52.212–2 to read as follows:
+52.212–1 Instructions to Offerors—
+Commercial Products and Commercial
+Services.
+
+As prescribed in 12.205(a)(1), insert
+the following provision:
+Instructions to Offerors—Commercial
+Products and Commercial Services
+(DATE)
+(a) Submission of offers. Submit signed and
+dated offers to the office specified in this
+solicitation at or before the exact time
+specified in this solicitation. As a minimum,
+offers must include—
+(1) The solicitation number;
+(2) The name, address, telephone number
+of the Offeror;
+(3) The Offeror’s Unique Entity Identifier
+(UEI) and, if applicable, Electronic Funds
+Transfer (EFT) indicator;
+(4) Information necessary to evaluate the
+factors contained in the provision at 52.212–
+2 or as described in the solicitation;
+(5) Responses to provisions that require
+Offeror completion of information,
+representations, and certifications (other than
+those collected via the System for Award
+Management (SAM)); and
+(6) A statement specifying the extent of
+agreement with all terms, conditions, and
+provisions included in the solicitation and
+any solicitation amendments.
+(b) Period for acceptance of offers. The
+Offeror agrees to hold the prices in its offer
+firm for 60 calendar days from the date
+specified for receipt of offers, unless another
+time period is specified in an addendum to
+the solicitation.
+(c) Late submissions, modifications,
+revisions, and withdrawals of offers.
+(1) Offerors are responsible for submitting
+offers and any modifications or revisions to
+the Government office designated in the
+solicitation by the time specified in the
+solicitation.
+(2) Any offer, modification, or revision
+received after the time specified for receipt
+of offers is ‘‘late’’ and will not be considered
+unless it is received before award is made
+and the Contracting Officer determines that
+accepting the late offer would not unduly
+delay the acquisition and is in the
+Government’s best interests. However, a late
+modification of an otherwise successful offer
+that makes its terms more favorable to the
+Government will be considered at any time
+it is received and may be accepted.
+(3) If an emergency or unanticipated event
+interrupts normal Government processes so
+that offers cannot be received at the
+Government office designated for receipt of
+offers by the exact time specified in the
+solicitation, and urgent Government
+requirements preclude amendment of the
+solicitation or other notice of an extension of
+the closing date, the time specified for receipt
+of offers will be deemed to be extended to the
+same time of day specified in the solicitation
+on the first work day on which normal
+Government processes resume.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

@@ -1,0 +1,43 @@
+
+
+Other work package planning requirements include:
+o Subcontract effort is identified (as applicable) and time-phased consistent with
+subcontractor plans.
+o Material is identified by category within planning systems, planned in support of
+the need dates for the material items, and time-phased by dollar amount suitable for
+the type of material category.
+o Discrete effort is identified within the Integrated Master Schedule (IMS) and other
+supporting schedules.
+
+
+
+Planning packages have the following characteristics:
+o Are the logical aggregations of work within a control account, normally the far-
+term effort that can be identified, budgeted, and time-phased in baseline planning,
+but cannot yet be detail planned into work packages.
+o Are identified within the IMS and other supporting schedules.
+The sum of all work package budgets plus planning package budgets within control
+accounts equals the budgets authorized for those control accounts.
+
+
+
+Typical Work Products
+
+
+
+
+
+
+
+
+Control account plans
+Objective plan for substantiating the value of work claimed as progress (e.g.,
+quantifiable backup data)
+Integrated Master Schedule
+Management reports from cost tool
+Work authorization documentation
+Bill of Materials/Priced Bill of Materials/indentured parts list for material
+Material management processes
+
+Page 36 of 92
+

@@ -1,0 +1,45 @@
+CAM Chapter 9
+applicable to an OTA must be established in the terms of the specific agreement.
+9-1501.2 Determining a Fair and Reasonable Price **
+a. As with any acquisition, the agreements officer (AO) remains responsible for
+determining that the price of an OTA is fair and reasonable prior to award. An AO, or a
+delegated administration office, may request DCAA advisory or audit assistance to support that
+determination. DCAA can deliver significant value by assisting the AO in evaluating proposed
+costs and prices in much the same manner as a forward pricing proposal audit on a FAR based
+contract.
+b. The key distinction is the governing criteria. Because OTAs are not FAR based, the
+auditor evaluates the proposal against the solicitation and agreement terms rather than FAR Parts
+15 and 31, which do not apply unless the agreement specifically incorporates them. Before
+accepting an engagement, the auditor must develop a clear understanding of the AO's needs and
+the OTA terms including the cost or pricing data required, the access provided to the contractor's
+records, and the criteria available to evaluate the proposed amounts, to determine the advisory or
+audit services DCAA can perform.
+c. Auditors must refer to the Other Transaction Agreement Guidebook for information on
+coordinating, accepting, performing, and reporting OTA advisory and audit services.
+9-1501.3 Pricing Considerations **
+a. Advance Agreements. Contractor requests for an advance agreement should be
+coordinated with the cognizant Directorate and then through DCAA Headquarters, Pricing and
+Special Projects Division. When requested to comment on OTA advance agreements where the
+contractor plans to account for OTA costs as IR&D, the auditor should recommend that the
+advance agreement include a requirement for the use of the contractor's existing Government
+contract accounting system for accumulating the OTA costs.
+b. CAS Considerations. Consortium-lead costs are usually considered an indirect
+expense. The consortium lead should not charge its administrative costs to the OTA as a direct
+cost, unless specifically provided for. If the inclusion of the OTA administrative costs in the
+indirect cost pool results in a disproportionate allocation of indirect costs, then a special
+allocation in accordance with CAS 418 may be appropriate for Government contracts.
+9-1501.4 Additional Resources **
+Refer to the Other Transaction Agreement Guidebook. For DoW policy and best
+practices on planning, soliciting, negotiating, awarding, and administering OTAs, see the
+OUSD(A&S) Other Transactions Guide.
+9-1502 Tailored Certified Cost or Pricing Data Requirements (TINA Lite) **
+9-1502.1 Background **
+a. "TINA Lite" is the informal name for the authority to tailor the type and extent of
+certified cost or pricing data required for eligible, approved sole-source acquisitions. It allows
+price reasonableness determinations to be grounded primarily in actual historical cost data from
+prior relevant acquisitions of the same or similar products, while still requiring traditional
+certified cost or pricing data for non-recurring, changed, unique, or new elements of the
+requirement.
+
+Page 26 of 28
+

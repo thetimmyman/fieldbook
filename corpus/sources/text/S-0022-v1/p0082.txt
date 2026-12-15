@@ -1,0 +1,42 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(1) All requests for participation in the Program to Accelerate Contracting and
+Pricing Processes under 10 U.S.C. 3709, informally known as “Truth in Negotiations Act
+(TINA) Lite,” must contain the following information:
+(i) Description of requirement.
+(ii) Name of program (if applicable).
+(iii) Solicitation or contract number (if known).
+(iv) Offeror/contractor contact information.
+(v) Extent of commonality between current and prior acquisitions.
+(vi) Planned approach for flowing down the TINA Lite program to subcontracts.
+(2) Ensure the offeror or contractor and subcontractors, as applicable, understand
+the cost or pricing data and certification requirements necessary to support a price
+reasonableness determination and can trace that data to the proposal, considering the
+following cost elements, which are detailed in the TINA Lite Policy and Implementation
+Guide, available on the DPCAP PCF website “pricing topics” page at
+https://www.acq.osd.mil/asda/dpc/pcf/pricing-topics.html#Cost:
+(i) Actual costs for relevant prior acquisitions. Identify the specific actual costs
+desired (e.g., “a summary of actual costs incurred for the prior three production lots,
+segregated by recurring and non-recurring effort, by cost element”). If prior acquisitions are
+not physically complete as of the day the solicitation is issued, request actual costs through
+a specific date plus an estimate to complete (ETC). A data refresh should be provided prior
+to commencement of negotiations and prior to conclusion of negotiations.
+(ii) Non-recurring effort. Ensure prior acquisitions exclude non-recurring costs
+so they are not projected into the current requirements. Also, determine the data required to
+support pricing non-recurring elements in the current acquisition, which may require
+traditional certified cost or pricing data.
+(iii) Fixed vs. variable costs. Where there are quantity differences between the
+current requirement and prior acquisitions, account for the impact of fixed and variable costs.
+Require the contractor to identify fixed and variable cost components in the historical actuals
+at a level of detail sufficient to support appropriate application of that data to the current
+requirement.
+(iv) Changed requirements. If significant changes exist between prior
+acquisitions and the current requirement, develop an approach to segregate costs
+associated with tasks not required in the current effort. New requirements must be
+supported by adequate certified cost or pricing data.
+Page 13 of 47
+

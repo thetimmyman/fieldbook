@@ -1,0 +1,47 @@
+CAM Chapter 9
+Manual (SAMM). They include directing, administering, and supervising the Security Assistance
+Program. Included within the Security Assistance Program is the Foreign Military Financing
+(FMF) Program, which provides loans and financing for Foreign Military Sales (FMS) and
+Direct Commercial Contracts (DCC).
+b. Foreign Military Sales. FMS encompasses Government-to-Government transactions as
+defined by the SAMM. The U.S. Government acts as the agent for the purchasing foreign
+government. DoD policy provides that procurements made for FMS will comply with Federal
+acquisition regulations and procedures, including audit oversight.
+c. Direct Commercial Contracts. A DCC is the sale of articles and services between a foreign
+government and a U.S. company, rather than through the U.S. Government. A DCC is a general
+term for a legally binding agreement in which the parties are obligated to do or refrain from
+doing something. The terminology should not be confused with FAR Part 12 related to the
+acquisition of commercial items. Since a DCC is not a U.S. Government acquisition, DCCs are
+not directly covered by FAR or CAS; however, FAR and CAS may be incorporated by reference
+by the governing laws and guidelines. DCCs are governed by the Arms Export Control Act
+(AECA), the SAMM, and the DSCA Guidelines for Foreign Military Financing of Direct
+Commercial Contracts. The AECA provides the authority to provide FMF funding to
+DCCs. DCCs financed by a U.S. loan or grant administered by DSCA are subject to
+DSCA Guidelines for FMF of DCCs. In consideration of receiving DSCA administered
+financing, the contractor agrees to comply with specific elements contained in a signed document
+titled “Contractor’s Certification and Agreement with Defense Security Cooperation
+Agency.” While the entire FAR is not applicable to financed DCCs, some portions of FAR are
+incorporated by reference by the DSCA DCC guidelines. The DSCA Guidelines, Enclosure 2
+Pricing Reviews, provides reference to the offeror’s cost/price submissions being in accordance
+with FAR, DFARS, other contract cost principles and procedures, generally accepted accounting
+principles, and the requirements and procedures of the CAS, as applicable.
+9-1403 Foreign Military Financing Pricing Review **
+a. As a condition of FMF funding of sole source contracts of $2,500,000 or more, or in other
+circumstances where such a pricing review is required by DSCA, the prime contractor must
+agree to the requirement for field pricing review conducted by DCMA and DCAA. It may
+include a technical and cost analysis of the contractor’s proposal. Non-competitively awarded
+subcontracts meeting the $2,500,000 or more threshold are subject to the same field pricing
+requirements as the prime contract.
+b. The Purchaser shall request field pricing support through the DCMA DoD Central Control
+Point. Field pricing support may include a review by the cognizant contract audit activity before
+concluding negotiation of the DCC or any modification. The prime contractor may be required to
+submit cost or pricing data in connection with pricing of the DCC or any modification that
+affects the price.
+c. DCAA’s role is to verify that the contractor's submissions comply with applicable FAR,
+DFARS, and CAS requirements, including the appropriate provision and analysis of certified
+cost or pricing data.
+d. Cost of doing business with foreign governments or international organizations. In pricing
+Foreign Military Sales (FMS) contracts where standard commercial pricing is unavailable, the
+
+Page 24 of 28
+

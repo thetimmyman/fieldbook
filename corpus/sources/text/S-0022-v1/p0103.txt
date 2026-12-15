@@ -1,0 +1,78 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(ii) Facilities capital employed. Assess and weight the profit objective for risk
+associated with facilities capital employed in accordance with the profit guidelines at
+215.404-971(d).
+(5) Determination. The following extract from the DD Form 1547 has been
+annotated to explain the process.
+Item
+26.
+27.
+28.
+
+Contractor Facilities
+Capital Employed
+Land
+Buildings
+Equipment
+
+Assigned
+Value
+N/A
+N/A
+(1)
+
+Amount
+Employed
+(2)
+(2)
+(2)
+
+Profit
+Objective
+N/A
+N/A
+(3)
+
+(i) Select a value from the list in paragraph (d)(6) of this section using the
+evaluation criteria in paragraph (d)(7) of this section.
+(ii) Use the allocated facilities capital attributable to land, buildings, and
+equipment, as derived in DD Form 1861, Contract Facilities Capital Cost of Money.
+(A) In addition to the net book value of facilities capital employed, consider
+facilities capital that is part of a formal investment plan if the contractor submits reasonable
+evidence that—
+(1) Achievable benefits to DoD will result from the investment, and
+structure.
+
+(2) The benefits of the investment are included in the forward pricing
+
+(B) If the value of intracompany transfers has been included in Block 20 at
+cost (i.e., excluding general and administrative (G&A) expenses and profit), add to the
+contractor's allocated facilities capital, the allocated facilities capital attributable to the
+buildings and equipment of those corporate divisions supplying the intracompany transfers.
+Do not make this addition if the value of intracompany transfers has been included in Block
+20 at price (i.e., including G&A expenses and profit).
+(iii) Multiply (d)(5)(i) by (d)(5)(ii).
+(6) Values: Normal and designated ranges.
+Asset Type
+Land
+Buildings
+Equipment
+
+Normal Value
+0%
+0%
+17.5%
+
+(7) Evaluation criteria.
+Page 34 of 47
+
+Designated Range
+N/A
+N/A
+10% to 25%
+

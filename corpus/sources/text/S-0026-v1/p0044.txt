@@ -1,0 +1,55 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(2) The appropriate Military Surface Deployment and Distribution Command area
+command for agreements affecting contracts and basic agreements for storage and related
+services for personal property of military and civilian personnel — two copies:
+Commander
+Eastern Area
+Military Surface Deployment
+and Distribution Command
+ATTN: MTE-LO
+Bayonne, NJ 07002
+
+Commander
+Western Area
+Military Surface Deployment
+and Distribution Command
+Oakland Army Base
+ATTN: MTW-LO
+Oakland, CA 94626
+
+(h) In addition to the distribution requirements of FAR 42.902(h)(4) and PGI 204.201–
+(1) Send two copies to the physical address or a copy to the email addresses in
+paragraph (1) of this section. The list of contracts may be confined to those issued by that
+department.
+(2) Do not send copies to NASA or the commands in paragraph (7)(ii) of this
+section. They will issue their own modifications.
+(i) The contracting officer responsible for execution of a change-of-name agreement
+(see FAR subpart 42.901) must submit the agreement to DLIS-SBB. If there are no current
+contracts, each contracting and contract administration office receiving notification of
+changes from the commercial entity must forward a copy of the change notice annotated
+with the CAGE code to DLIS-SBB unless the change notice indicates that DLIS-SBB
+already has been notified.
+PGI 242.70— CONTRACTOR BUSINESS SYSTEMS
+PGI 242.7000 Contractor business system deficiencies.
+(b) Determination to withhold payments. The following are sample formats for written
+notifications of contracting officer determinations to initiate payment withholding, reduce
+payment withholding, and discontinue payment withholding in accordance with the clause at
+DFARS 252.242-7998, Contractor Business Systems:
+(1) Use this sample format for written final determinations to implement payment
+withholding:
+Payment Withholding
+(i) The purpose of this final determination is to disapprove your [identify the
+contractor business system(s)] and implement payment withholding per the terms of the
+clause at DFARS 252.242-7998, Contractor Business Systems.
+(ii) It is my final determination that XXX System(s) contains the following
+material weaknesses:
+--[list all material weaknesses]
+(iii) Effective immediately, five percent (or a lesser percentage if five percent will
+exceed the withhold limitations in the clause at DFARS 252.242-7998) of each request for
+payment under the contracts in Attachment A will be withheld as described below for
+material weaknesses in XXX system. Upon receipt of an acceptable corrective action plan
+Page 10 of 19
+

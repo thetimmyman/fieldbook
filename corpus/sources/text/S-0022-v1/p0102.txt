@@ -1,0 +1,43 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(B) Extract appropriate contract overhead allocation base data, by year,
+from the evaluated cost breakdown or prenegotiation cost objective and list against each
+overhead pool and direct-charging service center.
+(C) Multiply each allocation base by its corresponding cost of money factor
+to get the facilities capital cost of money estimated to be incurred each year. The sum of
+these products represents the estimated contract facilities capital cost of money for the
+year's effort.
+(D) Total contract facilities cost of money is the sum of the yearly amounts.
+(E) Since the facilities capital cost of money factors reflect the applicable
+cost of money rate in Column 1 of Form CASB-CMF, divide the contract cost of money by
+that same rate to determine the contract facilities capital employed.
+(iii) Field pricing support.
+(A) Ask the ACO to complete the forms as part of field pricing support.
+(B) When the weighted guidelines method is used, completion of the DD
+Form 1861 requires data not included on the Form CASB-CMF, i.e., distribution percentages
+of land, building, and equipment for the business unit performing the contract. Choose the
+most practical method for obtaining this data, for example—
+(1) Contract administration offices could obtain the data through the
+process used to establish factors for facilities capital cost of money or could establish
+advance agreements on distribution percentages for inclusion in field pricing reports;
+(2) The corporate ACO could obtain distribution percentages; or
+provision.
+
+(3) The contracting officer could request the data through a solicitation
+
+(4) Preaward facilities capital applications. To establish cost and price objectives,
+apply the facilities capital cost of money and capital employed as follows:
+(i) Cost of money.
+(A) Cost objective. Use the imputed facilities capital cost of money, with
+normal, booked costs, to establish a cost objective or the target cost when structuring an
+incentive type contract. Do not adjust target costs established at the outset even though
+actual cost of money rates become available during the period of contract performance.
+(B) Profit objective. When measuring the contractor's effort for the purpose
+of establishing a prenegotiation profit objective, restrict the cost base to normal, booked
+costs. Do not include cost of money as part of the cost base.
+Page 33 of 47
+

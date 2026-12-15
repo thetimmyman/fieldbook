@@ -1,0 +1,44 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+determination and must be requested during price analysis of the data provided by the
+offeror). If previous sales data is not sufficient to determine price reasonableness, the
+contracting officer must obtain “data other than certified cost or pricing data” and should
+perform a cost analysis.
+(iv) Analysis of termination proposals, including termination of any contract
+scope, should not rely solely on earned value management budgets or estimates for
+estimating the costs of all work deleted, or the cost of deleted work already performed
+(reference FAR 15.408-2, Table 15-1—Instructions for Submitting Cost/Price Proposals
+When Certified Cost or Pricing Data are Required, columns (2) and (3) of section III.B.,
+Change Orders, Modifications, and Claims).
+PGI 215.404-71 Price analysis.
+(a) See the Department of Defense Guidebook for Acquiring Commercial Items,
+Part B: Pricing Commercial Items, for detailed guidance about techniques and approaches
+to pricing commercial products and commercial services.
+(e) Contracting officers must obtain and document sufficient data to confirm that
+previous prices paid by the Government were based on a thorough price and/or cost
+analysis. For example, it would not be sufficient to use price(s) from a database paid by
+another contracting officer without understanding the type of analysis that was performed to
+determine the reasonableness of the price(s), and without verifying that the quantities were
+similar for pricing purposes. This does not necessarily need to be another analysis, but
+there should be coordination with the other office that acknowledges an analysis was
+performed previously.
+(g) DoD’s cadre of experts within the Defense Contract Management Agency
+(DCMA) will provide assistance with commercial product or commercial service
+determinations and price reasonableness determinations. Information about how to obtain
+advisory assistance from DCMA’s Commercial Item Group is available via email at
+dcma.boston-ma.easterrn-rc.mbx.Commercial@mail.mil or at
+http://www.dcma.mil/commercial-item-group/.
+PGI 215.404-970 Profit.
+(a) The DD Form 1547—
+(1) Provides a vehicle for performing the analysis necessary to develop a profit
+objective, and
+(2) Provides a format for summarizing profit amounts subsequently negotiated as
+part of the contract price.
+(b)(1) Use and prepare a DD Form 1547 whenever a structured approach to profit
+analysis is required by DFARS 215.404-970 (see PGI 215.404-971, 215.404-972, and
+Page 19 of 47
+

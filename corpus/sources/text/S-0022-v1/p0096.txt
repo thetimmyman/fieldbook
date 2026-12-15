@@ -1,0 +1,96 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+Item
+25
+
+Contractor
+Risk Factors
+Working Capital (4)
+
+Costs
+Financed
+(5)
+
+Length
+Factor
+(6)
+
+Interest
+Rate
+(7)
+
+Profit
+Objective
+(8)
+
+(i) Select a value from the list of contract types in paragraph (c)(3) of this section
+using the evaluation criteria in paragraph (c)(4) of this section. See paragraph (c)(4)(ii) of
+this section.
+(ii)(A) Insert the amount of costs incurred as of the date the contractor submits a
+qualifying proposal, such as under an undefinitized contract action (excluding facilities
+capital cost of money) into the Block 24a column titled Base.
+(B) Insert the amount of Government estimated cost to complete (excluding
+facilities capital cost of money) into the Block 24b column titled Base.
+(iii) Multiply (1) by (c)(2)(ii)(A) and (c)(2)(ii)(B), respectively for blocks 24a and
+24b. Add Blocks 24a and 24b and insert the totals in Block 24c.
+(iv) Only complete this block when the prospective contract is a fixed-price
+contract containing provisions for progress payments.
+(v) Insert the amount computed per paragraph (c)(5) of this section.
+(vi) Insert the appropriate figure from paragraph (c)(6) of this section.
+(vii) Use the interest rate established by the Secretary of the Treasury (see
+https://www.fiscal.treasury.gov/prompt-payment/rates.html). Do not use any other interest
+rate.
+(viii) Multiply (c)(2)(v) by (c)(2)(vi) by (c)(2)(vii). This is the working capital
+adjustment. It shall not exceed 4 percent of the contract costs in Block 20.
+(3) Values: Normal and designated ranges.
+
+(i)
+(vi)
+
+Normal
+Value
+(percent)
+5
+4
+
+Designated
+Range
+(percent)
+4 to 6
+2.5 to 5.5
+
+(ii)
+
+3
+
+2 to 4
+
+(i)
+(vi)
+
+3
+2
+
+2 to 4
+0.5 to 3.5
+
+Contract Type
+
+Notes
+
+Firm-fixed-price, no financing
+Firm-fixed-price, with performance-based
+payments
+Firm-fixed-price, with progress payments
+Fixed-price incentive, no financing
+Fixed-price incentive, with performance-
+based payments
+Fixed-price with redetermination provision
+Page 27 of 47
+
+(iii)
+

@@ -1,0 +1,234 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+system, subject to the requirements of
+the Controlled Unclassified Information
+program (see 32 CFR part 2002); or
+(4) Hardware, systems, devices,
+software, or services that include
+embedded or incidental information
+technology.
+Covered foreign country means The
+People’s Republic of China.
+Covered procurement, as defined at 41
+U.S.C. 4713(k), means—
+(1) A source selection for a covered
+article involving either a performance
+specification, as provided in 41 U.S.C.
+3306(a)(3)(B), or an evaluation factor, as
+provided in 41 U.S.C. 3306(b)(1)(A),
+relating to a supply chain risk, or where
+supply chain risk considerations are
+included in the agency’s determination
+of whether a source is a responsible
+source as defined in 41 U.S.C. 113 (see
+part 9);
+(2) The consideration of proposals for,
+and issuance of a task or delivery order
+for, a covered article, as provided in 41
+U.S.C. 4106(d)(3), where the task or
+delivery order contract includes a
+contract clause establishing a
+requirement relating to a supply chain
+risk;
+(3) Any contract action involving a
+contract for a covered article where the
+contract includes a clause establishing
+requirements relating to a supply chain
+risk; or
+(4) Any other procurement in a
+category of procurements determined
+appropriate by the Federal Acquisition
+Regulatory Council, with the advice of
+the Federal Acquisition Security
+Council. The Federal Acquisition
+Regulatory Council has not yet
+determined any categories.
+Covered procurement action, as
+defined at 41 U.S.C. 4713(k), means any
+of the following actions, if the action
+takes place in the course of conducting
+a covered procurement—
+(1) The exclusion of a source that fails
+to meet qualification requirements
+established under 41 U.S.C. 3311 (see
+part 9) for the purpose of reducing
+supply chain risk in the acquisition or
+use of covered articles;
+(2) The exclusion of a source that fails
+to achieve an acceptable rating with
+regard to an evaluation factor providing
+for the consideration of supply chain
+risk in the evaluation of proposals for
+the award of a contract or the issuance
+of a task or delivery order;
+(3) The determination that a source is
+not a responsible source as defined in
+41 U.S.C. 113 (see part 9) based on
+considerations of supply chain risk; and
+(4) The decision to withhold consent
+for a contractor to subcontract with a
+particular source or to direct a
+contractor to exclude a particular source
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+from consideration for a subcontract
+under the contract.
+Covered telecommunications
+equipment or services means—
+(1) Telecommunications equipment
+produced (i.e. manufactured, designed,
+developed, or licensed intellectual
+property) by Huawei Technologies
+Company or ZTE Corporation (or any
+subsidiary or affiliate of such entities);
+(2) For the purpose of public safety,
+security of Government facilities,
+physical security surveillance of critical
+infrastructure, and other national
+security purposes, video surveillance
+equipment and telecommunications
+equipment produced by Hytera
+Communications Corporation,
+Hangzhou Hikvision Digital Technology
+Company, or Dahua Technology
+Company (or any subsidiary or affiliate
+of such entities);
+(3) Telecommunications services or
+video surveillance services provided by
+such entities or using such equipment;
+or
+(4) Telecommunications equipment,
+telecommunications services, video
+surveillance equipment, or video
+surveillance services produced or
+provided by an entity that the Secretary
+of Defense, in consultation with the
+Director of National Intelligence (DNI)
+or the Director of the Federal Bureau of
+Investigation (FBI), reasonably believes
+to be an entity owned or controlled (see
+31 CFR 800.208) by, or otherwise
+connected to, the government of a
+covered foreign country.
+FASCSA order means any of the
+following orders issued under the
+Federal Acquisition Supply Chain
+Security Act (FASCSA) that requires
+removing covered articles from
+executive agency information systems or
+excluding one or more named sources or
+named covered articles from executive
+agency procurement actions, as
+described in 41 CFR 201–1.303(d) and
+(e):
+(1) The Secretary of Homeland
+Security may issue FASCSA orders that
+apply to civilian agencies, to the extent
+not covered by paragraph (2) or (3) of
+this definition. This type of FASCSA
+order may be referred to as a
+Department of Homeland Security
+(DHS) FASCSA order.
+(2) The Secretary of Defense may
+issue FASCSA orders that apply to the
+Department of Defense (DoD) and
+national security systems other than
+sensitive compartmented information
+systems. This type of FASCSA order
+may be referred to as a DoD FASCSA
+order.
+(3) The Director of National
+Intelligence (DNI) may issue FASCSA
+orders that apply to the intelligence
+
+PO 00000
+
+Frm 00055
+
+Fmt 4701
+
+Sfmt 4702
+
+37603
+
+community and sensitive
+compartmented information systems, to
+the extent not covered by paragraph (2)
+of this definition. This type of FASCSA
+order may be referred to as a DNI
+FASCSA order.
+Federal Acquisition Security Council
+(FASC) means the Council established
+under 41 U.S.C. 1322(a).
+Information technology, as defined in
+40 U.S.C. 11101(6) —
+(1) Means any equipment or
+interconnected system or subsystem of
+equipment, used in the automatic
+acquisition, storage, analysis,
+evaluation, manipulation, management,
+movement, control, display, switching,
+interchange, transmission, or reception
+of data or information by the executive
+agency, if the equipment is used by the
+executive agency directly or is used by
+a contractor under a contract with the
+executive agency that requires the use—
+(i) Of that equipment; or
+(ii) Of that equipment to a significant
+extent in the performance of a service or
+the furnishing of a product;
+(2) Includes computers, ancillary
+equipment (including imaging
+peripherals, input, output, and storage
+devices necessary for security and
+surveillance), peripheral equipment
+designed to be controlled by the central
+processing unit of a computer, software,
+firmware and similar procedures,
+services (including support services),
+and related resources; but
+(3) Does not include any equipment
+acquired by a Federal contractor
+incidental to a Federal contract.
+Intelligence community, as defined by
+50 U.S.C. 3003(4), means—
+(1) The Office of the Director of
+National Intelligence;
+(2) The Central Intelligence Agency;
+(3) The National Security Agency;
+(4) The Defense Intelligence Agency;
+(5) The National Geospatial-
+Intelligence Agency;
+(6) The National Reconnaissance
+Office;
+(7) Other offices within DoD for the
+collection of specialized national
+intelligence through reconnaissance
+programs;
+(8) The intelligence elements of the
+Army, the Navy, the Air Force, the
+Marine Corps, the Space Force, the
+Coast Guard, the Federal Bureau of
+Investigation, the Drug Enforcement
+Administration, and the Department of
+Energy;
+(9) The Bureau of Intelligence and
+Research of the Department of State;
+(10) The Office of Intelligence and
+Analysis of the Department of the
+Treasury;
+(11) The Office of Intelligence and
+Analysis of the Department of
+Homeland Security; or
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

@@ -1,0 +1,241 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+imminent and the award notice at
+15.207–2 will suffice.
+(4) Documentation. (i) When
+available, the file for each late proposal,
+modification, revision, or withdrawal
+received must include the date and hour
+of receipt; a statement regarding
+whether the proposal was considered
+for award, with supporting rationale;
+and the envelope, wrapper, or other
+evidence of date of receipt.
+(ii) Late proposals and modifications
+that are not considered must be held
+unopened, unless opened for
+identification, until after award and
+then retained with other unsuccessful
+proposals.
+(c) Interruption. If an emergency or
+unanticipated event interrupts normal
+Government processes so that proposals
+cannot be received at the Government
+office designated for receipt of proposals
+by the exact time specified in the
+solicitation, and urgent Government
+requirements preclude amendment of
+the RFP closing date, the time specified
+for receipt of proposals will be deemed
+to be extended to the same time of day
+specified in the RFP on the first work
+day on which normal Government
+processes resume.
+(d) Withdrawal. Proposals may be
+withdrawn by written notice at any time
+before award. A copy of withdrawn
+proposals should be retained in the
+contract file.
+(1) Extra copies of the withdrawn
+proposals may be destroyed or returned
+to the offeror at the offeror’s request.
+Extremely bulky proposals must only be
+returned at the offeror’s request and
+expense.
+(2) Oral proposals in response to oral
+RFPs may be withdrawn orally.
+Document the contract file when oral
+withdrawals are made.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.107
+
+Receiving proposals.
+
+(a) Marking. When there is no
+electronic record, contracting officers
+must mark proposals with the date and
+time of receipt and provide them to the
+designated officials.
+(b) Handling. Proposals should be
+safeguarded from unauthorized
+disclosure throughout the source
+selection process in accordance with
+3.104–4.
+(c) Unreadable proposals. If any
+portion of a proposal is unreadable,
+immediately notify the offeror and
+permit the offeror to resubmit the
+unreadable portion of the proposal.
+Establish the method and time for
+resubmission after consultation with the
+offeror and document the file. For the
+purpose of determining timeliness
+under 15.106, the resubmission is
+considered as if it were received at the
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+date and time of the original unreadable
+submission, provided the offeror
+complies with the time and format
+requirements established by the
+contracting officer for resubmission.
+15.108
+
+Uniform contract format.
+
+RFPs using the UCF should include
+Parts I, II, III, and IV. Upon award, do
+not physically include Part IV in the
+resulting contract, but retain it in the
+contract file. The representations and
+certifications in Part IV are incorporated
+by reference in the contract through
+FAR clauses 52.204–19, Incorporation
+by Reference of Representations and
+Certifications, and 52.212–4, Contract
+Terms and Conditions—Commercial
+Products and Commercial Services.
+15.108–1
+
+Part I—The Schedule.
+
+(a) Section A, Solicitation/contract
+form.
+(1) Prescribed forms are not required
+to prepare RFPs described in this part.
+Agencies may use Optional Form (OF)
+308, Solicitation and Offer-Negotiated
+Acquisition, or Standard Form (SF) 33,
+Solicitation, Offer and Award, to
+prepare RFPs.
+(2) When other than OF 308 or SF 33
+is used, include the following
+information on the first page of the RFP:
+(i) Name, address, and location of
+issuing activity, including room and
+building where proposals or information
+must be submitted.
+(ii) RFP number.
+(iii) Date of issuance.
+(iv) Closing date and time.
+(v) Number of RFP pages.
+(vi) Requisition or other purchase
+authority.
+(vii) Brief description of item or
+service.
+(viii) Requirement for the offeror to
+provide its name and complete address,
+including street, city, county, state, and
+zip code, and email address, if
+appropriate.
+(ix) Proposal expiration date.
+(b) Section B, Supplies or services and
+prices/costs. Include a brief description
+of the supplies or services, including
+any incidental deliverables.
+(c) Section C, Description/
+specifications/requirements. Include
+any description or specifications needed
+in addition to Section B.
+(d) Section D, Packaging and marking.
+Include packaging, packing,
+preservation, and marking requirements,
+if any.
+(e) Section E, Inspection and
+acceptance. Include inspection,
+acceptance, quality assurance, and
+reliability requirements.
+(f) Section F, Deliveries or
+performance. Include the requirements
+
+PO 00000
+
+Frm 00029
+
+Fmt 4701
+
+Sfmt 4702
+
+59433
+
+for time, place, and method of delivery
+or performance.
+(g) Section G, Contract administration
+data. Include any required accounting
+and appropriation data and any required
+contract administration information or
+instructions not included in other
+sections of the UCF. Include a statement
+that the offeror should include the
+payment address in the proposal, if it is
+different from that shown for the offeror.
+(h) Section H, Special contract
+requirements. Include a clear statement
+of any special contract requirements
+that are not included in Section I or in
+other sections of the UCF.
+15.108–2
+
+Part II—Contract Clauses.
+
+Section I, Contract clauses. Include
+the clauses required by law or by this
+part and any additional clauses
+expected to be included in any resulting
+contract, if these clauses are not
+required in any other section of the
+UCF. An index may be inserted if this
+section’s format is particularly complex.
+15.108–3 Part III—List of Documents,
+Exhibits, and Other Attachments.
+
+Section J, List of attachments. Include
+a list of the title, date, and number of
+pages for each attached document,
+exhibit, and other attachment. Cross
+references to material in other sections
+may be inserted, as appropriate.
+15.108–4 Part IV—Representations and
+Instructions.
+
+(a) Section K, Representations,
+certifications, and other statements of
+offerors. Include RFP provisions that
+require representations, certifications, or
+the submission of other information by
+offerors.
+(b) Section L, Instructions, conditions,
+and notices to offerors or respondents.
+Include solicitation provisions and
+other information and instructions not
+required elsewhere to guide offerors in
+preparing proposals.
+(1) Include the method(s) offerors may
+use to submit a proposal.
+(2) Offerors may be instructed to
+submit proposals or information in a
+specific format or severable parts to
+facilitate evaluation. Agencies may also
+require the proposal to be further
+organized into sections (e.g.,
+administrative, management, technical,
+past performance, and certified cost and
+pricing data or data other than certified
+cost and pricing data).
+(c) Section M, Evaluation factors for
+award. Identify all significant factors
+and any significant subfactors that will
+be considered in awarding the contract,
+their relative importance, and one of the
+phrases in 15.103(d), as required.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

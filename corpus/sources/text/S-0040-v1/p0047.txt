@@ -1,0 +1,35 @@
+4
+
+EVMS GUIDELINES: PROGRESS ASSESSMENT AND DATA COLLECTION
+CATEGORY (Guidelines 14 through 16)
+The Progress Assessment and Data Collection category focuses on ensuring that progress is
+assessed and all direct and indirect costs associated with accomplishing the complete, contractual
+scope of work are properly transferred to the Earned Value Management (EVM) System (EVMS)
+at the level of detail required for performance analysis and reconcilable to contract performance
+reports. All financial transactions are expected to be documented, approved, and recorded properly
+in the financial accounting system on a consistent and timely basis in accordance with Generally
+Accepted Accounting Principles (GAAP) and applicable Cost Accounting Standards (CAS). As
+EVMS uses direct cost data from the contractor’s accounting system to accurately report program
+costs and to conduct EVM performance and variance analysis, the accounting system is critical to
+ensuring EVM performance data is reliable and auditable. The primary objectives of the three
+guidelines (14 through 16) that comprise this category is to accurately measure performance,
+accurately collect actual cost data, and account for residual material.
+The guidelines in the Progress Assessment and Data Collection category require that the schedule
+status and physical progress are routinely assessed based on technical accomplishment. Progress
+assessment results in the generation of the Budgeted Cost for Work Performed (BCWP).
+Additionally, the Actual Cost of Work Performed (ACWP) recorded in the EVMS is reconcilable
+to the direct costs recorded in a formal and accepted accounting system. Direct costs are
+accumulated in the accounting system using acceptable accounting techniques and transferred to
+the EVMS control accounts consistent with planned budgets (Guideline 15). All indirect costs
+allocable to a program are properly recorded and correctly allocated (Guideline 15). In the event
+direct costs for work accomplished have not yet been formally recorded in the accounting system,
+estimated actuals are used for EVM performance reporting and assessment thereby ensuring that
+any cost variances accurately report the cost status of the work accomplished (Guidelines 15).
+Records are maintained that demonstrate full accountability for all material purchased for the
+contract, including residual inventory (Guideline 16).
+Subsections 4.1 through 4.3 describe Department of Defense’s interpretation of the intent of each
+of the three Progress Assessment and Data Collection guidelines and expectations for
+implementing each guideline.
+
+Page 47 of 92
+

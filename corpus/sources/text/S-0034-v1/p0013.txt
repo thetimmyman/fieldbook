@@ -1,0 +1,228 @@
+37562
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Deregulatory-Efforts.pdf). This may
+shelter incumbent contractors and stifle
+competition, reducing startup activity
+and job formation.
+The RFO rules seek to increase
+participation in agency competitions
+and the resilience of the Federal
+supplier base, which includes
+commercial entities, small businesses,
+manufacturers, and nontraditional
+suppliers. The RFO will achieve this
+outcome by removing regulatory
+mandates that are not rooted in statute
+or essential to sound procurement,
+promoting greater reliance on practices
+that reduce transaction costs, and
+improving the quality of
+communications with offerors and
+potential offerors. Access to a broader
+range of solutions in a more dynamic
+marketplace will drive better return for
+each taxpayer dollar spent and increase
+taxpayer confidence in the Federal
+acquisition system.
+The Government has conducted a
+regulatory impact analysis (RIA) for the
+RFO rulemaking inclusive of this
+proposed rule for FAR parts 1, 2, 4, 33,
+40 and 53. The RIA includes a
+discussion of the anticipated effects of
+the rulemakings as follows:
+1. FAR Part 1
+This proposed rule, if finalized, is not
+expected to have a significant impact on
+contractors or subcontracts. The
+proposed changes to FAR part 1 are
+primarily internal Government
+procedures.
+Guiding principles. FAR part 1 revises
+the guiding principles for the entire
+FAR system and sets the tone for the
+revolutionary FAR overhaul. The FAR
+now emphasizes the importance of
+meeting the agency’s mission first
+efficiently and effectively. By
+prioritizing the efficient and effective
+achievement of agency missions, the
+revision is expected to streamline
+decision-making and better align
+acquisition outcomes with strategic
+Government goals.
+The proposed changes also recognize
+the value of timely acquisitions
+balanced with encouraging innovation,
+promoting merit and meeting mission
+ensures taxpayer dollars are being spent
+effectively, which benefits both
+Government and industry. The explicit
+recognition of timely acquisitions,
+balanced with encouraging innovation
+and merit, is a benefit that fosters a
+more dynamic and responsive
+marketplace. This strategic balance is
+intended to drive better value and more
+effective stewardship of taxpayer
+dollars.
+The retention and stronger emphasis
+on maximizing commercial products
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+and commercial services will ensure the
+Government leverages the full
+capabilities of the commercial sector.
+Regulatory sunset. This proposed rule
+establishes a process for the FAR
+Council to periodically evaluate the
+non-statutory requirements retained in
+the FAR. This is expected to create
+burden for the FAR Council to conduct
+reviews and issue notices for public
+comment. However, it is expected to
+provide benefits to contractors and
+create a more agile FAR that keeps pace
+with changes in technology and the
+Federal marketplace. By requiring non-
+statutory rules to be periodically re-
+evaluated, it ensures that regulations
+remain necessary, clear, and relevant.
+Periodic re-evaluation also encourages
+the FAR Council to assess whether the
+expected benefits or costs associated
+with a provision have increased or
+decreased due to changes in technology
+or other relevant factors. During this
+process the costs and benefits of any
+action will be assessed as part of the
+rulemaking.
+Streamlining. The streamlining and
+removal of the table listing OMB
+approved information collections and
+the table listing the renaming of public
+laws as a result of the positive law
+codification from the FAR to
+www.acquisition.gov, enhance
+accessibility and reduce the
+administrative complexity associated
+with the FAR. This shift from a static
+text to a system pointing to live
+resources means that updates can occur
+without the lengthy rulemaking process,
+ensuring that information stays current,
+which ultimately makes it easier and
+faster for contractors to do business with
+the Government.
+2. FAR Part 2
+This proposed rule, if finalized, is not
+expected to have a significant impact on
+contractors or subcontracts.
+The proposed changes to FAR part 2
+are intended to (1) remove terms that are
+no longer expected to be used in the
+FAR; (2) make revisions to the meaning
+of existing terms; (3) add new terms that
+are intended to be used in multiple FAR
+parts; (4) relocate certain terms to
+another FAR part where the term is
+used; and (5) create an acronym list.
+These changes are expected to benefit
+both industry and the Government by
+enhancing readability of the FAR.
+3. FAR Part 4
+The proposed changes to part 4 are
+expected to have a significant positive
+impact on both industry and the
+Government.
+• Reducing industry burden by not
+applying the following clauses to
+
+PO 00000
+
+Frm 00014
+
+Fmt 4701
+
+Sfmt 4702
+
+commercial contracts: FAR 52.204–10,
+52.204–14, and 52.204–15.
+• Streamlining and clarifying the
+collection of information from entities
+interested in obtaining Government
+contracts whether SAM registration is
+required or not.
+• Reducing burden by consolidating 5
+separate solicitation provisions into 2
+provisions, FAR 52.204–7 when SAM
+registration is required or FAR 52.204–
+XX when SAM registration is not
+required.
+• Streamlining SAM registration by
+only having entity level representations
+and certifications in SAM.
+For the Government, the changes will
+result in:
+• Simplified Federal procurement.
+• Improved procurement outcomes
+through more accurate and traceable
+terms and conditions that are specific to
+each individual procurement.
+For industry, the changes will result
+in:
+• A SAM registration process that is
+more efficient and easier to navigate.
+• Reduced administrative burden and
+fewer requests to update company
+information in SAM once procurement-
+specific representations and
+certifications are moved to the
+individual solicitations.
+4. FAR Part 33
+This proposed rule, if finalized, is not
+expected to have a significant impact on
+contractors or subcontracts. The
+proposed changes to FAR part 33 more
+clearly describe the purpose of protests,
+encourage more disclosure of
+information at the agency protest level,
+and streamline General Accountability
+Office (GAO) protest procedures. These
+changes are intended to benefit and
+reduce burden on both Government and
+contractors.
+A. Purpose Statement
+This proposed rule establishes a
+purpose statement of the bid protest
+system (see FAR 33.100). Establishing a
+clear purpose statement for the bid
+protest system is fundamental to
+maintaining a fair and transparent bid
+protest system because it safeguards
+interested parties’ rights to an
+independent review while promoting
+integrity, competition, and
+accountability in the FAR system. This
+clarity of purpose also serves to deter
+and discourage abuse, thereby reducing
+frivolous protests and minimizing
+disruption to the award process.
+B. Agency Protest Enhancements
+Agency protest enhancements are
+being proposed in this rule, including
+requiring contracting officers to report
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

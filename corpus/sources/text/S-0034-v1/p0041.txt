@@ -1,0 +1,239 @@
+37590
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+commercial services if the acquisition
+value is at or more than the thresholds
+at 4.304(b), excluding indefinite-
+delivery contracts.
+(3) Insert the clause at 52.204–15,
+Service Contract Reporting
+Requirements for Indefinite-Delivery
+Contracts, in solicitations and
+indefinite-delivery contracts for
+services, excluding commercial services,
+if one or more orders are expected to be
+at or more than the thresholds at
+4.304(b).
+(g) Insert the clause at 52.204–19,
+Incorporation by Reference of
+Representations and Certifications, in
+all solicitations and contracts, including
+those for commercial products and
+commercial services.
+Subpart 4.3—Postaward
+4.301
+
+Contract distribution.
+
+Distribute executed contracts or
+modifications within 10 working days to
+the contractor, and to appropriate
+parties (e.g., payment office—and see
+4.308) according to agency regulations.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+4.302
+
+Contract reporting.
+
+(a) As required by 41 U.S.C. 1122 and
+1712, SAM Contract Awards
+Management provides a comprehensive
+web-based tool for agencies to report
+contract actions.
+(1) At a minimum, agencies must
+report—
+(i) The following contract actions
+exceeding the micro-purchase
+threshold, regardless of solicitation
+process used:
+(A) Definitive contracts, including
+purchase orders and imprest fund buys
+awarded by a contracting officer.
+(B) Indefinite delivery vehicle
+(identified as an ‘‘IDV’’ in SAM Contract
+Awards Management) and all calls and
+orders awarded under it; and
+(ii) Any modification to the contract
+actions in paragraph (a)(1)(i) that change
+previously reported contract action data,
+regardless of dollar value.
+(2) Agencies may submit actions other
+than those listed at paragraph (a)(1) of
+this section if approved in writing by
+OFPP.
+(3) Agencies will not report the
+following types of contract actions:
+(i) Imprest fund transactions below
+the micro-purchase threshold, including
+those made via the Government
+purchase card (unless specific agency
+procedures prescribe reporting these
+actions).
+(ii) Orders from the GSA stock and the
+GSA Global Supply Program.
+(iii) Purchases made at GSA or
+AbilityOne service stores, as these items
+stocked for resale have already been
+reported by GSA.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(iv) Purchases made using non-
+appropriated fund activity cards,
+chaplain fund cards, individual
+Government personnel training orders,
+and Defense Printing orders.
+(v) Actions that, according to other
+authority, will not be entered into SAM
+Contract Awards Management (e.g.,
+reporting of the information would
+compromise national security).
+(vi) Contract actions in which the
+required data would constitute
+classified information.
+(vii) Resale activity (i.e., commissary
+or exchange activity).
+(viii) Revenue generating
+arrangements (i.e., concessions).
+(ix) Training expenditures not issued
+as orders or contracts.
+(x) Interagency agreements other than
+interagency acquisitions required to be
+reported.
+(xi) Letters of obligation used in the
+A–76 process.
+(b) Agencies awarding assisted
+acquisitions or direct acquisitions must
+report these actions and identify the
+Program/Funding Agency and Office
+Codes from the applicable agency codes
+maintained by each agency in SAM.
+These codes represent the agency and
+office that has provided the
+predominant amount of funding for the
+contract action. For assisted
+acquisitions, the requesting agency will
+receive socioeconomic credit for
+meeting agency small business goals,
+where applicable. Requesting agencies
+must provide the appropriate agency/
+bureau component code as part of the
+written interagency agreement between
+the requesting and servicing agencies
+(see part 17).
+(c) Agencies awarding contract
+actions with a mix of appropriated and
+non-appropriated funding must only
+report the full appropriated portion of
+the contract action in SAM Contract
+Awards Management.
+(d) Agencies may consolidate, at least
+monthly, multiple action reports for a
+vendor when it would be overly
+burdensome to report each action
+individually.
+(e)(1) Agencies may use a generic
+entity identifier, rather than an entity’s
+assigned UEI, for—
+(i) Contract actions valued at or below
+$40,000 that are awarded to a contractor
+that is—
+(A) A student;
+(B) A dependent of either a veteran,
+foreign Service officer, or military
+member assigned outside the United
+States and its outlying areas; or
+(C) Located outside the United States
+and its outlying areas for work to be
+performed outside the United States and
+
+PO 00000
+
+Frm 00042
+
+Fmt 4701
+
+Sfmt 4702
+
+its outlying areas and the contractor
+does not otherwise have a UEI;
+(ii) Contracts valued above $40,000
+awarded to individuals located outside
+the United States and its outlying areas
+for work to be performed outside the
+United States and its outlying areas; or
+(iii) Contracts when specific public
+identification of the contracted party
+could endanger the mission, contractor,
+or recipients of the acquired goods or
+services. The contracting officer must
+include a written determination in the
+contract file of a decision applicable to
+authority under this paragraph
+(e)(1)(iii).
+(2) The Integrated Award
+Environment program office will
+maintain the list of generic entity
+identifiers that agencies may use.
+(f)(1) The Senior Procurement
+Executive in coordination with the head
+of the contracting activity is responsible
+for developing and monitoring a process
+to ensure timely and accurate reporting
+of contractual actions to SAM Contract
+Awards Management.
+(2)(i) The contracting officer awarding
+the contract action is responsible for
+accurately completing the individual
+contract action report (CAR).
+Unpublished CARs in SAM Contract
+Awards Management are not considered
+complete.
+(ii) Complete the CAR in SAM
+Contract Awards Management within
+three business days after contract award.
+(iii) Complete the CAR for any action
+awarded without providing full and
+open competition due to unusual or
+compelling urgency or according to any
+of the emergency acquisition
+flexibilities within 30 days after contract
+award.
+(3) The chief acquisition officer of
+each agency required to report its
+contract actions must submit to OFPP
+within 120 days after the end of each
+fiscal year, an annual certification of
+whether, and to what degree, agency
+CAR data for the preceding fiscal year
+is complete and accurate.
+4.303
+
+Personal identity verification.
+
+Agency procedures for the return of
+PIV products must ensure that
+Government contractors account for all
+forms of Government-provided
+identification issued to Government
+contractor employees under a contract,
+i.e., the PIV cards or other similar
+badges, and must ensure that
+contractors return such identification to
+the issuing agency as soon as any of the
+following occurs, unless otherwise
+determined by the agency:
+(a) When no longer needed for
+contract performance.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

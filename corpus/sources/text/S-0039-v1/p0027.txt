@@ -1,0 +1,46 @@
+CAM Chapter 9
+b. The authority originated as a pilot program under Section 890 of the National Defense
+Authorization Act (NDAA) for Fiscal Year (FY) 2019 (Pub. L. 115-232) and was extended
+through subsequent NDAAs. Section 812(c) of the NDAA for FY 2026 (Pub. L. 119-60) made it
+permanent, codified at 10 U.S.C. 3709, Program to Accelerate Contracting and Pricing
+Processes.
+c. TINA Lite applies to prime contracts greater than $50 million. It is not used where a
+TINA exception (e.g., adequate price competition or commercial products or services) already
+applies.
+9-1502.2 TINA Lite Does Not Waive Truthful Cost or Pricing Data **
+a. TINA Lite is not a waiver of the Truthful Cost or Pricing Data (Truth in Negotiations)
+requirements and is not an exception to them. Certified cost or pricing data is still required and
+certified through a tailored Certificate of Current Cost or Pricing Data, and the Government
+retains its remedies for defective certified cost or pricing data.
+b. What TINA Lite changes is whether the contractor provides the full traditional set of
+certified cost or pricing data - required under FAR Part 15 and DFARS Part 215 and submitted in
+the format prescribed by FAR Part 15, or what the contracting officer determines is necessary.
+The tailored approach relies primarily on historical actual cost data from prior relevant
+acquisitions, supplemented by traditional certified data for non-recurring, changed, unique, or
+new elements of the requirement.
+c. The CO establishes the data the contractor must provide and therefore the subject
+matter available to DCAA in the solicitation and the tailored Certificate of Current Cost or
+Pricing Data. Because the CO defines these requirements before the solicitation is issued, early
+engagement by the acquisition team is essential. Auditors should engage early with the CO to
+understand which elements of the proposal will be supported by historical actual cost data and
+which will require traditional certified cost or pricing data.
+d. Because the certified cost or pricing data requirement is not eliminated, DCAA may
+still perform audit or advisory services on a TINA Lite acquisition. The auditor must tailor the
+engagement to the subset of certified cost or pricing data the CO required, as reflected in the RFP
+and the tailored Certificate of Current Cost or Pricing Data.
+9-1502.3 Audit or Advisory Service Considerations **
+a. Fair and Reasonable Price Determination. The CO remains responsible for determining
+that the negotiated price is fair and reasonable. Under TINA Lite, that determination is grounded
+primarily in the analysis of historical actual cost data, supplemented by other available pricing
+tools. DCAA can assist by performing an audit or an advisory service on the proposal, in either
+case tailored to the certified cost or pricing data required under the TINA Lite approach.
+b. Proposal Adequacy. Because TINA Lite alters the type and extent of certified cost or
+pricing data the contractor must submit, the audit team must understand the data required by the
+solicitation and the tailored Certificate of Current Cost or Pricing Data before assessing proposal
+adequacy. The standard adequacy checklist is designed for a full, traditional submission and
+must be tailored to the data required under the TINA Lite approach before it is completed. The
+assessment should focus on whether the contractor provided the data the CO required, primarily
+the historical actual cost data supporting recurring effort, plus traditional certified cost or pricing
+data for any non-recurring, changed, unique, or new elements, rather than on data not required
+Page 27 of 28
+

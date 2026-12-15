@@ -1,0 +1,254 @@
+59428
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+using those procedures in conjunction
+with this subpart.
+(c) Procedures. Comply with the
+requirements in part 5 for publicizing
+presolicitation notices and solicitations.
+Unless an exemption at 5.101(b) applies,
+publicize the acquisition as follows:
+(2) Normally, post the solicitation in
+the Governmentwide Point of Entry
+(GPE) and, if applicable, include
+approved brand name justifications.
+(3) The contracting officer may choose
+to solicit quotations directly from
+suppliers. When soliciting directly—
+(i) Post a presolicitation notice in the
+GPE and, if applicable, include
+approved brand name justifications; and
+(ii) To ensure maximum practicable
+competition, solicit quotations from at
+least three sources and, whenever
+practicable, ensure two were not
+included in the previous solicitation.
+13.202
+
+Evaluation.
+
+Follow the procedures in 12.203
+when establishing evaluation factors
+and a process to evaluate quotations.
+Notify potential quoters of the basis on
+which the agency will make the award
+decision. Exercise good business
+judgment in deciding whether to accept
+a quotation received after the due date
+or time.
+13.203
+
+Award.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+(a) Price reasonableness. The
+contracting officer must determine the
+price to be fair and reasonable.
+Whenever possible, base price
+reasonableness on competitive
+quotations.
+(b) Documentation. Include in the
+contract file a written description of the
+procedures used in awarding the
+purchase order and the number of
+quotations received.
+(c) Forms and format. Use the
+Optional Form (OF) 347, Order for
+Supplies or Services; the OF 336,
+Continuation Sheet, or OF 348, Order
+for Supplies and Services Schedule—
+Continuation; or similar agency forms or
+automated formats to the maximum
+extent practicable.
+
+and conditions for inspection/
+acceptance, excusable delays,
+terminations, and warranties. This
+clause is either used in lieu of similar
+clauses prescribed for these purposes or
+tailored to incorporate only some of the
+streamlined terms and conditions, as
+necessary.
+(c) Do not use the part 12 provisions
+or clause (i.e., 52.212–1, 52.212–2, or
+52.212–4) in noncommercial
+acquisitions.
+Subpart 13.3—Postaward
+13.301
+
+Notifications.
+
+Comply with the award notice posting
+requirements in subpart 5.3. Upon
+request from an unsuccessful quoter,
+provide a brief explanation of the award
+decision that explains why the
+unsuccessful quoter was not selected. If
+an award notice was not required to be
+posted to the Government point of
+entry, also provide the information that
+would be included in an award notice
+(see 5.301(c)).
+13.302
+
+Cancellations and terminations.
+
+(a) The Government may withdraw,
+amend, or cancel purchase orders by
+written notice to the supplier at any
+time before acceptance of the order
+occurs (see 12.201–1(b)).
+(b) If the supplier did not accept the
+purchase order in writing, request that
+the supplier provide written acceptance
+of the cancellation.
+(c) If the supplier does not accept the
+cancellation or claims that costs were
+incurred as a result of beginning
+performance under the purchase order,
+follow the procedures in the termination
+clause in the purchase order (e.g.,
+52.213–4 or 52.249–8).
+13.303
+
+Contract financing and payments.
+
+(a) Unless agency regulations permit
+otherwise, do not provide financing for
+purchases valued at or below the SAT.
+(b) See part 32 for payment
+procedures, including the option to use
+fast payment procedures.
+Subpart 13.4—Micro-Purchases
+
+13.204 Solicitation provisions and
+contract clauses.
+
+13.401
+
+(a) Insert provisions and clauses
+prescribed elsewhere in the FAR in
+purchase orders for noncommercial
+supplies or services valued at or below
+the SAT as required or applicable based
+on the clause prescriptions.
+(b) Contracting officers may insert the
+clause at 52.213–4, Terms and
+Conditions—Simplified Acquisitions
+(Noncommercial), in noncommercial
+acquisitions valued at or below the SAT
+to provide a streamlined set of terms
+
+(a) Follow the procedures in 12.4
+when making purchases valued at or
+below the MPT.
+(b) For noncommercial acquisitions,
+the clause at 52.232–39,
+Unenforceability of Unauthorized
+Obligations, automatically applies to
+any micro-purchase, including those
+made with the Governmentwide
+commercial purchase card. This clause
+prevents violations of the Anti-
+Deficiency Act (31 U.S.C. 1341).
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+PO 00000
+
+General.
+
+Frm 00024
+
+Fmt 4701
+
+Sfmt 4702
+
+PART 15—CONTRACTING BY
+NEGOTIATION
+Sec.
+15.000
+15.001
+15.002
+
+Scope.
+Definitions.
+Types of negotiated acquisition.
+
+Subpart 15.1—Presolicitation and
+Solicitation
+15.100 Scope.
+15.101 Structuring a request for proposals.
+15.102 Developing a competitive source
+selection approach.
+15.102–1 Tradeoff approach.
+15.102–2 Lowest price technically
+acceptable approach.
+15.102–3 Highest technically rated with a
+fair and reasonable price approach.
+15.102–4 Phased evaluation.
+15.103 Establishing competitive evaluation
+factors and significant subfactors.
+15.104 Other considerations.
+15.104–1 Oral presentations.
+15.104–2 Negotiations disclosure.
+15.104–3 Limitation on tiered evaluations
+for multiple award contracts.
+15.104–4 Request for cost or pricing data.
+15.104–5 Make-or-buy program.
+15.104–6 Should-cost review.
+15.104–7 Unit prices.
+15.104–8 Advisory multistep process.
+15.105 Amending a request for proposal.
+15.106 Submission, modification, revision,
+and withdrawal of proposals.
+15.107 Receiving proposals.
+15.108 Uniform contract format.
+15.108–1 Part I—The Schedule.
+15.108–2 Part II—Contract Clauses.
+15.108–3 Part III—List of Documents,
+Exhibits, and Other Attachments.
+15.108–4 Part IV—Representations and
+Instructions.
+15.109 Solicitation provisions and contract
+clauses.
+Subpart 15.2—Evaluation and Award
+15.200 Scope.
+15.201 Source selection responsibilities.
+15.202 Evaluating competitive proposals.
+15.203 Competitive award without
+negotiation.
+15.204 Competitive award with negotiation.
+15.204–1 Establishing a competitive range.
+15.204–2 Competitive negotiations.
+15.205 Source selection decision.
+15.206 Preaward notices and debriefings.
+15.206–1 Preaward notices.
+15.206–2 Preaward debriefing.
+15.207 Award.
+15.207–1 Award to successful offeror.
+15.207–2 Award notice.
+Subpart 15.3—Postaward
+15.300 Scope.
+15.301 Postaward debriefing of offerors.
+15.302 Protests against award.
+15.303 Discovery of mistakes.
+15.304 Defective certified cost or pricing
+data after award.
+15.305 Estimating systems.
+Subpart 15.4—Contract Pricing
+15.400 Scope.
+15.401 Definitions.
+15.402 General.
+15.403 Obtaining cost or pricing data.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

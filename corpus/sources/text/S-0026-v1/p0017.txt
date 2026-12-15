@@ -1,0 +1,48 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+describe the weaknesses or deficiencies in sufficient detail to allow the contracting
+officer to understand the weaknesses or deficiencies.
+(2) Initial determination.
+(i) Review findings and recommendations and, if there are no material
+weaknesses, promptly notify the contractor, in writing, that the contractor's MMAS is
+acceptable and approved; or
+(ii) If there are one or more material weaknesses due to the contractor’s
+failure to meet one or more of the MMAS system criteria in the clause at 252.242-
+7997—
+(A) Promptly make an initial written determination on any material
+weaknesses and notify the contractor, in writing, providing a description of each
+material weakness in sufficient detail to allow the contractor to understand the
+weakness or deficiency;
+(B) Request the contractor to respond, in writing, to the initial
+determination within 30 days; and
+(C) Promptly evaluate the contractor's response to the initial
+determination in consultation with the auditor or functional specialist and make a final
+determination (see PGI 242.7203(c)(2)).
+(3) Final determination.
+that—
+
+(i) The ACO must make a final determination and notify the contractor
+
+(A) The contractor's MMAS is acceptable and approved, and no
+deficiencies remain; or
+(B) Material weaknesses remain. Identify any remaining material
+weaknesses and indicate the adequacy of any proposed or completed corrective action.
+The contracting officer must —
+(1) Request that the contractor, within 45 days of receipt of the
+final determination, either correct the weaknesses or submit an acceptable corrective
+action plan showing milestones and actions to eliminate the weaknesses;
+252.242-7997; and
+
+(2) Disapprove the system in accordance with the clause at
+
+(3) Withhold payments in accordance with the clause at 252.242-
+7998, Contractor Business Systems, if the clause is included in the contract.
+(ii) Follow the procedures relating to monitoring a contractor's corrective
+action and the correction of material weaknesses in PGI 242.7203(c)(3).
+(d) System approval. Promptly approve a previously disapproved MMAS and notify
+the contractor when the contracting officer determines that there are no remaining
+material weaknesses.
+Page 15 of 32
+

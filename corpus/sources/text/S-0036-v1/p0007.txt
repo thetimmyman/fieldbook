@@ -1,0 +1,63 @@
+CAM Chapter 5
+
+procedures selected depends upon the nature of the control to be tested and the available
+evidence to review the control. Auditors should use the standard audit programs and tailor their
+audit procedures to fit their individual circumstances.
+e. The nature of the control influences the type of evidential matter that is available to review
+the control. For example, if the control provides documentary evidence, the auditor may decide
+to inspect the documentation. For other controls, such documentation may not be available or
+relevant. For example, segregation of duties controls generally do not provide documentary
+evidence. In such circumstances, the auditor may obtain evidential matter about the effectiveness
+of operation through observation or inquiry.
+f. The timing of audit effort and the period covered by the audit should also be considered in
+selecting the appropriate audit procedures to confirm DFARS compliance. Timing of an audit
+procedure refers to when it is performed or the period or date to which the audit evidence
+applies. The auditor should consider the timing of audit procedures and their impact when
+determining the extent of testing needed to give an opinion. If audit procedures are performed at
+an interim date (e.g., during a specific quarter of the year or half the year), the auditor should
+determine the need to cover the remaining period by performing audit procedures for the
+intervening period.
+Evidential matter should relate to the audit period and, unless it is documentary evidence, should
+be obtained during the audit period when sufficient corroborative evidence is most likely to be
+available. When the evidence relates only to a specific point in time, such as evidence obtained
+from physical observation, the auditor should obtain additional evidence that the control was
+effective during the entire audit period. For example, the auditor may observe the control in
+operation during the audit period and use inquiry and inspection of procedures manuals to
+determine that the control was in operation during the entire period.
+g. The auditor should determine the extent of testing to be performed. This determination is a
+matter of auditor judgment taking into consideration:
+•
+
+Information gathered in developing an understanding of the internal control structure;
+
+•
+
+Nature of the control to be tested;
+
+•
+
+Audit leads and or prior audit findings;
+
+•
+
+Identified risk;
+
+•
+
+Nature and availability of evidential matter; and
+
+•
+
+Contractor's monitoring and testing efforts.
+
+The extent of testing is also significantly impacted by the office's total audit experience with
+the contractor. For instance, the extent of required testing of the estimating system is influenced
+by the current experience on forward pricing audits. In most instances, where there is significant
+proposal activity, the auditors have gained a great deal of knowledge of the estimating system
+controls during proposal audits.
+h. When identified control activities are accomplished as part of the contractor's IT
+operations, the auditor should consider the need for assistance from IT specialists and coordinate
+with their HQ/directorate offices when necessary.
+
+7 of 13
+

@@ -1,0 +1,230 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+transmit any CUI identified in SF XXX,
+the cloud computing service provider
+must meet security requirements
+equivalent to those established by the
+Government for FedRAMP Moderate
+baseline. This is meant to provide more
+flexibility to the contractor while
+ensuring the contractor implements the
+applicable security requirements.
+Patents. This proposed rule removes
+updates to patents in FAR part 27.
+Subcontract Flow Down. This
+proposed rule updates the subcontractor
+flowdown at FAR 52.240–7(g) to clarify
+that there is no requirement to include
+the SF XXX or modified version of the
+SF XXX. Contractors can decide how
+best to flow down the requirements in
+the SF XXX.
+Virtual Desktop Infrastructure. This
+proposed rule updates FAR 52.240–
+7(d)(3)(ii)(A) to state that an endpoint
+hosting a virtual desktop infrastructure
+(VDI) client configured to prevent any
+processing, storage, or transmission of
+CUI beyond the keyboard/video/mouse
+sent to the VDI client is considered an
+out-of-scope asset.
+Telecommunication Providers
+Transmitting CUI. The rule has been
+updated to exempt commercial
+communications networks that transmit
+government and non-government
+information using the same equipment,
+protocols, and methodologies, without
+regard to the source or recipient of the
+information (see FAR 52.240–
+7(d)(3)(ii)(A)).
+H. Summary of Changes to FAR Part 52
+1. FAR 52.000, 52.1 and 52.3. This
+proposed rule updates FAR 52.000,
+Scope of part, and 52.3, Provision and
+Clause Matrix to remove the text and
+mark it as reserved. FAR 52.1,
+Instructions for Using Provisions and
+Clauses, is being proposed to be revised
+to streamline and remove nonstatutory
+and redundant text. The text in FAR
+52.101(b)(1), concerning the numbering
+of FAR provisions and clauses, is being
+proposed to be moved to FAR 1.104(b),
+where other details about the FAR’s
+arrangement and numbering are
+provided. Additionally, the text at FAR
+52.101(b)(2), which addresses
+provisions or clauses supplementing the
+FAR, is proposed for relocation to FAR
+1.201(a)(1). This move aims to
+consolidate information related to
+agency acquisition regulations.
+2. FAR Part 52 renumbering of
+provisions and clauses. As a result of
+the RFO, the FAR Council is
+considering establishing a new FAR
+subpart in part 52, and relocating and
+renumbering all provisions and clauses
+under this new subpart. This means, if
+subpart 52.4 was used, all provisions
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+and clauses would begin with 52.4
+instead of 52.2. This change is
+anticipated to prevent confusion and
+increase compliance by creating a clear
+distinction between versions of a
+provision or clause prior to the RFO.
+Other benefits include avoiding
+potential clause numbering conflicts
+and information system and data
+collection impacts. The FAR Council
+welcomes comments on the potential
+impact of such a change on contractors,
+government personnel, and other
+stakeholders.
+I. Summary of Changes to FAR Part 53
+This rule proposes to relocate the
+content from the existing FAR part 53 to
+a new FAR subpart 1.6, and mark FAR
+part 53 as reserved. For more details,
+refer to paragraph B.2 of this Discussion
+and Analysis section.
+III. Applicability to Contracts and
+Subcontracts Valued at or Below the
+Simplified Acquisition Threshold and
+for Commercial Products and
+Commercial Services
+The following sections address the
+applicability of provisions and clauses
+prescribed in parts 1, 2, 4, 33, and 40
+to solicitations and contracts valued at
+or below the simplified acquisition
+threshold (SAT) and those for the
+acquisition of commercial products,
+commercially available off-the-shelf
+(COTS) items, and commercial services.
+Prescriptions for provisions and clauses
+in these parts have been updated to
+reflect applicability to commercial
+acquisitions.
+A. Contracts and Subcontracts Valued
+at or Below the Simplified Acquisition
+Threshold
+This proposed rule, if finalized, does
+not alter the prescriptions of provisions
+and clauses included in this proposed
+rule to change their applicability to
+contracts and subcontracts valued at or
+below the SAT.
+This proposed rule, if finalized,
+would consolidate the provisions at
+FAR 52.204–3, Taxpayer Identification;
+52.204–6, Unique Entity Identifier;
+52.204–16, Commercial and
+Government Entity Code Reporting;
+52.204–17, Ownership or Control of
+Offeror; and 52.204–20, Predecessor of
+Offeror; under the revised provision at
+FAR 52.204–7, if SAM registration is
+required; or a new solicitation provision
+at FAR 52.204–XX, Offeror
+Identification, if SAM registration is not
+required.
+This proposed rule, if finalized,
+would consolidate the clauses at FAR
+52.204–12, Unique Entity Identifier
+Maintenance; and 52.204–18,
+
+PO 00000
+
+Frm 00011
+
+Fmt 4701
+
+Sfmt 4702
+
+37559
+
+Commercial and Government Entity
+Code Maintenance; under the revised
+clause at FAR 52.204–13, if SAM
+registration is required; or a new
+contract clause at FAR 52.204–YY,
+Contractor Identification, if SAM
+registration is not required. The
+consolidated FAR provisions and
+clauses would continue to apply to
+contracts valued at or below the SAT.
+This proposed rule, if finalized,
+would transfer the provision(s) at
+52.204–24, Representation Regarding
+Certain Telecommunications and Video
+Surveillance Services or Equipment,
+52.204–26, Covered
+Telecommunications Equipment or
+Services—Representation, 52.204–29,
+Federal Acquisition Supply Chain
+Security Act Orders—Representation
+and Disclosures, 52.225–20, Prohibition
+on Conducting Restricted Business
+Operations in Sudan—Certification, and
+52.225–25, Prohibition on Contracting
+with Entities Engaging in Certain
+Activities or Transactions Relating to
+Iran—Representation and Certifications
+and consolidate the requirements into a
+new provision at FAR 52.240–2,
+Security Prohibitions and Exclusions-
+Representations and Certifications.
+Additionally, this proposed rule, if
+finalized, would transfer the clauses(s)
+at 52.204–23, Prohibition on Contracting
+for Hardware, Software, and Services
+Developed or Provided by Kaspersky
+Lab Covered Entities, 52.204–25,
+Prohibition on Contracting for Certain
+Telecommunications and Video
+Surveillance Services or Equipment,
+52.204–27, Prohibition on a ByteDance
+Covered Application, 52.204–28,
+Federal Acquisition Supply Chain
+Security Act Orders—Federal Supply
+Schedules, Governmentwide
+Acquisition Contracts, and Multi-
+Agency Contracts, 52.204–30, Federal
+Acquisition Supply Chain Security Act
+Orders—Prohibition, 52.225–13
+Restrictions on Certain Foreign
+Purchases, and 52.240–1 Prohibition on
+Unmanned Aircraft Systems
+Manufactured or Assembled by
+American Security Drone Act—Covered
+Foreign Entities and consolidate the
+requirements into a new clause at FAR
+52.240–3, Security Prohibitions and
+Exclusion. The provision and clause
+would continue to apply to contracts
+and subcontracts valued at or below the
+SAT. See section II.G.4. of this
+preamble.
+This proposed rule, if finalized, will
+also implement the requirements of
+section 203 of the Federal Acquisition
+Supply Chain Security Act of 2018
+(Title II of the SECURE Technology Act,
+Pub. L. 115–390, Dec. 21, 2018 (see 41
+U.S.C. 4713)) in the provision at FAR
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

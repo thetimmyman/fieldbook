@@ -1,0 +1,40 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+PGI 242—CONTRACT ADMINISTRATION AND AUDIT SERVICES
+PGI 242.001-70 Interagency agreements.
+(d)(2) Upon receipt of a request for contract administration services, the CCP must—
+(i) Determine whether the request is from a friendly foreign government or an
+international agency in which the United States is a participant;
+(ii) Determine whether the services are consistent with the DoD mutual security
+program policies. The Assistant Secretary of Defense (International Security Affairs) is the
+source of information for questions about the eligibility of foreign governments to receive
+services);
+(iii) Ensure that the reimbursement arrangements are consistent with DFARS
+242.001-70;
+(iv) Coordinate with appropriate contract administration offices to determine
+whether DoD can provide the services;
+(v) Notify the requestor that the request is accepted, or provide reasons why it
+cannot be accepted;
+(vi) Distribute the acquisition documents and related materials to contract
+administration offices; and
+(vii) Receive statements of costs incurred by contract administration offices for
+reimbursable services and forward them for billing to the Security Assistance Accounting
+Center.
+PGI 242.2 CONTRACT ADMINISTRATION SERVICES
+PGI 242.202-70 Assignment of contract administration.
+(b)((6) DoD activities must retain contract administration functions for contracts
+performed at a base, post, camp, station, or other military installation. These contracts are
+normally the responsibility of the installation or tenant commander. However, DCMA must
+perform contract administration services on a military installation at the request of the military
+department if there is a prior agreement.
+PGI 242.202-71 Secondary delegations of contract administration.
+When requesting support on a subcontract that includes foreign military sale (FMS)
+requirements, the contract administration office must—
+(1) Mark “FMS Requirement” on the face of the documents; and
+(2) For each FMS case involved, provide the FMS case identifier, associated item
+quantities, DoD prime contract number, and prime contract line/subline item number.
+
+Page 1 of 19
+

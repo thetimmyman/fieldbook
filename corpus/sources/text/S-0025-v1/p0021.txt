@@ -1,0 +1,44 @@
+Attachment 2
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+
+(ii)(A) Within 30 days of receiving the report, if the contracting officer makes a
+determination that there is a material weakness, the contracting officer should provide an
+initial determination of material weaknesses and a copy of the report to the contractor and
+require the contractor to submit a written response.
+(C) Evaluation of contractor's response. Within 30 days of receiving the
+contractor’s response, the contracting officer, in consultation with the cognizant functional
+specialist, should evaluate the contractor’s response and make a final determination.
+(3) Final determination.
+(i)(B)(1) Monitoring contractor's corrective action. The contracting officer and
+cognizant functional specialist must monitor the contractor's progress in correcting material
+weaknesses and deficiencies. If the contractor fails to make adequate progress, the
+contracting officer must take whatever action is necessary to ensure that the contractor
+corrects the weaknesses and deficiencies. Actions the contracting officer may take include:
+withdraw or withhold approval of the system; bringing the issue to the attention of higher
+level management, as applicable; recommending non-award of potential contracts; and for
+material weaknesses, implementing or increasing the withholding in accordance with
+252.242-7998, Contractor Business Systems.
+(2) Correction of material weaknesses.
+(i) When the contractor notifies the contracting officer that the
+contractor has corrected the material weaknesses, the contracting officer must request the
+cognizant functional specialist to review the correction to determine whether the
+weaknesses and deficiencies have been resolved.
+(ii) The contracting officer must determine whether the contractor has
+corrected the weaknesses and deficiencies.
+(iii) If the contracting officer determines the contractor has corrected
+the weaknesses and deficiencies, send the contracting officer’s notification to the cognizant
+functional specialist; payment office; appropriate action officers responsible for reporting past
+performance at the requiring activities; and each contracting and contract administration
+office having substantial business with the contractor as applicable.
+PGI 234.70—[RESERVED]
+PGI 234.71—COST AND SOFTWARE DATA REPORTING
+PGI 234.7103 Waiver.
+(b) The Cost Assessment and Program Evaluation (CAPE) office may be contacted at—
+Cost Assessment and Program Evaluation
+Attn: Deputy Director, Cost Assessment
+1800 Defense Pentagon
+Page 2 of 3
+

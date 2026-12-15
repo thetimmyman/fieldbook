@@ -1,0 +1,29 @@
+Figure 7: Time Phasing the PMB
+
+Attributes
+
+
+
+The PMB is time-phased in alignment with the Integrated Master Schedule (IMS), with
+budget distributed in accordance with the accounting calendar for the authorized work
+scope including all control accounts and SLPPs.
+The time-phased budget baseline reflects the resources planned to perform the
+authorized work scope.
+
+Typical Work Products
+
+
+
+
+
+
+
+Control account plans
+Integrated Master Schedule
+Budget log reflecting base contract plus all modifications
+Management reports from cost tool
+Integrated Program Management Data and Analysis Report
+Fiscal/accounting calendar
+
+Page 29 of 92
+

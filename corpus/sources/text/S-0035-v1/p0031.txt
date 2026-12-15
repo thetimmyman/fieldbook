@@ -1,0 +1,240 @@
+59436
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+Identification of Subcontract Effort, in
+solicitations, other than those for
+commercial products and commercial
+services, containing the clause at
+52.215–23.
+(w)(1) Insert the clause 52.215–23,
+Limitations on Pass-Through Charges,
+in solicitations, contracts, and task or
+delivery orders, other than those for
+commercial products and commercial
+services—
+(i) For civilian agencies, when
+contemplating the award of a cost-
+reimbursement type contract, and the
+value of the acquisition exceeds the
+SAT; or
+(ii) For DoD, when value of the
+acquisition exceeds the threshold for
+obtaining cost or pricing data at 15.403–
+3(a) and contemplating the award of any
+contract type except—
+(A) A firm-fixed-price contract
+awarded on the basis of adequate price
+competition;
+(B) A fixed-price contract with
+economic price adjustment awarded on
+the basis of adequate price competition;
+or
+(C) A fixed-price incentive contract
+awarded on the basis of adequate price
+competition.
+(2) When it is appropriate, the clause
+may be used in solicitations and
+contracts for any contract type that is
+valued below the thresholds identified
+in 15.109(w)(1).
+(3) Use the clause with its Alternate
+I when the prospective contractor has
+demonstrated that its functions provide
+added value to the contracting effort and
+there are no excessive pass-through
+charges.
+Subpart 15.2—Evaluation and Award
+15.200
+
+Scope.
+
+This subpart addresses policies and
+procedures for evaluating and
+negotiating competitive proposals and
+awarding contracts.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.201
+
+Source selection responsibilities.
+
+(a) Agency heads are responsible for
+source selection. A contracting officer is
+designated as the SSA, unless the
+agency head appoints another
+individual for a particular acquisition or
+group of acquisitions.
+(b) The SSA must—
+(1) Establish an evaluation team
+tailored for the acquisition that includes
+appropriate contracting, legal, logistics,
+technical, and other expertise to ensure
+a comprehensive evaluation of
+proposals;
+(2) Approve the source selection
+approach or acquisition plan, if
+applicable, before issuance of the
+request for proposal (RFP);
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+(3) Ensure consistency among the RFP
+requirements, notices to offerors,
+proposal preparation instructions,
+evaluation factors and subfactors,
+solicitation provisions or contract
+clauses, and data requirements;
+(4) Ensure that proposals are
+evaluated based solely on the factors
+and subfactors contained in the RFP (10
+U.S.C. 3303(c) and 41 U.S.C. 3703(c));
+(5) Consider the recommendations of
+advisory boards or panels, when
+applicable; and
+(6) Select the offeror or offerors whose
+proposal is the best value to the
+Government (10 U.S.C. 3303(c) and 41
+U.S.C. 3703(c)). The SSA may reject all
+proposals received in response to a RFP,
+if doing so is in the best interest of the
+Government.
+(c) Contracting officers must—
+(1) After release of a RFP, serve as the
+focal point for inquiries from actual or
+prospective offerors;
+(2) After receipt of proposals, control
+communications with offerors;
+(3) When negotiating noncompetitive
+proposals, evaluate the proposal and
+document the reasonableness of the
+offered prices in accordance with
+subpart 15.4; and
+(4) Award the contract(s).
+(d) Limitations. Government
+personnel involved in the acquisition
+must not engage in conduct that—
+(1) Favors one offeror over another;
+(2) Reveals an offeror’s technical
+solution, including—
+(i) Unique technology;
+(ii) Innovative and unique uses of
+commercial products or commercial
+services; or
+(iii) Any information that would
+compromise an offeror’s intellectual
+property to another offeror;
+(3) Reveals an offeror’s price without
+that offeror’s permission.
+(4) Reveals the names of individuals
+providing information about an offeror’s
+past performance; or
+(5) Knowingly furnishes source
+selection information in violation of the
+procurement integrity requirements of
+part 3 and 41 U.S.C. 2102 and 2107.
+15.202
+
+Evaluating competitive proposals.
+
+(a) General. (1) Proposal evaluation is
+an assessment of the proposal and an
+offeror’s ability to perform the
+prospective contract successfully.
+Agencies must evaluate each
+competitive proposal based solely on
+the factors and subfactors in the RFP
+and document the evaluation.
+(2) Clarifications. (i) Clarifications can
+be used to enhance the Government’s
+understanding of a proposal, allow
+reasonable interpretation of a proposal,
+or facilitate the Government’s
+
+PO 00000
+
+Frm 00032
+
+Fmt 4701
+
+Sfmt 4702
+
+evaluation process. Clarifications
+include, but are not limited to,
+addressing–
+(A) Ambiguities of the proposal;
+(B) Other concerns such as perceived
+deficiencies, weaknesses, errors,
+omissions, or mistakes;
+(C) The relevance of an offeror’s past
+performance information; and
+(D) Adverse past performance
+information to which the offeror has not
+previously had an opportunity to
+respond.
+(ii) Additional information or
+documentation may be requested
+provided it does not alter the cost/price
+or other material elements of the
+proposal or cure a material omission in
+the proposal.
+(iii) Clarifications may occur, at the
+contracting officer’s discretion, at any
+time after receipt of proposals through
+contract award. Contracting officers are
+not required to conduct clarifications
+with an offeror. If the contracting officer
+conducts clarifications with one or more
+offerors, it is not required to conduct
+clarifications with any other offeror.
+(3) Oral Presentations. Maintain a
+record of oral presentations to document
+what the Government relied upon in
+making the source selection decision.
+The method and level of detail of the
+record (e.g., videotaping, audio tape
+recording, written record, Government
+notes, copies of offeror briefing slides or
+presentation notes) is at the discretion
+of the SSA. When an oral presentation
+includes information that the parties
+intend to include in the contract as
+material terms or conditions, the
+information must be put in writing and
+incorporated in the proposal and any
+resultant contract. Incorporation by
+reference of oral statements is not
+permitted.
+(b) Technical evaluation.
+(1) When using the lowest price
+technically acceptable (LPTA) approach,
+proposals are evaluated for technical
+acceptability only.
+(2) When using the tradeoff approach,
+the evaluation must include—
+(i) An assessment of each offeror’s
+ability to accomplish the technical
+requirements; and
+(ii) An evaluation of the relative
+strengths, deficiencies, significant
+weaknesses, and risks supporting
+proposal evaluation.
+(3) If teleworking is not prohibited,
+agencies must not unfavorably evaluate
+a proposal that includes telework unless
+the contracting officer executes a
+written determination in accordance
+with part 7.
+(c) Past performance evaluation.
+(1) No past performance information.
+An offeror without a record of relevant
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

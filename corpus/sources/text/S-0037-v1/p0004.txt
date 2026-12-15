@@ -1,0 +1,45 @@
+CAM Chapter 6
+
+6-102.2 Audit Approach **
+a. Incurred cost audits are usually performed on a contractor-wide basis. This approach
+recognizes the efficiency of first gaining an understanding of the adequacy of management and
+financial systems and controls combined with transaction testing across all business activities as
+opposed to testing costs applicable to all contracts.
+b. Periodic audits of relevant business systems serve to develop an appropriate
+understanding of systems and controls necessary to determine the nature and extent of
+transaction testing needed on individual incurred cost audits.
+c. For smaller contractors, separate audits of individual contractor business systems may
+not be necessary. An understanding of the contractor's relevant internal controls may be gained at
+the time of the final indirect cost audit or during other contract audits. The auditor's
+understanding of controls gained from these audits should be documented in the permanent file.
+d. Regardless of the audit approach, emphasis will be on determining the overall
+acceptability of the contractor's claimed costs with respect to:
+(1) reasonableness of nature and amount;
+(2) allocability and measurement pursuant to contract cost principles, CAS, GAAP,
+and practices appropriate to the circumstances; and
+(3) compliance with applicable contract cost limitations or exclusions, federal
+financial assistance award terms, and/or applicable cost principles. To ensure application of the
+appropriate clauses and cost principles, auditors must consider the award and clause applicability
+dates for the subject contracts or financial assistance (e.g., grants, agreements).
+e. Auditing incurred costs at multi-segment contractors where an incurred cost proposal
+covers more than one contractor location requires that audit responsibilities at each location be
+clearly defined and coordinated to ensure appropriate audit coverage and reduce the potential for
+duplication of audit effort.
+6-103 Audit Scope - Incurred Costs **
+a. The procedures and audit guidance presented in this chapter are applicable to all contract
+audits. However, the auditor must exercise professional judgment in selecting which procedures
+and techniques are appropriate in the circumstances. The scope of work necessary is a matter of
+audit judgment considering the contract auditing and reporting standards in the context of a
+variety of factors involved in a particular audit.
+b. When designing the audit procedures for audits of incurred costs, the auditor should also
+consider the guidance provided in other chapters.
+c. If the contractor has received a significant amount in Federal awards from a non-DoW
+agency, and the non-DoW agency is unwilling or unable to reimburse DCAA for its portion of
+DCAA’s incurred cost audit services, this may constitute a limitation on the scope of audit.
+d. There are some instances where advisory services would be performed on costs incurred
+on a contract. Some examples of these services would include preparation of risk-based
+sampling memorandums and unilateral rate memorandums, establishment of interim billing rates,
+processing of public vouchers, and providing customer assistance with reconciling final vouchers
+to settlement records. These services are covered in the Advisory Service Guidebook.
+Page 4 of 7
+

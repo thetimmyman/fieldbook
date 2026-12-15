@@ -1,0 +1,45 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(4) See PGI 215.404-70 and the Department of Defense Guidebook for
+Acquiring Commercial Items, Part B: Pricing Commercial Items, for more detaled
+procedures and guidance on obtaining data needed to determine fair and reasonable prices.
+PGI 215.403 Obtaining cost or pricing data.
+PGI 215.403-1 Data other than certified cost or pricing data.
+(b)(1) If certified cost or pricing data are not required by FAR 15.403-3 or 215.403-3(a)
+and there is no other means for the contracting officer to determine that prices are fair and
+reasonable, the offeror is required to submit “data other than certified cost or pricing data”
+(see definition at FAR 2.101). In accordance with FAR 15.403-1(b), the offeror must provide
+appropriate data on the prices at which the same or similar items have previously been sold,
+adequate for determining the reasonableness of the price. The following clarifies the
+requirements of this section—
+(i) Data other than certified cost or pricing data. When certified cost or pricing
+data are not required, obtain whatever data is necessary in order to determine the
+reasonableness of the price. The FAR defines this as “data other than certified cost or
+pricing data.” When TINA does not apply and there is no other means of determining that
+prices are fair and reasonable, obtain appropriate data on the prices at which the same or
+similar items have been sold previously, adequate for evaluating the reasonableness of the
+price. Sales data must be comparable to the quantities, capabilities, specifications, etc., of
+the product or service proposed. Sufficient steps must be taken to verify the integrity of the
+sales data, to include assistance from the Defense Contract Management Agency, the
+Defense Contract Audit Agency, and/or other agencies if required. See PGI 215.404-70 for
+more detailed procedures for obtaining data from offerors to determine price
+reasonableness.
+(ii) Previously been sold. Request offerors provide data related to prior sales (or
+“offered for sale”) in support of price reasonableness determinations.
+(iii) Adequacy of sales data for pricing. Determine if the prior sales data is
+sufficient for determining that prices are fair and reasonable. If the sales data is not
+sufficient, obtain additional data, including cost data if necessary. See PGI 215.404-70 for
+more detailed procedures for obtaining whatever data is needed to determine fair and
+reasonable prices.
+(c) Prepare a written request that clearly describes the required data, the reason the
+data is required to determine fair and reasonable pricing, and the due date for submission.
+Request data in the offeror’s existing format but require appropriate explanations if
+necessary to enable analysis (see FAR 15.105-4(b)(2)). When a request for proposal
+contains solicitation provision DFARS 252.215-7994, offerors are to respond to data
+requests within 10 days.
+Page 6 of 47
+

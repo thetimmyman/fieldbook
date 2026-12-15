@@ -1,0 +1,49 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(ii) Resolicit, allowing an additional period of at least 30 days for receipt
+of proposals; and
+(2) For competitive solicitations in which more than one potential offeror
+expressed an interest in an acquisition, but only one offer was ultimately received,
+follow the procedures at PGI 215.202-71(b)(2).
+(c) Fair and reasonable price and the requirement for additional cost or pricing
+data. For acquisitions that exceed the simplified acquisition threshold, if only one
+offer is received when competitive procedures were used and it is not necessary to
+resolicit in accordance with 215.202-71(b)(1), then the contracting officer must
+comply with the following:
+(1) If no additional cost or pricing data are required to determine through
+cost or price analysis that the offered price is fair and reasonable, the contracting
+officer must require that any cost or pricing data provided in the proposal be
+certified if the acquisition exceeds the certified cost or pricing data threshold and an
+exception to the requirement for certified cost or pricing data at FAR 15.403-2(b)(2)
+through (5) does not apply.
+(2) Otherwise, the contracting officer must obtain additional cost or pricing
+data to determine a fair and reasonable price. If the acquisition exceeds the
+certified cost or pricing data threshold and an exception to the requirement for
+certified cost or pricing data at FAR 15.403-2(b)(2) through (5) does not apply, the
+cost or pricing data must be certified.
+(3) If the contracting officer is still unable to determine that the offered
+price is fair and reasonable, the contracting officer must enter into negotiations
+with the offeror to establish a fair and reasonable price. The negotiated price
+should not exceed the offered price.
+(4) If the contracting officer is unable to negotiate a fair and reasonable
+price, see FAR 15.407(d).
+(d) Exceptions.
+(1) The requirements at 215.202-71(b) do not apply to—
+(i) Acquisitions at or below the simplified acquisition threshold;
+(ii) Acquisitions, as determined by the head of the contracting activity,
+in support of contingency or humanitarian or peacekeeping operations; to facilitate
+defense against or recovery from cyber, nuclear, biological, chemical, or radiological
+attack; to facilitate the provision of international disaster assistance; or to support
+response to an emergency or major disaster;
+(iii) Small business set-asides under FAR 19.104, set-asides offered and
+accepted into the 8(a) Program under FAR 19.108, or set-asides under the HUBZone
+Program (see FAR 19.105-2), the Service-Disabled Veteran-Owned Small Business
+Procurement Program (see FAR 19.106-2), or the Women-Owned Small Business
+Program (see FAR 19.107-2);
+(iv) Acquisitions of science and technology, as specified in 235.172;
+Page 15 of 67
+

@@ -1,0 +1,24 @@
+Figure 10: Budget Hierarchy and Summarization
+
+Attributes
+
+
+
+The sum of the control account budgets, SLPP budgets, UB, and MR reconcile and
+trace to the NCC plus the estimated cost of AUW.
+There is reconciliation of the TAB to the CBB/NCC plus the estimated cost of AUW
+for any recognized OTB.
+
+Typical Work Products
+
+
+
+
+
+Base contract and Modifications
+Program budget control logs
+Integrated Program Management Data and Analysis Report
+Management reports from cost tool
+
+Page 46 of 92
+

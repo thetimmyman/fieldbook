@@ -1,0 +1,45 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+SUBPART 242.74—TECHNICAL REPRESENTATION AT CONTRACTOR
+FACILITIES
+242.7400 General.
+(a) Program managers may determine that they need technical representation in
+contractor facilities to perform non-contract administration technical duties and to
+provide liaison, guidance, and assistance on systems and programs. In these cases, the
+program manager may assign technical representatives under the procedures in
+242.7401.
+(b) A technical representative is a representative of a DoD program, project, or
+system office performing non-contract administration technical duties at or near a
+contractor facility. A technical representative is not—
+or
+
+(1) A representative of a contract administration or contract audit component;
+(2) A contracting officer's representative (see 201.404).
+
+242.7401 Procedures.
+When the program, project, or system manager determines that a technical
+representative is required, follow the procedures at PGI 242.7401.
+SUBPART 242.75—CONTRACTOR ACCOUNTING SYSTEMS AND RELATED
+CONTROLS
+242.7501 Definitions.
+As used in this subpart—
+“Acceptable accounting system” means a system that complies with the system
+criteria in paragraph (c) of the clause at 252.242-7999, Accounting System
+Administration, to provide reasonable assurance that—
+(1) Applicable laws and regulations are complied with;
+(2) The accounting system and cost data are reliable;
+(3) Risk of misallocations and mischarges are minimized; and
+(4) Contract allocations and charges are consistent with billing procedures.
+“Accounting system” means the contractor’s system or systems for accounting
+methods, procedures, and controls established to gather, record, classify, analyze,
+summarize, interpret, and present accurate and timely financial data for reporting in
+compliance with applicable laws, regulations, and management decisions, and may
+include subsystems for specific areas such as indirect and other direct costs,
+compensation, billing, labor, and general information technology.
+242.7502 Policy.
+(a) Contractors receiving cost-reimbursement, incentive type, time-and-materials,
+or labor-hour contracts, or contracts which provide for progress payments based on costs
+Page 18 of 32
+

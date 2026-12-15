@@ -1,0 +1,225 @@
+37550
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+OFFICE OF MANAGEMENT AND
+BUDGET
+Office of Federal Procurement Policy
+DEPARTMENT OF DEFENSE
+GENERAL SERVICES
+ADMINISTRATION
+NATIONAL AERONAUTICS AND
+SPACE ADMINISTRATION
+48 CFR Parts 1, 2, 4, 33, 39, 40, 52, and
+53
+[FAR Case 2026–001, Docket No. FAR–
+2026–0001, Sequence No. 1]
+RIN 9000–AO86
+
+Federal Acquisition Regulation:
+Revolutionary Federal Acquisition
+Regulation Overhaul Parts 1, 2, 4, 33,
+39, 40, and 53
+AGENCY: Office of Federal Procurement
+
+Policy (OFPP), Office of Management
+and Budget (OMB); Department of
+Defense (DoD); General Services
+Administration (GSA); and National
+Aeronautics and Space Administration
+(NASA).
+ACTION: Proposed rule.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+SUMMARY: OFPP, DoD, GSA, and NASA
+
+(collectively referred to as the Federal
+Acquisition Regulatory Council or FAR
+Council) are proposing to amend the
+Federal Acquisition Regulation (FAR) to
+implement Executive Order (E.O.)
+14275, Restoring Common Sense to
+Federal Procurement. The E.O. directs
+the elimination of excessive acquisition
+regulations to stop the inefficient use of
+American taxpayer dollars. The FAR
+Council is issuing twelve proposed rules
+that collectively will streamline the FAR
+in its entirety. This rule proposes
+revisions to FAR parts 1, 2, 4, 33, 39, 40,
+52, and 53.
+DATES: Interested parties should submit
+written comments to the Regulatory
+Secretariat Division at the address
+shown below on or before July 23, 2026,
+to be considered in the formation of the
+final rule.
+ADDRESSES: Submit comments in
+response to FAR Case 2026–001 to the
+Federal eRulemaking portal at https://
+www.regulations.gov. Follow the
+instructions for sending comments.
+Instructions: Please submit comments
+only and cite ‘‘FAR Case 2026–001’’ in
+all correspondence related to this case.
+Include your name, company name (if
+any), and ‘‘FAR Case 2026–001’’ on any
+attached document. Comments received
+generally will be posted without change
+to https://www.regulations.gov,
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+including any personal and/or business
+confidential information provided.
+Public comments may be submitted as
+an individual, as an organization, or
+anonymously (see frequently asked
+questions at https://
+www.regulations.gov/faq). To confirm
+receipt of your comment(s), please
+check https://www.regulations.gov,
+approximately two to three days after
+submission to verify posting.
+Docket: For access to the docket to
+read background documents or
+comments received, go to https://
+www.regulations.gov/FAR-2026-001.
+FOR FURTHER INFORMATION CONTACT: For
+clarification of content, contact
+FARpolicy@gsa.gov or call 202–969–
+4075 and cite ‘‘FAR Case 2026–001.’’
+For information pertaining to status,
+publication schedules, or alternate
+instructions for submitting comments if
+https://www.regulations.gov cannot be
+used, contact the Regulatory Secretariat
+Division at 202–501–4755 or
+GSARegSec@gsa.gov. Please cite ‘‘FAR
+Case 2026–001.’’
+SUPPLEMENTARY INFORMATION:
+I. Background
+E.O. 14275, Restoring Common Sense
+to Federal Procurement (April 15, 2025),
+resets the foundation for Federal buying
+by requiring the FAR Council to
+produce a streamlined FAR that is
+simpler, clearer, and structured for
+speed. According to the E.O., the FAR
+has evolved from its original purpose
+(i.e., to establish uniform procedures
+across executive departments and
+agencies), into an excessive and
+overcomplicated regulatory framework
+and bureaucracy. While meant to
+‘‘deliver, on a timely basis, the best
+value product or service to the
+customer, while maintaining the
+public’s trust and fulfilling public
+policy objectives,’’ the FAR has become
+an expensive barrier to achieving those
+objectives. As a result, the E.O. directed
+the FAR Council and OMB to create an
+agile, effective, and efficient regulation
+that contains only provisions required
+by statute or essential to sound
+procurement.
+To implement E.O. 14275, OMB
+issued Memorandum M–25–26,
+Overhauling the Federal Acquisition
+Regulation, which announced the
+‘‘Revolutionary FAR Overhaul’’ (RFO)
+and created a roadmap for producing
+simpler regulations aligned to statute,
+rewritten in plain language, and
+including nonstatutory requirements
+that are necessary to conducting a sound
+procurement. The memorandum
+described a new streamlined vision for
+the FAR, to be maintained alongside
+
+PO 00000
+
+Frm 00002
+
+Fmt 4701
+
+Sfmt 4702
+
+nonregulatory governmentwide
+guidance to provide a common-sense
+authoritative foundation for nimble
+response and delivery of mission
+capability.
+This new vision represents a
+paradigm shift where over-engineered
+regulations designed for paperwork and
+compliance are replaced with
+streamlined regulations focused on core
+stewardship principles and
+nonregulatory guidance that will be
+used in concert with the streamlined
+FAR focused on proven buying
+strategies, critical thinking, market
+awareness (including to expand
+awareness of goods, products, and
+materials offered in the United States),
+and risk literacy to enhance workforce
+problem-solving. The significant
+reduction of unnecessary mandates is
+intended to clarify and reinforce the
+contracting officer’s discretion to
+determine the best way to apply policies
+and practices. The newly established,
+nonregulatory guidance, which has been
+inspired by acquisition innovation
+advocates, category managers, other
+experienced practitioners, and many
+years of feedback from the contractor
+community—is expected to facilitate
+contracting officers’ use of their
+discretion more efficiently and
+effectively to make smarter buying
+decisions.
+OMB Memorandum M–25–26 also
+directed the FAR Council to complete
+the regulatory overhaul in two phases,
+each with robust public input. The FAR
+Council conducted its phase one effort
+in fiscal year 2025 by issuing model
+class deviations to replace each part in
+the FAR until such time as formal
+rulemaking occurred. This proposed
+rule is one of a series that constitute the
+FAR Council’s phase two effort to obtain
+public comment through formal
+rulemaking.
+II. Discussion and Analysis
+A summary of proposed changes to
+existing parts 1, 2, 4, 33, 39, 40, 52 and
+53 are as follows:
+A. General
+1. General RFO updates. This
+proposed rule generally reorganizes the
+FAR parts into phases of acquisition and
+simplifies the text into plain language,
+where possible. The plain language
+efforts include changes to active voice,
+edits to improve readability, and
+reorganization to present information
+more logically. None of the plain
+language edits are intended to change
+existing FAR requirements. The
+rewriting of the entire FAR also required
+edits to harmonize the changes being
+proposed such as updating the cross-
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

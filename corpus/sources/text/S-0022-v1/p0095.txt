@@ -1,0 +1,75 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+programs;
+
+(8) The contractor has made minimal effort to initiate cost reduction
+(9) The contractor's cost proposal is inadequate;
+
+(10) The contractor has a record of cost overruns or another indication
+of unreliable cost estimates and lack of cost control; or
+(11) The contractor has a poor record of past performance.
+(B) The following may justify a value significantly below normal—
+(1) Reviews performed by the field contract administration offices
+disclose unsatisfactory management and internal control systems (e.g., quality assurance,
+property control, safety, security); or
+involvement.
+
+(2) The effort requires an unusually low degree of management
+
+(c) Contract type risk and working capital adjustment.
+(1) Description. The contract type risk factor focuses on the degree of cost risk
+accepted by the contractor under varying contract types. The working capital adjustment is
+an adjustment added to the profit objective for contract type risk. It only applies to fixed-
+price contracts that provide for progress payments. Though it uses a formula approach, it is
+not intended to be an exact calculation of the cost of working capital. Its purpose is to give
+general recognition to the contractor's cost of working capital under varying contract
+circumstances, financing policies, and the economic environment.
+(2) Determination. The following extract from the DD 1547 is annotated to explain
+the process.
+Item
+24a
+
+24b
+
+24c
+
+Contractor
+Risk Factors
+Contract Type Risk
+(based on incurred
+costs at the time of
+qualifying proposal
+submission)
+Contract Type Risk
+(based on
+Government
+estimated cost to
+complete)
+Totals
+Page 26 of 47
+
+Assigned
+Value
+(1)
+
+Base
+(2)(i)
+
+Profit
+Objective
+(3)
+
+(1)
+
+(2)(ii)
+
+(3)
+
+(3)
+
+(3)
+

@@ -1,0 +1,49 @@
+CAM Chapter 9
+9-704 Consistency and Regulation Requirements **
+In accordance with CAS 401, contractors must maintain strict consistency in estimating,
+accumulating, and reporting costs. The structural format used to build the proposal must mirror
+the contractor's actual accounting system. Furthermore, if any Advance Agreements under FAR
+Part 31 have been negotiated with the government regarding cost ceilings or specific rate
+structures, the contractor is legally bound to apply those agreed-upon limitations within their
+pricing proposal. The allowability and allocability of indirect costs are governed by FAR Part 31
+and CAS if applicable.
+
+9-800 Economic Price Adjustments **
+a. An Economic Price Adjustment (EPA) is a contractual pricing mechanism used during
+periods of economic uncertainty or extended performance to protect both the Government and
+the contractor from abnormal, uncontrollable wage and material price fluctuations, thereby
+preventing significant contractor losses or unintended windfall gains. Under FAR 16, EPAs are
+structured under three primary methods: (1) Established Prices (for basic commodities and
+standard commercial supplies based on published catalog/market rates), (2) Actual Costs (for
+contracts lacking major design/R&D where price adjustments track verified labor and material
+cost changes experienced during performance), and (3) Cost Indexes (linking adjustments to
+recognized external benchmarks, such as Bureau of Labor Statistics [BLS] labor and material
+indices, when actual movements fall outside established forecast bands).
+b. Contractors using EPA provisions must ensure that their accounting systems can clearly
+identify, segregate, and track specific economic cost changes separate from qualitative,
+quantitative, or scope-related variances. The baseline contract price and the EPA clause must
+share the exact same base period, and cost factors must not be double counted (i.e., inflation
+factors must not be backed into the base proposal while simultaneously claimed under the EPA
+clause). Additionally, adjustments are restricted solely to market-driven changes beyond the
+contractor's control, and for established-price and actual-cost methods, aggregate price increases
+are capped at a 10 percent ceiling above the original contract unit price unless formally modified
+by the Chief of the Contracting Office. See DCAA Guidebook “Economic Price Adjustments”
+for further details and guidance.
+
+9-900 Profit in Price Proposals **
+The Contracting Officer holds sole responsibility for establishing the pre-negotiation profit/fee
+objective and completing the required forms (e.g., DD Form 1547). The auditor's role is limited
+to providing factual observations on specific profit factors to assist the CO during negotiations.
+Auditors do not calculate profit percentages or opine on proposed profit.
+
+9-1000 Parametric Cost Estimates **
+9-1001 Cost Estimating Relationships and Model Validation **
+Parametric cost estimating has been defined as a technique employing one or more cost
+estimating relationships (CERs) to estimate costs associated with the development, manufacture,
+or modification of an end item. A CER expresses a quantifiable correlation between certain
+system costs and other system variables either of a cost or technical nature. CERs are said to
+represent the use of one or more independent variables to predict or estimate a dependent
+variable (e.g., cost). See the DCAA Guidebook “Parametric Estimating” for further details and
+
+Page 21 of 28
+

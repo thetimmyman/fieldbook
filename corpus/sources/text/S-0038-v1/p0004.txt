@@ -1,0 +1,100 @@
+CAM Chapter 8
+Number
+
+Cost Accounting Standard Description
+
+401
+
+Consistency in estimating, accumulating, and reporting costs
+
+402
+
+Consistency in allocating costs incurred for the same purpose
+
+403
+
+Allocation of home office expenses to segments
+
+404
+
+Removed and reserved effective August 7, 2026
+(formerly: Capitalization of tangible assets)
+
+405
+
+Accounting for unallowable costs
+
+406
+
+Cost accounting period
+
+407
+
+Removed and reserved effective October 1, 2026
+(formerly: Use of standard costs for direct material and direct labor)
+
+408
+
+Removed and reserved effective August 7, 2026
+(formerly: Accounting for costs of compensated personal absence)
+
+409
+
+Removed and reserved effective August 7, 2026
+(formerly: Depreciation of tangible capital assets)
+
+410
+
+Allocation of business unit G&A expenses to final cost objectives
+
+411
+
+Removed and reserved effective August 7, 2026
+(formerly: Accounting for acquisition costs of material)
+
+412
+
+Composition and measurement of pension cost
+
+413
+
+Adjustment and allocation of pension cost
+
+414
+
+Cost of money as an element of the cost of facilities capital
+
+415
+
+Accounting for the cost of deferred compensation
+
+416
+
+Accounting for insurance costs
+
+417
+
+Cost of money as an element of the cost of capital assets under construction
+
+418
+
+Allocation of direct and indirect costs
+
+420
+
+Accounting for IR&D costs and B&P costs
+
+8-103 Conformance of CAS to Generally Accepted Accounting Principles **
+Section 820 of the 2017 National Defense Authorization Act directed the CASB to conform
+CAS to Generally Accepted Accounting Principles (GAAP). The CASB identified seven CAS
+standards (CAS 404, 407, 408, 409, 411, 415, and 416) as most suitable for conformance because
+of their focus on measurement and assignment of costs to cost accounting periods. The CASB
+found CAS 404, 407, 408, 409, and 411 had nearly equivalent requirements as GAAP. The Board
+also found that, except for one requirement of CAS 404, four requirements of CAS 407, and
+three requirements of CAS 409, reliance on GAAP and existing requirements in other CAS and
+FAR adequately protects the Government’s interests. As a result, the CASB eliminated CAS 404,
+408, 409, and 411 effective August 7, 2026, and CAS 407 effective October 1, 2026, and they no
+longer apply to any contracts or subcontracts, regardless of the award date. The CASB kept four
+specific requirements from CAS 404 and 409 and transferred them to CAS 405 and kept four
+Page 4 of 6
+

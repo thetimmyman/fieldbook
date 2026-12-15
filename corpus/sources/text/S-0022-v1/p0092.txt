@@ -1,0 +1,39 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(2) A high degree of development or production concurrency.
+(iii) Below normal conditions.
+(A) The contracting officer may assign a lower than normal value in those
+cases where the technical risk is low. Indicators are—
+(1) Requirements are relatively simple;
+(2) Technology is not complex;
+(3) Efforts do not require highly skilled personnel;
+(4) Efforts are routine;
+(5) Programs are mature; or
+(6) Acquisition is a follow-on effort or a repetitive type acquisition.
+(B) The contracting officer may assign a value significantly below normal
+
+for—
+
+(1) Routine services;
+(2) Production of simple items;
+information; or
+
+(3) Rote entry or routine integration of Government-furnished
+(4) Simple operations with Government-furnished property.
+
+(iv) Technology incentive range.
+(A) The contracting officer may assign values within the technology
+incentive range when contract performance includes the introduction of new, significant
+technological innovation. Use the technology incentive range only for the most innovative
+contract efforts. Innovation may be in the form of—
+(1) Development or application of new technology that fundamentally
+changes the characteristics of an existing product or system and that results in increased
+technical performance, improved reliability, or reduced costs; or
+(2) New products or systems that contain significant technological
+advances over the products or systems they are replacing.
+Page 23 of 47
+

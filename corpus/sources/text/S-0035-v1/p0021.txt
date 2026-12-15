@@ -1,0 +1,246 @@
+59426
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+paragraphs that implement statute:
+Assignments, Disputes, Payment,
+Invoice, Compliance with laws unique
+to Government contracts, Unauthorized
+obligations, and Comptroller General
+examination of records.
+(iii) Remove the paragraph on
+Comptroller General examination of
+records if the agency head has waived
+this requirement according to the
+procedures for waivers of right to
+examination of records in part 25.
+(2) Include clauses prescribed in other
+parts of the FAR in contracts only if the
+clause is explicitly prescribed for
+commercial products and/or
+commercial services. Incorporate the
+clause as prescribed.
+(c) Waivers and deviations.
+(1) Waivers.
+(i) Agencies may waive or tailor
+provisions and clauses authorized for
+use in acquisitions for commercial
+products or commercial services if—
+(A) The provision or clause does not
+implement statute or Executive order;
+(B) The contracting officer determines
+the content to be inconsistent with
+customary commercial practice; and
+(C)(1) For individual acquisitions, the
+head of the contracting activity
+approves the waiver or tailoring; or
+(2) For a class of acquisitions, the
+senior procurement executive approves
+the waiver or tailoring.
+(ii) Agencies must—
+(A) Provide copies of class waivers for
+tailoring to the deviations to the Chair
+of the Civilian Agency Acquisition
+Council (for civilian agencies) or the
+Director of the Defense Acquisition
+Regulations System (for defense
+departments and agencies); and
+(B) Ensure that solicitations and
+contracts clearly indicate when a
+provision or clause has been tailored.
+(2) Deviations. Do not include
+provisions or clauses that are not
+explicitly prescribed for commercial
+products or commercial services, unless
+the agency issues an individual or class
+deviation according to part 1.
+Subpart 12.3—Postaward
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+12.301
+
+Notifications.
+
+(a) Posting requirements.
+(1) Comply with the award notice
+posting requirements in subpart 5.3.
+(2) Make the justifications required by
+12.102(b) for acquisitions valued over
+the SAT publicly available in
+accordance with 6.201.
+(b) Explanations for unsuccessful
+quoters. When using the simplified
+procedures at 12.201–1, upon request,
+provide a brief explanation of the award
+decision that explains why the
+unsuccessful quoter was not selected. If
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+an award notice was not required to be
+posted to the GPE, also provide the
+information that would be included in
+an award notice (see 5.301(c)).
+(c) Notifications and debriefings of
+unsuccessful offerors. When using the
+procedures in 12.201–2, follow the
+procedures in part 15 or 14 for
+notification of unsuccessful offerors and
+debriefings, as appropriate. When
+providing a debriefing, include the
+information listed at 52.212–1(e).
+12.302
+
+Subcontracts.
+
+See requirements for subcontracts for
+commercial products and commercial
+services in subpart 44.4.
+12.303
+
+Cancellations.
+
+(a) The Government may withdraw,
+amend, or cancel purchase orders by
+written notice to the supplier at any
+time before acceptance of the order
+occurs (see 12.201–1(b)).
+(b) If the supplier did not accept the
+purchase order in writing, request that
+the supplier provide written acceptance
+of the cancellation.
+(c) If the contractor does not accept
+the cancellation or claims that costs
+were incurred as a result of the
+contractor beginning performance under
+the purchase order, follow the
+procedures at 12.304 to terminate the
+purchase order.
+12.304
+
+Terminations.
+
+(a) General. Follow the procedures in
+this section and the termination
+paragraphs of the clause at 52.212–4,
+when terminating contracts for
+commercial products or commercial
+services. Do not use the procedures in
+part 49.
+(b) Termination for cause.
+(1) Before terminating a contract for
+cause, send a cure notice to the
+contractor, unless the reason for the
+termination is late delivery.
+(2) The Government’s rights include
+any remedy available to any buyer in
+the commercial marketplace. The
+Government’s preferred remedy is to
+acquire similar products or services
+from another contractor and charge the
+defaulted contractor for any excess
+reprocurement costs and any incidental
+or consequential damages incurred
+because of the termination.
+(3) When a termination for cause is
+appropriate, send the contractor a
+written notification regarding the
+termination. At a minimum, this
+notification must include—
+(i) A statement that the contract is
+terminated for cause;
+(ii) The reasons for the termination;
+(iii) Which remedies the Government
+intends to seek or date by which the
+
+PO 00000
+
+Frm 00022
+
+Fmt 4701
+
+Sfmt 4702
+
+Government will inform the contractor
+of the remedy; and
+(iv) A statement that the notice
+constitutes a final decision of the
+contracting officer, and that the
+contractor has the right to appeal under
+the Disputes clause.
+(4) Follow the procedures in part 42
+to report termination information to the
+Responsibility/Qualification
+Information in SAM.gov.
+(c) Termination for the Government’s
+convenience. When terminating for the
+Government’s convenience, the
+contractor may be entitled to certain
+payments. The parties should mutually
+agree upon the requirements of the
+termination proposal. Balance the
+Government’s need to obtain sufficient
+documentation to support payment to
+the contractor against the goal of having
+a simple and expeditious settlement.
+Subpart 12.4—Micro-Purchases
+12.401
+
+General.
+
+(a) Agency heads are encouraged to
+delegate micro-purchase authority (see
+part 1).
+(b) Micro-purchases do not require
+written provisions or clauses. This
+paragraph takes precedence over any
+other FAR requirement to the contrary
+but does not prohibit the use of any
+clause.
+(c) The security prohibitions and
+exclusions addressed at subpart 40.2
+apply to micro-purchases, unless an
+exception applies or waiver is granted
+according to that subpart. However, the
+provisions and clauses in that subpart
+are not used for micro-purchases.
+(d) Paragraph (s), Unauthorized
+Obligations, of the clause at 52.212–4,
+Terms and Conditions—Commercial
+Products and Commercial Services,
+automatically applies to any micro-
+purchase, including those made with
+the Governmentwide commercial
+purchase card. This clause prevents
+violations of the Anti-Deficiency Act (31
+U.S.C. 1341).
+12.402
+
+Purchase guidelines.
+
+(a) To the extent practicable,
+distribute micro-purchases equitably
+among qualified suppliers.
+(b) Micro-purchases may be awarded
+without soliciting competitive
+quotations if the contracting officer or
+individual appointed in accordance
+with 1.403–2(b) considers the price to
+be reasonable.
+(c) The administrative cost of
+verifying the reasonableness of the price
+for purchases may more than offset
+potential savings from detecting
+instances of overpricing. Therefore,
+action to verify price reasonableness
+need only be taken if there is—
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

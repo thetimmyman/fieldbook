@@ -1,0 +1,44 @@
+2.2
+
+GUIDELINE 2: DEFINE PROGRAM ORGANIZATIONAL BREAKDOWN
+STRUCTURE
+EVMS Category: Organization
+EIA Standard Guideline: 2.1b
+Identify the program organizational structure, including the major subcontractors,
+responsible for accomplishing the authorized work and define the organizational elements
+where work will be planned and controlled.
+DoD Strategic Intent
+Purpose of Guideline: To ensure the program manager identifies the appropriate program
+organizations responsible for accomplishing program work scope known as the
+organizational structure. The hierarchical alpha-numeric unique coding of the organization
+structure results in the Organizational Breakdown Structure (OBS).
+Management Value: An effective program organization, defined by the contractor PM at
+the onset of the contract, enhances management control of cost, schedule, and technical
+execution. Establishing and maintaining the organizational structure helps management
+focus on forming the most efficient organization by taking into consideration availability
+and capability of management and technical staff, including subcontractors, to achieve the
+program objectives.
+Intent of Guideline: The organizational structure displays the organizational relationships
+that are responsible for managing resources assigned to a program. It identifies which
+managers in the contractor’s program organizational structure are responsible for executing
+a specific scope of work consistent with their internal organizational structure of
+departments, units, teams, and major subcontractors. The program manager establishes a
+program organizational structure to reflect the assignment of management accountability
+and authority for all work supporting program objectives. The organizational structure is
+a direct representation of this hierarchy, as defined by the OBS, and describes the
+organization’s roles and responsibilities for each segment of work, including major
+subcontracted and inter-company work efforts.
+There are multiple types of program organizations (e.g., program teams, project matrix
+organizations, Integrated Product Teams (IPTs), functional organizations, etc.). When
+designating the internal organization responsible for managing the program efforts, the
+contractor must assign a program manager with sufficient authority and responsibility to
+ensure the performance of the authorized work. The manager assigned to subcontractor
+work must have full responsibility for the authorized work. Figure 2 illustrates an example
+of an organizational structure; however, there are multiple methods for developing this
+structure.
+The hierarchical organization structure with uniquely defined nomenclature results in the
+Organizational Breakdown Structure (OBS), which facilitates the framework for program
+management (see Guideline 4).
+
+Page 12 of 92
+

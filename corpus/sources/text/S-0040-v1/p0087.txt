@@ -1,0 +1,88 @@
+TERM
+ESTIMATE TO
+COMPLETE (ETC)
+ESTIMATED ACTUALS
+ESTIMATED COST
+(ESTIMATED ACTUAL)
+FORMAL
+REPROGRAMMING
+
+DEFINITION
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+
+FORWARD PRICING
+RATE AGREEMENT
+(FPRA)
+
+An agreement between a contractor and a government agency in which
+certain indirect rates are established for a specified period of time. These
+rates are estimates of costs and are used to price contracts and contract
+modifications.
+
+FORWARD PRICING
+RATE PROPOSAL
+(FPRP)
+
+A set of rates and factors established by the contractor and submitted to the
+Government for use bilaterally; by the contractor to price contracts and
+contract modifications.
+
+FREEZE PERIOD
+
+See reference (o)
+Per FAR Subpart 2.1: G&A expense means any management, financial,
+and other expense which is incurred by or allocated to a business unit and
+which is for the general management and administration of the business
+unit as a whole. G&A expense does not include those management
+expenses whose beneficial or causal relationship to cost objectives can be
+more directly measured by a base other than a cost input base representing
+the total activity of a business unit during a cost accounting period.
+A complete record of financial transactions over the life of a company.
+The ledger holds account information that is needed to prepare financial
+statements, and includes accounts for assets, liabilities, owners' equity,
+revenues, and expenses.
+
+GENERAL &
+ADMINISTRATIVE
+(G&A)
+
+GENERAL LEDGER
+GENERALLY
+ACCEPTED
+ACCOUNTING
+PRINCPLES (GAAP)
+
+The standard framework of guidelines for financial accounting used in any
+given jurisdiction; generally known as accounting standards or standard
+accounting practice.
+
+GROUPING, PEGGING,
+AND DISTRIBUTION
+
+Developed as a way to combine material requirements across projects for
+procurement, fabrication, and assembly purposes but still allow for exact
+cost assignment back to the originating requirement.
+
+HORIZONTAL
+INTEGRATION
+INDENTURED PARTS
+LIST
+INDIRECT COSTS
+INTER-COMPANY
+WORK
+INTEGRATED MASTER
+PLAN (IMP)
+
+See reference (o)
+See BOM
+Costs that cannot be identified specifically against a particular program or
+activity and are controlled and budgeted at a functional or organizational
+level.
+Inter-company work is effort (scope and schedule) under the control of a
+separate internal business component.
+See reference (o)
+Page 87 of 92
+

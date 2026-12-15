@@ -1,0 +1,48 @@
+4.1
+
+GUIDELINE 14: ASSESS PROGRESS
+EVMS Category: Progress Assessment and Data Collection
+EIA Standard Guideline: 2.3a
+Using predefined performance measurement criteria, status the schedule and assess
+physical progress to determine budget earned. Earned value for material items may not be
+credited earlier than the actual receipt of the material nor later than the consumption of the
+item.
+DoD Strategic Intent
+Purpose of Guideline: To ensure schedule status and assessment of physical progress are
+performed routinely as part of the business rhythm.
+Management Value: The accurate evaluation of performance demonstrates the progress
+achieved towards the key events, decision points, and milestones. This process provides
+managers with timely and accurate schedule status and credible early indications of
+program problems where there is a need to take corrective action.
+Intent of Guideline: Schedule status (time-based) and assessing physical progress (earned
+value) is updated in accordance with the business cycle based on the size, risk, and
+complexity of the program, but no less than monthly.
+
+
+Schedule status includes the following:
+o Progressing status of time-now (i.e., current period end) such that actual dates are
+recorded, forecast dates are updated (as required), and remaining duration of in-
+progress tasks is determined.
+o Identification and assessment of actual progress against the baseline plan (see
+Guidelines 9 and 10) and forecast (see Guideline 20).
+o Risk or Opportunities identifiable in the Integrated Master Schedule (IMS) are
+updated, as required.
+
+
+
+Physical progress includes the following:
+o Calculation of IMS activity physical progress as applicable.
+•
+Ensure IMS activity physical progress is consistent with inputs into
+Budgeted Cost for Work Performed (BCWP) calculations based upon
+related Earned Value Techniques in active and completed work packages.
+o To ensure integration between the IMS and the Performance Measurement Baseline
+(PMB) the schedule progress reporting period should align to the accounting
+period.
+
+The scheduling status and physical progress assessment initiates the generation of the
+critical path, near critical paths, and driving paths in determining the program’s overall
+duration (see Guidelines 5, 18, 20, and 23).
+
+Page 48 of 92
+

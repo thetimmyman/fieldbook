@@ -1,0 +1,49 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(b) In addition to the requirements of FAR 15.301-1(c), the minimum debriefing
+information must include the following:
+(1) For award of a contract in excess of $15 million and not in excess of $150
+million with a small business or nontraditional defense contractor, an option for the
+small business or nontraditional defense contractor to request disclosure of the
+agency’s written source selection decision document, redacted to protect the
+confidential and proprietary information of other offerors for the contract award.
+(2) For award of a contract in excess of $150 million, disclosure of the
+agency’s written source selection decision document, redacted to protect the
+confidential and proprietary information of other offerors for the contract award.
+(c) If the Government exercises the authority provided in 240.271-6, the
+notifications to unsuccessful offerors must not reveal any information that is
+determined to be withheld from disclosure in accordance with 10 U.S.C. 3252 (see
+240.271).
+215.301-71 Opportunity for follow-up questions.
+When providing a required postaward debriefing to successful and unsuccessful
+offerors in accordance with FAR 15.301-2, contracting officers must—
+(a) Provide an opportunity to submit additional written questions related to the
+required debriefing not later than 2 business days after receiving the postaward
+debriefing;
+(b) Respond in writing to timely submitted additional questions within 5
+business days after receipt of the questions; and
+(c) Not consider the postaward debriefing to be concluded until the later of—
+or
+
+(1) The date that the postaward debriefing is delivered, orally or in writing;
+
+(2) If additional written questions related to the debriefing are timely
+received, the date the agency delivers its written response.
+215.301-72 Solicitation provision.
+Insert the provision at 252.215-7996, Notification to Offerors—Postaward
+Debriefings, in competitive negotiated solicitations for contract awards valued at
+$15 million or more, including solicitations using FAR part 12 procedures for the
+acquisition of commercial products and commercial services.
+215.304-70 Voluntary disclosure of defective certified cost or pricing data
+after award.
+Use PGI 215.304-70 when a contractor voluntarily discloses defective pricing after
+contract award.
+215.305 Estimating systems.
+215.305-70 Disclosure, maintenance, and review requirements.
+(a) Definitions. As used in this section—
+Page 17 of 67
+

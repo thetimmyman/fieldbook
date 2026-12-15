@@ -1,0 +1,62 @@
+CAM Chapter 5
+
+objective of any audit, the auditor should be attentive to any condition which suggests that such a
+situation may exist. If such activity is suspected, the circumstances should be reported in
+accordance with Agency policy.
+5-105 Scope of Audit **
+a. The components of internal control and the relevant control objectives identified within the
+business systems listed above apply to every contractor and should be considered in the context
+of the following:
+•
+
+Contractor’s size;
+
+•
+
+Contractor’s organization and ownership characteristics;
+
+•
+
+Nature of the contractor’s business;
+
+•
+
+Diversity and complexity of the contractor’s operations;
+
+•
+
+Contractor’s methods of transmitting, processing, maintaining, and accessing
+information; and
+
+•
+
+Applicable legal and regulatory requirements.
+
+Smaller contractors may have less formal internal controls that accomplish these control
+objectives.
+b. If a full business system audit was previously performed, audit teams should leverage the
+information previously gathered from the contractor walk-through/demonstrations to the
+maximum extent possible and confirm whether there have been significant changes to any key
+internal controls supporting DFARS compliance. For key internal controls that have changed, the
+auditor should request a contractor walk-through and demonstration to gain an understanding.
+The auditor should leverage information from the prior audit where possible to prevent
+duplication and increase efficiency.
+Once a full business system audit has been performed, it should serve as a baseline for
+establishing the scope of subsequent audits of that system. In addition, subsequent audits should
+cover major system changes. This should include audit procedures to validate that the business
+system changes have controls in place to comply with the applicable DFARS business system
+(i.e., accounting, MMAS and estimating systems) criteria, FAR requirements, applicable laws
+and regulations, and contract terms.
+5-106 Determining if Relevant Control Objectives and Related Control Activities Exist
+**
+a. The auditor should identify those control objectives associated with the contractor’s
+compliance with the DFARS business systems requirements, applicable laws and regulations,
+and contract terms. If the control objectives are met there would be reasonable assurance that
+material errors or misstatements would be prevented or detected and corrected in a timely
+manner.
+b. The auditor should identify the control activities designed and implemented by the
+contractor to achieve compliance with the DFARS business system audit criteria and contract
+terms.
+c. After understanding the business system's key internal controls, the auditor must determine
+5 of 13
+

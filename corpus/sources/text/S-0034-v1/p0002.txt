@@ -1,0 +1,228 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+references. This aligns with the Federal
+plain language guidelines as directed by
+the Plain Writing Act of 2010 (5 U.S.C.
+301 note).
+2. Standardization of prescriptions.
+This rule proposes revisions to
+standardize prescriptions for provisions
+and clauses. These changes are intended
+to provide better clarity around the
+applicability of provisions and clauses
+such as whether they apply to
+commercial products and services.
+3. Use of ‘‘must’’ instead of ‘‘shall’’.
+Additional revisions are being proposed
+throughout the FAR text and FAR
+provisions and clauses to replace the
+use of the term ‘‘shall’’ with ‘‘must’’ or
+‘‘will,’’ as appropriate, to impose
+requirements.
+4. Non-statutory requirements.
+Section 4 of the E.O. required
+amendments to the FAR to ensure it
+contains only provisions that are
+required by statute or that are otherwise
+necessary to support simplicity and
+usability, strengthen the efficacy of the
+procurement system, or protect
+economic or national security. The FAR
+Council reviewed all non-statutory
+requirements to determine if they are
+still relevant and essential to sound
+procurement in today’s contracting
+environment based on the criteria from
+section 4 of the E.O. The proposed rule
+retains non-statutory requirements that
+further one or more of the elements of
+sound procurements, including those
+requirements that serve as guardrails to
+protecting taxpayer interests and
+promote taxpayer confidence in the
+procurement system. Non-statutory
+requirements that were beneficial but
+not essential were retained in the non-
+regulatory guidance documents. Other
+non-statutory requirements that did not
+meet these standards were removed.
+The Council considered the extent to
+which regulation is the most efficient
+means for capturing the benefit of the
+policy. For example, most ‘‘how to’’
+requirements were found to be more
+appropriately suited for non-regulatory
+coverage which better enables a
+contracting officer to use discretion in
+determining the application of a strategy
+to a given situation and limits the risk
+of overapplication, which can create
+wasteful burden on the contracting
+parties.
+As part of the RFO, the FAR Council
+has created a number of non-regulatory
+resources, including the FAR
+Companion, which provides insight
+from experienced practitioners across
+the government on using more
+streamlined practices and processes.
+The migration of significant coverage to
+non-regulatory guidance is intended to
+ensure that the benefits of the policy are
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+not outweighed by the compliance
+burden of a more rigidly written
+regulation that is prone to application in
+an overly broad manner. This approach
+was explained to the public in a set of
+‘‘frequently asked questions’’ that were
+posted on the Revolutionary FAR
+Overhaul homepage shortly after the
+initiative was launched.
+B. Summary of Changes to FAR Part 1
+1. Guiding principles
+Proposed revisions to the guiding
+principles in FAR 1.102 prioritize a
+‘‘mission first’’ approach, positioning it
+as the paramount principle of the
+Federal Acquisition Regulations System.
+This ensures that all acquisition
+activities are directly aligned with
+achieving the agency’s overarching
+objectives and serving the public
+interest.
+The proposed changes also elevate the
+importance of fiscal responsibility by
+prioritizing the best use of taxpayer
+dollars, which includes price
+preferences and incentives for
+domestically sourced goods and
+services. This principle underscores a
+commitment to ‘‘Buy American’’ laws,
+efficiency, cost-effectiveness, and
+accountability in all spending.
+Concurrently, the proposed changes
+recognize that timely acquisition and
+delivery are often essential for mission
+success.
+The guiding principles retain a strong
+emphasis on satisfying the customer,
+ensuring that the needs and
+expectations of the end-users are met
+with high-quality products and services.
+It continues to encourage the
+maximization of commercial products
+and commercial services. It also
+continues to promote competition,
+recognizing it as a vital mechanism for
+driving innovation, achieving better
+value, while prioritizing participation of
+domestic suppliers to foster a resilient
+and competitive American industrial
+base. Finally, it encourages innovation,
+urging agencies to explore and adopt
+new technologies, processes, and
+approaches that can lead to more
+efficient, effective, and transformative
+outcomes in government contracting.
+2. Forms
+i. Relocation of FAR part 53, Forms.
+This rule proposes to relocate all
+information pertaining to forms from its
+current placement in FAR part 53,
+Forms to FAR part 1, Federal
+Acquisition Regulations System,
+specifically to the new proposed FAR
+subpart 1.6, Forms. This strategic move
+is designed to further enhance the
+consolidation of related information, by
+
+PO 00000
+
+Frm 00003
+
+Fmt 4701
+
+Sfmt 4702
+
+37551
+
+creating a more deliberate, logical, and
+user-friendly framework that fosters
+greater efficiency.
+ii. Summary of changes to forms. This
+proposed rule directs the acquisition
+community to a new centralized website
+(see https://acquisition.gov/FARforms)
+as the authoritative repository for all
+acquisition related forms. As a result, to
+update the list of forms, the FAR no
+longer needs to be amended through the
+formal rulemaking process. This reduces
+the administrative burden on the FAR
+Council and increases the Government’s
+ability to quickly keep the list of forms
+up-to-date. The ‘‘Forms List’’ referenced
+in FAR 1.602(b) now performs the
+prescriptive function previously
+handled throughout FAR subparts 53.2
+and 53.3, shifting the FAR’s role from a
+static, self-contained text to a dynamic
+system that points to live, authoritative
+resources. The proposed change
+simplifies user access to the forms and
+forms-related information. The notice
+and comment process for substantive
+changes to forms prescribed by the FAR
+remains unchanged.
+3. Federal Acquisition Regulatory
+Council (FAR Council)
+This rule proposes to update the FAR
+Council consistent with 41 U.S.C.
+chapter 13, to add the Administrator for
+Federal Procurement Policy.
+4. Regulatory Sunset
+Consistent with section 6 of E.O.
+14275, this rule proposes to add a new
+regulatory sunset requirement to the
+FAR. A regulatory sunset establishes a
+process to review sections, provisions
+and clauses in the FAR, and identify
+those policies that are no longer
+required or are outdated and can be
+removed from regulation through
+rulemaking. This policy serves as a
+built-in mechanism to prevent the
+accumulation of outdated or
+unnecessary regulations and to
+encourage regular review of the
+regulatory framework.
+To facilitate the implementation of
+the regulatory sunset, the FAR Council
+anticipates standardizing this process by
+issuing a future proposed rule at regular
+timed increments requesting public
+input on policies that should be
+reviewed and considered for sunset.
+This process aims to ensure public
+input helps drive the determination of
+what should be sunset.
+Sections, provisions and clauses do
+not expire until removed from the Code
+of Federal Regulations through
+rulemaking unless an expiration date is
+otherwise noted inside a clause. The
+FAR Council may indicate through
+rulemaking the Government’s intent not
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

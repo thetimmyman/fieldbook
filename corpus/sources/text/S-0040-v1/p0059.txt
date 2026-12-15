@@ -1,0 +1,48 @@
+The analysis and reporting of cost and schedule variances by the control account manager
+will identify the type and magnitude of the variance (i.e., the value of schedule variance
+and cost variance) and contain the following information for management evaluation:
+
+
+Explanation of root cause(s) of the variance.
+o Schedule variance analysis addresses the schedule drivers, which includes analysis
+of the integrated network schedule(s). This is done to determine the status of
+specific activities, milestones, and critical events and to identify the factors
+contributing to the dollarized and time-based schedule variance.
+o Cost variance analysis addresses the cost drivers, which may include both direct
+and indirect components, for management visibility (see Guideline 19 for Indirect
+Cost Variance Analysis).
+o For analyzing labor cost variance relative to rate and volume variances, the
+formulas are:
+ Rate Variance = (Budget Rate - Actual Rate) x Actual Hours
+ Volume Variance = (Earned Hours - Actual hours) x Budget Rate
+ Labor Cost Variance = Rate Variance + Volume Variance
+ Note: Budget Rate = Earned Rate and Volume = Efficiency
+o For analyzing a material cost variance relative to price and usage variances,
+the formulas are:
+ Price Variance = (Budget Price - Actual Price) x Actual Quantity
+ Usage Variance = (Earned Quantity - Actual Quantity) x Budget
+Price
+ Material Cost Variance = Price Variance + Usage Variance
+
+
+
+Impact of the variance on the program including:
+o For schedule variance, impact to the critical path (e.g., a delay in a critical activity’s
+completion affects the program completion), contractual milestones, and delivery
+dates.
+o Cost, schedule, and technical impact(s) on the control account, other dependent
+control accounts, work breakdown structure elements, and the total program.
+o Impact on the Estimates to Complete (ETC)/Estimates at Completion (EAC).
+
+
+
+Identification of Corrective action:
+o Corrective actions are based on analysis of root cause and must address mitigation
+of impacts, status of implementation, and closure.
+o If corrective action is not taken, then explain how the impact will not adversely
+affect accomplishment of program objectives (see Guideline 22).
+o If variances are unrecoverable, an explanation of the impact on the program is
+necessary (see Guideline 23).
+
+Page 59 of 92
+

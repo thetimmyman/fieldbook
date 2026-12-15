@@ -1,0 +1,229 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37564
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+Greater Efficiency and Faster
+Acquisitions. By streamlining complex,
+often redundant, security requirements
+from parts 4, 25, and 40 into a single,
+logically organized part 40, the process
+for acquisition professionals is
+simplified. This ‘‘common sense’’
+approach reduces administrative
+burdens and the time it takes to award
+contracts, allowing Government
+agencies to acquire necessary goods and
+services more quickly and efficiently.
+Reorganizing the content and
+consolidating information allows
+contractors and the acquisition
+workforce to better understand how
+current prohibitions are related,
+reducing the burden on the Government
+workforce and contractors while
+improving national security.
+Covered Procurement Actions.
+This rule will allow executive
+agencies to use the authorities in 41
+U.S.C. 4713 to exclude certain products,
+services, or sources from the Federal
+supply chain to protect national
+security. Foreign adversaries are
+increasingly creating and exploiting
+vulnerabilities in information and
+communications technology to commit
+malicious cyber-enabled attacks,
+including economic espionage against
+the United States and its citizens.
+Vulnerabilities may be introduced
+during any phase of the product or
+service life cycle: design, development
+and production, distribution,
+acquisition and deployment,
+maintenance, and disposal. This rule
+helps mitigate these supply chain risks
+by ensuring agencies can address these
+national security risks by excluding
+products, services, or sources through a
+covered procurement action. Excluding
+specific sources, services, or sources is
+an important tool for addressing these
+national security risks, because there are
+specific risks that cannot be mitigated
+through additional security controls
+being applied and can only be mitigated
+by complete exclusion.
+Telecommunications and Video
+Surveillance Equipment Prohibition.
+This rule incorporates several updates
+to the prohibition requirements from the
+interim rules such as clarifying
+definitions, exceptions, and the scope of
+the rule that will reduce burden on both
+the public and Government. For
+example, the rule clarifies what
+activities are not considered use of
+covered telecommunications equipment
+or services for purposes of this specific
+prohibition. The rule also proposes
+definitions for telecommunications
+equipment, telecommunications
+services, video surveillance equipment,
+video surveillance services, and system.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+2. CUI Requirements
+Uniform Cybersecurity Practices.
+Establishing uniform requirements for
+how the acquisition workforce and
+Federal contractors manage CUI will
+significantly improve the Government
+and Federal contractors’ ability to
+protect Federal information and
+information systems from criminals and
+our adversaries. Absent the uniform
+approach proposed in this rule, agencies
+will continue to employ ad hoc, agency-
+specific policies to manage this
+information, an approach that can cause
+agencies to mark and handle
+information inconsistently and
+inefficiently. While waivers may be
+applied in some circumstances, this rule
+is intended to establish a
+Governmentwide baseline that will lead
+to more effective implementation of
+protections for this sensitive
+information by the acquisition
+workforce and contractors. More
+effective implementation of
+requirements for identifying and
+marking CUI will reduce scenarios in
+which contractors may not realize the
+information that they are handling is
+sensitive information that must be
+safeguarded.
+Protection From Potential Financial
+Impacts of CUI Incidents. Failure to
+adopt these basic cybersecurity
+requirements can have a substantial
+financial impact on a business. There
+have been many analyses regarding the
+cost of cybersecurity incidents and the
+estimates vary widely. In order to
+establish a defensible set of cost and
+loss data that is suitable for the analysis
+of cybersecurity incident costs in the
+Federal sector, the Cyber Security and
+Infrastructure Security Agency (CISA)
+Office of the Chief Economist (OCE), in
+the Department of Homeland Security,
+reviewed a broad range of cyber cost
+and loss studies and presented an
+analysis of the per-incident, aggregate,
+and scenario-based estimates of cyber
+loss. On October 26, 2020, the CISA
+OCE released a report (https://
+www.cisa.gov/sites/default/files/2024-
+10/CISA-OCE%20Cost%20of%20Cyber
+%20Incidents%20Study_508.pdf) with
+the results of their analyses and a
+summary of per-incident loss estimates
+available in the most widely cited
+published research, commercial
+datasets, and industry reports. OCE
+estimated the median cost of a
+cybersecurity incident cited in the
+surveyed publications ranged from $0.5
+to $1.6 million. The maximum cost per
+incident cited ranged from $11.7 million
+to greater than $1 billion. The CISA OCE
+acknowledges in its report that the
+differences in the assumptions,
+
+PO 00000
+
+Frm 00016
+
+Fmt 4701
+
+Sfmt 4702
+
+approaches to data collection, and
+specific incidents included in the
+datasets for the above sources result in
+a high degree of variability among the
+loss estimates.
+Increased Protection of Sensitive
+Information. Given the potential
+financial impacts a CUI incident may
+have on companies and individuals, it
+is imperative that Federal contractors
+who are entrusted with sensitive
+information in the performance of
+Government contracts adopt the basic
+cybersecurity hygiene requirements
+outlined in this rule. This increased
+baseline of cybersecurity hygiene across
+Federal contractors will reduce the
+number of incidents that have the
+potential to place sensitive information
+at risk and pose serious threats to
+individuals, Federal operations and
+assets, and the contractors themselves.
+For the remaining incidents that may
+occur, the requirement for contractors to
+report CUI incidents will allow the
+Federal Government to have appropriate
+situational awareness, quickly respond
+to the incident, and reduce the impact
+of the event.
+7. FAR Part 53
+Creating a centralized FAR forms list
+on www.acquisition.gov and referencing
+it in the new FAR subpart 1.6 (where
+the existing FAR part 53 is moving)
+simplifies user access to the forms and
+forms-related information. This change
+allows the list of forms to be updated
+outside the formal rulemaking process,
+reducing the FAR Council’s
+administrative burden and speeding up
+Government updates.
+V. Executive Orders 12866 and 13563
+Executive Orders (E.O.s) 12866 and
+13563 direct agencies to assess the costs
+and benefits of available regulatory
+alternatives and, if regulation is
+necessary, to select regulatory
+approaches that maximize net benefits
+(including potential economic,
+environmental, public health and safety
+effects, distributive impacts, and
+equity). E.O. 13563 emphasizes the
+importance of quantifying both costs
+and benefits, of reducing costs, of
+harmonizing rules, and of promoting
+flexibility. This is a significant
+regulatory action and, therefore, was
+subject to review under Section 6(b) of
+E.O. 12866, Regulatory Planning and
+Review, dated September 30, 1993.
+VI. Executive Order 14192
+This rule is subject to E.O. 14192,
+Unleashing Prosperity Through
+Deregulation. This proposed rule, if
+finalized, is not anticipated to be an
+E.O. 14192 regulatory action because it
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

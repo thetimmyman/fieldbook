@@ -1,0 +1,226 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+protests to the head of the contracting
+activity. This is expected to create
+additional burden on agencies to
+capture and track this information.
+However, this information is expected
+to result in improved economy and
+efficiency in Federal procurement in the
+long-term. Capturing and tracking this
+information increases agency awareness
+of protest issues and enables the
+Government to systematically elevate
+protest issues, and more effectively
+address concerns raised by protesters.
+This internal reporting mechanism
+strengthens the agency’s ability to
+capture more comprehensive protest
+data, which is essential for informed
+decision making. For example, this data
+will enable agency management to
+identify agency-specific trends in
+protest issues and develop agency-wide
+actions to address them. Taken together
+this enhanced transparency and
+management oversight directly increases
+protestor confidence in the fairness and
+responsiveness of the agency protest
+process.
+For protests reviewed above the
+contracting officer, this rule proposes a
+significant enhancement by allowing the
+disclosure of a redacted copy of the
+agency’s final technical evaluation of
+the protester’s proposal and a redacted
+copy of the source selection decision.
+This disclosure will increase
+transparency and build credibility in the
+agency protest process. Additionally,
+producing these documents can reduce
+the number of protest grounds or render
+the protest moot. Most protests are filed
+with limited information. Insight into
+their evaluation and the award decision
+replaces guesswork with facts,
+eliminating the ‘‘information gap’’
+which could lead to the withdrawal or
+dismissal of the protest. This coupled
+with the existing benefits of faster
+protest resolution time for agency
+protests, (35 days for agency protests
+versus 100 or more days for GAO
+protests) are expected to reduce
+disruptions in the acquisition process.
+For example, because protest of a
+contract award generally requires the
+agency to stay performance of the
+awarded contract pending resolution of
+the protest, faster protest resolution
+enables the agency to benefit from
+contract performance sooner.
+Consequently, these benefits are
+expected to lead to a reduction in
+litigation costs for both the Government
+and industry.
+C. Streamlining Government
+Accountability Office (GAO) Protest
+Regulatory Text
+This proposed rule removes
+regulatory text that repeats or
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+summarizes GAO protest regulations
+and instead points contracting officers
+directly to the applicable GAO
+regulations at 4 CFR part 21. These
+changes make this section of the FAR
+more concise, clear, and easier to
+navigate. This is a critical benefit as it
+minimizes the risk of legal
+discrepancies between the different
+regulatory bodies, reduces the
+administrative burden on contracting
+officers, and lowers the long-term need
+for additional rulemaking to harmonize
+duplicative text.
+5. FAR Part 39
+This proposed rule, if finalized, is not
+expected to have a significant impact on
+contractors or subcontracts.
+A. Duplicative Privacy and Security
+Safeguards
+This proposed rule seeks to remove
+the requirements of FAR 39.105, Privacy
+and FAR clause 52.239–1, Privacy or
+security safeguards, since these
+requirements are addressed elsewhere
+in the FAR. Security controls that
+safeguard publication or disclosure are
+covered in FAR 53.240–3 Security
+Prohibitions and Exclusions, and other
+external controls exist that restrict
+disclosure of certain information and
+provide safeguards for Federal
+information systems (e.g., PM–1:
+Information Security Program Plan and
+SR–2: Supply Chain Risk Management
+Plan). These changes directly contribute
+to increased clarity and readability for
+both contracting officers and contractors
+leading to reduced administrative
+burden as contracting officers and
+contractors no longer need to reconcile
+overlapping requirements. Furthermore,
+by pointing to external control plans
+that are updated outside of the lengthy
+rulemaking process, ensuring security
+and privacy safeguards remain current
+and responsive to an evolving
+environment.
+B. PNT Services
+This proposed rule, if finalized, is not
+expected to have a significant impact on
+contractors or subcontractors. This
+proposed rule primarily relates to
+internal Government business practices
+as it enhances acquisition planning
+regarding PNT services. These changes
+in the FAR will provide acquisition
+planners better guidance on how to
+assess for PNT dependencies, capture
+PNT operational requirements, and
+account for needed PNT resiliency. This
+guidance will provide contractors with
+a better understanding of such
+considerations in Government
+acquisitions for products, systems, or
+services dependent on PNT services.
+
+PO 00000
+
+Frm 00015
+
+Fmt 4701
+
+Sfmt 4702
+
+37563
+
+C. NICE Framework
+This rule proposes to require agencies
+to become familiar with the NICE
+Framework provided in NIST Special
+Publication 800–181 and additional
+tools to implement it at https://
+www.nist.gov/nice/framework to
+describe the cybersecurity workforce
+tasks, knowledge, skills, and work roles
+when procuring information technology
+support services and cybersecurity
+support services. Agencies are expected
+to verify that offers, quotes, and
+reporting requirements (e.g., contract
+deliverables) align with the NICE
+Framework. By using the NICE
+Framework to describe cybersecurity
+workforce tasks, knowledge, skills, and
+work roles, the proposed changes would
+create a common standard which would
+provide contractors with clearer and
+more standardized requirements in
+solicitations. This clarity reduces
+ambiguity and allows contractors to
+better tailor their offers and proposals to
+the Government’s exact needs.
+This rule requires contractors to
+ensure contract deliverables are
+consistent with the NICE Framework
+when specified for the acquisition of
+information technology support services
+and cybersecurity support services. This
+change also provides contractors with a
+consistent roadmap for internal training
+and workforce development. By aligning
+their talent pool with the NICE
+Framework, contractors can more
+efficiently invest in and maintain a
+qualified workforce capable of meeting
+Federal contract requirements across
+multiple agencies.
+6. FAR Part 40
+1. Security Exclusions and Prohibitions
+Improved National Security. Part 40
+consolidates and strengthens regulations
+that prohibit contracting with entities
+that pose security risks (e.g., certain
+Chinese telecommunications
+companies, Kaspersky Lab, TikTok) and
+creates a single ‘‘do not buy’’ list. This
+directly protects federal information
+systems and critical infrastructure from
+foreign threats, which in turn enhances
+overall public safety and security.
+Enhanced Clarity and Compliance.
+The use of plain language and the
+consolidation of numerous provisions
+and clauses into fewer, more
+comprehensive ones (e.g., merging five
+separate provisions into one provision,
+and seven separate clauses to one
+clause) reduces confusion for
+contractors. This clarity helps ensure
+higher compliance rates and more
+secure contracts across the Federal
+Government.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

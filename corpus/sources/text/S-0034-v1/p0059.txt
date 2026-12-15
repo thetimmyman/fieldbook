@@ -1,0 +1,251 @@
+37608
+40.303
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+Covered Federal information.
+
+40.303–1
+
+Applicability.
+
+This section applies to all
+acquisitions, including acquisitions of
+commercial products or commercial
+services when a contractor may handle
+covered Federal information or a
+contractor’s information system may
+contain covered Federal information.
+40.303–2
+
+Contract clause.
+
+Insert the clause at 52.240–5, Covered
+Federal Information, in solicitations and
+contracts including those for
+commercial products and commercial
+services when the contractor or a
+subcontractor at any tier may handle
+covered Federal information.
+40.304
+(CUI).
+
+Controlled unclassified information
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+40.304–1
+
+Definitions.
+
+As used in this section—
+Authorized holder is an individual,
+agency, organization (e.g., contractor), or
+group of users that is permitted to
+handle CUI, in accordance with this
+part.
+CUI Basic means the subset of CUI for
+which the authorizing law, regulation,
+or Governmentwide policy does not set
+out specific handling or dissemination
+controls. CUI Basic must be handled
+according to the uniform set of controls
+set forth in 32 CFR part 2002 and the
+CUI Registry.
+CUI Categories means those types of
+information for which laws, regulations,
+or Governmentwide policies require or
+permit agencies to exercise safeguarding
+or dissemination controls, and which
+has been listed in the CUI Registry.
+CUI incident means unauthorized
+disclosure, improper modification,
+improper destruction of CUI, in any
+form or medium, or unauthorized access
+to the information system on which the
+CUI resides. Improper handling of CUI
+(e.g., unmarked or mismarked CUI) is
+not a CUI incident unless the improper
+handling has resulted in an
+unauthorized disclosure, improper
+modification, or improper destruction of
+CUI.
+CUI Registry means the online
+repository for all information, guidance,
+policy, and requirements on handling
+CUI. Among other information, the CUI
+Registry identifies all approved CUI
+categories and subcategories, provides
+general descriptions for each, identifies
+the basis for controls, establishes
+markings, and includes guidance on
+handling procedures (see https://
+www.archives.gov/cui).
+CUI Specified means the subset of CUI
+for which the authorizing law,
+regulation, or Governmentwide policy
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+contains specific handling controls that
+it requires or permits agencies to use
+and that differ from those for CUI Basic.
+The CUI Registry indicates which laws,
+regulations, and Governmentwide
+policies include such specific
+requirements.
+Lawful Government purpose means
+any activity, mission, function,
+operation, or endeavor that the
+Government authorizes or recognizes as
+within the scope of its legal authorities
+or the legal authorities of non-executive
+branch entities such as State and local
+law enforcement.
+Limited dissemination control means
+any control identified on the CUI
+Registry that agencies may use to limit
+or specify CUI dissemination.
+On behalf of an agency means a
+contractor uses or operates an
+information system or maintains or
+collects information for the purpose of
+processing, storing, or transmitting
+Federal information, and those activities
+are not incidental to providing a service
+or product to the Government.
+Unauthorized disclosure means when
+an authorized holder of CUI
+intentionally or unintentionally
+discloses, accesses, or observes CUI
+without a lawful Government purpose,
+in violation of restrictions imposed by
+safeguarding or dissemination controls,
+or contrary to limited dissemination
+controls.
+40.304–2
+
+Authorities.
+
+(a) Executive Order 13556 of
+November 4, 2010, entitled ‘‘Controlled
+Unclassified Information.’’
+(b) 32 CFR part 2002, Controlled
+Classified Information (CUI).
+40.304–3
+
+Applicability.
+
+(a) The requirements for handling CUI
+in this section apply when an offeror or
+contractor is expected to handle CUI,
+including instances when CUI resides
+on or transits through contractor
+information systems or within
+contractor facilities.
+(b) The CUI requirements in the
+clause at 52.240–7, Controlled
+Unclassified Information, and SF XXX
+only apply when CUI will be involved
+in the contract. Offerors and contractors
+whose performance does not involve
+CUI will not be required to receive a
+Standard Form XXX and will not be
+subject to the requirements of FAR
+52.240–6 or 52.240–7.
+40.304–4
+
+Policy.
+
+(a) The requiring activity will identify
+any CUI in the SF XXX, Controlled
+Unclassified Information (CUI)
+Requirements, which must be
+incorporated in the contract. Contractors
+
+PO 00000
+
+Frm 00060
+
+Fmt 4701
+
+Sfmt 4702
+
+are required to safeguard only the CUI
+that is identified in the SF XXX.
+However, see 52.240–7(c).
+(b) Applicable CUI requirements can
+be waived by the Government in
+accordance with 32 CFR 2002.38.
+40.304–5
+
+Procedures.
+
+(a) For each requirement, except those
+exclusively for the acquisition of
+commercially available off-the-shelf
+items, the contracting officer must
+obtain from the requiring activity an SF
+XXX that—
+(1) Identifies what CUI is involved in
+the contract; and
+(2) Specifies if and how the contractor
+is to identify and mark CUI involved in
+the contract (e.g., when the contractor is
+generating or developing the CUI, or
+when the purpose of the contract is to
+mark CUI).
+(b)(1) If the contracting officer has a
+reason to question the information on
+the SF XXX, the contracting officer must
+request that the requiring activity verify
+that the SF XXX is accurate.
+(2) If the requiring activity has marked
+the ‘‘Yes’’ box in Part A of SF XXX, the
+contracting officer must incorporate the
+SF in the solicitation and contract and
+the clause at 52.240–7, as prescribed at
+40.304–6, to communicate requirements
+for handling CUI during contract
+performance.
+(3) If the requiring activity has marked
+the ‘‘No’’ box in Part A of SF XXX, the
+contracting officer must include in the
+contract file a copy of the SF XXX.
+(c) If the requiring activity states that
+there should be controlled access to the
+contents of the SF XXX or the SF XXX
+is marked as CUI itself, contracting
+officers must follow agency procedures
+for handling the SF XXX.
+(d) If the contracting officer is notified
+or otherwise discovers that there is, or
+potentially could be CUI involved in the
+contract and it was not properly
+identified on an SF XXX, the
+contracting officer must coordinate with
+the requiring activity to determine if the
+information is CUI. If the agency
+determines that the information is CUI,
+then the agency must take the following
+steps:
+(1) If the agency wants the contractor
+to handle this kind of CUI during
+performance of the contract, the
+contracting officer must—
+(i) Coordinate with the requiring
+activity to have the SF XXX updated
+and CUI marked;
+(ii) Modify the contract to incorporate
+the new SF XXX and, if CUI was not
+previously anticipated under the
+contract, to incorporate the clause at
+52.240–7; and
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

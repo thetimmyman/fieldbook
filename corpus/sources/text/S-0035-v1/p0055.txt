@@ -1,0 +1,256 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+59460
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+(D) Contractor point of contact; and
+(ii) Provide a copy of the remittance and
+supporting documentation to the Contracting
+Officer.
+(5) Interest.
+(i) All amounts that become payable by the
+Contractor to the Government under this
+contract will bear simple interest from the
+date due until paid unless paid within 30
+days of becoming due. The interest rate will
+be the interest rate established by the
+Secretary of the Treasury as provided in 41
+U.S.C. 7109, which is applicable to the
+period in which the amount becomes due, as
+provided in (i)(6)(v) of this clause, and then
+at the rate applicable for each 6-month period
+as fixed by the Secretary until the amount is
+paid.
+(ii) The Government may issue a demand
+for payment to the Contractor upon finding
+a debt is due under the contract.
+(iii) Final decisions. The Contracting
+Officer will issue a final decision as required
+by FAR part 33 if—
+(A) The Contracting Officer and the
+Contractor are unable to reach agreement on
+the existence or amount of a debt within 30
+days;
+(B) The Contractor fails to liquidate a debt
+previously demanded by the Contracting
+Officer within the timeline specified in the
+demand for payment, unless the amounts
+were not repaid because the Contractor has
+requested an installment payment agreement;
+or
+(C) The Contractor requests a deferment of
+collection on a debt previously demanded by
+the Contracting Officer (see FAR part 32).
+(iv) If a demand for payment was
+previously issued for the debt, the demand
+for payment included in the final decision
+must identify the same due date as the
+original demand for payment.
+(v) Amounts will be due at the earliest of
+the following dates:
+(A) The date fixed under this contract.
+(B) The date of the first written demand for
+payment, including any demand for payment
+resulting from a termination for cause.
+(vi) The interest charge will be computed
+for the actual number of calendar days
+involved beginning on the due date and
+ending on—
+(A) The date on which the designated
+office receives payment from the Contractor;
+(B) The date of issuance of a Government
+check to the Contractor from which an
+amount otherwise payable has been withheld
+as a credit against the contract debt; or
+(C) The date on which an amount withheld
+and applied to the contract debt would
+otherwise have become payable to the
+Contractor.
+(vii) The interest charge made under this
+clause may be reduced under the procedures
+for interest credits prescribed in FAR part 32
+in effect on the date of this contract.
+(j) Risk of loss. Unless the contract
+specifically provides otherwise, risk of loss
+or damage to the supplies provided under
+this contract will remain with the Contractor
+until, and will pass to the Government
+upon—
+(1) Delivery of the supplies to a carrier, if
+transportation is f.o.b. origin; or
+(2) Delivery of the supplies to the
+Government at the destination specified in
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+the contract, if transportation is f.o.b.
+destination.
+(k) Taxes. The contract price includes all
+applicable Federal, State, and local taxes and
+duties.
+(l) Termination for the Government’s
+convenience. The Government reserves the
+right to terminate this contract, or any part
+hereof, for its sole convenience. In the event
+of such termination, the Contractor must
+immediately stop all work and must
+immediately cause any and all of its
+suppliers and subcontractors to cease work.
+Subject to the terms of this contract, the
+Contractor will be paid a percentage of the
+contract price reflecting the percentage of the
+work performed prior to the notice of
+termination, plus reasonable charges the
+Contractor can demonstrate to the
+satisfaction of the Government using its
+standard record keeping system, have
+resulted from the termination. The Contractor
+will not be required to comply with the cost
+accounting standards or contract cost
+principles for this purpose. This paragraph
+does not give the Government any right to
+audit the Contractor’s records. The
+Contractor will not be paid for any work
+performed or costs incurred which
+reasonably could have been avoided.
+(m) Termination for cause. The
+Government may terminate this contract, or
+any part hereof, for cause in the event of any
+default by the Contractor, or if the Contractor
+fails to comply with any contract terms and
+conditions, or fails to provide the
+Government, upon request, with adequate
+assurances of future performance. The
+Government will send a cure notice to the
+Contractor, unless the reason for the
+termination is late delivery. In the event of
+termination for cause, the Government will
+not be liable to the Contractor for any amount
+for supplies or services not accepted, and the
+Contractor will be liable to the Government
+for any and all rights and remedies provided
+by law. If it is determined that the
+Government improperly terminated this
+contract for default, such termination will be
+deemed a termination for convenience.
+(n) Title. Unless specified elsewhere in this
+contract, title to items furnished under this
+contract will pass to the Government upon
+acceptance, regardless of when or where the
+Government takes physical possession.
+(o) Warranty. The Contractor warrants and
+implies that the items delivered under this
+contract are merchantable and fit for use for
+the particular purpose described in this
+contract.
+(p) Limitation of liability. Except as
+otherwise provided by an express warranty,
+the Contractor will not be liable to the
+Government for consequential damages
+resulting from any defect or deficiencies in
+accepted items.
+(q) Compliance with laws unique to
+Government contracts. The Contractor agrees
+to comply with 31 U.S.C. 1352 relating to
+limitations on the use of appropriated funds
+to influence certain Federal contracts; 40
+U.S.C. chapter 37, Contract Work Hours and
+Safety Standards; 41 U.S.C. chapter 87,
+Kickbacks; 49 U.S.C. 40118, Government-
+financed air transportation; and 41 U.S.C.
+chapter 21 relating to procurement integrity.
+
+PO 00000
+
+Frm 00056
+
+Fmt 4701
+
+Sfmt 4702
+
+(r) Order of precedence. Any
+inconsistencies in this solicitation or contract
+must be resolved by giving precedence in the
+following order:
+(1) The schedule of supplies/services.
+(2) The Disputes, Payments, Invoice,
+Compliance with Laws Unique to
+Government Contracts, and Unauthorized
+Obligations paragraphs of this clause.
+(3) Other contract clauses incorporated in
+the solicitation or contract.
+(4) Addenda to this solicitation or contract.
+(5) Solicitation provisions incorporated in
+the solicitation.
+(6) Other paragraphs of this clause.
+(7) Other documents, exhibits, and
+attachments.
+(8) The specification.
+(s) Unauthorized obligations.
+(1) Except as stated in paragraph (s)(2) of
+this clause, when any supply or service
+acquired under this contract is subject to any
+End User License Agreement (EULA), Terms
+of Service (TOS), or similar legal instrument
+or agreement, that includes any clause
+requiring the Government to indemnify the
+Contractor or any person or entity for
+damages, costs, fees, or any other loss or
+liability that would create an Anti-Deficiency
+Act violation (31 U.S.C. 1341), the following
+will govern:
+(i) Any such clause is unenforceable
+against the Government.
+(ii) Neither the Government nor any
+Government-authorized end user will be
+deemed to have agreed to such clause by
+virtue of it appearing in the EULA, TOS, or
+similar legal instrument or agreement. If the
+EULA, TOS, or similar legal instrument or
+agreement is invoked through an ‘‘I agree’’
+click box or other comparable mechanism
+(e.g., ‘‘click-wrap’’ or ‘‘browse-wrap’’
+agreements), execution does not bind the
+Government or any Government authorized
+end user to such clause.
+(iii) Any such clause is deemed to be
+stricken from the EULA, TOS, or similar legal
+instrument or agreement.
+(2) Paragraph (s)(1) of this clause does not
+apply to indemnification by the Government
+that is expressly authorized by statute and
+specifically authorized under applicable
+agency regulations and procedures.
+(t) Comptroller General examination of
+record. This paragraph applies if this contract
+was awarded using other than sealed bid
+procedures and is in excess of the simplified
+acquisition threshold on the date of award of
+this contract.
+(1) The Comptroller General of the United
+States, or an authorized representative of the
+Comptroller General, will have access to and
+the right to examine any of the Contractor’s
+directly pertinent records involving
+transactions related to this contract.
+(2) The Contractor must make available at
+its offices, at all reasonable times, the
+records, materials, and other evidence for
+examination, audit, or reproduction, until 3
+years after final payment under this contract
+or for any shorter period specified in FAR
+part 4, longer period required by statute, or
+periods specified in other clauses of this
+contract. If this contract is completely or
+partially terminated, the records relating to
+the work terminated must be made available
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

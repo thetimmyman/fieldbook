@@ -1,0 +1,245 @@
+Federal Register / Vol. 90, No. 162 / Monday, August 25, 2025 / Rules and Regulations
+(iii) Such use is subject to the limitations
+in paragraphs (1) through (4) of this
+definition; and
+
+*
+
+*
+
+*
+
+*
+
+*
+
+(i) Removal of unjustified and
+nonconforming markings. (1) Unjustified
+markings. The rights and obligations of the
+parties regarding the validation of restrictive
+markings on technical data or computer
+software furnished or to be furnished under
+this contract are contained in the DFARS
+252.227–7037, Validation of Asserted
+Restrictions on Technical Data, and the
+DFARS 252.227–7019, Validation of Asserted
+Restrictions—Computer Software, clauses of
+this contract, respectively. Notwithstanding
+any provision of this contract concerning
+inspection and acceptance, the Government
+may ignore or, at the Contractor’s expense,
+correct or strike a marking if, in accordance
+with the applicable procedures of those
+clauses, a restrictive marking is determined
+to be unjustified.
+(2) Nonconforming markings. A
+nonconforming marking is a marking placed
+on technical data or computer software
+delivered or otherwise furnished to the
+Government under this contract that is not in
+the format authorized by this contract.
+Correction of nonconforming markings is not
+subject to the DFARS 252.227–7037,
+Validation of Asserted Restrictions on
+Technical Data, or the DFARS 252.227–7019,
+Validation of Asserted Restrictions—
+Computer Software, clause of this contract. If
+the Contracting Officer notifies the
+Contractor of a nonconforming marking or
+markings and the Contractor fails to remove
+or correct such markings within 60 days, the
+Government may ignore or, at the
+Contractor’s expense, remove or correct any
+nonconforming markings.
+
+*
+
+*
+
+*
+
+*
+
+*
+
+[FR Doc. 2025–16204 Filed 8–22–25; 8:45 am]
+BILLING CODE 6001–FR–P
+
+DEPARTMENT OF DEFENSE
+Defense Acquisition Regulations
+System
+48 CFR Parts 203, 205, 209, 211, 212,
+215, 216, 217, 219, 225, 236, 246, 250,
+and 252
+[Docket DARS–2024–0039]
+RIN 0750–AL99
+
+khammond on DSK9W7S144PROD with RULES2
+
+Defense Federal Acquisition
+Regulation Supplement: Inflation
+Adjustment of Acquisition-Related
+Thresholds (DFARS Case 2024–D002)
+AGENCY: Defense Acquisition
+
+Regulations System, Department of
+Defense (DoD).
+ACTION: Final rule.
+SUMMARY: DoD is issuing a final rule
+
+amending the Defense Federal
+Acquisition Regulation Supplement
+(DFARS) to further implement the
+
+VerDate Sep<11>2014
+
+18:36 Aug 22, 2025
+
+Jkt 265001
+
+statute that requires an adjustment every
+5 years of statutory acquisition-related
+thresholds for inflation. The adjustment
+uses the Consumer Price Index for all
+urban consumers and does not apply to
+the Construction Wage Rate
+Requirements statute (Davis-Bacon Act),
+Service Contract Labor Standards
+statute, performance and payment
+bonds, and trade agreements thresholds.
+DoD also used the same methodology to
+adjust some nonstatutory DFARS
+acquisition-related thresholds in 2025.
+DATES: Effective October 1, 2025.
+FOR FURTHER INFORMATION CONTACT: Ms.
+Kimberly R. Ziegler, telephone 703–
+901–3176.
+SUPPLEMENTARY INFORMATION:
+I. Background
+This final rule amends multiple
+DFARS parts to further implement 41
+U.S.C. 1908. Section 1908 requires an
+adjustment every five years (on October
+1 of each year evenly divisible by five)
+of statutory acquisition-related
+thresholds for inflation, using the
+Consumer Price Index (CPI) for all urban
+consumers, except for the Construction
+Wage Rate Requirements statute (Davis-
+Bacon Act), Service Contract Labor
+Standards statute, performance and
+payment bonds, and trade agreements
+thresholds (see FAR 1.109). As a matter
+of policy, DoD is also using the same
+methodology to adjust nonstatutory
+DFARS acquisition-related thresholds
+on October 1, 2025. Federal Acquisition
+Regulation (FAR) Case 2024–001
+provides comparable changes to
+acquisition-related thresholds in the
+FAR.
+DoD published a proposed rule in the
+Federal Register at 90 FR 5799 on
+January 17, 2025. The preamble to the
+proposed rule contained detailed
+explanation of—
+• What an acquisition-related
+threshold is;
+• What acquisition-related thresholds
+are not subject to escalation adjustment
+under this case; and
+• How DoD analyzes escalation of
+statutory and non-statutory acquisition-
+related thresholds.
+This is the fifth review of DFARS
+acquisition-related thresholds since the
+statute was enacted on October 28, 2004
+(section 807 of the Ronald W. Reagan
+National Defense Authorization Act for
+Fiscal Year 2005). The last review was
+conducted under DFARS Case 2019–
+D036 during fiscal year (FY) 2020. The
+final rule under that case was published
+in the Federal Register on September
+29, 2020 (85 FR 61502), effective
+October 1, 2020.
+
+PO 00000
+
+Frm 00005
+
+Fmt 4701
+
+Sfmt 4700
+
+41483
+
+No respondents submitted public
+comments in response to the proposed
+rule.
+II. Discussion and Analysis
+DoD has historically used the March
+CPI as the factor to calculate the final
+escalatory amounts, although the statute
+does not specify a certain month. The
+proposed rule estimated the March 2025
+CPI for all urban consumers at 323.193.
+The actual March 2025 CPI was 319.799.
+This final rule uses the April 2025 CPI
+of 320.795. DoD has elected to use the
+April 2025 CPI because the April CPI
+was available for use in the final rule,
+and it provides a more accurate
+reflection of inflation. As a result, the
+thresholds at DFARS 205.303(a)(i),
+211.503(b), 217.171(d), 217.172,
+225.7201, 250.102–1, and the
+solicitation provision at DFARS
+252.225–7003 will not escalate to the
+extent provided in the proposed rule.
+Some thresholds published in the
+proposed rule were very close but did
+not reach the statutory calculation
+formula amount for escalation and are
+removed from this final rule. DoD has
+removed the proposed escalation for the
+thresholds described at DFARS
+206.303–1 through 206.304, 219.808,
+236.601, and 237.170–2. DoD also
+corrected the statutory citation and basis
+for escalation at 237.170–2, which
+reduced the outcome of the escalation
+calculation.
+III. Applicability to Contracts at or
+Below the Simplified Acquisition
+Threshold (SAT), for Commercial
+Products (Including Commercially
+Available Off-the-Shelf (COTS) Items),
+and for Commercial Services
+This final rule amends the provisions
+and clause at DFARS 252.204–7007,
+Alternate A, Annual Representations
+and Certifications; 252.215–7016,
+Notification to Offerors—Postaward
+Debriefings; 252.216–7010, Postaward
+Debriefings for Task Orders and
+Delivery Orders; and 252.225–7003,
+Report of Intended Performance Outside
+the United States and Canada—
+Submission with Offer. However, the
+rule does not impose any new
+requirements on contracts at or below
+the SAT, for commercial products
+including COTS items, or for
+commercial services. This final rule
+does not change the applicability of the
+provisions and clause to acquisitions at
+or below the SAT, to acquisitions of
+commercial products including or
+excluding COTS items, and to
+acquisitions of commercial services.
+
+E:\FR\FM\25AUR2.SGM
+
+25AUR2
+

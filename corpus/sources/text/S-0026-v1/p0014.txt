@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(i) Make a determination that—
+(A) The contractor has corrected all material weaknesses as directed by
+the contracting officer’s final determination in accordance with paragraph (d)(1) of this
+section;
+(B) There is a reasonable expectation that the corrective actions have
+been implemented in accordance with paragraph (d)(2) of this section; or
+(C) The contractor has not corrected all material weaknesses as
+directed by the contracting officer’s final determination in accordance with paragraph
+(d)(1) of this section, or there is not a reasonable expectation that the corrective actions
+have been implemented in accordance with paragraph (d)(2) of this section; or
+(ii) Reduce withholding directly related to the material weaknesses covered
+under the corrective action plan by at least 50 percent of the amount being withheld
+from progress payments and performance-based payments, and direct the contractor, in
+writing, to reduce the percentage withheld on interim cost vouchers by at least 50
+percent, until the contracting officer makes a determination in accordance with
+paragraph (d)(3)(i) of this section.
+(4) If, at any time, the contracting officer determines that the contractor has
+failed to correct the material weaknesses identified in the contractor's notification, the
+contracting officer will continue, reinstate, or increase withholding from progress
+payments and performance-based payments, and direct the contractor, in writing, to
+continue, reinstate, or increase the percentage withheld on interim cost vouchers to the
+percentage initially withheld, until the contracting officer determines that the
+contractor has corrected all material weaknesses as directed by the contracting officer’s
+final determination.
+(e) Sample formats. See PGI 242.7000 for sample formats of contracting officer
+determinations for use with the clause at 252.242-7998.
+242.7001 Contract clause.
+Insert the clause at 252.242-7998, Contractor Business Systems, in solicitations and
+contracts (other than in contracts with educational institutions, Federally Funded
+Research and Development Centers (FFRDCs), or University Associated Research
+Centers (UARCs) operated by educational institutions) when—
+(a) The resulting contract will be a covered contract as defined in 242.7000(a); and
+(b) The solicitation or contract includes any of the following clauses:
+(1) 252.215-7002, Cost Estimating System Requirements.
+(2) 252.234-7999, Earned Value Management System.
+(3) 252.242-7997, Material Management and Accounting System.
+(4) 252.242-7999, Accounting System Administration.
+(5) 252.244-7998, Contractor Purchasing System Administration.
+Page 12 of 32
+

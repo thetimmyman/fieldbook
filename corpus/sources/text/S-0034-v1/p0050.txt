@@ -1,0 +1,242 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(2) For claims over $100,000, 60 days
+after receiving a certified claim;
+provided, however, that if a decision
+will not be issued within 60 days, the
+contracting officer must notify the
+contractor, within that period, of the
+time within which a decision will be
+issued.
+(d) The contracting officer must issue
+a decision within a reasonable time,
+taking into account—
+(1) The size and complexity of the
+claim;
+(2) The adequacy of the contractor’s
+supporting data; and
+(3) Any other relevant factors.
+(e) The contracting officer has no
+obligation to render a final decision on
+any claim exceeding $100,000 that
+contains a defective certification, if
+within 60 days after receiving the claim,
+the contracting officer notifies the
+contractor in writing of the reasons why
+any attempted certification was found to
+be defective.
+(f) In the event of undue delay by the
+contracting officer in providing a
+decision on a claim, the contractor may
+request the tribunal concerned to direct
+the contracting officer to issue a
+decision in a specified time period that
+the tribunal decides.
+(g) Any failure of the contracting
+officer to issue a decision within the
+required time periods will be deemed a
+decision by the contracting officer
+denying the claim and will authorize
+the contractor to file an appeal or suit
+on the claim.
+(h) The amount determined payable
+under the decision, less any portion
+already paid, should be paid, if
+otherwise proper, without awaiting
+contractor action concerning appeal.
+Such payment must be without
+prejudice to the rights of either party.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+33.205–7 Obligation to continue
+performance.
+
+(a)(1) Before the passage of the
+Disputes statute, the obligation to
+continue performance applied only to
+claims arising under a contract.
+However, the Disputes statute, at 41
+U.S.C. 7103(g), authorizes agencies to
+require a contractor to continue contract
+performance according to the
+contracting officer’s decision pending a
+final resolution of any claim arising
+under, or relating to, the contract.
+(2)(i) A claim arising under a contract
+is a claim that can be resolved under a
+contract clause, other than the clause at
+52.233–1, Disputes, that provides for the
+relief sought by the claimant. However,
+relief for such a claim can also be sought
+under the clause at 52.233–1.
+(ii) A claim relating to a contract is a
+claim that cannot be resolved under a
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+contract clause other than the clause at
+52.233–1.
+(b) In the event of a dispute relating
+to the contract, the contracting officer
+must consider providing, through
+appropriate agency procedures,
+financing of the continued performance,
+provided that the Government’s interest
+is properly secured.
+33.205–8
+(ADR).
+
+Alternative dispute resolution
+
+(a)(1) Agencies are encouraged to use
+ADR procedures as much as possible.
+Certain factors, however, may make the
+use of ADR inappropriate (see 5 U.S.C.
+572(b)).
+(2) Except for arbitration conducted
+according to the Administrative Dispute
+Resolution Act (ADRA), (5 U.S.C. 571, et
+seq.), agencies have authority that is
+separate from that provided by the
+ADRA to use ADR procedures to resolve
+issues in controversy. Agencies may
+also choose to proceed under the
+authority and requirements of the
+ADRA.
+(b) The objective of using ADR
+procedures is to increase the
+opportunity to relatively quickly and
+cheaply resolve an issue in controversy.
+Essential elements of ADR include—
+(1) An issue in controversy;
+(2) Both parties choose to participate
+in the ADR process;
+(3) Both parties agree on alternative
+procedures and terms instead of formal
+litigation; and
+(4) Officials of both parties who have
+the authority to resolve the issue in
+controversy choose to participate in the
+process.
+(c)(1) If the contracting officer rejects
+a contractor’s request for ADR
+proceedings, the contracting officer
+must give the contractor a written
+explanation citing one or more of the
+conditions in 5 U.S.C. 572(b) or such
+other specific reasons that ADR
+procedures are inappropriate to resolve
+the dispute.
+(2) If a contractor rejects a request for
+ADR see 52.233–1(g).
+(d) ADR procedures may be used at
+any time that the contracting officer has
+authority to resolve the issue in
+controversy. If a claim has been
+submitted, ADR procedures may apply
+to all or a portion of the claim. When
+ADR procedures are used after a
+contracting officer has issued their final
+decision, the contracting officer’s use of
+ADR procedures does not alter any of
+the time limitations or procedural
+requirements for filing an appeal of the
+contracting officer’s final decision. The
+use of ADR procedures does not
+constitute a reconsideration of the final
+decision.
+
+PO 00000
+
+Frm 00051
+
+Fmt 4701
+
+Sfmt 4702
+
+37599
+
+(e) When appropriate, a neutral
+person may be used to help resolve the
+issue in controversy using the
+procedures the parties chose.
+(f) The confidentiality of ADR
+proceedings must be protected
+consistent with 5 U.S.C. 574.
+(g)(1) A solicitation must not require
+arbitration as a condition of award,
+unless arbitration is otherwise required
+by law.
+(2) An agreement to use arbitration
+must be in writing and must specify a
+maximum award that the arbitrator may
+issue, as well as any other conditions
+limiting the range of possible outcomes.
+(h) Binding arbitration, as an ADR
+procedure, may be agreed to only as
+specified in agency guidelines. Such
+guidelines must provide advice on the
+appropriate use of binding arbitration
+and when an agency has authority to
+settle an issue in controversy through
+binding arbitration.
+33.206
+
+Contract clauses.
+
+(a) Insert the clause at 52.233–1,
+Disputes, in solicitations and contracts,
+including those for commercial
+products or commercial services, except
+when the conditions in 33.202(b) apply.
+(b) Insert the clause at 52.233–4,
+Applicable Law for Breach of Contract
+Claim in all solicitations and contracts
+including those for commercial
+products or commercial services.
+PART 39—ACQUISITION OF
+INFORMATION AND COMMUNICATION
+TECHNOLOGY
+Sec.
+39.001
+39.002
+
+Applicability.
+Definitions.
+
+Subpart 39.1—Presolicitation
+39.101 Management of risk.
+39.102 Modular contracting.
+39.103 Information technology services.
+39.104 ICT accessibility standards.
+39.104–1 Scope.
+39.104–2 Policy.
+39.104–3 Applicability.
+39.104–4 Exceptions.
+39.104–5 Exemptions.
+39.105 Positioning, navigation, and timing
+services.
+Subpart 39.2—Evaluation and Award
+39.201 ICT accessibility standards for
+indefinite-quantity contracts.
+Subpart 39.3—Postaward
+39.301 ICT accessibility standards for task
+orders or delivery orders.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+39.001
+
+Applicability.
+
+This part—
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

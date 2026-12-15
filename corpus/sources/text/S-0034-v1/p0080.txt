@@ -1,0 +1,233 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(i) Unless an exception applies
+according to paragraph (d)(4)(iii) or the
+Government grants a waiver, the
+contractor must not engage in certain
+activities or transactions relating to Iran
+(section 6(b)(1)(A) of Iran Sanctions Act
+(50 U.S.C. 1701 note).
+(ii) Unless an exception applies
+according to paragraph (d)(4)(iii) or the
+Government grants a waiver, contractor
+must not export certain sensitive
+technology to Iran, as determined by the
+President, and has an active exclusion
+in SAM (22 U.S.C. 8515).
+(iii) The prohibition in paragraphs
+(d)(4)(i) and (d)(4)(ii) do not apply if the
+acquisition is subject to trade
+agreements and the offeror certifies that
+all the offered products are designated
+country end products or designated
+country construction material (see part
+25).
+(iv) Unless an exception applies or the
+Government grants a waiver, contractors
+are prohibited from knowingly engaging
+in any significant transaction (i.e., over
+$15,000) with Iran’s Revolutionary
+Guard Corps or any of its officials,
+agents, or affiliates, the property and
+interests in property of which are
+blocked according to the International
+Emergency Economic Powers Act
+(section 6(b)(1)(B) of Iran Sanctions Act
+(50 U.S.C. 1701 note)).
+(e) Governmentwide exclusion and
+removal orders.
+(1) Unless the Government has issued
+an applicable waiver, contractors must
+not provide or use as part of the
+performance of the contract any covered
+article, or any products or services
+produced or provided by a source, if the
+covered article or the source is
+prohibited by an applicable FASCSA
+order as follows:
+(i) For solicitations and contracts
+awarded by a Department of Defense
+contracting office, DoD FASCSA orders
+apply.
+(ii) For all other solicitations and
+contracts, DHS FASCSA orders apply.
+(2) The Contractor must search for the
+phrase ‘‘FASCSA order’’ in the System
+for Award Management (SAM) at
+https://www.sam.gov to locate
+applicable FASCSA orders.
+(3) The Government may identify in
+the solicitation other FASCSA orders
+that are not in SAM, which are effective
+and apply to the solicitation and
+resulting contract.
+(4) A FASCSA order issued after the
+date of solicitation applies to this
+contract only if added by an amendment
+to the solicitation or modification to the
+contract (see FAR 40.204–1(c)).
+(f) Covered procurement actions.
+Unless the Government has issued an
+applicable waiver, the contractor must
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+not provide or use any products or
+services in performance of the contract
+that are prohibited by an applicable
+covered procurement action that has
+been identified in the solicitation or
+posted in SAM at www.sam.gov (41
+U.S.C. 4713).
+(g) Reasonable inquiry. The contractor
+must conduct a reasonable inquiry to
+determine if there are any prohibited
+products or services. The inquiry will
+look at any information in the entity’s
+possession that is accessible but does
+not need to include an internal or third-
+party audit.
+(h) Removal of prohibited products
+and services. For Federal Supply
+Schedules, Governmentwide acquisition
+contracts, multi-agency contracts or any
+other procurement instrument intended
+for use by multiple agencies, upon
+notification from the Contracting
+Officer, during the performance of the
+contract, the Contractor must promptly
+make any necessary changes or
+modifications to remove any product or
+service produced or provided by a
+source that this clause prohibits.
+(i) General report.
+(1) If the Contractor identifies or is
+notified by any source, (including a
+subcontractor at any tier), that any
+product or service provided or used (or
+to be provided or used) during contract
+performance does not comply with any
+prohibition in this clause, then the
+Contractor must report the following
+information, or as much information is
+known, in writing to the contracting
+office as identified in paragraph (i)(2)
+within 72 hours:
+(i) Contract number and order
+number, if applicable;
+(ii) The specific prohibition the
+product or service is not complying
+with;
+(iii) A description of the products or
+services that the Contractor identifies or
+has reason to suspect is prohibited
+(include brand; model number, such as
+the original equipment manufacturer
+(OEM) number, manufacturer part
+number, or wholesaler number; and
+item description, as applicable);
+(iv) The entity that produced the
+product or service (include entity name,
+UEI, CAGE code, facilities responsible
+for design, fabrication, assembly,
+packaging, and test of the product, and
+whether the entity was the OEM or a
+distributor (provide manufacturer codes
+and distributor codes used for the
+product));
+(v) Description of the functionality of
+the product or service and how that
+functionality impacts the risk to the
+product or service;
+(vi) An explanation of any factors
+relevant to determining if the product or
+
+PO 00000
+
+Frm 00081
+
+Fmt 4701
+
+Sfmt 4702
+
+37629
+
+service should be permitted by an
+applicable exception, exemption, or
+waiver (if the contractor would like the
+Government to consider a waiver, and
+asks for such a waiver);
+(vii) Whether alternative products or
+services are available that would
+comply with the prohibition;
+(viii) If the product or service is
+related to item maintenance, include the
+following information on the item being
+maintained:
+(A) Brand;
+(B) Model number, OEM number,
+manufacturer part number, or
+wholesaler number; and
+(C) Item description, as applicable.
+(ix) Any readily available information
+about mitigation actions implemented
+or recommended.
+(2) If a report must be submitted to a
+contracting office, the Contractor must
+submit the report to the Contracting
+Officer or for indefinite delivery
+contracts, the Contractor must report to
+both the contracting officer for the
+indefinite delivery contract and the
+contracting officer for any affected
+order.
+(3) If the report provided does not
+contain any of the information required
+by paragraph (i)(1) of this clause, and
+the contractor later discovers new
+information that is required by
+paragraph (h)(1) of this clause, then the
+contractor must submit a subsequent
+report within 72 hours of discovering
+the new information.
+(4) The contractor must also report the
+information in paragraph (i)(1) if the
+contractor wishes to ask for a waiver of
+the requirements of a new FASCSA
+order or covered procurement action
+being applied through modification.
+(j) New FASCSA orders and covered
+procurement actions report.
+(1) During contract performance, the
+Contractor must review SAM at least
+once every three months, or as advised
+by the Contracting Officer, to check for
+covered articles subject to FASCSA
+order(s) or for products or services
+produced by a source subject to
+FASCSA order(s) not currently
+identified under paragraph (e) of this
+clause, or products or services
+prohibited by an applicable covered
+procurement action.
+(2) If the Contractor identifies a new
+FASCSA order(s) or covered
+procurement actions that could impact
+their supply chain, then the Contractor
+must conduct a reasonable inquiry to
+identify whether a covered article or
+product or service produced or provided
+by a source subject to the FASCSA
+order(s) or whether a product or service
+prohibited by an applicable covered
+procurement action was provided to the
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

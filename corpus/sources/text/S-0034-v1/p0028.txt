@@ -1,0 +1,232 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+systematic and logical manner. It does
+not involve a process of valuation.
+Useful life refers to the prospective
+period of economic usefulness in a
+particular contractor’s operations as
+distinguished from physical life; it is
+evidenced by the actual or estimated
+retirement and replacement practice of
+the contractor.
+Descriptive literature means
+information provided by an offeror,
+such as cuts, illustrations, drawings,
+and brochures, that shows a product’s
+characteristics or construction of a
+product or explains its operation. The
+term includes only that information
+needed to evaluate the acceptability of
+the product and excludes other
+information for operating or maintaining
+the product.
+Determination and findings (D&F)
+means a special form of written
+approval by an authorized official that
+is required by statute or regulation
+before taking certain contract actions.
+The determination is a conclusion or
+decision supported by the findings. The
+findings are statements of fact or reasons
+essential to support the determination
+and must cover each requirement of the
+statute or regulation.
+Direct acquisition means a type of
+interagency acquisition where a
+requesting agency places an order
+directly against a servicing agency’s
+indefinite-delivery contract. The
+servicing agency manages the indefinite-
+delivery contract but does not
+participate in the placement or
+administration of an order.
+Direct cost means any cost that is
+identified specifically with a particular
+final cost objective. Direct costs are not
+limited to items that are incorporated in
+the end product as material or labor.
+Costs identified specifically with a
+contract are direct costs of that contract.
+All costs identified specifically with
+other final cost objectives of the
+contractor are direct costs of those cost
+objectives.
+Drug-free workplace means the site(s)
+for the performance of work done by the
+contractor in connection with a specific
+contract where employees of the
+contractor are prohibited from engaging
+in the unlawful manufacture,
+distribution, dispensing, possession, or
+use of a controlled substance.
+Earned value management system
+(EVMS) means a project management
+tool that effectively integrates the
+project scope of work with cost,
+schedule and performance elements for
+optimum project planning and control.
+The qualities and operating
+characteristics of an earned value
+management system are described in
+Electronic Industries Alliance Standard
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+748 (EIA–748), Earned Value
+Management Systems. (See OMB
+Circular A–11, Part 7.)
+Economically disadvantaged women-
+owned small business (EDWOSB)
+concern—(see definition of Women-
+Owned Small Business (WOSB) Program
+in this section).
+Effective date of termination means
+the date on which the notice of
+termination requires the contractor to
+stop performance under the contract. If
+the contractor receives the termination
+notice after the date fixed for
+termination, then the effective date of
+termination means the date the
+contractor receives the notice.
+Electronic commerce means electronic
+techniques for accomplishing business
+transactions including electronic mail or
+messaging, World Wide Web
+technology, electronic bulletin boards,
+purchase cards, electronic funds
+transfer, and electronic data interchange
+41 U.S.C. 2301.
+Electronic data interchange means a
+technique for electronically transferring
+and storing formatted information
+between computers utilizing established
+and published formats and codes, as
+authorized by the applicable Federal
+Information Processing Standards.
+Electronic Funds Transfer (EFT)
+means any transfer of funds, other than
+a transaction originated by cash, check,
+or similar paper instrument, that is
+initiated through an electronic terminal,
+telephone, computer, or magnetic tape,
+for the purpose of ordering, instructing,
+or authorizing a financial institution to
+debit or credit an account. The term
+includes Automated Clearing House
+transfers, Fedwire transfers, and
+transfers made at automatic teller
+machines and point-of-sale terminals.
+For purposes of compliance with 31
+U.S.C. 3332 and implementing
+regulations at 31 CFR part 208, the term
+‘‘electronic funds transfer’’ includes a
+Governmentwide commercial purchase
+card transaction.
+Electronic Funds Transfer (EFT)
+indicator means a four-character suffix
+to the unique entity identifier. The
+suffix is assigned at the discretion of the
+commercial, nonprofit, or Government
+entity to establish additional System for
+Award Management records for
+identifying alternative EFT accounts
+(see subpart 32.11) for the same entity.
+Emergency means any occasion or
+instance for which, in the determination
+of the President, Federal assistance is
+needed to supplement State and local
+efforts and capabilities to save lives and
+to protect property and public health
+and safety, or to lessen or avert the
+threat of a catastrophe in any part of the
+United States (42 U.S.C. 5122).
+
+PO 00000
+
+Frm 00029
+
+Fmt 4701
+
+Sfmt 4702
+
+37577
+
+End product means supplies
+delivered under a line item of a
+Government contract, except for use in
+part 25 and the associated clauses at
+52.225–1, 52.225–3, and 52.225–5, see
+the definitions in 25.002, 52.225–1(a),
+52.225–3(a), and 52.225–5(a).
+Excess personal property means any
+personal property under the control of
+a Federal agency that the agency head
+determines is not required for its needs
+or for the discharge of its
+responsibilities.
+Executive agency means an executive
+department, a military department, or
+any independent establishment within
+the meaning of 5 U.S.C. 101, 102, and
+104(1), respectively, and any wholly
+owned Government corporation within
+the meaning of 31 U.S.C. 9101.
+Facilities capital cost of money means
+‘‘cost of money as an element of the cost
+of facilities capital’’ as used at 48 CFR
+9904.414—Cost Accounting Standard—
+Cost of Money as an Element of the Cost
+of Facilities Capital.
+Federal agency means any executive
+agency or any independent
+establishment in the legislative or
+judicial branch of the Government
+(except the Senate, the House of
+Representatives, the Architect of the
+Capitol, and any activities under the
+Architect’s direction).
+Federally-controlled facilities
+means—
+(1) Federally-owned buildings or
+leased space, whether for single or
+multi-tenant occupancy, and its grounds
+and approaches, all or any portion of
+which is under the jurisdiction, custody
+or control of a department or agency;
+(2) Federally-controlled commercial
+space shared with non-government
+tenants. For example, if a department or
+agency leased the 10th floor of a
+commercial building, the Directive
+applies to the 10th floor only;
+(3) Government-owned, contractor-
+operated facilities, including
+laboratories engaged in national defense
+research and production activities; and
+(4) Facilities under a management and
+operating contract, such as for the
+operation, maintenance, or support of a
+Government-owned or Government-
+controlled research, development,
+special production, or testing
+establishment.
+Federally Funded Research and
+Development Centers (FFRDCs) means
+activities that are sponsored under a
+broad charter by a Government agency
+(or agencies) for the purpose of
+performing, analyzing, integrating,
+supporting, and/or managing basic or
+applied research and/or development,
+and that receive 70 percent or more of
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

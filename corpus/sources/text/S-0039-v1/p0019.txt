@@ -1,0 +1,58 @@
+CAM Chapter 9
+are to perform work on the proposed contract. While this method is precise, it's often impractical.
+For most proposals, average rates are used, but the key is that the contractor must be consistent
+in its practices used to propose labor rates.
+9-505.2 Average Labor Rates **
+a. The development of average labor rates by contractors may include a single plant-wide
+average or a separate average rate for a function, grade, class of labor, cost center, department, or
+production process. The use of average rates is generally warranted because within each unit of
+an operating plant there is usually a labor norm and cost pattern for each production situation and
+associated group of workers. Average rates, properly computed and applied, will express the
+labor norm and equalize the effect of the indeterminable factors usually associated with other
+methods. The use of average rates is preferable, for example, when the contractor is unable to
+project with any degree of reliance the: (1) identity of those who will perform each operation and
+correspondingly the individual rates of pay, (2) exact production processes to be used,
+particularly when the contractor has no applicable experience, and (3) precise labor
+requirements. Average labor rates need to comply with the requirements under CAS 401 CAS
+418 if applicable.
+b. Auditors need to consider certain factors influencing the validity of average labor rates
+including:
+•
+
+Personnel Policies: The effect of union agreements, merit increases, and promotions.
+
+•
+
+Change in Labor Force: How hiring new, lower-paid employees can decrease the
+average rate, while layoffs can increase it (by removing lower-paid staff).
+
+•
+
+Multishift and Overtime: How premium pay for overtime or extra shifts is handled. If
+premium pay is charged to an overhead, it should not be included in the direct labor
+rate calculation to avoid distortion.
+
+•
+
+Labor Mix: The mix of labor the contractor plans to use. An average rate might be
+based on a typical mix of junior and senior staff. If a specific proposal requires only
+highly skilled (and higher paid) specialists, the standard average rate would be
+inappropriate.
+
+9-505.3 Pre-Established Labor Rates **
+Contractors may set labor rates in advance for use in all proposals over a certain period
+(similar to a Forward Pricing Rate Agreement). This promotes consistency and efficiency.
+However, auditors should not automatically accept these rates and should examine each proposal
+to confirm that the pre-established rates are still valid and appropriate for the specific work
+contemplated in that proposal.
+
+9-600 Other Direct Costs **
+a. The primary regulatory requirements for Other Direct Costs (ODCs) in forward pricing
+proposals revolve around FAR cost principles and CAS. ODCs are expenses identifiable with a
+specific contract or cost objective that are not classified as direct material or direct labor. Costs
+benefiting multiple contracts or general business operations are to be allocated through indirect
+expense pools. A fundamental requirement is that a contractor's method for classifying and
+allocating ODCs must be consistent with their disclosed accounting practices and comply with
+
+Page 19 of 28
+

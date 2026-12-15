@@ -1,0 +1,41 @@
+5.3
+
+GUIDELINE 19: EVALUATE INDIRECT COST VARIANCES
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4c
+Evaluate indirect cost variances and the impact of indirect cost performance on individual
+program performance.
+DoD Strategic Intent
+Purpose of Guideline: To ensure indirect cost variances are regularly identified and
+reviewed for insight into their impact on overall contract level cost performance. This will
+facilitate program management’s ability to forecast future indirect cost performance and
+develop corrective action plans intended to regain program objectives.
+Management Value: Program management performs indirect variance analysis that
+provides visibility into potential cost overruns or underruns attributed to indirect rate
+changes. This provides the opportunity to develop and implement management action
+plans. This effect is considered when developing and analyzing the Estimate to Complete
+(ETC).
+Intent of Guideline: Corporate decisions concerning rate adjustments and rate forecasts
+are conveyed to the program management team. The program incorporates indirect rate
+adjustments into the Performance Measurement Baseline. The program’s indirect cost
+variance is the portion of the total cost variance attributed to indirect rate adjustments.
+When an indirect rate change occurs, the program conducts an impact analysis by indirect
+rate category consistent with internal procedures to determine the contribution of indirect
+cost variance to the overall program. The indirect impacts on performance should be visible
+in the control account analysis (see Guideline 18) if identified as a driver of the variance.
+Additionally, this information should be used to update control account Estimates at
+Completion (EACs) (see Guideline 20) and the management EAC (see Guideline 23).
+Program level indirect variance analysis calculates the difference between budgeted,
+actual, and forecasted indirect costs, as well as identifies any mitigating action to minimize
+the impacts.
+
+Attributes
+ Analysis of indirect cost variances at the program level, by indirect category, is when
+a rate change occurs.
+ Indirect variance analysis identifies its impact on the program considering cost
+performance and EAC as well as any actions planned to mitigate the variance.
+ Indirect variance analysis at the program level with insight into the contributing
+drivers and impacts to the variance at completion.
+
+Page 61 of 92
+

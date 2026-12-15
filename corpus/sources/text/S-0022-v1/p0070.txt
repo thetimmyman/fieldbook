@@ -1,0 +1,39 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+PGI 215—CONTRACTING BY NEGOTIATION
+PGI 215.1–PRESOLICITATION AND SOLICITATION
+PGI 215.103 Developing a competitive source selection approach.
+PGI 215.103-72 Limitations and prohibitions.
+(a) Limitations.
+(1)(vi) Obtain guidance from the requiring activity when it is unclear whether a
+supply is “predominately expendable in nature” or “nontechnical,” or has a “short life
+expectancy” or “short shelf life.” In such situations, only use the lowest price technically
+acceptable source selection process if the requiring activity establishes that the goods to be
+procured are predominantly expendable in nature, are nontechnical, or have a short life
+expectancy or short shelf life.
+(vii) Document the contract file with a determination from the requiring activity
+that the lowest priced offer reflects full life-cycle costs for the supply or service. For services,
+full life-cycle costs are equal to the contract cost of the services.
+PGI 215.104-70 Establishing competitive evaluation factors and significant
+subfactors.
+(a)(1) Evaluation factors may include—
+(i) The extent to which such firms are specifically identified in proposals;
+(ii) The extent of commitment to use such firms (for example, enforceable
+commitments are to be weighted more heavily than non-enforceable ones);
+(iii) The complexity and variety of the work small firms are to perform;
+(iv) The realism of the proposal;
+(v) Past performance of the offerors in complying with requirements of the
+clauses at FAR 52.219-8, Utilization of Small Business Concerns, and 52.219-9, Small
+Business Subcontracting Plan; and
+(vi) Participation of such firms in terms of the value of the total acquisition.
+(c) Using authority granted in section 806 of Public Law 111-383 to exclude a
+source based on supply chain risk requires an evaluation factor for supply chain risk, as
+specified at DFARS 240.271-6. Evaluating supply chain risk requires review of the supply
+chain, including all information technology subcontractors and suppliers that are proposed
+for use at any time in the performance of the contract and may involve the use of all-source
+Page 1 of 47
+

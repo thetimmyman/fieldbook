@@ -1,0 +1,250 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(b) Upon completion of a contractor
+employee’s employment.
+(c) Upon contract completion or
+termination.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+4.304
+
+Service contracts inventory.
+
+(a) Requirement. As required by
+section 743(a) of Division C of the
+Consolidated Appropriations Act, 2010
+(31 U.S.C. 501 note) (Pub. L. 111–117),
+agencies covered by the Federal
+Activities Inventory Reform Act (Pub. L.
+105–270), except DoD, must submit
+annually to OMB an inventory of
+activities performed by service
+contractors. The information reported in
+the inventory will be publicly
+accessible.
+(b) Contractor reporting requirements
+thresholds.
+(1) Service contractor reporting is
+required for contracts and first-tier
+subcontracts for services, excluding
+commercial services, based on type of
+contract and estimated total value. For
+indefinite-delivery contracts, the
+contracting officer must determine the
+reporting requirements based on the
+type and estimated total value of each
+order under the contract.
+(2) Reporting is required according to
+the following thresholds:
+(i) Cost-reimbursement, time-and-
+materials, and labor-hour service
+contracts and orders with an estimated
+total value exceeding the SAT.
+(ii) Fixed-price service contracts
+awarded and orders with an estimated
+total value of $500,000 or more.
+(c) Agency reporting responsibilities.
+(1) Agencies must compile annually
+an inventory of service contracts
+performed for, or on behalf of, the
+agency during the previous fiscal year to
+determine the extent of the agency’s
+reliance on service contractors.
+(2) Agencies must review contractor-
+reported information for reasonableness
+and consistency with available contract
+information. Authorized agency officials
+may review the reports at https://
+www.sam.gov. The agency is not
+required to address data for which the
+agency would not normally have
+supporting information. If revisions to
+the contractor-reported information are
+warranted, the agency must notify the
+contractor. The contractor must revise
+the report, or document its rationale for
+the agency. The contractor-provided
+information is meant to supplement
+agency annual service contract
+reporting. Agencies must post the
+inventory on its website and publish a
+Federal Register Notice of Availability.
+4.305
+
+System for Award Management.
+
+(a) Contractors must maintain
+throughout the life of the contract
+through final payment—
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(1) Their registration, if they are
+required to be registered in SAM; or
+(2) Their identifying information, if
+they are not required to be registered in
+SAM.
+(b) Contracting officers must validate
+the contractor has an active Federal
+Government contracts registration in
+SAM, if they are required to be
+registered in SAM, at the following
+times:
+(1) For contracts described at 4.203–
+1(b)(4), within 30 days after contract
+award, or at least three days before
+submitting the first invoice, whichever
+occurs first.
+(2) Before exercising any options on a
+contract.
+(3) For novation and change-of-name
+agreements, see paragraph (c) of the
+clause at 52.204–13.
+(4) For assignees for the purpose of
+assignment of claims, see paragraph (d)
+of the clause at 52.204–13.
+4.306
+
+Contractor identification.
+
+(a) Contractors are required to
+maintain their UEI and CAGE code
+throughout the life of the contract.
+(b) Contractors must communicate
+any change to their UEI or CAGE code
+to the contracting officer within 30 days
+after the change, so the contracting
+officer can issue a modification to
+update the UEI or CAGE code on the
+contract. A change in the UEI does not
+necessarily require a novation.
+4.307
+
+Executive compensation.
+
+(a) Contractors subject to the clause at
+52.204–10, Reporting Executive
+Compensation and First-Tier
+Subcontract Awards, must report certain
+data required by section 2 of the Federal
+Funding Accountability and
+Transparency Act of 2006 (Pub. L. 109–
+282), as amended by section 6202 of the
+Government Funding Transparency Act
+of 2008 (Pub. L. 110–252).
+(b) Certain data reported in SAM
+Contract Awards Management will
+prepopulate certain fields in SAM to
+help contractors complete and submit
+their reports required by 52.204–10. If
+the SAM Contract Awards Management
+data is inaccurate, the contracting
+officer will correct the data.
+4.308
+
+Payment office.
+
+Provide the payment office
+information required to make proper
+payments under a contract, at least the
+TIN, type of organization, the UEI, and,
+if applicable, the EFT indicator.
+4.309
+
+Contract closeout.
+
+4.309–1 Procedures for closing out
+contract files.
+
+(a) The administrative closeout
+procedures must ensure that—
+
+PO 00000
+
+Frm 00043
+
+Fmt 4701
+
+Sfmt 4702
+
+37591
+
+(1) Disposition of classified material is
+completed;
+(2) Final patent report is cleared. If a
+final patent report is required, the
+contracting officer may proceed with
+contract closeout according to the
+following procedures, or as otherwise
+prescribed by agency procedures:
+(i) Final patent reports should be
+cleared within 60 days of receipt.
+(ii) If the final patent report is not
+received, the contracting officer must
+notify the contractor of the contractor’s
+obligations and the Government’s rights
+under the applicable patent rights
+clause, according to part 27. If the
+contractor fails to respond to this
+notification, the contracting officer may
+proceed with contract closeout upon
+consultation with the agency legal
+counsel responsible for patent matters
+regarding the contractor’s failure to
+respond.
+(3) Final royalty report is cleared;
+(4) There is no outstanding value
+engineering change proposal;
+(5) Plant clearance report is received;
+(6) Property clearance is received;
+(7) All interim or disallowed costs are
+settled;
+(8) Price revision is completed;
+(9) The prime contractor settles its
+subcontracts;
+(10) Prior year indirect cost rates are
+settled;
+(11) Termination docket is completed;
+(12) Contract audit is completed;
+(13) Contractor’s closing statement is
+completed;
+(14) Contractor’s final invoice has
+been submitted; and
+(15) Contract funds review is
+completed and excess funds
+deobligated.
+(b) When the actions in paragraph (a)
+of this section have been verified, the
+contracting officer administering the
+contract must prepare a contract
+completion statement containing the
+following information:
+(1) Contract administration office
+name and address (if different from the
+contracting office).
+(2) Contracting office name and
+address.
+(3) Contract number.
+(4) Last modification number.
+(5) Last call or order number.
+(6) Contractor name and address.
+(7) Dollar amount of excess funds, if
+any.
+(8) Voucher number and date, if final
+payment has been made.
+(9) Invoice number and date, if the
+final approved invoice has been
+forwarded to a disbursing office of
+another agency or activity and the status
+of the payment is unknown.
+(10) A statement that all required
+contract administration actions have
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

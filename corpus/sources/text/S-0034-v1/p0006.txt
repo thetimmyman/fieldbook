@@ -1,0 +1,226 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+allowed, under what conditions, and
+how such information would be
+protected. Similarly, there is insufficient
+specificity regarding the scope and
+procedures for both the Government and
+contractor to share new or unanticipated
+threats or hazards.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+2. Information and Communication
+Technology
+This rule proposes to amend the title
+of FAR part 39 and the text of FAR
+39.001, Applicability, to cover
+information and communication
+technology (ICT). The purpose of this
+change is to establish the scope of this
+FAR part which will set the framework
+for future rulemaking that will address
+emerging technologies. Information
+technology is not broad enough to cover
+areas that would be included within
+part 39 including: operational
+technology, emerging technology, and
+information systems.
+3. NICE Workforce Framework for
+Cybersecurity (NICE Framework)
+This rule proposes to consolidate FAR
+case 2019–014, Strengthening America’s
+Cybersecurity Workforce which was
+published as a proposed rule at 90 FR
+297 on January 3, 2025, into this FAR
+case.
+Eight respondents submitted
+comments on the proposed rule. Several
+respondents voiced support for
+standardizing cybersecurity workforce
+requirements across the Federal
+Government as it provides consistent
+standards for contractors and
+strengthens the cybersecurity workforce.
+Other comments supported defining the
+term ‘‘cybersecurity’’ and noted the
+clarity that this definition provides.
+One respondent noted that the
+proposed updates to FAR 7.105 and
+FAR 12.202 were valuable but that these
+requirements may slow down the
+acquisition process. Similarly, the
+respondent noted that requiring agency
+documents to align with the NICE
+Framework ensures consistency but
+cautioned about the risk of updating too
+frequently would be burdensome on the
+workforce. This proposed rule does not
+incorporate changes related to FAR
+7.105 and FAR 12.202. This proposed
+rule aligns with the streamlining goals
+of the RFO and all revisions are
+proposed to be implemented in FAR
+part 39.
+4. Position, Navigation, and Timing
+Services
+This rule proposes to consolidate FAR
+Case 2024–005, Positioning, Navigation,
+and Timing Services to implement a
+policy for acquisition planners to
+consult the Federal Positioning,
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+Navigation and Timing Services
+Acquisitions Guidance, to ensure
+responsible use of Positioning,
+Navigation and Timing (PNT) services,
+pursuant to section 4(e) of E.O. 13905,
+Strengthening National Resilience
+Through Responsible Use of Positioning,
+Navigation, and Timing Services, dated
+February 12, 2020. The E.O. was signed
+by the President on February 12, 2020,
+and published in the Federal Register at
+85 FR 9359 on February 18, 2020.
+i. Background
+The E.O. included numerous tasks
+that were to be accomplished before the
+FAR Council could proceed with
+amending the FAR, the last of which
+was the Department of Homeland
+Security’s draft of contractual language
+in accordance with section 4(d) of the
+E.O., which was provided in May 2024.
+Consistent with section 4(e) of E.O.
+13905, this rule proposes to amend the
+FAR to implement a requirement for
+acquisition planners to consult the
+Federal PNT Services Acquisitions
+Guidance when developing
+requirements for products, systems, or
+services dependent on PNT services.
+The E.O. seeks to help organizations
+protect against the disruption or
+manipulation of PNT services,
+particularly those organizations whose
+use of PNT services is vital to the
+functioning of U.S. critical
+infrastructure. The E.O. defines PNT
+services as ‘‘any system, network, or
+capability that provides a reference to
+calculate or augment the calculation of
+longitude, latitude, altitude, or
+transmission of time or frequency data,
+or any combination thereof.’’ When PNT
+is used in combination with satellites
+and other information (e.g., weather or
+traffic data) to form a navigation system
+with global coverage, the result is called
+a Global Navigation Satellite System
+(GNSS), with the most recognizable
+service example being the Global
+Positioning System (GPS). While PNT
+encompasses so much more than
+navigational functions, GPS is a major
+component.
+PNT services have become integral to
+the reliable and efficient functioning of
+critical technology and infrastructure,
+including the electrical power grid,
+communications infrastructure and
+mobile devices, all modes of
+transportation, precision agriculture,
+weather forecasting, and emergency
+response. Given the extensive reliance
+upon PNT services, disruption or
+manipulation of these services may
+adversely affect the national and
+economic security of the United States
+and Federal agencies must take such
+risks into consideration when planning
+
+PO 00000
+
+Frm 00007
+
+Fmt 4701
+
+Sfmt 4702
+
+37555
+
+for the acquisition of products, systems,
+and services that integrate or utilize
+such services.
+ii. PNT Profiles
+To better enable the responsible use of
+PNT services, the E.O., in section 4(a),
+directed the Department of Commerce to
+create PNT profiles to help
+organizations (1) identify systems,
+networks, and assets dependent on PNT;
+(2) identify appropriate PNT sources for
+such systems; (3) detect disruption and
+manipulation of PNT services; and (4)
+manage the risks to these systems.
+Accordingly, NIST, under the
+Department of Commerce, produced
+NIST Internal Report (IR) 8323r1,
+Foundational PNT Profile: Applying the
+Cybersecurity Framework for the
+Responsible Use of Positioning,
+Navigation, and Timing (PNT) Services,
+in January 2023.
+In this foundational PNT profile,
+NIST mapped their cybersecurity
+framework functions of identify, protect,
+detect, respond, and recover to elements
+of responsible use of PNT services
+described in the E.O. (i.e., identify PNT
+dependencies, identify appropriate PNT
+services, detect disruption and
+manipulation to PNT services, and
+manage risks to products and services
+dependent on PNT). This PNT profile
+provides a robust and flexible
+framework for PNT users to manage
+risks. The PNT profile is voluntary and
+intentionally generalized to enable the
+development of subsequent sector-
+specific profiles or guidance.
+iii. PNT Acquisition Guidance
+The Department of Homeland
+Security (DHS) was tasked in section
+4(d) of the E.O. with the development of
+contractual language regarding PNT
+services for insertion in relevant Federal
+contracts. The Cybersecurity and
+Infrastructure Security Agency (CISA), a
+component of DHS, in conjunction with
+the Federal PNT Contract Language
+Development Working Group,
+developed guidance to assist agencies
+when procuring PNT-dependent
+products, systems, or services.
+CISA’s Federal PNT Services
+Acquisitions Guidance (Version 1.0),
+dated February 2024, leverages the PNT
+profiles established in NIST’s IR 8323r1
+to further aid PNT program managers,
+acquisition professionals, and
+contractors in the assessment of their
+PNT dependencies. The guidance also
+establishes recommendations for
+appropriate levels of resiliency based
+upon the operational needs of the
+proposed product, system, or service.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

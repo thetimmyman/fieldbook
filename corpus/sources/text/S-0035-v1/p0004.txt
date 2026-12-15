@@ -1,0 +1,233 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+publicizing procurements, simplified
+acquisition procedures, and procedures
+for micropurchases. This would replace
+the current FAR structure that forces
+commercial buyers to reconcile the
+procedures in FAR parts 5 and 13 with
+the procedures in FAR part 12.
+Specifically, this proposed rule would:
+• Transfer the requirements
+associated with publicizing commercial
+acquisitions from FAR part 5 to FAR
+subpart 12.2;
+• Transfer from FAR part 13 and
+streamline at FAR 12.201–1 the
+procedures for acquiring supplies and
+services valued at or below the
+simplified acquisition threshold, and
+throughout FAR part 12, differentiate
+these procedures from the more
+burdensome procedures in FAR parts 14
+and 15; and
+• Transfer from FAR subpart 13.2 and
+streamline at FAR subpart 12.4 the
+procedures for micro-purchases.
+By transferring these procedures to
+FAR part 12, the FAR Council is moving
+toward ‘‘one-stop shop’’ on commercial
+acquisitions for Federal buyers,
+particularly those contracting officers
+primarily focused on smaller dollar
+value procurements, the majority of
+which are for commercial products and
+commercial services.
+5. Higher threshold for simplified
+procedures.
+The proposed rule would also transfer
+the statutory authority to use simplified
+procedures for acquisitions of
+commercial products and commercial
+services valued up to $9 million (or $15
+million when the supplies and services
+are to be used in certain specified
+emergencies or major disasters) from
+FAR subpart 13.5 to FAR part 12. In lieu
+of a standalone authority section, this
+proposed rule will embed the higher
+thresholds throughout the FAR part and
+direct contracting officers to use
+simplified procedures for acquisitions at
+or below these values (see proposed
+FAR 12.001(c), 12.102, 12.201–1). These
+proposed changes make clear to
+contracting officers that they should not
+be using the burdensome procedures
+associated with conducting negotiations
+or sealed bidding using the procedures
+in FAR parts 15 and 14, respectively,
+and ensure that commercial acquisitions
+in this dollar range are solicited, offered,
+evaluated, and awarded in a simplified
+manner that maximizes efficiency and
+economy and minimizes burden and
+administrative costs for both the
+Government and industry.
+6. Solicitation and contract forms and
+formats.
+Proposed section FAR 12.202,
+Publicizing, addresses the acceptable
+forms and format for solicitations for
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+commercial products and commercial
+services. FAR 12.202(a) would maintain
+the preference for use of the Standard
+Form (SF) 1449, Solicitation/Contract/
+Order for Commercial Products and
+Commercial Services. However, if the
+SF 1449 is inappropriate for a certain
+circumstance, the contracting officer
+may choose to use a form or format
+prescribed in parts 14, 15, and 36, as
+appropriate. This may be necessary, for
+instance, if the form and format in those
+parts would better outline and
+communicate the requirements of the
+solicitation to the public. Proposed FAR
+12.204(c) again includes the preference
+for the SF 1449, but authorized use of
+the forms in other parts.
+7. Publicizing the solicitation.
+The requirements for publicizing
+presolicitation notices and solicitations
+for commercial acquisitions would be
+consolidated in FAR 12.202. In general,
+as proposed at FAR 12.202(b),
+contracting officers would be required
+to post a ‘‘Combined Synopsis/
+Solicitation’’ in the Governmentwide
+point of entry (GPE) at https://
+www.sam.gov that includes the
+following:
+• Basic summary information about
+the acquisition, including the type of
+solicitation, a brief description of the
+requirement, small business set-aside
+information, and a statement about any
+Defense Priorities and Allocations
+System assigned ratings, if applicable.
+• Either the solicitation document
+itself or access to the solicitation
+document (e.g., to allow agencies to
+provide a link to a solicitation
+document posted on an external agency
+website).
+Proposed FAR 12.202(c) provides
+exceptions to posting a combined
+synopsis/solicitation in the GPE, which
+include the following:
+• For acquisitions valued at or below
+the SAT, the contracting officer may
+choose to post only a presolicitation
+notice, as described in 5.101(c), and
+solicit quotations from at least three
+sources, which should include two new
+sources, whenever practicable.
+• Only a presolicitation notice would
+be required when conducting a sole
+source acquisition or obtaining other
+than full and open competition on the
+basis that there is only one responsible
+source or for national security reasons.
+However, posting a presolicitation
+notice is not required if doing so creates
+national security risks.
+• Neither a combined synopsis/
+solicitation, nor a presolicitation notice
+would be required if the acquisition
+meets one of the other exemptions to
+posting a presolicitation notice in FAR
+part 5.
+
+PO 00000
+
+Frm 00005
+
+Fmt 4701
+
+Sfmt 4702
+
+59409
+
+Proposed FAR 12.202(d) includes a
+table to illustrate the minimum
+publication timeframes for combined
+synopses/solicitations and
+presolicitation notices, which are
+derived from statute or trade
+agreements.
+8. Solicitation provisions and contract
+clauses.
+Requirements for solicitation
+provisions and contract clauses
+applicable to commercial acquisitions
+would be consolidated at proposed FAR
+section 12.205. This proposed rule
+would maintain three of the five
+existing provisions and clauses
+prescribed in FAR part 12 for the
+acquisition of commercial products and
+commercial services: FAR 52.212–1,
+Instructions to Offerors-Commercial
+Products and Commercial Services; FAR
+52.212–2, Evaluation-Commercial
+Products and Commercial Services; and
+FAR 52.212–4, Contract Terms and
+Conditions-Commercial Products and
+Commercial Services. However, there
+are proposed edits to FAR 52.212–1 and
+52.212–4 to streamline the existing
+instructions, remove unnecessary
+content, and make other plain language
+revisions. FAR 12.205 would also
+authorize certain tailoring of the
+provision and the clause to some extent.
+The provision at FAR 52.212–3,
+Offeror Representations and
+Certifications—Commercial Products
+and Commercial Services, and clause at
+FAR 52.212–5, Contract Terms and
+Conditions Required to Implement
+Statutes or Executive Orders—
+Commercial Products and Commercial
+Services, commonly referred to as the
+‘‘omnibus’’ provision or clause are
+proposed for removal. This provision
+and clause provide incomplete lists of
+provisions and clauses that could apply
+to commercial acquisitions. The
+contracting officer (or an agency clause
+logic system) would rely on these
+updated prescriptions when deciding
+which provisions and clauses may be
+included in an acquisition of
+commercial products or commercial
+services. This proposed change replaces
+the direction at FAR 12.301 for
+contracting officers to make their own
+determination regarding whether a
+provision or clause is necessary and
+consistent with customary commercial
+practice. FAR 12.301(d) currently gives
+the contracting officer broad discretion
+to incorporate provisions and clauses
+not listed in that section or the omnibus
+provision or clause. In contrast, if this
+proposed rule is finalized, it would
+require an agency to prepare an
+individual or class deviation in
+accordance with FAR part 1 to
+incorporate a provision or clause that is
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

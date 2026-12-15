@@ -1,0 +1,48 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(v) Labor. Require data to support historical labor actuals, including hours and
+unburdened dollars by labor category by task. If labor hours in prior acquisitions were
+proposed using estimating factors, compare those proposed factors against actual
+outcomes as a basis for evaluating similar hours in the current proposal. In addition to
+actual costs, the contracting officer should consider requiring the prime contractor and its
+subcontractors to disclose suppliers’ quotes, offers, and agreed-to vendor pricing for the
+current requirement as data becomes available.
+(vi) Subcontracts and interorganizational transfers subject to TINA. This
+authority may be flowed down to first-tier or lower-tier subcontracts subject to TINA, at the
+discretion of the contracting officer. The contracting officer must ensure the extent, structure,
+and level of detail of actual cost data which subcontractors will submit in lieu of traditional
+certified cost or pricing data is presented in a manner that will support efficient and effective
+evaluation of the subcontract proposal for the current requirement. Specify that
+subcontracts to which this authority is not flowed down remain subject to submission of
+certified cost or pricing data required by FAR 15.403-3 and the thresholds at DFARS
+215.403-3(a).
+(vii) Base Material and subcontracts below the TINA threshold or meeting a
+TINA exception. The Government is prohibited from obtaining certified cost or pricing data
+for material or subcontract costs below the threshold in DFARS 215.403-3(a). Consider
+whether data in addition to the prime contractor’s purchase order history is needed to
+support proposed pricing for these items. If the prime contractor has made a commerciality
+assertion with regard to a supplier or subcontractor, the contracting officer will need to
+consider whether data other than certified cost or pricing data will be required, and if so, the
+type and extent of data.
+(viii) Interorganizational transfers. For interorganizational transfers subject to
+TINA, determine the appropriate level of detail for supporting cost or pricing data.
+Considerations may include the dollar value of the interorganizational transfer and the
+complexity of the effort.
+(xiv) Other direct costs (ODC). The contracting officer should consider whether
+the historical ODC costs provide an appropriate basis for projection of ODC cost for the
+current effort. The concepts of recurring vs non-recurring and fixed vs variable costs,
+discussed above, must also be considered.
+(xv) Rates and factors. It may be useful to compare proposed rates and factors
+for prior acquisitions to actual outcomes, especially with respect to estimating factors which
+are not the subject of Forward Pricing Rate Agreements or Forward Pricing Recommended
+Rates. Use prospective DCMA rate positions, when available, in the pricing of the current
+requirement.
+(xvi) Format and content. While the proposal format and content may vary
+according to the circumstances of each contract action covered by this authority, a proposal
+evaluation plan is critical to ensure that the optimal subset of data is obtained to permit
+Page 14 of 47
+

@@ -1,0 +1,233 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37582
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+head of a division or business segment;
+and similar positions).
+Procurement (see ‘‘acquisition’’).
+Procuring activity means a component
+of an executive agency having a
+significant acquisition function and
+designated as such by the head of the
+agency. Unless agency regulations
+specify otherwise, the term ‘‘procuring
+activity’’ is synonymous with
+‘‘contracting activity.’’
+Products has the same meaning as
+supplies.
+Proper invoice means an invoice that
+meets the minimum standards specified
+in 32.905(b).
+Purchase order, when issued by the
+Government, means an offer by the
+Government to buy supplies or services,
+including construction and research and
+development, upon specified terms and
+conditions, using simplified acquisition
+procedures.
+Qualifying offeror means an offeror
+that is determined to be a responsible
+source, submits a technically acceptable
+proposal that conforms to the
+requirements of the solicitation, and the
+contracting officer has no reason to
+believe would be likely to offer other
+than fair and reasonable pricing (10
+U.S.C. 3206(c)(4)).
+Receiving report means written
+evidence that indicates Government
+acceptance of supplies delivered or
+services performed (see subpart 46.6).
+Receiving reports must meet the
+requirements of 32.905(c).
+Recovered material means waste
+materials and by-products recovered or
+diverted from solid waste, but the term
+does not include those materials and by-
+products generated from, and commonly
+reused within, an original
+manufacturing process. (42 U.S.C. 6903)
+Requesting agency means the agency
+that has the requirement for an
+interagency acquisition.
+Residual value means the proceeds,
+less removal and disposal costs, if any,
+realized upon disposition of a tangible
+capital asset. It usually is measured by
+the net proceeds from the sale or other
+disposition of the asset, or its fair value
+if the asset is traded in on another asset.
+The estimated residual value is a
+current forecast of the residual value.
+Responsible audit agency means the
+agency that is responsible for
+performing all required contract audit
+services at a business unit.
+Responsible prospective contractor
+means a contractor that meets the
+standards in 9.104.
+Reverse auction means a real-time
+auction generally conducted through an
+electronic medium among two or more
+offerors who compete by submitting
+bids for an award of a supply contract,
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+service contract, purchase order, or
+blanket purchase agreement, or for an
+award of an order under a contract or
+blanket purchase agreement, with the
+ability to submit revised lower bids at
+any time before the closing of the
+auction (section 2 of the Construction
+Consensus Procurement Improvement
+Act of 2021 (Pub. L. 117–28)).
+SAM Contract Awards Management
+means the contract award reporting
+module in SAM.gov, which is the
+successor system to the Federal
+Procurement Data System.
+Scrap means personal property that
+has no value except its basic metallic,
+mineral, or organic content.
+Segment means one of two or more
+divisions, product departments, plants,
+or other subdivisions of an organization
+reporting directly to a home office,
+usually identified with responsibility
+for profit and/or producing a product or
+service. The term includes—
+(1) Government-owned contractor-
+operated facilities; and
+(2) Joint ventures and subsidiaries
+(domestic and foreign) in which the
+organization has—
+(i) A majority ownership; or
+(ii) Less than a majority ownership,
+but over which it exercises control.
+Self-insurance means the assumption
+or retention of the risk of loss by the
+contractor, whether voluntarily or
+involuntarily. Self-insurance includes
+the deductible portion of purchased
+insurance.
+Senior procurement executive (SPE)
+means the individual appointed
+pursuant to 41 U.S.C. 1702(c) who is
+responsible for management direction of
+the acquisition system of the executive
+agency, including implementation of the
+unique acquisition policies, regulations,
+and standards of the executive agency.
+Service-disabled veteran-owned small
+business (SDVOSB) concern means a
+small business concern—
+(1)(i) Not less than 51 percent of
+which is owned and controlled by one
+or more service-disabled veterans or, in
+the case of any publicly owned
+business, not less than 51 percent of the
+stock of which is owned by one or more
+service-disabled veterans; and
+(ii) The management and daily
+business operations of which are
+controlled by one or more service-
+disabled veterans or, in the case of a
+service-disabled veteran with
+permanent and severe disability, the
+spouse or permanent caregiver of such
+veteran; or
+(2) A small business concern eligible
+under the SDVOSB Program in
+accordance with 13 CFR part 128 (see
+19.106).
+
+PO 00000
+
+Frm 00034
+
+Fmt 4701
+
+Sfmt 4702
+
+(3) Service-disabled veteran, as used
+in this definition, means a veteran as
+defined in 38 U.S.C. 101(2), with a
+disability that is service-connected, as
+defined in 38 U.S.C. 101(16), and who
+is registered in the Beneficiary
+Identification and Records Locator
+Subsystem, or successor system that is
+maintained by the Department of
+Veterans Affairs’ Veterans Benefits
+Administration, as a service-disabled
+veteran.
+Service-disabled veteran-owned small
+business (SDVOSB) concern eligible
+under the SDVOSB Program means an
+SDVOSB concern that is designated in
+the System for Award Management
+(SAM) as certified by the Small
+Business Administration (SBA) in
+accordance with 13 CFR 128.300.
+Service-disabled veteran-owned small
+business (SDVOSB) Program means a
+program that authorizes contracting
+officers to limit competition, including
+award on a sole-source basis, to
+SDVOSB concerns eligible under the
+SDVOSB Program.
+Servicing agency means the agency
+that will conduct an assisted acquisition
+on behalf of the requesting agency.
+Shipment means freight transported
+or to be transported.
+Shop drawings means drawings
+submitted by the construction
+contractor or a subcontractor at any tier
+or required under a construction
+contract, showing in detail either or
+both of the following:
+(1) The proposed fabrication and
+assembly of structural elements.
+(2) The installation (i.e., form, fit, and
+attachment details) of materials or
+equipment.
+Should means an expected course of
+action or policy that is to be followed
+unless inappropriate for a particular
+circumstance.
+Signature or signed means the
+discrete, verifiable symbol of an
+individual that, when affixed to a
+writing with the knowledge and consent
+of the individual, indicates a present
+intention to authenticate the writing.
+This includes electronic symbols.
+Simplified acquisition procedures
+means the simplified procedures
+described in 12.201–1 and part 13 for
+procuring supplies or services.
+Simplified acquisition threshold
+means $350,000, except for—
+(1) Acquisitions of supplies or
+services that, as determined by the head
+of the agency, are to be used to support
+a contingency operation; to facilitate
+defense against or recovery from cyber,
+nuclear, biological, chemical, or
+radiological attack; to support a request
+from the Secretary of State or the
+Administrator of the United States
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

@@ -1,0 +1,50 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(1) Submit any additional cost or pricing data that is required in order to
+determine whether the price is fair and reasonable (10 U.S.C. 3705) or to comply
+with the statutory requirement for certified cost or pricing data (10 U.S.C. 3702);
+and
+(2) Except as provided in paragraph (b) of this provision, if the acquisition
+exceeds the certified cost or pricing data threshold and an exception to the
+requirement for certified cost or pricing data at FAR 15.403-2(b)(2) through (5) does
+not apply, certify all cost or pricing data in accordance with paragraph (c) of DFARS
+provision 252.215-7994, Requirements for Certified Cost or Pricing Data and Data
+Other Than Certified Cost or Pricing Data, of this solicitation.
+(b) Canadian Commercial Corporation. If the Offeror is the Canadian
+Commercial Corporation, certified cost or pricing data are not required. If the
+Contracting Officer notifies the Canadian Commercial Corporation that additional
+data other than certified cost or pricing data are required in accordance with
+DFARS 225.870-4(c), the Canadian Commercial Corporation shall obtain and
+provide the following:
+(1) Profit rate or fee (as applicable).
+(2) Analysis provided by Public Works and Government Services Canada to
+the Canadian Commercial Corporation to determine a fair and reasonable price
+(comparable to the analysis required at 15.404).
+(3) Data other than certified cost or pricing data necessary to permit a
+determination by the U.S. Contracting Officer that the proposed price is fair and
+reasonable [U.S. Contracting Officer to provide description of the data required in
+accordance with FAR 15.403-1 with the notification].
+(4) As specified in FAR 15.403-1(d), an offeror who does not comply with a
+requirement to submit data that the U.S. Contracting Officer has deemed necessary
+to determine price reasonableness or cost realism is ineligible for award unless the
+head of the contracting activity determines that it is in the best interest of the
+Government to make the award to that offeror.
+(c) Subcontracts. Unless the Offeror is the Canadian Commercial Corporation,
+the Offeror shall insert the substance of this provision, including this paragraph (c),
+in all subcontracts exceeding the simplified acquisition threshold defined in FAR
+part 2.
+(End of provision)
+252.215-7993 Proposal Adequacy Checklist. (DEVIATION 2026-O0048)
+As prescribed in 215.110-70(d), use the following provision:
+PROPOSAL ADEQUACY CHECKLIST
+(JUL 2026) DEVIATION 2026-O0048)
+The Offeror must complete the following checklist, providing location of requested
+information, or an explanation of why the requested information is not provided. In
+preparation of the Offeror’s checklist, offerors may elect to have their prospective
+subcontractors use the same or similar checklist as appropriate.
+Page 40 of 67
+

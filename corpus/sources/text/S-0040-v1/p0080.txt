@@ -1,0 +1,46 @@
+A thorough analysis of program status is necessary before the consideration of the
+implementation of an OTB or OTS. Requests for establishing an OTB or an OTS are
+initiated by the contractor and approved by the customer contracting authority. The process
+may include multiple decision points between the contractor and customer to initiate the
+request for an OTB or OTS and gain confidence and approval in the revised schedule and
+budget values. The Above Target Budget (ATB) represents the difference between the
+TAB and CBB. The ATB reflects all projected additional budget plus additional
+Management Reserve (MR), if added, in the post-OTB performance measurement budgets.
+The OTB and/or OTS are substantiated by the forecast Integrated Master Schedule (IMS)
+and the Comprehensive Estimate at Completion (CEAC) (see Guidelines 5 and 23).
+In the case of the customer contracting authority not approving the OTB request, other
+management concepts such as factoring or internal operating budgets may be used. The
+prime contractor is responsible for approving and managing formal reprogramming for
+major subcontractors. Implementing an OTB or OTS does not change the terms and
+conditions of the contract but merely serves to improve management of the remaining
+work. For special considerations to reset variances or implement a Single Point
+Adjustment (SPA) for an OTB/OTS, refer to Guideline 26.
+Attributes
+
+
+
+Customer approval is received from the Government prior to implementation of an
+OTB preventing unauthorized revision to the TAB, causing it to exceed the CBB value.
+Customer approval is received from the Government prior to implementation of an
+OTS preventing unauthorized revision of the baseline beyond the contractual
+milestones, delivery dates, and/or period of performance.
+
+Typical Work Products
+
+
+
+
+
+
+
+Contract Modifications
+Work Breakdown Structure, Organizational Breakdown Structure, work authorization
+documentation, Integrated Master Schedule, control account plan
+Change control logs
+Basis and customer approval for Over Target Baseline, Over Target Schedule, Single
+Point Adjustment as applicable
+Integrated Program Management Data and Analysis Report
+Schedule Risk Assessment output
+
+Page 80 of 92
+

@@ -1,0 +1,40 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+PGI 215.403-4 Certificate of current cost or pricing data.
+(a) Prior to the start of negotiations, contracting officers should notify offerors and
+contractors that—
+(1) A Certificate of Current Cost or Pricing Data, as prescribed by FAR 15.403-4,
+must be submitted as soon as practicable after agreement on price (preferably within 5 days
+after price agreement), but before contract award or execution of a modification (except for
+unpriced actions such as letter contracts).
+(2) A Certificate of Current Cost or Pricing Data that deviates from the language
+specified in FAR 15.403-4 or has been amended to include certification of data submitted
+after the date of price agreement, will not be accepted.
+(b) If any data is submitted after the date of price agreement, contracting officers must—
+(1) Notify offerors in writing that such data will not be reviewed until after contract
+award and will be dispositioned in accordance with FAR 15.304 and FAR clause 52.215-10
+or 52.215-11, as applicable; or
+(2) Consider the previous price agreement null and void, and prior to award—
+(i) Reopen negotiations to assess the impact of the data submitted after the
+date of price agreement (“sweep data”);
+(ii) Reestablish price agreement based on cost or pricing data that is accurate,
+complete, and current as of the date of the revised agreement on price; and
+(iii) Obtain a new Certificate of Current Cost or Pricing Data for any new or
+revised data submitted after the previous certification.
+(3) If a contractor persistently submits untimely “sweep” data or fails to timely submit
+cost or pricing data or the certification that the data are accurate, complete, and current as of
+the data of price agreement, the contracting officer should refer the matter to the Defense
+Contract Audit Agency (DCAA) via the Administrative Contracting Officer, Divisional
+Administrative Contracting Officer, or Corporate Administrative Contracting Officer, as
+appropriate, for consideration in DCAA’s review of the adequacy of the contractor’s
+estimating system.
+PGI 215.403-70 Contracting officer responsibilities.
+(a) Analysis of historical prices paid by the Government.
+(i) Consider prices paid by the Government and commercial customers. Do not rely
+solely on a prior price paid by the Government without further analysis (see FAR 15.404-1).
+Page 7 of 47
+

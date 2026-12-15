@@ -1,0 +1,40 @@
+2.4
+
+GUIDELINE 4: INTEGRATE SUBSIDIARY MANAGEMENT PROCESSES
+EVMS Category: Organization
+EIA Standard Guideline: 2.1d
+Provide for the integration of the scheduling, budgeting, work authorization, and cost
+accumulation processes with each other and, as appropriate, the program work breakdown
+structure and organizational structure to enable cost and performance measurement by
+elements of either or both structures.
+DoD Strategic Intent
+Purpose of Guideline: To ensure the contractor establishes an interconnection among the
+contractor’s enterprise management systems (e.g., accounting, scheduling, estimating,
+procurement, Manufacturing/Enterprise Resource Planning (M/ERP) System, time card
+management systems, etc.) into an integrated framework required for effective program
+management.
+Management Value: The integration of planning, scheduling, budgeting, work
+authorization, and cost accumulation management processes provides the capability for
+establishing the Performance Measurement Baseline (PMB), identifying work progress,
+and collecting actual costs, thereby facilitating management analysis and corrective
+actions. Having integrated management systems and common data elements helps ensure
+availability of reliable program information to support all levels of management insight
+and control.
+Intent of Guideline: The integration of separate and interdependent management systems,
+processes, and operating procedures enables consistent and relatable data across the
+enterprise management systems and the Earned Value Management System (EVMS).
+Through coding structures that use unique identifiers (UIDs) and common data elements
+or a simple mapping method, the contractor’s planning, scheduling, budgeting, work
+authorization, and cost accumulation processes are integrated. This will allow the data
+derived from one system to relate to and be consistent with the data of each of the other
+systems at the level established by the unique coding and/or charge number level through
+the total contract level (see Guideline 9 for work package / planning package identifiers).
+Contractors in production environments commonly employ an M/ERP System for
+planning, scheduling, dispatching/authorizing, and statusing work. Unique coding
+structures are established to interface between the material control system and the EVMS
+to support the transfer of data. The resulting integration of cost, schedule, and technical
+data enables program management to manage and control the execution of the program
+work scope effectively. The system must integrate subcontractor data.
+
+Page 16 of 92
+

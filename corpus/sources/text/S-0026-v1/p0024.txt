@@ -1,0 +1,41 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+242.7604 Postaward letters.
+A letter or other written form of communication to the contractor may serve as
+adequate postaward orientation. The letter should identify the Government
+representative responsible for administering the contract and cite any unusual or
+significant contract requirements. Do not make changes to the contract in a postaward
+letter (see PGI 242.7603-2(c)).
+242.7605 Postaward subcontractor conferences.
+(a) The prime contractor is generally responsible for conducting postaward
+conferences with subcontractors. However, the prime contractor may invite
+Government representatives, including those involved in contract administration, to a
+conference with subcontractors, or the Government may request that the prime
+contractor initiate a conference with subcontractors.
+(b) Government representatives must—
+(1) Recognize the lack of privity of contract between the Government and
+subcontractors,
+(2) Not take action that is inconsistent with or alters subcontracts, and
+(3) Ensure that any changes in direction or commitment affecting the prime
+contract or contractor resulting from a subcontractor conference are made by written
+direction of the contracting officer to the prime contractor (see PGI 242.7603-2).
+SUBPART 252.2--TEXT OF PROVISIONS AND CLAUSES
+252.242-7000 Reserved.
+252.242-7001 Reserved.
+252.242-7002 Reserved.
+252.242-7003 Reserved.
+252.242-7997 Material Management and Accounting System. (DEVIATION
+2026-O0050)
+As prescribed in 242.7204, use the following clause:
+MATERIAL MANAGEMENT AND ACCOUNTING SYSTEM
+(DEVIATION 2026-O0050) (MAR 2026)
+(a) Definitions. As used in this clause—
+“Acceptable material management and accounting system” means a material
+management and accounting system that generally complies with the system criteria in
+paragraph (d) of this clause.
+“Contractor” means a business unit as defined in Federal Acquisition Regulation (FAR)
+2.101.
+Page 22 of 32
+

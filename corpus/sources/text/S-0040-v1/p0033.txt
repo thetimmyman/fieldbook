@@ -1,0 +1,54 @@
+packages) (see Guidelines 4 and 5). Distributing all control account budgets to either work
+packages or planning packages ensures the Performance Measurement Baseline (PMB) is
+planned at an executable level that aligns with how meaningful performance measurements
+will be achieved. Work packages and planning packages have authorized work scope,
+baselined period of performance, and budget. Work packages have budgets and work
+scope supported by sound rationale and time-phased to properly reflect when the work will
+be accomplished.
+In general, budgets for all material should be planned discretely using objective milestones
+or another rational basis for measuring the amount of material consumed. To effectively
+plan material in the Earned Value Management System (EVMS), the contractor identifies
+material categories for material planning, scheduling, tracking, and reporting. In the
+absence of this type of identification and classification, all material items are treated as
+discrete.
+For contractors implementing modernized and automated material control systems in
+production environments which include Grouping, Pegging, and Distribution (GPD)
+concepts and capabilities, careful consideration is addressed regarding the following:
+
+
+
+
+
+
+
+
+Material classes and categories between the EVMS (as described) and the material
+control system are defined and mapped with the product-oriented Work Breakdown
+Structure (WBS) and charge numbers (network demand) (see Figure 8: Notional
+EVMS and Material Process Relationships).
+The WBS should be aligned in a product-oriented manner with the material control
+system products rather than a functional approach to ensure the material work scope
+and budget relationship is established for accurate comparison to direct costs.
+Breakpoints in groupings and grouping definitions are aligned with how the
+planned material item(s) use/consumption is related to the modeled schedule need
+dates and associated material budgets.
+Breakpoints are defined and establish cost collection points in the priced and
+indentured parts list.
+The planned consumption of material models how the charge numbers (network
+demand) are assigned to the WBS in advance of work commencement.
+Processes are defined and established relative to GPD planning. Reprioritization,
+re-routing, retroactive changes, and movement of performance and direct costs are
+addressed in Guideline 26.
+
+For major subcontractors, the prime contractor is responsible for ensuring subcontract work
+scope and associated time-phased budgets are consistent with the subcontractor baseline
+plan. The prime contractor must also ensure that major subcontractor and prime contractor
+baseline plans are integrated and traceable. Based upon Customer specifications, material
+items that are subcontracted to vendors to develop, build, fabricate, or manufacture may be
+planned (Budgeted Cost for Work Scheduled (BCWS)), performance taken (Budgeted Cost
+for Work Performed (BCWP)), and costs accrued (Actual Cost of Work Performed
+(ACWP)) using progress payment milestones that are supported by a plan detailing
+technical accomplishment.
+
+Page 33 of 92
+

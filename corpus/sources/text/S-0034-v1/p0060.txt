@@ -1,0 +1,145 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(iii) Consider any request for equitable
+adjustment submitted by the contractor,
+as appropriate.
+(2) If the agency does not want the
+contractor to handle this kind of CUI,
+the contracting officer must coordinate
+with the requiring activity to address
+the CUI (e.g., retrieve the CUI) and must
+convey such instructions to the
+contractor.
+(e) Refer to 3.104–4 for procedures
+related to the disclosure, protection, and
+marking of contractor proprietary
+business information, contractor bid or
+proposal information, and source
+selection information submitted to the
+Government.
+(f)(1) Follow agency procedures when
+providing any CUI to an offeror to
+ensure offeror compliance with the
+requirements in 32 CFR part 2002.
+(2) Follow any applicable agency
+procedures for validating contractor
+compliance with the requirements of the
+clause at 52.240–7.
+(g) If the contracting officer is
+provided a disclosure in accordance
+with 52.240–6(d), the contracting officer
+must follow agency procedures to
+determine if a waiver may be granted.
+40.304–6
+
+CUI incident reports.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+(a) Agencies must protect against the
+improper use or release of information
+that includes contractor proprietary
+business information or contractor-
+attributional information to the extent
+required by law.
+(b) Upon notification of a CUI
+incident at a non-Federally-controlled
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+facility, the contracting officer must
+notify the requiring activity of the CUI
+incident as soon as practicable and in
+accordance with agency procedures. If
+the CUI incident occurs on an order
+against an indefinite delivery contract,
+the ordering agency contracting officer
+must notify the contracting officer for
+the indefinite delivery contract.
+(c) When the contractor is required to
+provide information system images
+preserved under the requirements of
+paragraph (g)(4) of the clause at 52.240–
+7, in accordance with agency
+procedures, the contracting officer must
+provide instructions to the contractor
+for submitting the system images. The
+contractor is required to hold the system
+images for 90 days unless the
+Government declines interest.
+(d)(1) The contracting officer must not
+interpret a contractor’s report of a CUI
+incident to mean that the contractor or
+a subcontractor at any tier failed to
+provide adequate safeguards for CUI or
+otherwise failed to meet the
+requirements of the clause at 52.240–7,
+without an investigation resulting in
+determinations and findings by the
+agency.
+(2) When a CUI incident is reported,
+the contracting officer must consult
+with appropriate agency personnel (e.g.,
+program office or requiring activity)
+before taking any action under the
+contract related to the CUI incident.
+When the contract includes the clause at
+52.240–7, the contracting officer must
+consider such CUI incidents in the
+
+PO 00000
+
+Frm 00061
+
+Fmt 4701
+
+Sfmt 4702
+
+37609
+
+context of an overall assessment of the
+contractor’s compliance with the
+requirements of the clause at 52.240–7.
+(3) The contracting officer must
+consult with the appropriate agency
+personnel concerning any unmarked or
+mismarked CUI in accordance with
+agency procedures if they are notified
+by the contractor—
+(i) There is potential unmarked or
+mismarked CUI; or
+(ii) The contractor is not able to
+comply with one of the requirements in
+the clause at 52.240–7 due to conflict
+with another law or regulation.
+40.304–7 Solicitation provision and
+contract clause.
+
+(a) Insert the provision at 52.240–6,
+Notice of Controlled Unclassified
+Information Requirements, in
+solicitations that contain the clause at
+52.240–7.
+(b) Except for solicitations and
+contracts solely for the acquisition of
+commercially available off-the-shelf
+items, insert the clause at 52.240–7,
+Controlled Unclassified Information,
+and include an SF XXX Controlled
+Unclassified Information (CUI)
+Requirements, in solicitations and
+contracts if the requiring activity has
+marked the ‘‘Yes’’ box in Part A of the
+SF XXX.
+Note: The following form, Controlled
+Unclassified Information (CUI), will not be
+published in the CFR.
+BILLING CODE 6820–EP–P
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

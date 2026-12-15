@@ -1,0 +1,230 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+cost objective, but identified with two or
+more final cost objectives or with at
+least one intermediate cost objective.
+Indirect cost rate means the
+percentage or dollar factor that
+expresses the ratio of indirect expense
+incurred in a given period to direct
+labor cost, manufacturing cost, or
+another appropriate base for the same
+period (see also ‘‘final indirect cost
+rate’’).
+Ineligible means excluded from
+Government contracting (and
+subcontracting, if appropriate) pursuant
+to statutory, Executive order, or
+regulatory authority other than this
+regulation (48 CFR chapter 1) and its
+implementing and supplementing
+regulations; for example, pursuant to—
+(1) 40 U.S.C. chapter 31, subchapter
+IV, Wage Rate Requirements
+(Construction), and its related statutes
+and implementing regulations;
+(2) 41 U.S.C. chapter 67, Service
+Contract Labor Standards;
+(3) The Equal Employment
+Opportunity Acts and Executive orders;
+(4) 41 U.S.C. chapter 65, Contracts for
+Material, Supplies, Articles, and
+Equipment Exceeding $10,000;
+(5) 41 U.S.C. chapter 83, Buy
+American; or
+(6) The Environmental Protection
+Acts and Executive orders.
+Information and communication
+technology (ICT) means information
+technology and other equipment,
+systems, technologies, or processes, for
+which the principal function is the
+creation, manipulation, storage, display,
+receipt, or transmission of electronic
+data and information, as well as any
+associated content. Examples of ICT
+include but are not limited to the
+following: Computers and peripheral
+equipment; information kiosks and
+transaction machines;
+telecommunications equipment;
+customer premises equipment;
+multifunction office machines; software;
+applications; websites; videos; and
+electronic documents.
+Information security means protecting
+information and information systems
+from unauthorized access, use,
+disclosure, disruption, modification, or
+destruction in order to provide—
+(1) Integrity, which means guarding
+against improper information
+modification or destruction, and
+includes ensuring information
+nonrepudiation and authenticity;
+(2) Confidentiality, which means
+preserving authorized restrictions on
+access and disclosure, including means
+for protecting personal privacy and
+proprietary information; and
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(3) Availability, which means
+ensuring timely and reliable access to,
+and use of, information.
+Information system means a discrete
+set of information resources organized
+for the collection, processing,
+maintenance, use, sharing,
+dissemination, or disposition of
+information (44 U.S.C. 3502(8)).
+Information technology means any
+equipment, or interconnected system(s)
+or subsystem(s) of equipment, that is
+used in the automatic acquisition,
+storage, analysis, evaluation,
+manipulation, management, movement,
+control, display, switching, interchange,
+transmission, or reception of data or
+information by the agency.
+(1) For purposes of this definition,
+equipment is used by an agency if the
+equipment is used by the agency
+directly or is used by a contractor under
+a contract with the agency that
+requires—
+(i) Its use; or
+(ii) To a significant extent, its use in
+the performance of a service or the
+furnishing of a product.
+(2) The term ‘‘information
+technology’’ includes computers,
+ancillary equipment (including imaging
+peripherals, input, output, and storage
+devices necessary for security and
+surveillance), peripheral equipment
+designed to be controlled by the central
+processing unit of a computer, software,
+firmware and similar procedures,
+services (including support services),
+and related resources.
+(3) The term ‘‘information
+technology’’ does not include any
+equipment that—
+(i) Is acquired by a contractor
+incidental to a contract; or
+(ii) Contains imbedded information
+technology that is used as an integral
+part of the product, but the principal
+function of which is not the acquisition,
+storage, analysis, evaluation,
+manipulation, management, movement,
+control, display, switching, interchange,
+transmission, or reception of data or
+information. For example, HVAC
+(heating, ventilation, and air
+conditioning) equipment, such as
+thermostats or temperature control
+devices, and medical equipment where
+information technology is integral to its
+operation, are not information
+technology.
+Inherently governmental function
+means, as a matter of policy, a function
+that is so intimately related to the public
+interest as to mandate performance by
+Government employees. This definition
+is a policy determination, not a legal
+determination. An inherently
+governmental function includes
+activities that require either the exercise
+
+PO 00000
+
+Frm 00031
+
+Fmt 4701
+
+Sfmt 4702
+
+37579
+
+of discretion in applying Government
+authority, or the making of value
+judgments in making decisions for the
+Government. Governmental functions
+normally fall into two categories: the act
+of governing, i.e., the discretionary
+exercise of Government authority, and
+monetary transactions and entitlements.
+(1) An inherently governmental
+function involves, among other things,
+the interpretation and execution of the
+laws of the United States so as to—
+(i) Bind the United States to take or
+not to take some action by contract,
+policy, regulation, authorization, order,
+or otherwise;
+(ii) Determine, protect, and advance
+United States economic, political,
+territorial, property, or other interests by
+military or diplomatic action, civil or
+criminal judicial proceedings, contract
+management, or otherwise;
+(iii) Significantly affect the life,
+liberty, or property of private persons;
+(iv) Commission, appoint, direct, or
+control officers or employees of the
+United States; or
+(v) Exert ultimate control over the
+acquisition, use, or disposition of the
+property, real or personal, tangible or
+intangible, of the United States,
+including the collection, control, or
+disbursement of Federal funds.
+(2) Inherently governmental functions
+do not normally include gathering
+information for or providing advice,
+opinions, recommendations, or ideas to
+Government officials. They also do not
+include functions that are primarily
+ministerial and internal in nature, such
+as building security, mail operations,
+operation of cafeterias, housekeeping,
+facilities operations and maintenance,
+warehouse operations, motor vehicle
+fleet management operations, or other
+routine electrical or mechanical
+services.
+Inspection means examining and
+testing supplies or services (including,
+when appropriate, raw materials,
+components, and intermediate
+assemblies) to determine whether they
+conform to contract requirements.
+Insurance means a contract that
+provides that for a stipulated
+consideration, one party undertakes to
+indemnify another against loss, damage,
+or liability arising from an unknown or
+contingent event.
+Interagency acquisition means a
+procedure by which an agency needing
+supplies or services (the requesting
+agency) obtains them from another
+agency (the servicing agency), by an
+assisted acquisition or a direct
+acquisition. The term includes—
+(1) Acquisitions under the Economy
+Act (31 U.S.C. 1535); and
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

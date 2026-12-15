@@ -1,0 +1,247 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(3) Deter and discourage abuse of the
+bid protest process by requiring clear
+and substantiated allegations of
+procurement impropriety;
+(4) Safeguard the rights of interested
+parties to obtain independent review of
+procurement actions alleged to violate
+law or regulation; and
+(5) Promote integrity, competition,
+accountability, and public confidence in
+the federal acquisition system by using
+available, timely, and appropriate
+remedies.
+(c) All participants in the protest
+process, including protesters, agency
+officials, and intervenors, should act in
+a manner consistent with these
+purposes to help resolve protests fairly
+and quickly.
+(d) The protest process is not
+intended to serve as a way for offerors
+to get post-award explanations, or
+debriefings. Interested parties should
+address questions regarding the
+evaluation, award rationale, or proposal
+deficiencies through established
+preaward or postaward communication
+procedures, including formal
+debriefings where applicable under
+15.206, 15.301, or other relevant FAR
+parts.
+(e) An incumbent contractor should
+not use protests as a way to disrupt
+transition or induce contract extensions,
+unless legally and factually sufficient
+grounds for protest exist.
+33.101
+
+Applicability.
+
+(a) This subpart applies to protests
+filed with an agency or the Government
+Accountability Office (GAO).
+(b) This subpart, except for 33.100
+and 33.103(c), does not apply to bid
+protest or dispute appeal authorities
+where the United States Court of
+Federal Claims has jurisdiction (see 28
+U.S.C. 1491).
+(c) This subpart does not apply to
+protests of small business status (see 13
+CFR part 121).
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+33.102
+
+Definitions.
+
+As used in this subpart—
+Day means a calendar day, unless
+otherwise specified. In the computation
+of any period—
+(1) The day of the act, event, or
+default from which the designated
+period of time begins to run is not
+included; and
+(2) The last day after the act, event, or
+default is included. However, if the last
+day is a Saturday, Sunday, or Federal
+holiday, or the place for filing is closed
+for all or part of the last day, then the
+deadline for filing is the next day the
+place is open.
+Filed means the complete receipt of
+any document by an agency before its
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+close of business. Documents received
+after close of business are considered
+filed as of the next day. Unless
+otherwise stated, the agency close of
+business is presumed to be 4:30 p.m.,
+local time.
+Interested Party for the purpose of
+filing a protest means an actual or
+prospective offeror whose direct
+economic interest would be affected by
+the award of a contract or by the failure
+to award a contract.
+Protest means a written objection by
+an interested party to any of the
+following:
+(1) A solicitation or other request by
+an agency for offers for a contract for the
+procurement of property or services.
+(2) The cancellation of the solicitation
+or other request.
+(3) An award or proposed award of
+the contract.
+(4) A termination or cancellation of an
+award of the contract, if the written
+objection contains an allegation that the
+termination or cancellation is based in
+whole or in part on improprieties
+concerning the contract award.
+33.103
+
+General.
+
+(a) Consulting with legal counsel.
+Whenever a contracting officer becomes
+aware of a protest on one of their
+acquisitions, they should consult with
+their designated legal counsel.
+(b) Agency action on protests. If the
+head of an agency determines that a
+solicitation, proposed award, or award
+does not comply with the requirements
+of law or regulation, then, according to
+41 U.S.C. 3708, the head of the agency
+may—
+(1) Take any action that could have
+been recommended by the Comptroller
+General had the protest been filed with
+the Government Accountability Office
+(see 31 U.S.C. 3554(b)(1)(A)(F);
+(2) Pay appropriate costs as provided
+in 31 U.S.C. 3554(c);
+(3)(i) Require the awardee to
+reimburse the Government’s costs,
+where a postaward protest is sustained
+due to the awardee’s intentional or
+negligent misstatement,
+misrepresentation, or miscertification,
+as described in 52.233–3.
+(ii) When a protest is sustained by
+GAO under circumstances that may
+allow the Government to seek
+reimbursement for protest costs, the
+contracting officer will determine
+whether the protest was sustained based
+on the awardee’s negligent or
+intentional misrepresentation. If the
+protest was sustained on several issues,
+protest costs must be apportioned
+according to the costs attributable to the
+awardee’s actions.
+(iii)(A) The contracting officer must
+review the amount of the debt, degree of
+
+PO 00000
+
+Frm 00047
+
+Fmt 4701
+
+Sfmt 4702
+
+37595
+
+the awardee’s fault, and costs of
+collection, to determine whether a
+demand for reimbursement ought to be
+made.
+(B) If it is in the best interests of the
+Government to seek reimbursement, the
+contracting officer must notify the
+awardee in writing of the nature and
+amount of the debt, and the intention to
+collect by offset if necessary.
+(C) Before issuing a final decision, the
+contracting officer must give the
+awardee an opportunity to inspect and
+copy agency records about the debt to
+the extent permitted by statute and
+regulation, and to request review of the
+matter by the head of the contracting
+activity.
+(c) Availability of funds. (1) When a
+protest is filed with GAO, the Court of
+Federal Claims, or an agency regarding
+a solicitation, proposed award, or award
+of a contract, and the agency’s contract
+funds available at the time the protest is
+filed would otherwise lapse, those funds
+remain available for obligation for 100
+days following the date of the final
+ruling on the protest (31 U.S.C. 1558).
+(2) A ruling is considered final on the
+date on which the time allowed for
+filing an appeal or request for
+reconsideration has expired, or the date
+on which a decision is rendered on such
+appeal or request, whichever is later.
+(d) Stop-work order. Whenever the
+contracting officer is required or decides
+to suspend performance under this
+subpart, the contracting officer must
+issue a written stop-work order, and
+must specifically identify it as a stop-
+work order issued under 52.233–3,
+Protest after Award.
+(e) Contract transition. The
+contracting officer should document a
+finding when a protest is filed by an
+incumbent contractor that disrupts
+transition or induces an extension of
+their current contract (see 33.100(e)).
+33.104
+
+Protests to the agency.
+
+33.104–1
+
+Scope.
+
+(a) This section implements Executive
+Order 12979, Agency Procurement
+Protests.
+(b) The agency should provide for
+inexpensive, informal, procedurally
+simple, and quick resolution of protests.
+Where appropriate, the use of
+alternative dispute resolution
+techniques, third party neutrals, and
+another agency’s personnel are
+acceptable protest resolution methods.
+33.104–2
+
+Preaward.
+
+(a) Filing. Protests based on alleged
+apparent improprieties in a solicitation
+must be filed before bid opening or the
+closing date for receiving proposals. If
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

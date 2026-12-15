@@ -1,0 +1,39 @@
+CAM Chapter 9
+
+9-400 Evaluating Direct Material Cost Estimates
+9-401 Introduction
+9-402 Direct Materials Estimating Methods and Sources
+9-403 Consolidated Bill of Materials
+9-404 Direct Materials Pricing
+9-404.1 Pricing Sources
+9-404.2 Subcontract Decrements
+9-404.3 Using Trade Information
+9-404.4 Consolidated Material Requirements
+9-405 Make-or-Buy Decisions
+9-406 Major Subcontract Cost Estimates and Long-Term Agreements
+9-407 Direct Materials Requiring Special Considerations
+9-407.1 Government-Furnished Material and Reusable Containers
+9-407.2 Residual Inventories
+9-407.3 Scrap, Spoilage, and Rework
+9-407.4 Process Loss
+9-407.5 Obsolescence and Inventory Adjustments
+
+9-500 Direct Labor Cost Estimates
+9-501 Introduction
+9-502 Basis of Estimate for Direct Labor and Classifications
+9-503 Direct Labor-Cost Estimates Based on Historical Cost
+9-504 Direct Labor Hours Based on Technical Data
+9-505 Direct Labor Rates
+9-505.1 Individual Employee Labor Rates
+9-505.2 Average Labor Rates
+9-505.3 Pre-Established Labor Rates
+
+9-600 Other Direct Costs
+9-700 Indirect Costs
+9-701 Introduction
+9-702 Indirect Cost Classification
+9-703 Indirect Cost Allocation Bases
+9-704 Consistency and Regulation Requirements
+
+Page 3 of 28
+

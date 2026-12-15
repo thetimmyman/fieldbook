@@ -1,0 +1,46 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(b) If not considered, prior to the issuance of the solicitation, prepare a written
+justification describing the reasons why a tradeoff approach was not considered.
+(1) Obtain approval by an official one level above the contracting officer.
+(2) Include the approved justification in the contract file.
+215.103-72 Limitations and prohibitions.
+The following limitations and prohibitions further implement FAR 15.103-2 and
+apply when considering the use of the lowest price technically acceptable source
+selection procedures.
+(a) Limitations. Section 813 of the NDAA for FY 2017 (Pub. L. 114-328) limits
+use of the lowest price technically acceptable source selection approach.
+(1) Use the lowest price technically acceptable source selection approach
+when—
+(i) Minimum requirements can be described clearly and comprehensively
+and expressed in terms of performance objectives, measures, and standards that
+will be used to determine the acceptability of offers;
+(ii) No, or minimal, value will be realized from a proposal that exceeds
+the minimum technical or performance requirements;
+(iii) The proposed technical approaches will require no, or minimal,
+subjective judgment by the source selection authority as to the desirability of one
+offeror’s proposal versus a competing proposal;
+(iv) The source selection authority has a high degree of confidence that
+reviewing the technical proposals of all offerors would not result in the
+identification of characteristics that could provide value or benefit;
+(v) No, or minimal, additional innovation or future technological
+advantage will be realized by using a different source selection approach;
+(vi) The acquisition consists of goods that are predominantly expendable
+in nature, are nontechnical, or have a short life expectancy or short shelf life (See
+PGI 215.103.270(a)(1)(vi));
+(vii) The contract file contains a determination that the lowest price
+reflects full life-cycle costs (as defined at FAR 7.101) of the product(s) or service(s)
+being acquired (see PGI 215.103.270(a)(1)(vii) for information on obtaining this
+determination); and
+(viii) The contracting officer documents the contract file describing the
+circumstances justifying the use of the lowest price technically acceptable source
+selection approach.
+(2) Avoid using the lowest price technically acceptable source selection
+approach, to the maximum extent practicable, for acquisitions that are
+predominately for—
+Page 2 of 67
+

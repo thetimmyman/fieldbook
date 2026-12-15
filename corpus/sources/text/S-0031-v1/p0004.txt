@@ -1,0 +1,253 @@
+Federal Register / Vol. 90, No. 164 / Wednesday, August 27, 2025 / Rules and Regulations
+2. Statement of the significant issues raised
+by the public comments in response to the
+initial regulatory flexibility analysis, a
+statement of the assessment of the agency of
+such issues, and a statement of any changes
+made to the rules as a result of such
+comments.
+There were no significant issues raised by
+the public in response to the Initial
+Regulatory Flexibility Analysis provided in
+the proposed rule.
+3. Description of and an estimate of the
+number of small entities to which the rule
+will apply.
+This final rule will have a minimal impact
+on small business concerns that submit offers
+or are awarded contracts by the Federal
+Government. However, most of the threshold
+changes in this rule are not expected to have
+any significant economic impact on small
+business concerns because the threshold
+changes are intended to maintain the status
+quo by adjusting for changes in the value of
+the dollar. Often any impact will be
+beneficial, by preventing burdensome
+requirements from applying to more and
+more acquisitions, as the dollar loses value.
+According to the System for Award
+Management (SAM), as of December 2023,
+there were 361,685 entities registered as
+small businesses under any North American
+Industry Classification System code. This
+rule assumes that any of the 361,685 small
+entities registered in SAM may experience
+some benefit from a reduction in burden as
+a result of this rule.
+4. Description of projected reporting,
+recordkeeping, and other compliance
+requirements of the rule.
+The final rule does not impose any new
+reporting, recordkeeping, or other
+compliance requirements for small entities.
+5. Description of the steps the agency has
+taken to minimize the significant economic
+impact on small entities consistent with the
+stated objectives of applicable statutes.
+There are no known significant alternative
+approaches to the final rule, and no further
+steps available to minimize impact on small
+entities—there is no significant economic
+impact on them.
+
+Interested parties may obtain a copy
+of the FRFA from the Regulatory
+Secretariat Division. The Regulatory
+Secretariat Division has submitted a
+copy of the FRFA to the Chief Counsel
+for Advocacy of the Small Business
+Administration.
+
+khammond on DSK9W7S144PROD with RULES2
+
+IX. Paperwork Reduction Act
+The Paperwork Reduction Act does
+apply. The changes to the FAR do not
+impose new information collection
+requirements that require the approval
+of the Office of Management and Budget
+(OMB) under 44 U.S.C. 3501, et seq. By
+adjusting the thresholds for inflation,
+the status quo for the current
+information collection requirements is
+maintained under the following OMB
+clearance numbers: 9000–0007, 1250–
+0004, and 1293–0005.
+
+VerDate Sep<11>2014
+
+16:21 Aug 26, 2025
+
+Jkt 265001
+
+List of Subjects in 48 CFR Parts 1, 2, 3,
+4, 5, 6, 8, 9, 10, 12, 13, 15, 16, 17, 19,
+22, 23, 25, 26, 30, 32, 36, 42, 50, and
+52
+Government procurement.
+William F. Clark,
+Director, Office of Government-wide
+Acquisition Policy, Office of Acquisition
+Policy, Office of Government-wide Policy.
+
+Therefore, OFPP, DoD, GSA, and
+NASA amend 48 CFR parts 1, 2, 3, 4, 5,
+6, 8, 9, 10, 12, 13, 15, 16, 17, 19, 22, 23,
+25, 26, 30, 32, 36, 42, 50, and 52 as set
+forth below:
+PART 1—FEDERAL ACQUISITION
+REGULATIONS SYSTEM
+■ 1. The authority citation for 48 CFR
+
+part 1 continues to read as follows:
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+1.109
+
+[Amended]
+
+■ 2. Amend section 1.109, in paragraph
+
+(e) by removing ‘‘2019–013’’ and adding
+‘‘2024–001’’ in its place.
+■ 3. The authority citation for 48 CFR
+parts 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 15,
+and 16 is revised to read as follows:
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+
+PART 2—DEFINITIONS OF WORDS
+AND TERMS
+■ 4. Amend section 2.101, by—
+■ a. In the definition ‘‘Major system’’,
+
+removing from paragraph (2) ‘‘$2.5
+million’’ and adding ‘‘$3 million’’ in its
+place; and
+■ b. Revising the definitions of ‘‘Micro-
+purchase threshold’’ and ‘‘Simplified
+acquisition threshold’’ to read as
+follows:
+2.101
+
+Definitions.
+
+*
+
+*
+*
+*
+*
+Micro-purchase threshold means
+$15,000, except it means—
+(1) For acquisitions of construction
+subject to 40 U.S.C. chapter 31,
+subchapter IV, Wage Rate Requirements
+(Construction), $2,000;
+(2) For acquisitions of services subject
+to 41 U.S.C. chapter 67, Service Contract
+Labor Standards, $2,500;
+(3) For acquisitions of supplies or
+services that, as determined by the head
+of the agency, are to be used to support
+a contingency operation; to facilitate
+defense against or recovery from cyber,
+nuclear, biological, chemical or
+radiological attack; to support a request
+
+PO 00000
+
+Frm 00005
+
+Fmt 4701
+
+Sfmt 4700
+
+41875
+
+from the Secretary of State or the
+Administrator of the United States
+Agency for International Development
+to facilitate provision of international
+disaster assistance pursuant to 22 U.S.C.
+2292 et seq.; or to support response to
+an emergency or major disaster (42
+U.S.C. 5122), as described in
+13.201(g)(1), except for construction
+subject to 40 U.S.C. chapter 31,
+subchapter IV, Wage Rate Requirements
+(Construction) (41 U.S.C. 1903)—
+(i) $25,000 in the case of any contract
+to be awarded and performed, or
+purchase to be made, inside the United
+States; and
+(ii) $40,000 in the case of any contract
+to be awarded and performed, or
+purchase to be made, outside the United
+States; and
+(4) For acquisitions of supplies or
+services from institutions of higher
+education (20 U.S.C. 1001(a)) or related
+or affiliated nonprofit entities, or from
+nonprofit research organizations or
+independent research institutes—
+(i) $15,000; or
+(ii) A higher threshold, as determined
+appropriate by the head of the agency
+and consistent with clean audit findings
+under 31 U.S.C. chapter 75,
+Requirements for Single Audits; an
+internal institutional risk assessment; or
+State law.
+*
+*
+*
+*
+*
+Simplified acquisition threshold
+means $350,000, except for—
+(1) Acquisitions of supplies or
+services that, as determined by the head
+of the agency, are to be used to support
+a contingency operation; to facilitate
+defense against or recovery from cyber,
+nuclear, biological, chemical, or
+radiological attack; to support a request
+from the Secretary of State or the
+Administrator of the United States
+Agency for International Development
+to facilitate provision of international
+disaster assistance pursuant to 22 U.S.C.
+2292 et seq.; or to support response to
+an emergency or major disaster (42
+U.S.C. 5122), (41 U.S.C. 1903), the term
+means—
+(i) $1 million for any contract to be
+awarded and performed, or purchase to
+be made, inside the United States; and
+(ii) $2 million for any contract to be
+awarded and performed, or purchase to
+be made, outside the United States; and
+(2) Acquisitions of supplies or
+services that, as determined by the head
+of the agency, are to be used to support
+a humanitarian or peacekeeping
+operation (10 U.S.C. 3015), the term
+means $650,000 for any contract to be
+awarded and performed, or purchase to
+be made, outside the United States.
+*
+*
+*
+*
+*
+
+E:\FR\FM\27AUR2.SGM
+
+27AUR2
+

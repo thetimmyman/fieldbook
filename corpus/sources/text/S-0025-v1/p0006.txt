@@ -1,0 +1,42 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(C) Evaluate the contractor's response to the initial determination, in
+consultation with the functional specialist, and make a final determination.
+(3) Final determination. (i) The contracting officer must make a final
+determination and notify the contractor, in writing, that—
+(A) The contractor's earned value management system is acceptable and
+approved, and no material weaknesses remain; or
+(B) Material weaknesses remain. The contracting officer must identify
+any remaining material weaknesses and indicate the adequacy of any proposed or
+completed corrective action, and—
+(1) Request that the contractor, within 45 days of receipt of the final
+determination, either correct the deficiencies or submit an acceptable corrective action
+plan showing milestones and actions to eliminate the weaknesses;
+(2) Disapprove the system in accordance with the clause at 252.234-
+7999 when initial validation is not successfully completed within the timeframe
+approved by the contracting officer, or the contracting officer determines that the
+existing earned value management system contains one or more material weaknesses
+in the EIA-748 standard guidelines.
+(3) Withhold payments in accordance with the clause at 252.242-
+7998, Contractor Business Systems, if the clause is included in the contract.
+(ii) Follow the procedures relating to monitoring a contractor's corrective
+action and the correction of material weaknesses at PGI 234.201(g)(3).
+(h) System approval. The contracting officer must promptly approve a previously
+disapproved earned value management system and notify the contractor when no
+remaining material weaknesses exist.
+(i) Contracting officer notifications. The cognizant contracting officer must promptly
+distribute copies of a determination to approve a system, disapprove a system and
+withhold payments, or approve a previously disapproved system and release withheld
+payments to the functional specialist; payment office; affected contracting officers at the
+buying activities; and cognizant contracting officers in contract administration
+activities.
+(j) Exemptions. (1) General. Do not apply this subpart to contracts—
+(i) Primarily for software, including those using a software acquisition
+pathway in accordance with DoD Instruction 5000.87, Operation of the Software
+Acquisition Pathway; or
+(ii) Awarded to nontraditional defense contractors.
+Page 3 of 16
+

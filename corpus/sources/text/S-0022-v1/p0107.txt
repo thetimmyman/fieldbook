@@ -1,0 +1,40 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(1) Consideration of the three basic components of profit--performance risk,
+contract type risk (including working capital), and facilities capital employed. However, the
+contracting officer is not required to complete Blocks 21 through 30 of the DD Form 1547.
+(2) Offset for facilities capital cost of money.
+(i) Reduce the overall prenegotiation profit objective by the amount of facilities
+capital cost of money under Cost Accounting Standard (CAS) 414, Cost of Money as an
+Element of the Cost of Facilities Capital (48 CFR 9904.414). Cost of money under CAS
+417, Cost of Money as an Element of the Cost of Capital Assets Under Construction (48
+CFR 9904.417), should not be used to reduce the overall prenegotiation profit objective.
+The profit amount in the negotiation summary of the DD Form 1547 must be net of the
+offset.
+(ii) This adjustment is needed for the following reason: The values of the profit
+factors used in the weighted guidelines method were adjusted to recognize the shift in
+facilities capital cost of money from an element of profit to an element of contract cost (see
+FAR 31.205-10) and reductions were made directly to the profit factors for performance risk.
+In order to ensure that this policy is applied to all DoD contracts that allow facilities capital
+cost of money, similar adjustments shall be made to contracts that use alternate structured
+approaches.
+PGI 215.404-974 Fee requirements for cost-plus-award-fee contracts.
+In developing a fee objective for cost-plus-award-fee contracts, the contracting officer
+must—
+(a) Follow the guidance in FAR 16.402-4 and 216.402-4;
+(b) Not use the weighted guidelines method or alternate structured approach;
+(c) Apply the offset policy in 215.404-973(b)(2) for facilities capital cost of money, i.e.,
+reduce the base fee by the amount of facilities capital cost of money; and
+(d) Not complete a DD Form 1547.
+PGI 215.404-975 Fee requirements for FFRDCs.
+For nonprofit organizations that are FFRDCs—
+(a) Consider whether any fee is appropriate. Considerations shall include the
+FFRDC’s—
+(1) Proportion of retained earnings (as established under generally accepted
+accounting methods) that relates to DoD contracted effort;
+Page 38 of 47
+

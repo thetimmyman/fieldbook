@@ -1,0 +1,63 @@
+CAM Chapter 9
+Contractor Data
+
+Service Type
+
+Scope of Work
+
+DCAA Output
+
+Advisory Services
+
+Provide factual
+information readily
+available in files or
+obtained via specific
+inquiries.
+
+Memorandum (no
+audit opinion)
+
+*Data submitted for a Forward Pricing Rate Proposal (FPRP) is considered “data other
+than certified cost or pricing data” during submission and negotiation. However, once the
+contract or modification is awarded, these negotiated rates flow down and must be formally
+certified as part of the contractor's individual proposal certification.
+For Other Transaction Authorities (OTAs) and Truthful Cost or Tailored Certified Cost
+or Pricing Data Requirements (TINA Lite), DCAA can provide audit or advisory services. See
+CAM 9-1500, Other Pricing Actions, for more guidance on these pricing actions.
+9-102.2 Procurement Coordination **
+Contracting officers are required to contact the cognizant audit office to confirm whether
+proposed indirect rates were evaluated within the preceding 12 months, to avoid duplicative
+audits. Furthermore, prime contractors must maintain active registration in the System for Award
+Management (SAM). Auditors should notify the contracting officer if an unverified registration
+is identified.
+9-103 Field Pricing Support at the Prime Contract Level **
+9-103.1 Early Coordination **
+Auditors must maintain open, continuous communication with the PCO and ACO. Early
+coordination ensures a clear understanding of the customer’s negotiation milestones, identifies
+high-risk elements requiring in-depth review, establishes realistic report delivery dates, and
+confirms prompt receipt of the contractor’s proposal package. Furthermore, communication
+between the prime contractor and subcontractor audit offices is essential during all stages of the
+procurement process. Audit teams should refer to the DCAA Guidebook “Prime-Subcontractor
+Communication” for details and guidance on communication between offices at the prime and
+subcontract level.
+9-103.2 Defining Audit Scope **
+The auditor retains sole professional responsibility for determining the depth, nature, and
+extent of testing required to support the audit opinion. Some considerations include:
+•
+
+Preliminary Steps: Determine whether the proposal is based on certified cost or
+pricing data or data other than certified cost or pricing data.
+
+•
+
+Risk Assessment: Complete and document risk assessment, based on GAGAS
+requirements, and obtaining supervisory approval before commencing detailed
+fieldwork.
+
+•
+
+Scope of Audit: If the requestor’s desired audit effort conflicts with the auditor’s risk-
+based scope, coordinate with the requestor to resolve the difference. For instance, a
+Page 8 of 28
+

@@ -1,0 +1,42 @@
+CAM Chapter 8
+• educational institutions with contracts and subcontract subject to CAS must comply with
+CAS for Educational Institutions in 48 CFR Part 9905.
+
+8-300 CAS Requirements **
+The CAS, and related CAS contract clauses, require contractors with applicable CAS-
+covered contracts and subcontracts to:
+• comply with each applicable Standard,
+• disclose its cost accounting practices in writing,
+• consistently follow its disclosed cost accounting practices, and
+• agree to a contract price or cost allowance adjustment, with interest, for any cost
+accounting practice change or CAS noncompliance.
+Contractors disclose their cost accounting practices in a Disclosure Statement (forms CASB
+DS-1 and CASB DS-2). A Disclosure Statement is a written description of a contractor’s cost
+accounting practices and procedures. Contractors with fully CAS-covered contracts must
+complete, submit, and maintain a Disclosure Statement.
+
+8-400 DCAA Audits & CAS-related testing **
+Many DCAA audits test for compliance with the CAS requirements depending on audit
+objectives and audit risk. However, several types of DCAA audits and advisory services focus on
+testing for compliance with CAS requirements:
+• Initial and Revised CASB Disclosure Statement Compliance Audits (activity code 19100).
+After the CFAO has determined the Disclosure Statement is adequate, test whether the cost
+accounting practices, as described, comply with CAS and FAR Part 31.
+• Technical Assistance to the CFAO (activity code 19190). Upon CFAO request, evaluate the
+adequacy of a contractor’s cost accounting practice descriptions in its revised CASB
+Disclosure Statement and materiality of any related cost accounting practice changes.
+• Reporting CAS Noncompliances Identified in Non-CAS Audits (activity code 19200).
+Upon finding a material CAS noncompliance in non-CAS audits, report the details of the
+noncompliance in a separate audit report.
+• CAS-specific Compliance Audits (activity codes that begin with 194). Periodically,
+according to the Branch office’s workload plan for contractors with CAS-covered contracts
+and subcontracts, review a contractor’s estimating, accumulating, and reporting cost
+accounting practices to see if they match the descriptions of its disclosed practices and
+comply with a specific applicable Standard.
+• Cost Impact Proposal Audit (activity code 19500). Audit the contractor’s proposed estimate
+(including a general dollar magnitude (GDM) or detailed cost impact (DCI)) of cost impact
+to Government contracts due to a contractor’s change to a cost accounting practice or
+material noncompliance with CAS.
+
+Page 6 of 6
+

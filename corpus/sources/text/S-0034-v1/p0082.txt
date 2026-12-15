@@ -1,0 +1,236 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+display, such identification as may be
+approved and directed by the
+Contracting Officer. All prescribed
+identification must immediately be
+delivered to the Contracting Officer, for
+cancellation upon the release of any
+employee. When required by the
+Contracting Officer, the Contractor must
+obtain and submit fingerprints of all
+persons employed or to be employed on
+the project.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+52.240–5
+
+Covered Federal Information.
+
+As prescribed in 40.303–2, insert the
+following clause:
+Covered Federal Information (DATE)
+(a) Definitions. As used in this
+clause—
+Covered contractor information
+system means an information system
+that is owned, operated, or used by a
+contractor that processes, stores, or
+transmits covered Federal information.
+Covered Federal information means
+information provided by or created for
+the Government, when that information
+is other than—
+(1) Simple transactional information
+(such as that necessary to process
+payments);
+(2) Information already publicly
+released (such as on public websites), or
+marked for public release, by the
+Government;
+(3) Federally-funded basic and
+applied research at colleges,
+universities, and laboratories in
+accordance with National Security
+Decision Directive 189;
+(4) CUI; or
+(5) Classified information.
+Handle or handling means any use of
+information, including but not limited
+to accessing, processing, collecting,
+developing, receiving, transmitting,
+storing, marking, safeguarding,
+transporting, disseminating, reusing,
+and disposing of the information.
+Information means any
+communication or representation of
+knowledge such as facts, data, or
+opinions, in any medium or form,
+including textual, numerical, graphic,
+cartographic, narrative, or audiovisual
+(Committee on National Security
+Systems Instruction (CNSSI) 4009).
+Information system means a discrete
+set of information resources organized
+for the collection, processing,
+maintenance, use, sharing,
+dissemination, or disposition of
+information (44 U.S.C. 3502).
+(b) Handling requirements.
+(1) Covered contractor information
+systems requirements. The Contractor
+must safeguard its covered contractor
+information systems by implementing,
+at minimum, the following security
+controls:
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(i) Limit information system access to
+authorized users, processes acting on
+behalf of authorized users, or devices
+(including other information systems).
+(ii) Limit information system access to
+the types of transactions and functions
+that authorized users are permitted to
+execute.
+(iii) Verify and control/limit
+connections to and use of external
+information systems.
+(iv) Control information posted or
+processed on publicly accessible
+information systems.
+(v) Identify information system users,
+processes acting on behalf of users, or
+devices.
+(vi) Authenticate (or verify) the
+identities of those users, processes, or
+devices, as a prerequisite to allowing
+access to organizational information
+systems.
+(vii) Sanitize or destroy information
+system media containing covered
+Federal Information before disposal or
+release for reuse.
+(viii) Limit physical access to
+organizational information systems,
+equipment, and the respective operating
+environments to authorized individuals.
+(ix) Escort visitors and monitor visitor
+activity; maintain audit logs of physical
+access; and control and manage physical
+access devices.
+(x) Monitor, control, and protect
+organizational communications (i.e.,
+information transmitted or received by
+organizational information systems) at
+the external boundaries and key internal
+boundaries of the information systems.
+(xi) Implement subnetworks for
+publicly accessible system components
+that are physically or logically separated
+from internal networks.
+(xii) Identify, report, and correct
+information and information system
+flaws in a timely manner.
+(xiii) Provide protection from
+malicious code (i.e., firewalls, virus
+detection, etc.) at appropriate locations
+within organizational information
+systems.
+(xiv) Update malicious code (i.e.,
+firewalls, virus detection, etc.)
+protection mechanisms when new
+releases are available.
+(xv) Perform periodic scans of the
+information system and real-time scans
+of files from external sources as files are
+downloaded, opened, or executed.
+(2) Other handling requirements. The
+contractor must protect covered Federal
+information from unauthorized
+disclosure when handled outside of a
+covered contractor information system.
+(c) Subcontracts. The Contractor must
+include the substance of this clause,
+including this paragraph (c), in
+subcontracts under this contract
+
+PO 00000
+
+Frm 00083
+
+Fmt 4701
+
+Sfmt 4702
+
+37631
+
+(including subcontracts for the
+acquisition of commercial products,
+other than commercially available off-
+the-shelf items, or commercial services),
+in which the subcontractor may handle
+covered Federal information.
+(End of clause)
+52.240–6 Notice of Controlled Unclassified
+Information Requirements.
+
+As prescribed in 40.304–7(a), insert
+the following provision:
+Notice of Controlled Unclassified
+Information Requirements (DATE)
+(a) Definitions. As used in this
+provision, authorized holder,
+contractor-attributional information,
+contractor bid or proposal information,
+controlled unclassified information
+(CUI), CUI incident, handling, and
+unauthorized disclosure have the
+meaning provided in the clause 52.240–
+7, Controlled Unclassified Information.
+(b) Government-provided information.
+(1) The Offeror must not use
+Government-provided information for
+its own purposes, whether or not the
+information is marked as CUI, unless
+the information is in the public domain,
+or unless the information was lawfully
+made available to the Offeror by
+someone other than the Government.
+(2) If Offeror is required to handle
+CUI, the Government will provide
+agency procedures on handling the CUI
+to ensure compliance with the
+requirements in 32 CFR part 2002.
+Offerors must comply with these agency
+procedures for handling CUI.
+(c) Reporting Unmarked CUI,
+mismarked CUI, and CUI incidents.
+(1) The Offeror should notify the
+Contracting Officer within 72 hours of
+discovery if the Offeror discovers any
+information within the scope of this
+solicitation the Offeror has knowledge
+indicating the information is CUI that—
+(i) Is not marked;
+(ii) Is not properly marked;
+(iii) Is not identified on the SF XXX;
+or
+(iv) Is involved in a CUI incident.
+(2) The Offeror should safeguard any
+information the Offeror has evidence
+indicating the information is CUI that is
+not identified in the SF XXX or is not
+marked or properly marked as required
+in the SF XXX until a contracting officer
+makes a determination.
+(d) Plan of Action and Milestones
+Disclosure. If the offeror is not
+compliant with any of the requirements
+in 52.240–7, the offeror must submit a
+disclosure as part of their offer to the
+Contracting Officer that identifies all
+requirements the offeror is not
+compliant with and a plan of action and
+milestones for the offeror to meet the
+applicable requirements.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

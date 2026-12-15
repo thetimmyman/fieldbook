@@ -1,0 +1,228 @@
+Federal Register / Vol. 91, No. 129 / Wednesday, July 8, 2026 / Rules and Regulations
+allocation standards. Therefore, the
+Board is rescinding CAS 408.
+This action is consistent with the
+Board’s statutory duties and guiding
+principles for conforming CAS to GAAP
+because it rescinds CAS content to
+minimize the burden on contractors
+while protecting the interests of the
+Government. Furthermore, rescinding
+CAS 408 aligns with the guiding
+principle to rely on coverage in GAAP
+when doing so would promote
+uniformity and consistency in cost
+accounting without bias or prejudice to
+either the Government or contractors.
+The Board has concluded that
+rescission of CAS 408 could in some
+cases result in changes in accounting
+practices, as GAAP allows the
+assignment of certain costs to earlier
+cost accounting periods than CAS 408
+currently permits. Because GAAP
+requires estimates and adjustments for
+forfeitures, the Board has concluded
+these differences would only result in
+immaterial timing differences. As such,
+to streamline administration of the
+transition and eliminate unnecessary
+burden, the Board is exempting these
+changes from the required cost impact
+process by adding subsection (b) to
+section 9903.201–9.
+B. Summary of Public Comments for
+CAS 408
+The comments discussed in Section II
+did not identify any additional issues
+specific to CAS 408 beyond those
+already addressed.
+IV. CAS 409—Depreciation of Tangible
+Capital Assets
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+A. Overview and Conclusion
+CAS 409 was initially published
+January 29, 1975, at 40 FR 4259. The
+purpose of CAS 409 is to provide
+criteria and guidance for assigning costs
+of tangible capital assets to cost
+accounting periods and for allocating
+such costs in cost objectives within such
+periods in an objective and consistent
+manner. CAS 409 is based on the
+concept that depreciation costs
+identified with cost accounting periods
+and benefiting cost objectives within
+periods should be a reasonable measure
+of the expiration of service potential of
+the tangible assets subject to
+depreciation. The original preamble to
+the 1975 rulemaking also noted that
+depreciation cost was a significant issue
+at the time, and explained that many
+contractors primarily relied on the
+Internal Revenue Code (IRC) to measure
+depreciation costs. The IRC contained
+accelerated depreciation methods for tax
+purposes, and the Board viewed this as
+inequitable and improper cost
+
+VerDate Sep<11>2014
+
+15:55 Jul 07, 2026
+
+Jkt 268001
+
+accounting because the methods did not
+distribute the depreciation expense over
+the useful life of the asset. GAAP now
+prohibits using the accelerated
+depreciation methods in the IRC for
+financial reporting purposes if the
+amounts do not fall within a reasonable
+range of the asset’s useful life. Thus, one
+of the principal concerns for the
+promulgation of CAS 409 no longer
+exists. In addition, GAAP has added
+significant content since the initial
+promulgation of CAS 409, while CAS
+for the most part has not changed over
+the last 50 years.
+As noted in the NPRM, the
+comparison of CAS 409 with pertinent
+GAAP content revealed significant
+overlap and nearly completely
+equivalent requirements with the noted
+exceptions of CAS 409–50(e)(5), CAS
+409–50(j)(1), and CAS 409–50(j)(4). For
+all other requirements in CAS 409, a
+comparable requirement exists in GAAP
+to enhance uniformity and consistency
+in the measurement and assignment of
+depreciation costs to cost accounting
+periods. The Board has concluded that
+reliance on GAAP would promote
+uniformity and consistency in cost
+accounting. Furthermore, as discussed
+in Section II above, the CAS consistency
+and allocation standards in conjunction
+with 9903.201–4 CAS contract clauses
+adequately protect the Government’s
+interests by protecting the Government
+from payment of increased costs as a
+result of changes to a contractor’s
+accounting practices.
+In summary, the Board has concluded
+that the provisions of CAS 409, with the
+exception of CAS 409–50(e)(5), CAS
+409–50(j)(1), and CAS 409–50(j)(4), have
+become unnecessary to protect the
+Government’s interests. CAS 409–
+50(e)(5) provides valuable flexibility by
+allowing the contracting parties to agree
+on the estimated service life of
+individual tangible capital assets where
+the unique purpose for which the
+equipment was acquired or other special
+circumstances warrant a shorter
+estimated service life than the one that
+would result from the application of
+other approaches. CAS 409–50(j)(1)
+ensures that gains and losses resulting
+from the disposition of tangible capital
+assets are properly measured and
+assigned consistent with the costs of the
+associated depreciation charged. CAS
+409–50(j)(4) protects the Government
+against shifting of gains and losses
+associated with the disposition of
+tangible capital assets transferred in
+other than an arms-length transaction
+that are subsequently disposed of within
+12 months. Therefore, the Board is
+rescinding most provisions of CAS 409,
+but retaining the requirements of CAS
+
+PO 00000
+
+Frm 00007
+
+Fmt 4700
+
+Sfmt 4700
+
+42141
+
+409–50(e)(5), CAS 409–50(j)(1), and
+CAS 409–50(j)(4) and relocating them to
+a new paragraph, 9904.405–40(g). The
+new paragraph 9904.405–40(g) will also
+include the retained requirement from
+CAS 404 discussed in Section II above.
+This action is consistent with the
+Board’s statutory duties and guiding
+principles for conforming CAS to GAAP
+because it rescinds CAS content to
+minimize the burden on contractors
+while protecting the interests of the
+Government. Furthermore, rescinding
+most provisions of CAS 409 aligns with
+the guiding principle to rely on coverage
+in GAAP when doing so would promote
+uniformity and consistency in cost
+accounting without bias or prejudice to
+either the Government or contractors.
+As noted in the NPRM, the Board did
+not identify any instance where the
+rescission of CAS 409 would require a
+change to a contractor’s disclosed cost
+accounting practices for government
+contracts. With the noted exceptions of
+CAS 409–50(e)(5), CAS 409–50(j)(1),
+and CAS 409–50(j)(4), which are being
+retained, the current CAS requirements
+are nearly identical to GAAP. The Board
+expects that contractors would continue
+to follow their existing practices as they
+are compliant with both CAS and
+GAAP. As such, the Board does not
+expect that the promulgation of this
+final rule would justify treating a change
+a contractor makes related to
+depreciation costs as a ‘‘required
+change’’ within the meaning of
+9903.201–6(b)(2). Public comments did
+not identify any instances in which
+such treatment would be appropriate.
+B. Summary of Public Comments for
+CAS 409
+The comments discussed in Section II
+did not identify any additional issues
+specific to CAS 409 beyond those
+already addressed. The Board
+previously communicated to the public
+that it will evaluate each CAS to GAAP
+conformance action individually. In the
+case of CAS 409, no exemption from the
+price and cost adjustment requirements
+of CAS part 9903 is warranted. As the
+Board has already explained, there is no
+reason to assume that a change in
+contractor accounting practices
+following the effective date of this final
+rule will be a necessary result of the
+changes to CAS 409.
+V. CAS 411—Accounting for
+Acquisition Costs of Materials
+A. Overview and Conclusion
+CAS 411 was initially published on
+May 5, 1975, at 40 FR 19425. The
+purpose of CAS 411 is to provide
+criteria for the accounting for
+
+E:\FR\FM\08JYR1.SGM
+
+08JYR1
+

@@ -1,0 +1,230 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+iv. Relocation of Terms and Definitions
+This rule proposes certain words or
+terms along with their meaning to be
+moved from one FAR part to another
+FAR part. This change aligns with FAR
+
+drafting convention which provides that
+if a term is used in more than one FAR
+part it should be defined in FAR subpart
+2.101, see also FAR 1.107(a). If a word
+or term is used only once then it resides
+
+in the applicable FAR part, subpart or
+section where it is used. The following
+is a list of words and terms that are
+being proposed to be moved to a new
+location within the FAR.
+
+Term
+
+FAR Part location
+
+Proposed new FAR part location
+
+Activity Address Code .......................................
+Design-to-cost ....................................................
+Designated operational area .............................
+Determination and findings ................................
+Disaster Response Registry ..............................
+Energy-efficient product .....................................
+Energy savings performance contract ...............
+Governmentwide commercial purchase card ....
+Historically black college or university ..............
+Make-or-buy program ........................................
+Minority Institution ..............................................
+Overtime premium .............................................
+Pollution prevention ...........................................
+Qualification requirement ...................................
+Qualified products list (QPL) .............................
+State and local taxes .........................................
+Supporting a diplomatic or consular mission ....
+Value engineering ..............................................
+Value engineering change proposal (VECP) ....
+
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 1.701 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 13.001 ......................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+FAR 2.101 ........................................................
+
+FAR 4.001.
+FAR 7.101.
+FAR 25.601–2.
+FAR 2.101.
+FAR 26.101.
+FAR 23.101.
+FAR 23.2.
+FAR 2.101.
+FAR 26.401.
+FAR 15.104.
+FAR 26.401.
+FAR 22.101.
+FAR 23.401.
+FAR 9.201.
+FAR 9.201.
+FAR 29.301.
+FAR 25.601–2.
+FAR 42.1401.
+FAR 42.1401.
+
+2. Other Updates to Definitions
+i. Proposed changes to FAR part 2
+include conforming changes to align
+with changes made in individual FAR
+parts including updating FAR citations
+used within a definition and to add an
+acronym to a term, if applicable.
+Additional changes to revise, add,
+remove or relocate definitions may be
+necessary to make conforming changes
+based on changes to other RFO rules.
+ii. This rule proposes to change the
+meaning of the acronym ‘‘MAC’’ from
+‘‘multi-agency contract’’ to mean
+‘‘multiple-award contract’’. This change
+aligns with the common usage of the
+acronym within the procurement
+community.
+
+threshold changes for both civilian
+agencies and DoD. However, the NDAA
+does not appear to make the same
+changes to Title 41. Consequently, the
+statutory thresholds described in 10
+U.S.C. 3041 and 41 U.S.C. 109 are
+different. This rule proposes to
+incorporate the thresholds as described
+in section 1804 of the NDAA for both
+civilian agencies and DoD because of
+likely congressional intent to rely on
+Title 10 for the applicable thresholds.
+
+flexibility to use technology and other
+tools as they see fit.
+
+3. Acronym List
+This rule proposes to add a new
+subpart 2.102, Acronyms, and
+abbreviations. The list of acronyms and
+abbreviations will be located at https://
+www.acquisition.gov/far-acronyms. This
+resource will enhance readability and
+establish a centralized repository for
+identifying acronyms and abbreviations
+used within the FAR. Acronyms and
+abbreviations will continue to be
+established once in each FAR part and
+in provisions and clauses.
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37553
+
+4. Threshold Adjustment
+This rule proposes to adjust the
+threshold for defining a ‘‘major system’’.
+Section 1804 of the National Defense
+Authorization Act (NDAA) for Fiscal
+Year (FY) 2026 (Pub. L. 119–60) changes
+the Title 10 thresholds for ‘‘major
+system’’. The NDAA language addresses
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+D. Summary of Changes to FAR Part 4
+1. Relocation of Requirements to FAR
+Part 40
+This rule proposes to relocate security
+requirements, prohibitions and
+exclusions and their related provisions
+and clauses from FAR part 4 to FAR part
+40. For more details, refer to paragraph
+G of this Discussion and Analysis
+section and the table under paragraph
+4.e of section VII. of this preamble.
+2. Retained Part 4 Coverage
+The guidance affecting the
+standardization of acquisition data was
+retained as essential to sound
+procurement. As part of its ongoing
+systems modernization effort, GSA has
+retired FPDS.gov and transitioned to
+SAM.gov. All contract award data that
+was previously available in FPDS.gov is
+now available in SAM Contract Awards
+Management. Material regarding
+contents of contract files and other
+internal Government procedures were
+relocated to the FAR Companion or
+removed to allow agencies maximum
+
+PO 00000
+
+Frm 00005
+
+Fmt 4701
+
+Sfmt 4702
+
+3. Solicitation Provisions and Contract
+Clauses
+There are no proposed changes to the
+provision at FAR 52.204–5, Women-
+Owned Business (Other Than Small
+Business), and the clause at FAR
+52.204–19, Incorporation by Reference
+of Representations and Certifications. A
+minor change is proposed to the clause
+at FAR 52.204–9, Personal Identity
+Verification of Contractor Personnel, to
+standardize the subcontract paragraph.
+Proposed changes to the clauses at
+FAR 52.204–10, Reporting Executive
+Compensation; 52.204–14, Service
+Contract Reporting Requirements; and
+52.204–15, Service Contract Reporting
+Requirements for Indefinite-Delivery
+Contracts, exclude applicability to
+contracts for commercial acquisitions.
+Proposed changes to FAR part 4
+include streamlining the registration
+process in SAM by only having entity
+level representations and certifications
+in SAM. Representations and
+certifications that are procurement-
+specific (e.g., the answer to the
+representation or certification might be
+different for each procurement of
+different products or services, rather
+than being ‘‘entity-level’’ such as a
+question about the offeror’s status) or
+completed by submission of an offer
+will be removed from SAM and used in
+solicitations as prescribed in the FAR.
+Accordingly, the provision at FAR
+52.204–8, Annual Representations and
+Certifications, will be removed. The
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

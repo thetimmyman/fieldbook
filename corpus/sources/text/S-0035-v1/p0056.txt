@@ -1,0 +1,235 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+for 3 years after any resulting final
+termination settlement. Records relating to
+appeals under the disputes clause or to
+litigation or the settlement of claims arising
+under or relating to this contract must be
+made available until such appeals, litigation,
+or claims are finally resolved.
+(3) As used in this clause, records include
+books, documents, accounting procedures
+and practices, and other data, regardless of
+type and regardless of form. This clause does
+not require the Contractor to create or
+maintain any record that the Contractor does
+not maintain in the ordinary course of
+business or pursuant to a provision of law.
+(u) Incorporation by reference. The
+Contractor’s representations and
+certifications, including those completed
+electronically via the System for Award
+Management (SAM), are incorporated by
+reference into the contract.
+
+(End of clause)
+Alternate I (DATE). As prescribed at
+12.205(b)(1)(i), substitute the following
+paragraphs (a), (b), (i), (l), and (m) for
+paragraphs (a), (b), (i), (l), and (m) in the
+basic clause.
+(a) The clause at Federal Acquisition
+Regulation (FAR) 52.202–1, Definitions,
+is incorporated by reference. As used in
+this clause—
+Direct materials means those
+materials that enter directly into the end
+product, or that are used or consumed
+directly in connection with the
+furnishing of the end product or service.
+Hourly rate means the rate(s)
+prescribed in the contract for payment
+for labor that meets the labor category
+qualifications of a labor category
+specified in the contract that are—
+(1) Performed by the contractor;
+(2) Performed by the subcontractors;
+or
+(3) Transferred between divisions,
+subsidiaries, or affiliates of the
+contractor under a common control.
+Materials means—
+(1) Direct materials, including
+supplies transferred between divisions,
+subsidiaries, or affiliates of the
+contractor under a common control;
+(2) Subcontracts for supplies and
+incidental services for which there is
+not a labor category specified in the
+contract;
+(3) Other direct costs (e.g., incidental
+services for which there is not a labor
+category specified in the contract, travel,
+computer usage charges, etc.);
+(4) The following subcontracts for
+services which are specifically excluded
+from the hourly rate: [Insert any
+subcontracts for services to be excluded
+from the hourly rates prescribed in the
+schedule.]; and
+(5) Indirect costs specifically provided
+for in this clause.
+Subcontract means any contract, as
+defined in FAR 2.101, entered into with
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+a subcontractor to furnish supplies or
+services for performance of the prime
+contract or a subcontract including
+transfers between divisions,
+subsidiaries, or affiliates of a contractor
+or subcontractor. It includes, but is not
+limited to, purchase orders, and changes
+and modifications to purchase orders.
+(b) Inspection/Acceptance.
+(1) The Government has the right to
+inspect and test all materials furnished
+and services performed under this
+contract at all places and times before
+acceptance. The Government will
+perform inspections and tests in a
+manner that will not unduly delay the
+work.
+(2) If the Government performs
+inspection or tests on the premises of
+the Contractor or a subcontractor, the
+Contractor must furnish and must
+require subcontractors to furnish all
+reasonable facilities and assistance for
+the safe and convenient performance of
+these duties.
+(3) Unless otherwise specified in the
+contract, the Government will accept or
+reject services and materials at the place
+of delivery as promptly as practicable
+after delivery, and they will be
+presumed accepted 60 days after the
+date of delivery, unless accepted earlier.
+(4) At any time during contract
+performance, but not later than 6
+months (or such other time as may be
+specified in the contract) after
+acceptance of the services or materials
+last delivered under this contract, the
+Government may require the Contractor
+to replace or correct services or
+materials that at time of delivery failed
+to meet contract requirements. Except as
+otherwise specified in paragraph (b)(6)
+of this clause, the cost of replacement or
+correction will be determined under
+paragraph (i) of this clause, but the
+‘‘hourly rate’’ for labor hours incurred in
+the replacement or correction will be
+reduced to exclude that portion of the
+rate attributable to profit. Unless
+otherwise specified below, the portion
+of the ‘‘hourly rate’’ attributable to profit
+will be 10 percent. The Contractor must
+not tender for acceptance materials and
+services required to be replaced or
+corrected without disclosing the former
+requirement for replacement or
+correction, and, when required, must
+disclose the corrective action taken.
+[Insert portion of labor rate attributable
+to profit.]
+(5)(i) If the Contractor fails to proceed
+with reasonable promptness to perform
+required replacement or correction, and
+if the replacement or correction can be
+performed within the ceiling price (or
+the ceiling price as increased by the
+Government), the Government may—
+
+PO 00000
+
+Frm 00057
+
+Fmt 4701
+
+Sfmt 4702
+
+59461
+
+(A) By contract or otherwise, perform
+the replacement or correction, charge to
+the Contractor any increased cost, or
+deduct such increased cost from any
+amounts paid or due under this
+contract; or
+(B) Terminate this contract for cause.
+(ii) Failure to agree to the amount of
+increased cost to be charged to the
+Contractor will be a dispute under the
+Disputes clause of the contract.
+(6) Notwithstanding paragraphs (b)(4)
+and (5) of this clause, the Government
+may, at any time, require the Contractor
+to remedy by correction or replacement,
+without cost to the Government, any
+failure by the Contractor to comply with
+the requirements of this contract, if the
+failure is due to—
+(i) Fraud, lack of good faith, or willful
+misconduct on the part of the
+Contractor’s managerial personnel; or
+(ii) The conduct of one or more of the
+Contractor’s employees selected or
+retained by the Contractor after any of
+the Contractor’s managerial personnel
+has reasonable grounds to believe that
+the employee is habitually careless or
+unqualified.
+(7) This clause applies in the same
+manner and to the same extent to
+corrected or replacement materials or
+services as to materials and services
+originally delivered under this contract.
+(8) The Contractor has no obligation
+or liability under this contract to correct
+or replace materials and services that at
+time of delivery do not meet contract
+requirements, except as provided in this
+clause or as may be otherwise specified
+in the contract.
+(9) Unless otherwise specified in the
+contract, the Contractor’s obligation to
+correct or replace Government-
+furnished property will be governed by
+the clause pertaining to Government
+property.
+(i) Payments.
+(1) Work performed. The Government
+will pay the Contractor as follows upon
+the submission of commercial invoices
+approved by the Contracting Officer:
+(i) Hourly rate.
+(A) The amounts will be computed by
+multiplying the appropriate hourly rates
+prescribed in the contract by the
+number of direct labor hours performed.
+Fractional parts of an hour will be
+payable on a prorated basis.
+(B) The rates will be paid for all labor
+performed on the contract that meets the
+labor qualifications specified in the
+contract. Labor hours incurred to
+perform tasks for which labor
+qualifications were specified in the
+contract will not be paid to the extent
+the work is performed by individuals
+that do not meet the qualifications
+specified in the contract, unless
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

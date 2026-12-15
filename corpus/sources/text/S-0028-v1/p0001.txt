@@ -1,0 +1,243 @@
+56056
+
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+
+For the reasons discussed in the
+preamble, the Federal Maritime
+Commission amends 46 CFR part 502 as
+follows:
+PART 502—RULES OF PRACTICE AND
+PROCEDURE
+■ 1. Revise the authority citation for part
+
+502 to read as follows:
+
+■ 3. Revise § 502.301 to read as follows:
+
+Authority: 5 U.S.C. 504, 551, 552, 553,
+556(c), 559, 561–569, 571–584, 591–596; 18
+U.S.C. 207; 28 U.S.C. 2112(a); 31 U.S.C. 9701;
+46 U.S.C. 40103–40104, 40304, 40306,
+40501–40503, 40701–40706, 41101–41109,
+41301–41310, 44101–44106, 46105; 5 CFR
+part 2635.
+■ 2. Amend § 502.62 by revising
+
+paragraphs (a)(3)(v) and (a)(4)(iii) and
+(iv) to read as follows:
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+§ 502.62 Private party complaints for
+formal adjudication.
+
+(a) * * *
+(3) * * *
+(v) Shipping Act violation must be
+alleged. If the complaint fails to indicate
+the sections of the Act alleged to have
+been violated or clearly to state facts
+which support the allegations, the
+Commission may, on its own initiative,
+require the complaint to be amended to
+supply such further particulars as it
+deems necessary. If a complaint
+concerns charges assessed by a common
+carrier, includes the applicable bills of
+lading numbers and invoices, and
+alleges violation(s) of 46 U.S.C.
+41104(a), 46 U.S.C. 41102, or both, the
+complaint or, if other violations are
+alleged, those portions of the complaint
+concerning charges assessed by a
+common carrier meeting these
+requirements, shall be considered a
+Charge Complaint under 46 U.S.C.
+41310.
+(4) * * *
+(iii) A complaint seeking reparations
+under 46 U.S.C. 41301(a) must be filed
+within three years after the claim
+accrues. Notification to the Commission
+that such a complaint may or will be
+filed for the recovery of reparation will
+not constitute a filing within the
+applicable statutory period. There is no
+statute of limitations for a Charge
+Complaint; however, the disputed
+charge or fee must have been assessed
+after the Ocean Shipping Reform Act of
+2022 (OSRA 2022) (Pub. L. 117–146)
+was enacted and became effective on
+June 16, 2022.
+(iv) Civil penalties must not be
+requested in private party complaint
+proceedings. Civil penalties will not be
+awarded in a 46 U.S.C. 41301
+complaint. In the event of a finding in
+a 46 U.S.C. 41310 Charge Complaint
+that a charge does not comply with 46
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+U.S.C. 41104(a) or 46 U.S.C. 41102 after
+submission to the Commission under 46
+U.S.C. 41310(a), in accordance with 46
+U.S.C. 41310(d), the Commission shall
+apply a civil penalty under 46 U.S.C.
+41107 to the common carrier making
+such charge.
+*
+*
+*
+*
+*
+
+Jkt 268001
+
+§ 502.301
+
+■ 4. Amend § 502.302 by revising
+
+paragraph (a) to read as follows:
+Limitations of actions.
+
+(a) Claims alleging violations of 46
+U.S.C. subtitle IV (‘‘the Shipping Act’’)
+must be filed within three years from
+the time the cause of action accrues to
+obtain reparations, but claims
+concerning complaints about charges
+under 46 U.S.C. 41310 are not subject to
+the three-year limitation period.
+*
+*
+*
+*
+*
+
+PO 00000
+
+Frm 00056
+
+Fmt 4700
+
+Sfmt 4700
+
+[FR Doc. 2026–17876 Filed 8–31–26; 8:45 am]
+BILLING CODE 6730–02–P
+
+OFFICE OF MANAGEMENT AND
+BUDGET
+Office of Federal Procurement Policy
+
+Statement of policy.
+
+(a) Complaints. Section 41301 of title
+46 of the United States Code permits
+any person to file a complaint with the
+Commission claiming a violation
+occurring in connection with the foreign
+commerce of the United States and to
+seek reparation for any injury caused by
+that violation.
+(b) Charge complaints. Section 41310
+of title 46 of the United States Code
+permits any person to submit
+information concerning complaints
+about charges assessed by a common
+carrier, so long as the submission
+includes the applicable bills of lading
+numbers and invoices, and alleges
+violations of 46 U.S.C. 41104(a), 46
+U.S.C. 41102, or both. Such complaints
+may seek a refund of the charges
+assessed.
+(c) Small claims. With the consent of
+both parties, claims filed under this
+subpart in the amount of $50,000 or less
+will be decided by a Small Claims
+Officer appointed by the Federal
+Maritime Commission’s Chief
+Administrative Law Judge, without the
+necessity of formal proceedings under
+the rules of this part. Civil penalties are
+paid directly to the General Fund of the
+U.S. Treasury, are not part of the claim,
+and do not have any impact of the
+$50,000 limit. Authority to issue
+decisions under this subpart is
+delegated to the appointed Small Claims
+Officer.
+(d) Finality. Determination of claims
+under this subpart shall be
+administratively final and conclusive.
+
+§ 502.302
+
+For the Commission.
+David Eng,
+Secretary.
+
+48 CFR Part 9903
+RIN 0348–AB85
+
+Increase of Monetary Thresholds and
+Other Matters Related to Cost
+Accounting Standards Program
+Requirements
+AGENCY: Cost Accounting Standards
+
+Board, Office of Federal Procurement
+Policy. Office of Management and
+Budget.
+ACTION: Final rule.
+SUMMARY: The Office of Management
+
+and Budget (OMB), Cost Accounting
+Standards Board (Board), is publishing
+a final rule to increase the Cost
+Accounting Standards (CAS) thresholds
+and agency waiver authority, and issue
+clarifications on application of the CAS
+thresholds and exemptions to indefinite
+delivery contracts (IDCs).
+DATES: Effective October 1, 2026.
+FOR FURTHER INFORMATION CONTACT: John
+L. McClung, Manager, Cost Accounting
+Standards Board (telephone: 202–881–
+9758; email: OMBCASB@omb.eop.gov.).
+SUPPLEMENTARY INFORMATION:
+I. Background
+On March 20, 2026, the Board
+published a notice of proposed
+rulemaking (NPRM) (91 FR 13559) to
+solicit views on the Board’s provisional
+conclusions regarding increases to the
+CAS thresholds and agency waiver
+authority, and proposed clarifications
+on applying the CAS thresholds and
+exemptions to indefinite delivery
+contracts (IDCs).
+The Board received nine sets of public
+comments to the NPRM: five from
+industry associations, two from
+individual contractors, one from a
+consulting firm, and one from an
+individual. Comments strongly
+supported the Board’s proposed actions
+and the deregulatory nature of the
+NPRM. Although comments did not
+provide information to quantify the
+impact of this final rule, all comments
+strongly supported the qualitative
+aspects noted in the NPRM: reduced
+compliance costs, simplified CAS
+administration for existing contractors,
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

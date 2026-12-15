@@ -1,0 +1,260 @@
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+■ b. Remove the definitions for ‘‘Labor
+
+cost at standard’’, ‘‘Labor-rate standard’’,
+‘‘Labor-time standard’’, ‘‘Material cost at
+standard’’, ‘‘Material-price standard’’
+and ‘‘Material-quantity standard’’;
+■ c. Revise the definition for
+‘‘Production unit’’; and
+■ d. Remove the definitions for
+‘‘Standard cost’’ and ‘‘Variance’’.
+The revisions read as follows:
+9903.301
+
+Definitions.
+
+(a) * * *
+*
+*
+*
+*
+*
+Actual cost. See 9904.401–30.
+*
+*
+*
+*
+*
+Production unit. See 9904–418–30.
+*
+*
+*
+*
+*
+PART 9904—COST ACCOUNTING
+STANDARDS
+■ 3. The authority citation for part 9904
+
+continues to read as follows:
+Authority: Pub. L. 100–679, 102 Stat.
+4056, 41 U.S.C. 422.
+
+Subpart 9904.407 [Removed and
+Reserved]
+■ 4. Remove and reserve subpart
+
+9904.407.
+Subpart 9904.418—Allocation of direct
+and indirect costs
+■ 5. In § 9904.418–30, add paragraph
+
+(a)(5) to read as follows:
+§ 9904.418–30
+
+Definitions.
+
+(a) * * *
+(5) Production unit means a grouping
+of activities which either uses
+homogeneous inputs of direct material
+and direct labor or yields homogeneous
+outputs such that the costs or statistics
+related to these homogeneous inputs or
+outputs are appropriate as bases for
+allocating variances.
+*
+*
+*
+*
+*
+■ 6. In § 9904.418–50:
+■ a. Revise paragraph (a)(2)(i); and
+■ b. Add paragraph (h).
+The revision and addition read as
+follows:
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+§ 9904.418–50
+
+Techniques for application.
+
+(a) * * *
+(2) * * *
+(i) Standard costs may be used for
+estimating, accumulating, and reporting
+costs of direct material and direct labor
+only when standard costs and related
+variances are appropriately accounted
+for at the level of the production unit
+and paragraph (h) of this section; or
+*
+*
+*
+*
+*
+(h) Standard costing. (1) A labor-rate
+standard may be set to cover a group of
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+Jkt 268001
+
+direct labor workers who perform
+disparate functions only under the
+conditions in either paragraph (h)(1)(i)
+or (ii) of this section:
+(i) Where that group of workers all
+work in a single production unit
+yielding homogeneous outputs (in this
+case, the same labor-rate standard shall
+be applied to each worker in that
+group).
+(ii) Where that group of workers, in
+the performance of their respective
+functions, forms an integral team (in
+this case, a labor-rate standard shall be
+set for each integral team).
+(2) A contractor’s established practice
+with respect to the disposition of
+variances accumulated by production
+unit shall be in accordance with
+paragraph (h)(2)(i) or (ii) of this section:
+(i) Variances are allocated to cost
+objectives (including ending in-process
+inventory) at least annually. Where a
+variance related to material is allocated,
+the allocation shall be on the basis of
+the material cost at standard, or, where
+outputs are homogeneous, on the basis
+of units of output. Similarly, where a
+variance related to labor is allocated, the
+allocation shall be on the basis of the
+labor cost at standard or labor hours at
+standard or, where outputs are
+homogeneous, on the basis of units of
+output; or
+(ii) Variances which are immaterial
+may be included in appropriate indirect
+cost pools for allocation to applicable
+cost objectives.
+(3) Where variances applicable to
+covered contracts are allocated by
+memorandum worksheet adjustments
+rather than in the books of account, the
+bases used for adjustment shall be in
+accordance with those stated in this
+paragraph (h).
+■ 7. In § 9904.418–60, add paragraph (j)
+to read as follows:
+§ 9904.418–60
+
+Illustrations.
+
+*
+
+*
+*
+*
+*
+(j) Contractor J accumulates, in one
+account, labor cost at standard for a
+department in which several categories
+of direct labor of disparate functions, in
+different combinations, are used in the
+manufacture of various dissimilar
+outputs of the department. Contractor J’s
+department is not a production unit as
+defined in 9904.418–30(a)(5) of this Cost
+Accounting Standard. Modifying its
+practice so as to comply with the
+definition of production unit in
+9904.418–30(a)(5), it could accumulate
+the standard costs and variances
+separately,
+(1) For each of the several categories
+of direct labor; or
+
+PO 00000
+
+Frm 00063
+
+Fmt 4700
+
+Sfmt 4700
+
+56063
+
+(2) For each of several
+subdepartments, with homogeneous
+output for each of the subdepartments.
+[FR Doc. 2026–17903 Filed 8–31–26; 8:45 am]
+BILLING CODE 3110–01–P
+
+DEPARTMENT OF TRANSPORTATION
+Federal Motor Carrier Safety
+Administration
+49 CFR Part 367
+[Docket No. FMCSA–2025–0655]
+RIN 2126–AC72
+
+Fees for the Unified Carrier
+Registration Plan and Agreement
+AGENCY: Federal Motor Carrier Safety
+
+Administration (FMCSA), U.S.
+Department of Transportation (DOT).
+ACTION: Final rule.
+SUMMARY: FMCSA amends the
+
+regulations governing the annual
+Unified Carrier Registration (UCR) Plan
+and Agreement registration fees that
+participating States collect from motor
+carriers, motor private carriers of
+property, brokers, freight forwarders,
+and leasing companies. On September
+18, 2025, the UCR Board recommended
+a fee increase for the 2027 registration
+year and subsequent registration years.
+This recommended increase averages 20
+percent over the fee structure adopted
+for 2025 and retained for 2026, with
+varying increases ranging between $9
+and $9,329 per entity, depending on the
+applicable fee bracket. Although the fees
+for registration year 2027 are increased,
+they are less than those in effect during
+registration years 2019 through 2022.
+FMCSA adopts the recommended fee
+increase.
+DATES: Effective October 1, 2026.
+Petitions for Reconsideration of this
+final rule must be submitted to the
+FMCSA Administrator no later than
+October 1, 2026.
+FOR FURTHER INFORMATION CONTACT: Mr.
+Kenneth Riddle, Director, Office of
+Registration, FMCSA, 1200 New Jersey
+Avenue SE, Washington, DC 20590–
+0001, FMCSAMCRS@dot.gov.
+SUPPLEMENTARY INFORMATION: FMCSA
+organizes this final rule as follows:
+I. Availability of Rulemaking Documents
+II. Executive Summary
+III. Abbreviations
+IV. Legal Basis for the Rulemaking
+V. Discussion
+A. Proposed Rule
+B. Comments and Responses
+C. Final Rule
+VI. Section-by-Section Analysis
+VII. Regulatory Analyses
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

@@ -1,0 +1,31 @@
+schedule. Material budgets should be based on the material scope as defined by an
+indentured parts list, defined/expected quantities, and unit costs needed to meet the
+requirement.
+Authorized subcontracted work is integrated into the prime contractor’s PMB. The budget
+for authorized subcontractor work is based initially on the prime contractor’s estimated
+value (see Guideline 25).
+Attributes
+
+
+Work authorization process/documentation identifies work scope description, budgets
+segregated by elements of cost (i.e., direct labor dollars/hours, material dollars,
+subcontract dollars, and other direct costs), and period of performance for the
+authorized effort.
+
+Typical Work Products
+
+
+
+
+
+
+
+Work authorization documentation
+Control account plans
+Bill of Materials/Priced Bill of Materials/indentured parts list for material
+Integrated Master Schedule
+Management reports from cost tool
+Contract Work Breakdown Structure dictionary
+
+Page 31 of 92
+

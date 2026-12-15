@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(ii) The price can be determined to be fair and reasonable without the
+submission of certified cost or pricing data, and
+(iii) There are demonstrated benefits to granting the waiver. Follow the
+procedures at PGI 215.403-71(b)(1) for determining when an exceptional case
+waiver is appropriate, for approval of such waivers, for partial waivers, and for
+waivers applicable to unpriced supplies or services.
+(2) See PGI 215.403-71(b)(2) for annual reporting requirements.
+(3) DoD has waived the requirement for submission of certified cost or
+pricing data for the Canadian Commercial Corporation and its subcontractors.
+Follow the procedures at PGI 215.403-71(b)(3) but see 215.110-70(c) and 225.870-
+4(c).
+(4) DoD has waived certified cost or pricing data requirements for nonprofit
+organizations (including educational institutions) on cost-reimbursement-no-fee
+contracts. Require contractors to
+(A) Submit other than certified cost or pricing data to the extent
+necessary to determine price reasonableness and cost realism; and
+(B) Submit subcontractor certified cost or pricing data from
+subcontractors that are not nonprofit organizations when the subcontractor’s
+proposal exceeds the certified cost or pricing data threshold at 215.403-3(a).
+215.403-72 Certified cost or pricing data under the Program to Accelerate
+Contracting and Pricing Processes.
+(a) Under the program authorized by 10 U.S.C. 3709, informally known as
+“TINA Lite,” offerors, contractors, or subcontractors provide a subset of certified
+cost or pricing data required by the Truthful Cost or Pricing Data Act (formerly the
+Truth in Negotiations Act (TINA)). The head of the contracting activity may
+approve, without power of delegation, contract actions for participation in the
+program subject to the following:
+(1) The solicitation will result in a contract action exceeding $50 million.
+(2) The procurement is for requirements of a recurring nature where there
+is reliable, actual cost data.
+(3) Contractors should have approved business systems.
+(4) Price reasonableness is determined primarily using actual cost and
+pricing data for DoD purchases of the same or similar products.
+(b) For contract actions approved to participate in the program authorized by 10
+U.S.C. 3709—
+(1) Use the TINA Lite Policy and Implementation Guide, to establish the
+extent, structure, and level of detail that the offeror or subcontractor is required to
+submit and certify to support a price reasonableness determination (see PGI
+215.403-72);
+Page 24 of 67
+

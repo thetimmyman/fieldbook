@@ -1,0 +1,246 @@
+56060
+
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+
+VII. Regulatory Flexibility Act
+CAS Board rules do not impact small
+entities within the meaning of the
+Regulatory Flexibility Act 5 U.S.C. 601–
+612. Contracts and subcontracts with
+small business concerns are exempted
+from all CAS requirements.
+VIII. Executive Orders 12866, 13563
+and 14192
+Executive Orders (E.O.s) 12866 and
+13563 direct agencies to assess all costs
+and benefits of available regulatory
+alternatives and, if regulation is
+necessary, to select regulatory
+approaches that maximize net benefits.
+E.O. 13563 emphasizes the importance
+of quantifying both costs and benefits, of
+reducing costs, of harmonizing rules,
+and of promoting flexibility. This rule is
+not a significant regulatory action under
+E.O. 12866, Regulatory Planning and
+Review, dated September 30, 1993. This
+rule is a deregulatory action under E.O.
+14192 based on the discussion in the
+‘‘Expected Impact of the Rule’’ section.
+IX. Paperwork Reduction Act
+The Paperwork Reduction Act, Public
+Law 96–511, does not apply to this final
+rule, because this rule imposes no
+paperwork burden on offerors, affected
+contractors and subcontractors, or
+members of the public which requires
+the approval of OMB under 44 U.S.
+U.S.C. 3501, et seq.
+List of Subjects in 48 CFR 9903
+Government procurement, Cost
+accounting standards.
+Kevin R. Rhodes,
+Administrator, Office of Federal Procurement
+Policy, and Chair, Cost Accounting Standards
+Board.
+
+For the reasons set forth in the
+preamble, the Office of Management and
+Budget is amending Chapter 99 of Title
+48 of the Code of Federal Regulations as
+set forth below:
+PART 9903—CONTRACT COVERAGE
+■ 1. The authority citation for part 9903
+
+continues to read as follows:
+Authority: Pub. L. 111–350, 124 Stat. 3677,
+41 U.S.C. 1502.
+■ 2. Amend section 9903.201–1 by
+
+revising paragraph (b) and adding
+paragraph (c) to read as follows:
+lotter on DSK8BHNXB4PROD with RULES1
+
+9903.201–1
+
+CAS applicability.
+
+*
+
+*
+*
+*
+*
+(b) The following categories of
+contracts and subcontracts are exempt
+from all CAS requirements:
+(1) Sealed bid contracts.
+(2) Negotiated contracts and
+subcontracts not in excess of $35
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+Jkt 268001
+
+million. For purposes of this paragraph
+(b)(2), an order issued by one segment
+to another segment shall be treated as a
+subcontract.
+(3) Contracts and subcontracts with
+small businesses.
+(4) Contracts and subcontracts with
+foreign governments or their agents or
+instrumentalities or, insofar as the
+requirements of CAS other than
+9904.401 and 9904.402 are concerned,
+any contract or subcontract awarded to
+a foreign concern.
+(5) Contracts and subcontracts (or the
+portion of a contract or subcontract) in
+which the price is set by law or
+regulation.
+(6) Contracts and subcontracts (or the
+portion of a contract or subcontract) for
+the acquisition of commercial products
+or commercial services.
+(7) Subcontractors under the NATO
+PHM Ship program to be performed
+outside the United States by a foreign
+concern.
+(8) Firm-fixed-price contracts or
+subcontracts (or the portion of a contract
+or subcontract) awarded on the basis of
+adequate price competition without
+submission of certified cost or pricing
+data.
+(c) Application of paragraph (b)
+exemptions to indefinite delivery
+contracts shall be determined as
+follows:
+(1) Multiple-award indefinite delivery
+contracts. The exemptions listed in
+paragraph (b) shall be determined at the
+time of award of any individual task or
+delivery order, and shall use the ceiling
+value of the individual task or deliver
+order to determine if the monetary
+threshold in (b)(2) has been met.
+(2) Single-award indefinite delivery
+contracts. The exemptions listed in
+paragraph (b) shall be determined at the
+time of award of the indefinite delivery
+contract, and shall use the ceiling value
+of the indefinite delivery contract to
+determine if the monetary threshold in
+(b)(2) has been met. An entire single-
+award indefinite delivery contract is
+exempt if it only provides for the
+ordering of commercial products or
+commercial services, or only provides
+for ordering on a firm-fixed-price basis
+and the indefinite delivery contract was
+awarded on the basis of adequate price
+competition without the submission of
+certified cost or pricing data.
+■ 3. Amend section 9903.201–2 by:
+■ a. Removing ‘‘$50 million’’, wherever
+it appears, and adding, in its place, the
+text ‘‘$100 million’’; and
+■ b. Adding paragraphs (b)(4) and (5).
+The additions read as follows
+9903.201–2
+
+Types of CAS coverage.
+
+*
+
+*
+
+PO 00000
+
+*
+
+Frm 00060
+
+*
+
+Fmt 4700
+
+(b) * * *
+(4) Contractors or subcontractors
+subject to full CAS coverage based on
+the $50 million threshold in effect prior
+to October 1, 2026 may transition the
+affected contracts or subcontracts to
+modified coverage at the start of the
+business unit’s next full cost accounting
+period beginning on or after October 1,
+2026, provided the business unit:
+(i) Has no unresolved CAS
+noncompliances; and
+(ii) Does not meet the criteria for full
+CAS coverage using the $100 million
+threshold in effect as of October 1, 2026.
+(5) Contractors or subcontractors
+eligible for modified coverage based on
+the criteria in paragraph (b)(4) of this
+section may use this status for
+determining and certifying eligibility for
+modified coverage for new solicitations
+and awards on or after October 1, 2026.
+9903.201–3
+
+[Amended]
+
+■ 4. Section 9903.201–3 is amended by
+
+removing ‘‘$50 million’’, wherever it
+appears, and adding, in its place, the
+text ‘‘$100 million’’.
+9903.201–4
+
+[Amended]
+
+■ 5. Section 9903.201–4 is amended by
+
+removing ‘‘$50 million’’, wherever it
+appears, and adding, in its place, the
+text ‘‘$100 million’’.
+9903.201–5
+
+[Amended]
+
+■ 6. Section 9903.201–5 is amended in
+
+paragraph (a) by removing ‘‘$15
+million’’, and adding, in its place, the
+text ‘‘$100 million’’.
+9903.202–1
+
+[Amended]
+
+■ 7. Section 9903.202–1 is amended by:
+■ a. Removing ‘‘$50 million’’, wherever
+
+it appears, and adding, in its place, the
+text ‘‘$100 million’’;
+■ b. In paragraph (b)(2) removing the
+text ‘‘Any company which, together
+with its segments,’’, and adding, in its
+place, the text ‘‘Any business unit or
+segment,’’.
+■ c. Removing and reserving paragraph
+(c).
+[FR Doc. 2026–17901 Filed 8–31–26; 8:45 am]
+BILLING CODE 3110–01–P
+
+*
+
+Sfmt 9990
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

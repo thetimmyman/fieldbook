@@ -1,0 +1,51 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(ii) Do not use 252.225-7990 in lieu of 252.215-7994 in competitive
+acquisitions; and
+(2)(i) Insert the clause at 252.215-7991, Requirement for Submission of
+Data Other Than Certified Cost or Pricing Data—Modifications—Canadian
+Commercial Corporation—
+(A) In a solicitation for a sole source acquisition and resultant
+contract that is—
+(1) Cost-reimbursement, if the contract value is expected to
+exceed $700,000; or
+million;
+
+(2) Fixed-price, if the contract value is expected to exceed $500
+
+(B) In a solicitation for a sole source acquisition and resultant
+contract that does not meet the thresholds specified in paragraph (b)(2)(i)(A), if
+approval is obtained as required at 225.870-4(c)(2)(ii); or
+(C)(1) In a solicitation for a competitive acquisition that includes
+FAR 52.215-21, Requirement for Data Other Than Certified Cost or Pricing Data—
+Modifications, or that meets the thresholds specified in paragraph (b)(2)(i)(A) of this
+section.
+(2) Insert the appropriate clause to include in the contract
+(52.215-21 only if award is not to the Canadian Commercial Corporation; or
+252.215-7991 if award is to the Canadian Commercial Corporation and necessary
+approval is obtained in accordance with 225.870-4(c)(2)(ii)); and
+(ii) Contracting officers may specify a higher threshold in paragraph (b)
+of the clause 252.215-7991.
+(c) Insert the provision at 252.215-7992, Only One Offer, in competitive
+solicitations that exceed the simplified acquisition threshold, including solicitations
+using FAR part 12 procedures for the acquisition of commercial products and
+commercial services.
+(d) When the solicitation requires the submission of certified cost or pricing
+data, the contracting officer should include 252.215-7993, Proposal Adequacy
+Checklist, in the solicitation to facilitate submission of a thorough, accurate, and
+complete proposal.
+(e) When reasonably certain that the submission of certified cost or pricing data
+or data other than certified cost or pricing data will be required or when inserting
+the provision at 252.215-7992—
+(1) Insert the basic or alternate of the provision at 252.215-7994,
+Requirements for Certified Cost or Pricing Data and Data Other Than Certified
+Cost or Pricing Data, in lieu of the provision at FAR 52.215-20, Requirements for
+Certified Cost or Pricing Data and Data Other Than Certified Cost or Pricing Data,
+in solicitations, including solicitations using FAR part 12 procedures for the
+acquisition of commercial products and commercial services.
+Page 12 of 67
+

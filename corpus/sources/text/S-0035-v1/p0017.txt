@@ -1,0 +1,250 @@
+59422
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+PART 12—ACQUISITION OF
+COMMERCIAL PRODUCTS AND
+COMMERCIAL SERVICES
+Sec.
+12.000
+12.001
+
+Scope.
+Applicability.
+
+Subpart 12.1—Presolicitation
+12.101 Requirement.
+12.102 Restricting competition.
+12.103 Small business.
+12.104 Contract type.
+12.105 Quality requirements.
+12.106 Technical data.
+12.107 Computer software.
+12.108 Contract financing.
+12.109 Cost Accounting Standards.
+Subpart 12.2—Solicitation, Evaluation, and
+Award
+12.200 Applicability.
+12.201 Solicitation procedures.
+12.201–1 Simplified procedures.
+12.201–2 Other procedures.
+12.202 Publicizing.
+12.203 Evaluation.
+12.204 Award.
+12.205 Solicitation provisions and contract
+clauses.
+Subpart 12.3—Postaward
+12.301 Notifications.
+12.302 Subcontracts.
+12.303 Cancellations.
+12.304 Terminations.
+Subpart 12.4—Micro-Purchases
+12.401 General.
+12.402 Purchase guidelines.
+12.403 Methods.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+12.000
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Applicability.
+
+(a) Acquisitions of commercial
+products or commercial services are
+subject to other parts of the FAR. This
+part takes precedence when there is an
+inconsistency.
+(b) Agencies may treat any acquisition
+of supplies or services that, as
+determined by the head of the agency,
+are to be used to facilitate defense
+against or recovery from cyber, nuclear,
+biological, chemical, or radiological
+attack, as an acquisition of commercial
+products or commercial services.
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Subpart 12.1—Presolicitation
+12.101
+
+Scope.
+
+This part provides policies and
+procedures to streamline the acquisition
+of commercial products, including
+commercially available off-the-shelf
+(COTS) items (a subset of commercial
+products), and commercial services in
+accordance with 41 U.S.C. 1906, 1907,
+and 3307 and 10 U.S.C. 3451–3453. It
+also implements the simplified
+procedures authorized by 41 U.S.C.
+1901–1903, 1905, and 3305.
+12.001
+
+However, if the contract is awarded on
+a sole-source basis for an amount greater
+than $25 million, the contract is not
+exempt from Cost Accounting Standards
+(CAS) (see 48 CFR chapter 99) or
+certified cost or pricing data
+requirements (see part 15).
+(c) The $9 million ceiling for the use
+of simplified procedures (see 12.201–1)
+is increased to $15 million if the head
+of the agency determines that the
+supplies or services are to be used to—
+(1) Support a contingency operation;
+(2) Facilitate the defense against or
+recovery from cyber, nuclear, biological,
+chemical, or radiological attack
+(including acquisitions treated as
+commercial products or commercial
+services according to paragraph (b));
+(3) Support a request from the
+Secretary of State or the Administrator
+of the United States Agency for
+International Development to facilitate
+provision of international disaster
+assistance; or
+(4) Support response to an emergency
+or major disaster.
+(d) Do not divide a requirement to
+avoid using procedures that are required
+over certain thresholds.
+(e) Go to https://www.acquisition.gov/
+inapplicablelaws for the lists of laws
+that do not apply to contracts for the
+acquisition of commercial products or
+commercial services, acquisitions of
+COTS items, and acquisitions valued at
+or below the simplified acquisition
+threshold (SAT) (41 U.S.C. 1905 through
+1907).
+
+Jkt 268001
+
+Requirement.
+
+(a) Agencies must acquire commercial
+products or commercial services when
+the agency determines that they are
+available to meet the agency’s needs (see
+Part 7).
+(b) Require prime contractors and
+subcontractors at all tiers to incorporate,
+to the maximum extent practicable,
+commercial products, commercial
+services, or nondevelopmental items as
+components of items supplied to the
+agency.
+12.102
+
+Competition.
+
+(a) For acquisitions valued at or below
+the SAT, document the decision and the
+basis for the decision to conduct a sole-
+source acquisition or to require brand-
+name specifications without allowing
+for products with equivalent
+specifications (‘‘brand name or equal’’).
+Publicize brand-name justifications as
+required by 12.202.
+(b) For acquisitions valued over the
+SAT, follow the procedures in part 6
+when conducting a sole source
+
+PO 00000
+
+Frm 00018
+
+Fmt 4701
+
+Sfmt 4702
+
+acquisition or requiring brand-name
+specifications without allowing for
+products with equivalent specifications.
+12.103
+
+Small business.
+
+(a) See part 19 for small business set-
+aside requirements. When the
+acquisition is set aside under any of the
+small business programs, include the
+North American Industry Classification
+System (NAICS) code and small
+business size standard in the
+solicitation.
+(b) Acquisitions of supplies or
+services that have an anticipated dollar
+value above the micro-purchase
+threshold must be set aside for small
+business concerns in accordance with
+19.104–1).
+12.104
+
+Contract type.
+
+(a) Preference for fixed-price
+contracts. To the maximum extent
+practicable, use firm-fixed-price or
+fixed-price with economic price
+adjustment contract types to procure
+commercial products or commercial
+services. Follow the procedures in part
+16 to use these contract types.
+(b) Time-and-materials or labor-hour
+contracts. A time-and-materials or labor-
+hour contract may be used for
+commercial services that are procured
+on a competitive basis, if the services
+are commonly sold to the general public
+using these types of contracts.
+(1) To use this contract type, the
+contracting officer must—
+(i) Execute a determination and
+findings (D&F) that a firm-fixed-price or
+fixed-price with economic price
+adjustment contract type is not suitable;
+and
+(ii) Include in the contract a ceiling
+price that the contractor exceeds at its
+own risk.
+(2) Any increase to the ceiling price
+must be supported by a determination
+that doing so is in the best interest of the
+procuring agency.
+(c) Indefinite-delivery contracts.
+(1) Indefinite-delivery contracts may
+be used when—
+(i) Prices are established based on a
+firm-fixed-price or fixed-price with
+economic price adjustment; or
+(ii) Rates are established for
+commercial services acquired on a time-
+and-materials or labor-hour basis.
+(2) If rates are established on a time-
+and-materials or labor-hour basis, then
+to the maximum extent practicable,
+structure the contract to allow issuance
+of orders on a firm-fixed-price or fixed-
+price with economic price adjustment
+basis.
+(i) Orders placed on a time-and-
+materials or labor-hour basis are subject
+to the requirements in paragraph (b) of
+this section.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

@@ -1,0 +1,21 @@
+Figure 8: Notional EVMS and Material Process Relationships
+
+Note: Figure does not reflect milestone progress payments.
+Attributes
+
+
+Work packages have the following characteristics:
+o Contain the scope of work and budget at the level where work is performed or
+aggregated.
+o Are distinguishable from all other work packages.
+o Are assigned to a single organizational element.
+o Include scheduled start and completion dates and, as applicable, interim milestones,
+all of which support the basis of technical accomplishment.
+o Have a time-phased budget or value expressed in terms of dollars, labor hours, or
+other measurable units that is substantiated in terms of supporting program plans.
+o Have durations that are limited to a span of time that is practical for the work scope.
+Longer-duration discrete work packages have interim objective measures, such as
+points of technical achievement, to enable accurate performance assessment.
+
+Page 35 of 92
+

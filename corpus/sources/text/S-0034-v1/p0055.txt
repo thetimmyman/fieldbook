@@ -1,0 +1,245 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37604
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+(12) Such other elements of any
+department or agency as may be
+designated by the President, or
+designated jointly by the Director of
+National Intelligence and the head of
+the department or agency concerned, as
+an element of the intelligence
+community.
+Kaspersky Lab-covered article means
+any hardware, software, or service
+that—
+(1) Is developed or provided by a
+Kaspersky Lab-covered entity;
+(2) Includes any hardware, software,
+or service developed or provided in
+whole or in part by a Kaspersky Lab-
+covered entity; or
+(3) Contains components using any
+hardware or software developed in
+whole or in part by a Kaspersky Lab-
+covered entity.
+Kaspersky Lab-covered entity means—
+(1) Kaspersky Lab;
+(2) Any successor entity to Kaspersky
+Lab, including any change in name, e.g.,
+‘‘Kaspersky’’;
+(3) Any entity that controls, is
+controlled by, or is under common
+control with Kaspersky Lab; or
+(4) Any entity of which Kaspersky Lab
+has a majority ownership.
+Marginalized populations of Sudan
+means—
+(1) Adversely affected groups in
+regions authorized to receive assistance
+under section 8(c) of the Darfur Peace
+and Accountability Act (Pub. L. 109–
+344) (50 U.S.C. 1701 note); and
+(2) Marginalized areas in Northern
+Sudan described in section 4(9) of such
+Act.
+National security system, as defined
+in 44 U.S.C. 3552, means any
+information system (including any
+telecommunications system) used or
+operated by an agency or by a contractor
+of an agency, or other organization on
+behalf of an agency—
+(1) The function, operation, or use of
+which involves intelligence activities;
+involves cryptologic activities related to
+national security; involves command
+and control of military forces; involves
+equipment that is an integral part of a
+weapon or weapons system; or is critical
+to the direct fulfillment of military or
+intelligence missions, but does not
+include a system that is to be used for
+routine administrative and business
+applications (including payroll, finance,
+logistics, and personnel management
+applications); or
+(2) Is protected at all times by
+procedures established for information
+that have been specifically authorized
+under criteria established by an
+Executive order or an Act of Congress to
+be kept classified in the interest of
+national defense or foreign policy.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+Sensitive compartmented information
+means classified information concerning
+or derived from intelligence sources,
+methods, or analytical processes, which
+is required to be handled within formal
+access control systems established by
+the Director of National Intelligence.
+Sensitive compartmented information
+system means a national security system
+authorized to process or store sensitive
+compartmented information.
+Source means a non-Federal supplier,
+or potential supplier, of products or
+services, at any tier.
+Subsidiary means an entity in which
+more than 50 percent of the entity is
+owned directly by a parent corporation
+or through another subsidiary of a
+parent corporation.
+Telecommunications equipment
+means equipment used to produce,
+transmit, emit, or receive, or store
+signals, signs, writing, images, sounds,
+or intelligence of any nature, by wire,
+cable, satellite, fiber optics, laser, radio,
+or any other electronic, electric,
+electromagnetic, or acoustically coupled
+means.
+Telecommunications services means
+services used to produce, transmit, emit,
+or receive, or store signals, signs,
+writing, images, sounds, or intelligence
+of any nature, by wire, cable, satellite,
+fiber optics, laser, radio, or any other
+electronic, electric, electromagnetic, or
+acoustically coupled means.
+Unmanned aircraft means an aircraft
+that is operated without the possibility
+of direct human intervention from
+within or on the aircraft (49 U.S.C.
+44801(11)).
+Unmanned aircraft system means an
+unmanned aircraft and associated
+elements (including communication
+links and the components that control
+the unmanned aircraft) that are required
+for the operator to operate safely and
+efficiently in the national airspace
+system (49 U.S.C. 44801(12)). See 41
+CFR 201–1.101 for the list of associated
+elements identified by the FASC.
+Video surveillance equipment means
+equipment used to identify or monitor
+activities or information through use of
+imaging, visual, or audio methods.
+Video surveillance services means
+services used to identify or monitor
+activities or information through use of
+imaging, visual, or audio methods.
+40.202
+
+Prohibitions.
+
+Agencies are prohibited from
+contracting, including renewing or
+extending contracts, with contractors
+that operate, provide, or use certain
+products or services that violate any of
+the following prohibitions (see the
+clause at 52.240–3 for details regarding
+the scope of each prohibition and
+
+PO 00000
+
+Frm 00056
+
+Fmt 4701
+
+Sfmt 4702
+
+whether there are any exceptions,
+exemptions, or waiver possibilities):
+(a) TikTok/ByteDance. Covered
+Application (Section 102 of Division R
+of the Consolidated Appropriations Act,
+2023 (Pub. L. 117–328)).
+(b) Kaspersky. Kaspersky Lab-covered
+article (Section 1634 of Division A of
+the National Defense Authorization Act
+(NDAA) for Fiscal Year 2018 (Pub. L.
+115–91).
+(c) Drones. Unmanned Aircraft
+Systems Manufactured or Assembled by
+American Security Drone Act—Covered
+Foreign Entities (American Security
+Drone Act of 2023, within the NDAA for
+Fiscal Year 2024 (Pub. L. 118–31, Div.
+A, Title XVIII, Subtitle B, 41 U.S.C. 3901
+note prec.)).
+(d) Telecommunications and video
+surveillance equipment. (Paragraphs
+(a)(1)(A) and (a)(1)(B) of section 889 of
+the John S. McCain NDAA for Fiscal
+Year 2019 (Pub. L. 115–232)).
+(e) Governmentwide exclusion orders.
+FASCSA orders (sections 1823 and 1826
+of Pub. L. 118–31, 41 U.S.C. 3901 note
+prec.).
+(f) Covered procurement actions (41
+U.S.C. 4713).
+(g) Office of Foreign Assets Control
+(OFAC) restrictions. OFAC Restrictions
+(International Emergency Economic
+Powers Act (IEEPA) (50 U.S.C. 1701 et
+seq.)).
+(h) Sudan prohibition. Accountability
+and Divestment Act of 2007 (Pub. L.
+110–174).
+(i) Iran prohibitions. Section
+6(b)(1)(A) of Iran Sanctions Act (50
+U.S.C. 1701 note) and section 6(b)(1)(B)
+of Iran Sanctions Act (50 U.S.C. 1701
+note).
+40.203
+
+General procedures.
+
+40.203–1
+
+Assessment of proposals.
+
+Except where an exemption,
+exception, or waiver applies, the
+contracting officer should work with the
+program office or requiring activity to
+review proposals if needed to ensure
+they are not proposing delivery of a
+product or service in violation of the
+prohibitions in 40.202, such as a FASC-
+prohibited unmanned aircraft system
+(drone).
+40.203–2
+
+Disclosures.
+
+If the offeror submits a disclosure
+according to 52.240–2, the contracting
+officer must follow agency procedures
+to determine if an exception or
+exemption applies with any prohibition
+or if a waiver may be applicable in
+accordance with 40.203–3.
+40.203–3
+
+Waivers and exceptions.
+
+(a) An acquisition may be either fully
+or partially covered by a waiver or
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

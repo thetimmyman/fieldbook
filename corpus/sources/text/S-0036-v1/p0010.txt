@@ -1,0 +1,48 @@
+CAM Chapter 5
+
+into a separate deficiency report that remains an integral part of the originating GAGAS
+examination rather than a standalone audit. Because it is part of the primary engagement,
+auditors do not need to duplicate procedural documentation, such as risk assessments, within the
+deficiency assignment working papers. Instead, the deficiency assignment should reference the
+primary audit and include only the specific working papers that support the identified
+noncompliance. Finally, to maintain a clear audit trail, both the primary examination report and
+the deficiency report must cross-reference each other and explicitly state that the deficiency
+report is a component of the original engagement If the evaluation of the identified
+noncompliance with the DFARS criteria and the elements of a finding were not fully developed
+in the originating assignment, the auditor should perform procedures to accomplish that as part
+of the Deficiency Report Assignment so as not to delay issuance of the report on the originating
+examination. However, such effort should generally not be extensive since the objective is not to
+evaluate the contractor’s compliance with all aspects of the applicable DFARS criterion or
+criteria. The objective is only to establish whether the noncompliance identified in the
+originating audit is a material noncompliance; and, therefore, represents a material weakness in
+compliance with the DFARS criteria, or is a system deficiency in internal control. When
+reporting material weaknesses and or system deficiencies, identify an approximate dollar
+impact/effect of the deficiencies, where applicable. The calculation used to quantify the impact
+does not need to be exact but should provide a reasonable estimate.
+c. The auditor is required to identify the audit period in the audit report. The audit period is
+the period of time for which the business system was evaluated.
+d. Contractor Business System Deficiency Withholds
+(1) The reported issues found when examining contractors with “Covered contracts”, may
+be subject to withhold payments if the ACO makes a final determination to disapprove a
+contractor’s business system in accordance with the clause at DFARS 252.242-7998. DFARS
+242.70, states a “Covered contract” means a contract that is subject to the Cost Accounting
+Standards under 41 U.S.C. chapter 15, as implemented in regulations found at 48 CFR 9903.201-
+1 (10 U.S.C. 3841 note prec).
+(2) If the contracting officer makes a determination to disapprove a contractor’s system,
+they will take withholds against the applicable covered contracts containing the business system
+clause. Assistance may be requested from the audit team in making a determination for whether
+the business system contains material weaknesses. The contracting officer has the sole discretion
+and authority to identify the covered contracts from which to withhold payments. The
+contracting officer has the sole authority to promptly notify the contractor, in writing, of the
+contracting officer’s determination to implement payment withholding in accordance with the
+clause at DFARS 252.242-7998, Contractor Business Systems.
+(3) The contracting officer, in consultation with the auditor or functional specialist, shall
+monitor the contractor's corrective action progress in correcting the deficiencies.
+(a) If the contractor notifies the contracting officer that the contractor has corrected
+the material weaknesses, the contracting officer must request the auditor or functional specialist
+to review the corrective action taken to verify that the deficiencies have been corrected. The
+audit team will perform appropriate audit follow-up in determining the progress made for
+whether the contractor corrected the deficiencies.
+
+10 of 13
+

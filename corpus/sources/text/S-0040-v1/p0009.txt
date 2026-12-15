@@ -1,0 +1,43 @@
+2
+
+EVMS GUIDELINES: ORGANIZATION CATEGORY (Guidelines 1 through 4)
+The Organization category focuses on the fundamental preparations for executing the program
+technical objectives to ensure effective management control of the program. The primary
+objectives of the four guidelines (1 through 4) are to establish the basic framework for capturing
+all contractually authorized work to be accomplished, identify the program organization hierarchy
+responsible for accomplishing that work, and create a structure that integrates all subsystems
+allowing for management control of all effort.
+A structured approach for decomposing the program work into manageable segments creates the
+Work Breakdown Structure (WBS) (Guideline 1) wherein each WBS element contains a specific
+scope of work. The work is typically defined in the WBS Dictionary and includes a description
+of the technical content for each element. The WBS also provides the basic structure for program
+management and reporting of contract status. The program establishes an organizational structure
+and an Organization Breakdown Structure (OBS) which identifies managers responsible for work
+accomplishment (Guideline 2). This includes identifying major subcontractors and associated
+managers.
+The assignment of organizational elements to specific WBS elements establishes the control
+accounts, which are the primary management control points for work authorization, budgeting,
+cost accumulation and performance measurement (Guideline 3). Through the creation of control
+accounts, the program manager communicates who (i.e., the Control Account Manager (CAM))
+in the organization is given authority and responsibility to manage, control, and facilitate the
+allocation of resources to accomplish a specific scope of work. The CAM is responsible for the
+cost, schedule, and technical performance associated with accomplishing the scope of work within
+a control account. The CAM is also responsible for planning the resources necessary to accomplish
+that scope of work. In some cases, such as in a production environment, other functional
+organizations (e.g., Planning, Business Operations, etc.) may assume a more active role in the
+planning and management of resources in support of the CAM’s responsibilities. In this scenario,
+effective internal bilateral communication between the CAM and the functional organizations is
+essential to ensure accomplishment of the CAM’s responsibility for managing the execution of the
+control account scope of work.
+The guidelines in the Organization category require the use of a fully integrated management
+system to execute the contract. The planning, scheduling, budgeting, work authorization, and cost
+accumulation management subsystems must integrate within the Earned Value management
+System (EVMS) such that the data derived from one system is relatable to and consistent with the
+data of each of the other systems. The proper integration of the EVMS subsystems ensures the
+information and performance data retrieved from the EVMS is timely, accurate, reliable, and
+auditable (Guideline 4).
+Subsections 2.1 through 2.4 describe DoD’s interpretation of the intent of each of the four
+Organization guidelines and expectations for implementing each guideline.
+
+Page 9 of 92
+

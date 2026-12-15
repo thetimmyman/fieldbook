@@ -1,0 +1,226 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+59418
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+The revisions to FAR part 12, if
+finalized, would remove the provision
+at FAR 52.212–3, Offeror
+Representations and Certifications—
+Commercial Products and Commercial
+Services, and clause at FAR 52.212–5,
+Contract Terms and Conditions
+Required To Implement Statutes or
+Executive Orders—Commercial
+Products and Commercial Services,
+commonly referred to as the ‘‘omnibus’’
+provision or clause are proposed for
+removal. Instead, FAR 12.205 would
+direct the contracting officer (or an
+agency clause logic system) to rely on
+the prescriptions for provisions and
+clauses, which are being amended
+under RFO rulemakings to explicitly
+state whether the provision or clause
+applies to acquisitions of commercial
+products and commercial services.
+Agencies would not be authorized to
+include provisions and clauses not on
+the list in commercial acquisitions
+unless they obtain a deviation in
+accordance with FAR part 1. This
+methodology will substantially reduce
+the number of compliance requirements
+included in commercial solicitations
+and contracts. This change also shifts
+the burden of determining which
+provisions and clauses are applicable to
+the commercial acquisitions from the
+offeror or contractor to the Government.
+c. FAR Part 13.
+There are no reporting or
+recordkeeping requirements imposed in
+FAR part 13 and there are no new
+compliance requirements for small
+businesses in FAR part 13. This
+proposed rule, if finalized, would
+substantially streamline the procedures
+for acquisitions valued at or below the
+SAT, having a positive economic impact
+on small businesses competing for such
+contracts.
+5. Relevant Federal rules which may
+duplicate, overlap, or conflict with the
+rule.
+The proposed rule, if finalized, would
+not duplicate, overlap, or conflict with
+other Federal rules.
+6. Description of any significant
+alternatives to the rule which
+accomplish the stated objectives of
+applicable statutes, and which minimize
+any significant economic impact of the
+rule on small entities.
+The FAR Council has not, at this
+stage, identified any significant
+alternatives that would minimize the
+impact of the rule on small entities
+while also implementing the
+requirements of E.O. 14275. The FAR
+Council will consider any significant
+alternatives identified by commenters
+for the final rule.
+The Regulatory Secretariat Division
+has submitted a copy of the IRFA to the
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+Chief Counsel for Advocacy of the Small
+Business Administration. A copy of the
+IRFA may be obtained from the
+Regulatory Secretariat Division. The
+FAR Council invites comments from
+small business concerns and other
+interested parties on the expected
+impact of this proposed rule on small
+entities.
+The FAR Council will also consider
+comments from small entities
+concerning the existing regulations in
+subparts affected by the rule in
+accordance with 5 U.S.C. 610. Interested
+parties must submit such comments
+separately and should cite ‘‘5 U.S.C. 610
+(FAR Case 2026–003)’’ in
+correspondence.
+VIII. Paperwork Reduction Act
+This rule includes information
+collections under the Paperwork
+Reduction Act (44 U.S.C. 3501–3521).
+Following are the specific collections
+associated with each FAR part in this
+rule as previously approved by OMB
+followed by how each collection would
+be affected by the proposed rule. If a
+FAR part is not listed below, then there
+are no information collections
+associated with the part.
+A. FAR Part 12
+• OMB Control No. 9000–0034,
+Examination of Records by Comptroller
+General and Contract Audit. See details
+in section IX.B of this preamble.
+• OMB Control No. 9000–0136,
+Commercial Acquisitions. The changes
+under this proposed rule, if finalized,
+would remove the information
+collection in its entirety. The collection
+would be discontinued.
+• OMB Control No. 9000–0142, Past
+Performance Information; FAR Sections
+Affected: 15.305(a)(2)(ii), 42.1503(d),
+and 52.212–1(b)(10). The changes to this
+information collection under this
+proposed rule, if finalized, would be
+negligible and, therefore, would not
+change the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+B. FAR Part 15
+• OMB Control No. 9000–0013,
+Certified Cost or Pricing Data and Data
+Other Than Certified Cost or Pricing
+Data—FAR Sections Affected: 52.214–
+28, 52.215–12, 52.215–13, 52.215–20,
+and 52.215–21. The changes to this
+information collection under this
+proposed rule, if finalized, would be
+negligible and, therefore, would not
+change the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+• OMB Control No. 9000–0034,
+Examination of Records by Comptroller
+
+PO 00000
+
+Frm 00014
+
+Fmt 4701
+
+Sfmt 4702
+
+General and Contract Audit: FAR
+Section(s) Affected: 52.212–5(d),
+52.214–26, 52.215–2. The changes
+under this proposed rule, if finalized,
+would not affect the information
+collection or the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+• OMB Control No. 9000–0037,
+Presolicitation Notice and Response—
+FAR Sections Affected: 14.205;
+15.201(c); and 36.213–2. The changes to
+this information collection under this
+proposed rule, if finalized, would be
+negligible and, therefore, would not
+change the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+• OMB Control No. 9000–0047, Place
+of Performance—FAR Sections Affected:
+52.214–14, and 52.215–6. The changes
+to this information collection under this
+proposed rule, if finalized, would be
+negligible and, therefore, would not
+change the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+• OMB Control No. 9000–0048,
+Certain Federal Acquisition Regulation
+Part 15 Requirements: FAR sections
+affected: 15.407–2(e), 52.215–1(c)(2)(iv),
+52.215–9, 52.215–14, 52.215–19,
+52.215–22, and 52.215–23. The changes
+to this information collection under this
+proposed rule, if finalized, would be
+negligible and, therefore, would not
+change the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+• OMB Control No. 9000–0142, Past
+Performance Information; FAR Sections
+Affected: 15.305(a)(2)(ii), 42.1503(d),
+and 52.212–1(b)(10). See details in
+section IX.A of this preamble.
+C. FAR Part 44
+• OMB Control No. 9000–0149,
+Subcontract Consent and Contractors’
+Purchasing System Review; FAR
+Section Affected: 52.244–2. The changes
+to this information collection under this
+proposed rule, if finalized, would be
+negligible and, therefore, would not
+change the paperwork burden
+previously approved by OMB. The
+collection would remain unchanged.
+D. FAR Part 51
+• OMB Control No. 9000–0032,
+Contractor Use of Interagency Fleet
+Management System Vehicles—FAR
+Sections Affected: 51.202 and 51.203.
+The changes under this proposed rule,
+if finalized, would remove the
+information collection in its entirety.
+The collection would be discontinued.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

@@ -1,0 +1,12 @@
+tool = "html-entities"
+tool_version = "1"
+method = "html-entities"
+page_count = 1
+thin_pages = []
+original_sha256 = "1039a436bad42ad96e9bc0c28af5c22909110094ab293be64c6002d451a43018"
+[pages]
+p0001 = "dd1e7538b09c86b8df4ced549613b8dacf283b6cd3bb48649829ba1789bb6d9e"
+[locators]
+"2.000" = 1
+"2.101" = 1
+"2.201" = 1

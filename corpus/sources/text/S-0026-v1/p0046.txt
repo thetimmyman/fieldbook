@@ -1,0 +1,49 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+Contractor must apply a two percent withhold to the amount being billed and prepare a cost
+voucher in Wide Area WorkFlow (WAWF) for the net amount due. The Contractor must
+show the amount withheld on the current billing, as well as the cumulative amount withheld
+to date on this contract in accordance with DFARS clause 252.242-7998, in the Comments
+block of the Miscellaneous Info Tab in WAWF.
+(iv) For progress payments: The Contractor must prepare the request in
+WAWF without applying any withhold percentage. The Contracting Officer will reduce the
+approved amount by two percent and record the amount being withheld on the progress
+payment request, as well the cumulative amount withheld on this contract in accordance
+with DFARS clause 252.242-7998, in the Comments block of the Miscellaneous Info Tab in
+WAWF.
+(v) For performance-based payments: The Contractor must prepare the
+request in WAWF without applying any withhold percentage to the performance-based
+payment event schedule amounts. The Contracting Officer will reduce the amount approved
+by two percent and record the amount being withheld on the performance-based payment
+as well as the cumulative amount withheld on this contract in accordance with the DFARS
+clause 252.242-7998 in the Comments block of the of the Miscellaneous Info Tab in WAWF.
+(3) Use the sample format below if payment withholding is discontinued pending
+receipt of auditor or functional specialist verification and based on evidence that the
+contractor has corrected all material weaknesses, in accordance with the clause at DFARS
+252.242-7998, Contractor Business Systems:
+Discontinuation of Payment Withholding Pending Verification
+(i) The purpose of this determination is to approve your [identify system(s)]
+pending verification, discontinue the payment withhold as identified in the Contracting
+Officer’s determination dated YYYY/MM/DD, and release previous amounts withheld on the
+contracts in Attachment A, in accordance with DFARS clause 252.242-7998, Contractor
+Business Systems.
+(ii) The discontinuation of the payment withhold is made pending receipt of
+verification and based on my review of the evidence submitted by the Contractor that all the
+Contractor’s system(s) material weaknesses identified in the Contracting Officer’s
+determination dated YYYY/MM/DD have been corrected.
+(iii) The Contractor is authorized to submit a bill in the amount of $XXXXXXXX.
+The billed amount should be submitted on the same type of invoice as the withhold was
+originally taken, as appropriate.
+(4) Use the sample format below if payment withholding is discontinued after auditor
+or functional specialist verification that the contractor has corrected all material weaknesses,
+in accordance with the clause at DFARS 252.242-7998, Contractor Business Systems:
+Discontinuation of Payment Withholding
+(i) The purpose of this determination is to approve your [identify system(s)],
+discontinue the payment withhold as identified in the Contracting Officer’s determination
+dated YYYY/MM/DD, and release previous amounts withheld on the contracts in Attachment
+A, in accordance with DFARS clause 252.242-7998, Contractor Business Systems.
+(ii) The discontinuation of the payment withhold is made based on verification
+Page 12 of 19
+

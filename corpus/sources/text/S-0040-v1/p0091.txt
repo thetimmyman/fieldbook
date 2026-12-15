@@ -1,0 +1,29 @@
+TERM
+VARIANCE ANALYSIS
+REPORT (VAR)
+VARIANCE AT
+COMPLETION (VAC)
+VERTICAL
+INTEGRATION
+VOLUME VARIANCE
+WORK
+AUTHORIZATION
+WORK BREAKDOWN
+STRUCTURE (WBS)
+WORK BREAKDOWN
+STRUCTURE (WBS)
+DICTIONARY
+WORK PACKAGE (WP)
+
+DEFINITION
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+
+Page 91 of 92
+

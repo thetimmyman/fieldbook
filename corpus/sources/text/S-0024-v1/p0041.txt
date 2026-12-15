@@ -1,0 +1,41 @@
+Attachment A2
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(1) Include profit;
+(2) Exceed funds obligated for the undefinitized contract action; or
+(3) Influence the definitized contract price.
+PGI 232.4—ADVANCE PAYMENTS FOR OTHER THAN COMMERCIAL
+ACQUISITIONS
+PGI 232.409-1 Recommendation for approval.
+To ensure uniform application of this subpart (see FAR 32.402(e)(1)), the
+departmental/agency contract financing office shall prepare the documents required by
+FAR 32.409-1(e) and (f).
+PGI 232.410 Findings, determination, and authorization.
+If an advance payment procedure is used without a special bank account, replace
+paragraph (a)(4) of the Findings, Determination, and Authorization for Advance
+Payments at FAR 32.410 with:
+“(4) The proposed advance payment clause contains appropriate provisions as security
+for advance payments. These provisions include a requirement that the outstanding
+advance payments will be liquidated from cost reimbursements as they become due the
+contractor. This security is considered adequate to protect the interest of the Government”.
+PGI 232.5—PROGRESS PAYMENTS BASED ON COSTS
+PGI 232.501 General.
+PGI 232.501-2 Unusual progress payments.
+Unusual progress payment arrangements require the advance approval of the Principal
+Director, Defense Pricing, Contracting, and Acquisition Policy (DPCAP). Contracting
+officers must submit all unusual progress payment requests to the department or
+agency contract financing office for approval and submission to DPCAP.
+PGI 232.6--CONTRACT DEBTS
+PGI 232.603 Debt determination.
+Upon transfer of a case to the contract financing office, the contracting officer must
+close the debt record by reference to the date of transfer.
+PGI 232.604 Demand for payment.
+(1) For contract debts resulting from other than a termination for default, the office that
+first determines an amount due, whether it be the contract administration office, the
+contracting office, the disbursing office, or the selling office/agency, must—
+(i) Make a demand for payment; and
+(ii) Provide a copy of the demand to the payment office cited in the contract.
+
+Page 3 of 8
+

@@ -1,0 +1,241 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+unpriced delivery orders), and only if
+required in accordance with paragraph (c) or
+(d) of this clause.
+(c) If the Contractor does not have an
+approved purchasing system, consent to
+subcontract is required for any subcontract
+that—
+(1) Is of the cost-reimbursement, time-and-
+materials, or labor-hour type; or
+(2) Is fixed-price and exceeds—
+(i) For a contract awarded by the
+Department of Defense, the Coast Guard, or
+the National Aeronautics and Space
+Administration, the greater of the simplified
+acquisition threshold, as defined in FAR
+2.101 on the date of subcontract award, or 5
+percent of the total estimated cost of the
+contract; or
+(ii) For a contract awarded by a civilian
+agency other than the Coast Guard and the
+National Aeronautics and Space
+Administration, either the simplified
+acquisition threshold, as defined in FAR
+2.101 on the date of subcontract award, or 5
+percent of the total estimated cost of the
+contract.
+(d) If the Contractor has an approved
+purchasing system, the Contractor
+nevertheless must obtain the Contracting
+Officer’s written consent before placing the
+following subcontracts:
+lllllllllllllllllllll
+(e)(1) The Contractor must notify the
+Contracting Officer reasonably in advance of
+placing any subcontract or modification
+thereof for which consent is required under
+paragraph (b), (c), or (d) of this clause,
+including the following information:
+(i) A description of the supplies or services
+to be subcontracted.
+(ii) Identification of the type of subcontract
+to be used.
+(iii) Identification of the proposed
+subcontractor.
+(iv) The proposed subcontract price.
+(v) The subcontractor’s current, complete,
+and accurate certified cost or pricing data
+and Certificate of Current Cost or Pricing
+Data, if required by other contract provisions.
+(vi) The subcontractor’s Disclosure
+Statement or Certificate relating to Cost
+Accounting Standards when such data are
+required by other provisions of this contract.
+(vii) A negotiation memorandum
+reflecting—
+(A) The principal elements of the
+subcontract price negotiations;
+(B) The most significant considerations
+controlling establishment of initial or revised
+prices;
+(C) The reason certified cost or pricing data
+were or were not required;
+(D) The extent, if any, to which the
+Contractor did not rely on the subcontractor’s
+certified cost or pricing data in determining
+the price objective and in negotiating the
+final price;
+(E) The extent to which it was recognized
+in the negotiation that the subcontractor’s
+certified cost or pricing data were not
+accurate, complete, or current; the action
+taken by the Contractor and the
+subcontractor; and the effect of any such
+defective data on the total price negotiated;
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+(F) The reasons for any significant
+difference between the Contractor’s price
+objective and the price negotiated; and
+(G) A complete explanation of the
+incentive fee or profit plan when incentives
+are used. The explanation must identify each
+critical performance element, management
+decisions used to quantify each incentive
+element, reasons for the incentives, and a
+summary of all trade-off possibilities
+considered.
+(2) The Contractor is not required to notify
+the Contracting Officer in advance of entering
+into any subcontract for which consent is not
+required under paragraph (b), (c), or (d) of
+this clause.
+(f) Unless the consent or approval
+specifically provides otherwise, neither
+consent by the Contracting Officer to any
+subcontract nor approval of the Contractor’s
+purchasing system will constitute a
+determination—
+(1) Of the acceptability of any subcontract
+terms or conditions;
+(2) Of the allowability of any cost under
+this contract; or
+(3) To relieve the Contractor of any
+responsibility for performing this contract.
+(g) No subcontract or modification thereof
+placed under this contract will provide for
+payment on a cost-plus-a-percentage-of-cost
+basis, and any fee payable under cost-
+reimbursement type subcontracts must not
+exceed the fee limitations in FAR part 15.
+(h) The Contractor must give the
+Contracting Officer immediate written notice
+of any action or suit filed, and prompt notice
+of any claim made against the Contractor by
+any subcontractor or vendor that, in the
+opinion of the Contractor, may result in
+litigation related in any way to this contract,
+with respect to which the Contractor may be
+entitled to reimbursement from the
+Government.
+(i) The Government reserves the right to
+review the Contractor’s purchasing system as
+set forth in FAR subpart 44.3.
+(j) Paragraphs (c) and (e) of this clause do
+not apply to the following subcontracts,
+which were evaluated during negotiations:
+
+lllllllllllllllllll
+(End of clause)
+Alternate I (DATE). As prescribed in
+44.201–5(a)(2), substitute the following
+paragraph (e)(2) for paragraph (e)(2) of
+the basic clause:
+(e)(2) If the Contractor has an
+approved purchasing system and
+consent is not required under paragraph
+(c) or (d) of this clause, the Contractor
+nevertheless must notify the Contracting
+Officer reasonably in advance of
+entering into any cost-plus-fixed-fee
+subcontract, or fixed-price subcontract
+that exceeds either the simplified
+acquisition threshold, as defined in FAR
+2.101 on the date of subcontract award,
+or 5 percent of the total estimated cost
+of this contract. The notification must
+include the information required by
+
+PO 00000
+
+Frm 00069
+
+Fmt 4701
+
+Sfmt 4702
+
+59473
+
+paragraphs (e)(1)(i) through (iv) of this
+clause.
+52.244–4 Subcontractors and Outside
+Associates and Consultants (Architect-
+Engineer Services).
+
+As prescribed in 44.201–5(b), insert
+the following clause:
+Subcontractors and Outside Associates
+and Consultants (Architect-Engineer
+Services) (DATE)
+Any subcontractors and outside associates
+or consultants required by the Contractor in
+connection with the services covered by the
+contract will be limited to individuals or
+firms that were specifically identified and
+agreed to during negotiations. The Contractor
+must obtain the Contracting Officer’s written
+consent before making any substitution for
+these subcontractors, associates, or
+consultants.
+
+(End of clause)
+52.244–5
+
+Competition in Subcontracting.
+
+As prescribed in 44.201–5(c), insert
+the following clause:
+Competition in Subcontracting (DATE)
+(a) The Contractor must select
+subcontractors (including suppliers) on a
+competitive basis to the maximum practical
+extent consistent with the objectives and
+requirements of the contract.
+(b) If the Contractor is an approved mentor
+under the DoD Mentor-Protégé Program (10
+U.S.C. 4902), the Contractor may award
+subcontracts under this contract on a
+noncompetitive basis to its protégés.
+
+(End of clause)
+52.244–6 Subcontracts for Commercial
+Products and Commercial Services.
+
+As prescribed in 44.403, insert the
+following clause:
+Subcontracts for Commercial Products
+and Commercial Services (DATE)
+(a) Definitions. As used in this clause—
+Commercial product, commercial service,
+and nondevelopmental item have the
+meanings contained in Federal Acquisition
+Regulation (FAR) 2.101.
+Subcontract has the meaning at FAR
+44.401.
+(b) Requirements.
+(1) To the maximum extent practicable, the
+Contractor must incorporate, and require its
+subcontractors at all tiers to incorporate,
+commercial products, commercial services,
+or non-developmental items as components
+of items to be supplied under this contract.
+(2) If a clause in the following table is
+included in the contract, the Contractor must
+insert the clause in subcontracts for
+commercial products or commercial services
+and must flow down the requirements of the
+clause to subcontracts as indicated in the
+specific clause:
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

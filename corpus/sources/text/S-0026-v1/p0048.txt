@@ -1,0 +1,45 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(2) Forward the check to the contracting officer or, when the contract is
+assigned to another office for administration, to that office; and
+(3) Include a letter with the check—
+(i) Identifying it as a voluntary refund;
+(ii) Giving the contract number involved; and
+be credited; and
+
+(iii) Where possible, giving the appropriation and account number to
+
+(B) Forward the check to the office responsible for control of funds.
+PGI 242.72—CONTRACTOR MATERIAL MANAGEMENT AND ACCOUNTING SYSTEM
+PGI 242.7203 Review procedures.
+(c) Disposition of findings.
+(2) Initial determination.
+(ii)(A) Within 30 days of receiving the report, if the contracting officer makes a
+determination that there is a material weakness, the contracting officer should provide an
+initial determination of material weaknesses and a copy of the report to the contractor and
+require the contractor to submit a written response.
+(C) Evaluation of contractor's response. Within 30 days of receiving the
+contractor’s response, the contracting officer, in consultation with the auditor or cognizant
+functional specialist, should evaluate the contractor’s response and make a final
+determination.
+(3) Final determination.
+(ii)(A) Monitoring contractor's corrective action. The contracting officer, with the
+assistance of the auditor, must monitor the contractor's progress in correcting material
+weaknesses and deficiencies. If the contractor fails to make adequate progress, the
+contracting officer must take whatever action is necessary to ensure that the contractor
+corrects the weaknesses and deficiencies. Actions the contracting officer may take include:
+disapproving the contractor's MMAS; bringing the issue to the attention of higher level
+management; recommending non-award of potential contracts, as applicable; and for
+material weaknesses, implementing or increasing the withholding in accordance with
+252.242-7998, Contractor Business Systems.
+(B) Correction of material weaknesses.
+(1) When the contractor notifies the contracting officer that the
+contractor has corrected the material weaknesses, the contracting officer must request that
+the auditor review the correction to determine if the weaknesses and deficiencies have been
+resolved.
+(2) The contracting officer must determine if the contractor has
+corrected the weaknesses and deficiencies.
+Page 14 of 19
+

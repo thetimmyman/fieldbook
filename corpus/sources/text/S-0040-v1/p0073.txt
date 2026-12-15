@@ -1,0 +1,53 @@
+In instances where the scope, schedule, or budget is not fully defined, the distribution of
+budget authority into control accounts may not be practical. Authorized work scope and
+budget relationship is maintained when removed from distributed budget into UB and
+should not be confused with funding considerations. The disposition may require time
+before UB is reduced following negotiations. Changes should never result in negative UB
+or MR values (see Guideline 12).
+The PMB should always reflect the most current plan for accomplishing the effort.
+Authorized changes are incorporated into the PMB and authorization documents updated
+accordingly before the commencement of work. Documented changes made to the PMB
+are traceable and substantiated. A baseline change control process governs authorized
+changes to work scope, period of performance, and budget in the CBB.
+Attributes
+
+
+
+
+
+
+Authorized work scope, schedule, and budget changes are incorporated in the PMB,
+the WBS, and the Integrated Master Schedule as soon as practicable.
+UB is distributed to or removed from control accounts or SLPPs as quickly as
+practicable.
+Authorized but not fully negotiated changes are based upon the contractor’s best
+estimate of the scope, schedule, and budget.
+Authorized but not fully negotiated changes to scope, schedule, and budget are detail
+planned in the near-term and incorporated into Planning Packages/SLPPs.
+Timely and authorized changes incorporated into the PMB are properly documented to
+the control account level and are traceable throughout the system in accordance with
+procedures.
+
+Typical Work Products
+
+
+
+
+
+
+
+
+
+Contract modifications, authorization letter, and amended Statement of Work
+Baseline change documentation (e.g., revised control account plan(s), schedules, work
+authorization document(s), etc.)
+Work Breakdown Structure, Organizational Breakdown Structure, responsibility
+assignment matrix, work authorization documentation, control account plans
+Program change control logs
+Internal management reports
+Internal contract level authorization (above control account work authorization)
+Integrated Program Management Data Analysis Report
+Integrated Master Schedule
+
+Page 73 of 92
+

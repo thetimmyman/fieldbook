@@ -1,0 +1,52 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+and my determination that this corrective action plan is being effectively implemented, I will
+issue a notification with respect to reducing the percentage being withheld to two percent
+until I determine that all material weaknesses, as identified in this final determination, have
+been corrected. Failure to follow the accepted corrective action plan will result in an
+increase in the percentage withheld against each payment under this contract to five percent
+(or a lesser percentage if five percent will exceed the withhold limitations in DFARS 252.242-
+7998). [Repeat this paragraph, as necessary, if multiple withholds are being applied to
+multiple systems in accordance with 252.242-7998(d)]
+(iv) For payments under cost, labor-hour, or time-and-material contracts: The
+Contractor must apply a five percent (or a lesser percentage if five percent will exceed the
+withhold limitations in DFARS 252.242-7998) withhold to the amount being billed and
+prepare a cost voucher in Wide Area WorkFlow (WAWF) for the net amount due. The
+Contractor must show the amount withheld on the current billing, as well as the cumulative
+amount withheld to date on this contract in accordance with DFARS clause 252.242-7998, in
+the Comments block of the Miscellaneous Info Tab in WAWF.
+(v) For progress payments: The Contractor must prepare the request in WAWF
+without applying any withhold percentage. The Contracting Officer will reduce the approved
+amount by five percent (or a lesser percentage if five percent will exceed the withhold
+limitations in DFARS 252.242-7998) and record the amount being withheld on the progress
+payment request, as well the cumulative amount withheld on this contract in accordance
+with DFARS clause 252.242-7998, in the Comments block of the Miscellaneous Info Tab in
+WAWF.
+(vi) For performance-based payments: The Contractor must prepare the
+request in WAWF without applying any withhold percentage to the performance based
+payment event schedule amounts. The Contracting Officer will reduce the amount approved
+by five percent (or a lesser percentage if five percent will exceed the withhold limitations in
+DFARS 252.242-7998) and record the amount being withheld on the performance based
+payment as well as the cumulative amount withheld on this contract in accordance with the
+DFARS clause 252.242-7998 in the Comments block of the of the Miscellaneous Info Tab in
+WAWF.
+(2) Use this sample format for determinations to reduce payment withholding:
+Reduction of Temporary Payment Withholding
+(i) The purpose of this determination is to reduce the payment withholding
+percentage per the terms of the clause at DFARS 252.242-7998, Contractor Business
+Systems, as a result of receiving an acceptable corrective action plan from the contractor,
+dated YYYY/MM/DD, for resolving deficiencies in its XXX system(s) as identified in the
+Contracting Officer’s determination, dated YYYY/MM/DD. This reduction is prospective and
+previous amounts withheld will not be reduced or released at this time.
+(ii) Effective immediately, two percent of each request for payment under this
+contract will be withheld as described below. The two percent being withheld will remain in
+effect until the Contracting Officer determines that the Contractor has corrected all material
+weaknesses as directed by the Contracting Officer’s determination. Failure to follow the
+accepted corrective action plan will result in an increase in the percentage withheld against
+each payment under this contract to five percent (or a lesser percentage if five percent will
+exceed the withhold limitations in DFARS 252.242-7998).
+(iii) For payments under cost, labor-hour, or time-and-material contracts: The
+Page 11 of 19
+

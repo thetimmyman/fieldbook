@@ -1,0 +1,46 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(1) In lieu of providing certified cost or pricing data, as defined in FAR part 2,
+the Contractor must submit a subset of cost or pricing data and supporting attachments
+as follows:
+(i) [The Contracting Officer must list the specific cost or pricing data needed
+to establish price reasonableness for this contract modification and describe the required
+submission format for each type of data. At a minimum, identify the specific prior DoD
+purchases of the same or similar products for which the contractor is required to submit
+the actual cost of performance. If additional cost or pricing data are needed to determine
+that the price is fair and reasonable, the Contracting Officer must issue an amendment
+to the request for proposal (RFP), and the Contractor will be required to submit the
+additional data.]
+(ii) The Contractor is not required to submit cost or pricing data that is
+not listed within this clause of the RFP.
+(iii) Contractor adjustments made to historical cost data must be
+separately identified (e.g., improvement curves, escalation).
+(2) The Contractor must submit the following Certificate of Current Cost or
+Pricing Data as soon as practicable after agreement on price, but before award (except
+for unpriced actions):
+Certificate of Current Cost or Pricing Data for Contract Modifications Negotiated
+under the Program to Accelerate Contracting and Pricing Processes
+This is to certify that, to the best of my knowledge and belief, the cost or pricing data
+(as required by FAR 15.403-3, DFARS 215.403-3(a), and paragraphs (b)(1)(i) and
+(d)(1)(ii) of DFARS 252.215-7989 of the Request for Proposal (RFP) for this action)
+submitted, either actually or by specific identification in writing, to the Contracting
+Officer or to the Contracting Officer's representative in support of ________* are
+accurate, complete, and current as of ________**. This certification includes the cost or
+pricing data supporting any advance agreements and forward pricing rate agreements
+between the Contractor and the Government that are part of the proposal.
+Firm _____________________________________________
+Signature _________________________________________
+Name _____________________________________________
+Title ______________________________________________
+Date of execution***________________________________
+*Identify the proposal involved, giving the appropriate identifying number (e.g., RFP
+No.).
+**Insert the day, month, and year when price negotiations were concluded and price
+agreement was reached or, if applicable, an earlier date agreed upon between the
+parties that is as close as practicable to the date of agreement on price.
+Page 64 of 67
+

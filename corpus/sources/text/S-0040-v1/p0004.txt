@@ -1,0 +1,84 @@
+5.1
+
+GUIDELINE 17: CALCULATE SCHEDULE VARIANCE AND COST VARIANCE
+......................................................................................................................... 56
+
+5.2
+
+GUIDELINE 18: ANALYZE SIGNIFICANT VARIANCES ................................. 58
+
+5.3
+
+GUIDELINE 19: EVALUATE INDIRECT COST VARIANCES .......................... 61
+
+5.4
+
+GUIDELINE 20: UPDATE ESTIMATES AT COMPLETION FOR CONTROL
+ACCOUNTS AND SUMMARY LEVEL PLANNING PACKAGES ..................... 63
+
+5.5
+
+GUIDELINE 21: SUMMARIZE, REVIEW, AND EVALUATE PERFORMANCE
+AND VARIANCES............................................................................................ 65
+
+5.6
+
+GUIDELINE 22: IMPLEMENT CORRECTIVE ACTIONS ................................. 66
+
+5.7
+
+GUIDELINE 23: DEVELOP PROGRAM MANAGER ESTIMATE(S) AT
+COMPLETION ................................................................................................. 68
+
+6 EVMS GUIDELINES: REVISIONS AND DATA MAINTENANCE CATEGORY
+(Guidelines 24 through 27) ........................................................................................................... 71
+
+7
+
+8
+
+6.1
+
+GUIDELINE 24: INCORPORATE CUSTOMER DIRECTED CHANGES IN A
+TIMELY MANNER ........................................................................................... 72
+
+6.2
+
+GUIDELINE 25: DOCUMENT AND RECONCILE INTERNAL REPLANNING
+CHANGES ....................................................................................................... 74
+
+6.3
+
+GUIDELINE 26: CONTROL RETROACTIVE CHANGES ................................ 77
+
+6.4
+
+GUIDELINE 27: PROPOSE OVER TARGET BASELINE OR OVER TARGET
+SCHEDULE ..................................................................................................... 79
+
+GLOSSARY .......................................................................................................................... 81
+7.1
+
+PART I. ACRONYMS ...................................................................................... 81
+
+7.2
+
+PART II. DEFINITIONS ................................................................................... 84
+
+REFERENCES ...................................................................................................................... 92
+
+List of Figures
+Figure 1: Example Contract Work Breakdown Structure (CWBS) .............................................. 11
+Figure 2: Example Program Organizational Structure.................................................................. 13
+Figure 3: Example Integration of the WBS and OBS ................................................................... 15
+Figure 4: Horizontal and Vertical Integration in the IMS............................................................. 23
+Figure 5: Relationship between Integrated Master Schedule & M/ERP System.......................... 24
+Figure 6: Budget Hierarchy .......................................................................................................... 28
+Figure 7: Time Phasing the PMB.................................................................................................. 29
+Figure 8: Notional EVMS and Material Process Relationships.................................................... 35
+Figure 9: Example of Application of Indirect Rates to Direct Costs ............................................ 42
+Figure 10: Budget Hierarchy and Summarization ........................................................................ 46
+Figure 11: Notional Freeze Period ................................................................................................ 76
+
+Page 4 of 92
+

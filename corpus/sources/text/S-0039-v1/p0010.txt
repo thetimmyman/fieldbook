@@ -1,0 +1,57 @@
+CAM Chapter 9
+control are treated as prime contractor’s own effort. Consequently, the prime contractor does not
+perform a separate cost or price analysis but has to comply with certain requirements if the
+transfer is based on cost or price.
+•
+
+Transfers Based on Cost: Generally, interorganizational transfers are proposed at cost
+(excluding interdivisional profit or fee) and supported by detailed cost data.
+
+•
+
+Transfers Based on Price: Transfers may be priced at catalog, market, or commercial
+price only when it is the contractor’s established practice and the item qualifies for an
+exception to certified cost or pricing data.
+
+9-105 Special Considerations – Release of Data to Higher-Tier Contractors **
+Subcontractor pricing data is proprietary business information. When auditors are performing
+audits of subcontractor proposals, coordination with the subcontractor is critical to ensure
+protection of proprietary information. Audit teams must coordinate with the subcontractor at the
+start of the Government's evaluation to determine if they consent to or restrict the release of audit
+results to prime (or higher-tier subcontractor). The subcontractor statement should be included in
+the audit report with the appropriate restrictions.
+•
+
+With Subcontractor Consent: The Government may provide the prime (higher-tier)
+contractor with a summary of the audit results or Government evaluation, identifying
+unsupported or questioned cost amounts.
+
+•
+
+Without Subcontractor Consent: The Government is prohibited from releasing
+proprietary subcontractor details or audit findings to the prime contractor.
+
+•
+
+Foreign Military Sales (FMS) and Direct Commercial Contracts (DCC): The release of
+proprietary information to foreign entities is strictly regulated. The auditor must adhere to
+the following coordination requirements:
+o For FMS proposals, the auditor must coordinate with the contracting officer regarding
+the lawful release of proprietary data to the FMS user and determine the appropriate
+level of detail permitted for the audit report. The auditor will also formally clarify and
+document if the contractor has any reservations or legal restrictions regarding the
+release of the report to the FMS user.
+o For DCC evaluations requested by the DCMA International and Federal Business
+Division, DoD Central Control Point (DoDCCP), the auditor will coordinate with the
+DoDCCP and the DCAA Customer Specialist to establish clear, legally compliant
+guidelines for releasing proprietary data to the DCC user and determining the report’s
+appropriate level of detail.
+
+9-106 Data Rights Price Proposals **
+When the Government seeks to purchase or modify rights in technical data developed at
+private expense, the contracting officer may request financial verification. Because data rights
+proposals are generally not supported by standard certified cost data, auditor assistance is
+typically provided through advisory reviews or agreed-upon procedures.
+
+Page 10 of 28
+
