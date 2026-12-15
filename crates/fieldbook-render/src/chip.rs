@@ -21,7 +21,7 @@ pub const KEY_VERIFY_PAGE: &str = "Record that the owner verified a page's unche
 /// `crates/fieldbook/tests/chips.rs` fails while it disagrees with the command line.
 pub const VERIFY_LANDED: bool = true;
 
-const ICON_COPY: &str = r#"<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>"#;
+pub(crate) const ICON_COPY: &str = r#"<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>"#;
 
 /// A command built from the verb map, with its label and tag.
 #[derive(Debug, Clone, PartialEq, Eq)]

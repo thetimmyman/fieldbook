@@ -435,6 +435,25 @@ fn render_claim(claim: &ClaimRow, fact: Option<QuoteFound>) -> String {
             escape_html(quote_str)
         ));
     }
+    if is_open(claim) {
+        let id = escape_html(claim.claim_id.as_str());
+        let default_supported = fact == Some(QuoteFound::Found);
+        let default_choice = if default_supported {
+            "supported"
+        } else {
+            "leave"
+        };
+        let sup_pressed = if default_supported { "true" } else { "false" };
+        let leave_pressed = if default_supported { "false" } else { "true" };
+        out.push_str(&format!(
+            "<div class=\"seg rv-call\" role=\"group\" aria-label=\"Your call on {id}\" \
+             data-rv-claim=\"{id}\" data-rv-default=\"{default_choice}\" hidden>\
+             <button type=\"button\" data-rv-choice=\"supported\" aria-pressed=\"{sup_pressed}\">Supported</button>\
+             <button type=\"button\" data-rv-choice=\"leave\" aria-pressed=\"{leave_pressed}\">Leave unchecked</button>\
+             <button type=\"button\" data-rv-choice=\"contradicted\" aria-pressed=\"false\">Contradicted</button>\
+             </div>"
+        ));
+    }
     out.push_str("</div>");
     out
 }
@@ -446,6 +465,7 @@ fn render_bar(entry: &Entry<'_>) -> String {
             .to_owned();
     }
     let open = entry.total - entry.checked;
+    let page_id = escape_html(entry.page.id.as_str());
     let chip_html = chip::quote(
         chip::KEY_VERIFY_PAGE,
         &[("page-id", entry.page.id.as_str())],
@@ -453,10 +473,10 @@ fn render_bar(entry: &Entry<'_>) -> String {
     .map(|c| chip::render(&c))
     .unwrap_or_default();
     format!(
-        "<div class=\"rv-bar\" role=\"region\" aria-label=\"Record this review\">\
-         <b>Record this review.</b> <span class=\"muted\">{open} unchecked. Run this once every \
+        "<div class=\"rv-bar\" data-rv-bar=\"{page_id}\" role=\"region\" aria-label=\"Record this review\">\
+         <b>Record this review.</b> <span class=\"muted\" data-rv-status>{open} unchecked. Run this once every \
          one of them is supported by its passage. The terminal lists the claims and asks once; \
-         this page writes nothing.</span>{chip_html}</div>"
+         this page writes nothing.</span><div class=\"rv-cmds\" data-rv-cmds>{chip_html}</div></div>"
     )
 }
 
@@ -654,24 +674,39 @@ pub fn render_index(
              <p class=\"muted\">Briefs first, then checklists, procedures and concept pages, then \
              clause cards by area.</p><div class=\"table-wrap\"><table class=\"reg-table\">\
              <caption class=\"sr-only\">Pages to review</caption><thead><tr>\
+             <th scope=\"col\" class=\"rv-pick-col\" hidden><span class=\"sr-only\">Select</span></th>\
              <th scope=\"col\">Page</th><th scope=\"col\">Type</th><th scope=\"col\">Area</th>\
              <th scope=\"col\" class=\"num\">Passages</th><th scope=\"col\" class=\"num\">Checked</th>\
              <th scope=\"col\" class=\"num\">Quote found</th></tr></thead><tbody>",
         );
         for entry in &review.entries {
             let page = entry.page;
+            let page_id = escape_html(page.id.as_str());
             let title = escape_html(&page.meta.title);
             let link = match href_if_planned(OUTPUT_PATH, &page_path(page.id.as_str()), planned) {
                 Some(href) => format!("<a href=\"{}\">{title}</a>", escape_html(&href)),
-                None => title,
+                None => title.clone(),
             };
-            let done = if entry.has_open() {
-                String::new()
+            let (pick_cell, done_inline) = if entry.has_open() {
+                (
+                    format!(
+                        "<td class=\"rv-pick-col\" hidden><input type=\"checkbox\" class=\"rv-pick\" \
+                         data-rv-pick=\"{page_id}\" aria-label=\"Select {title}\"></td>"
+                    ),
+                    String::new(),
+                )
             } else {
-                format!(" {ICON_CHECK}<span class=\"sr-only\">All checked</span>")
+                (
+                    format!(
+                        "<td class=\"rv-pick-col\" hidden>{ICON_CHECK}<span class=\"sr-only\">All checked</span></td>"
+                    ),
+                    format!(
+                        " <span class=\"rv-done-inline\">{ICON_CHECK}<span class=\"sr-only\">All checked</span></span>"
+                    ),
+                )
             };
             main.push_str(&format!(
-                "<tr><td>{link}{done}</td><td>{}</td><td>{}</td><td class=\"num\">{}</td>\
+                "<tr>{pick_cell}<td>{link}{done_inline}</td><td>{}</td><td>{}</td><td class=\"num\">{}</td>\
                  <td class=\"num\">{} of {}</td><td class=\"num\">{} of {}</td></tr>",
                 escape_html(page.meta.r#type.as_str()),
                 escape_html(&page.meta.area.as_str().to_ascii_uppercase()),
@@ -682,7 +717,16 @@ pub fn render_index(
                 entry.total,
             ));
         }
-        main.push_str("</tbody></table></div></section></div>");
+        main.push_str(&format!(
+            "</tbody></table></div>\
+             <div class=\"rv-bar\" data-rv-index-bar role=\"region\" aria-label=\"Record the selected pages\" hidden>\
+             <b data-rv-head>Record whole pages.</b> \
+             <span class=\"muted\">Selecting a page records every unchecked claim on it as supported. \
+             The terminal lists them and asks once.</span>\
+             <span data-rv-copy-icon hidden>{}</span>\
+             <div class=\"rv-cmds\" data-rv-cmds></div></div></section></div>",
+            chip::ICON_COPY,
+        ));
     }
     let doc_title = format!("{PAGE_TITLE} · {PRODUCT_TITLE}");
     let crumbs = [library_crumb(planned), Crumb::current(PAGE_TITLE)];

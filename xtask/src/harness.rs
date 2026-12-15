@@ -925,6 +925,22 @@ const DAYN_PAGES: [&str; 14] = [
     "storage_throwing_keeps_the_page_working_and_shows_the_not_remembered_toast",
 ];
 
+/// The page of the claim review script cases (`claim-review-script`).
+const REVIEW_TEMPLATE: &str = include_str!("../harness/review.html");
+/// The claim review script cases.
+const REVIEW_CASES_JS: &str = include_str!("../harness/review.js");
+/// The cases the claim review page must report as passing.
+const REVIEW_PAGES: [&str; 8] = [
+    "no_js_hides_calls_and_index_selection_and_keeps_static_command",
+    "quote_found_defaults_to_supported_and_stamps_local_date",
+    "all_supported_emits_whole_page_command",
+    "few_supported_emits_explicit_id_list",
+    "contradicted_claim_emits_contradicted_chip_and_keeps_focus",
+    "all_left_unchecked_shows_nothing_to_record",
+    "index_page_selection_builds_multi_page_command",
+    "review_writes_no_local_storage_and_survives_throwing_storage",
+];
+
 /// The template of the narrow page (`narrow-width-check`): `@FRAME@` is filled in.
 const NARROW_TEMPLATE: &str = include_str!("../harness/narrow.html");
 /// The cases the narrow page runs.
@@ -1176,6 +1192,39 @@ pub(crate) fn prepare_dayn_page(harness: &Path) -> Result<CasePage, String> {
     })
 }
 
+/// Writes the claim review script page under `<harness>/review/review.html`: the site's
+/// `app.css`, `strings.js` and `app.js` beside `review.js`, the self-test and `hold.js`.
+pub(crate) fn prepare_review_page(harness: &Path) -> Result<CasePage, String> {
+    let dir = harness.join("review");
+    if dir.exists() {
+        fs::remove_dir_all(&dir)
+            .map_err(|error| format!("cannot clear {}: {error}", dir.display()))?;
+    }
+    write_file(
+        &dir.join("assets/app.css"),
+        fieldbook_render::site::APP_CSS.as_bytes(),
+    )?;
+    write_file(
+        &dir.join("assets/strings.js"),
+        fieldbook_core::strings::js().as_bytes(),
+    )?;
+    write_file(
+        &dir.join("assets/app.js"),
+        fieldbook_render::site::APP_JS.as_bytes(),
+    )?;
+    write_file(&dir.join("review.js"), REVIEW_CASES_JS.as_bytes())?;
+    write_file(&dir.join(SELFTEST_NAME), SELFTEST_JS.as_bytes())?;
+    write_file(&dir.join("hold.js"), SEARCH_HOLD_JS.as_bytes())?;
+    let path = dir.join("review.html");
+    let html = inject_script(REVIEW_TEMPLATE, &selftest_src(&path, &dir)?)?;
+    write_file(&path, html.as_bytes())?;
+    Ok(CasePage {
+        mode: "review",
+        path,
+        required: REVIEW_PAGES.iter().map(|id| (*id).to_owned()).collect(),
+    })
+}
+
 /// The relative path from `<harness>/narrow/` to `<copy>/narrow-frame.html`.
 fn narrow_frame_src(copy: &Path, harness: &Path) -> Result<String, String> {
     if copy.parent() == Some(harness) {
@@ -1330,13 +1379,15 @@ fn case_note(text: &str) -> Option<&str> {
 }
 
 /// Opens each case page of `group` (`search`, under `search/`; `shortcut`, under
-/// `shortcuts/`; or `narrow`, under `narrow/`) and prints each case; returns the failures.
+/// `shortcuts/`; `dayn`, under `dayn/`; `review`, under `review/`; or `narrow`, under `narrow/`)
+/// and prints each case; returns the failures.
 fn run_case_pages(browser: &Path, work: &Path, group: &str, pages: &[CasePage]) -> Vec<String> {
     let mut failures = Vec::new();
     let folder = match group {
         "search" => "search",
         "narrow" => "narrow",
         "dayn" => "dayn",
+        "review" => "review",
         _ => "shortcuts",
     };
     for page in pages {
@@ -1769,6 +1820,16 @@ pub(crate) fn command(root: &Path, args: &[&str]) -> Result<bool, String> {
         &work,
         "dayn",
         std::slice::from_ref(&dayn_page),
+    ));
+
+    // The claim review script page (`claim-review-script`): three-way calls, command chips,
+    // viewer date, index multi-page selection and no-script fallback through app.js.
+    let review_page = prepare_review_page(&harness)?;
+    failures.extend(run_case_pages(
+        &browser.path,
+        &work,
+        "review",
+        std::slice::from_ref(&review_page),
     ));
 
     let pages = prepare_copy(&edition, &copy)?;
@@ -2639,6 +2700,34 @@ mod tests {
             assert!(
                 DAYN_CASES_JS.contains(&format!("guarded('{id}'")),
                 "{id} has no case in dayn.js"
+            );
+        }
+    }
+
+    #[test]
+    fn review_page_loads_the_site_app_js_and_requires_every_named_case() {
+        let dir = tempfile::tempdir().unwrap();
+        let harness = dir.path().join("out/harness");
+        let page = prepare_review_page(&harness).unwrap();
+        assert_eq!(page.path, harness.join("review/review.html"));
+        let root = page.path.parent().unwrap();
+        assert_eq!(
+            fs::read_to_string(root.join("assets/app.js")).unwrap(),
+            fieldbook_render::site::APP_JS
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("assets/app.css")).unwrap(),
+            fieldbook_render::site::APP_CSS
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("assets/strings.js")).unwrap(),
+            fieldbook_core::strings::js()
+        );
+        assert_eq!(page.required, ids(&REVIEW_PAGES));
+        for id in REVIEW_PAGES {
+            assert!(
+                REVIEW_CASES_JS.contains(&format!("guarded('{id}'")),
+                "{id} has no case in review.js"
             );
         }
     }
