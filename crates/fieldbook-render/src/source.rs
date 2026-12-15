@@ -825,6 +825,7 @@ fn build_view(
 
     let mut page_passages: BTreeMap<u32, Vec<std::ops::Range<usize>>> = BTreeMap::new();
     let mut cited_locators: BTreeSet<String> = BTreeSet::new();
+    let mut page_cache = quote::PageCache::new();
     let claims = view
         .claims()
         .iter()
@@ -847,7 +848,7 @@ fn build_view(
             {
                 if let Some(quote) = claim.quote.as_deref().filter(|q| !q.is_empty())
                     && let Ok(Some(range)) = quote::locator_resolves(record, loc)
-                    && let Some(span) = quote::find(quote, pages, range)
+                    && let Some(span) = page_cache.find_cached(&vid, quote, pages, range)
                 {
                     page_passages
                         .entry(span.page)

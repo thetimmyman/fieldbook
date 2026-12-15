@@ -89,13 +89,33 @@ fn claim_location(model: &Model, claim_id: &ClaimId, col_name: &str) -> (usize, 
     }
 }
 
-fn fb0308_diagnostic(
-    model: &Model,
+fn claim_location_indexed(
+    claim_lines: &BTreeMap<&ClaimId, u32>,
+    row_cols: &BTreeMap<u32, &[u32]>,
+    col_idx: usize,
+    fallback_line: usize,
+    claim_id: &ClaimId,
+) -> (usize, usize) {
+    if let Some(&line_u32) = claim_lines.get(claim_id) {
+        let line = usize::try_from(line_u32).unwrap_or(1);
+        let col = row_cols
+            .get(&line_u32)
+            .and_then(|cols| cols.get(col_idx).copied())
+            .and_then(|c| usize::try_from(c).ok())
+            .unwrap_or(1);
+        (line, col)
+    } else {
+        (fallback_line, 1)
+    }
+}
+
+fn fb0308_diagnostic_at(
     claim: &ClaimRow,
     vid: &VersionId,
     locator: &str,
+    line: usize,
+    col: usize,
 ) -> Diagnostic {
-    let (line, col) = claim_location(model, &claim.claim_id, "quote");
     let message = format!(
         "the quote of claim `{}` is not found in the extracted text of `{vid}` at `{locator}`",
         claim.claim_id
@@ -115,9 +135,85 @@ fn fb0308_diagnostic(
     }
 }
 
+fn fb0308_diagnostic(
+    model: &Model,
+    claim: &ClaimRow,
+    vid: &VersionId,
+    locator: &str,
+) -> Diagnostic {
+    let (line, col) = claim_location(model, &claim.claim_id, "quote");
+    fb0308_diagnostic_at(claim, vid, locator, line, col)
+}
+
 /// The one diagnostic the pass raises for `claim`, or None.
 #[must_use]
 pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
+    let mut extractions = BTreeMap::new();
+    let mut cache = quote::PageCache::new();
+    match_claim_cached(model, claim, &mut extractions, &mut cache, None)
+}
+
+struct ClaimLocationIndex<'m> {
+    claim_lines: BTreeMap<&'m ClaimId, u32>,
+    row_cols: BTreeMap<u32, &'m [u32]>,
+    locator_col_idx: usize,
+    quote_col_idx: usize,
+    fallback_line: usize,
+}
+
+impl<'m> ClaimLocationIndex<'m> {
+    fn build(model: &'m Model) -> Self {
+        let cols = Register::Claims.columns();
+        let locator_col_idx = cols.iter().position(|c| c.name == "locator").unwrap_or(0);
+        let quote_col_idx = cols.iter().position(|c| c.name == "quote").unwrap_or(0);
+        let mut claim_lines = BTreeMap::new();
+        for r in model.claims() {
+            claim_lines.entry(&r.value.claim_id).or_insert(r.line);
+        }
+        let rows = model.register_rows(Register::Claims);
+        let fallback_line =
+            usize::try_from(rows.last().map_or(2, |r| r.line.saturating_add(1))).unwrap_or(2);
+        let mut row_cols = BTreeMap::new();
+        for r in rows {
+            row_cols.entry(r.line).or_insert(r.cols.as_slice());
+        }
+        Self {
+            claim_lines,
+            row_cols,
+            locator_col_idx,
+            quote_col_idx,
+            fallback_line,
+        }
+    }
+
+    fn locator(&self, claim_id: &ClaimId) -> (usize, usize) {
+        claim_location_indexed(
+            &self.claim_lines,
+            &self.row_cols,
+            self.locator_col_idx,
+            self.fallback_line,
+            claim_id,
+        )
+    }
+
+    fn quote(&self, claim_id: &ClaimId) -> (usize, usize) {
+        claim_location_indexed(
+            &self.claim_lines,
+            &self.row_cols,
+            self.quote_col_idx,
+            self.fallback_line,
+            claim_id,
+        )
+    }
+}
+
+fn match_claim_cached(
+    model: &Model,
+    claim: &ClaimRow,
+    extractions: &mut BTreeMap<VersionId, Option<ExtractionToml>>,
+    cache: &mut quote::PageCache,
+    loc_index: Option<&ClaimLocationIndex<'_>>,
+) -> Option<Diagnostic> {
     let sid = claim.source_id.as_ref()?;
     let ver = claim.version?;
     let locator = claim.locator.as_deref().filter(|s| !s.is_empty())?;
@@ -129,9 +225,12 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
     }
     let vid = VersionId::parse(&format!("{sid}-v{ver}")).ok()?;
 
-    let extraction = read_extraction(model.tree(), &vid)?;
+    let extraction = extractions
+        .entry(vid.clone())
+        .or_insert_with(|| read_extraction(model.tree(), &vid))
+        .as_ref()?;
 
-    let range = match quote::locator_resolves(&extraction, locator) {
+    let range = match quote::locator_resolves(extraction, locator) {
         Err(code) => {
             let reason = if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS
                 && (locator.trim().starts_with("sheet ") || locator.trim().starts_with("rec "))
@@ -152,7 +251,10 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
             let message = format!(
                 "locator `{locator}` does not resolve in the extraction of `{vid}`: {reason}"
             );
-            let (line, col) = claim_location(model, &claim.claim_id, "locator");
+            let (line, col) = match loc_index {
+                Some(idx) => idx.locator(&claim.claim_id),
+                None => claim_location(model, &claim.claim_id, "locator"),
+            };
             return Some(Diagnostic::new(
                 code,
                 false,
@@ -167,7 +269,7 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 && let Ok(Locator::Record(rec_text)) = Locator::parse(locator)
             {
                 let key = rec_text.strip_prefix("rec ").unwrap_or(&rec_text).trim();
-                let Ok(at) = crate::extraction::csv_rows::resolve(&extraction, key) else {
+                let Ok(at) = crate::extraction::csv_rows::resolve(extraction, key) else {
                     return None;
                 };
                 let quote_str = match claim.quote.as_deref() {
@@ -184,7 +286,13 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 if quote::find(quote_str, &[row_line], 1..=1).is_some() {
                     return None;
                 }
-                return Some(fb0308_diagnostic(model, claim, &vid, locator));
+                return Some(match loc_index {
+                    Some(idx) => {
+                        let (line, col) = idx.quote(&claim.claim_id);
+                        fb0308_diagnostic_at(claim, &vid, locator, line, col)
+                    }
+                    None => fb0308_diagnostic(model, claim, &vid, locator),
+                });
             }
             if extraction.method.name() == crate::extraction::methods::XLSX_SHEETS {
                 let quote_str = match claim.quote.as_deref() {
@@ -194,7 +302,7 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 let trimmed = locator.trim();
                 if let Some(key) = trimmed.strip_prefix("rec ") {
                     let Ok(at) =
-                        crate::extraction::xlsx_sheets::locate::rec(&extraction, key.trim())
+                        crate::extraction::xlsx_sheets::locate::rec(extraction, key.trim())
                     else {
                         return None;
                     };
@@ -211,7 +319,7 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                 } else {
                     let body = trimmed.strip_prefix("sheet ")?;
                     let Ok(cells) =
-                        crate::extraction::xlsx_sheets::locate::cells(&extraction, body.trim())
+                        crate::extraction::xlsx_sheets::locate::cells(extraction, body.trim())
                     else {
                         return None;
                     };
@@ -220,7 +328,13 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
                         return None;
                     }
                 }
-                return Some(fb0308_diagnostic(model, claim, &vid, locator));
+                return Some(match loc_index {
+                    Some(idx) => {
+                        let (line, col) = idx.quote(&claim.claim_id);
+                        fb0308_diagnostic_at(claim, &vid, locator, line, col)
+                    }
+                    None => fb0308_diagnostic(model, claim, &vid, locator),
+                });
             }
             return None;
         }
@@ -234,7 +348,10 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
 
     let pages = read_pages(model.tree(), &vid, range.clone())?;
 
-    if quote::find(quote_str, &pages, range.clone()).is_some() {
+    if cache
+        .find_cached(&vid, quote_str, &pages, range.clone())
+        .is_some()
+    {
         return None;
     }
 
@@ -242,7 +359,13 @@ pub fn match_claim(model: &Model, claim: &ClaimRow) -> Option<Diagnostic> {
         return None;
     }
 
-    Some(fb0308_diagnostic(model, claim, &vid, locator))
+    Some(match loc_index {
+        Some(idx) => {
+            let (line, col) = idx.quote(&claim.claim_id);
+            fb0308_diagnostic_at(claim, &vid, locator, line, col)
+        }
+        None => fb0308_diagnostic(model, claim, &vid, locator),
+    })
 }
 
 /// Builds the space-joined text of the cells named by `cells` from extracted window files.
@@ -293,13 +416,22 @@ pub fn check(model: &Model, options: &Options, report: &mut Report) {
         return;
     }
 
+    let mut extractions: BTreeMap<VersionId, Option<ExtractionToml>> = BTreeMap::new();
+    let mut cache = quote::PageCache::new();
+    let loc_index = ClaimLocationIndex::build(model);
+
     for claim in model.claims() {
-        if let Some(diag) = match_claim(model, &claim.value) {
+        if let Some(diag) = match_claim_cached(
+            model,
+            &claim.value,
+            &mut extractions,
+            &mut cache,
+            Some(&loc_index),
+        ) {
             report.push(diag);
         }
     }
 
-    let mut extractions: BTreeMap<VersionId, Option<ExtractionToml>> = BTreeMap::new();
     for page in model.pages() {
         for cite in model.citations(&page.id) {
             if cite.key_kind != KeyKind::Version {
@@ -1765,5 +1897,40 @@ mod tests {
         let tree = tree_with_xlsx_fixture("record_key", "rec Rates!2", "41.2");
         let (_, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
         assert!(report.diagnostics.iter().any(|d| d.code == Code::Fb0308));
+    }
+
+    #[test]
+    fn duplicate_claim_id_check_reports_first_row_matching_match_claim() {
+        let mut tree = tree_with_extraction(
+            &["Unrelated extracted text for duplicate claim parity test."],
+            &[],
+        );
+        let base =
+            claims_csv_with_locator_and_quote("pdf_page_box", "p. 1", "definitely absent quote");
+        let mut lines = base.lines();
+        let header = lines.next().expect("claims header");
+        let first_row = lines.next().expect("first claim row");
+        // Duplicate the same claim_id on lines 2 and 3; ClaimLocationIndex must match
+        // match_claim() and resolve to the first occurrence (line 2), not the last (line 3).
+        let claims_csv = format!("{header}\n{first_row}\n{first_row}\n");
+        tree.insert_bytes("corpus/registers/claims.csv", claims_csv.as_bytes());
+
+        let (model, report) = load(&Host::new(tree, sample_today()), &Options::new(false));
+        let fb0308: Vec<&Diagnostic> = report
+            .diagnostics
+            .iter()
+            .filter(|d| d.code == Code::Fb0308)
+            .collect();
+        assert_eq!(
+            fb0308.len(),
+            2,
+            "expected two FB0308 diagnostics: {fb0308:?}"
+        );
+        let direct = match_claim(&model, &model.claims()[0].value).expect("match_claim diag");
+        assert_eq!(direct.line, 2);
+        for d in fb0308 {
+            assert_eq!(d.line, direct.line);
+            assert_eq!(d.col, direct.col);
+        }
     }
 }
