@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(b) Evaluate contractor performance for contracts, task orders, and delivery orders
+using the thresholds at DFARS 215.104-70(g) in lieu of the thresholds at FAR
+42.1102(b) through (d).
+(c) See DFARS subparts 208.2 and 208.3 for evaluating service contracts
+awarded to AbilityOne participating nonprofit agencies and Federal Prison
+Industries, Inc., respectively.
+SUBPART 242.70—CONTRACTOR BUSINESS SYSTEMS
+242.7000 Contractor business system deficiencies.
+(a) Definitions. As used in this subpart—
+“Acceptable contractor business systems” means contractor business systems that
+comply with the terms and conditions of the applicable business system clauses listed in
+the definition of “contractor business systems” in this section.
+“Contractor business systems” means—
+(i) Accounting system, if the contract includes the clause at 252.242-7999,
+Accounting System Administration;
+(ii) Earned value management system, if the contract includes the clause at
+252.234-7999, Earned Value Management System;
+(iii) Estimating system, if the contract includes the clause at 252.215-7002, Cost
+Estimating System Requirements;
+(iv) Material management and accounting system, if the contract includes the
+clause at 252.242-7997, Material Management and Accounting System;
+(v) Property management system, if the contract includes the clause at 252.245-
+7003, Contractor Property Management System Administration; and
+(vi) Purchasing system, if the contract includes the clause at 252.244-7998,
+Contractor Purchasing System Administration.
+“Covered contract” means a contract that is subject to the Cost Accounting Standards
+under 41 U.S.C. chapter 15, as implemented in regulations found at 48 CFR 9903.201-1
+(10 U.S.C. 3841 note prec).
+(b) Determination to withhold payments. If the contracting officer makes a final
+determination to disapprove a contractor’s business system in accordance with the
+clause at 252.242-7998, Contractor Business Systems, the contracting officer must—
+(1) In accordance with agency procedures, identify one or more covered
+contracts containing the clause at 252.242-7998 from which payments will be withheld.
+When identifying the covered contracts from which to withhold payments, the
+contracting officer must ensure that the total amount of payment withholding under
+252.242-7998, when there are material weaknesses in multiple contractor business
+systems, does not exceed 10 percent of progress payments, performance-based
+payments, and interim payments under cost-reimbursement, labor-hour, and time-and-
+Page 10 of 32
+

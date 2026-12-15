@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+SUBPART 242.9—NOVATION AND CHANGE-OF-NAME AGREEMENTS
+242.902-70 Processing agreements.
+Process and execute novation and change-of-name agreements in accordance with the
+procedures at PGI 242.902-70.
+242.903 Applicability of novation agreements.
+(i) When a novation agreement is required and the transferee intends to incur
+restructuring costs as defined at 231.205-70, include the following provision as
+paragraph (b)(7) of the novation agreement instead of the paragraph (b)(7) provided in
+the sample format at FAR 42.903(i):
+“(7)(i) Except as set forth in paragraph (7)(ii), the Transferor and the Transferee
+agree that the Government is not obligated to pay or reimburse either of them for, or
+otherwise give effect to, any costs, taxes, or other expenses, or any related increases,
+directly or indirectly arising out of or resulting from the transfer or this Agreement,
+other than those that the Government in the absence of this transfer or Agreement
+would have been obligated to pay or reimburse under the terms of the contracts.
+(ii) The Government recognizes that restructuring by the Transferee
+incidental to the acquisition/merger may be in the best interests of the Government.
+Restructuring costs that are allowable under Part 31 of the Federal Acquisition
+Regulation (FAR) or Part 231 of the Defense Federal Acquisition Regulation
+Supplement (DFARS) may be reimbursed under flexibly-priced novated contracts,
+provided the Transferee demonstrates that the restructuring will reduce overall costs to
+the Department of Defense (DoD) (and to the National Aeronautics and Space
+Administration (NASA), where there is a mix of DoD and NASA contracts), and the
+requirements included in DFARS 231.205-70 are met. Restructuring costs are
+prohibited on novated contracts unless there is an audit of the restructuring proposal; a
+determination by the contracting officer of overall reduced costs to DoD/NASA; and an
+Advance Agreement setting forth a cumulative cost ceiling for restructuring projects
+and the period to which such costs shall be assigned”.
+SUBPART 242.11—CONTRACTOR PERFORMANCE INFORMATION
+242.1102-70 Policy.
+(a) Include the following in the Contractor Performance Assessment Reporting
+System (CPARS)—
+(1) Assessments of the contractor’s performance against, and efforts to achieve,
+the goals identified in its comprehensive small business subcontracting plan when the
+contract contains 252.219-7997 Small Business Subcontracting Plan (Test Program);
+(2) Notations on contractors that have denied multiple requests for submission
+of data other than certified cost or pricing data over the preceding 3-year period, but
+nevertheless received an award, unless exempted by the head of the contracting activity
+(10 U.S.C. 3705(b)(2)(B)); and
+(3) Information on contractor compliance with requirements of the clause at
+252.247-7023, Transportation of Supplies by Sea (see 10 U.S.C. 2631(d)).
+Page 9 of 32
+

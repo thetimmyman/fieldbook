@@ -1,0 +1,45 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+management; reducing or suspending progress payments (see FAR 32.503-6);
+recommending non-award of potential contracts, as applicable; and increasing the
+withholding in accordance with 252.242-7998, Contractor Business Systems.
+(B) Correction of material weaknesses.
+(1) The contractor is required to notify the contracting officer that it has
+corrected the material weaknesses. Upon receiving notification, request the auditor review
+the correction to determine if the material weaknesses have been resolved.
+weaknesses.
+
+(2) Make a determination if the contractor has corrected the material
+
+(3) If the contractor has corrected the material weaknesses, send the
+contracting officer's notification to the auditor; payment office; appropriate action officers
+responsible for reporting past performance at the requiring activities; and each contracting
+and contract administration office having substantial business with the contractor, as
+applicable.
+PGI 215.4—CONTRACT PRICING
+PGI 215.402 General.
+PGI 215.402-70 Requirement for cost or pricing data.
+(b)(1) Contracting officers must purchase supplies and services from responsible
+sources at fair and reasonable prices. The Truthful Cost and Pricing statutes (10 U.S.C.
+chapter 271 and 41 U.S.C. chapter 35) require offerors to submit certified cost or pricing
+data if a procurement exceeds the Truthful Cost and Pricing threshold, and none of the
+exceptions to certified cost or pricing data requirements applies. Under the Truthful Cost
+and Pricing statute, the contracting officer obtains accurate, complete, and current data from
+offerors to establish a fair and reasonable price (see FAR 15.403-3 and 215.403-3(a)). The
+Truthful Cost and Pricing statutes also allow for a price adjustment remedy if it is later found
+that a contractor did not provide accurate, complete, and current data.
+(2) When certified cost or pricing data are not required, and the contracting
+officer does not have sufficient data to determine price reasonableness, FAR 15.402(a)(2)
+requires the offeror to provide whatever data the contracting officer needs in order to
+determine fair and reasonable prices.
+(3) Obtaining sufficient data from the offeror is particularly critical in situations
+where a product or service is determined to be a commercial product or commercial service
+in accordance with FAR 2.101 and the contract is being awarded on a sole source basis.
+This includes commercial sales data of products or services sold in similar quantities and, if
+such data is insufficient, cost data to support the proposed price.
+Page 5 of 47
+

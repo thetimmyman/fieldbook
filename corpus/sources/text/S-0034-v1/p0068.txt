@@ -1,0 +1,218 @@
+37617
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+described in paragraphs (b) through (d)
+of this provision, that is necessary to
+identify the Offeror and for the Offeror
+to be awarded Federal Government
+contracts. To register in SAM, go to
+https://www.sam.gov. Allow for
+processing time when registering in
+SAM. If the Offeror is not registered in
+52.204–1 through 52.204–4 [Removed and
+SAM, it should register immediately
+Reserved]
+after receiving this solicitation.
+■ 9. Remove and reserve sections
+(a) Definitions. As used in this
+52.204–1 through 52.204–4.
+provision—
+■ 10. Revise section 52.204–5 to read as
+Commercial and Government Entity
+follows:
+(CAGE) code has the meaning provided
+in the clause at the Federal Acquisition
+52.204–5 Women-Owned Business (Other
+Regulation (FAR) 52.204–13, System for
+Than Small Business).
+Award Management—Maintenance, of
+As prescribed in 4.208(a), insert the
+this solicitation.
+following provision:
+Electronic Funds Transfer (EFT)
+indicator means a bank account
+Women-Owned Business (Other Than
+identifier to establish additional System
+Small Business) (DATE)
+(a) Definition. Women-owned business for Award Management records for
+identifying alternative EFT accounts
+concern, as used in this provision,
+(see FAR part 32) for the same entity.
+means a concern that is at least 51
+Highest-level owner means the entity
+percent owned by one or more women;
+that
+owns or controls an immediate
+or in the case of any publicly owned
+owner of the offeror, or that owns or
+business, at least 51 percent of its stock
+controls one or more entities that
+is owned by one or more women; and
+control an immediate owner of the
+whose management and daily business
+operations are controlled by one or more offeror. No entity owns or exercises
+control of the highest-level owner.
+women.
+Immediate owner means an entity,
+(b) Representation. [Complete only if
+other than the offeror, that has direct
+the offeror is a women-owned business
+control of the offeror. Indicators of
+concern and has not represented itself
+control include, but are not limited to,
+as a small business concern in
+one or more of the following: ownership
+paragraph (c)(1) of FAR 52.219–1, Small
+or interlocking management, identity of
+Business Program Representations, of
+interests among family members, shared
+this solicitation.] The offeror represents
+facilities and equipment, and the
+that it b is a women-owned business
+common use of employees. There may
+concern.
+be more than one immediate owner
+(End of provision)
+(e.g., joint ventures).
+Predecessor means an entity whose
+52.204–6 [Removed and Reserved]
+assets were acquired by the offeror or
+■ 11. Remove and reserve section
+another entity (most often through
+52.204–6.
+merger or acquisition) and whose affairs
+■ 12. Revise section 52.204–7 to read as
+are now carried out by the offeror or the
+follows:
+other entity under a new name.
+52.204–7 System for Award
+Taxpayer identification number
+Management—Registration.
+means the number required by the
+As prescribed in 4.208(b)(1), insert the Internal Revenue Service (IRS) to be
+following provision:
+used by the offeror to report income tax
+and other returns. It may be either a
+System for Award Management—
+Social Security Number or an Employer
+Registration (DATE)
+Identification Number.
+The Offeror must have an active
+Unique entity identifier (UEI) has the
+Federal Government contracts
+meaning provided in the clause at FAR
+registration in the System for Award
+52.204–13, System for Award
+Management (SAM) when submitting an Management—Maintenance, of this
+offer or quotation in response to this
+solicitation.
+(b) Identifiers. The Offeror must
+solicitation and at the time of award. As
+part of the SAM registration process, the obtain and provide the following
+identifying information:
+Government collects information, as
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+threshold is adjusted for inflation as set
+forth in FAR 1.108, then the changed
+threshold applies throughout the
+remaining term of the contract, unless
+there is a subsequent threshold
+adjustment; see FAR 1.108.
+(End of clause)
+
+(1) Unique entity identifier (UEI).
+(i) The Offeror must obtain a UEI to
+register in SAM. The Government will
+independently validate the existence
+and uniqueness of the Offeror before
+assigning a UEI to the Offeror. Go to
+https://www.sam.gov for instructions on
+obtaining a UEI.
+(ii) The Offeror must enter, in the
+block with its name and address on the
+cover page of its offer, the annotation
+‘‘Unique Entity Identifier’’ followed by
+the UEI that identifies the Offeror’s
+name and address exactly as stated in
+the offer. The Offeror must also enter its
+EFT indicator, if applicable.
+(iii) The Contracting Officer will use
+the UEI to verify that the Offeror has an
+active Federal Government contracts
+registration in SAM.
+(2) Taxpayer identification number
+(TIN). The Offeror must provide its TIN
+or related information to comply with
+debt collection requirements of 31
+U.S.C. 7701(c) and 3325(d); reporting
+requirements of 26 U.S.C. 6041, 6041A,
+and 6050M; and implementing
+regulations issued by the IRS. The
+Offeror must consent for TIN validation;
+and
+(3) Commercial and Government
+Entity (CAGE) code.
+(i) The Offeror must provide a CAGE
+code and legal business name (Do not
+use a ‘‘doing business as’’ name) for—
+(A) Itself;
+(B) Its immediate owner(s), if any;
+(C) Its highest-level owner, if any; and
+(D) Any predecessor(s), or predecessor
+of an Offeror’s predecessor, that held a
+Federal contract or grant within the last
+three years.
+(ii) If the Offeror is in the United
+States or its outlying areas and does not
+already have a CAGE code assigned, the
+DLA CAGE Branch will assign a CAGE
+code to the Offeror as a part of the SAM
+registration process. For information on
+obtaining a CAGE code go to https://
+cage.dla.mil/.
+(iii) The Offeror must get from any
+immediate and/or highest-level owner(s)
+their respective CAGE code(s) to
+provide the code(s) as part of the
+registration (FAR 52.204–7(b)(3)(i)).
+(iv) If the Offeror is located outside of
+the United States or its outlying areas,
+and does not already have a CAGE code
+assigned, the Offeror may obtain a
+CAGE code as indicated in the following
+table.
+
+If the Offeror is . . .
+
+Then . . .
+
+Located in a country that is a member of the North Atlantic Treaty Or-
+ganization (NATO) or a sponsored nation.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+PO 00000
+
+Frm 00069
+
+Fmt 4701
+
+Contact the appropriate National Codification
+www.nato.int/structur/ac/135/about/contacts).
+
+Sfmt 4702
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+
+Bureau
+
+(https://
+

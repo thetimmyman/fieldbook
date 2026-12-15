@@ -1,0 +1,46 @@
+CAM Chapter 9
+all applicable CAS. For instance, CAS 402 requires consistency in allocating costs incurred for
+the same purpose, which is particularly relevant when evaluating factors used to estimate costs.
+Furthermore, FAR Part 31 and specific FAR clauses govern the allowability and estimate of
+certain ODCs. Costs classified by contractors as ODCs vary in treatment, but may often include
+cost such as engineering, special tooling and test equipment, packaging, travel and subsistence,
+and field service.
+b. The auditor's main objective is to determine if the contractor's proposed ODCs are
+reasonable, properly classified, and supported by current, accurate, and complete data. Auditors
+need to have a thorough understanding of the contractor's practices, policies, and the basis used
+to estimate these costs to verify the ODC estimates align with the contractor's disclosed practices
+and comply with relevant CAS and FAR provisions. This includes ensuring that costs for
+government-furnished materials are excluded and factors used for estimates do not improperly
+include indirect costs. For technically complex costs, such as engineering, special tooling, and
+packaging, auditors may consider requesting assistance from Government technical specialists.
+
+9-700 Indirect Costs **
+This section outlines the process for evaluating a contractor's estimated indirect costs in a
+proposal. The core principle is that contractors must prepare their indirect cost proposals using
+current, accurate, and complete data to establish reasonableness and accuracy of these estimates.
+9-701 Introduction **
+a. An indirect cost is any cost not directly identified with a single final cost objective (e.g., a
+specific contract, project, or task order) but rather incurred for two or more cost objectives or for
+the business enterprise as a whole. In a pricing proposal, indirect costs are proposed as rates
+(percentages or dollar-per-unit factors) applied to specific direct cost elements (such as direct
+labor or total direct costs) to ensure each contract bears an equitable share of expenses.
+b. Contractors generally propose indirect costs using historical financial trends, current fiscal
+year budgets, and forward-looking business volume forecasts to establish realistic, projected
+rates for the period of contract performance.
+9-702 Indirect Cost Classification **
+Contractors must classify their indirect costs into logical, homogenous cost pools (such as
+Engineering Overhead, Manufacturing Overhead, or General and Administrative (G&A)
+expenses). Under FAR and CAS, contractors are required to distinguish between variable, semi-
+variable, and fixed (nonvariable) costs. This behavior mapping is critical because as the volume
+of direct work (the allocation base) changes, the contractor must be able to accurately project
+how indirect cost rates will fluctuate.
+9-703 Indirect Cost Allocation Bases **
+To distribute pool expenses to specific contracts, contractors must select an equitable
+allocation base (e.g., direct labor hours, machine hours, or total cost input). The selected base
+must represent a clear causal or beneficial relationship between the pool costs and the work
+being performed. Contractors are required to support these proposed bases with verifiable
+historical data, trends, and realistic operational forecasts. If a contractor implements new
+technologies or organizational changes that alter their historical base patterns, they must provide
+detailed analyses to justify the new allocation methodology.
+Page 20 of 28
+

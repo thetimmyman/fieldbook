@@ -1,0 +1,43 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(A) Verify and document that sufficient analysis was performed on the prior
+price to determine that the prior price was fair and reasonable. Sometimes, due to urgent
+situations, supplies or services are purchased even though an adequate price or cost
+analysis could not be performed. The problem is exacerbated when other contracting
+officers assume these prices were adequately analyzed and determined to be fair and
+reasonable.
+(B) Investigate and document the following considerations:
+(1) Verify that the quantities were similar for pricing purposes, making
+adjustments as necessary to ensure comparability with the current quantity requirement;
+(2) Consider whether the historical purchases were recent enough to be
+relevant for the purpose of establishing price reasonableness of the current acquisition, and
+escalate or deflate the historical prices as appropriate to facilitate comparison to the current
+proposed price; and
+(3) Validate that the terms and conditions associated with the historical
+purchases were comparable to the current terms and conditions, or adjust the historical
+prices in a manner that accounts for the materially differing terms and conditions.
+(ii) Not verifying that a previous analysis was performed, or the consistencies in
+quantities, has been a recurring issue on sole source commercial products and commercial
+services reported by oversight organizations. Sole source commercial products and
+commercial services require extra attention to verify that previous prices paid on
+Government contracts were sufficiently analyzed and determined to be fair and reasonable.
+(iii) At a minimum, review price history and discuss the basis of previous prices paid
+with the contracting organization that previously bought the item. Document the discussions
+in the contract file.
+(b) Refusals to submit data.
+(i) When additional data is required to determine price reasonableness and the
+offeror does not respond to data requests (see PGI 215.403-1(c)), use the following
+sequence of steps:
+(A) If the offeror does not submit the requested data on time, document any
+missed deadlines in the contract file. If the offeror does not respond or refuses to provide
+the requested data, elevate the issue within the contracting activity.
+(B) The contracting activity, with support from the contracting officer, may
+engage the offeror’s leadership for resolution.
+(C) If the offeror continues to refuse to provide the data, the contracting
+activity will elevate the issue to the head of the contracting activity for a determination in
+Page 8 of 47
+

@@ -1,0 +1,43 @@
+Contractors are expected to document, explain, and demonstrate how the integrated parts of the
+EVMS are used to comply with the 27 Guidelines. There are three steps for determining
+compliance:
+ Assess whether the contractor’s EVM System Description adequately documents the
+processes and procedures which support how its system meets the intent of the 27
+Guidelines.
+ Evaluate the contractor’s ability to demonstrate the EVMS implementation as described in
+the System Description and supplemental procedures.
+ Ensure the EVMS is providing timely, accurate, reliable, and auditable data.
+When contractually required, contractors are required to demonstrate compliance with the 27
+Guidelines, regardless of EVM reporting requirements defined in the contractual Contract Data
+Requirements List (CDRL),
+The flowdown of an EVMS requirement to a subcontractor, hereby referred to as a major
+subcontractor, requires special consideration to ensure subcontractor compliance with the 27
+Guidelines and for the prime contractor to incorporate subcontractor EVMS data into its EVMS.
+It is incumbent upon the prime contractor to document and demonstrate an effective methodology
+for managing the integrating subcontractor’s data into their EVMS.
+The term, “Subcontractors” includes inter-company work agreements whose planning, execution,
+and reporting of scope and schedule are independent of the prime. Inter-company work scope and
+schedule whose daily operations are under the direct management control of the prime and are
+directly integrated into the prime effort are not considered a subcontract. The criteria for
+determining a subcontractor or directly integrated approach for inter-company work should be
+documented in the contractor’s system description.
+1.4
+
+CONTENT AND FORMAT OF GUIDE
+The EVMSIG contains eight sections. Section 1.0, the Introduction, provides the purpose of the
+guide, an overview of EVM policy, a brief description of EVMS compliance assessments, and a
+synopsis of the overall content and format of the guide.
+Sections 2.0 through 6.0 contain the 27 Guidelines in five categories:
+ Section 2.0 Organization – Guidelines 1 through 4
+ Section 3.0 Planning, Scheduling, and Budgeting – Guidelines 5 through 13
+ Section 4.0 Progress Assessment and Data Collection – Guidelines 14 through 16
+ Section 5.0 Analysis and Management Reports – Guidelines 17 through 23, and
+ Section 6.0 Revisions and Data Maintenance – Guidelines 24 through 27.
+These sections provide guideline interpretations. Each section describes the purpose, management
+value, strategic intent, attributes, and typical work products of the guidelines in that category. The
+work products included for each guideline are not intended to be all-inclusive. The terminology
+referenced for the products is representative of a typical EVMS output. In some instances, the
+work product could be a process or EVMS subsystem mapping document. The format for
+providing the guideline interpretations and a brief description of what each topic relays about the
+Page 7 of 92
+

@@ -1,0 +1,60 @@
+CAM Chapter 8
+
+8-000 Cost Accounting Standards **
+8-001 Scope of Chapter **
+This chapter provides information on the legal background and purpose of the Cost
+Accounting Standards Board (CASB), the purpose, applicability, and requirements of the Cost
+Accounting Standards (CAS), and DCAA audit testing for compliance with the CAS. See the
+CAS Guidebook for detailed information, instructions, and considerations for DCAA auditors.
+
+8-100 Introduction to Cost Accounting Standards **
+8-101 The Cost Accounting Standards Board **
+Congress first established the CAS Board (CASB) in 1970, dissolved it in 1980, and then
+reestablished it within the Office of Management and Budget in 1988 with Public Law 100-679.
+This statute, codified in 41 U.S.C. Chapter 15, Cost Accounting Standards, gives the Board
+authority to prescribe, with the full force of law, the Standards and related Regulations to achieve
+uniformity (use of similar cost accounting practices in similar circumstances among Government
+contractors) and consistency (use of similar cost accounting practices in similar circumstances
+across time by an individual Government contractor) in estimating, accumulating and reporting
+costs for Government contracting. Cost accounting practices are the methods or techniques used
+to measure costs, assign costs to cost accounting periods, and allocate costs to cost objectives.
+Currently, the Board has five voting members: the chairperson (Administrator of the Office
+of Federal Procurement Policy (OFPP)) and one member from each of the DoW, GSA, industry,
+and the accounting profession. Title 41 U.S.C. Chapter 15 codifies the Board and its
+composition, procedures, and authority.
+8-102 The Cost Accounting Standards **
+Title 48 CFR Chapter 99 codifies the CAS and regulations for applying CAS to negotiated
+contracts as follows:
+Part 9900
+
+Scope of Chapter
+
+Subchapter A Administration
+Part 9901
+
+Rules and Procedures
+
+Part 9902
+
+Reserved
+
+Subchapter B Procurement Practices and Cost Accounting Standards
+Part 9903
+
+Contract Coverage
+
+Part 9904
+
+Cost Accounting Standards
+
+Part 9905
+
+Cost Accounting Standards for Educational Institutions
+
+The Standards govern measurement, assignment, and allocation of costs to Government
+contracts and subcontracts and complement FAR Part 31, which directs cost allocability and
+allowability of costs on Government contracts and subcontracts.
+Following are the existing Standards:
+
+Page 3 of 6
+

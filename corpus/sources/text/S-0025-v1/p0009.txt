@@ -1,0 +1,39 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(c) The contracting officer should attend the CSDR-readiness review for contracts
+that include the basic or alternate of the clause at 252.234-7004, Cost and Software
+Data Reporting (see DoDM 5000.04).
+234.7105 Contract clause.
+Use the basic or the alternate of the clause at 252.234-7004, Cost and Software Data
+Reporting, in solicitations and contracts for defense acquisition programs that are
+expected to exceed $100 million and meet the requirements for cost and software data
+reporting as follows:
+(a) Use the basic clause in solicitations and contracts that exceed $50 million and
+that meet the criteria at 234.7101(a) and (a)(1).
+(b) Use the alternate I clause in solicitations and contracts that exceed $20
+million, but are less than or equal to $50 million, and that meet the criteria at
+234.7101(a)(2) or (b).
+SUBPART 234.72—ACQUISITION STRATEGY FOR MAJOR SYSTEMS
+234.7200 Scope.
+This subpart implements—
+(a) Section 818 of the National Defense Authorization Act for Fiscal Year 2007 (Pub.
+L. 109-364).
+(b) Section 811 of the National Defense Authorization Act for Fiscal Year 2013 (Pub.
+L. 112-239).
+(c) Section 808 of the National Defense Authorization Act for Fiscal Year 2023 (Pub.
+L. 117-263).
+(d) 10 U.S.C. 4328(c)(1) and (2).
+(e) 10 U.S.C. 4004.
+(f) 10 U.S.C. 3322(d).
+234.7201 Definition.
+As used in this subpart—
+Production of major defense acquisition program means the production and
+deployment of a major system that is intended to achieve an operational capability that
+satisfies mission needs, or an activity otherwise defined as Milestone C under
+Department of Defense Instruction 5000.02 or related authorities.
+
+Page 6 of 16
+

@@ -1,0 +1,45 @@
+Attachment 1
+DARS Tracking Number: 2026-O0032, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 31
+Defense FAR Supplement (DFARS) Part 231
+
+Changes are indicated by a change bar in the right-hand margin.
+
+PART 231—CONTRACT COST PRINCIPLES AND PROCEDURES
+231.001-70 Applicability.
+Do not apply part 231 or FAR part 31 to contracts with nontraditional defense
+contractors (section 1826(a)(10) of the National Defense Authorization Act for Fiscal
+Year 2026, Pub. L. 119-60).
+SUBPART 231.1—APPLICABILITY
+231.100 Scope of subpart.
+231.100-70 Contract clause.
+Use the clause at 252.231-7000, Supplemental Cost Principles, in all solicitations and
+contracts, which are subject to the principles and procedures described in FAR subparts
+31.2, 31.3, 31.6, and 31.7.
+When awarding qualified contracts in conjunction with the conveyance of a utility
+system under 10 U.S.C. 2688, "Utility Systems: Conveyance Authority," see DoD Class
+Deviation 2011-O0006, Utilities Privatization–Class Deviation from FAR Part 31, dated
+March 31, 2011. This deviation is effective until incorporated into the DFARS or
+rescinded.
+SUBPART 231.2—CONTRACTS WITH COMMERCIAL ORGANIZATIONS
+231.205 Selected costs.
+231.205-1 Public relations and advertising costs.
+(d) For foreign military sales contracts, see 225.7303-2 for allowable costs.
+(e) Unallowable public relations and advertising costs include payment to the
+Government associated with the leasing of Government equipment, including lease
+payments and reimbursements for support services, except for foreign military sales
+contracts (see 225.7303-2).
+231.205-6 Compensation for personal services.
+(e) Bonuses or other payments in excess of normal salaries paid to contractor
+employees related to restructuring costs after a business combination are unallowable
+on DoD contracts funded by fiscal year 1996 appropriations or later in accordance with
+section 8122 of the Department of Defense Appropriations Act, 1996 (Pub. L. 104-61),
+and similar sections in subsequent DoD appropriations acts. See 231.205-70 for
+definitions of business combination and restructuring costs.
+(l) Fringe benefit costs that violate laws, employer-employee agreements, or
+contractor established policy are unallowable.
+231.205-18 Independent research and development and bid and proposal
+costs.
+(a) Definitions. As used in this section—
+Page 1 of 7
+

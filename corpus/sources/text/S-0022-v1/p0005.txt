@@ -1,0 +1,48 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(i) Information technology services, cybersecurity services, systems
+engineering and technical assistance services, advanced electronic testing, or other
+knowledge-based professional services;
+(ii) Items designated by the requiring activity as personal protective
+equipment (except see paragraph (b)(1) of this section); or
+(iii) Services designated by the requiring activity as knowledge-based
+training or logistics services in contingency operations or other operations outside
+the United States.
+(b) Prohibitions. Do not use the lowest price technically acceptable source
+selection approach to procure—
+(1) Items designated by the requiring activity as personal protective
+equipment or as an aviation critical safety item, for which the level of quality or
+failure of the equipment or item could result in combat casualties. (Section 814 of
+the NDAA for FY 2017 (Pub. L. 114-328) and section 882 of the NDAA for FY 2018
+(Pub. L. 115-91)). See 252.209-7010 for the definition and identification of critical
+safety items.
+(2) Engineering and manufacturing development for a major defense
+acquisition program (10 U.S.C. 4232).
+(3) Auditing services. Make award decisions based on best value factors and
+criteria, as determined by the resource sponsor in accordance with agency
+procedures. (10 U.S.C. 240f)
+215.104-70 Establishing competitive evaluation factors and significant
+subfactors.
+Consider the following additional evaluation factors and subfactors for DoD source
+selections:
+(a) In acquisitions that require use of the clause at FAR 52.219-9, Small
+Business Subcontracting Plan, other than those based on the lowest price
+technically acceptable source selection process (see FAR 15.103-2), the extent of
+participation of small businesses to include service-disabled veteran-owned small
+business concerns, HUBZone small business concerns, small disadvantaged
+business concerns, and women-owned small business concerns in performance of the
+contract must be addressed in source selection. The contracting officer must
+evaluate the extent to which offerors identify and commit to small business
+performance of the contract, whether as a joint venture, teaming arrangement, or
+subcontractor.
+(1) See PGI 215.104-70(a)(1) for examples of evaluation factors.
+(2) Proposals addressing the extent of small business performance must be
+separate from subcontracting plans submitted pursuant to the clause at FAR
+52.219-9 and must be structured to allow for consideration of offers from small
+businesses.
+Page 3 of 67
+

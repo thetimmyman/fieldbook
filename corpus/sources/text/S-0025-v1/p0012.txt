@@ -1,0 +1,42 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(iii) The dollar value of the work to be performed pursuant to the line item
+or contract option must not exceed $100 million in fiscal year 2017 constant dollars.
+(3) See PGI 234.7202(e) regarding the benefits derived from use of this
+competitive selection method.
+(f) Limitation on fixed-price options for low-rate initial production. (1) For a cost-
+reimbursement contract for the development of a major system, do not procure more
+than one lot for low-rate initial production, as described at 10 U.S.C. 4231, using fixed-
+priced options.
+(2) This limitation is subject to waiver upon a determination that such waiver is
+in the best interest of DoD issued by—
+(i) The service acquisition executive on a non-delegable basis; or
+(ii) In the case of a joint program, the Secretary of Defense, delegable to no
+lower than a service acquisition executive.
+PART 252—SOLICITATION PROVISIONS AND CONTRACT CLAUSES
+SUBPART 252.2—TEXT OF PROVISIONS AND CLAUSES
+252.234-7998 Notice of Earned Value Management System. (DEVIATION 2026-
+O0011)
+As prescribed in 234.203-70(a), use the following provision:
+NOTICE OF EARNED VALUE MANAGEMENT SYSTEM (AUG 2026) (DEVIATION
+2026-O0011)
+(a) If the offeror submits a proposal in the amount of $100 million or more—
+(1) The offeror must provide documentation that the Cognizant Federal Agency
+(CFA) has determined that the proposed Earned Value Management System (EVMS)
+complies with the EVMS guidelines in the Electronic Industries Alliance Standard 748,
+Earned Value Management Systems (EIA-748). (current version at time of solicitation).
+The Government reserves the right to perform reviews of the EVMS when deemed
+necessary to verify compliance.
+(2) If the offeror proposes to use a system that has not been determined to be in
+compliance with the requirements of paragraph (a)(1) of this provision, the offeror must
+submit a comprehensive plan for compliance with the guidelines in EIA-748.
+(i) The plan must—
+(A) Describe the EVMS the offeror intends to use in performance of the
+contract, and how the proposed EVMS complies with the EVMS guidelines in EIA-748;
+(B) Distinguish between the offeror's existing management system and
+modifications proposed to meet the EVMS guidelines;
+Page 9 of 16
+

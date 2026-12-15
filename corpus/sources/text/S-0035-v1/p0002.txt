@@ -1,0 +1,232 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+entire FAR also required edits to
+harmonize the changes being proposed
+such as updating the cross-references.
+This aligns with the Federal plain
+language guidelines as directed by the
+Plain Writing Act of 2010 (Pub. L. 111–
+274; 5 U.S.C. 301 note).
+2. Standardization of prescriptions.
+This rule proposes revisions to
+standardize prescription language for
+provisions and clauses. These changes
+are intended to provide better clarity
+around the applicability of provisions
+and clauses such as whether they apply
+to commercial products and services.
+3. Use of ‘‘must’’ instead of ‘‘shall’’.
+Additional revisions are being
+proposed throughout the FAR text and
+FAR provisions and clauses to replace
+the use of the term ‘‘shall’’ with ‘‘must’’
+or ‘‘will,’’ as appropriate, to impose
+requirements.
+4. Non-statutory requirements.
+Section 4 of the E.O. required
+amendments to the FAR to ensure it
+contains only provisions that are
+required by statute or that are otherwise
+necessary to support simplicity and
+usability, strengthen the efficacy of the
+procurement system, or protect
+economic or national security. The FAR
+Council reviewed all non-statutory
+requirements to determine if they are
+still relevant and essential to sound
+procurement in today’s contracting
+environment based on the criteria from
+section 4 of the E.O. The proposed rule
+retains non-statutory requirements that
+further one or more of the elements of
+sound procurements, including those
+requirements that serve as guardrails to
+protecting taxpayer interests and
+promote taxpayer confidence in the
+procurement system. Non-statutory
+requirements that were beneficial but
+not essential were retained in the non-
+regulatory guidance documents. Other
+non-statutory requirements that did not
+meet these standards, were removed.
+The Council considered the extent to
+which regulation is the most efficient
+means for capturing the benefit of the
+policy. For example, most ‘‘how to’’
+requirements were found to be more
+appropriately suited for non-regulatory
+coverage which better enables a
+contracting officer to use discretion in
+determining the application of a strategy
+to a given situation and limits the risk
+of overapplication, which can create
+wasteful burden on the contracting
+parties.
+As part of the RFO, the FAR Council
+has created a number of non-regulatory
+resources, including the FAR
+Companion, which provides insight
+from experienced practitioners across
+the government on using more
+streamlined practices and processes.
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+The migration of significant coverage to
+non-regulatory guidance is intended to
+ensure that the benefits of the policy are
+not outweighed by the compliance
+burden of a more rigidly written
+regulation that is prone to application in
+an overly broad manner. This approach
+was explained to the public in a set of
+‘‘frequently asked questions’’ that were
+posted on the Revolutionary FAR
+Overhaul homepage shortly after the
+initiative was launched.
+B. Summary of Changes to FAR Part 8
+Part 8 is being revised to simplify and
+streamline the policies and procedures
+used in the FAR to acquire supplies and
+services from required sources. The
+revisions would clarify the requirements
+for the use of required sources; simplify
+the process for using Government
+sources of products and services;
+reinforce the use of existing contracts to
+meet agency requirements, when
+possible; and broaden the policy
+permitting contractor use of
+Government supply sources.
+Specifically, the rule proposes to revise
+part 8, by:
+1. Clarifying the requirements for the
+use of required sources.
+The proposed rule would reorganize
+and simplify the existing text on
+required sources of supply and their
+priorities for use in acquisition.
+Specifically, the proposed rule would
+group the existing text into a more
+direct format that is easier to read and
+would allow contracting officers to
+quickly and easily identify the required
+sources for their specific acquisition, in
+the order of priority in which the
+sources must be considered to comply
+with statute.
+2. Simplifying the process for using
+Government sources.
+Currently, part 8 contains
+requirements, guidance, and procedures
+for acquiring and using excess property
+and ordering products and/or services
+from Federal Prison Industries (FPI),
+AbilityOne participating nonprofit
+agencies, the Federal Supply Schedule
+(FSS), and the Government Publishing
+Office. Each of these sources oversees its
+own program and develops the rules
+and procedures for ordering from them.
+This proposed rule would remove
+duplicative guidance in the FAR and
+instead would have agencies rely on the
+rules and procedures of each source,
+instead. This change would simplify the
+acquisition process for agencies when
+ordering from these sources and provide
+those sources with the flexibility to
+manage how agencies use their
+programs.
+3. Reinforcing the use of existing
+contracts.
+
+PO 00000
+
+Frm 00003
+
+Fmt 4701
+
+Sfmt 4702
+
+59407
+
+Consistent with the goals of E.O.
+14240, Eliminating Waste and Saving
+Taxpayer Dollars by Consolidating
+Procurement, the proposed rule would
+support agency efforts to leverage the
+Government’s buying power for better
+deals by requiring agencies to use and
+consider existing contracts or blanket
+purchase agreements (BPA) awarded for
+Governmentwide use before establishing
+a new contract for those products or
+services. Specifically, when a
+commercial product or commercial
+service meets an agency’s need and is
+available on a contract or BPA awarded
+for Governmentwide use:
+• Agencies would use the existing
+vehicle if it is designated as a ‘‘required
+use’’ contract or BPA by the Office of
+Federal Procurement Policy (OFPP);
+• If it isn’t a suitable ‘‘required use’’
+vehicle, agencies would consider using
+the existing contract or BPA if it is
+designated as a ‘‘best in class’’ contract
+by OFPP; and
+• If it isn’t a suitable ‘‘required use’’
+or ‘‘best in class’’ vehicle, agencies
+would consider using the existing
+contract or BPA before soliciting for and
+awarding a new contract vehicle.
+OFPP will establish the criteria for
+what constitutes a ‘‘required use’’
+contract and identify those specific
+vehicles for agencies and industry.
+These changes would increase
+efficiency in the acquisition process by
+reducing the need to create new contract
+vehicles for common commercial
+products and services, while reducing
+administrative costs for agencies and
+industry.
+4. Broadening the policy on contractor
+use of Government supply sources and
+movement of FAR part 51 to part 8.
+Currently, FAR part 51, Use of
+Government Sources by Contractors,
+contains the requirements and policies
+for agencies to follow when authorizing
+or requiring contractors to use
+Government supply sources in the
+performance of a contract. Specifically,
+part 51:
+• Requires agencies to authorize
+contractors purchasing supply items for
+Government use that are on the
+Procurement List maintained by the
+Committee to purchase those items from
+DLA, GSA, or VA (or from the
+appropriate central nonprofit agency,
+when not available from DLA, GSA, or
+VA);
+• Permits agencies to authorize
+contractors to obtain supplies and
+services required in the performance of
+a Government contract from
+Government supply sources. However,
+in order to use these sources, the
+contractor must be performing under: a
+cost reimbursement contract; another
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

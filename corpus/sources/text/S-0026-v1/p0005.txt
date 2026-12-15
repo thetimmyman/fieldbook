@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(16) Contracts at ballistic missile sites (contract administration offices may
+perform supporting administration of these contracts at missile activation sites during
+the installation, test, and checkout of the missiles and associated equipment);
+(17) Contracts for operation and maintenance of, or installation of equipment at,
+military test ranges, facilities, and installations; and
+(18) The Defense Energy Support Center, Defense Logistics Agency, contracts.
+(19) Contracts awarded to commercial entities for shipbuilding, conversion, and
+repair at the facilities of such entities.
+242.202-71 Secondary delegations of contract administration.
+(a) A contract administration office may request support, in special circumstances,
+from a component not listed in the Federal Directory of Contract Administration
+Services Components (available via the internet at
+https://piee.eb.mil/pcm/xhtml/unauth/index.xhtml).
+(b) Follow the procedures at PGI 242.202-71 when requesting support on a
+subcontract that includes foreign military sale contract requirements.
+SUBPART 242.3—CONTRACT ADMINISTRATION OFFICE FUNCTIONS
+242.301 General.
+Contract administration services performed outside the United States should be
+performed in accordance with FAR 42.301 unless there are established policies and
+procedures addressing the specific situation. In this case, coordinate proposed actions
+with the appropriate U.S. country teams or commanders of unified and specified
+commands.
+242.302-70 Contract administration functions.
+(a)(1) See 242.7502 for ACO responsibilities upon receipt of an audit report
+identifying significant accounting system or related internal control weaknesses or
+deficiencies.
+(2) For contract administration functions related to IR&D projects and B&P
+projects performed by major contractors, see 242.570-3(a).
+(3) Perform all payment administration in accordance with the applicable
+payment clauses.
+(4) Do not delegate the responsibility to make payments to the Defense
+Contract Management Agency (DCMA). Follow the procedures at PGI 242.302-70(a)(4)
+for designation of payment offices.
+(5) See PGI 223.370-4 for contract administration responsibilities of contracts
+for ammunition and explosives.
+(6) Incorporate requirements for surveillance of aircraft flight and ground
+operations into the contract, task order, or delivery order. Use the applicable version of
+the combined regulation/instruction entitled “Contractor’s Flight and Ground
+Page 3 of 32
+

@@ -1,0 +1,45 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(b) Review procedures. When an offeror proposes a plan for compliance with the
+earned value management system guidelines in EIA-748, follow the review procedures
+at PGI 234.201(b).
+(c) Defense Contract Management Agency responsibility. The Defense Contract
+Management Agency is responsible for determining earned value management system
+compliance when DoD is the cognizant Federal agency.
+(d) Additional guidance. See PGI 234.201(d) for additional guidance on earned value
+management.
+(e) Acceptability. The cognizant contracting officer, in consultation with the
+functional specialist, must—
+(1) Determine the acceptability of the contractor's earned value management
+system and approve or disapprove the system; and
+(2) Pursue correction of any weaknesses or deficiencies.
+(f) Compliance with system criteria. In evaluating the acceptability of a contractor's
+earned value management system, the contracting officer, in consultation with the
+functional specialist, must determine whether the contractor's earned value
+management system complies with the system criteria for an acceptable earned value
+management system as prescribed in the clause at 252.234-7999, Earned Value
+Management System.
+(g) Disposition of findings. (1) Reporting of findings. The functional specialist must
+document and report all findings and recommendations to the contracting officer. If the
+functional specialist identifies any material weakness in the contractor's earned value
+management system, the report must include detailed descriptions of the weaknesses or
+deficiencies.
+(2) Initial determination. (i) The contracting officer must review all findings
+and recommendations and, if no material weaknesses exist, must promptly notify the
+contractor, in writing, that the contractor's earned value management system is
+acceptable and approved; or
+(ii) If the contracting officer finds that one or more material weaknesses
+exist due to the contractor's failure to meet one or more of the earned value
+management system criteria in the clause at 252.234-7999, the contracting officer
+must—
+(A) Promptly make an initial written determination of any material
+weaknesses and notify the contractor, in writing, providing a description of each
+material weakness in sufficient detail to allow the contractor to understand the
+weaknesses (see PGI 234.201(g)(2));
+(B) Request the contractor to respond, in writing, to the initial
+determination within 30 days; and
+Page 2 of 16
+

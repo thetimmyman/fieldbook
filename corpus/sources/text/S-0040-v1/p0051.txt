@@ -1,0 +1,45 @@
+4.2
+
+GUIDELINE 15: RECORD COSTS BY EOC
+EVMS Category: Progress Assessment and Data Collection
+EIA Standard Guideline: 2.3b
+Collect actual costs (direct and indirect), by elements of cost, from a formal system
+controlled by the general books of account for comparison to corresponding budgets in the
+EVMS. Where actual costs are not available for comparison, estimated costs will be entered
+into the EVMS.
+DoD Strategic Intent
+Purpose of Guideline: First, ensure that the direct costs expended to accomplish a specific,
+budgeted scope of work are appropriately collected and recorded as required by the
+contractor’s accounting procedures. Second, ensure all indirect costs are properly and
+correctly allocated in a consistent manner to the contract(s) at the level where indirect
+budgets are established.
+Management Value: To support program management, direct costs are charged to a
+program consistent with the corresponding budgets to achieve effective performance
+management and Estimates at Completion (EAC). A significant portion of costs on a
+program are indirect. The consistent allocation of indirect costs supports management’s
+understanding of the total program cost.
+Intent of Guideline: The proper collection, recording, and transfer of direct costs to the
+Earned Value Management (EVM) System (EVMS) establishes a valid comparison with
+the associated budgeted work performed. This ensures accurate cost variances. The
+contractor’s accounting system provides for accumulation of all direct costs (i.e., labor,
+subcontractor, material, and other direct costs) incurred in accomplishing the authorized
+work scope. To ensure Actual Cost of Work Performed (ACWP) is directly compared with
+the associated Budgeted Cost for Work Performed (BCWP) for performance measurement,
+the direct cost-charging structure established in the contractors accounting system should
+map to the control accounts at a minimum. Direct costs are collected at the control account
+level at a minimum to enable calculation of cost variance information for use in evaluating
+cost performance and providing cost projections at the level where the work is being
+performed. The ACWP reported in the performance reports must reconcile with direct
+costs recorded in the formal accounting system.
+In the event direct costs have not yet been formally recorded in the accounting system,
+estimated costs (estimated actuals) will be used by the control account manager for EVM
+performance assessment and reporting in the EVMS. This is to address timing differences
+between the accounting system and performance reports. Once direct costs have been
+recorded, they will replace the estimated costs (estimated actuals) recorded in the EVMS.
+Negative adjustments to estimated actuals may be used to reflect a reduction in direct costs
+in the EVMS resulting in alignment of actuals with performance measurement. All
+estimated costs (estimated actuals) used for performance reporting will be reconcilable
+between the General Ledger and the EVMS.
+
+Page 51 of 92
+

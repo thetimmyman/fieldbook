@@ -1,0 +1,47 @@
+CAM Chapter 5
+
+b. In determining the significance of a contractor business system, the auditor should
+carefully consider the relationship of the business system to Government contracts. For example,
+if a contractor incurs a significant amount of labor costs which are assigned to Government
+contracts, the contractor's compensation and labor subsystems would be considered significant
+during the risk assessment of a contractor’s accounting business system. Likewise, if a contractor
+does not purchase significant amounts of materials for Government contracts, the contractor's
+material systems may not have significant risk for the accounting business system audit.
+c. When a contractor that participates in self-governance programs furnishes the FAO
+with an initial internal control evaluation and compliance test plan, the FAO should consider this
+information during the risk assessment planning for compliance with the applicable DFARS
+business system requirements. The objective is to coordinate with the contractor on the relevant
+control activities and compliance testing to gain an understanding of the control activities that are
+relevant to the business system requirements.
+d. SEC registered public companies are required to follow additional reporting
+requirements because of the Sarbanes-Oxley Act of 2002, such as including in their annual
+reports filed with the SEC, management’s report on internal control over financial reporting.
+Furthermore, the external auditors are required to attest to management’s assessment of the
+company’s internal controls over financial reporting. Auditors may be able to rely on work
+performed to support the information in the SEC filings when conducting business system audits
+provided the requirements of relying upon the work of others is followed. Auditors should
+consider the potential opportunities for increased coordination with the contractor when planning
+and performing audits.
+5-104 Audit Objectives **
+a. The objective of each business system audit is to gather sufficient appropriate evidence to
+express an opinion on the contractor's compliance with the applicable business system criteria
+(e.g., DFARS, FAR, applicable laws and regulations, and contract terms) during the audit period.
+The audit report will serve to support the contracting officer’s compliance determination. The
+audit period is the period of time to which the evaluation of the business system relates.
+b. Additionally, business system audits are used to support the assessment of control risk for
+other related audits (e.g., incurred cost, proposals, labor, material, etc.) to determine the degree
+of reliance that can be placed on the contractor's business systems as a basis for planning the
+scope of substantive testing in other related audits.
+c. In those cases where the auditor can rely on the contractor's business system to record,
+process, summarize, and report in a manner consistent with the applicable DFARS and
+Government contract laws and regulations, control risk would be considered low. In these cases,
+the auditor should be able to reduce substantive testing.
+d. In those cases where the contractor's business system(s) cannot process, summarize and
+report consistently with the requirements, expanded testing in other related audits is often
+needed.
+e. At those contractors with outstanding business system deficiencies, the auditor should
+recommend actions to the ACO to encourage the contractor to correct the deficiencies (e.g.,
+suspension of costs, disapproval of system, penalties).
+f. While the discovery of fraud or other unlawful/improper activity is not the primary
+4 of 13
+

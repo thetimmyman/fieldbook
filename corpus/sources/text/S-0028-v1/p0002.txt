@@ -1,0 +1,231 @@
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+and reduced barriers to entry for
+nontraditional contractors, new
+entrants, and mid-size entities who no
+longer qualify for a full exemption from
+CAS as small businesses. Specific
+comments and discussion, as
+applicable, are detailed in the sections
+below. This final rule reflects input
+from the public, as well as research
+conducted by the Board. This final rule
+is issued by the Board in accordance
+with the requirements of 41 U.S.C. 1502.
+II. Regulatory Thresholds
+a. Overview and Conclusion
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+This final rule raises the thresholds
+for full CAS coverage and Disclosure
+Statement requirements from the
+current $50 million to $100 million.
+This final rule also eliminates the
+exemption at CAS 9903.202–1(c)(ii)
+which currently exempts a Disclosure
+Statement from a segment if during the
+most recently completed cost
+accounting period the segment’s CAS-
+covered awards are less than 30 percent
+of total segment sales for the period and
+less than $10 million. As a result of the
+higher thresholds this exemption is no
+longer necessary.
+Based on public comments this final
+rule further revises 9903.202–1(b)(2) to
+more clearly state that a Disclosure
+Statement is required only for segments
+or business units that independently
+meet the applicable thresholds for full
+CAS coverage. As a result, the Board is
+also removing CAS 9903.202–1(c) in its
+entirety as it is no longer necessary with
+the additional clarity provided in
+9903.202–1(b)(2) as suggested by public
+comments.
+Based on public comments this final
+rule further amends 9903.201–2 (b) to
+provide a mechanism for determining
+eligibility for modified coverage for new
+solicitations and awards for contractors
+or subcontractors currently subject to
+full coverage that would not otherwise
+be subject to full coverage at the new
+$100 million threshold. This requires
+that the contractor or subcontractor has
+no unresolved CAS noncompliances.
+As detailed in the NPRM, the Board’s
+analysis estimated these changes will
+result in a substantial reduction of
+burden and lower the barrier to entry
+with a minimal loss in the total dollars
+currently subject to full coverage and
+Disclosure Statement requirements.
+b. Summary of Public Comments on
+Regulatory Thresholds
+Comments strongly supported the
+Board’s provisional conclusions in the
+NPRM to raise the regulatory thresholds
+and eliminate the exemption at CAS
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+Jkt 268001
+
+9903.202–1(c)(ii). Comments raising
+additional issues are as follows:
+Comment: A number of comments
+requested additional improvements to
+the proposed language covering
+Disclosure Statement requirements.
+While these comments offered varying
+alternatives, they identified similar
+opportunities for the Board to further
+streamline and provide greater clarity
+on applying the Disclosure Statement
+requirements for entities with multiple
+CAS reporting segments. For example,
+as one comment explained,
+The current requirements to aggregate total
+company CAS covered awards in 9903.202–
+1(b)(2) and then to separately assess
+applicability at the business unit (or segment)
+level in 9903.202–1(c) creates an unnecessary
+step and causes confusion in determining
+whether a Disclosure Statement is required
+for each business unit. In the spirit of
+streamlining and simplifying regulatory
+requirements and reducing administrative
+burden, we recommend eliminating the total
+company threshold and implementing the
+threshold at the business unit level to align
+the threshold to the filing requirement.
+
+The comment recommended revising
+the current language at 9903.202–1(b)(2)
+to more clearly state that a Disclosure
+Statement is required only for segments
+or business units that independently
+meet the applicable thresholds for full
+CAS coverage. With this clarification
+they further recommended deleting CAS
+9903–202–1(c) in its entirety as it is no
+longer necessary with the recommended
+changes in section 9903.202–1(b)(2).
+Response: The Board concurs this
+creates an unnecessary step and may
+cause confusion in determining whether
+a Disclosure Statement is required for
+each business unit. The Board has
+incorporated this recommendation in
+the final rule as noted above.
+Comment: Multiple commenters
+recommended the Board consider
+issuing transition guidance related to
+the application of the new thresholds
+considering the potential implications
+for full versus modified CAS coverage.
+For example, as one commenter
+theorized; if a contractor is performing
+a $50 million contract subject to full
+CAS coverage under the current
+thresholds with no other CAS-covered
+awards and receives a $40 million CAS-
+covered award under the new
+thresholds it would be subject to full
+coverage. In this scenario, the new
+award itself is not over $100 million and
+taken together with the existing contract
+the awards are not over $100 million;
+however, because the contractor had an
+award subject to full CAS coverage
+under the prior thresholds, any new
+award between $35 million and $100
+million (not otherwise exempt from
+
+PO 00000
+
+Frm 00057
+
+Fmt 4700
+
+Sfmt 4700
+
+56057
+
+CAS) would be subject to full CAS
+coverage due to the requirements at
+9903.201–2(b)(2).
+Comments also contend that to fully
+realize the deregulatory intent, the
+Board should ensure a level playing
+field for ‘‘mid-tier’’ firms. This would
+allow existing contractors otherwise
+eligible for modified coverage to receive
+the same benefit as a new entrant or
+other entity currently not subject to CAS
+if they are competing for an award that
+would qualify for modified CAS
+coverage. Without a transition
+mechanism, a number of existing
+contractors will face a significant
+competitive disadvantage against new
+entrants who benefit from the higher
+$100 million threshold immediately.
+Response: The Board appreciates the
+concerns raised and generally agrees
+such a mechanism is desirable and in
+the spirit of the Board’s deregulatory
+actions. However, the Board believes
+this needs to be contingent on a
+contractor currently being in a
+compliant status. As such, the Board has
+provided added coverage in 9903.202–
+1(b) to provide this with the
+requirement that the contractor or
+subcontractor has no outstanding CAS
+noncompliances. In addition, the Board
+expects contractors will continue to
+follow their existing practices as they
+comply with CAS. As such, any current
+or future cost accounting practice
+changes related to the transition from
+full CAS coverage to modified CAS
+coverage would be considered unilateral
+and subject to the contract price
+adjustment requirements.
+Comment: Comments generally
+supported the use of the Unique Entity
+Identifier (UEI) as a proxy for a covered
+segment for the purpose of analyzing the
+potential impact of the regulatory
+changes contemplated in the NPRM.
+However, comments raised concerns
+that there may not always be a one-to-
+one relationship between a CAS
+segment and a UEI. These comments
+urged the Board to clarify it was not
+changing the CAS definition of a
+segment.
+Response: The NPRM did not propose
+to change, nor is the final rule changing
+the definition of a CAS segment
+contained in CAS regulations. The
+Board appreciates the concerns raised
+by the public and will continue to
+evaluate how changes in other statutory
+requirements, technology, and the
+business environment impact CAS
+program requirements. If the Board
+determines further changes are
+necessary to the definitions and
+application of CAS program
+requirements they will be made through
+subsequent rulemaking.
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

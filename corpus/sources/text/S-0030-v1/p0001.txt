@@ -1,0 +1,229 @@
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+OFFICE OF MANAGEMENT AND
+BUDGET
+Office of Federal Procurement Policy
+48 CFR Parts 9903 and 9904
+RIN 0348–AB91
+
+Conformance of Cost Accounting
+Standards to Generally Accepted
+Accounting Principles for CAS 407 Use
+of Standard Costs for Direct Material
+and Direct Labor
+AGENCY: Cost Accounting Standards
+
+Board, Office of Federal Procurement
+Policy, Office of Management and
+Budget.
+ACTION: Final rule.
+SUMMARY: The Office of Management
+
+and Budget (OMB), Cost Accounting
+Standards Board (the Board), is
+publishing a final rule rescinding Cost
+Accounting Standard (CAS) 407 to
+conform it with Generally Accepted
+Accounting Principles (GAAP). One
+definition is transferred to a different
+location within chapter 99 of title 48,
+Code of Federal Regulations. This final
+rule follows issuance of a Notice of
+Proposed Rulemaking (NPRM) (91 FR
+13562).
+DATES: Effective date: October 1, 2026.
+FOR FURTHER INFORMATION CONTACT:
+
+Nathaniel L. Whayland, Cost
+Accounting Standards Board Staff
+(telephone: 202–881–9199; email:
+OMBCASB@omb.eop.gov).
+SUPPLEMENTARY INFORMATION:
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+I. Background
+On March 20, 2026, the Board
+published a NPRM to solicit views on
+the Board’s provisional conclusions
+regarding conformance of CAS 407 to
+GAAP. See the NPRM for background
+on the purpose of CAS 407. The NPRM
+noted that the vast majority of CAS 407
+could be rescinded. The Board
+determined that despite the difference
+in general focus between CAS and
+GAAP, there has been significant
+convergence over the years as GAAP has
+evolved to address cost measurement
+and assignment of costs to accounting
+periods. GAAP now contains codified
+content in these areas very similar to the
+requirements contained in CAS 407. In
+addition, the creation of the Financial
+Accounting Standards Board (FASB)
+and the Accounting Standards
+Codification (ASC) as the recognized
+financial accounting and reporting
+standards for GAAP fosters increased
+uniformity and consistency. The FASB
+is recognized today by the U.S.
+Securities and Exchange Commission as
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+Jkt 268001
+
+the designated accounting standard
+setter for public companies. FASB
+standards are also recognized as
+authoritative by many other
+organizations, including State Boards of
+Accountancy and the American Institute
+of Certified Public Accountants
+(AICPA). The Board concluded that
+these developments have created
+opportunities to amend or rescind
+overlapping CAS requirements where
+GAAP standards under ASC may be
+applied as a reasonable substitute for
+CAS to support contract cost and
+pricing.
+The Board concluded that nearly all
+of the content in CAS 407 has become
+unnecessary because the Government
+interests addressed by that content are
+adequately protected through reliance
+on GAAP, and existing requirements in
+other CAS standards. Due to the
+minimal amount of content identified
+for retention, the Board concluded that
+moving the retained requirements to
+another standard rather than
+maintaining CAS 407 with minimal
+content would best achieve the goal of
+streamlining CAS. This final rule
+reflects input from the public, as well as
+research conducted by the Board. This
+action complies with applicable
+requirements of 41 U.S.C. 1502 and
+furthers the Board’s performance of its
+duties under 41 U.S.C. 1501(c), which
+requires, among other things, that the
+Board: (1) ensure that the cost
+accounting standards used by Federal
+contractors rely, to the maximum extent
+practicable, on commercial standards
+and accounting practices and systems;
+and (2) conform CAS, where practicable,
+to GAAP.
+II. CAS 407—Use of Standard Costs for
+Direct Material and Direct Labor
+A. Overview and Conclusion
+As noted in the NPRM, the Board’s
+comparison of CAS 407 with pertinent
+GAAP content, other CAS Standards,
+and the Federal Acquisition Regulation
+(FAR) revealed significant overlaps and
+equivalent requirements. These
+comparable requirements protect the
+Government’s interests and promote the
+uniformity and consistency that was the
+basis for promulgating CAS 407 more
+than 50 years ago, when comparable
+GAAP coverage did not exist.
+The Board has concluded that, for the
+vast majority of the requirements in
+CAS 407, with the exception of certain
+limited requirements (i.e., CAS 407–
+30(a)(7), CAS 407–40(b), CAS 407–
+50(a)(4)(i) and (ii), CAS 407–50(d)(1)
+and (2), CAS 407–50(e), and CAS 407–
+60(b)), the Government’s interests are
+adequately protected by relying on
+
+PO 00000
+
+Frm 00061
+
+Fmt 4700
+
+Sfmt 4700
+
+56061
+
+disclosed GAAP practices that are
+consistently followed and subject to
+notice of changes and cost recovery
+pursuant to CAS 401. Specifically, all
+contractors, whether subject to full or
+modified CAS coverage, are subject to
+CAS 401 and will continue to be
+required to consistently follow their
+disclosed or actual cost accounting
+practices. In addition, they will
+continue to be bound by the 9903.201–
+4 CAS contract clauses requiring
+disclosure and consistency in cost
+accounting practices regardless of
+whether a specific standard exists.
+These contract clauses implement the
+statutory requirements for disclosure of
+41 U.S.C. 1502(f)(1), and protections
+from payment of increased costs as a
+result of changes to contractor’s cost
+accounting practices provided by 41
+U.S.C. 1502(f)(2). The limited
+requirements that are being retained
+address standard costs and related
+variances at the production unit level
+which are not currently covered by
+GAAP. The Board has concluded to
+move these requirements to CAS 418—
+Allocation of direct and indirect costs.
+This action is consistent with the
+Board’s guiding principles for
+conforming CAS to GAAP because it
+would eliminate CAS content to
+minimize the burden on contractors
+while protecting the interests of the
+Government. Furthermore, rescinding
+CAS 407 aligns with the guiding
+principles to rely on coverage in GAAP
+when it would materially achieve
+uniformity and consistency in cost
+accounting without bias or prejudice to
+either party, rely on other CAS
+Standards which may protect the
+Government’s interests, and rescind
+CAS coverage no longer necessary.
+As noted in the NPRM the Board did
+not identify any instance where the
+rescinding of CAS 407 would result in
+a change to a contractor’s disclosed cost
+accounting practices for government
+contracts. With the noted exceptions,
+the current CAS requirements are nearly
+identical to GAAP. The Board expects
+that contractors would continue to
+follow their existing practices as they
+are both compliant with CAS and
+GAAP. As such, having identified no
+cost accounting practice changes as a
+result of this final rule any current or
+future changes related to standard
+costing of direct material or labor and
+the treatment of variances would be
+considered unilateral as defined in
+9903.201–6(b)(2). As discussed further
+in the ‘‘Summary of Public Comments’’
+section below, respondents did not
+identify any instances or issues
+requiring further consideration by the
+Board regarding this determination.
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

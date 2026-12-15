@@ -1,0 +1,48 @@
+Attachment 1
+DARS Tracking Number: 2026-O0032, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 31
+Defense FAR Supplement (DFARS) Part 231
+
+Changes are indicated by a change bar in the right-hand margin.
+
+Covered contract means a DoD prime contract or subcontract above the simplified
+acquisition threshold, except for a fixed-price contract without cost incentives or a fixed-
+price subcontract without cost incentives under such a prime contract.
+Covered segment means—
+(1) A product division of the contractor that allocated more than $1,100,000 in
+independent research and development (IR&D) costs and bid and proposal (B&P) costs
+to covered contracts during the preceding fiscal year;
+(2) The contractor as a whole if the contractor has no product divisions; or
+(3) A product division of the contractor that allocated less than $1,100,000 in
+IR&D costs and B&P costs to covered contracts during the preceding fiscal year and is
+not subject to the limitations in paragraph (c) of this section.
+Major contractor means any contractor whose covered segments allocated a total of
+more than $11 million in IR&D costs and B&P costs to covered contracts during the
+preceding fiscal year. For purposes of calculating the dollar threshold amounts to
+determine whether a contractor meets the definition of “major contractor,” do not
+include contractor segments allocating less than $1,100,000 of IR&D and B&P costs to
+covered contracts during the preceding fiscal year.
+(c) Allowability.
+(1) Do not supplement this regulation in any way that limits IR&D cost
+allowability and B&P cost allowability.
+(2) For foreign military sales contracts, see 225.7303-2 for allowable costs.
+(3)(i) For IR&D costs incurred on covered contracts to be allowable, a major
+contractor is required to—
+(A) Report IR&D projects generating the IR&D costs to the Defense
+Technical Information Center (DTIC) using the online input form and instructions at
+https://defenseinnovationmarketplace.dtic.mil/industry-portal/; and
+(B) Update its DTIC inputs at least annually, within 3 months after the
+end of the contractor’s fiscal year, and when the project is completed.
+(ii) The amount of IR&D costs allowable under DoD contracts is limited to
+the lesser of—
+or
+
+(A) The allocable share of total incurred IR&D costs on such contracts;
+
+(B) The amount of incurred IR&D costs the contractor’s chief executive
+officer determines will advance DoD’s future technology and advanced capability as
+communicated in accordance with 242.771-3(c)(1)(i).
+(iii) For DTIC input by contractors that are not major contractors, see
+procedures at PGI 231.205-18(c)(3)(iii).
+Page 2 of 7
+

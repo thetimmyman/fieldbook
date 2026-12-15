@@ -1,0 +1,41 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+252.215-7002 Cost Estimating System Requirements.
+As prescribed in 215.110-70(a), use the following clause:
+COST ESTIMATING SYSTEM REQUIREMENTS (JAN 2025)
+(a) Definitions.
+Acceptable estimating system means an estimating system that complies with
+the system criteria in paragraph (d) of this clause, and provides for a system that—
+(1) Is maintained, reliable, and consistently applied;
+(2) Produces verifiable, supportable, documented, and timely cost estimates
+that are an acceptable basis for negotiation of fair and reasonable prices;
+(3) Is consistent with and integrated with the Contractor’s related
+management systems; and
+(4) Is subject to applicable financial control systems.
+Estimating system means the Contractor's policies, procedures, and practices for
+budgeting and planning controls, and generating estimates of costs and other data
+included in proposals submitted to customers in the expectation of receiving
+contract awards. Estimating system includes the Contractor's—
+(1) Organizational structure;
+(2) Established lines of authority, duties, and responsibilities;
+(3) Internal controls and managerial reviews;
+(4) Flow of work, coordination, and communication; and
+(5) Budgeting, planning, estimating methods, techniques, accumulation of
+historical costs, and other analyses used to generate cost estimates.
+Material weakness means a deficiency or combination of deficiencies in the
+internal control over information in contractor business systems, such that there is
+a reasonable possibility that a material misstatement of such information will not
+be prevented, or detected and corrected, on a timely basis. A reasonable possibility
+exists when the likelihood of an event occurring is—
+(1) Probable; or
+(2) More than remote but less than likely (section 806 of Pub. L. 116-283).
+(b) General. The Contractor shall establish, maintain, and comply with an
+acceptable estimating system.
+(c) Applicability. Paragraphs (d) and (e) of this clause apply if the Contractor is
+a large business and either—
+Page 32 of 67
+

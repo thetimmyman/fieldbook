@@ -1,0 +1,43 @@
+Attachment A2
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(iv) Navy Construction/Facilities Management Invoice.
+(v) Telecom Invoice (Contractual).
+(4) Do not use the Combo selection for a receiving report.
+(5) Complete paragraph (f)(3) of the clause before contract award. Selection of
+applicable DoDAACs is dependent on the document type and the entitlement system used
+by the DoD Component.
+(i) To determine applicable DoDAACs, use the guidance for WAWF payment
+instructions at https://piee.eb.mil/.
+(ii) If a DoDAAC field is not listed in paragraph (f)(3) Routing Data Table, select
+“Other DoDAAC(s)” and list the DoDAAC field name(s) as they appear in the WAWF
+system and applicable DoDAAC(s).
+(iii) When multiple “Ship to” and inspection/acceptance locations” (i.e.
+DoDAACs) exist, enter “See schedule.” The corresponding schedule in the contract/order
+must cite all applicable DoDAACs.
+(iv) Validate DoDAACs using the following resources:
+(A) For inspector, acceptor and local processing office roles, use
+https://piee.eb.mil/ and click on the “Active DoDAACs & Roles link” in the “Help” section on
+the home page to validate active DoDAACs and user roles in WAWF.
+(B) For all other DoDAACs, use https://www.daas.dla.mil/daasinq/.
+(6) Complete paragraph (g) by entering the WAWF point of contact information for
+the contracting activity, if applicable. List parties to be notified of document submission.
+PGI 232.71—LEVIES ON CONTRACT PAYMENTS
+PGI 232.7101 Policy and procedures.
+Background. The Internal Revenue Service (IRS) is authorized to collect overdue taxes
+through a continuous levy up to 100 percent of the debt on certain vendor contract
+payments disbursed by the Defense Finance and Accounting Service. The levy is
+continuous until the overdue taxes are paid in full, or other arrangements are made to
+satisfy the debt. Contractors are required to promptly notify the procuring contracting
+officer when a tax levy that may result in an inability to perform the contract is imposed,
+so that the contracting officer and the Principal Director, Defense Pricing, Contracting,
+and Acquisition Policy (DPCAP), can take appropriate action to mitigate any possible
+adverse effect on national security.
+(b) Procuring contracting officer procedures for reviewing the contractor’s rationale
+and submitting the required documentation.
+(i) When the procuring contracting officer receives notification from the
+contractor that the tax levy may result in an inability to perform the contract, the
+procuring contracting officer must promptly review the contractor’s assessment and
+Page 6 of 8
+

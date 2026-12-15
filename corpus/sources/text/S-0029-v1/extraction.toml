@@ -1,0 +1,14 @@
+tool = "pdftotext"
+tool_version = "26.11.0"
+method = "pdftotext-reading"
+page_count = 5
+thin_pages = []
+original_sha256 = "72f8d4fc26f143d7f88e60e39f25b9875ffab0a697b6a8636246eca0cd5c21e3"
+[pages]
+p0001 = "350a44dc6ed9d97968eb19b5218bde30ccb1e3bacdd09f2eeab49b53c347dd04"
+p0002 = "cdb10d8b8894cf94ec9ad540cb23d2ec2b2a73f70e9d2432b20e35d77e0844f0"
+p0003 = "bd2a1d7f098f4fd2272f796b3391ae0083974e9a03eead3a76d373e3ed32f1e5"
+p0004 = "511e2cef62727024411af815d9b1fe01368fd7717a0d2e79a9166719bb0d7f7d"
+p0005 = "067dfe826251c6d4bc92533ddacfdf3be8e92fa8d3afed7cf477b4c40eb67cde"
+[locators]
+"811)" = 4

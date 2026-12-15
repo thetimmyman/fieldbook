@@ -1,0 +1,79 @@
+TERM
+ORGANIZATIONAL
+BREAKDOWN
+STRUCTURE (OBS)
+ORGANIZATIONAL
+STRUCTURE
+OTHER DIRECT COSTS
+(ODC)
+OVER TARGET
+BASELINE (OTB)
+OVER TARGET
+SCHEDULE (OTS)
+OVERHEAD
+PERFORMANCE
+MEASUREMENT
+BASELINE (PMB)
+PERFORMING
+ORGANIZATION
+PERIOD OF
+PERFORMANCE (POP)
+PLANNING PACKAGE
+(PP)
+PRICE VARIANCE
+PRICED BILL OF
+MATERIALS (PBOM)
+
+DEFINITION
+See reference (o)
+See reference (o)
+A cost that can be identified specifically with a final cost objective that is
+not treated as a direct material cost or a direct labor cost.
+See reference (o)
+See reference (o)
+See Indirect Cost.
+See reference (o)
+The organizational unit that applies resources to accomplish assigned
+work scope.
+The number of working days or calendar days, from a specified
+commencement date to a specified completion date, as provided for in a
+contract.
+See reference (o)
+See reference (o)
+See Bill of Materials.
+
+PROGRAM BUDGET
+
+The total budget for the program including all allocated budget,
+management reserve, and undistributed budget.
+
+PROGRAM
+EVALUATION AND
+REVIEW TECHNIQUE
+(PERT) COST FORMULA
+
+See reference (o)
+
+PROGRAM TARGET
+COST
+RATE VARIANCE
+REPLANNING
+
+RESIDUAL MATERIAL
+RESOURCE PLAN
+
+The program cost objective based on the negotiated contract target cost, or
+the management goal value of the authorized work, plus the estimated cost
+of authorized unpriced work.
+See reference (o)
+A realignment of schedule based upon changes in execution or
+reallocation of budget for remaining effort within the existing cost and
+schedule constraints of the contract. In this case, the Total Allocated
+Budget does not exceed the Contract Budget Base, nor is the schedule
+adjusted to extend beyond the contractually defined milestones.
+Material procured for a contract that becomes excess to the needs of the
+contract.
+The schedule for the planned expenditure of program resources for
+accomplishment of program work scope
+Page 89 of 92
+

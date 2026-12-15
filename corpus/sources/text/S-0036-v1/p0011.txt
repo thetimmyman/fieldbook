@@ -1,0 +1,58 @@
+CAM Chapter 5
+
+5-110 Follow-Up Business System Audits **
+a. This section provides audit guidance on performing follow-up business system audits to
+determine if the contractor’s system complies with the applicable Defense Federal Acquisition
+Regulation Supplement (DFARS) business system requirements related to the previously
+reported deficiencies (material weakness and/or system deficiencies). These fundamental
+requirements and responsibilities apply to follow-up business system audits of each of the
+contractor's business systems under DCAA’s audit cognizance (Accounting Systems, Cost
+Estimating Systems, and Material Management and Accounting Systems (MMAS)). The follow-
+up audit should be completed under the appropriate activity code for the applicable contractor
+business system.
+b. After a contractor has been cited for one or more business system deficiencies, the auditor
+and contracting officer will monitor the contractor's progress toward correction of the
+deficiencies. If the contractor fails to make adequate progress, the contracting officer shall take
+whatever action is necessary to ensure that the contractor corrects the deficiencies.
+c. When the contractor notifies the contracting officer that the contractor has corrected the
+deficiencies, the contracting officer shall request the auditor review the correction(s) to
+determine if the deficiencies have been resolved.
+d. The contracting officer makes the final determination that the contractor has corrected the
+deficiencies. FAOs should be mindful that once the contracting officer is notified by the
+contractor that all corrective actions have been implemented, the contracting officer will
+determine that:
+•
+
+The contractor corrected all material weaknesses and/or system deficiencies as
+directed by the contracting officer’s final determination; or
+
+•
+
+There is a reasonable expectation that the corrective actions have been implemented;
+or
+
+•
+
+The contractor has not corrected all material weaknesses and/or system deficiencies
+as directed by the contracting officer’s final determination; or
+
+•
+
+There is not a reasonable expectation that the corrective actions have been
+implemented.
+
+e. Material weaknesses and system deficiencies are generally considered outstanding until the
+contractor has corrected the deficiency and DCAA has performed a follow-up business system
+audit and found the revised business system practice(s) to be compliant with the DFARS
+business system requirements.
+f. FAOs should initiate a follow-up business system audit when the FAO is notified by the
+contractor (either directly or through the contracting officer) that it has implemented the
+appropriate corrective actions and sufficient transactions/costs are readily available to adequately
+examine the revised business system practices. What constitutes sufficient transactions will
+depend on factors such as the nature of the deficiency and the affected control, the frequency of
+the control’s application, and the volume of transactions to which it is applied. The audit team
+should coordinate with the contractor to gather this information. If the audit team believes
+enough transactions are not available to examine the corrective actions and provide an audit
+opinion, the audit team should not continue audit efforts and coordinate with the contracting
+11 of 13
+

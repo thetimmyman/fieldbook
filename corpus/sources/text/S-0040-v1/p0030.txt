@@ -1,0 +1,45 @@
+3.4
+
+GUIDELINE 8: AUTHORIZE SCOPE, SCHEDULE, AND BUDGET BY COST
+ELEMENTS
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2d
+Authorize control account scope, schedule, and budget comprised of elements of cost
+(labor, material, subcontractors, etc.) required to complete the effort.
+DoD Strategic Intent
+Purpose of the Guideline: To ensure resources are authorized and budgeted by element of
+cost (labor, material, subcontract, and other direct costs) for all authorized work.
+Management Value: The ability to allocate resources effectively and ensure all required
+resources are committed and available to the program is enhanced by segregating resource
+types. Ensuring control account budgets are authorized and planned by elements of cost
+(EOCs) facilitates management insight into program performance at the resource level.
+This enables the contractor to more effectively manage and control the execution of the
+control account work scope within schedule and budget constraints.
+Intent of Guideline: Through a formal work authorization process, the budget’s elements
+of cost required to execute the control account’s scope of work are identified, planned, and
+documented. Approved work authorization precedes the baseline start and actual start of
+work. The budgeted elements of cost are identified in the work authorization
+documentation that includes the necessary information for integrating authorized work
+scope, schedule, and budget. This integrated information may exist in sources such as the
+work authorization document(s), control account plan, and other documentation that
+supports the defined work authorization process. The business rhythm, accounting calendar
+and cycle times for the work authorization process need to be planned in such a way that
+the work is authorized (or amended) prior to start of work. Formally authorizing the work
+ensures the assignment of program work scope to the responsible organization is
+documented and the resources required for completing the work are budgeted and
+acknowledged by the management team before the commencement of work. Budget is
+established for work scope which is then further planned by the EOCs for labor, material,
+subcontractor, and other direct costs required to accomplish it.
+Budgets are established by EOC: direct labor, subcontractor, material, and other direct
+costs (see Guideline 11). Budgets may be stated in dollars, hours, or other measurable
+units consistent with the budget values reflected in the control account plans and the latest
+work authorization documentation. It is necessary to use current rates (i.e., approved,
+provisional, proposed, recommended) when establishing a valid Performance
+Measurement Baseline (PMB). Current rates are to be utilized when incorporating new
+scope into the PMB. However, a re-pricing of existing baselined work to the current rates
+is at the discretion of the contractor’s defined Earned Value Management System (EVMS)
+processes. This may require the contractor to maintain multiple rates or rate tables. De-
+scoped work is to be removed using the rates that are baselined with the affected scope (see
+Guideline 24). Control account budgets are time-phased consistent with the program
+Page 30 of 92
+

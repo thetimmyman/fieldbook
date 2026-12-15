@@ -1,0 +1,240 @@
+59430
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+schedule, cost proposal support, and
+data requirements; and
+(ix) For competitive streamlined
+RFPs, instructions to offerors and
+evaluation factors and significant
+subfactors in accordance with 15.103.
+15.102 Developing a competitive source
+selection approach.
+
+The goal of source selection is to
+select the proposal that represents the
+best value to the Government. To obtain
+best value, agencies use a range of
+approaches for evaluating competitive
+proposals, where the importance of cost
+or price varies relative to other factors
+such as technical merit and past
+performance. Agencies can obtain best
+value in competitive negotiated
+acquisitions by using any one or a
+combination of source selection
+approaches, including but not limited to
+the approaches mentioned in this
+section.
+15.102–1
+
+Tradeoff approach.
+
+The tradeoff approach to source
+selection is appropriate when it may be
+in the Government’s best interest to
+consider award to other than the lowest
+priced offeror or other than the highest
+technically rated offeror. This process
+permits tradeoffs among cost or price
+and non-cost or non-price factors. The
+anticipated benefits of a higher priced
+proposal must merit the additional cost.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.102–2 Lowest price technically
+acceptable approach.
+
+(a) General. The lowest price
+technically acceptable (LPTA) approach
+to source selection is appropriate when
+it is in the Government’s best interest to
+award to the offeror that submits a
+technically acceptable proposal with the
+lowest evaluated price. This process
+does not permit tradeoffs.
+(b) Required Information. When using
+this process, the RFP must—
+(1) Identify the evaluation factors that
+establish the minimum requirements for
+acceptability; and
+(2) Specify that the award will be
+made based on the lowest evaluated
+price of proposals meeting or exceeding
+the requirements for acceptability.
+(c) Limitations. Except for DoD, in
+accordance with section 880 of the John
+S. McCain NDAA for FY 2019 (Pub. L.
+115–232, 41 U.S.C. 3701 Note)—
+(1) The LPTA source selection
+approach must only be used when—
+(i) The agency can comprehensively
+and clearly describe the minimum
+requirements in terms of performance
+objectives, measures, and standards that
+will be used to determine the
+acceptability of proposals;
+(ii) The agency would realize no, or
+minimal, value from a proposal that
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+exceeds the minimum technical or
+performance requirements;
+(iii) The agency believes the technical
+proposals will require no, or minimal,
+subjective judgment by the source
+selection authority (SSA) as to the
+desirability of one offeror’s proposal
+versus a competing proposal;
+(iv) The agency has a high degree of
+confidence that reviewing the technical
+proposals of all offerors would not
+result in the identification of
+characteristics that could provide value
+or benefit to the agency;
+(v) The agency determined that the
+lowest price reflects the total cost,
+including operation and support, of the
+product(s) or service(s) being acquired;
+and
+(vi) The contracting officer documents
+the contract file describing the
+circumstances that justify the use of the
+LPTA source selection process.
+(2) Avoid, to the maximum extent
+practicable, using the LPTA source
+selection process in the case of a
+procurement that is predominantly for
+the acquisition of—
+(i) Information technology services,
+cybersecurity services, systems
+engineering and technical assistance
+services, advanced electronic testing,
+audit or audit readiness services, health
+care services and records,
+telecommunications devices and
+services, munitions response services,
+or other knowledge-based professional
+services;
+(ii) Personal protective equipment; or
+(iii) Knowledge-based training or
+logistics services in contingency
+operations or other operations outside
+the United States.
+15.102–3 Highest technically rated with a
+fair and reasonable price approach.
+
+(a) General. (1) The highest
+technically rated with a fair and
+reasonable price approach to source
+selection is appropriate when the
+Government determines in advance that
+it would not be advantageous to
+consider tradeoffs between cost or price
+and non-cost or non-price factors;
+rather, the acquisition warrants paying
+any fair and reasonable price for the
+highest technically rated proposal.
+(2) In this process, all proposals are
+evaluated based on the non-price factors
+outlined in the RFP. The price of the
+highest technically rated proposal is
+evaluated to determine if it is fair and
+reasonable in accordance with subpart
+15.4.
+(3) If the highest technically rated
+proposal’s price is fair and reasonable,
+the proposal is selected for award. If the
+price is not fair and reasonable, the next
+highest technically rated proposal is
+
+PO 00000
+
+Frm 00026
+
+Fmt 4701
+
+Sfmt 4702
+
+evaluated to determine whether the
+price is fair and reasonable in
+accordance with subpart 15.4. This
+process continues until a contract is
+awarded to the highest technically rated
+responsible offeror with a fair and
+reasonable price.
+(b) Required information. When using
+this process, the RFP must advise
+offerors that the Government will not
+consider tradeoffs between cost or price
+and non-cost or non-price factors, and
+that the highest technically rated
+proposal will be selected for award if it
+offers a fair and reasonable price.
+15.102–4
+
+Phased evaluation.
+
+Phased evaluations, or a down-select
+process, may promote efficiency when
+evaluating proposals. An RFP can
+require phased submission of proposals,
+where offerors address specific
+evaluation factors with their initial
+proposal and address the remaining
+evaluation factors in subsequent
+proposals.
+15.103 Establishing competitive
+evaluation factors and significant
+subfactors.
+
+(a) General. A competitive award
+decision is based on evaluation factors
+and significant subfactors that are
+tailored to the acquisition. Evaluation
+factors and significant subfactors must
+represent the key areas of importance
+and emphasis to be considered in the
+source selection decision, and support
+meaningful differentiation between
+competing proposals. All factors and
+significant subfactors that will affect
+contract award and their relative
+importance must be stated clearly in the
+RFP (10 U.S.C. 3206(b)(1) and 41 U.S.C.
+3306(b)(1)).
+(b) Required factors. The evaluation
+factors and significant subfactors that
+apply to an acquisition and their
+relative importance are within the broad
+discretion of agency acquisition
+officials, subject to the following
+requirements:
+(1) Price or cost.
+(i) Price or cost to the Government
+must be evaluated in every competitive
+source selection (10 U.S.C. 3206(c)(1)(B)
+and 41 U.S.C. 3306(c)(1)(B)). Proposed
+price reductions under an offeror’s other
+contracts cannot be used as an
+evaluation factor.
+(ii) For DoD, NASA, and the Coast
+Guard, contracting officers may choose
+not to include price or cost as an
+evaluation factor for award in
+accordance with 16.601–2(b)(2).
+(2) Quality. The quality of the product
+or service must be evaluated in every
+competitive source selection through
+consideration of one or more non-cost
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

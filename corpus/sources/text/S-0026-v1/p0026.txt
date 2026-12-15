@@ -1,0 +1,48 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(d) System criteria. The MMAS shall have adequate internal controls to ensure
+system and data integrity, and shall—
+(1) Have an adequate system description including policies, procedures, and
+operating instructions that comply with the FAR and Defense FAR Supplement;
+(2) Ensure that costs of purchased and fabricated material charged or allocated
+to a contract are based on valid time-phased requirements as impacted by
+minimum/economic order quantity restrictions.
+(i) A 98 percent bill of material accuracy and a 95 percent master production
+schedule accuracy are desirable as a goal in order to ensure that requirements are both
+valid and appropriately time-phased.
+(ii) If systems have accuracy levels below these, the Contractor shall provide
+adequate evidence that—
+levels; and
+
+(A) There is no material harm to the Government due to lower accuracy
+
+(B) The cost to meet the accuracy goals is excessive in relation to the
+impact on the Government;
+(3) Provide a mechanism to identify, report, and resolve system control
+weaknesses and manual override. Systems should identify operational exceptions, such
+as excess/residual inventory, as soon as known;
+(4) Provide audit trails and maintain records (manual and those in machine-
+readable form) necessary to evaluate system logic and to verify through transaction
+testing that the system is operating as desired;
+(5) Establish and maintain adequate levels of record accuracy and include
+reconciliation of recorded inventory quantities to physical inventory by part number on
+a periodic basis. A 95 percent accuracy level is desirable. If systems have an accuracy
+level below 95 percent, the Contractor shall provide adequate evidence that—
+levels; and
+
+(i) There is no material harm to the Government due to lower accuracy
+
+(ii) The cost to meet the accuracy goal is excessive in relation to the impact
+on the Government;
+(6) Provide detailed descriptions of circumstances that will result in manual or
+system generated transfers of parts;
+(7) Maintain a consistent, equitable, and unbiased logic for costing of material
+transactions as follows:
+(i) The Contractor shall maintain and disclose written policies describing
+the transfer methodology and the loan/pay-back technique.
+(ii) The costing methodology may be standard or actual cost, or any of the
+inventory costing methods in 48 CFR 9904.411-50(b). The Contractor shall maintain
+Page 24 of 32
+

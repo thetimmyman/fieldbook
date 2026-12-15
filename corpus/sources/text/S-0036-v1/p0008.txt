@@ -1,0 +1,45 @@
+CAM Chapter 5
+
+5-108 Assessing Control Risk **
+a. Control risk is the likelihood that a material misstatement or noncompliance in an account or
+area subject to audit will not be prevented or detected and corrected on a timely basis by the
+contractor’s internal controls. In assessing control risk, the auditor considers the effectiveness of
+established control activities to accomplish stated control objectives. The more effective the
+control activities are, the lower the control risk.
+b. The auditor should assess control risk for each relevant control objective that pertains to
+the contractor’s compliance with the applicable DFARS business system requirements and
+contract terms under examination. Only when the internal controls have been tested and
+determined to be effective, can the auditor rely on them and reduce the amount of substantive
+testing in the applicable audit area.
+c. If the internal controls are found not to be operating effectively, the auditor cannot rely on
+them (when performing other than business system audits) and will need to design substantive
+audit procedures to account for the lack of effective internal controls in the applicable audit area.
+d. The assessment of control risk should be documented in the audit working papers in
+sufficient detail to enable the members of the engagement team with supervision and review
+responsibilities to understand the nature, timing, extent of the assessment and the control risk
+factors identified relevant to the assertion.
+e. Assessments of low risk for specific control objectives mean the auditor can rely on the
+contractor’s internal controls and can reduce testing in other related audits to analytical
+procedures and/or a combination of tests of details.
+5-109 Business Systems Reporting **
+a. Reporting on contractor business system compliance with the applicable DFARS criteria,
+laws and regulations, and contract terms must be made in all audit reports.
+If the audit opinion is other than unqualified, the basis of the audit opinion (i.e., type of
+modified opinion) and the type of opinion should be documented. In the report, document
+material weaknesses and system deficiencies that do not comply with the DFARS criteria
+regarding provisions of laws, regulations, contracts, and grant agreements or fraud, waste, or
+abuse. Less than material noncompliance that warrants attention of those charged with
+governance (the contractor and contracting officer) should be included in an Appendix.
+Material Weakness means a deficiency or combination of deficiencies in the internal control
+over information in contractor business systems, such that there is a reasonable possibility that a
+material misstatement of such information will not be prevented, or detected and corrected, on a
+timely basis. A reasonable possibility exists when the likelihood of an event occurring is — (1)
+probable; or (2) more than remote but less than likely.
+A system deficiency is a deficiency or combination of deficiencies in the internal control over
+information in contractor business systems that does not rise to the level of a material weakness.
+A less than material noncompliance that warrants attention of those charged with
+governance (the contractor and contracting officer) is a noncompliance that does not have a
+material impact on the acceptability of the business system but is important enough to be
+communicated.
+8 of 13
+

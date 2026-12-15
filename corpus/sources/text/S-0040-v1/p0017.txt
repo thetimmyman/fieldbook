@@ -1,0 +1,19 @@
+Attributes
+
+
+The planning, scheduling, budgeting, work authorization, and cost accumulation
+subsystems are integrated via a common and unique coding structure for all levels of
+the Contract Work Breakdown Structure (CWBS) and the organizational structure.
+
+Typical Work Products
+
+
+
+
+Data item matrix describing the unique coding structure that defines the common data
+elements that link the management systems
+The unique coding structures that integrate the subsystems for the data-related products
+Work authorization documentation
+
+Page 17 of 92
+

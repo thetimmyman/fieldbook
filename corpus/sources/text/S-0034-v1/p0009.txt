@@ -1,0 +1,234 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37558
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+determine whether the event qualifies as
+a CUI incident. The rule has been
+updated so that the contractor must
+submit within the first report as many
+of the applicable data elements that are
+available at the time. If the first report
+does not contain all of the applicable
+data elements or some of the
+information changes after the
+investigation is substantially complete,
+the contractor must submit a subsequent
+report containing the updated or new
+information in accordance with FAR
+52.240–7(e)(2).
+This rule also incorporates the
+following significant updates to the CUI
+requirements that will reduce burden on
+both the public and Government.
+Additionally, the clause at FAR 52.240–
+YY, Identifying and Reporting
+Information That Is Potentially
+Controlled Unclassified Information,
+has been deleted. These changes were
+based on the public comments received
+on the proposed rule published at 90 FR
+4278. The FAR Council is seeking
+additional comments on these proposed
+changes.
+CUI Incident Reporting Location for
+CUI in a Non-Federally-controlled
+Facility. The location for incident
+reporting for Department of Defense
+contracts is https://dibnet.dod.mil and
+for non-Department of Defense contracts
+is to CISA at https://www.cisa.gov/
+reporting-cyber-incident. The contractor
+must also provide a notification to the
+contracting officer that a CUI incident
+report has been submitted. For any CUI
+incident involving a FedRAMP
+authorized cloud computing service
+provider that has reported the CUI
+incident in accordance with FedRAMP
+Incident Communication Procedures,
+the contractor is not required to submit
+any additional report beyond following
+the FedRAMP Incident Communication
+Procedures.
+CUI Incident Reporting Subcontractor
+Requirements. The subcontractor
+reporting in the rule has been updated
+to have the subcontractor report directly
+to the Government and provide a
+notification to the contracting officer
+and next higher tier contractor (if
+applicable) in accordance with FAR
+52.240–7(e)(2).
+CUI Incident Reporting Scope. The
+definition of CUI incident has been
+updated to only require unauthorized
+disclosures, improper modifications, or
+improper destruction of CUI, in any
+form or medium, or unauthorized access
+to the information system on which the
+CUI resides. The definition has also
+been updated to clarify that improper
+handling of CUI (e.g., unmarked or
+mismarked CUI) is not a CUI incident
+unless the improper handling has
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+resulted in unauthorized disclosure,
+improper modification, or improper
+destruction of CUI. The rule has also
+been updated to add an exception for
+any CUI incident involving a FedRAMP
+authorized cloud service provider that is
+reported in accordance with FedRAMP
+incident communication procedures.
+Reporting of Unmarked or Mismarked
+CUI. This rule proposes to extend the
+reporting time frame to 72 hours from
+discovery to align with related incident
+reporting requirements (e.g., DFARS
+252.204–7012, Cyber Incident Reporting
+for Critical Infrastructure Act of 2022)
+and ensure contractors have sufficient
+time to provide accurate information.
+Training. This rule proposes to
+remove the requirement for specific
+training that mandated a one-size-fits-all
+approach for how contractors must train
+their employees. The updated approach
+provides flexibility similar to other FAR
+requirements regarding how contractors
+ensure their employees will have the
+knowledge, skills, and abilities to
+comply with the requirements of this
+rule.
+Contractor Liability. The rule has been
+updated to remove the language
+specifying contractor liability for CUI
+incidents.
+Contractor Identification of
+Proprietary Information. The
+prescriptive requirements to identify
+contractor proprietary information have
+been removed from the CUI provision
+and clause, because other parts of the
+FAR already detail requirements for
+handling such information (e.g., FAR
+3.104–4 and 52.215–1(e)).
+Contractor Proprietary Information
+Status as CUI. This rule proposes to
+update the definition of CUI to add an
+exception for information a contractor
+creates or possesses that a law,
+regulation, or Governmentwide policy
+does not specifically require the
+contractor to handle using safeguarding
+or dissemination controls.
+Standard Form XXX. This rule
+proposes to update the SF XXX to add
+information regarding the safeguarding
+and/or dissemination authority and the
+indicator for identifying each category
+of CUI. This update will make it easier
+for contractors to understand the
+specific types of CUI that will be
+involved, including the specific
+controls. Additional conforming
+updates have been made to the SF XXX
+to conform with updates in the clause
+at FAR 52.240–7 and provision at FAR
+52.240–6 (e.g., removal of training
+requirements). To reduce burden and
+ensure uniformity across the
+Government, SF XXX was also updated
+to identify the applicable organizational
+defined parameters for NIST 800–171
+
+PO 00000
+
+Frm 00010
+
+Fmt 4701
+
+Sfmt 4702
+
+Revision 3. These organizationally
+defined parameters are necessary to
+ensure contractors only have to follow
+one standardized requirement across
+Government. The Government intends
+to harmonize these organizationally-
+defined parameters to ensure
+contractors can follow one standardized
+approach for protecting CUI across
+agencies. Consequently, this rule aligns
+to the values that will be codified in 32
+CFR part 170 via DoD rulemaking.
+Current definitions for these values may
+be found at https://dowcio.war.gov/
+Portals/0/Documents/CMMC/
+OrgDefinedParmsNISTSP800-171.pdf.
+Enhanced Controls Using NIST SP
+800–172. This rule proposes to update
+the clause at FAR 52.240–7 to clarify
+that specific requirements within NIST
+SP 800–172 will only apply when
+identified by the agency for a critical
+program or high-value asset. The
+Government intends to harmonize these
+organizationally-defined parameters to
+ensure contractors can follow one
+standardized approach for protecting
+CUI across agencies. Consequently, this
+rule aligns with the values at 32 CFR
+170.14.
+Potential Inconsistent Requirements
+Between This Rule and Other
+Regulations. This rule proposes to add
+a new paragraph (f) to FAR clause
+52.240–7 that states contractors must
+notify the contracting officer within 72
+hours of determining that they are not
+able to comply with any of the
+requirements in this clause due to
+conflict with another law or regulation.
+This will allow flexibility for agencies to
+work with contractors on alternative
+controls where another domestic or
+foreign law may prevent compliance
+with a specific requirement in the
+clause.
+Government Access to Contractor
+Facilities and Systems. This rule
+proposes to remove the compliance
+requirements at FAR 52.240–7(e).
+Government Validation Actions. This
+rule proposes to remove the compliance
+section in the clause that contained the
+validation requirements since specific
+procedures for validation do not need to
+be specified in this rule. Normal
+contract administration procedures for
+validating compliance with
+requirements are sufficient.
+CUI Definition. This rule proposes to
+update the definition for CUI to remove
+the exclusions for covered Federal
+information and classified information
+since these exclusions are not necessary
+for these terms.
+Cloud Services Controls. The rule
+proposes to update FAR 52.240–7 to
+state that if the Contractor uses a cloud
+service provider to store, process, or
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

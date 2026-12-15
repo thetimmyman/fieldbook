@@ -1,0 +1,232 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+59408
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+negotiated contract type when the
+agency determines that a substantial
+dollar portion of the contractor’s
+Government contracts are cost-
+reimbursable in nature; or a contract
+awarded to an AbilityOne participating
+nonprofit agency meeting certain
+criteria; and
+• Permits agencies to authorize
+contractors performing under cost-
+reimbursement contracts to obtain
+vehicles and related services through
+GSA Fleet.
+The proposed rule would simplify
+and move these policies from part 51 to
+part 8 to consolidate requirements for
+the use of Government supply sources
+by contractors and the Government into
+a single part in the FAR. With the
+movement of the requirements and
+policies of part 51 to part 8, the rule
+proposes to eliminate part 51, in its
+entirety, from the FAR and renumber
+FAR clause 52.251–1, Government
+Supply Sources, and renumber and
+rename FAR clause 52.251–2,
+Interagency Fleet Management System
+Vehicles and Related Services.
+The proposed rule would also
+broaden an agency’s ability to authorize
+a contractor’s use of Government supply
+sources to other than cost
+reimbursement-type contracts. The
+current text limits the use of
+Government supply sources to
+predominately cost-reimbursement
+contracts as a way to control cost and
+risk to the Government by making these
+lower cost sources, which would be
+used by the Government if performing
+the work on its own, available to
+contractors. The rule proposes to permit
+agencies to authorize contractors to use
+these sources under any contract
+awarded using other than sealed
+bidding procedures. This change would
+allow Government and industry to
+benefit from the standardized pricing of
+readily-available and contractually-
+compliant products from Government
+sources of supply under more contracts,
+which could facilitate a more simplified
+and streamlined acquisition process at a
+lower contract cost.
+5. Other changes.
+Subpart 8.11 currently provides
+policy and procedures for leasing non-
+tactical motor vehicles from commercial
+concerns to ensure those vehicles
+comply with Federal and State motor
+vehicle safety requirements. This text is
+no longer necessary in the FAR. The
+terms and conditions included in the
+subpart are addressed by GSA Fleet in
+its policies, procedures, and contract
+terms and conditions. As a result,
+subpart 8.11 would be no longer
+necessary and the proposed rule would
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+remove the subpart in its entirety from
+the FAR.
+C. Summary of Changes to FAR Part 12
+The FAR Council is proposing to
+fundamentally re-engineer the structure,
+scope, and mechanics of FAR part 12 to
+be user-centric and make Federal buying
+faster, simpler, and more aligned with
+commercial practices. The following is
+a summary of the proposed changes to
+FAR part 12:
+1. Focus on statutory requirements
+and sound procurement.
+In accordance with E.O. 14275, the
+proposed rule seeks to refocus the
+content of the part on statutory
+requirements for procuring commercial
+products, including commercially
+available off-the-shelf items, and
+commercial services in accordance with
+41 U.S.C. 1906, 1907, and 3307 and 10
+U.S.C. 3451–3453. The mandate to
+procure commercial products and
+commercial services has always existed
+in FAR part 12; however, the proposed
+revisions to the FAR part would refocus
+buyers on this primary purpose. FAR
+12.101, for example, would be retitled
+‘‘Requirements’’ and would phrase the
+statutory mandate as directives rather
+than just agency policy. In doing so, the
+contracting workforce would have a
+better understanding of their authority
+and responsibilities.
+The majority of the general guidance,
+examples, and best practices would be
+removed from this part of the FAR,
+because this content can be better
+addressed in nonregulatory sources,
+such as the new FAR practitioner guides
+and workforce training. The non-
+statutory content that is retained is
+designed to ensure sound procurement,
+better align Federal commercial buying
+with customary commercial practice,
+and encourage agencies to innovate and
+find efficiencies when buying
+commercial products and commercial
+services. Examples of non-statutory
+content proposed to be retained include:
+• FAR sections 12.106 and 12.107,
+which continue to require technical data
+rights and commercial computer
+software, to ensure agencies are
+acquiring only the technical data, data
+rights, and licenses customarily
+provided to the public.
+• FAR 12.201–1(d), which encourages
+agencies to use additional innovative
+approaches to the maximum extent
+practicable when soliciting quotations
+and issuing purchase orders.
+• FAR 12.203(a), which emphasizes
+that evaluation factors generally need
+not be more detailed than technical,
+price, and past performance.
+• FAR 12.203(c)(1), which requires
+the contracting officers to exercise good
+
+PO 00000
+
+Frm 00004
+
+Fmt 4701
+
+Sfmt 4702
+
+business judgment in deciding whether
+to accept late submissions from offerors.
+• FAR 12.304, which continues to
+direct contracting officers to use the
+streamlined procedures for termination
+in FAR provision 52.212–4, Terms and
+Conditions-Commercial Products and
+Commercial Services, and not the more
+complex procedures in FAR part 49.
+The cumulative result of these
+proposed changes to the scope of FAR
+part 12 will ensure agencies buy
+commercial to the maximum extent
+practicable, while enabling contracting
+officers to deliver on their missions
+more efficiently and effectively.
+2. Process-oriented subparts.
+First, the FAR part would be
+reorganized into process-oriented
+subparts by phase of the acquisition.
+FAR subpart 12.1, Presolicitation,
+addresses policies and procedures to be
+considered during acquisition planning
+and prior to soliciting offers. FAR
+subpart 12.2, Solicitation, Evaluation,
+and Award, addresses the procedures
+for preparing a solicitation, publicizing
+the requirement, evaluating offers, and
+preparing and documenting the award.
+FAR subpart 12.3, Postaward, addresses
+the policies for notifying offerors and
+the public of the award, as well as
+policies and procedures for handling
+purchase order cancellations and
+commercial contract terminations.
+There would also be a cross-reference to
+commercial subcontract requirements
+that should be considered during
+administration of the contract. This
+structural change will enable Federal
+buyers to easily access information
+relevant to the phase in which they are
+operating.
+3. Procuring from required sources.
+As discussed in section II.B. of this
+preamble, FAR part 8 would address
+requirements for agencies to procure
+from certain mandatory sources and to
+use and consider existing contracts or
+BPAs awarded for Governmentwide use
+before establishing a new contract for
+those products or services, in
+accordance with Executive Order 14275.
+The new section on applicability at FAR
+12.200 reminds the contracting officer
+that they must first seek to procure
+commercial products and commercial
+services from the existing required
+sources identified in FAR part 8, before
+using the procedures in FAR subpart
+12.2 for soliciting, evaluating, and
+awarding commercial contracts.
+4. Simplified procedures and micro-
+purchases.
+This proposed rule would consolidate
+procedures that are specific to or
+primarily utilized when procuring
+commercial products and commercial
+services, including procedures for:
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

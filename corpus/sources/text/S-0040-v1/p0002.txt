@@ -1,0 +1,32 @@
+FOREWORD
+Earned Value Management (EVM) is one of the Department of Defense’s and industry's most
+powerful program management tools. Government and industry program managers utilize EVM
+to assess cost, schedule, and technical progress on programs to support joint situational awareness
+and informed decision-making. To be effective, EVM practices and competencies must integrate
+into the program manager’s acquisition decision-making process. The data provided by the EVM
+System (EVMS) is timely, accurate, reliable, and auditable. Industry must implement the EVMS
+in a disciplined manner consistent with the 27 Guidelines contained in the Electronic Industries
+Alliance Standard-748 EVMS (EIA-748) (Reference (a)), hereinafter referred to as “the 27
+Guidelines.”
+The Office of Acquisition Policy and Innovation (API) is accountable for EVM policy, oversight,
+and governance across the Department of Defense (DoD). API’s objective for the DoD EVMS
+Interpretation Guide (EVMSIG) is to improve the effectiveness of EVM across the Department.
+The DoD EVMSIG is used as the basis for the DoD to assess EVMS compliance with the 27
+Guidelines. This revision, as with the original document dated February 2015, was developed in
+collaboration with DoD EVMS experts from the Office of the Secretary of Defense and the
+organizations responsible for conducting EVMS compliance reviews (i.e., the Defense Contract
+Management Agency, Intelligence Community, and Navy Shipbuilding).
+The following strategies underlie the content of this policy:
+ Reduce the implementation burden associated with demonstrating compliance with the 27
+Guidelines by promoting consistent application of EVMS compliance assessments across
+DoD.
+ Emphasize the need to establish clear and measurable technical objectives for baseline
+planning, performance measurement, and management.
+ Establish an understanding of how the implementation of program-unique management
+practices and techniques can be consistent with broader EVMS guideline characteristics
+that support compliance.
+ Establish an understanding for Industry Partner EVMS ownership and self-governance
+with continued compliance to the 27 Guidelines.
+
+Page 2 of 92
+

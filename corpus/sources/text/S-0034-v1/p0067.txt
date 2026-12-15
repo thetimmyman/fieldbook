@@ -1,0 +1,252 @@
+37616
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+(a) Explains how to use part 52,
+including provision and clause
+numbers, prescriptions, and the Smart
+Matrix; and
+(b) Describes procedures for
+incorporating, identifying, and
+modifying provisions and clauses in
+solicitations and contracts, and for using
+alternates.
+52.101
+
+Using Part 52.
+
+(a) Prescriptions. Each provision or
+clause in subpart 52.X is prescribed in
+corresponding FAR text where the topic
+is addressed. The prescription includes
+all conditions, requirements, and
+instructions for using the provision or
+clause and its alternates, if any.
+(b) Smart Matrix. Find the provision
+and clause selection tool at https://
+www.acquisition.gov/smart-matrix.
+(c) Dates. All provisions, clauses, and
+alternates must be dated to avoid
+ambiguity, e.g., (Feb. 2026).
+52.102
+
+[Reserved]
+
+(a) Standard identification. Provisions
+and clauses used without deviation,
+must be identified by number, title, and
+date. Deviations should themselves also
+have a date. Add ‘‘(DEVIATION
+(DATE))’’ after the provision or clause
+date, when using an authorized
+deviation.
+(b) Agency supplements. Provisions or
+clauses that supplement the FAR must
+also be clearly identified by number,
+title, date, and name of the regulation.
+Deviations should themselves also have
+a date. Add ‘‘(DEVIATION (DATE))’’
+after the provision or clause date, when
+using an authorized deviation.
+(c) Local/sub-agency level
+supplements. Use number, title, date,
+and the name of the agency or
+suborganization within the agency that
+developed it.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Procedures for using alternates.
+
+(a) The FAR provides different
+versions of provisions and clauses
+called ‘‘alternates’’ when needed for
+different situations. They are titled
+‘‘Alternate I,’’ ‘‘Alternate II,’’ etc.
+(b) When an alternate is used, its date
+must be cited along with the date of the
+basic provision or clause, e.g., 52.209–
+3 First Article Approval-Contractor
+Testing (Oct 1983)-Alternate I (Dec
+1983).
+(c) Under certain circumstances, a
+provision or clause may be used with
+two or more alternates. In these
+circumstances, each of the applicable
+alternates must be cited, e.g., 52.209–3
+First Article Approval-Contractor
+Testing (Oct 1983)-Alternate I (Dec
+1983) and Alternate II (Feb 1984). Never
+use an alternate to a specific provision
+or clause with a different provision or
+clause.
+52.106
+
+[Reserved]
+
+52.107 Provisions and clauses prescribed
+in subpart 52.1.
+
+52.103 Identification of provisions and
+clauses.
+
+52.104 Procedures for modifying and
+completing provisions and clauses.
+
+52.105
+
+(a) Insert the provision at 52.252–3,
+Alterations in Solicitation, in
+solicitations, including those for
+commercial products and commercial
+services, in order to revise or
+supplement, as necessary, other parts of
+the solicitation that apply to the
+solicitation phase only, except for any
+provision authorized for use with a
+deviation. Include clear identification of
+what is being altered.
+(b) Insert the clause at 52.252–4,
+Alterations in Contract, in solicitations
+and contracts, including those for
+commercial products and commercial
+services, in order to revise or
+supplement, as necessary, other parts of
+the contract, or parts of the solicitations
+that apply to the contract phase, except
+for any clause authorized for use with
+a deviation. Include clear identification
+of what is being altered.
+(c) Insert the provision at 52.252–5,
+Authorized Deviations in Provisions, in
+solicitations, including those for
+commercial products and commercial
+services, that include any FAR or
+supplemental provision with an
+authorized deviation.
+(d) Insert the clause at 52.252–6,
+Authorized Deviations in Clauses, in
+solicitations and contracts, including
+those for commercial products and
+commercial services, that include any
+FAR or supplemental clause with an
+authorized deviation.
+■ 5. Revise section 52.200 to read as
+follows:
+
+Only make authorized changes. Do
+not modify provisions and clauses
+unless the FAR specifically authorizes
+or requires the modification. For
+example—
+(a) ‘‘The contracting officer may use a
+period shorter than 60 days (but not less
+than 30 days) in paragraph (x) of the
+clause’’; or
+(b) ‘‘The contracting officer may
+substitute the words ‘task order’ for the
+word ‘Schedule’ wherever that word
+appears in the clause.’’ or
+(c) ‘‘The patent number is ll
+52.200 Scope of subpart.
+[Contracting Officer fill in], and the
+royalty rate is ll [Contracting Officer
+This subpart sets forth the text of all
+fill in].’’
+FAR provisions and clauses and gives a
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+PO 00000
+
+Frm 00068
+
+Fmt 4701
+
+Sfmt 4702
+
+cross-reference to the location in the
+FAR that prescribes the provision or
+clause.
+52.201–1
+
+[Removed and Reserved]
+
+■ 6. Remove and reserve section
+
+52.201–1.
+■ 7. Add section 52.201–2 to read as
+
+follows:
+52.201–2
+
+Computer Generated Forms.
+
+As prescribed in 1.605, insert the
+following clause:
+Computer Generated Forms (DATE)
+(a) Any data required to be submitted
+on a Standard or Optional Form may be
+submitted on a computer generated
+version of the form, provided there is no
+change to the name, content, or
+sequence of the data elements on the
+form, and provided the form carries the
+Standard or Optional Form number and
+edition date.
+(b) Unless prohibited by agency
+regulations, any data required to be
+submitted on an agency unique form
+prescribed by an agency supplement to
+the FAR may be submitted on a
+computer generated version of the form
+provided there is no change to the
+name, content, or sequence of the data
+elements on the form and provided the
+form carries the agency form number
+and edition date.
+(c) If the Contractor submits a
+computer generated version of a form
+that is different from the required form,
+then the rights and obligations of the
+parties will be determined based on the
+content of the required form.
+(End of clause)
+■ 8. Revise section 52.202–1 to read as
+follows:
+52.202–1
+
+Definitions.
+
+As prescribed in 2.201, insert the
+following clause:
+Definitions (DATE)
+When a solicitation provision or
+contract clause uses a word or term that
+is defined in the Federal Acquisition
+Regulation (FAR), the word or term has
+the same meaning as the definition in
+FAR 2.101 in effect at the time the
+solicitation was issued, unless—
+(a) The solicitation, or amended
+solicitation, provides a different
+definition;
+(b) The contracting parties agree to a
+different definition;
+(c) The part, subpart, or section of the
+FAR where the provision or clause is
+prescribed provides a different meaning;
+(d) The word or term is defined in
+FAR part 31, for use in the cost
+principles and procedures; or
+(e) The word or term defines an
+acquisition-related threshold, and if the
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

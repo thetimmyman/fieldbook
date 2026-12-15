@@ -1,0 +1,45 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+sections of the report in (B) from the Under Secretary of Defense for Acquisition and
+Sustainment. For subcontractors and interorganizational transfers, the HCA must provide a
+copy directly to the prime contractor for submittal to the applicable subcontractor or
+transferring organization.
+PGI 215.403-71 Prohibition on obtaining certified cost or pricing data.
+(a)(1) Exceptions to certified cost or pricing data requirements. Even if an exception to
+certified cost or pricing data applies, the contracting officer is still required to determine price
+reasonableness.
+(b) Waivers.
+(1) Exceptional case TINA waiver.
+(i) In determining that an exceptional case TINA waiver is appropriate, the HCA
+must ensure that the supplies or services could not be obtained without the waiver and that
+the determination is clearly documented. The intent is not to relieve entities that normally
+perform Government contracts subject to TINA from an obligation to certify that cost or
+pricing data are accurate, complete, and current. Instead, use waivers judiciously, in
+situations where the Government could not otherwise obtain a needed item without a waiver.
+A prime example would be when a particular company offers an item that is essential to
+DoD’s mission but is not available from other sources, and the company refuses to submit
+certified cost or pricing data. In such cases, a waiver may be appropriate. However, the
+procuring agency should, in conjunction with the waiver, develop a strategy for procuring the
+item in the future that will not require such a waiver (e.g., develop a second source, develop
+an alternative product that satisfies the department’s needs, or have DoD produce the item).
+(ii) Senior procurement executive coordination. An exceptional case TINA
+waiver that exceeds $100 million must be coordinated with the senior procurement
+executive prior to granting the waiver.
+(iii) Waiver for part of a proposal. The requirement for submission of certified
+cost or pricing data may be waived for part of an offeror’s proposed price when it is possible
+to clearly identify that part of the offeror’s cost proposal to which the waiver applies as
+separate and distinct from the balance of the proposal. In granting a partial waiver, in
+addition to complying with the requirements in DFARS 215.403-71(b), the HCA must
+address why it is in the Government’s best interests to grant a partial waiver, given that the
+offeror has no objection to certifying to the balance of its cost proposal.
+(iv) Waivers for unpriced supplies or services. Because there is no price,
+unpriced supplies or services cannot be subject to cost or pricing data certification
+requirements. The Government cannot agree in advance to waive certification requirements
+for unpriced supplies or services, and may only consider a waiver at such time as an offeror
+proposes a price that would otherwise be subject to certification requirements.
+Page 10 of 47
+

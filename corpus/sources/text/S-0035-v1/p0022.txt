@@ -1,0 +1,252 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+(1) A lack of understanding of
+competitive pricing; or
+(2) Reason to suspect that a price is
+not reasonable.
+(d) If the contracting officer solicited
+competitive quotations and made award
+to a supplier that did not provide the
+lowest quote, documentation of the
+award must include identification of the
+suppliers solicited and a brief
+explanation of the award decision.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+12.403
+
+Methods.
+
+(a) Use the following methods as the
+primary means of making micro-
+purchases:
+(1) The Governmentwide commercial
+purchase card. The Governmentwide
+commercial purchase card is authorized
+for use in making purchases of supplies,
+services, or construction. Contracting
+officers and other individuals
+designated according to part 1 may use
+the Governmentwide commercial
+purchase card. The card may be used
+only for purchases authorized by law or
+regulation.
+(2) Purchase orders. Purchase orders
+(including orders against blanket
+purchase agreements) may be used to
+make micro-purchases. See 12.201–1.
+(b) The SF 44, Purchase Order-
+Invoice-Voucher, is a multipurpose
+pocket-size purchase order form
+designed primarily for on-the-spot, over-
+the-counter purchases of supplies and
+nonpersonal services while away from
+the purchasing office or at isolated
+activities. Contracting officers may use
+it in limited circumstances and only
+when advantageous to the Government
+if all of the following conditions are
+satisfied:
+(1) An agency authorizes use of the SF
+44.
+(2) The amount of the purchase is at
+or below the micro-purchase threshold
+or higher dollar thresholds established
+by an agency for purchases made under
+unusual and compelling urgency or in
+support of contingency operations.
+(3) The supplies or services are
+immediately available, and one delivery
+and one payment will be made.
+(4) Its use is determined to be more
+economical and efficient than use of the
+Governmentwide commercial purchase
+card.
+(c) Imprest funds and third-party
+drafts may be used to acquire supplies
+or services if an agency receives
+authorization from the Department of
+Treasury to use these methods and the
+purchases are made in accordance with
+Part IV of the Treasury Financial
+Manual for Guidance of Departments
+and Agencies. An imprest fund
+transaction must not exceed $500 or
+such other limits as have been approved
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+by the agency head. A third-party draft
+transaction must not exceed $2,500,
+unless authorized at a higher level in
+accordance with Treasury restrictions.
+PART 13—SIMPLIFIED PROCEDURES
+FOR NONCOMMERCIAL
+ACQUISITIONS
+Sec.
+13.000
+13.001
+
+Scope of part.
+Applicability.
+
+13.101
+
+Subpart 13.2—Solicitation, Evaluation, and
+Award
+13.201 Solicitation.
+13.202 Evaluation.
+13.203 Award.
+13.204 Solicitation provisions and contract
+clauses.
+Subpart 13.3—Postaward
+13.301 Notifications.
+13.302 Cancellations and terminations.
+13.303 Contract financing and payments.
+Subpart 13.4—Micro-Purchases
+13.401 General.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+Scope of part.
+
+This part implements simplified
+procedures for the acquisition of
+noncommercial products and services
+valued at or below the simplified
+acquisition threshold (SAT) in
+accordance with 41 U.S.C. 1901–1903,
+1905, and 3305.
+13.001
+
+Applicability.
+
+(a) The procedures in this part may be
+used only if—
+(1) Unable to acquire products and
+services from mandatory sources and
+existing contracts according to part 8;
+and
+(2) There are no commercial products
+or commercial services that can satisfy
+the agency’s needs (see part 12).
+(b) Follow the procedures in this part
+when procuring noncommercial
+products and services valued at greater
+than the micro-purchase threshold
+(MPT) but at or below the SAT, except—
+(1) When procuring architect-
+engineering services, follow the short
+selection process at 36.202–4;
+(2) When procuring construction as a
+noncommercial service, comply with
+the requirements in part 36 for
+construction contracts; and
+(3) When procuring research and
+development, use the procedures in this
+part in conjunction with the procedures
+in part 35, as appropriate.
+
+PO 00000
+
+(c) Do not divide a requirement
+valued over the SAT merely to permit
+use of the procedures in this part.
+(d) Go to https://www.acquisition.gov/
+inapplicablelaws for the lists of laws
+that do not apply to acquisitions valued
+at or below the SAT (41 U.S.C. 1905).
+Subpart 13.1—Presolicitation
+
+Subpart 13.1—Presolicitation
+13.101 Competition.
+13.102 Small business.
+13.103 Quality assurance.
+
+13.000
+
+59427
+
+Frm 00023
+
+Fmt 4701
+
+Sfmt 4702
+
+Competition.
+
+(a) Agencies must promote
+competition to the maximum extent
+practicable when procuring
+noncommercial products and services
+valued at or below the SAT.
+(b) Document the decision and the
+basis for the decision to conduct a sole
+source acquisition or to require brand
+name specifications without allowing
+for products with equivalent
+specifications (‘‘brand name or equal’’).
+13.102
+
+Small business.
+
+Acquisitions of supplies or services
+that have an anticipated dollar value
+above the MPT, but at or below the SAT,
+must be set aside for small business
+concerns in accordance with 19.104–1.
+Include the North American Industry
+Classification System (NAICS) code and
+small business size standard in the
+solicitation.
+13.103
+
+Quality assurance.
+
+Generally, inspection and acceptance
+should be at destination. Inspection at
+the contractor’s location should be
+specified only if required by 46.404.
+Subpart 13.2—Solicitation, Evaluation,
+and Award
+13.201
+
+Solicitation.
+
+(a) General. The simplified
+procedures described at 12.201–1 for
+issuing requests for quotations (RFQs)
+also apply to noncommercial
+acquisitions. Agencies are encouraged to
+use additional innovative approaches
+and may leverage the other flexibilities
+identified in that section; however, if
+using blanket purchase agreements
+(BPAs), the maximum value of each
+individual purchase under a BPA may
+not exceed the SAT.
+(b) Forms and formats.
+(1) Use the Standard Form (SF) SF 18,
+Request for Quotations, and Optional
+Form (OF) 336, Continuation Sheet, to
+prepare the solicitation. The solicitation
+should be organized as follows:
+(i) SF 18 and, if necessary, the OF
+336.
+(ii) Applicable contract clauses.
+(iii) Any contract documents,
+exhibits, or attachments.
+(iv) Applicable solicitation
+provisions.
+(2) Agencies may use the form and
+format prescribed in part 36, when
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

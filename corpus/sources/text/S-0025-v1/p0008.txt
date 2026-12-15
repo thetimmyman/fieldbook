@@ -1,0 +1,52 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+Middle Tier Acquisition
+
+Programs expected to exceed $100 million
+in acquisition expenditures over the
+Middle Tier Acquisition period
+
+(2) $20 million.
+Table 2 to Paragraph (a)(2)
+Acquisition Pathway
+Major Capability Acquisition
+Software Pathway
+Defense Business Systems
+Services
+Middle Tier Acquisition
+Urgent Capability Acquisition
+Other Acquisition Programs
+
+Program Criteria
+If required by the cost and software data
+reporting plan approval authority
+
+(b) This subpart also applies to contracts supporting any other program that is
+expected to exceed $100 million and is determined to be high-risk or of high-technical
+interest by the cost and software data reporting (CSDR) plan approval authority.
+234.7102 Policy.
+The CSDR requirements are specified in DoD Instruction (DoDI) 5000.73, Cost Analysis
+Guidance and Procedures, and are mandatory for acquisitions as specified in DoDI
+5000.02, Operation of the Adaptive Acquisition Framework. Additional CSDR
+requirements are specified in DoD Manual (DoDM) 5000.04, Cost and Software Data
+Reporting.
+234.7103 Waiver.
+(a) The CSDR requirements identified in this subpart may be waived only by the
+Office of the Secretary of Defense, Director of Cost Assessment and Program Evaluation
+(see 10 U.S.C. 3227(c)).
+(b) See PGI 234.7103 for contact information for the Cost Assessment and Program
+Evaluation office.
+234.7104 Procedures.
+(a) If an indefinite-delivery contract is awarded, the contracting officer must ensure
+the applicability of CSDR requirements is specified at the task order or delivery order
+level.
+(b) Prior to the issuance of a solicitation, the contracting officer must obtain from
+the program manager, or other official responsible for the program, written
+documentation that preaward requirements of DoDM 5000.04 have been met or include
+a signed CSDR waiver in the contract file.
+
+Page 5 of 16
+

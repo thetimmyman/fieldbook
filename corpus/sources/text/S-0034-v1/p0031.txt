@@ -1,0 +1,234 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37580
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+(2) Non-Economy Act acquisitions
+completed under other statutory
+authorities (e.g., General Services
+Administration Federal Supply
+Schedules in subpart 8.4 and
+Governmentwide acquisition contracts
+(GWACs)).
+Invoice means a contractor’s bill or
+written request for payment under the
+contract for supplies delivered or
+services performed (see also ‘‘proper
+invoice’’).
+Irrevocable letter of credit means a
+written commitment by a federally
+insured financial institution to pay all
+or part of a stated amount of money,
+until the expiration date of the letter,
+upon the Government’s (the beneficiary)
+presentation of a written demand for
+payment. Neither the financial
+institution nor the offeror/contractor can
+revoke or condition the letter of credit.
+Labor surplus area means a
+geographical area identified by the
+Department of Labor in accordance with
+20 CFR part 654, subpart A, as an area
+of concentrated unemployment or
+underemployment or an area of labor
+surplus.
+Labor surplus area concern means a
+concern that together with its first-tier
+subcontractors will perform
+substantially in labor surplus areas.
+Performance is substantially in labor
+surplus areas if the costs incurred under
+the contract on account of
+manufacturing, production, or
+performance of appropriate services in
+labor surplus areas exceed 50 percent of
+the contract price.
+Latent defect means a defect that
+exists at the time of acceptance but
+cannot be discovered by a reasonable
+inspection.
+Line item means the basic structural
+element in a procurement instrument
+that describes and organizes the
+required product or service for pricing,
+delivery, inspection, acceptance,
+invoicing, and payment. The use of the
+term ‘‘line item’’ includes ‘‘subline
+item,’’ as applicable.
+Line item number means either a
+numeric or alphanumeric format to
+identify a line item.
+Major disaster means any natural
+catastrophe (including any hurricane,
+tornado, storm, high water, winddriven
+water, tidal wave, tsunami, earthquake,
+volcanic eruption, landslide, mudslide,
+snowstorm, or drought), or regardless of
+cause, any fire, flood, or explosion, in
+any part of the United States, which, in
+the determination of the President,
+causes damage of sufficient severity and
+magnitude to warrant major disaster
+assistance under the Stafford Act to
+supplement the efforts and available
+resources of States, local governments,
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+and disaster relief organizations in
+alleviating the damage, loss, hardship,
+or suffering caused thereby (42 U.S.C.
+5122).
+Major system means that combination
+of elements that will function together
+to produce the capabilities required to
+fulfill a mission need. The elements
+may include hardware, equipment,
+software, or any combination thereof,
+but exclude construction or other
+improvements to real property. A
+system is a major system if—
+(1) The Department of Defense is
+responsible for the system and the total
+expenditures for research, development,
+test, and evaluation for the system are
+estimated to be more than $275 million
+based on Fiscal Year 2024 constant
+dollars or the eventual total expenditure
+for the acquisition exceeds $1.3 billion
+based on Fiscal Year 2024 constant
+dollars (or any update of these
+thresholds based on a more recent fiscal
+year, as specified in the DoD Instruction
+5000.85, ‘‘Major Capability
+Acquisition’’);
+(2) A civilian agency is responsible for
+the system and total expenditures for
+the system are estimated to exceed $2
+million or the dollar threshold for a
+‘‘major system’’ established by the
+agency, whichever is greater; or
+(3) The system is designated a ‘‘major
+system’’ by the head of the agency
+responsible for the system (10 U.S.C.
+3041 and 41 U.S.C. 109).
+Manufactured end product means any
+end product in product and service
+codes (PSC) 1000–9999, except—
+(1) PSC 5510, Lumber and Related
+Basic Wood Materials;
+(2) Product or service group (PSG) 87,
+Agricultural Supplies;
+(3) PSG 88, Live Animals;
+(4) PSG 89, Subsistence;
+(5) PSC 9410, Crude Grades of Plant
+Materials;
+(6) PSC 9430, Miscellaneous Crude
+Animal Products, Inedible;
+(7) PSC 9440, Miscellaneous Crude
+Agricultural and Forestry Products;
+(8) PSC 9610, Ores;
+(9) PSC 9620, Minerals, Natural and
+Synthetic; and
+(10) PSC 9630, Additive Metal
+Materials.
+Market research means collecting and
+analyzing information about capabilities
+within the market to satisfy agency
+needs.
+Master solicitation means a document
+containing special clauses and
+provisions that have been identified as
+essential for the acquisition of a specific
+type of supply or service that is
+acquired repetitively.
+May denotes the permissive.
+However, the words ‘‘no person may
+
+PO 00000
+
+Frm 00032
+
+Fmt 4701
+
+Sfmt 4702
+
+. . .’’ means that no person is required,
+authorized, or permitted to do the act
+described.
+Micro-purchase means an acquisition
+of supplies or services, the aggregate
+amount of which does not exceed the
+micro-purchase threshold when using
+the procedures in subpart 12.4.
+Micro-purchase threshold (MPT)
+means $15,000, except it means—
+(1) For acquisitions of construction
+subject to 40 U.S.C. chapter 31,
+subchapter IV, Wage Rate Requirements
+(Construction), $2,000;
+(2) For acquisitions of services subject
+to 41 U.S.C. chapter 67, Service Contract
+Labor Standards, $2,500;
+(3) For acquisitions of supplies or
+services that, as determined by the head
+of the agency, are to be used to support
+a contingency operation; to facilitate
+defense against or recovery from cyber,
+nuclear, biological, chemical or
+radiological attack; to support a request
+from the Secretary of State or the
+Administrator of the United States
+Agency for International Development
+to facilitate provision of international
+disaster assistance pursuant to 22 U.S.C.
+2292 et seq.; or to support response to
+an emergency or major disaster (42
+U.S.C. 5122), as described in
+13.201(g)(1), except for construction
+subject to 40 U.S.C. chapter 31,
+subchapter IV, Wage Rate Requirements
+(Construction) (41 U.S.C. 1903)—
+(i) $25,000 in the case of any contract
+to be awarded and performed, or
+purchase to be made, inside the United
+States; and
+(ii) $40,000 in the case of any contract
+to be awarded and performed, or
+purchase to be made, outside the United
+States; and
+(4) For acquisitions of supplies or
+services from institutions of higher
+education (20 U.S.C. 1001(a)) or related
+or affiliated nonprofit entities, or from
+nonprofit research organizations or
+independent research institutes—
+(i) $15,000; or
+(ii) A higher threshold, as determined
+appropriate by the head of the agency
+and consistent with clean audit findings
+under 31 U.S.C. chapter 75,
+Requirements for Single Audits; an
+internal institutional risk assessment; or
+State law.
+Multi-agency contract means a task-
+order or delivery-order contract
+established by one agency for use by
+Government agencies to obtain supplies
+and services, consistent with the
+Economy Act (see 17.502–2). Multi-
+agency contracts include contracts for
+information technology established
+pursuant to 40 U.S.C. 11314(a)(2).
+Multiple-award contract (MAC) means
+a contract that is—
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

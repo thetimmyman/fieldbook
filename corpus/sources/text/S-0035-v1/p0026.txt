@@ -1,0 +1,245 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+evaluation factors such as technical
+excellence, management capability,
+personnel qualifications, prior
+experience, past performance, and
+compliance with RFP requirements (10
+U.S.C. 3206(c)(1)(A) and 41 U.S.C.
+3306(c)(1)(A)).
+(3) Past performance.
+(i) Past performance must be
+evaluated in every competitive source
+selection, unless the contracting officer
+documents the reason past performance
+is not an appropriate evaluation factor
+for the acquisition. This evaluation is
+separate from the responsibility
+determination required under part 9.
+(ii) The RFP must—
+(A) Describe the general approach for
+evaluating past performance
+information, including evaluating
+offerors with no relevant performance
+history; and
+(B) Provide offerors an opportunity to:
+identify past or current contracts
+(including Federal, State, and local
+government, private sector, and other
+contracts) for efforts similar to the
+Government requirement, and provide
+information on problems encountered
+on the identified contracts and the
+offeror’s corrective actions.
+(c) Situational factors. For
+competitive RFPs that are not set aside
+for small business concerns, but involve
+consolidation or bundling, and offer a
+significant opportunity for
+subcontracting, include—
+(1) A factor to evaluate past
+performance indicating the extent to
+which the offeror attained applicable
+goals for small business participation
+under contracts that required
+subcontracting plans (15 U.S.C.
+637(d)(4)(G)(ii)); and
+(2) A factor to evaluate the proposed
+small business subcontracting
+participation in the subcontracting plan
+(15 U.S.C. 637(d)(4)(G)(i)).
+(d) Factor importance. In addition to
+stating the relative importance of each
+evaluation factor, and unless the
+exception at paragraph (b)(1)(ii) of this
+section applies, the RFP must also state,
+at a minimum, whether all evaluation
+factors other than cost or price, when
+combined, are—
+(1) Significantly more important than
+cost or price;
+(2) Approximately equal to cost or
+price; or
+(3) Significantly less important than
+cost or price (10 U.S.C. 3206(c)(1)(C)
+and 41 U.S.C. 3306(c)(1)(C)).
+15.104
+
+Other considerations.
+
+15.104–1
+
+Oral presentations.
+
+(a) Oral presentations may be used as
+a substitute for requesting portions of a
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+written proposal information from
+offerors. Information on an offeror’s
+capability, past performance, work
+plans or approaches, staffing resources,
+transition plans, or sample tasks can be
+suitable for oral presentations.
+(b) Oral presentations may occur at
+any time during the source selection
+process. When requesting oral
+presentations, the RFP must provide
+offerors with the necessary information
+to prepare and provide the presentation.
+15.104–2
+
+Negotiations disclosure.
+
+Competitive RFPs must advise
+offerors whether the Government
+intends to evaluate proposals and award
+a contract with or without conducting
+negotiations with offerors whose
+proposals have been determined to be
+within the competitive range (10 U.S.C.
+3206(b)(2)(B)(i) and 41 U.S.C.
+3306(b)(2)(B)(i)). FAR provision 52.215–
+1, Instructions to Offerors-Competitive
+Acquisition, and its Alternate I, contain
+this disclosure.
+15.104–3 Limitation on tiered evaluations
+for multiple award contracts.
+
+When soliciting for a multiple award
+contract, agencies must not create a
+tiered or cascading evaluation of small
+business offers, as described in 13 CFR
+125.2, unless the agency has statutory
+authority to do so.
+15.104–4
+
+Request for cost or pricing data.
+
+(a) Required information. In
+accordance with 15.402(a), the RFP
+must state—
+(1) Whether certified cost or pricing
+data are required;
+(2) That, in lieu of submitting certified
+cost or pricing data, the offeror may
+submit a request for exception from the
+requirement to submit certified cost or
+pricing data;
+(3) Any requirement for data other
+than certified cost or pricing data,
+including a description of the data
+needed, the format required for
+submission, and the access to records
+needed to permit an adequate
+evaluation of the proposed price in
+accordance with 15.403–1; and
+(4) The requirement for necessary
+preaward or postaward access to
+offeror’s records.
+(b) Format for submission of data.
+(1) Certified cost or pricing data.
+Contracting officers may require
+submission of certified cost or pricing
+data in the format indicated in Table
+15–1 at 15.408–2, specify an alternative
+format, or permit submission in the
+contractor’s format, unless the data are
+required to be submitted on one of the
+termination forms specified in part 49.
+(i) Offerors must describe any forward
+pricing rate agreements (FPRA) or other
+
+PO 00000
+
+Frm 00027
+
+Fmt 4701
+
+Sfmt 4702
+
+59431
+
+advance agreements in each specific
+pricing proposal to which the rates
+apply and identify the latest cost or
+pricing data already submitted in
+accordance with the FPRA.
+(ii) Data supporting FPRAs, other
+advanced agreements, or final indirect
+cost proposals must be submitted in a
+form acceptable to the contracting
+officer.
+(2) Data other than certified cost or
+pricing data. Data may be submitted in
+the offeror’s own format unless the
+contracting officer decides that use of a
+specific format is essential for
+evaluating and determining that the
+price is fair and reasonable and the
+format has been described in the RFP.
+15.104–5
+
+Make-or-buy program.
+
+(a) General.
+(1) A make-or-buy program is the part
+of a contractor’s written plan for a
+contract that identifies those major
+items to be produced or work efforts to
+be performed in the prime contractor’s
+facilities and those to be subcontracted.
+(2) The Government may choose to
+review and agree on the offeror’s make-
+or-buy program when necessary to
+ensure negotiation of reasonable
+contract prices, satisfactory
+performance, or implementation of
+socioeconomic policies.
+(b) Acquisitions requiring make-or-
+buy programs.
+(1) Contracting officers may require
+offerors to submit make-or-buy program
+plans for acquisitions requiring certified
+cost or pricing data whose estimated
+value is $20 million or more, except
+when the proposed contract is for
+research or development and, if
+prototypes or hardware are involved, no
+significant follow-on production is
+anticipated.
+(2) Only require offerors to submit
+make-or-buy programs for acquisitions
+whose estimated value is under $20
+million if—
+(i) It is determined that the
+information is necessary; and
+(ii) The reasons are documented in
+the contract file.
+(c) RFP requirements. When offerors
+must submit proposed make-or-buy
+programs, the RFP must include—
+(1) A statement that the program and
+required supporting information must
+accompany the proposal; and
+(2) A description of factors to be used
+in evaluating the proposed program.
+(d) Required information from
+offerors.
+(1) To facilitate an evaluation in
+accordance with 15.405–2, the
+information required from an offeror
+about a make-or-buy program must—
+(i) Be confined to those major items or
+work efforts that normally would
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

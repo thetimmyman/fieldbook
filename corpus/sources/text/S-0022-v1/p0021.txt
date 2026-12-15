@@ -1,0 +1,45 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(c) Policy.
+(1) The contracting officer must—
+(i) Insert the clause at 252.215-7002, Cost Estimating System
+Requirements, to apply the disclosure, maintenance, and review requirements to
+large business contractors meeting the criteria in paragraph (b)(2)(i) of this section,
+(ii) Consider whether to apply the disclosure, maintenance, and review
+requirements to large business contractors under paragraph (b)(2)(ii) of this section,
+and
+(iii) Not apply the disclosure, maintenance, and review requirements to
+other than large business contractors.
+(2) The cognizant contracting officer, in consultation with the auditor, for
+contractors subject to paragraph (b)(2) of this section, must—
+(i) Determine the acceptability of the disclosure and approve or
+disapprove the system, and
+(ii) Pursue correction of any weaknesses or deficiencies.
+(3) The auditor conducts estimating system reviews.
+(4) An acceptable system must provide for the use of appropriate source
+data, utilize sound estimating techniques and good judgment, maintain a consistent
+approach, and adhere to established policies and procedures.
+(5) In evaluating the acceptability of a contractor's estimating system, the
+contracting officer, in consultation with the auditor, must determine whether the
+contractor's estimating system complies with the system criteria for an acceptable
+estimating system as prescribed in the clause at 252.215-7002, Cost Estimating
+System Requirements.
+(d) Disposition of findings—
+(1) Reporting of findings. The auditor must document findings and
+recommendations in a report to the contracting officer. If the auditor identifies any
+material weaknesses, the report must describe the underlying deficiencies in
+sufficient detail to ensure the contracting officer understands the weaknesses or
+deficiencies.
+(2) Initial determination.
+(i) Review all findings and recommendations and, if there are no
+material weaknesses, promptly notify the contractor, in writing, that the
+contractor's estimating system is acceptable and approved; or
+(ii) If there are one or more material weaknesses due to the contractor’s
+failure to meet one or more of the estimating system criteria in the clause at
+252.215-7002, the contracting officer must—
+Page 19 of 67
+

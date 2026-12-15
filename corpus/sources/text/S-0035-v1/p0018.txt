@@ -1,0 +1,250 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+(ii) If the contract only allows for
+orders on a time-and-materials or labor-
+hour basis, the D&F described in
+paragraph (b)(1) of this section is
+required only for the basic contract. It
+must explain why providing for an
+alternative firm-fixed-price or fixed-
+price with economic price adjustment
+pricing structure for orders is not
+practicable, and an official at least one
+level above the contracting officer must
+approve it.
+(d) Prohibition on use of cost-
+reimbursement contracts. Do not use
+any cost-reimbursement contract type to
+procure commercial products or
+commercial services. However, line
+items for incidental expenses, such as
+travel, may be included in the contract
+if they provide for reimbursement based
+on actual costs and include a not-to-
+exceed amount.
+(e) Executive Order 14402
+justification. Follow the procedures in
+16.104 when using other than a firm-
+fixed-price or fixed-price with economic
+price adjustment contract type.
+12.105
+
+Quality requirements.
+
+(a) Quality assurance. To the
+maximum extent practicable, allow a
+contractor under a commercial products
+acquisition to use its existing quality
+assurance system to inspect or test
+commercial products before the
+contractor presents the products to the
+Government for acceptance. Rely on the
+contractor to accomplish all inspection
+and testing needed to ensure that
+commercial services conform to contract
+requirements before the contractor
+presents the services to the Government.
+(b) Warranties. To the maximum
+extent practicable, take advantage of
+commercial warranties, including
+extended warranties, and use those
+warranties for the repair and
+replacement of commercial products
+and commercial services.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+12.106
+
+Technical data.
+
+consistent with Federal law and
+otherwise satisfy the Government’s
+needs. Generally, offerors and
+contractors must not be required to—
+(1) Furnish technical information
+related to commercial computer
+software or commercial computer
+software documentation that is not
+customarily provided to the public
+except for information documenting the
+specific modifications made at
+Government expense to such software or
+documentation to meet the requirements
+of the solicitation; or
+(2) Relinquish to, or otherwise
+provide, the Government rights to use,
+modify, reproduce, release, perform,
+display, or disclose commercial
+computer software or commercial
+computer software documentation
+except as mutually agreed to by the
+parties.
+(b) With regard to commercial
+computer software and commercial
+computer software documentation, the
+Government should have only those
+rights specified in the license
+incorporated into the contract. For
+additional guidance regarding the use
+and negotiation of license agreements
+for commercial computer software, see
+part 27.
+12.108
+
+Government financing may be offered
+if buyer financing is a customary market
+practice for a commercial product or
+commercial service. See part 32 for
+contract financing policies and
+procedures.
+12.109
+
+Subpart 12.2—Solicitation, Evaluation,
+and Award
+12.200
+
+12.107
+
+12.201
+
+Computer software.
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+Cost Accounting Standards.
+
+CAS do not apply to contracts or
+subcontracts for the acquisition of
+commercial products or commercial
+services, except as provided in
+12.001(b).
+
+Presume that technical data delivered
+under a contract for commercial
+products was developed exclusively at
+private expense. Acquire only the
+technical data and the rights in that data
+customarily provided to the public with
+a commercial product or process. When
+a contract for commercial products
+requires the delivery of technical data,
+see part 27 for provisions and clauses to
+delineate rights in the technical data.
+(a) Commercial computer software or
+commercial computer software
+documentation must be acquired under
+licenses customarily provided to the
+public to the extent such licenses are
+
+Contract financing.
+
+Applicability.
+
+(a) Acquire commercial products and
+commercial services from mandatory
+sources and existing contracts according
+to part 8. If not, use the streamlined
+procedures for solicitation, evaluation,
+and award in this subpart.
+(b) When procuring construction as a
+commercial service, use the procedures
+in part 36 in conjunction with the
+procedures in this part.
+Solicitation procedures.
+
+12.201–1
+
+Simplified procedures.
+
+(a) Requirement. For acquisitions
+valued up to $9 million ($15 million for
+acquisitions described at 12.001(c)),
+
+PO 00000
+
+Frm 00019
+
+Fmt 4701
+
+Sfmt 4702
+
+59423
+
+issue a request for quotations (RFQ)
+followed by a purchase order.
+(b) Legal effect of quotations.
+(1) Neither a quotation nor the
+purchase order issued by the
+Government in response to a quotation
+form a binding contract. The purchase
+order is the Government’s offer to a
+supplier to buy certain products or
+services upon specified terms and
+conditions.
+(2) A binding contract is formed when
+the supplier accepts the Government’s
+offer, either by written acceptance of the
+purchase order or substantial
+performance of the purchase order. The
+contracting officer may request that the
+contractor provide written acceptance of
+the order.
+(c) Innovation. In line with 1.102,
+Guiding principles for the System,
+agencies are encouraged to use
+additional innovative approaches to the
+maximum extent practicable when
+soliciting quotations and issuing
+purchase orders to—
+(1) Reduce administrative costs and
+lead time;
+(2) Improve opportunities for small
+business concerns;
+(3) Promote efficiency and economy
+in contracting; and
+(4) Avoid unnecessary burdens for
+agencies and contractors.
+(d) Other flexibilities. The following
+are examples of flexibilities that may be
+leveraged when using simplified
+procedures:
+(1) Standing price quotation. A
+contracting officer may rely upon
+standing price quotations, as long as the
+contracting officer validates before
+award that the pricing is current and
+reasonable.
+(2) Unpriced purchase order. An
+unpriced purchase order is an order for
+supplies or services, the price of which
+is not established at the time of issuance
+of the order.
+(i) An unpriced purchase order may
+be used only when it is impractical to
+obtain pricing in advance of issuance of
+the purchase order. Examples of such
+situations include:
+(A) Repairs to equipment requiring
+disassembly to determine the nature and
+extent of repairs;
+(B) Material available from only one
+source and for which cost cannot
+readily be established; or
+(C) Supplies or services for which
+prices are known to be competitive, but
+exact prices are not known (e.g.,
+miscellaneous repair parts, maintenance
+agreements).
+(ii) When issuing an unpriced
+purchase order, include—
+(A) A realistic monetary limitation
+(either for each line item or for the total
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

@@ -1,0 +1,231 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37574
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+Certified cost or pricing data means
+‘‘cost or pricing data’’ that were required
+to be submitted in accordance with FAR
+15.403–3 and have been certified, or are
+required to be certified, in accordance
+with 15.403–4. This certification states
+that, to the best of the person’s
+knowledge and belief, the cost or
+pricing data are accurate, complete, and
+current as of a date certain before
+contract award. Cost or pricing data are
+required to be certified in certain
+procurements (10 U.S.C. chapter 271
+and 41 U.S.C. chapter 35).
+Change-of-name agreement means a
+legal instrument executed by the
+contractor and the Government that
+recognizes the legal change of name of
+the contractor without disturbing the
+original contractual rights and
+obligations of the parties.
+Change order means a written order,
+signed by the contracting officer,
+directing the contractor to make a
+change that the Changes clause
+authorizes the contracting officer to
+order without the contractor’s consent.
+Chief Acquisition Officer means an
+executive level acquisition official
+responsible for agency performance of
+acquisition activities and acquisition
+programs created pursuant to 41 U.S.C.
+1702.
+Chief of mission means the principal
+officer in charge of a diplomatic mission
+of the United States or of a United States
+office abroad which is designated by the
+Secretary of State as diplomatic in
+nature, including any individual
+assigned under section 502(c) of the
+Foreign Service Act of 1980 (Public Law
+96–465) to be temporarily in charge of
+such a mission or office.
+Claim means a written demand or
+written assertion by one of the
+contracting parties seeking, as a matter
+of right, the payment of money in a sum
+certain, the adjustment or interpretation
+of contract terms, or other relief arising
+under or relating to the contract.
+However, a written demand or written
+assertion by the contractor seeking the
+payment of money exceeding $100,000
+is not a claim under 41 U.S.C. chapter
+71, Contract Disputes, until certified as
+required by the statute. A voucher,
+invoice, or other routine request for
+payment that is not in dispute when
+submitted is not a claim. The
+submission may be converted to a claim,
+by written notice to the contracting
+officer, if it is disputed either as to
+liability or amount or is not acted upon
+in a reasonable time.
+Classified acquisition means an
+acquisition in which offerors must have
+access to classified information to
+properly submit an offer or quotation, to
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+understand the performance
+requirements, or to perform the contract.
+Classified contract means any
+contract in which the contractor or its
+employees must have access to
+classified information during contract
+performance. A contract may be a
+classified contract even though the
+contract document itself is unclassified.
+Classified information means any
+knowledge that can be communicated or
+any documentary material, regardless of
+its physical form or characteristics,
+that—
+(1)(i) Is owned by, is produced by or
+for, or is under the control of the United
+States Government; or
+(ii) Has been classified by the
+Department of Energy as privately
+generated restricted data following the
+procedures in 10 CFR 1045.21; and
+(2) Must be protected against
+unauthorized disclosure according to
+Executive Order 12958, Classified
+National Security Information, April 17,
+1995, or classified in accordance with
+the Atomic Energy Act of 1954.
+Cognizant Federal agency means the
+Federal agency that, on behalf of all
+Federal agencies, is responsible for
+establishing final indirect cost rates and
+forward pricing rates, if applicable, and
+administering cost accounting standards
+for all contracts in a business unit.
+Combatant commander means the
+commander of a unified or specified
+combatant command established in
+accordance with 10 U.S.C. 161.
+Commercial and Government Entity
+(CAGE) code means—
+(1) An identifier assigned to entities
+located in the United States or its
+outlying areas by the Defense Logistics
+Agency (DLA) Commercial and
+Government Entity (CAGE) Branch to
+identify a commercial or government
+entity by unique location; or
+(2) An identifier assigned by a
+member of the North Atlantic Treaty
+Organization (NATO) or by the NATO
+Support and Procurement Agency
+(NSPA) to entities located outside the
+United States and its outlying areas that
+the DLA Commercial and Government
+Entity (CAGE) Branch records and
+maintains in the CAGE master file. This
+type of code is known as a NATO CAGE
+(NCAGE) code.
+Commercial component means any
+component that is a commercial
+product.
+Commercial computer software means
+software developed or regularly used for
+nongovernmental purposes which—
+(1) Has been sold, leased, or licensed
+to the public;
+(2) Has been offered for sale, lease, or
+license to the public;
+
+PO 00000
+
+Frm 00026
+
+Fmt 4701
+
+Sfmt 4702
+
+(3) Has not been offered, sold, leased,
+or licensed to the public but will be
+available for commercial sale, lease, or
+license in time to satisfy the delivery
+requirements of this contract; or
+(4) Satisfies a criterion expressed in
+paragraph (1), (2), or (3) of this
+definition and would require only
+minor modification to meet the
+requirements of this contract.
+Commercial product means—
+(1) A product, other than real
+property, that is of a type customarily
+used by the general public or by
+nongovernmental entities for purposes
+other than governmental purposes (i.e.,
+purposes that are not unique to a
+government), and—
+(i) Has been sold, leased, or licensed
+to the general public; or
+(ii) Has been offered for sale, lease, or
+license to the general public;
+(2) A product that evolved from a
+product described in paragraph (1) of
+this definition through advances in
+technology or performance and that is
+not yet available in the commercial
+marketplace, but will be available in the
+commercial marketplace in time to
+satisfy the delivery requirements under
+a Government solicitation;
+(3) A product that would satisfy a
+criterion expressed in paragraph (1) or
+(2) of this definition, except for—
+(i) Modifications of a type customarily
+available in the commercial
+marketplace; or
+(ii) Minor modifications of a type not
+customarily available in the commercial
+marketplace made to meet Federal
+Government requirements. A minor
+modification does not significantly alter
+the function or essential physical
+characteristics of an item or component,
+or change the purpose of a process.
+(4) Any combination of products
+meeting the requirements of paragraph
+(1), (2), or (3) of this definition that are
+of a type customarily combined and
+sold in combination to the general
+public;
+(5) A product, or combination of
+products, referred to in paragraphs (1)
+through (4) of this definition, even
+though the product, or combination of
+products, is transferred between or
+among separate divisions, subsidiaries,
+or affiliates of a contractor; or
+(6) A nondevelopmental item-
+developed exclusively at private
+expense and sold in substantial
+quantities, on a competitive basis, to
+multiple State and local governments or
+to multiple foreign governments.
+Commercial service means—
+(1) Installation services, maintenance
+services, repair services, training
+services, and other services if—
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

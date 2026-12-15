@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(v) Acquisitions of architect-engineer services (see FAR 36.102-2);
+(vi) Acquisitions under a commercial solutions opening pursuant to
+subpart 212.70; or
+(vii) Acquisitions of commercial products and commercial services using
+FAR part 12 procedures.
+(2) An exception in paragraph (d)(1) of this section does not eliminate the
+need for the contracting officer to seek maximum practicable competition and to
+ensure that the price is fair and reasonable.
+(e) Waiver.
+(1) The head of the contracting activity is authorized to waive the
+requirement at 215.202-71(b) to resolicit for an additional period of at least 30 days.
+(2) This waiver authority cannot be delegated below one level above the
+contracting officer.
+(f) Solicitation provision. Insert the provision at 252.215-7007, Notice of Intent
+to Resolicit, in competitive solicitations that will be solicited for fewer than 30 days,
+unless an exception at 215.202-71(d) applies or the requirement is waived in
+accordance with 215.202-71(e).
+215.204-2 Competitive negotiations.
+(a) General. For acquisitions with an estimated value of $100 million or more,
+contracting officers should conduct negotiations. Follow the procedures at FAR
+15.204.
+215.206-1 Preaward notices.
+If the Government exercises the authority provided in 240.271-6, the notifications to
+unsuccessful offerors must not reveal any information that is determined to be
+withheld from disclosure in accordance with 10 U.S.C. 3252 (see 240.271).
+215.207-2 Award notice.
+If the Government exercises the authority provided in 240.271-6, the notifications to
+unsuccessful offerors must not reveal any information that is determined to be
+withheld from disclosure in accordance with 10 U.S.C. 3252 (see 240.271).
+SUBPART 215.3—POSTAWARD
+215.301 Postaward debriefing of offerors.
+215.301-70 Debriefing process.
+(a) Notwithstanding FAR 15.301-1(b), when requested by a successful or
+unsuccessful offeror, a written or oral debriefing is required for contract awards
+valued at $15 million or more (section 818 of the National Defense Authorization
+Act (NDAA) for Fiscal Year (FY) 2018 (Pub. L. 115-91).
+Page 16 of 67
+

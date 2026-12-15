@@ -1,0 +1,49 @@
+1
+1.1
+
+INTRODUCTION
+PURPOSE OF GUIDE
+Earned Value Management (EVM) is a widely accepted industry best practice for program
+management, used across the Department of Defense (DoD), the Federal Government, and the
+commercial sector. Government and industry program managers use EVM as a program
+management tool to provide joint situational awareness of program status and to assess the cost,
+schedule, and technical performance of programs for proactive course correction. An EVM
+System (EVMS) is the management control system that integrates a program’s work scope,
+schedule, and budget for optimum program planning and control.
+The DoD EVMS Interpretation Guide (EVMSIG) provides the overarching DoD interpretation of
+the 27 Guidelines where an EVMS requirement is applied. It serves as the authoritative source for
+EVMS interpretive guidance and is used as the basis for the DoD to assess EVMS compliance
+with the 27 Guidelines. EVMSIG provides the DoD Strategic Intent behind each guideline for a
+compliant EVMS. As applicable, the DoD Strategic Intent section may clarify where differences
+in guideline interpretation exist for development and production type work. DoD agencies and
+organizations charged with conducting initial and continuing EVMS compliance activities will
+establish amplifying agency procedures and guidance to clarify how they are implementing this
+Guide to include the development of evaluation methods for ensuring compliance with the 27
+Guidelines. Note: Contractors may use this guide to inform their internal processes and practices
+(e.g., EVM System Description).
+
+1.2
+
+EVM POLICY
+The Office of Management and Budget Circular No. A-11 (Reference (b)) and the Federal
+Acquisition Regulation (FAR) Subpart 34.2 and Parts 234 and 52 (References (c) through (f))
+require federal Government agency contractors to establish, maintain, and use an EVMS that is
+compliant with the 27 Guidelines on all major capital asset acquisitions. Based on these federal
+regulations and the DoD Instruction 5000.85 (DoDI 5000.85) (Reference (g)), the DoD established
+the Defense Federal Acquisition Regulation Supplement (DFARS) 234.2 (Reference (h)), which
+prescribes the application of a compliant EVMS, via the DFARS 252.234-7999 EVMS clause
+(Reference (i)). When EVM reporting is contractually required, the contractor must submit to the
+Government an Integrated Program Management Data and Analysis Report (IPMDAR) (DI-
+MGMT-81861C, latest revision, or as specified by contract) (Reference (j)) to report program cost
+and schedule performance data. Hereinafter, the term “IPMDAR” is used to reference current
+IPMDAR reporting or legacy and ongoing Integrated Program Management Report (IPMR) or
+Contract Performance Report/Integrated Master Schedule (CPR/IMS) data item descriptions
+(DIDs). There are times in this Guide when the IMS reference is to an output of the contractor’s
+internal management system, i.e., a work product, not necessarily associated with the schedule
+components (Native Schedule File, Data Dictionary, and Schedule Performance Dataset (SPD))
+within the IPMDAR.
+In accordance with the DoD Instruction 5000.85 (Reference (g)), multiple disciplines in the
+acquisition community will use EVM to ensure sound planning and resourcing of all tasks required
+for contract performance and to manage program cost, schedule, and technical performance.
+Page 5 of 92
+

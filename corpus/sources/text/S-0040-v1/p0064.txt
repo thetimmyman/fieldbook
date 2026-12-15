@@ -1,0 +1,53 @@
+In the monthly business rhythm, work package and planning package ETCs are updated
+with hours and/or dollars, based upon the element of cost. Work package and planning
+package ETCs within a CA and SLPP ETCs are based on resources that are time-phased
+commensurate with schedule forecast dates. The critical path, near critical paths, and
+driving paths inform the Control Account Manager’s (CAM’s) prioritization of resources
+for schedule management, risk management, and facilitates resource requirements in ETC
+development (see Guidelines 6, 14, 18, and 23). During ETC development, CAMs identify
+cost, schedule, or technical risks and opportunities that may affect remaining authorized
+work (see Guideline 23).
+Differences between the Budget at Completion (BAC) and EAC result in the CA and SLPP
+Variance at Completion (VAC). At a minimum, the VAC is calculated at the control
+account and SLPP levels. An analysis of the difference should include what underlying
+elements of work caused the deviation from the BAC and what corrective actions, if any,
+are being implemented to minimize the cost overruns (see Guideline 18).
+Attributes
+
+
+
+
+
+
+
+SLPP and CA EACs reflect program progress, forecasted changes of the work
+remaining, and finish dates commensurate with remaining resources. This is supported
+by timely updates at the work package and planning package levels.
+The direct/indirect rates used for ETCs/EACs consider the latest information available.
+SLPP managers, CAMs, and program finance review and update EACs with current
+direct and indirect rates.
+CAMs and SLPP managers substantiate EAC update(s) with monthly review and
+analysis.
+Control Account and SLPP EACs are properly maintained to be timely, accurate,
+reliable, and auditable, and reflect program progress, as well as scope, schedule, and
+budget changes.
+VACs are calculated and analyzed with corrective actions at the control account (at a
+minimum).
+
+Typical Work Products
+
+
+
+
+
+
+
+Integrated Master Schedule (IMS) focused on schedule forecast dates
+Evidence of justification and timely incorporation of EAC updates
+Internal and external management reports
+Subcontractor reports containing subcontract Estimates at Completion
+Management reports from cost tool
+Schedule status from the IMS
+
+Page 64 of 92
+

@@ -1,0 +1,34 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+CBAR record to summarize unique features and aspects of the negotiation in order to
+prompt other contracting teams to inquire further to learn from their peers’ prior experience.
+(iv) If an initial indefinite-delivery indefinite-quantity (IDIQ) task or delivery order
+contract contemplates issuance of task or delivery orders that will invoke negotiated rates or
+values from the basic contract, then the business clearance record for the basic IDIQ
+contract shall be uploaded if the estimated value of the contract (e.g. ceiling price) exceeds
+the prescribed dollar threshold. To the extent individual task or delivery orders entail a
+negotiation (i.e. did not simply incorporate prices established at the basic contract level), a
+business clearance record for the individual task or delivery orders that exceed the
+prescribed dollar thresholds shall be uploaded to CBAR.
+(v) Training for the CBAR database may be found at
+https://pieetraining.eb.mil/wbt/xhtml/wbt/eda/cbar/overview.xhtml.
+PGI 215.470 Estimated data prices.
+(b)(i) The form and the provision included in the solicitation request the offeror to state
+what portion of the total price is estimated to be attributable to the production or
+development of the listed data for the Government (not to the sale of rights in the data).
+However, offerors' estimated prices may not reflect all such costs; and different offerors may
+reflect these costs in a different manner, for the following reasons:
+(A) Differences in business practices in competitive situations.
+(B) Differences in accounting systems among offerors.
+(C) Use of factors or rates on some portions of the data.
+(D) Application of common effort to two or more data items.
+(E) Differences in data preparation methods among offerors.
+(ii) Data price estimates should not be used for contract pricing purposes without
+further analysis.
+
+Page 44 of 47
+

@@ -1,0 +1,42 @@
+2.3
+
+GUIDELINE 3: INTEGRATE WBS AND OBS TO CREATE CONTROL ACCOUNTS
+EVMS Category: Organization
+EIA Standard Guideline: 2.1c
+Integrate the program work breakdown structure and organizational structure to identify
+management control points where responsibility is assigned to specific work scope.
+DoD Strategic Intent
+Purpose of Guideline: To determine responsibility for a specific scope of work and
+facilitate schedule and cost performance measurement in an Earned Value Management
+System (EVMS). The intersection of the Work Breakdown Structure (WBS) and the
+Organizational Breakdown Structure (OBS) is the point at which the control accounts are
+established and is the focal point for work authorization, management, and performance
+measurement.
+Management Value: The careful establishment of the control account structure ensures the
+proper level of management where one organization has clear responsibility for the effort.
+Establishment of control accounts should consider the complexity of the work and the
+efficiency of the organization. Control accounts are the optimal points in the Earned Value
+Management System (EVMS) where managerial control, performance measurement, and
+responsibility for corrective action exist.
+Intent of Guideline: The intersection of the lowest level WBS element and the OBS is the
+point at which control account(s) are established. That intersection is necessary to
+understand the assigned responsibility for managing, controlling, and facilitating the
+allocation of resources to the work scope and permits cost accumulation and performance
+measurement (see Figure 3: Example Integration of the WBS and OBS). For management
+control purposes, there may be one or more responsible organizations supporting a single
+WBS or multiple control accounts within one OBS element driven by scope and exit
+criteria (i.e., completion of the effort).
+Establishment of control accounts should consider the complexity of the work and the
+efficiency of the organization. Accordingly, Control Accounts should not be arbitrarily
+established at a single WBS level across the program. This structured approach assists the
+program manager with assigning responsibility and authority for performing the work
+scope contained in the WBS. Each control account has a corresponding Control Account
+Manager (CAM), who is responsible for ensuring the accomplishment of work in the
+control account and is the focal point of management control. Through a coding structure,
+control accounts have unique identifiers (UIDs) enabling inter-relationships between the
+budgeting, scheduling and cost accumulation processes (charge numbers) which ensure
+correct assignment within a single WBS element and organizational structure (see
+Guidelines 4, 5, and 15).
+
+Page 14 of 92
+

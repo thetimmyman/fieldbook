@@ -1,0 +1,48 @@
+CAM Chapter 9
+updates, ensuring accountability at the point of the actual pricing action.
+c. The DCAA auditor plays a crucial role throughout the FPRA lifecycle, from evaluation to
+monitoring. The auditor's primary responsibility is to ensure consistent and thorough audit
+treatment. When evaluating a contractor's FPRA proposal, the auditor must assess the
+reasonableness of the projected business volume, allocation bases, and indirect costs. This
+involves verifying that the contractor's estimating practices comply with their disclosed
+accounting practices and that the data is current, accurate, and complete. The evaluation must
+also consider the contractor's historical performance, internal controls, and any outstanding
+estimating system deficiencies.
+d. Once an FPRA is in place, the DCAA auditor continuously monitors the rates. This
+involves periodically comparing the agreed-upon rates with the contractor's actual rates to
+identify any significant variances. If unfavorable trends emerge, the auditor should notify the
+ACO and may recommend that the contractor submit a revised FPRA proposal. The auditor is
+also an active participant in the negotiation process, providing support to the ACO in developing
+the government's objective and attending negotiation conferences. If an auditor later finds that
+rates should have been revised due to significant changes to reflect more accurate, complete, or
+current certified cost or pricing data, pricing actions using the rates should be subject to a
+Truthful Cost or Pricing Data (TIN) audit.
+
+9-1300 Should-Cost Team Reviews **
+A should-cost team review is a specialized, multi-disciplined contract cost analysis technique
+governed by FAR 15 and DFARS 215 (for defense acquisitions) where an integrated multi-
+functional team of Government contracting, contract administration, pricing, audit, and
+engineering representatives evaluates a contractor’s manufacturing, engineering, and
+management processes to determine what a program should cost under conditions of optimal
+efficiency and economy rather than relying on historical actuals. Within this framework,
+DCAA provides critical audit and advisory support by verifying historical baseline costs,
+evaluating indirect rate structures and forward pricing rate proposals, assessing CAS compliance,
+and validating the financial integrity of contractor data to provide the Contracting Officer with an
+objective, defensible pre-negotiation objective. The two types of should cost reviews are
+Program Should Cost which evaluates significant cost elements associated with production of
+major systems, and Overhead Should Cost Review which evaluates indirect costs and used as
+part of negotiations of an FPRA with the contractor.
+
+9-1400 Defense Security Cooperation Agency Compliance **
+9-1401 Introduction **
+This section explains: (i) the role of the Defense Security Cooperation Agency (DSCA) in
+foreign military financing, (ii) the auditor’s role in evaluating contractor proposals under the
+Foreign Military Financing (FMF) program, and (iii) and the auditor’s role in evaluating
+contractor compliance with DSCA’s financing terms and conditions under the FMF
+Program. These terms and conditions are presented in the Contractor’s Certification and
+Agreement.
+9-1402 Types of Foreign Military Financing **
+a. DSCA’s basic responsibilities are explained in its Security Assistance Management
+
+Page 23 of 28
+

@@ -1,0 +1,240 @@
+59420
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+(b) When a commercial product or
+commercial service meets an agency’s
+needs and is available on an existing
+contract or Blanket Purchase Agreement
+(BPA) awarded for Governmentwide use
+(such as the Federal Supply Schedule
+(FSS), governmentwide acquisition
+contracts, or other indefinite-delivery,
+indefinite-quantity contracts), the
+agency must—
+(1) Use the existing contract or BPA
+to buy the product or service if it has
+been designated by the Office of Federal
+Procurement Policy (OFPP) as a
+‘‘required use’’ contract or BPA, unless
+the Senior Procurement Executive
+provides an exception (e.g., because the
+contract’s terms and conditions, scope,
+or performance period do not meet the
+agency’s needs);
+(2) If there is no suitable ‘‘required
+use’’ contract or BPA to meet the
+agency’s needs, consider using the
+existing contract or BPA to buy the
+product or service if it has been
+designated by OFPP as a ‘‘best in class’’
+contract or BPA; and
+(3) If there is no suitable ‘‘required
+use’’ or ‘‘best in class’’ contract or BPA
+to meet the agency’s needs, consider
+using the existing contract or BPA
+awarded for Governmentwide use before
+establishing a new contract for the
+commercial products and/or
+commercial services.
+(c) Agencies should also consider the
+use of shared services to fulfill
+requirements. A shared service is a
+business or mission function provided
+by one agency for consumption by
+multiple other agencies, either within or
+between Federal agencies (e.g., the stock
+programs of the General Services
+Administration (GSA) (see 41 CFR 101–
+26.3), the Defense Logistics Agency
+(DLA) (see 41 CFR 101–26.6), and the
+Department of Veterans Affairs (VA)
+(see 41 CFR 101–26.704)).
+8.105 Contractor use of Government
+supply sources.
+
+When authorizing contractors to use
+Government supply sources, agencies
+must follow the requirements of
+sections 8.105–1 through 8.105–3.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+8.105–1 Contractor required use of
+Government supply sources.
+
+(a) Policy. Agencies must authorize
+contractors purchasing supply items for
+Government use that are on the
+Procurement List maintained by the
+Committee to purchase such items from
+DLA, GSA, and VA, if they are available
+from these agencies through their
+distribution facilities. When these items
+are not available from DLA, GSA, or VA,
+contractors must order them through the
+appropriate central nonprofit agency
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+which will determine how to fulfill the
+order.
+(b) Contract clause. Insert the clause
+at 52.208–9, Contractor Use of
+Mandatory Sources of Supply and
+Services, in solicitations and contracts,
+including those for commercial
+products and commercial services, that
+require a contractor to provide supplies
+or services for Government use that are
+on the Procurement List maintained by
+the Committee.
+8.105–2 Contractor permitted use of
+Government supply sources.
+
+(a) General.
+(1) Agencies may authorize
+contractors to use Government supply
+sources to obtain supplies or services
+required to perform a Government
+contract, when it is in the Government’s
+interest and the supplies or services are
+available from Government supply
+sources. In this section, the terms
+‘‘contractors’’ and ‘‘contracts’’ include
+‘‘subcontractors’’ and ‘‘subcontracts.’’
+(2) Agencies may authorize the
+contractors to use these sources in
+performing—
+(i) A contract awarded using other
+than sealed bidding procedures; or
+(ii) A contract awarded to an
+AbilityOne participating nonprofit
+agency for supplies or services on
+Procurement List maintained by the
+Committee, if—
+(A) The nonprofit agency requesting
+use of the supplies and services is
+providing a commodity or service to the
+Government; and
+(B) The supplies or services received
+are directly used in making or providing
+a commodity or service on the
+Procurement List.
+(3) Contractors with fixed-price
+Government contracts that require
+protection of security classified
+information may acquire security
+equipment through GSA sources in
+accordance with 41 CFR 101–26.507.
+(b) Exclusion. Agencies must not
+require a contractor, or subcontractor at
+any tier, to use FPI as a subcontractor
+to perform a contract by any means,
+including means such as—
+(1) A solicitation provision requiring
+a potential contractor to offer to use FPI
+supplies or services;
+(2) A contract specification requiring
+the contractor to use specific supplies or
+services (or classes of supplies or
+services) offered by FPI; or
+(3) Any contract modification
+directing the use of FPI supplies or
+services.
+(c) Contract clause. Insert the clause
+at 52.208–XX, Government Supply
+Sources, in solicitations and contracts,
+including those for commercial
+
+PO 00000
+
+Frm 00016
+
+Fmt 4701
+
+Sfmt 4702
+
+products and commercial services,
+when the contractor is authorized to
+acquire supplies or services from a
+Government supply source.
+8.105–3
+
+Contractor use of GSA Fleet.
+
+(a) General. Agencies may authorize
+contractors performing under cost-
+reimbursement contracts to obtain
+vehicles and related services through
+GSA Fleet in accordance with 41 CFR
+101–39.202 and 41 CFR 102–34. In this
+section, the terms ‘‘contractors’’ and
+‘‘contracts’’ include ‘‘subcontractors’’
+and ‘‘subcontracts.’’
+(b) Requirement. When providing the
+authorization in paragraph (a), agencies
+must ensure that contractors establish
+and enforce suitable penalties against
+employees who use, or authorize the use
+of, Government motor vehicles for
+unofficial purposes or for other than in
+the performance of the contract.
+(c) Contract clause. Insert the clause
+at 52.208–YY, GSA Fleet Vehicles and
+Related Services, in solicitations and
+contracts, other than those for
+commercial products or commercial
+services, when a cost-reimbursement
+contract is contemplated and the
+contractor may be authorized to use
+GSA Fleet vehicles and related services.
+Subpart 8.2—Acquisition From
+AbilityOne Participating Nonprofit
+Agencies
+8.201
+
+General.
+
+(a) When buying supplies or services
+from AbilityOne Nonprofit Agencies,
+agencies must follow the requirements
+of this subpart and 41 CFR chapter 51.
+(b) The AbilityOne Commission has
+sole authority to set the price and to
+authorize or deauthorize sources of
+supply. Agencies may propose price
+development through the Commission,
+or propose additions to the Procurement
+List at any time through the AbilityOne
+Commission.
+8.202
+
+Presolicitation.
+
+(a) Policy. In accordance with 41
+U.S.C. chapter 85 and as required by
+8.102 and 8.103, agencies must buy
+supplies or services that are on the
+Procurement List maintained by the
+Committee from the central nonprofit
+agency or its designated AbilityOne
+participating nonprofit agencies, unless
+a purchase exception applies or the
+supplies are available from DLA, GSA,
+or VA supply distribution facilities.
+(b) Purchase exception. Agencies may
+submit a request to the AbilityOne
+Commission, or the appropriate central
+non-profit agency, for a waiver to the
+Procurement List requirement. If the
+waiver is approved, agencies may fulfill
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

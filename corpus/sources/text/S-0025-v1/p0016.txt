@@ -1,0 +1,43 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(i) Remaining material weaknesses;
+(ii) The adequacy of any proposed or completed corrective action;
+(iii) System noncompliance, when the Contractor's existing EVMS fails to
+comply with the earned value management system guidelines in the EIA-748; and
+(iv) System disapproval, if initial EVMS validation is not successfully
+completed within the timeframe approved by the Contracting Officer.
+(4) If the Contractor receives the Contracting Officer's final determination
+pursuant to paragraph (i) of this clause, the Contractor must, within 45 days of receipt
+of the final determination, either correct the material weaknesses or submit an
+acceptable corrective action plan showing milestones and actions to eliminate the
+material weaknesses.
+(j) Withholding payments. If the Contracting Officer makes a final determination to
+disapprove the Contractor's EVMS, and the contract includes the clause at 252.242-
+7998, Contractor Business Systems, the Contracting Officer will withhold payments in
+accordance with that clause.
+(k) Subcontracts. With the exception of paragraphs (i) and (j) of this clause, the
+Contractor must require its subcontractors to comply with EVMS requirements as
+follows:
+(1) For subcontracts valued at $100 million or more that are not primarily for
+software, the following subcontractors must comply with the requirements of this
+clause:
+[Contracting Officer to insert names of subcontractors (or subcontracted effort if
+subcontractors have not been selected) designated for application of the EVMS
+requirements of this clause.]
+(2) For subcontracts valued at less than $100 million or more that are not
+primarily for software, the following subcontractors must comply with the requirements
+of this clause, excluding the requirements of paragraph (c) of this clause:
+[Contracting Officer to insert names of subcontractors (or subcontracted effort if
+subcontractors have not been selected) designated for application of the EVMS
+requirements of this clause.]
+(End of clause)
+252.234-7003 [Reserved]
+252.234-7004 Cost and Software Data Reporting (DEVIATION 2026-O0011).
+As prescribed in 234.7105(a), use the following basic clause:
+COST AND SOFTWARE DATA REPORTING—BASIC (AUG 2026) (DEVIATION
+2026-O0011)
+Page 13 of 16
+

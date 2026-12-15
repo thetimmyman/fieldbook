@@ -1,0 +1,46 @@
+CAM Chapter 9
+c. Long Term Agreements (LTAs) are valid pricing mechanisms that offer volume stability
+and shortened acquisition timelines, but their presence does not waive statutory requirements.
+When an LTA exceeds the certified cost or pricing data threshold and does not meet one of the
+exceptions, the contractor must obtain certified cost or pricing data as of the date of LTA
+execution and maintain documented analyses to demonstrate continuing price reasonableness for
+current proposals. The risk of price unreasonableness grows due to shifting market conditions or
+manufacturing modifications. Auditors are to notify the Contracting Officer of inadequate LTA
+analyses, initiate assist audits where appropriate, and consider system deficiencies if the
+contractor fails to continuously validate LTA pricing.
+9-407 Direct Material Requiring Special Considerations **
+9-407.1 Government-Furnished Material and Reusable Containers **
+In accordance with FAR Part 45, the contractor is prohibited from including cost
+estimates for Government-Furnished Material (GFM) or Government-Furnished Property (GFP)
+within its pricing proposals. When reusable Government-owned containers are contractually
+available or can be modified for reuse, the contractor shall not propose the procurement of new
+shipping containers.
+9-407.2 Residual Inventories **
+When pricing follow-on contracts, residual materials from preceding Government
+contracts needs to be evaluated for ownership and valuation: Government-owned material (such
+as from closed cost-type contracts or specific settlement terms) must be proposed at no cost,
+while contractor-owned inventory (such as from firm-fixed-price contracts, completed progress-
+payment-clause property, or settled fixed-price contracts) is priced at the lower of actual cost or
+current market price. For open cost-type contracts, materials are proposed at actual cost,
+contractors must have strong internal controls in place to prevent duplicate Government billing.
+9-407.3 Scrap, Spoilage, and Rework **
+When evaluating contractor proposals, auditors need to ensure that estimated costs for
+scrap, spoilage, and rework, whether proposed as direct costs, percentage factors, or indirect
+costs, comply with applicable CAS, properly account for salvageable materials, and reflect
+operational efficiency. Reasonableness should be verified against historical procurement data
+using analytical tools. Special attention should also be given to the contractor purchasing parts
+from surplus or salvage dealers, especially when the contractor has declared parts surplus and
+then repurchases similar parts at a later date. This may indicate poor procurement practices
+and/or a condition reportable as a suspected irregularity.
+9-407.4 Process Loss **
+Process loss is the material lost during manufacturing process (e.g., trim, chips, excess
+casting). Process loss may be estimated using an overall factor, or separate factors for major sub-
+elements (such as trim loss, chip loss, and excess casting material). Bill of material quantities for
+items manufactured from raw material (such as sheet metal, bar stock and composite) are
+frequently adjusted to include process loss factors. Auditors need to ensure the contractor's
+accounting procedures give proper recognition to process loss material generated under
+Government contracts, and if the loss is potentially significant; and the method of estimating
+process loss is consistent with the accounting method for the proposed contract and complies
+with CAS.
+Page 16 of 28
+

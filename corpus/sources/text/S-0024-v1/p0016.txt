@@ -1,0 +1,50 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(i) If the head of the contracting activity determines that the operational area
+has evolved into a more stable environment, the contracting officer must notify, by
+issuance of a contract modification, each contractor performing in the operational area
+under review. The modification deactivates this clause 252.232-7011 and activates the
+applicable FAR Prompt Payment clause in the contract.
+(ii) If after deactivation of this clause, the head of the contracting activity
+subsequently determines that the operational area has evolved into a less stable
+environment, the head of the contracting activity will make a determination that
+conditions exist that limit normal business operations. The contracting officer will then
+reactivate this clause 252.232-7011 by issuance of a contract modification.
+232.903 Responsibilities.
+In accordance with 10 U.S.C. 3801(b), DoD must assist small business concerns by
+providing payment as quickly as possible, to the fullest extent permitted by law, with a
+goal of 15 days after receipt of proper invoices and all required documentation,
+including acceptance, and before normal payment due dates established in the contract
+(see 232.906(a)).
+232.904 Determining payment due dates.
+(d) In most cases, Government acceptance or approval can occur within the 7-day
+constructive acceptance period specified in the FAR Prompt Payment clauses.
+Government payment of construction progress payments can, in most cases, be made
+within the 14-day period allowed by the Prompt Payment for Construction Contracts
+clause. While the contracting officer may specify a longer period because the period
+specified in the contract is not reasonable or practical, such change should be
+coordinated with the Government offices responsible for acceptance or approval and for
+payment. Reasons for specifying a longer period include but are not limited to: the
+nature of the work or supplies or services, inspection or testing requirements, shipping
+and acceptance terms, and resources available at the acceptance activity. A
+constructive acceptance period of less than the cited 7 or 14 days is not authorized.
+232.905 Payment documentation and process.
+(b)(1)(iii) For task and delivery orders numbered in accordance with FAR 4.201 and
+204.201, the 13-character order number may serve as the contract number on invoices
+and receiving reports. The contract or agreement number under which the order was
+placed may be omitted from invoices and receiving reports. The contractor may choose
+to identify both the contract number and the 13-character order number on invoices and
+receiving reports. Task and delivery orders numbered with a four-position alpha-
+numeric call or order serial number must include both the 13-position basic contract
+Procurement Instrument Identifier and the four-position order number.
+232.906 Making payments.
+(a)(i) Generally, the contracting officer must insert the standard due date of 14 days
+for interim payments on cost-reimbursement contracts for services in the clause at FAR
+52.232-25, Prompt Payment, when using the clause with its Alternate I.
+(ii) The restrictions of FAR 32.906 prohibiting early payment do not apply to
+invoice payments made to small business concerns. However, contractors are not
+entitled to interest penalties if the Government fails to make early payment.
+Page 14 of 36
+

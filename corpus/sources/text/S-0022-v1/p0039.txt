@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(End of provision)
+252.215-7013 Supplies and Services Provided by Nontraditional Defense
+Contractors.
+As prescribed in 215.110-70(f), use the following provision:
+SUPPLIES AND SERVICES PROVIDED BY NONTRADITIONAL DEFENSE
+CONTRACTORS (JUL 2026) (DEVIATION 2026-O0048)
+(a) Offerors are advised that in accordance with 10 U.S.C. 3457, supplies and
+services provided by a nontraditional defense contractor, as defined in Defense
+Federal Acquisition Regulation Supplement (DFARS) 202.101, may be treated as
+commercial products or commercial services. The decision to apply commercial
+product or commercial service procedures to the procurement of supplies and
+services from a nontraditional defense contractor does not require a commercial
+product or commercial service determination and does not mean the supplies or
+services are commercial.
+(b) In accordance with section 1826(8) and (9) of the National Defense
+Authorization Act (NDAA) for Fiscal Year (FY) 2026, unless waived, nontraditional
+defense contractors are exempt from the following cost and pricing requirements:
+(1) Federal Acquisition Regulation (FAR) 15.403 and DFARS 215.403-3.
+(2) DFARS 215.105-5, Make-or-buy decisions.
+(3) DFARS 215.304-70, Voluntary disclosure of defective certified cost or
+pricing data after award, unless the exemption from submission of certified cost or
+pricing data is waived.
+(4) DFARS 215.405-2, Make-or-buy programs.
+(5) DFARS 215.405-3, Forward pricing rate agreements.
+(6) DFARS 215.405-70, Should-cost review.
+(End of provision)
+252.215-7014 Exception from Certified Cost or Pricing Data Requirements
+for Foreign Military Sales Indirect Offsets.
+As prescribed in 215.110-70(g), use the following clause:
+EXCEPTION FROM CERTIFIED COST OR PRICING DATA REQUIREMENTS FOR
+FOREIGN MILITARY SALES INDIRECT OFFSETS (DEC 2022)
+(a) Definition. As used in this clause—
+Offset means a benefit or obligation agreed to by a contractor and a foreign
+government or international organization as an inducement or condition to purchase
+supplies or services pursuant to a foreign military sale (FMS). There are two types of
+offsets: direct offsets and indirect offsets.
+Page 37 of 67
+

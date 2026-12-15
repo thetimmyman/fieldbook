@@ -1,0 +1,259 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+The FAR Council also reviewed
+subcontract flow down requirements in
+clauses associated with the FAR parts
+covered by this proposed rule. The
+following table reflects the FAR Council
+and Administrator of Federal
+Procurement Policy’s proposal regarding
+
+commercial subcontracts, as outlined in
+the table. An ‘‘X’’ in the following table
+indicates the provision or clause will
+apply to subcontracts for that category
+of commercial subcontracts, as
+described in the clause:
+
+Clause No.
+
+Title
+
+Commercial
+products
+
+Commercial
+services
+
+COTS items
+
+52.204–9 .................................
+52.204–14 ...............................
+52.204–15 ...............................
+
+Personal Identity Verification of Contractor Personnel ..........
+Service Contract Reporting Requirements ............................
+Service Contract Reporting Requirements for Indefinite-De-
+livery Contracts.
+Security Prohibitions and Exclusions .....................................
+Security Prohibitions and Exclusions .....................................
+Classified information .............................................................
+Classified information .............................................................
+Classified information .............................................................
+Covered Federal Information Systems ..................................
+Controlled Unclassified Information .......................................
+
+X
+........................
+........................
+
+X
+........................
+........................
+
+........................
+........................
+........................
+
+X
+X
+X
+X
+X
+X
+X
+
+X
+X
+X
+X
+X
+X
+X
+
+X
+X
+X
+X
+X
+........................
+........................
+
+52.240–3 .................................
+52.240–3 Alt I .........................
+52.240–4 .................................
+52.240–4 Alt I .........................
+52.240–4 Alt II ........................
+52.240–5 .................................
+52.240–7 .................................
+
+IV. Expected Impact of the Rule
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+whether those clauses flow down to
+subcontracts for commercial products,
+COTS items, and/or commercial
+services. This proposed rule, if
+finalized, would revise the subcontract
+paragraphs in these clauses to clearly
+state whether the clause flows down to
+
+37561
+
+The intended impact of the RFO, as
+stated in E.O. 14275, is to restore the
+Government’s ability to ‘‘deliver on a
+timely basis the best value product or
+service to the customer, while
+maintaining the public’s trust and
+fulfilling public policy objectives.’’ Each
+of the RFO rulemakings is designed to
+contribute to this impact by
+emphasizing mission first, by aligning
+acquisition activities directly to
+achieving the agency’s overarching
+objectives and serving the public
+interest and elevating the importance of
+fiscal responsibility. The proposed RFO
+rules focus on three goals in particular:
+(1) timely acquisition and delivery, (2)
+lower cost and accountability in all
+spending, and (3) increased
+competition.
+Timeliness. Timely acquisition and
+delivery are essential for mission
+success. To this end, RFO rules propose
+to eliminate mandates that
+unnecessarily interfere with agency
+discretion to determine the best way to
+procure products and services. The
+proposed RFO rules highlight more
+clearly streamlined and simplified
+authorities that allow buyers to use their
+time more efficiently and are expected
+to reduce time between solicitation and
+award. The proposed RFO rules are
+expected to make it easier for
+contracting officers to leverage
+commercial practices that are familiar to
+the commercial marketplace. This is
+expected to make it easier for sellers to
+engage and respond to Government
+solicitations more rapidly.
+Lower cost. E.O. 14271, Ensuring
+Commercial, Cost-Effective Solutions in
+Federal Contracts (April 15, 2025),
+directs the Government to utilize, to the
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+maximum extent practicable, the
+commercial marketplace and the
+innovations of private enterprise to
+provide better, more cost-effective
+services to taxpayers, as envisioned by
+the Federal Acquisition Streamlining
+Act. The procurement of custom
+products and services where a suitable
+or superior commercial solution would
+have fulfilled the Government’s needs
+has resulted in avoidable waste to the
+detriment of American taxpayers.
+To address these concerns, consistent
+with associated responsibilities in
+section 839 of the John S. McCain
+National Defense Authorization Act
+(NDAA) for Fiscal Year (FY) 2019 (Pub.
+L. 115–232), the FAR Council reviewed
+prescriptions for provisions and clauses
+to ensure all prescriptions are clear
+regarding their applicability to
+acquisitions for commercial products
+and services. Currently, many
+prescriptions do not specify
+applicability to commercial acquisitions
+and leave the applicability
+determination to contracting officer
+interpretation. By specifically stating
+when a provision or clause can be
+applied to commercial acquisitions,
+proposed RFO rules should decrease the
+likelihood of inclusion of provisions
+and clauses in commercial acquisitions
+that are not required by law and drive
+greater consistency in the terms and
+conditions used in these contracts. In
+turn, these changes should increase the
+participation of commercial sellers, who
+are unwilling or unable to manage the
+cost of complying with noncommercial
+requirements, and also improve
+taxpayer access to affordable
+commercial solutions.
+Some RFO rules propose to delete
+requirements placed on commercial or
+noncommercial sellers that are not
+
+PO 00000
+
+Frm 00013
+
+Fmt 4701
+
+Sfmt 4702
+
+related to performance of the contract,
+drive up cost without attendant
+performance benefits, and may
+misdirect efforts away from innovation,
+investment and economic growth.
+Greater emphasis on timeliness should
+reduce bidders’ carrying costs, enabling
+them to pass those savings on to
+customers through lower prices.
+Increased competition. Since
+enactment of the Competition in
+Contracting Act of 1984 (Title VII of
+Pub. L. 98–369), competition has been
+the cornerstone of the Federal
+acquisition system. The benefits of
+competition are well established:
+competition saves money for the
+taxpayer, improves contractor
+performance, curbs fraud, and promotes
+accountability for results. Competition
+also drives contractor resilience and
+positions the U.S. market to develop a
+strategic advantage for the nation.
+According to data in the SAM
+Contract Awards Management, roughly
+45 percent of contract dollars were
+awarded in FY 2025 either without
+competition or with competition that
+received only one offer. Of equal
+concern, the Federal marketplace has
+seen a significant decline over the past
+20 years in the number of businesses—
+especially small businesses—
+participating in the Federal supplier
+base. Studies suggest that high
+compliance costs lead to the
+misallocation of resources away from
+more profitable activities and
+discourage innovation, investment, and
+economic growth (Council of Economic
+Advisers, Executive Office of the
+President. June 2025. The Economic
+Benefits of Current Deregulatory
+Policies. https://www.whitehouse.gov/
+wp-content/uploads/2025/03/The-
+Economic-Benefits-of-Current-
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

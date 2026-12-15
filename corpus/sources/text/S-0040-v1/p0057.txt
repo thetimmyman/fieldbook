@@ -1,0 +1,27 @@
+Cost and schedule variances can be calculated for current period (monthly) or cumulative
+(to date). A positive value indicates a favorable condition, and a negative value indicates
+an unfavorable condition. Variances may be expressed in units such as dollars or hours or
+can be presented as a percentage (see Guideline 18).
+In order to generate valid variances, earned value (BCWP) is assessed each month using
+the same methodology employed to establish the planned budgets (BCWS), and ACWP is
+either derived from or based on information provided by the accounting system or, in the
+case of the use of estimated actuals, other auditable sub-processes supporting the EVMS
+(see Guidelines 10, 14, and 15). The resulting variance will provide early insight into cost
+and schedule status for improved visibility of program performance (see Guideline 18).
+Attributes
+
+
+Schedule and cost variances are calculated within the EVMS at the control account
+level (at a minimum) and other levels as necessary.
+
+Typical Work Products
+
+
+
+
+Internal monthly cost and schedule performance reports
+Integrated Program Management Data and Analysis Report
+Management reports from cost tool
+
+Page 57 of 92
+

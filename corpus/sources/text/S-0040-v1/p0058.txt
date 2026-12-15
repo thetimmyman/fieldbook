@@ -1,0 +1,44 @@
+5.2
+
+GUIDELINE 18: ANALYZE SIGNIFICANT VARIANCES
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4b
+Identify and evaluate, at least monthly for each control account, the significant differences
+between both planned and actual schedule performance and planned and actual cost
+performance; and analyze and provide the reasons for the variances in the detail needed by
+program management.
+DoD Strategic Intent
+Purpose of Guideline: To identify and analyze significant cost and schedule variances to
+determine the primary factors driving performance. This will facilitate program
+management’s ability to forecast future cost and schedule performance as well as develop
+corrective action plans intended to regain program objectives.
+Management Value: The ability to analyze deviations from the established Performance
+Measurement Baseline (PMB) permits management, at all levels, to implement corrective
+actions rapidly and effectively, to regain contract objectives. Insight into future cost and
+schedule performance, based on the analysis of cost, schedule, and at complete variances,
+will be facilitated.
+The communication of programmatic earned value performance status enables program
+management to manage and control the execution of the program and assess whether
+deviations from the technical, schedule, and budget baselines require management action.
+Without this visibility into and the understanding of plan deviations, the success of the
+contract is jeopardized.
+Intent of Guideline: Focused variance analysis by the control account manager provides
+program management insight into significant problem areas and highlights the potential
+need for management action to mitigate potential or realized program risks. On at least a
+monthly basis, cost and schedule variances are calculated at the control account and
+summary levels, as appropriate, for program management insight analysis and management
+reporting and action (see Guideline 17). Development and analysis of Variance at
+Completion (VAC) is addressed in Guidelines 20 and 23.
+Variance analysis thresholds are established to focus management attention on significant
+deviations from the program’s PMB. Cost variances and schedule variances that exceed
+the internal/external established thresholds are considered significant enough to require in-
+depth analysis and possible management action. The Earned Value Management System
+(EVMS) must have the capability to accurately calculate and analyze labor cost variances
+(rate and volume) and material cost variances (price and usage).
+In addition to Government-specified reporting thresholds, the contractor analyzes
+variances consistent with internal procedures. Analyzing variances at the control account
+and summary levels enables program management to understand the impact of cost and
+schedule performance drivers at the point where scope, schedule, and budget are actively
+managed.
+Page 58 of 92
+

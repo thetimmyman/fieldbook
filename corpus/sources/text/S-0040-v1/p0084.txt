@@ -1,0 +1,80 @@
+7.2
+
+PART II. DEFINITIONS
+TERM
+ABOVE TARGET
+BUDGET
+ACCOUNTING PERIOD
+ACTIVITY
+ACTUAL COSTS
+ACTUAL COST OF
+WORK PERFORMED
+(ACWP)
+ALLOCATED BUDGET
+APPORTIONED EFFORT
+AUTHORIZATION TO
+PROCEED (ATP)
+AUTHORIZED
+UNPRICED WORK
+(AUW)
+AUTHORIZED WORK
+BASELINE
+BASELINE SCHEDULE
+BILL OF MATERIALS
+(BOM)
+BLOCK PLANNING
+BUDGET AT
+COMPLETION (BAC)
+BUDGETED COST FOR
+WORK PERFORMED
+(BCWP)
+BUDGETED COST FOR
+WORK SCHEDULED
+(BCWS)
+CONTRACT BUDGET
+BASE (CBB)
+
+DEFINITION
+See reference (o)
+The period of time during which actuals will be collected for transfer into
+the Earned Value Management System for reporting purposes.
+See reference (o)
+See reference (o)
+See reference (o)
+See Total Allocated Budget.
+See reference (o)
+Official authority for the contractor to begin work. It is usually issued by
+the procuring contracting officer.
+See reference (o)
+That effort that has been definitized and is on contract plus that effort for
+which definitized contract costs have not been agreed to but for which
+written authorization has been received.
+See Performance Measurement Baseline.
+See reference (o)
+A listing of material items required to complete the production of a single
+unit. When actual or expected prices are applied, it becomes the Priced
+Bill of Materials (PBOM).
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+
+CONTRACT DATA
+REQUIREMENTS LIST
+(CDRL)
+
+The standard format for identifying potential data requirements in a
+solicitation and deliverable data requirements in a contract. The purpose
+of the CDRL is to provide a standardized method of clearly and
+unambiguously delineating the Government's minimum essential data
+needs.
+
+CONTRACT FUNDS
+STATUS REPORT
+(CSFR)
+
+See reference (o)
+
+Page 84 of 92
+

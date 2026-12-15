@@ -1,0 +1,46 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+As prescribed in 234.7105(b), use the following clause, which uses different paragraphs
+(b)(3)(ii)(B), (c), and (d) than the basic clause:
+COST AND SOFTWARE DATA REPORTING—ALTERNATE I
+(AUG 2026) (DEVIATION 2026-O0011)
+(a) Definition. As used in this clause—
+Undefinitized contract action means any contract action for which the contract
+terms, specifications, or price are not agreed upon before performance is begun under
+the action. Examples are letter contracts, orders under basic ordering agreements, and
+provisioned item orders, for which the price has not been agreed upon before
+performance has begun.
+(b) Requirements. In the performance of this contract, the Contractor must—
+(1) Use cost and software data reporting (CSDR) processes and procedures that
+accomplish the requirements contained in the contract CSDR Plan (DD Form 2794) and
+applicable data item description(s);
+(2) Establish, implement, and maintain processes and procedures that provide
+for the consistent collection and generation of reliable actual cost data required by the
+contract CSDR Plan (DD Form 2794) and applicable data item description(s); and
+(3)(i) Not later than 60 days after contract award or the definitization of an
+undefinitized contract action, complete a CSDR-readiness review with the Cost
+Assessment and Program Evaluation, Deputy Director for Cost Assessment and the
+cost estimating component of the relevant military department or defense agency in
+order to review CSDR requirements.
+(ii) During the CSDR-readiness review, the Contractor must—
+(A) Describe the processes and procedures the Contractor will use to—
+CSDR data; and
+
+(1) Provide for the consistent collection and generation of reliable
+
+(2) Deliver timely CSDR data deliverables required by the contract
+CSDR Plan (DD Form 2794) and applicable data item description(s);
+million; and
+
+(B) Identify any subcontractor whose contract is expected to exceed $20
+
+(C) Identify any potential revisions to CSDR requirements that may
+better align data reporting to the Contractor’s procedures.
+(c) Notification. For subcontracts expected to exceed $20 million, if the Contractor
+changes subcontractors or awards new subcontracts, the Contractor must notify the
+Contracting Officer within 10 days of award.
+Page 15 of 16
+

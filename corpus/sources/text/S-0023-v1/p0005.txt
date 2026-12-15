@@ -1,0 +1,48 @@
+Attachment 1
+DARS Tracking Number: 2026-O0032, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 31
+Defense FAR Supplement (DFARS) Part 231
+
+Changes are indicated by a change bar in the right-hand margin.
+
+(4) Contractors are required to report incurred IR&D costs separately from
+indirect costs.
+(5) Contractors are required to report incurred B&P costs separately from other
+indirect costs.
+231.205-19 Insurance and indemnification.
+(e) In addition to the cost limitations in FAR 31.205-19(e), self-insurance and
+purchased insurance costs are subject to the requirements of the clauses at 252.217-
+7012, Liability and Insurance, and 252.228-7001, Ground and Flight Risk.
+231.205-22 Lobbying and political activity costs.
+(a) Costs associated with preparing any material, report, list, or analysis on the
+actual or projected economic or employment impact in a particular State or
+congressional district of an acquisition program are unallowable if all research,
+development, testing, and evaluation is not complete (10 U.S.C. 4652).
+231.205-70 External restructuring costs.
+(a) Scope. This section contains policies and procedures for allowing contractor
+external restructuring costs when savings would result for DoD (10 U.S.C. 3761).
+(b) Definitions. As used in this section—
+Business combination means a transaction whereby assets or operations of two
+or more companies not previously under common ownership or control are combined,
+whether by merger, acquisition, or sale/purchase of assets.
+External restructuring activities means restructuring activities occurring after a
+business combination, affecting the operations of companies not previously under
+common ownership or control. They exclude restructuring within a single company or
+only affecting one company from the combination. External restructuring activities are
+a direct outgrowth of a business combination and normally occur within 3 years of the
+business combination.
+Restructuring activities means nonroutine, nonrecurring, or extraordinary
+activities to combine facilities, operations, or workforce, to eliminate redundant
+capabilities, improve future operations, and reduce overall costs. Restructuring
+activities exclude routine or ongoing repositionings and redeployments of a contractor’s
+productive facilities or workforce (e.g., normal plant rearrangement or employee
+relocation), and exclude other routine or ordinary activities charged as indirect costs
+that would otherwise have been incurred (e.g., planning and analysis, contract
+administration and oversight, or recurring financial and administrative support).
+Restructuring costs means both direct and indirect costs of restructuring
+activities. Allowable restructuring costs include, but are not limited to, severance pay
+for employees, early retirement incentive payments for employees, employee retraining
+costs, relocation expense for retained employees, and relocation and rearrangement of
+plant and equipment. For purposes of this definition, restructuring costs under $2.5
+Page 3 of 7
+

@@ -1,0 +1,32 @@
+
+
+
+
+
+SVTs have no resources, are not part of the PMB, are clearly and consistently
+identified, and are controlled.
+Schedule margin, if used, is identifiable, derived from a risk management approach,
+justifiable in duration, and may only be represented in the schedule as the last task
+before key contractual events, significant logical integration/test milestones, end item
+deliverables, and/or contract completion.
+Risk or Opportunities impacting discrete effort are identified in the IMS.
+
+Typical Work Products
+
+
+
+
+
+
+
+
+Internal schedules/Integrated Master Schedule
+Risk/Opportunity Register
+Schedule Risk Assessment
+Integrated Master Plan
+Control account plan
+Work authorization documentation
+M/ERP System outputs
+
+Page 25 of 92
+

@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(i) Must use the weighted guidelines method (see PGI 215.404-971),
+except as provided in paragraphs (b)(2)(ii) and (b)(2)(iii) of this section.
+(ii) Must use the modified weighted guidelines method (see PGI 215.404-
+972) on contract actions with nonprofit organizations other than FFRDCs.
+when
+
+(iii) May use an alternate structured approach (see PGI 215.404-973)
+(A) The contract action is
+
+215.403-3(a)),
+
+(1) At or below the certified cost or pricing data threshold (see
+(2) For architect-engineer or construction work,
+(3) Primarily for delivery of material from subcontractors, or
+(4) A termination settlement; or
+
+(B) The weighted guidelines method does not produce a reasonable
+overall profit objective, and the head of the contracting activity approves use of the
+alternate approach in writing.
+(iv) Must use the weighted guidelines method to establish a basic profit
+rate under a formula-type pricing agreement and may then use the basic rate on all
+actions under the agreement, provided that conditions affecting profit do not
+change.
+(v) Must document the profit analysis in the contract file.
+(3) Do not attempt to reach agreement on the applied weights or values for
+individual profit factors, but do encourage the contractor to
+(i) Present the details of its proposed profit amounts in the weighted
+guidelines format or similar structured approach; and
+(ii) Use the weighted guidelines method in developing profit objectives
+for negotiated subcontracts.
+(4) Verify that relevant variables have not materially changed (e.g.,
+performance risk, interest rates, progress payment rates, distribution of facilities
+capital).
+(c) Profit-analysis factors. See PGI 215.404-971 through 215.404-973.
+(d) Statutory fee limitations. In lieu of the limitation at FAR 15.404-9(c)(4)(ii),
+see 236.202-371 for the Departments of the Army, Navy and Air Force architect-
+engineer services.
+215.404-971 Weighted guidelines method.
+See PGI 215.404-971 for profit-analysis factors.
+Page 28 of 67
+

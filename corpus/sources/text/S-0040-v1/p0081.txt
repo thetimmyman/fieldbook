@@ -1,0 +1,86 @@
+7
+7.1
+
+GLOSSARY
+PART I. ACRONYMS
+ACRONYM
+TERM
+ACWP
+ATB
+ATP
+AUW
+
+Actual Cost of Work Performed
+Above Target Baseline
+Authorization To Proceed
+Authorized Unpriced Work
+
+BAC
+BCWP
+BCWS
+BOM
+
+Budget at Completion
+Budgeted Cost for Work Performed
+Budgeted Cost for Work Scheduled
+Bill of Materials
+
+CA
+CAM
+CAP
+CAS
+CASB
+CBB
+CDRL
+CEAC
+CFSR
+COM
+CPR
+CSDR
+CWBS
+CV
+
+Control Account
+Control Account Manager
+Control Account Plan
+Cost Accounting Standards
+Cost Accounting Standards Board
+Contract Budget Base
+Contract Data Requirements List
+Comprehensive Estimate at Completion
+Contract Funds Status Report
+Cost of Money
+Contract Performance Report
+Cost and Software Data Reporting
+Contract Work Breakdown Structure
+Cost Variance
+
+DCMA
+DFARS
+DID
+DoDI
+
+Defense Contract Management Agency
+Defense Federal Acquisition Regulation Supplement
+Data Item Description
+DoD Instruction
+
+EAC
+EIA
+EOC
+ETC
+EVM
+EVMS
+EVMSIG
+EVT
+
+Estimate at Completion
+Electronic Industries Alliance
+Elements of Cost
+Estimate to Complete
+Earned Value Management
+Earned Value Management System
+Earned Value Management System Interpretation Guide
+Earned Value Technique
+Page 81 of 92
+

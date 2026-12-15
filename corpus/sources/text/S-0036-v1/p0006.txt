@@ -1,0 +1,44 @@
+CAM Chapter 5
+
+if any of them will materially affect the relevant DFARS requirements and contract terms
+d. If the auditor determines that relevant internal control activities do not exist, no control
+testing will be performed.
+e. If the auditor determines that relevant internal control activities can be identified, the
+auditor should plan and perform appropriate tests of those controls to determine compliance with
+the applicable DFARS criteria.
+f. Auditors can reduce substantive testing in a specific audit if they rely on control tests from
+a related business system audit. This is only permissible if the controls from the prior audit were
+proven effective and are still current and relevant. When relying on these prior tests, the auditor
+must reference the original business system assignment and its working papers to document the
+evidence of the controls' effectiveness.
+5-107 Tests of Controls **
+a. The auditing standards require auditors obtain an understanding of relevant portions of
+internal control over compliance sufficient to plan the engagement and to assess control risk for
+compliance with specified requirements. In planning the examination, such knowledge should be
+used to identify types of potential noncompliance, to consider factors that affect the risk of
+material noncompliance, and to design appropriate tests of compliance. While we do not express
+an opinion on internal controls, we do test the key internal controls that are related to DFARS
+compliance.
+b. Auditors should design and perform tests of controls to obtain sufficient appropriate
+evidence about the operating effectiveness of relevant controls if:
+(1) the auditor intends to rely on the operating effectiveness of controls in determining
+the nature, timing, and extent of other procedures;
+(2) procedures other than tests of controls cannot alone provide sufficient appropriate
+evidence; or
+(3) the subject matter is internal control.
+c. If the auditor designed and performed tests of controls to rely on their operating
+effectiveness and identified deviations in those controls, the audit team should make specific
+inquiries and perform other procedures as necessary to understand these matters and their
+potential consequences. The audit team also should determine whether:
+(1) the tests of controls that have been performed provide an appropriate basis for
+reliance on the controls,
+(2) additional tests of controls are necessary, or
+(3) the potential risks of misstatement need to be addressed using other procedures.
+d. To obtain evidence of the effectiveness of internal control activities, the auditor should
+perform physical observations, inquiries of appropriate personnel, or inspection of relevant
+documents. No one specific test is always necessary, applicable, or equally effective in every
+circumstance. In fact, a combination of these types of tests is often required to provide the
+necessary level of assurance that controls are working effectively. For the selected items, audit
+evidence should be gathered to ascertain that there are no material weaknesses. The type of audit
+6 of 13
+

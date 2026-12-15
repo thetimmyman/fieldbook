@@ -1,0 +1,46 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+SUBPART 215.2—EVALUATION AND AWARD
+215.200 Scope.
+Follow the procedures at PGI 215.200 when conducting negotiated, competitive
+acquisitions using FAR part 15 procedures.
+215.201 Source selection responsibilities.
+(b)(2) For high-dollar value and other acquisitions, as prescribed by agency
+procedures, the source selection authority must approve a source selection plan
+before the solicitation is issued. Follow the procedures at PGI 215.201(b)(2) for
+preparation of the source selection plan.
+215.202-70 Past performance evaluation.
+(a) When a past performance evaluation is required by FAR 15.104, and the
+solicitation includes the clause at FAR 52.219-8, Utilization of Small Business
+Concerns, the evaluation factors must include the past performance of offerors in
+complying with requirements of that clause. When a past performance evaluation
+is required by FAR 15.104, and the solicitation includes the clause at FAR 52.219-9,
+Small Business Subcontracting Plan, the evaluation factors must include the past
+performance of offerors in complying with requirements of that clause.
+(b) Contracting officers will consider an offeror’s failure to make a good faith effort
+to comply with its comprehensive subcontracting plan under the Test Program
+described at 219.702-70 as part of the evaluation of the past performance.
+(c) When evaluating the past performance of an offeror that is a small business
+concern in response to a competitive solicitation, contracting officers will consider
+relevant past performance information provided for affiliates of the offeror (section 865
+of Pub. L. 118-31).
+215.202-71 Only one offer.
+(a) Policy. If only one offer is received in response to a competitive solicitation—
+(1) Take actions to promote competition (see 215.202-71(b)); and
+(2) Ensure that the price is fair and reasonable (see 215.202-71(c)) and
+complies with the statutory requirement for certified cost or pricing data (see FAR
+15.403-3 and 215.403-3(a)).
+(b) Promote competition. Except as provided in paragraphs 215.202-71(d) and
+215.202-71(e) of this section—
+(1) If only one offer is received when competitive procedures were used and
+the solicitation allowed fewer than 30 days for receipt of proposals, the contracting
+officer must—
+(i) Consult with the requiring activity as to whether the requirements
+document should be revised to promote more competition (see FAR 6.003(a) and
+11.102); and
+Page 14 of 67
+

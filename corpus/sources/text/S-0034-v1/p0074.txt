@@ -1,0 +1,225 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+If the Contractor is . . .
+
+Then . . .
+
+Registered in the System for Award Management (SAM) .......................
+Located in the United States or its outlying areas and is not registered
+in SAM.
+Located outside the United States and its outlying areas and is not reg-
+istered in SAM.
+
+Initiate the change by updating its SAM registration.
+Submit a change request to the DLA CAGE Branch via https://
+cage.dla.mil.
+Request a change by contacting the appropriate National Codification
+Bureau (https://www.nato.int/structur/ac/135/about/contacts) or NSPA
+(https://eportal.nspa.nato.int/AC135Public/scage/CageList.aspx).
+
+(d) Communicating changes. The
+Contractor must communicate any
+change to its UEI or CAGE code to the
+Contracting Officer within 30 days after
+the change, so a modification can be
+issued to update the UEI or CAGE code
+on this contract. A change in the UEI
+does not necessarily require a novation.
+(End of clause)
+21. Revise sections 52.233–1 through
+52.233–4 to read as follows:
+52.233–1
+
+Disputes.
+
+As prescribed in 33.206(a), insert the
+following clause:
+Disputes (DATE)
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37623
+
+(a) As used in this clause—
+Claim means a written demand or
+written assertion by one of the
+contracting parties seeking, as a matter
+of right, the payment of money in a sum
+certain, the adjustment or interpretation
+of contract terms, or other relief arising
+under or relating to this contract.
+However, a written demand or written
+assertion by the Contractor seeking the
+payment of money exceeding $100,000
+is not a claim under 41 U.S.C. chapter
+71 until certified. A voucher, invoice, or
+other routine request for payment that is
+not in dispute when submitted is not a
+claim under 41 U.S.C. chapter 71. The
+submission may be converted to a claim
+under 41 U.S.C. chapter 71, by
+complying with the submission and
+certification requirements of this clause,
+if it is disputed either as to liability or
+amount or is not acted upon in a
+reasonable time.
+Defective certification means a
+certification that alters or otherwise
+deviates from the language in paragraph
+(d)(2)(iii) of this clause or which is not
+executed by a person authorized to bind
+the contractor with respect to the claim.
+Failure to certify must not be deemed to
+be a defective certification.
+(b) This contract is subject to 41
+U.S.C. chapter 71, Contract Disputes.
+(c) Except as provided in 41 U.S.C.
+chapter 71, all disputes arising under or
+relating to this contract must be
+resolved under this clause.
+(d)(1) A claim by the Contractor must
+be made in writing and, unless
+otherwise stated in this contract,
+submitted within 6 years after accrual of
+the claim to the Contracting Officer for
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+a written decision. A claim by the
+Government against the Contractor must
+be subject to a written decision by the
+Contracting Officer.
+(2)(i) The Contractor must provide the
+certification specified in paragraph
+(d)(2)(iii) of this clause when submitting
+any claim exceeding $100,000.
+(ii) The certification requirement does
+not apply to issues in controversy that
+have not been submitted as all or part
+of a claim.
+(iii) The certification must state as
+follows: ‘‘I certify that the claim is made
+in good faith; that the supporting data
+are accurate and complete to the best of
+my knowledge and belief; that the
+amount requested accurately reflects the
+contract adjustment for which the
+Contractor believes the Government is
+liable; and that I am authorized to
+certify the claim on behalf of the
+Contractor.’’
+(3) The certification may be executed
+by any person authorized to bind the
+Contractor with respect to the claim.
+(e) For Contractor claims of $100,000
+or less, the Contracting Officer must, if
+requested in writing by the Contractor,
+render a decision within 60 days of the
+request. For Contractor-certified claims
+over $100,000, the Contracting Officer
+must, within 60 days, decide the claim
+or notify the Contractor of the date by
+which the decision will be made.
+(f) The Contracting Officer’s decision
+will be final unless the Contractor
+appeals or files a suit as provided in 41
+U.S.C. chapter 71.
+(g) If the claim by the Contractor is
+submitted to the Contracting Officer or
+a claim by the Government is presented
+to the Contractor, the parties, by mutual
+consent, may agree to use alternative
+dispute resolution (ADR). If the
+Contractor refuses an offer for ADR, the
+Contractor must inform the Contracting
+Officer, in writing, of the Contractor’s
+specific reasons for rejecting the offer.
+(h)(1) The Government must pay
+interest on the amount found due and
+unpaid from the date that—
+(i) The Contracting Officer receives
+the claim (certified, if required); or
+(ii) Payment otherwise would be due,
+if that date is later, until the date of
+payment.
+(2) For claims having defective
+certifications, interest must be paid from
+
+PO 00000
+
+Frm 00075
+
+Fmt 4701
+
+Sfmt 4702
+
+the date that the Contracting Officer
+initially receives the claim. Simple
+interest on claims must be paid at the
+rate, fixed by the Secretary of the
+Treasury as provided in the Act, which
+applies to the period during which the
+Contracting Officer receives the claim
+and then at the rate that applies for each
+6-month period as fixed by the Treasury
+Secretary while the claim is pending.
+(i) The Contractor must proceed
+diligently with performance of this
+contract, pending final resolution of any
+request for relief, claim, appeal, or
+action arising under or relating to the
+contract, and comply with any decision
+of the Contracting Officer.
+(End of clause)
+52.233–2
+
+Service of Protest.
+
+As prescribed in 33.107(a), insert the
+following provision:
+Service of Protest (DATE)
+(a) Protests, (as defined in FAR
+33.102), that are filed directly with an
+agency, and copies of any protests that
+are filed with the Government
+Accountability Office (GAO), must be
+served on the Contracting Officer
+identified in the solicitation by
+obtaining written and dated
+acknowledgment of receipt from them.
+(b) The copy of any protest must be
+received in the office designated above
+within one day of filing a protest with
+the GAO.
+(End of provision)
+52.233–3
+
+Protest After Award.
+
+As prescribed in 33.107(b), insert the
+following clause:
+Protest After Award (DATE)
+(a) Upon receipt of a stop-work order,
+the Contractor must immediately
+comply with its terms and take all
+reasonable steps to minimize incurring
+costs allocable to the work covered by
+the order during the period of work
+stoppage. After receiving the final
+decision in the protest, the Contracting
+Officer must either—
+(1) Cancel the stop-work order; or
+(2) Terminate the work covered by the
+order as provided in the Default, or the
+Termination for Convenience of the
+Government, clause of this contract.
+(b) If a stop-work order issued under
+this clause is canceled either before or
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

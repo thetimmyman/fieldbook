@@ -1,0 +1,50 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(B) To explain any technical differences that account for variances
+between the proposed prices and the sales data presented.
+(e) Subcontracts. The Offeror must insert the substance of this provision,
+including this paragraph (e), in solicitations for subcontracts expected to exceed the
+simplified acquisition threshold defined in FAR part 2. The Offeror must require
+prospective subcontractors to adhere to the following requirements:
+(1) In solicitations for subcontracts above the threshold for submission of
+certified cost or pricing data in FAR 15.403-3 and DFARS 215.403-3(a) and to which the
+authority granted by 10 U.S.C. 3709 has been approved and flowed down—
+(i) Insert paragraphs (c) and (d) of this provision.
+(ii) In lieu of FAR 52.215-12, Subcontractor Certified Cost or Pricing Data,
+the Offeror must require prospective subcontractors to submit a subset of cost or pricing
+data, actually or by specific identification in writing, as follows:
+(A) [The Contracting Officer must identify in the solicitation each
+prospective first-tier subcontract to which the authority provided by 10 U.S.C. 3709 has
+been approved and flowed down. List the specific cost or pricing data needed to
+determine that the price is fair and reasonable for each prospective subcontract and
+describe the required submission format for each type of data. The type and extent of
+data required may differ based on the dollar value of the subcontract proposal, or other
+appropriate considerations. At a minimum, the Contracting Officer must identify the
+specific prior subcontracts awarded in support of the DoD purchases of the same or
+similar products for which the subcontractor is required to submit the actual cost of
+performance.]
+(B) [Specify whether this provision is further flowed down to any lower-
+tier subcontract pertaining to each first-tier subcontract. Where this provision is flowed
+down to lower-tier subcontracts, the Contracting Officer must describe the specific
+certified cost or pricing data that is to be provided by each affected lower-tier
+subcontractor.]
+(C) [If additional certified cost or pricing data are needed to determine
+that the price is fair and reasonable, the Contracting Officer must issue an amendment
+to the solicitation, revising paragraph (e)(1)(ii) as needed to require the submission of the
+additional data.]
+(iii) The subcontractor and lower tier subcontractors to which this provision
+is flowed down are not required to submit certified cost or pricing data that is not listed
+within this provision.
+(iv) If a subcontractor denies the Offeror access to the data described in
+paragraph (e)(1)(ii) of this provision, the data may be provided directly to the
+Contracting Officer.
+(v) If a subcontractor is unable to provide historical actual cost data
+required by paragraph (e)(1)(ii), then the offeror must require the subcontractor to
+provide certified cost or pricing data in accordance with paragraph (e)(2) of this
+provision.
+Page 61 of 67
+

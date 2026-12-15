@@ -1,0 +1,44 @@
+packages comprising all the measurable efforts. Where long-duration work packages are
+unavoidable, interim milestones modelling measurable, technical accomplishment are
+required for performance measurement.
+EVTs are established and documented at the work package level. When an objective plan
+for substantiating the value of work claimed as progress (e.g., quantifiable backup data) is
+required then any necessary supporting documents to objectively measure and track
+monthly progress is pre-determined at work package establishment. Contractors
+implementing nested performance measurement technique(s) (i.e., activity level) uniquely
+describe the method in the system description and implement this practice as support to the
+work package EVT without adding confusion to what is authoritatively an EVT.
+If multiple elements of cost exist within the same work package, then careful consideration
+needs to be made ensuring the scope of those elements of cost, which are comingled within
+the same work package, can be assessed utilizing the single EVT.
+The concept of "apportioned effort" should be used when work of a supporting nature ties
+directly to a discrete technical activity. Apportioned effort is work that is not readily
+measured or divisible into discretely planned work packages but is directly proportional to
+the planning and performance of other discretely planned work. If the contractor chooses
+to use this technique, the EVMS documentation must cover the requirements for the use of
+this measurement technique and the need to document the factor used to establish the
+relationship (i.e., a direct, historical relationship between the base effort and the
+apportioned effort). It must also point out that the progress identified in the base account
+(percent complete) provides the basis for the progress percentage of the apportioned
+account.
+LOE is defined as those authorized work activities that, by their nature, are either not
+measurable (i.e., there is no measurable output/product), or for which discrete or
+apportioned measurement is impracticable. LOE activities are typically administrative or
+supportive in nature and may include work in areas such as program management, contract
+administration, financial management, security, field support, help desk support, clerical
+support, etc. The nature of LOE is such that the BCWP reflects only the passage of time
+during which LOE activities are planned; there is never a Schedule Variance (SV) (i.e.,
+BCWP always equals BCWS). Therefore, LOE is limited only to those activities that are
+unable or impracticable to be measured discretely to ensure accurate overall progress
+assessment.
+Work packages are separately planned as either LOE, discrete, or apportioned effort to
+facilitate accurate insight into performance and variance status (see Guideline 9). Baseline
+start and finish dates for work packages planned as LOE are proactively managed to ensure
+variances do not result from failure to maintain the plan (see Guidelines 14 and 25). The
+incorrect application of LOE may distort performance status. Care is taken to ensure when
+a control account contains work packages planned with both discrete and LOE, the
+contractor establishes controls to minimize any potential distortion of control account
+performance and variance analysis.
+
+Page 38 of 92
+

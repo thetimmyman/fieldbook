@@ -1,0 +1,43 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+Acceptable estimating system means an estimating system that complies
+with the system criteria in paragraph (d) of 252.215-7002, Cost Estimating System
+Requirements, and provides for a system that—
+(1) Is maintained, reliable, and consistently applied;
+(2) Produces verifiable, supportable, documented, and timely cost estimates
+that are an acceptable basis for negotiation of fair and reasonable prices;
+(3) Is consistent with and integrated with the contractor’s related
+management systems; and
+(4) Is subject to applicable financial control systems.
+Contractor means a business unit as defined in FAR 2.101.
+Estimating system means the contractor’s policies, procedures, and practices
+for budgeting and planning controls and for generating estimates of costs and other
+data included in proposals submitted to customers in the expectation of receiving
+contract awards. Estimating system includes the contractor’s—
+(1) Organizational structure;
+(2) Established lines of authority, duties, and responsibilities;
+(3) Internal controls and managerial reviews;
+(4) Flow of work, coordination, and communication; and
+(5) Budgeting, planning, estimating methods, techniques, accumulation of
+historical costs, and other analyses used to generate cost estimates.
+(b) Applicability.
+(1) Contractors are required to have acceptable estimating systems that
+consistently produce well-supported proposals that are acceptable as a basis for
+negotiation of fair and reasonable prices.
+(2) A large business contractor is subject to estimating system disclosure,
+maintenance, and review requirements if—
+(i) In its preceding fiscal year, the contractor received DoD prime
+contracts or subcontracts totaling $50 million or more for which certified cost or
+pricing were required; or
+(ii) In its preceding fiscal year, the contractor received DoD prime
+contracts or subcontracts totaling $10 million or more (but less than $50 million) for
+which certified cost or pricing data were required and the contracting officer, with
+concurrence or at the request of the ACO, determines it to be in the best interest of
+the Government (e.g., significant estimating problems are believed to exist or the
+contractor's sales are predominantly Government).
+Page 18 of 67
+

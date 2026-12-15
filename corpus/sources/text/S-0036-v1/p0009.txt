@@ -1,0 +1,67 @@
+CAM Chapter 5
+
+For all reported deficiencies including those that are less than material noncompliances, yet
+warrants the attention of those charged with governance (the contractor and contracting officer),
+prepare a statement of condition and recommendation (SOCAR) and include the SOCAR in the
+audit report as an exhibit or appendix. The following table depicts where to document
+noncompliances found during a business system examination.
+Condition
+
+Exhibit
+
+Appendix
+
+Opinion Type
+
+Material Weakness
+
+X
+
+Generally Adverse
+
+System Deficiency
+
+X
+
+Generally Qualified
+
+Less than Material Noncompliance that
+Warrants the Attention of those Charged
+with Governance
+
+X
+
+Generally Unqualified
+
+In certain circumstances, the auditor may determine that material weaknesses and system
+deficiencies identified during a business system audit require immediate consideration of the
+contracting official to ensure timely resolution of the identified business system
+noncompliance(s). In those rare instances, the auditor should open a business system deficiency
+report assignment (11090) to report the issue, while continuing towards completion of the
+originating business system audit.
+GAGAS requires that the auditor state in the originating examination report that they are
+issuing an additional report (e.g., business system deficiency report). The auditor should include
+a reference to the separate report (e.g., business system deficiency report) and state that the
+business system deficiency report is an integral part of the originating business system audit. The
+Statements of Condition and Recommendations Exhibits in the audit report should document any
+material weaknesses/system deficiencies with DFARS criteria disclosed during the examination.
+The report should also comment on the contractor’s efforts to correct the deficiencies and include
+the contractor’s comments regarding the auditor finding.
+When auditors detect potential instances of noncompliance with provisions of laws,
+regulations, contracts, and grant agreements or fraud, waste, or abuse that do not warrant
+attention of those charged with governance (the contractor and contracting officer), the auditors’
+determination of whether and how to communicate such instances to audited entity officials is a
+matter of professional judgment.
+b. When auditors identify material weaknesses or system deficiencies in any of the six
+DFARS 252.242-7998 contractor business systems during non-system audits—such as forward
+pricing proposals, incurred cost audits, or real-time testing—they must promptly establish a
+separate Business System Deficiency Report Assignment using activity code 11090. This
+requirement aligns with GAGAS standards, which mandate reporting findings even when they
+fall outside the specific objectives of the current engagement. This includes reporting both
+material weaknesses and internal control deficiencies that, while less than material, still warrant
+the attention of the contractor and the contracting officer. Given the importance of rapid
+communication, the deficiency reports should be issued as soon as possible to facilitate timely
+resolution.
+To ensure efficient tracking of DFARS noncompliances, DCAA incorporates these findings
+9 of 13
+

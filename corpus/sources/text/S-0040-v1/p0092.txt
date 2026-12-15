@@ -1,0 +1,48 @@
+8
+
+REFERENCES
+ITEM
+(a)
+(b)
+(c)
+(d)
+(e)
+(f)
+(g)
+(h)
+(i)
+(j)
+(k)
+(l)
+(m)
+(n)
+(o)
+
+DOCUMENT TITLE
+Electronic Industries Alliance Standard-748, “Earned Value Management Systems, EIA-
+748,” Current Release
+Executive Office of the President, Office of Management and Budget Circular No. A-11,
+“Preparation, Submission, and Execution of the Budget,” July 2013
+FAR Subpart 34.2, “Earned Value Management System”, November 18, 2016
+FAR Part 52.234-2, “Notice of Earned Value Management System – Pre-Award IBR,”
+November 2016
+FAR Part 52.234-3, “Notice of Earned Value Management System – Post-Award IBR,”
+November 2016
+FAR Part 52.234-4, “Earned Value Management System,” November 2016
+DoD Instruction 5000.85, “Major Capability Acquisition” November 04, 2021
+DFARS Subpart 234.2, “Earned Value Management System,” (DEVIATION 2026-O0011)
+DFARS 252.234-7999, “Earned Value Management System,” (DEVIATION 2026-O0011)
+DI-MGMT-81861C, “Integrated Program Management Data and Analysis Report,” August
+30, 2021
+DFARS 242.302 (a)(S-71), “Contract Administration Functions,” August 2, 2016
+Under Secretary of Defense Memorandum, “Use of Earned Value Management (EVM) in
+the Department of Defense,” July 03, 2007
+Under Secretary of Defense Memorandum, “Earned Value Management (EVM) Systems
+Performance, Oversight, and Governance,” August 10, 2011
+OUSD AT&L (PARCA), “Over Target Baseline and Over Target Schedule Guide,”
+December 5, 2012
+OUSD A&S DPCAP API IPM (2025, August 15). Integrated Program Management
+Glossary https://www.acq.osd.mil/asda/dpc/api/ipm/evm-definitions.html
+
+Page 92 of 92
+

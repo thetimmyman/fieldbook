@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(c) Requirements for certified cost or pricing data. If the Offeror is not granted
+an exception from the requirement to submit certified cost or pricing data and the
+proposal exceeds the threshold for submission of certified cost or pricing data at
+FAR 15.403-3 and DFARS 215.403-3(a), the following applies:
+(1) In lieu of providing certified cost or pricing data, as defined in FAR part
+2, the Offeror must submit a subset of cost or pricing data and supporting
+attachments as follows:
+(i) [Contracting Officer must list the specific cost or pricing data needed to
+establish price reasonableness for this acquisition and describe the required
+submission format for each type of data. At a minimum, identify the specific prior
+DoD purchases of the same or similar products for which the offeror is required to
+submit the actual cost of performance. If additional cost or pricing data are needed
+to determine that the price is fair and reasonable, the Contracting Officer must issue
+an amendment to the solicitation, revising this paragraph as needed to require the
+submission of the additional data.]
+(ii) The offeror is not required to submit certified cost or pricing data
+that is not listed within this provision of the solicitation.
+(iii) Contractor adjustments made to historical cost data must be
+separately identified (e.g., improvement curves, escalation).
+(2) The Offeror must submit the following Certificate of Current Cost or
+Pricing Data as soon as practicable after agreement on price, but before contract
+award (except for unpriced actions such as letter contracts):
+Certificate of Current Cost or Pricing Data for Contracts Negotiated under the Program
+to Accelerate Contracting and Pricing Processes
+This is to certify that, to the best of my knowledge and belief, the cost or pricing data
+(as required by FAR 15.403-3, DFARS 215.403-3(a), and paragraphs (c)(1)(i) and
+(e)(1)(ii) of DFARS 252.215-7988 of the solicitation for this action) submitted, either
+actually or by specific identification in writing, to the Contracting Officer or to the
+Contracting Officer's representative in support of ________* are accurate, complete, and
+current as of ________**. This certification includes the cost or pricing data supporting
+any advance agreements and forward pricing rate agreements between the offeror and
+the Government that are part of the proposal.
+Firm
+Signature
+Name
+Title
+Date of execution***
+*Identify the proposal involved, giving the appropriate identifying number (e.g., RFP
+No.).
+Page 59 of 67
+

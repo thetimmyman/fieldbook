@@ -1,0 +1,41 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+“Material management and accounting system (MMAS)” means the Contractor’s
+system or systems for planning, controlling, and accounting for the acquisition, use,
+issuing, and disposition of material. Material management and accounting systems
+may be manual or automated. They may be stand-alone systems, or they may be
+integrated with planning, engineering, estimating, purchasing, inventory, accounting,
+or other systems.
+“Material weakness” means a deficiency or combination of deficiencies in the internal
+control over information in contractor business systems, such that there is a reasonable
+possibility that a material misstatement of such information will not be prevented, or
+detected and corrected, on a timely basis. A reasonable possibility exists when the
+likelihood of an event occurring is—
+(1) Probable; or
+(2) More than remote but less than likely (section 806 of Pub. L. 116-283).
+“Valid time-phased requirements” means material that is—
+(1) Needed to fulfill the production plan, including reasonable quantities for
+scrap, shrinkage, yield, etc.; and
+(2) Charged or billed to contracts or other cost objectives in a manner consistent
+with the need to fulfill the production plan.
+(b) General. The Contractor shall—
+(1) Maintain an MMAS that—
+(i) Reasonably forecasts material requirements;
+(ii) Ensures that costs of purchased and fabricated material charged or
+allocated to a contract are based on valid time-phased requirements; and
+(iii) Maintains a consistent, equitable, and unbiased logic for costing of
+material transactions; and
+(2) Assess its MMAS and take reasonable action to comply with the MMAS
+standards in paragraph (e) of this clause.
+(c) Disclosure and maintenance requirements. The Contractor shall—
+(1) Have policies, procedures, and operating instructions that adequately
+describe its MMAS;
+(2) Provide to the Administrative Contracting Officer (ACO), upon request, the
+results of internal reviews that it has conducted to ensure compliance with established
+MMAS policies, procedures, and operating instructions; and
+(3) Disclose significant changes in its MMAS to the ACO at least 30 days prior
+to implementation.
+Page 23 of 32
+

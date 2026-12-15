@@ -1,0 +1,254 @@
+59470
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+FAR 31.205–10(b) are met. One of the
+allowability criteria requires the Offeror to
+propose facilities capital cost of money in its
+proposal.
+(b) If the Offeror does not propose this cost,
+it will be an unallowable cost under a
+contract awarded to the Offeror as a result of
+this solicitation.
+
+(End of provision)
+52.215–17
+of Money.
+
+Waiver of Facilities Capital Cost
+
+As prescribed in 15.109(q), insert the
+following clause:
+Waiver of Facilities Capital Cost of
+Money (DATE)
+The Contractor did not include facilities
+capital cost of money as a proposed cost of
+this contract. Therefore, it is an unallowable
+cost under this contract.
+
+(End of clause)
+52.215–18 Reversion or Adjustment of
+Plans for Postretirement Benefits (PRB)
+Other Than Pensions.
+
+As prescribed in 15.109(r), insert the
+following clause:
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Reversion or Adjustment of Plans for
+Postretirement Benefits (PRB) Other
+Than Pensions (DATE)
+(a) Notification of termination. The
+Contractor must promptly notify the
+Contracting Officer in writing when the
+Contractor determines that it will terminate
+or reduce the benefits of a PRB plan.
+(b) Equitable share. If PRB fund assets
+revert or inure to the Contractor, or are
+constructively received by it under a plan
+termination or otherwise, the Contractor
+must refund or credit the Government for its
+equitable share. The equitable share must
+reflect the Government’s previous
+participation in PRB costs through those
+contracts for which certified cost or pricing
+data were required or which were subject to
+cost principles of the Federal Acquisition
+Regulation subpart 31.2. When determining
+or agreeing on the method for recovery of the
+Government’s equitable share, the
+contracting parties should consider the
+following methods: cost reduction,
+amortizing the credit over a number of years
+(with appropriate interest), cash refund, or
+some other agreed upon method. Should the
+parties be unable to agree on the method for
+recovery of the Government’s equitable share,
+through good faith negotiations, the
+Contracting Officer must designate the
+method of recovery.
+(c) Subcontracts. The Contractor must
+insert the substance of this clause, including
+this paragraph (c), in all subcontracts, other
+than those for commercial products or
+commercial services, for which it is
+anticipated that certified cost or pricing data
+will be required or for which any preaward
+or postaward cost determinations will be
+subject to FAR part 31.
+
+52.215–19
+Changes.
+
+Notification of Ownership
+
+As prescribed in 15.109(s), insert the
+following clause:
+Notification of Ownership Changes
+(DATE)
+(a) Notification. The Contractor must notify
+the Administrative Contracting Officer
+(ACO), in writing, within 30 days, when:
+(1) The Contractor becomes aware that a
+change in its ownership has occurred, or is
+certain to occur, that could result in changes
+in the valuation of its capitalized assets in
+the accounting records; or
+(2) Changes to asset valuations or any other
+cost changes have occurred or are certain to
+occur as a result of a change in ownership.
+(b) Responsibilities. The Contractor must—
+(1) Maintain current, accurate, and
+complete inventory records of assets and
+their costs;
+(2) Provide the ACO or designated
+representative ready access to the records
+upon request;
+(3) Ensure that all individual and grouped
+assets, their capitalized values, accumulated
+depreciation or amortization, and remaining
+useful lives are identified accurately before
+and after each of the Contractor’s ownership
+changes; and
+(4) Retain and continue to maintain
+depreciation and amortization schedules
+based on the asset records maintained before
+each Contractor ownership change.
+(c) Subcontracts. The Contractor must
+include the substance of this clause,
+including this paragraph (c), in all
+subcontracts, except those for commercial
+products or commercial services, for which it
+is anticipated that certified cost or pricing
+data will be required or for which any
+preaward or postaward cost determinations
+will be subject to FAR part 31.
+
+(End of clause)
+52.215–20 Requirements for Certified Cost
+or Pricing Data and Data Other Than
+Certified Cost or Pricing Data.
+
+As prescribed in 15.109(t)(1), insert
+the following provision:
+Requirements for Certified Cost or
+Pricing Data and Data Other Than
+Certified Cost or Pricing Data (DATE)
+(a) Exceptions from certified cost or pricing
+data. (1) In lieu of submitting certified cost
+or pricing data, Offerors may submit a
+written request for exception by submitting
+the information described in the following
+subparagraphs. The Contracting Officer may
+require additional supporting information,
+but only to the extent necessary to determine
+whether an exception should be granted, and
+whether the price is fair and reasonable.
+(i) Identification of the law or regulation
+establishing the price offered. If the price is
+controlled under law by periodic rulings,
+reviews, or similar actions of a governmental
+body, attach a copy of the controlling
+document, unless it was previously
+submitted to the contracting office.
+(ii) Commercial product and commercial
+service exception. For a commercial product
+
+(End of clause)
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+PO 00000
+
+Frm 00066
+
+Fmt 4701
+
+Sfmt 4702
+
+and commercial service exception, the
+Offeror must submit, at a minimum,
+information on prices at which the same item
+or similar items have previously been sold in
+the commercial market that is adequate for
+evaluating the reasonableness of the price for
+this acquisition. Such information may
+include—
+(A) For catalog items, a copy of or
+identification of the catalog and its date, or
+the appropriate pages for the offered items,
+or a statement that the catalog is on file in
+the buying office to which the proposal is
+being submitted. Provide a copy or describe
+current discount policies and price lists
+(published or unpublished), e.g., wholesale,
+original equipment manufacturer, or reseller.
+Also explain the basis of each offered price
+and its relationship to the established catalog
+price, including how the proposed price
+relates to the price of recent sales in
+quantities similar to the proposed quantities;
+(B) For market-priced items, the source and
+date or period of the market quotation or
+other basis for market price, the base amount,
+and applicable discounts. In addition,
+describe the nature of the market;
+(C) For items included on an active Federal
+Supply Schedule contract, proof that an
+exception has been granted for the schedule
+item.
+(2) The Offeror grants the Contracting
+Officer or an authorized representative the
+right to examine, at any time before award,
+books, records, documents, or other directly
+pertinent records to verify any request for an
+exception under this provision, and the
+reasonableness of price. For items priced
+using catalog or market prices, or law or
+regulation, access does not extend to cost or
+profit information or other data relevant
+solely to the Offeror’s determination of the
+prices to be offered in the catalog or
+marketplace.
+(b) Requirements for certified cost or
+pricing data. If the Offeror is not granted an
+exception from the requirement to submit
+certified cost or pricing data, the following
+applies:
+(1) The Offeror must prepare and submit
+certified cost or pricing data, data other than
+certified cost or pricing data, and supporting
+attachments in accordance with the
+instructions contained in Table 15–1 of FAR
+15.408–2, which is incorporated by reference
+with the same force and effect as though it
+were inserted here in full text. The
+instructions in Table 15–1 are incorporated
+as a mandatory format to be used in this
+contract, unless the Contracting Officer and
+the Contractor agree to a different format and
+change this clause to use Alternate I.
+(2) As soon as practicable after agreement
+on price, but before contract award (except
+for unpriced actions such as letter contracts),
+the Offeror must submit a Certificate of
+Current Cost or Pricing Data, as prescribed by
+FAR 15.403–4.
+
+(End of provision)
+Alternate I (DATE). As prescribed in
+15.109(t)(2), replace paragraph (b)(1) of
+the basic provision with the following
+paragraph (b)(1):
+(b)(1) The Offeror must submit
+certified cost or pricing data, data other
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

@@ -1,0 +1,243 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(B) Conduct activities for which
+sanctions may be imposed under section
+5 of the Iran Sanctions Act; or
+(C) Conduct any transaction that
+exceeds the certification transaction
+threshold within the provision at
+52.240–2(g)(1)(iii) with Iran’s
+Revolutionary Guard Corps or any of its
+officials, agents, or affiliates, the
+property and interests in property of
+which are blocked pursuant to the
+International Emergency Economic
+Powers Act.
+(viii) Describe—
+(A) The sensitive technology and the
+entity or individual to which it was
+exported (i.e., the government of Iran or
+an entity or individual owned or
+controlled by, or acting on behalf or at
+the direction of, the government of Iran);
+(B) The activities in which the offeror
+is engaged for which sanctions may be
+imposed under section 5 of the Iran
+Sanctions Act; or
+(C) The transactions that exceed the
+certification transaction threshold
+within the provision at 52.240–
+2(g)(1)(iii) with Iran’s Revolutionary
+Guard Corps or any of its officials,
+agents, or affiliates, the property and
+interests in property of which are
+blocked pursuant to the International
+Emergency Economic Powers Act.
+(b) Remedies. Upon the determination
+of a false certification within the
+provision at 52.240–2(g)(1)(ii) or at
+52.240–2(g)(1)(iii), the agency must take
+one or more of the following actions:
+(1) The contracting officer terminates
+the contract in accordance with
+procedures in part 49, or for commercial
+products and commercial services, see
+part 12.
+(2) The SDO suspends the contractor
+in accordance with the procedures in
+part 9.
+(3) The SDO debars the contractor for
+a period of at least two years in
+accordance with the procedures in part
+9.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+40.205 Solicitation provision and contract
+clause.
+
+(a) Insert the provision at 52.240–2,
+Security Prohibitions and Exclusions—
+Representations and Certifications, in
+all solicitations including those for
+commercial products or commercial
+services.
+(b)(1) Except as prescribed in
+paragraph (b)(2), insert the clause at
+52.240–3, Security Prohibitions and
+Exclusions, in all solicitations and
+contracts including those for
+commercial products or commercial
+services.
+(2) Insert the clause with its Alternate
+I including for acquisitions of
+commercial products or commercial
+services in—
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(i) Federal Supply Schedules,
+Governmentwide acquisition contracts,
+and multi-agency contracts; and
+(ii) Where the program office or the
+requiring activity instructs the
+contracting officer to select specific
+types of FASCSA orders.
+Subpart 40.3—Safeguarding
+Information
+40.300
+
+Scope.
+
+(a) This subpart provides policies and
+procedures for safeguarding classified
+information, controlled unclassified
+information (CUI), and covered Federal
+information.
+(b) Part 27, Patents, Data, and
+Copyrights, contains policy and
+procedures for safeguarding classified
+information in patent applications and
+patents.
+40.301
+
+Definitions.
+
+As used in this subpart—
+Covered contractor information
+system means an information system
+that is owned, or operated by or for, a
+contractor and that processes, stores, or
+transmits covered Federal information.
+Covered Federal information means
+information provided by or created for
+the Government, when that information
+is other than—
+(1) Simple transactional information
+(such as that necessary to process
+payments);
+(2) Information already publicly
+released (such as on public websites), or
+marked for public release, by the
+Government;
+(3) Federally-funded basic and
+applied research at colleges,
+universities, and laboratories in
+accordance with National Security
+Decision Directive 189;
+(4) CUI; or
+(5) Classified information.
+Handle or handling means any use of
+information, including but not limited
+to accessing, processing, collecting,
+developing, receiving, transmitting,
+storing, marking, safeguarding,
+transporting, disseminating, reusing,
+and disposing of the information.
+Information system means a discrete
+set of information resources organized
+for the collection, processing,
+maintenance, use, sharing,
+dissemination, or disposition of
+information (44 U.S.C. 3502).
+40.302
+
+Classified information.
+
+40.302–1 National industrial security
+program.
+
+This section provides policies and
+procedures to implement the National
+Industrial Security Program according to
+Executive Order 12829, January 6, 1993
+
+PO 00000
+
+Frm 00059
+
+Fmt 4701
+
+Sfmt 4702
+
+37607
+
+(58 FR 3479, January 8, 1993), titled
+‘‘National Industrial Security Program’’
+(NISP). Executive Order 12829 amends
+Executive Order 10865, February 20,
+1960 (25 FR 1583, February 25, 1960),
+entitled ‘‘Safeguarding Classified
+Information Within Industry,’’ as
+amended by Executive Order 10909,
+January 17, 1961 (26 FR 508, January 20,
+1961). This program safeguards Federal
+Government classified information. The
+following publications implement the
+program:
+(a) National Industrial Security
+Program Operating Manual (NISPOM)
+(32 CFR part 117).
+(b) DoD Manual 5220.32 Volume 1,
+National Industrial Security Program:
+Industrial Security Procedures for
+Government Activities.
+40.302–2
+officers.
+
+Responsibilities of contracting
+
+(a) Review all proposed solicitations
+to determine whether offerors or
+contractors may handle classified
+information.
+(b) Nondefense agencies that have
+industrial security services agreements
+with DoD and DoD components must
+use the Contract Security Classification
+Specification, DD Form 254. The
+contracting officer or authorized agency
+representative is the approving official
+for the DD Form 254 associated with the
+prime contract and must ensure the DD
+Form 254 is properly prepared,
+distributed by and coordinated with
+requirements and security personnel,
+according to agency procedures.
+40.302–3
+
+Contract clause.
+
+(a) Insert the clause at 52.240–4,
+Classified Information, in solicitations
+and contracts when the contract may
+handle classified information, including
+those for commercial products or
+commercial services unless the
+conditions specified in paragraph (d) of
+this section apply.
+(b) If a cost contract for research and
+development with an educational
+institution is considered, use the clause
+with its Alternate I.
+(c) If a construction or architect-
+engineer contract, including
+construction that is a commercial
+service where employee identification is
+required for security reasons use the
+clause with its Alternate II.
+(d) If the contracting agency is not
+covered by the NISP and has prescribed
+a clause and alternates that are
+substantially the same as those at
+52.240–4, the contracting officer must
+use the agency-prescribed clause as
+required by agency procedures.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

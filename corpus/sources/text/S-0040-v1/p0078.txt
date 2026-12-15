@@ -1,0 +1,36 @@
+When using an automated material control system, controls for retroactive changes caused
+by Grouping, Pegging, and Distribution (GPD) parts re-prioritization, re-routing, and
+movement of direct costs and associated performance are defined in contractor procedures.
+These types of retroactive changes are traceable between the automated material control
+system and the EVMS (see Guideline 9 for additional information on GPD).
+A single point adjustment is implemented sparingly and is the process that sets some or all
+existing contract cost or schedule variances to zero and typically accompanies a replan of
+all remaining effort resulting in a new PMB. If a contractor applies the concept of an SPA,
+proper controls need to be defined and practiced to avoid arbitrarily eliminating existing
+cost and schedule variances irrelevant to the change. For cost and schedule variances, set
+BCWS equal to BCWP equal to ACWP. For schedule variances, set BCWS equal to
+BCWP (not the reverse). The contractor provides advance notification to the contracting
+officer before implementation of an SPA.
+Attributes
+
+
+A change control method exists that controls retroactive changes to previously recorded
+values for BCWS, BCWP, or ACWP, including documented approval and explanation
+in accordance with the baseline change control process.
+
+Typical Work Products
+
+
+
+
+
+
+Program Budget and Change Control Logs
+Integrated Program Management Data and Analysis Report
+Management reports from cost tool
+Baseline change documentation (e.g., revised control account plan(s), schedules, work
+authorization document(s), etc.)
+General Ledger entry adjustments
+
+Page 78 of 92
+

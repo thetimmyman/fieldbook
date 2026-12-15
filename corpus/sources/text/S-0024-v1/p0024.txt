@@ -1,0 +1,43 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+“Payment request” means any request for contract financing payment or invoice
+payment submitted by the Contractor under this contract or task or delivery order.
+“Receiving report” means the data prepared in the manner and to the extent
+required by Appendix F, Material Inspection and Receiving Report, of the Defense
+Federal Acquisition Regulation Supplement.
+(b) Except as provided in paragraph (d) of this clause, the Contractor shall submit
+payment requests and receiving reports in electronic form using Wide Area WorkFlow
+(WAWF). The Contractor shall prepare and furnish to the Government a receiving
+report at the time of each delivery of supplies or services under this contract or task or
+delivery order. .
+(c) Submit payment requests and receiving reports to WAWF in one of the following
+electronic formats:
+(1) Electronic Data Interchange.
+(2) Secure File Transfer Protocol.
+(3) Direct input through the WAWF website.
+(d) The Contractor may submit a payment request and receiving report using
+methods other than WAWF only when—
+(1) The Contractor has requested permission in writing to do so, and the
+Contracting Officer has provided instructions for a temporary alternative method of
+submission of payment requests and receiving reports in the contract administration
+data section of this contract or task or delivery order;
+(2) DoD makes payment for commercial transportation services provided under
+a Government rate tender or a contract for transportation services using a DoD-
+approved electronic third party payment system or other exempted vendor
+payment/invoicing system (e.g., PowerTrack, Transportation Financial Management
+System, and Cargo and Billing System);
+(3) DoD makes payment on a contract or task or delivery order for rendered
+health care services using the TRICARE Encounter Data System; or
+(4) The Governmentwide commercial purchase card is used as the method of
+payment, in which case submission of only the receiving report in WAWF is required.
+(e) Information regarding WAWF is available at https://wawf.eb.mil/.
+(f) In addition to the requirements of this clause, the Contractor shall meet the
+requirements of the appropriate payment clauses in this contract when submitting
+payment requests.
+(End of clause)
+252.232-7004 DoD Progress Payment Rates.
+As prescribed in 232.502-4-70(b), use the following clause:
+Page 22 of 36
+

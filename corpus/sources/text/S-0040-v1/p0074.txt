@@ -1,0 +1,45 @@
+6.2
+
+GUIDELINE 25: DOCUMENT AND RECONCILE INTERNAL REPLANNING
+CHANGES
+EVMS Category: Revisions and Data Maintenance
+EIA Standard Guideline: 2.5b
+Document and reconcile changes to current scope, schedule, and budgets as a result of
+internal replanning.
+DoD Strategic Intent
+Purpose of Guideline: To ensure the ongoing integrity of the Contract Budget Base (CBB),
+budget traceability throughout the lifecycle of a program is maintained. Current budgets
+must reconcile to prior budgets in terms of changes to work scope, resources, schedule, and
+rates so that the impact of internal replanning is visible to all stakeholders.
+Management Value: The need for accurate performance measurement requires that the
+CBB maintain a traceable relationship to the contract. As changes are made to the contract,
+the CBB is adjusted by the amount of change for the communication between the customer
+and contractor to remain valid. Effective implementation ensures programmatic control
+and traceability for maintaining the Performance Measurement Baseline (PMB) and
+performing the authorized scope, schedule, and budget. This enhances internal and external
+management confidence in the performance data that is used to make programmatic
+decisions. Using a disciplined, systematic change control process to document PMB
+changes assures that all program stakeholders are using the same cost, schedule, and
+technical baselines to measure contract performance.
+Intent of Guideline: It may be necessary to perform internal replanning actions within
+scope of the authorized contract (CBB or Total Allocated Budget (TAB)) to compensate
+for cost, schedule, and technical issues which have caused the technical approach to
+become unrealistic; or which require a reorganization of work or people to increase
+efficiency of operations; or which require different engineering or manufacturing
+approaches. Internal replanning is intended to maintain an executable baseline for the
+remaining in-scope work on the contract.
+Baseline changes are controlled and understood in terms of their impact on scope, schedule,
+and resources. Current budgets must reflect current levels of authorized work based on
+resources needed to complete that work and are traceable to original authorized scope,
+schedule and budgets. The ability to track budget values for both internal and external
+changes is necessary to properly maintain the CBB from contract start to completion.
+Contract budget log(s) provide traceability of authorized baseline changes. Application of
+indirect rates, baseline or current, for changes to future work are defined in contractor
+processes. Baseline changes are traceable with authorizing documents and through
+supporting budget log(s). When Management Reserve (MR) transactions are part of a
+baseline change, they are appropriate and accurately tracked in applicable logs and reports.
+The use of the Undistributed Budget (UB) to process changes provides traceability and
+enables reconciliation from the current value of the CBB back to the original value (see
+Guideline 12).
+Page 74 of 92
+

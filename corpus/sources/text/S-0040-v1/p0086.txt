@@ -1,0 +1,71 @@
+TERM
+
+CURRENT RATES
+
+DATA ITEM
+DESCRIPTION (DID)
+DETAIL PLANNING
+DIRECT COSTS
+DISCRETE EFFORT
+DRIVING PATH
+EARNED VALUE
+MANAGEMENT (EVM)
+EARNED VALUE
+MANAGEMENT
+SYSTEM (EVMS)
+EARNED VALUE
+MANAGEMENT
+SYSTEM (EVMS)
+COMPLIANCE
+EARNED VALUE
+MANAGEMENT
+SYSTEM (EVMS)
+GUIDELINES
+EARNED VALUE
+MANAGEMENT
+SYSTEM (EVMS)
+SURVEILLANCE
+EARNED VALUE
+TECHNIQUE (EVT)
+ELEMENTS OF COST
+(EOC)
+ENTERPRISE
+RESOURCE PLANNING
+(ERP)
+ESTIMATE AT
+COMPLETION (EAC)
+
+DEFINITION
+Current Rates are the contractors’ approved or proposed rates for the fiscal
+year, which have been formally submitted to the cognizant Contracting
+Officer for consideration. Current rates are those that are used to establish
+the Performance Measurement Baseline (PMB) or to incorporate new
+scope into the PMB. These rates could be derived from the Current
+Forward Pricing Rate Proposal (FPRP) or Current Forward Pricing Rate
+Agreement (FPRA) provided the contractor has sound rationale in the
+selection of the rates used in the PMB. The Current rates
+represent the optimal available information known at the time for
+establishing a baseline for valid performance measurement.
+A DID is a standardization document that defines the data required of a
+contractor. The DID specifically defines the data content, format, and
+intended use.
+See reference (o)
+Any costs that may be specifically identified with a singular cost
+objective.
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+The continuing implementation, operation, and maintenance of the
+contractor’s EVMS in accordance with the 27 Guidelines in EIA-748.
+
+See reference (o)
+
+See reference (o)
+See reference (o)
+See reference (o)
+See Manufacturing/Enterprise Resource Planning (M/ERP) System.
+See reference (o)
+
+Page 86 of 92
+

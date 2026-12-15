@@ -1,0 +1,29 @@
+When authorized control account work scope cannot be planned in the near-term, a
+planning package is used for holding the scope, schedule, and budget until the work is
+detail planned into work packages. The planning package is time-phased with the known
+schedule requirements and is detail planned into work package(s) at the earliest practicable
+point before any work is performed on the scope contained in the planning package. The
+budget for this effort is identified specifically to the work for which it is intended, time-
+phased, periodically reviewed for validity, and not used to perform other scopes of work.
+As near-term work is more detailed than that of work scope contained in planning
+packages, there is a periodic detail planning process in place to convert Summary Level
+Planning Packages (SLPPs) into control accounts and control account planning packages
+into work packages (or lower-level tasks/activities).
+To solidify the PMB for accurate performance measurement, the contractor's system
+description must establish continuous planning processes (e.g., rolling wave, block
+planning, etc.) to be used to convert the work scope in SLPPs into control accounts and
+control account planning packages into work packages before the start of that work. This
+must also include a designated “freeze period” which supports forward planning discipline.
+The amount of time defined as the freeze period is established in consideration of the
+acquisition environment and program execution methods the company applies (see
+Guideline 25).
+It is important to the overall integrity of the PMB that control account budgets are planned
+and summarized accurately. The control account is the management control point at which
+the program manager will analyze program performance by comparing actual performance
+to the planned budgets. All control accounts contain the budget that supports and coincides
+with the associated work scope assigned to the responsible organization. The value of the
+budgets for individual work packages and planning packages within the control account
+will sum to the total budget authorized for that control account.
+
+Page 34 of 92
+

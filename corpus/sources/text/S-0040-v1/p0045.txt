@@ -1,0 +1,34 @@
+3.9
+
+GUIDELINE 13: RECONCILE TO TARGET COSTS
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2i
+Provide that the program target cost goal is reconciled with the sum of all internal program
+budgets and management reserve.
+DoD Strategic Intent
+Purpose of Guideline: Internal budgets plus Management Reserve reconcile with the
+Contract Target Cost.
+Management Value: By ensuring that the target cost value is traceable to the sum of the
+internal budgets and Management Reserve (MR), a common point of reference is
+established that is fully understood by all parties and supports both performance
+assessments and funding requirements.
+Intent of Guideline: Contract Target Cost is synonymous with Negotiated Contract Cost
+(NCC). The Contract Target Cost plus Authorized Unpriced Work (AUW) must reconcile
+with the Contract Budget Base (CBB)/Total Allocated Budget (TAB). Reconciling the
+sum of all internal program budgets (control account budgets, Summary Level Planning
+Packages (SLPPs), Undistributed Budget (UB), and MR) to the contractually authorized
+cost establishes a valid comparison to the contract target cost (see Figure 10: Budget
+Hierarchy and Summarization).
+It is essential for program management to account for all budget authorized for the
+contractual scope of work.
+This is demonstrated by reconciling the NCC plus the estimated value of any un-negotiated
+unpriced-change-orders received to date to the CBB and to the Performance Measurement
+Baseline (PMB) plus MR to ensure there is consistency. All control account budgets,
+SLPPs, and UB are summed up to a total value known as the Budget at Completion (BAC)
+of the PMB. Having validated the sum of the internal budgets, this sum plus MR equals
+the value known as the CBB. The CBB also equals the TAB unless there is a recognized
+Over-Target Baseline (OTB). In that case, the TAB equals the CBB plus Above Target
+Budget (ATB) (see Guideline 27).
+
+Page 45 of 92
+

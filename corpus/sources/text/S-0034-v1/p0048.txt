@@ -1,0 +1,244 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+allow waiting for a decision from GAO;
+and
+(2) Award is likely to occur within 30
+days of the written finding.
+(b) An agency may not authorize
+contract award and performance until
+the agency has notified GAO of the
+finding in paragraph (a) of this section.
+(c) When a protest against the making
+of an award is received and award will
+be withheld pending disposition of the
+protest, the contracting officer should
+inform the offerors whose offers might
+become eligible for award of the protest.
+If appropriate, those offerors should be
+requested, before the time for accepting
+their offers expires, to extend the time
+for acceptance to avoid the need for
+resolicitation. If offers are not extended,
+then consideration should be given to
+proceeding under paragraph (a) of this
+section.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+33.105–3
+
+Postaward.
+
+(a) If a protest is likely after award,
+then the contracting officer may direct
+the contractor to stop performance
+within the time period contained in
+paragraph (b)(1) of this section if the
+contracting officer makes a written
+determination that—
+(1) A protest is likely to be filed; and
+(2) Delay of performance is, under the
+circumstances, in the best interests of
+the United States.
+(b)(1) If the agency receives notice of
+a protest from the GAO within 10 days
+after contract award or within 5 days
+after a debriefing date offered to the
+protester for any debriefing that is
+required by 15.206–2 or 15.301–1,
+whichever is later, then the contracting
+officer must immediately suspend
+performance or terminate the awarded
+contract, unless the head of the
+contracting activity authorizes contract
+performance.
+(2) The head of the contracting
+activity, on a nondelegable basis, may
+authorize contract performance, upon a
+written finding that—
+(i) Contract performance will be in the
+best interests of the United States; or
+(ii) Urgent and compelling
+circumstances that significantly affect
+the interests of the United States will
+not permit waiting for the GAO’s
+decision.
+(c) An agency must not authorize
+contract performance until the agency
+has notified the GAO of the finding in
+paragraph (b)(2) of this section.
+(d) When it is decided to suspend
+performance or terminate the awarded
+contract, the contracting officer should
+attempt to negotiate a mutual agreement
+on a no-cost basis.
+(e) When the agency receives notice of
+a protest filed with the GAO after the
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+dates contained in paragraph (b)(1) of
+this section, the contracting officer does
+not have to suspend contract
+performance or terminate the awarded
+contract unless the contracting officer
+believes that an award may be
+invalidated and a delay in receiving the
+supplies or services is not prejudicial to
+the Government’s interest.
+33.105–4
+
+Other procedures.
+
+(a) Agency report. Upon notice that a
+protest has been filed with GAO, the
+contracting officer must immediately
+notify legal counsel and begin
+compiling the information necessary for
+the agency report that will be filed with
+GAO.
+(b) Notice to GAO. If the agency has
+not fully implemented the GAO
+recommendations with respect to a
+solicitation for a contract or an award or
+a proposed award of a contract within
+60 days of receiving the GAO
+recommendations, then the head of the
+contracting activity must report the
+failure to the GAO by 5 days later. The
+report must explain the reasons why the
+GAO’s recommendation, exclusive of
+costs, has not been followed by the
+agency.
+33.106 Protests at the U.S. Court of
+Federal Claims.
+
+Procedures for protests at the U.S.
+Court of Federal Claims are set forth in
+the rules of the U.S. Court of Federal
+Claims, found at https://
+www.uscfc.uscourts.gov/filing-bid-
+protest.
+33.107 Solicitation provision and contract
+clause.
+
+(a) Insert the provision at 52.233–2,
+Service of Protest, in solicitations if the
+acquisition value exceeds the simplified
+acquisition threshold, including those
+for commercial products or commercial
+services.
+(b) Insert the clause at 52.233–3,
+Protest After Award, in all solicitations
+and contracts, including those for
+commercial products or commercial
+services, except cost reimbursement
+contracts. Use the clause with its
+Alternate I for cost reimbursement
+contracts.
+Subpart 33.2—Disputes and Appeals
+33.200
+
+Scope.
+
+41 U.S.C. chapter 71, Contract
+Disputes, establishes procedures and
+requirements for asserting and resolving
+claims subject to the Disputes statute.
+33.201
+
+Definitions.
+
+As used in this subpart—
+Accrual of a claim means the date
+when all events that fix the alleged
+
+PO 00000
+
+Frm 00049
+
+Fmt 4701
+
+Sfmt 4702
+
+37597
+
+liability of either the Government or the
+contractor and permit assertion of the
+claim were known or should have been
+known. For liability to be fixed, some
+injury must have occurred. However,
+monetary damages need not have been
+incurred.
+Alternative dispute resolution (ADR)
+means any type of procedure or
+combination of procedures voluntarily
+used to resolve issues in controversy.
+These procedures may include, but are
+not limited to, conciliation, facilitation,
+mediation, fact-finding, minitrials,
+arbitration, and use of ombudsmen.
+Defective certification means a
+certificate that alters or otherwise
+deviates from the language in 52.233–
+1(d)(2)(iii) or which is not executed by
+a person authorized to bind the
+contractor with respect to the claim.
+Failure to certify must not be deemed to
+be a defective certification.
+Issue in controversy means a material
+disagreement between the Government
+and the contractor that (1) may result in
+a claim or (2) is all or part of an existing
+claim.
+Misrepresentation of fact means a
+false statement of substantive fact, or
+any conduct that leads to the belief of
+a substantive fact material to proper
+understanding of the matter in hand,
+made with intent to deceive or mislead.
+33.202
+
+Applicability.
+
+(a) Except as specified in paragraph
+(b) below, this subpart applies to any
+express or implied contract covered by
+the Federal Acquisition Regulation.
+(b) This subpart does not apply to any
+contract with—
+(1) A foreign government or agency of
+that government; or
+(2) An international organization or a
+subsidiary body of that organization, if
+the agency head determines that the
+application of the Contract Disputes
+statute to the contract would not be in
+the public interest.
+(c) This subpart applies to all disputes
+with respect to contracting officer
+decisions on matters ‘‘arising under’’ or
+‘‘relating to’’ a contract. Agency Boards
+of Contract Appeals (BCAs) (e.g., Armed
+Services Board of Contract Appeals or
+Civilian Board of Contract Appeals)
+authorized under the Disputes statute
+continue to have all of the authority
+they possessed before the Disputes
+statute about disputes arising under a
+contract, as well as authority to decide
+disputes relating to a contract.
+(d) The clause at 52.233–1, Disputes,
+recognizes the ‘‘all disputes’’ authority
+established by the Disputes statute, and
+states certain requirements and
+limitations of the Disputes statute to
+guide contractors and contracting
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

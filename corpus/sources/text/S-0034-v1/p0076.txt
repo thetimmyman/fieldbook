@@ -1,0 +1,232 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(iii) FASCSA orders issued after the
+date of solicitation do not apply unless
+added by an amendment to the
+solicitation.
+(3) Covered procurement actions.
+(i) The Offeror must search SAM for
+the phrase ‘‘covered procurement
+action’’ for any source or specified
+product or service that is subject to a
+covered procurement action described
+in paragraph (e) to determine if any
+products or services are prohibited.
+(ii) The Offeror must review the
+solicitation for any source or specified
+product or service that is subject to any
+covered procurement action that is not
+in SAM but are effective and apply to
+the solicitation and resultant contract
+(see FAR 40.204–2).
+(iii) A source or specified product or
+service that is subject to a covered
+procurement actions issued after the
+date of solicitation does not apply
+unless added by an amendment to the
+solicitation.
+(c) Covered telecommunications
+equipment or services representations.
+By submission of its offer, the Offeror
+represents that, after conducting a
+reasonable inquiry (that looks at any
+information in the Offeror’s possession
+that is accessible but does not need to
+include an internal or third-party
+audit)—
+(1) It will not provide covered
+telecommunications equipment or
+services to the Government in the
+performance of any contract,
+subcontract, or other contractual
+instrument resulting from this
+solicitation, except as waived by the
+solicitation, or as disclosed in paragraph
+(h); and
+(2) It does not use covered
+telecommunications equipment or
+services, or use any equipment, system,
+or service that uses covered
+telecommunications equipment or
+services, except as waived by the
+solicitation, or as disclosed in paragraph
+(h).
+(d) FASCSA representation. By
+submission of this offer, the Offeror
+represents that it has conducted a
+reasonable inquiry, and that the offeror
+does not propose to provide or use in
+response to this solicitation any covered
+article, or any products or services
+produced or provided by a source, if the
+covered article or the source is
+prohibited by an applicable FASCSA
+order in effect on the date the
+solicitation was issued, unless excepted
+by the solicitation, or as disclosed in
+paragraph (h). A reasonable inquiry will
+look at any information in the offeror’s
+possession that is accessible but does
+not need to include an internal or third-
+party audit.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(e) Covered procurement action
+representation. By submission of this
+offer, the Offeror represents that it has
+conducted a reasonable inquiry, and
+that the Offeror does not propose to
+provide or use in response to this
+solicitation any products or services that
+are prohibited by an applicable covered
+procurement action in effect on the date
+the solicitation was issued, except as
+waived by the solicitation, or as
+disclosed in paragraph (h). A reasonable
+inquiry will look at any information in
+the Offeror’s possession that is
+accessible but does not need to include
+an internal or third-party audit.
+(f) Sudan certification. By submission
+of its offer, the Offeror certifies, after
+conducting a reasonable inquiry (that
+looks at any information in the offeror’s
+possession that is accessible but does
+not need to include an internal or third-
+party audit), that the Offeror does not
+conduct any restricted business
+operations in Sudan.
+(g) Iran representation and
+certifications.
+(1) Except as provided in paragraph
+(g)(2) of this provision or if a waiver has
+been granted in accordance with FAR
+40.203–3, the offeror, after conducting a
+reasonable inquiry (that looks at any
+information in the Offeror’s possession
+that is accessible but does not need to
+include an internal or third-party audit),
+by submission of its offer —
+(i) Represents, to the best of its
+knowledge and belief, that the Offeror
+does not export any sensitive
+technology to the government of Iran or
+any entities or individuals owned or
+controlled by, or acting on behalf or at
+the direction of, the government of Iran;
+(ii) Certifies that the Offeror, or any
+person (as defined at section 15 of the
+Iran Sanctions Act of 1996, Pub. L. 104–
+172, 50 U.S.C. 1701 note) owned or
+controlled by the offeror, does not
+engage in any activities for which
+sanctions may be imposed under section
+5 of the Act. These sanctioned activities
+are in the areas of development of the
+petroleum resources of Iran, production
+of refined petroleum products in Iran,
+sale and provision of refined petroleum
+products to Iran, and contributing to
+Iran’s ability to acquire or develop
+certain weapons or technologies; and
+(iii) Certifies that the Offeror, and any
+person owned or controlled by the
+offeror, does not knowingly engage in
+any transaction that exceeds $15,000
+with Iran’s Revolutionary Guard Corps
+or any of its officials, agents, or
+affiliates, the property and interests in
+property of which are blocked pursuant
+to the International Emergency
+Economic Powers Act (50 U.S.C. 1701 et
+seq.) (see OFAC’s Specially Designated
+
+PO 00000
+
+Frm 00077
+
+Fmt 4701
+
+Sfmt 4702
+
+37625
+
+Nationals and Blocked Persons List at
+https://www.treasury.gov/resource-
+center/sanctions/SDN-List/Pages/
+default.aspx)
+(2) Exception for trade agreements.
+The representation and certification
+requirements of paragraph (g)(1) of this
+provision do not apply if—
+(i) This solicitation includes a trade
+agreements notice or certification (e.g.,
+52.225–6, Trade Agreements
+Certificate); and
+(ii) The Offeror has certified that all
+the offered products to be supplied are
+designated country end products or
+designated country construction
+material.
+(iii) The Offeror must email questions
+concerning sensitive technology to the
+Department of State at CISADA106@
+state.gov.
+(h) Disclosure.
+(1) If the Offeror is not able to
+represent compliance with the
+prohibitions in paragraphs (c), (d), or (e)
+then the Offeror must disclose to the
+contracting officer within 72 hours the
+following information for each product
+or service not compliant:
+(i) Contract number and order
+number, if applicable.
+(ii) Identification of whether this
+disclosure relates to paragraph (c) on
+covered telecommunication equipment
+or services, to paragraph (d) on FASCSA
+orders, or paragraph (e) on covered
+procurement actions.
+(iii) A description of the products or
+services that the Contractor identifies or
+has reason to suspect are prohibited
+(include brand; model number, such as
+the original equipment manufacturer
+(OEM) number, manufacturer part
+number, or wholesaler number; and
+item description, as applicable).
+(iv) The entity that produced the
+product or service (include entity name,
+UEI, CAGE code, facilities responsible
+for design, fabrication, assembly,
+packaging, and test of the product, and
+whether the entity was the OEM or a
+distributor (provide manufacturer codes
+and distributor codes used for the
+product)).
+(v) Description of the functionality of
+the product or service and how that
+functionality impacts the risk to the
+product or service.
+(vi) An explanation of any factors
+relevant to determining if the product or
+service should be permitted by an
+applicable exception, exemption, or
+waiver (if the offeror would like the
+Government to consider a waiver or
+exception).
+(vii) Whether alternative products or
+services are available that would be
+compliant with the prohibition.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

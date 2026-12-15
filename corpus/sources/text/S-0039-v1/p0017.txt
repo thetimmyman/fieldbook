@@ -1,0 +1,46 @@
+CAM Chapter 9
+9-407.5 Obsolescence and Inventory Adjustments **
+Contractor proposals frequently incorporate obsolescence and inventory adjustments as a
+percentage factor or indirect cost. Auditing these estimates requires determining compliance with
+CAS, verifying data integrity, identifying underlying causes of inventory loss, and preventing
+contractor over-recovery.
+
+9-500 Direct Labor Cost Estimates **
+9-501 Introduction **
+Direct labor cost evaluations verify that proposed labor hours, skill mixes, and labor rates
+form a realistic, supportable baseline for the proposed costs. Labor classifications need to be
+consistent between estimating practices and actual cost accumulation.
+9-502 Basis of Estimate for Direct Labor and Classifications **
+a. Direct labor cost estimates are primarily developed through either historical cost data
+(appropriate for follow-on contracts and adjusted for anticipated changes) or technical data
+(expected on R&D or new production procurements lacking prior history). Although contractor
+labor structures vary, direct labor typically falls into three main functional categories
+(manufacturing, engineering, and support) and relies on underlying data ranging from historical
+actuals and adjusted labor standards to rough judgmental hours. The contractor’s proposal should
+identify the sources of data, the estimating methods, and underlying rationale used.
+b. Direct labor estimates based on historical data are generally structured in the same manner
+as historical accounting records. The key is that contractors direct labor estimates must be
+consistent with the contractors established or disclosed practices and compliant with applicable
+CAS to avoid duplication of labor costs as direct and indirect.
+9-503 Direct Labor-Cost Estimates Based on Historical Cost **
+a. The evaluation of direct labor estimates derived from historical data begins with assessing
+the contractor's underlying sources, methods, and rationale. Auditors need to verify the accuracy
+and reliability of the historical baseline ensuring no improper reclassifications between direct and
+indirect labor have occurred. The historical data must be normalized by removing nonrecurring
+costs (such as lot-sensitive setup or temporary in-house work), unique past inefficiencies, and
+outdated data. The baseline data must also originate from the same manufacturing facility
+intended for the proposed effort, reflect current manufacturing practices, and demonstrate a
+consistent relationship between lot costs and equivalent units produced. Auditors consider labor
+cost trends rather than assuming past performance will continue for the proposed contract
+performance period.
+b. Evaluating direct labor for machine and process setup requires detailed evaluation of the
+contractor's accounting definitions and cost segregation. Setup costs, encompassing teardown,
+preparation, and first-piece inspection, must not overlap with routine cleanup or standard direct
+labor operations. Auditors should evaluate the reasonableness of proposed setup hours against
+actual past performance, accounting for the complexity and caliber of labor required (e.g., CNC
+milling vs. basic drill press) and verifying that production lot sizes, run frequencies, shift
+schedules, and machine utilization rates are realistically optimized rather than estimated using
+arbitrary rule-of-thumb rates.
+c. Finally, the historical cost data must be directly applicable to the proposed work scope.
+Page 17 of 28
+

@@ -1,0 +1,22 @@
+tool = "html-entities"
+tool_version = "1"
+method = "html-entities"
+page_count = 1
+thin_pages = []
+original_sha256 = "4dd560ad58fa017a9d7ed1e9b2e5030e050f5f21aaa396537b8e6f385423f5ce"
+[pages]
+p0001 = "b3bb6ed1adf3b72de4cdbf7ff5400c9e1452be8bf567e3a9fb3ba541e77f07ef"
+[locators]
+"244.101" = 1
+"244.201" = 1
+"244.201-1" = 1
+"244.202" = 1
+"244.202-2" = 1
+"244.301" = 1
+"244.302" = 1
+"244.303" = 1
+"244.305" = 1
+"244.305-70" = 1
+"244.305-71" = 1
+"244.402" = 1
+"244.403" = 1

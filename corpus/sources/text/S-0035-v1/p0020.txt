@@ -1,0 +1,244 @@
+59425
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+(2) A presolicitation notice must be
+posted for the minimum timeframe
+before soliciting quotations directly or
+awarding a noncompetitive acquisition,
+
+as described at paragraph (c) of this
+section.
+(3) See subpart 25.3 for information
+on the World Trade Organization
+
+Government Procurement Agreement
+(WTO GPA) and Free Trade Agreements
+(FTA):
+
+TABLE 12–1—MINIMUM TIMEFRAMES
+Type of notice
+
+Acquisition value
+
+Not subject to the WTO GPA or FTA
+
+Combined synopsis/solicitation ..........
+
+>$20,000 .........................
+
+Presolicitation notice only ..................
+
+>$20,000 to ≤$45,000 ....
+>$45,000 .........................
+
+Contracting officer discretion (provide a rea-
+sonable opportunity to respond).
+10 days .............................................................
+15 days .............................................................
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+12.203
+
+Evaluation.
+
+(a) Factors. For most acquisitions of
+commercial products or commercial
+services, evaluation factors need not be
+more detailed than technical (capability
+of the products or services offered to
+meet the agency’s needs), price, and
+past performance.
+(1) Technical. Evaluate technical
+based on how well the proposed
+products or services meet the
+Government’s requirement.
+Predetermined subfactors are not
+required.
+(2) Past performance. Past
+performance should be an important
+evaluation factor for award. Consider
+past performance information from a
+wide variety of sources both inside and
+outside the Government. This may
+include reviewing performance
+information reported to the Contractor
+Performance Assessment Reporting
+System, as well as other sources of
+information. For some commercial
+products or services, such as emerging
+technology, this should include
+consideration of commercial market
+experience. Contracting officers may
+consider an offeror’s experience as a
+subcontractor.
+(3) Price. Evaluate prices inclusive of
+transportation charges from the
+shipping point of the supplier to the
+delivery destination. Obtain prompt
+payment discounts to the maximum
+extent practicable, but do not include
+such discounts when evaluating the
+prices of quotations or offers.
+(b) Basis for award. In the solicitation,
+notify potential quoters or offerors of the
+basis on which the agency will make the
+award decision. See 12.205(a)(2) on use
+of the solicitation provision at 52.212–
+2 for this purpose.
+(c) Evaluation process.
+(1) Timely quotations and offers.
+Consider all quotations or offers that are
+timely received. Exercise good business
+judgment in deciding whether or not to
+accept a quotation or offer received after
+the due date or time (see 52.212–1(c)).
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+(2) Methods. Ensure that quotations
+and offers can be evaluated in an
+efficient and minimally burdensome
+fashion.
+(i) Quotations. When using the
+simplified procedures at 12.201–1, the
+contracting officer has broad discretion
+in establishing how quotations will be
+evaluated. For example, the contracting
+officer may perform a comparative
+evaluation of quotations. The evaluation
+procedures are not subject to part 15 or
+14. Contracting officers are not required
+to have evaluation plans, score
+quotations, or establish a competitive
+range before communicating with
+quoters or soliciting revised quotations.
+(ii) Offers. When using other
+procedures as described at 12.201–2,
+follow the procedures in part 15 when
+evaluating proposals and the procedures
+in part 14 when opening bids. When
+using the procedures in part 15, do so
+in conjunction with the procedures in
+this section. Follow the procedures in
+part 36 when acquiring construction as
+a commercial service.
+12.204
+
+Award.
+
+(a) Price reasonableness. The
+contracting officer must determine the
+price to be fair and reasonable.
+Whenever possible, base price
+reasonableness on competitive
+quotations or offers. For offers using the
+procedures in 12.201–2, see part 15 or
+14, as applicable, for additional price
+documentation requirements.
+(b) Documentation.
+(1) When using simplified procedures
+(see 12.201–1), include in the contract
+file a written description of the
+procedures used in awarding the
+contract and the number of quotations
+received.
+(2) When using other procedures (see
+12.201–2), document the award as
+required by part 15 or 14, as applicable.
+(c) Forms and formats.
+(1) Agencies should use the SF 1449
+and the OF 336, Continuation Sheet, to
+issue purchase orders (including orders
+against BPAs) or award contracts for
+
+PO 00000
+
+Frm 00021
+
+Fmt 4701
+
+Sfmt 4702
+
+Subject to the WTO
+GPA or FTA, but in-
+cluded in annual fore-
+cast
+
+Subject to the WTO
+GPA or FTA, but not
+included in annual
+forecast
+
+10 days .......................
+
+40 days.
+
+10 days .......................
+15 days .......................
+
+40 days.
+40 days.
+
+commercial products or commercial
+services. Follow the streamlined format
+at 12.202(a)(1) but exclude the
+solicitation provisions.
+(2) Agencies may also use the forms
+and formats prescribed in parts 14, 15,
+or 36, as applicable, when awarding
+contracts using those procedures in
+conjunction with part 12.
+12.205 Solicitation provisions and
+contract clauses.
+
+(a) Required provisions.
+(1) Include the provision at 52.212–1,
+Instructions to Offerors—Commercial
+Products and Commercial Services, in
+all solicitations for commercial products
+and commercial services. This provision
+may be tailored to reflect customary
+commercial practice, except the
+paragraph on debriefings, which is
+required by statute.
+(2) Include the provision at 52.212–2,
+Evaluation—Commercial Products and
+Commercial Services, when using the
+procedures in 12.201–2. Paragraph (a) of
+this provision must be tailored for the
+acquisition and must include all
+evaluation factors and criteria for award.
+Do not tailor paragraphs (b) or (c).
+(3) Include provisions prescribed in
+other parts of the FAR only if the
+provision is explicitly prescribed for
+commercial products and/or
+commercial services. Incorporate the
+provision as prescribed.
+(b) Required clauses.
+(1) Include the clause at 52.212–4,
+Terms and Conditions—Commercial
+Products and Commercial Services, in
+solicitations and contracts for
+commercial products and commercial
+services.
+(i) Use the clause with its Alternate I
+in solicitations and contracts for
+commercial services when expecting to
+award a time-and-materials or labor-
+hour contract or when expecting that
+orders will include time-and-material
+line items.
+(ii) This clause may be tailored to
+reflect customary commercial practice,
+with the exception of the following
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

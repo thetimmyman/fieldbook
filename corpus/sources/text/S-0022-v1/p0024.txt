@@ -1,0 +1,48 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+215.403-71 applies. The threshold is $2.5 million when the prime contract is
+awarded on or before June 30, 2026, unless otherwise stated in the contract (10
+U.S.C. 3702).
+(1) Use the same criteria for contract modifications or changes as the prime
+contract being modified or changed.
+(2) Require an offeror for a subcontract at any tier to submit certified cost or
+pricing data before the award of the subcontract if the prime contractor and each
+higher tier subcontractor are required to submit certified cost or pricing data, and
+the prime contract was entered into—
+(i) After June 30, 2026, and the price of the subcontract is expected to
+exceed $10 million, or
+(ii) On or before June 30, 2026, and the price of the subcontract is
+expected to exceed $2.5 million, unless otherwise stated in the prime contract.
+(3) Require the subcontractor for a subcontract covered by paragraph (2) of
+this section to submit certified cost or pricing data before the pricing of a change or
+modification to the subcontract if the price adjustment is expected to exceed $2.5
+million.
+215.403-4 Certificate of current cost or pricing data.
+See PGI 215.403-4 for additional information and guidance on Certificates of
+Current Cost or Pricing Data.
+215.403-70 Contracting officer responsibilities.
+(a) Do not determine the price of a contract or subcontract to be fair and
+reasonable based solely on historical prices paid by the Government (10 U.S.C.
+3705(a)). See 215.404-71 and PGI 215.403-70(a).
+(b) If an offeror does not respond to a request for other than certified cost or
+pricing data, follow the procedures at PGI 215.403-70(b). In lieu of the factors for
+consideration listed in FAR 15.403-1(d), the head of the contracting activity must
+make a determination that it is in the best interest of the Government to make the
+award to an offeror that does not make a good faith effort to comply with a
+reasonable request to submit data other than certified cost or pricing data based on
+consideration of pertinent factors, including the following (10 U.S.C. 3705(b)):
+(1) The effort to obtain the data.
+(2) Availability of other sources of supply of the item or service.
+service.
+
+(3) The urgency or criticality of the Government’s need for the item or
+
+(4) Reasonableness of the price of the contract, subcontract, or
+modification of the contract or subcontract based on information available to the
+contracting officer.
+Page 22 of 67
+

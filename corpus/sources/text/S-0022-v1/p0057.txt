@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(iii) If the Offeror relies on relevant sales data for similar items to
+determine the price is reasonable, the Offeror shall obtain only that technical
+information necessary—
+(A) To support the conclusion that items are technically similar; and
+(B) To explain any technical differences that account for variances
+between the proposed prices and the sales data presented.
+(e) Subcontracts. The Offeror shall insert the substance of this provision,
+including this paragraph (e), in all solicitations for subcontracts expected to exceed
+the simplified acquisition threshold defined in FAR part 2. The Offeror shall
+require prospective subcontractors to adhere to the requirements of—
+(1) Paragraph (c) of this provision in solicitations for subcontracts expected
+to exceed the threshold for submission of certified cost or pricing data in 215.403-
+3(a); and
+(2) Paragraph (d) of this provision in solicitations for subcontracts expected
+to exceed the simplified acquisition threshold defined in FAR part 2.
+(End of provision)
+252.215-7995 Program Should-Cost Review. (DEVIATION 2026-O0048)
+As prescribed in 215.110-70(h), use the following clause:
+PROGRAM SHOULD-COST REVIEW (MAR 2026) (DEVIATION 2026-O0048)
+(a) The Government has the right to perform a program should-cost review, as
+described in Federal Acquisition Regulation (FAR) 15.405-4(b). The review may be
+conducted in support of a particular contract proposal or during contract
+performance to find opportunities to reduce program costs. The Government will
+communicate the elements of the proposed should-cost review to the prime
+contractor (Pub. L. 115-91).
+(b) If the Government performs a program should-cost review, upon the
+Government’s request, the Contractor shall provide access to accurate and complete
+cost data and Contractor facilities and personnel necessary to permit the
+Government to perform the program should-cost review.
+(c) The Government has the right to use third-party experts to supplement the
+program should-cost review team. The Contractor shall provide access to the
+Contractor’s facilities and information necessary to support the program should-cost
+review to any third-party experts who have signed non-disclosure agreements in
+accordance with the FAR 52.203-16.
+(End of clause)
+
+Page 55 of 67
+

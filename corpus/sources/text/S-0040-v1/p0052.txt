@@ -1,0 +1,44 @@
+Material costs are accurately accumulated within charge numbers using recognized,
+acceptable costing techniques. Unlike other elements of cost, material costs may be
+reported in the accounting system at various points in the material procurement process
+(from the point of receipt to the point of payment) (see Figure 8: Notional EVMS and
+Material Process Relationships).
+Allocating indirect costs to a program consistent with the level where indirect budgets have
+been established facilitates analysis of indirect variances (i.e., budgeted values for indirect
+costs versus the actual indirect costs allocated) and potential management action(s) to
+control costs (see Guideline 19). Policies and procedures should ensure that the allocation
+of cost to a product, contract, or other cost objective is the same for all similar objectives.
+Accurate and timely collection of indirect costs are in accordance with the disclosure
+statement and accounting procedures. The contractor’s documented procedures must
+ensure that all programs benefiting from the expenditure of indirect costs are allocated their
+portion of those costs.
+Attributes
+
+
+
+
+
+
+
+
+
+
+The ACWP in the EVMS reconciles to the direct costs in the accounting system by
+element of cost.
+Direct costs are recorded on the same basis in which budgets were established at the
+control account level, at a minimum.
+The EVMS uses estimated costs (estimated actuals) to account for the costs of work
+accomplished that have not yet had direct costs recorded in the accounting system.
+Actual costs for work accomplished are transferred to the EVMS for a valid comparison
+of ACWP to BCWP for the same work in the same accounting period.
+The cost accumulation system provides for the accurate allocation of indirect costs
+based on documented procedures.
+Indirect costs are accumulated for comparison with the corresponding indirect budgets
+from the point of allocation to the contract total.
+Indirect costs in the EVM System reconcile with the cost accumulation system.
+Indirect rates are incorporated as necessary to ensure a realistic and timely allocation
+of indirect costs.
+ACWP is recorded in the same period that earned value is measured.
+
+Page 52 of 92
+

@@ -1,0 +1,52 @@
+ACRONYM
+
+TERM
+
+RAM
+
+Responsibility Assignment Matrix
+
+SD
+SLPP
+SM
+SOW
+SPA
+SRA
+SUPSHIP
+SV
+SVT
+
+System Description
+Summary Level Planning Package
+Schedule Margin
+Statement of Work
+Single Point Adjustment
+Schedule Risk Assessment
+Navy Supervisor of Shipbuilding
+Schedule Variance
+Schedule Visibility Task
+
+TAB
+
+Total Allocated Budget
+
+UB
+UID
+
+Undistributed Budget
+Unique Identifier
+
+VAR
+VAC
+
+Variance Analysis Report
+Variance at Completion
+
+WBS
+WP
+
+Work Breakdown Structure
+Work Package
+
+Page 83 of 92
+

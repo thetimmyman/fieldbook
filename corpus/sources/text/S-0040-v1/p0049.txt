@@ -1,0 +1,51 @@
+As work is progressed based on earned value techniques, the corresponding budget value
+is “earned” and is the BCWP. To ensure cost and schedule variances are valid, the earned
+value method used to derive the BCWP is consistent with the method used to plan and
+resource the associated work (see Guidelines 10 and 17).
+Level of Effort (LOE) performance is earned with the passage of time without
+consideration if actual work is performed. Therefore, baseline start and finish dates for
+work packages planned as LOE are proactively managed to ensure variances do not result
+from failure to maintain the plan (see Guideline 25). LOE work packages within the near
+term should be reviewed as part of the monthly business cycle in order to determine if the
+time-phasing of the future Budgeted Cost for Work Scheduled (BCWS) is indicative of
+when the work is expected to be performed.
+The need for accurate comparison of earned value (BCWP) to material budgets (BCWS)
+and Actual Cost of Work Performed (ACWP) requires that the point of transfer of costs
+from the accounting system to the Earned Value Management System (EVMS) as actual
+cost for the material occurs within the same accounting period that earned value for that
+material is claimed. Material planning and performance measurement at the suitable point
+of performance is based upon when the material is needed to meet engineering or
+manufacturing need-by dates for developing hardware or for optimizing the production
+facility loading. Material performance is claimed consistently with how material budgets
+are planned. This point of performance is no earlier than the actual receipt of the material
+items. This prevents the early assessment of progress for material that may ultimately be
+canceled and for which earned value would have to be reduced. The latest point in time
+for material progress assessment is at the point of consumption. Other points of progress
+assessment include release from inventory to work-in-progress, receipt (with inspection
+and acceptance), and delivery to the user (i.e., for direct delivery material) (see Figure 8:
+Notional EVMS and Material Process Relationships).
+
+To ensure cost and schedule variances are valid and accurate, the earned value method used
+to derive the BCWP is consistent with the method used to plan and resource the associated
+work (see Guidelines 9 and 10). The applicable actual direct costs must map to the
+accounting system (see Guideline 15).
+Attributes
+
+
+
+
+
+
+
+The IMS is statused and provides progress and revised forecast dates based on the most
+likely time required to complete the remaining scope.
+The IMS produces valid, timely, accurate, and reliable critical and driving paths.
+Physical progress earned aligns to the schedule status within the current period
+Performance measurement is calculated within the current period in accordance with
+the selected earned value technique, and the derived value is documented.
+Baseline dates, budgets, and scope for work packages planned as LOE are proactively
+managed to avoid inaccurate performance measurement.
+Discrete material is statused based upon the corresponding defined point of
+measurement.
+Page 49 of 92
+

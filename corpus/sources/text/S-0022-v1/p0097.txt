@@ -1,0 +1,74 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+Fixed-price incentive, with progress
+payments
+
+(ii)
+
+1
+
+0 to 2
+
+Cost-plus-incentive-fee
+Cost-plus-fixed-fee
+Time-and-materials (including overhaul
+contracts priced on time-and-materials
+basis)
+
+(iv)
+(iv)
+(v)
+
+1
+0.5
+0.5
+
+0 to 2
+0 to 1
+0 to 1
+
+Labor-hour
+
+(v)
+
+0.5
+
+0 to 1
+
+Firm-fixed-price, level-of-effort
+
+(v)
+
+0.5
+
+0 to 1
+
+(i) “No financing” means either that the contract does not provide progress
+payments or performance-based payments, or that the contract provides them only on a
+limited basis, such as financing of first articles. Do not compute a working capital
+adjustment.
+(ii) When the contract contains provisions for progress payments, compute a
+working capital adjustment (Block 25).
+(iii) For the purposes of assigning profit values, treat a fixed-price contract with
+redetermination provisions as if it were a fixed-price incentive contract with below normal
+conditions.
+(iv) Cost-plus contracts shall not receive the working capital adjustment.
+(v) These types of contracts are considered cost-plus-fixed-fee contracts for the
+purposes of assigning profit values. They shall not receive the working capital adjustment in
+Block 25. However, they may receive higher than normal values within the designated
+range to the extent that portions of cost are fixed.
+(vi) When the contract contains provisions for performance-based payments, do
+not compute a working capital adjustment.
+(4) Evaluation criteria.
+(i) General. The contracting officer should consider elements that affect
+contract type risk such as—
+(A) Length of contract;
+(B) Adequacy of cost data for projections;
+(C) Economic environment;
+(D) Nature and extent of subcontracted activity;
+Page 28 of 47
+

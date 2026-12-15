@@ -1,0 +1,239 @@
+37566
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+details, refer to paragraph 3.a of this
+IRFA section.
+4. Description of Projected Reporting,
+Recordkeeping, and Other Compliance
+Requirements of the Rule
+a. FAR Part 1
+This proposed rule does not contain
+any new reporting, recordkeeping or
+other compliance requirements. The
+reporting requirement established by
+FAR 52.201–1, Acquisition 360:
+Voluntary Survey is proposed to be
+removed from the FAR. The voluntary
+use of this form is now located in the
+FAR companion guide. FAR 52.253–1,
+Computer Generated Forms is being
+relocated from FAR part 53 to FAR part
+1 without change. There are no new
+provisions or clauses.
+b. FAR Part 4
+This proposed rule does not contain
+any new reporting, recordkeeping or
+other compliance requirements under
+FAR part 4. The rule proposes to
+streamline compliance under the
+clauses at FAR 52.204–10, Reporting
+Executive Compensation and First-Tier
+Subcontract Awards; 52.204–14, Service
+Contract Reporting Requirements; and
+52.204–15, Service Contract Reporting
+Requirements for Indefinite-Delivery
+Contracts, by excluding applicability to
+contracts for commercial acquisitions.
+This rule also proposes to remove the
+FAR part 4 provisions and clauses as
+described in the table under paragraph
+4.e of this IRFA.
+c. FAR Parts 33 and 53
+FAR parts 33 and 53 do not contain
+any new reporting, recordkeeping, or
+other compliance requirements.
+d. FAR Part 39
+This rule proposes to require
+contractors to understand the NICE
+Framework, change internal operating
+procedures to reflect the new taxonomy,
+and ensure contract deliverables
+submitted to the Government are
+consistent with the NICE Framework.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+e. FAR Part 40
+Existing reporting, recordkeeping, and
+compliance requirements from FAR
+parts 4, 25, and 40 are proposed for
+consolidation in FAR part 40 as
+described in the following table:
+
+Existing reporting, recordkeeping, and com-
+pliance requirements moving and consoli-
+dating under FAR part 40:
+Under provi-
+52.204–24, Representation
+sion at FAR
+Regarding Certain Tele-
+52.240–2,
+communications and
+Security Pro-
+Video Surveillance Serv-
+hibitions and
+ices or Equipment.
+Exclusions—
+Representa-
+tions and
+Certifications.
+52.204–26, Covered Tele-
+communications Equip-
+ment or Services—Rep-
+resentation.
+52.204–29, Federal Acquisi-
+tion Supply Chain Security
+Act Orders—Representa-
+tion and Disclosures.
+52.225–20, Prohibition on
+Conducting Restricted
+Business Operations in
+Sudan—Certification, and
+52.225–25, Prohibition on
+Contracting with Entities
+Engaging in Certain Activi-
+ties or Transactions Relat-
+ing to Iran—Representa-
+tion and Certifications.
+Under clause
+52.204–23, Prohibition on
+at FAR
+Contracting for Hardware,
+52.240–3,
+Software, and Services
+Security Pro-
+Developed or Provided by
+hibitions and
+Kaspersky Lab Covered
+Exclusion.
+Entities.
+52.204–25, Prohibition on
+Contracting for Certain
+Telecommunications and
+Video Surveillance Serv-
+ices or Equipment.
+52.204–27, Prohibition on a
+ByteDance Covered Appli-
+cation.
+52.204–28, Federal Acquisi-
+tion Supply Chain Security
+Act Orders—Federal Sup-
+ply Schedules, Govern-
+mentwide Acquisition Con-
+tracts, and Multi-Agency
+Contracts.
+52.204–30, Federal Acquisi-
+tion Supply Chain Security
+Act Orders—Prohibition.
+52.225–13 Restrictions on
+Certain Foreign Pur-
+chases.
+52.240–1 Prohibition on Un-
+manned Aircraft Systems
+Manufactured or Assem-
+bled by American Security
+Drone Act—Covered For-
+eign Entities.
+FAR 52.240–4, 52.204–2, Security Require-
+Classified In-
+ments.
+formation.
+52.240–5,
+52.204–21, Basic Safe-
+Covered
+guarding of Covered Con-
+Federal In-
+tractor Information Sys-
+formation.
+tems.
+
+The proposed provision 52.240–2,
+Security Prohibitions and Exclusions—
+Representations and Certifications and
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+PO 00000
+
+Frm 00018
+
+Fmt 4701
+
+Sfmt 4702
+
+clause 52.240–3, Security Prohibitions
+and Exclusion also authorize agencies to
+take an agency specific exclusion action
+called covered procurement actions.
+The specific exclusion actions allowed
+by the statute are defined in this rule as
+part of the definition of covered
+procurement action. Additionally, this
+proposed rule, if finalized, would add a
+new provision at 52.240–6, Notice of
+Controlled Unclassified Information
+Requirements, and a new clause at
+52.240–7, Controlled Unclassified
+Information. The provision and clause
+are prescribed at FAR 40.304–6(a) and
+40.304–6(b).
+This proposed rule introduces a new
+standard form (SF) to support
+uniformity in Governmentwide
+implementation of these policies. It
+identifies roles and responsibilities for
+agencies and contractors when
+controlled unclassified information is
+located on Federal information systems
+within a Federal facility or resides on or
+transits through contractor information
+systems or within contractor facilities,
+and it adds a new clause and a
+provision to enable contractor reporting
+and compliance responsibilities in
+Federal solicitations and contracts.
+5. Relevant Federal Rules Which May
+Duplicate, Overlap, or Conflict With the
+Rule
+The proposed rule, if finalized, would
+not duplicate, overlap, or conflict with
+other Federal rules.
+6. Description of Any Significant
+Alternatives to the Rule Which
+Accomplish the Stated Objectives of
+Applicable Statutes, and Which
+Minimize Any Significant Economic
+Impact of the Rule on Small Entities
+There are no significant alternatives
+that would minimize the impact of the
+rule on small entities.
+The Regulatory Secretariat Division
+has submitted a copy of the IRFA to the
+Chief Counsel for Advocacy of the Small
+Business Administration. A copy of the
+IRFA may be obtained from the
+Regulatory Secretariat Division. The
+FAR Council invites comments from
+small business concerns and other
+interested parties on the expected
+impact of this proposed rule on small
+entities.
+The FAR Council will also consider
+comments from small entities
+concerning the existing regulations in
+subparts affected by the rule in
+accordance with 5 U.S.C. 610. Interested
+parties must submit such comments
+separately and should cite ‘‘5 U.S.C. 610
+(FAR Case 2026–001)’’ in
+correspondence.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

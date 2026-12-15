@@ -1,0 +1,39 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(1) Conduct a periodic risk assessment of the contractor to determine the degree
+of production surveillance needed for all contracts awarded to that contractor. The risk
+assessment must consider information provided by the contractor and the contracting
+officer;
+(2) Develop a production surveillance plan based on the risk level determined
+during a risk assessment;
+(3) Modify the production surveillance plan to incorporate any special
+surveillance requirements for individual contracts, including any requirements
+identified by the contracting officer; and
+(4) Monitor contract progress and identify potential contract delinquencies in
+accordance with the production surveillance plan. Contracts with Criticality Designator
+C are exempt from this requirement unless specifically requested by the contracting
+officer.
+242.804-70 Assignment of criticality designator.
+See PGI 242.804-70 for criticality designator assignment procedures.
+242.804-71 Reporting requirements.
+See PGI 242.804-71 for production and surveillance reporting requirements
+242.805-70 Contract clause.
+(a) When using the clause at FAR 52.242-2, include the following instructions in the
+contract schedule—
+(1) Frequency and timing of reporting (normally five working days after each
+reporting period);
+(2) Line items, exhibits, or exhibit line items requiring reports;
+(3) Offices (with addressees/codes) where reports should be sent (always include
+the contracting office and contract administration office); and
+(4) The following requirements for report content—
+(i) The problem, actual or potential, and its cause;
+(ii) Items and quantities affected;
+(iii) When the delinquency started or will start;
+(iv) Actions taken to overcome the delinquency;
+(v) Estimated recovery date; and/or
+(vi) Proposed schedule revision.
+
+Page 8 of 32
+

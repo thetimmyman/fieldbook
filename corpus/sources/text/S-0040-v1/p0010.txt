@@ -1,0 +1,41 @@
+2.1
+
+GUIDELINE 1: DEFINE THE WORK BREAKDOWN STRUCTURE
+EVMS Category: Organization
+EIA Standard Guideline: 2.1a
+Define the authorized work elements for the program. A product-oriented work breakdown
+structure, tailored for effective internal management control, is commonly used in this
+process.
+DoD Strategic Intent
+Purpose of Guideline: To provide a structured approach for defining and segregating the
+contracted work scope to support effective management and control of the program.
+Management Value: The use of a product-oriented Work Breakdown Structure (WBS)
+facilitates communication between the Government and the Contractor and helps ensure
+the entire scope of work is captured, defined, and subsequently allocated to the
+organizations responsible for the performance of the work. It facilitates data collection and
+traceability and provides a control framework for integrated program management, work
+authorization, tracking, and reporting purposes.
+Intent of Guideline: The complete and proper identification of all contractually authorized
+work to be accomplished on a program helps ensure resources are correctly identified, and
+that work is planned within the authorized program schedule. The use of a WBS facilitates
+this objective. The WBS is a product-oriented, hierarchical breakdown of the program
+requirements. The WBS includes all program elements (e.g., hardware, software, services,
+data, or facilities) and is decomposed to lower levels for planning, budgeting, scheduling,
+cost accounting, work authorization, measuring progress, and management control
+purposes (see Figure 1: Example Contract WBS). The WBS must also include all
+subcontracted work scope.
+A well-developed WBS provides the program manager with a framework that defines all
+contract work scope (e.g., Statement of Work, Design Build Specifications, etc.) and
+technical criteria. The WBS is defined, developed, and maintained throughout the system
+life cycle based on a disciplined application of the systems engineering process for program
+management execution. In all cases, the contractor must extend the contract WBS to a
+level needed for effective internal management control. This should not be an arbitrary
+level established across the program. A WBS dictionary is typically used to describe the
+work scope.
+The WBS is structured to best manage and report on program performance. Cost collection
+requirements, such as Cost and Software Data Reporting (CSDR), may require a different
+reporting structure other than the WBS used in the Earned Value Management System
+(EVMS) for program management.
+
+Page 10 of 92
+

@@ -1,0 +1,35 @@
+5
+
+EVMS GUIDELINES: ANALYSIS AND MANAGEMENT REPORTS CATEGORY
+(Guidelines 17 through 23)
+The Analysis and Management Reports category focuses on management use of the Earned Value
+Management System performance data to detect and act upon early technical, schedule, and/or
+cost deviations from the Performance Measurement Baseline. The seven guidelines (17 through
+23) that comprise this category establish the minimum requirements for generating and analyzing
+cost and schedule variances (Guidelines 17 and 18), establishing and implementing corrective
+action plans (Guideline 22), and reviewing and updating credible Estimates at Completion (EAC)
+from the control account (Guideline 20) through the total program levels culminating in the
+Management EACs (Guideline 23). These minimum requirements facilitate the Control Account
+Manager’s ability to identify cost and schedule performance drivers and to use that information to
+make informed programmatic decisions that will optimize the use of resources to accomplish the
+remaining work.
+Consideration of the impact of indirect cost performance on the overall cost of the program is also
+included in the guidelines of this category. The guidelines require analysis of indirect cost
+performance and their impacts to the Estimates to Complete (ETC) for the remaining work
+(Guideline 19). They further require the performance data to be accurately summarized from the
+control account level to the contractually mandated reporting level by the program’s work
+breakdown structure and organizational breakdown structure elements so that the same data being
+used to internally manage and execute the program is being communicated externally to the
+Government (Guideline 21). This ensures all program stakeholders are informed of progress and
+allows for management action to address identified problems and/or risks to program execution
+(Guideline 22).
+Lastly, the guidelines require the contractor to periodically evaluate and update ETCs and derive
+control account and Management EACs that reflect a valid projection of program cost. Timely
+and reliable EACs provide the program manager visibility into future resource needs and support
+the Government’s ability to provide sufficient funding to the program (Guidelines 20 and 23).
+Subsections 5.1 through 5.7 describe Department of Defense’s interpretation of the intent of each
+of the seven Analysis and Management Reporting guidelines and expectations for implementing
+each guideline.
+
+Page 55 of 92
+

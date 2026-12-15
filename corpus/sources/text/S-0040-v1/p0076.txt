@@ -1,0 +1,54 @@
+Figure 11: Notional Freeze Period
+
+The PMB should always reflect the most current plan for accomplishing the effort.
+Authorized changes are incorporated into the PMB and authorization documents updated
+accordingly before the commencement of work. Documented changes made to the PMB
+are traceable and substantiated. A baseline change control process governs authorized
+changes to work scope, period of performance, and budget in the CBB.
+Attributes
+
+
+
+
+
+
+
+
+
+Currently authorized scope, schedule, and budget relationships are reconcilable to the
+prior scope, schedule, and budget relationships.
+MR and UB transactions are appropriate and accurately tracked in applicable logs and
+reports.
+The most current indirect rates are reconcilable as applied to future planning efforts.
+Effective controls are in place to restrict changes to work scope and budgets for open
+work packages.
+The PMB is effectively controlled in the freeze period to prevent multiple continuing
+adjustments with proactive and timely baseline maintenance activities.
+Effective forward planning discipline is maintained with consideration to the size and
+complexity of the acquisition and the program business rhythm to ensure baseline
+integrity.
+Budgets and time-phasing for work packages planned as LOE are proactively managed
+to avoid inaccurate performance measurement.
+Timely and authorized changes incorporated into the PMB are properly documented to
+the control account level and are traceable throughout the system in accordance with
+procedures.
+
+Typical Work Products
+
+
+
+
+
+
+
+
+Contract Modifications
+Program Change Control Logs
+Updated work authorization documentation
+Updated Control account plans
+Baseline change documentation (e.g., revised control account plan(s), schedules, work
+authorization document(s), etc.)
+Budget Logs
+Management reports from cost tool
+Page 76 of 92
+

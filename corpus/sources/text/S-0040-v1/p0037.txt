@@ -1,0 +1,44 @@
+3.6
+
+GUIDELINE 10: ESTABLISH PERFORMANCE MEASUREMENT CRITERIA
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2f
+Establish objective performance measurement criteria for each work package consistent
+with the way work is expected to be accomplished. Only that effort which is not measurable
+is identified as level of effort.
+DoD Strategic Intent
+Purpose of Guideline: To ensure selection of an appropriate Earned Value Technique
+(EVT) that allows for accurate and objective performance measurement. Classification of
+work scope as Level of Effort (LOE) is limited to activities that have no practicable,
+measurable output or product associated with technical effort that can be discretely planned
+and objectively measured at the work package level.
+Management Value: The selection of appropriate EVTs will allow for accurate and
+objective performance measurement. This provides program management accurate status
+and situational awareness of program execution for proactive resolution of issues impacting
+cost, schedule, and technical achievement of program objectives.
+In every program, there are tasks accomplished that, by their nature, are not measurable.
+Prudent use of LOE is necessary to minimize the distortion of performance data for
+effective program management. The Control Account Manager assesses each assigned
+Work Package and determines if there is a discrete way to measure progress towards its
+completion. This assessment leads to a Performance Measurement Baseline (PMB) that
+both minimizes the subjective measurement of the progress and provides accurate
+information to management for program decision-making.
+Intent of Guideline: A fundamental expectation of an Earned Value Management System
+(EVMS) is that objective and actionable information on program status is generated and
+used as the basis for making logical, well-informed program management decisions. Each
+work package is established using the best method to budget, plan, and then measure its
+progress toward completion. The EVT is established based on how the work is planned
+(Budgeted Cost for Work Scheduled (BCWS)), and performance (Budgeted Cost for Work
+Performed (BCWP)) is earned consistent with the EVT. It is important to ensure the
+performance measurement criteria are based on modelling technical accomplishments as
+the foundation upon which discrete EVTs are established.
+Based on the nature of the work contained in work packages, an appropriate EVT is
+identified for use in measuring work accomplishment. Discrete work is defined as a
+specific product or service with distinct and measurable outputs that are relatable to the
+program’s technical objectives. These measurable outputs are where program status can
+be measured objectively. Examples of measurable products or outputs include design
+efforts, a tool design package, a build-to-package, a shop order, a part number, a purchase
+order, or any other definable product. The objective is for the contractor to identify and
+plan the authorized work within a control account using discrete, short-spanned work
+Page 37 of 92
+

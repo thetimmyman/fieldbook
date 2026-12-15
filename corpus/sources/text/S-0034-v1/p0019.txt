@@ -1,0 +1,257 @@
+37568
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+1.603
+1.604
+1.605
+
+(b)(1) Acquisition team members in
+the System include Government
+acquisition representatives from the
+technical, supply, sourcing, small
+business and procurement areas; the
+customers they support; and the
+contractors who deliver the products
+and services.
+(2) The role of each acquisition team
+member in the System is to exercise
+personal initiative and sound business
+judgment to meet the agency’s mission
+and manage risk.
+(3) To continually promote
+innovation, the FAR encourages
+acquisition team members to pursue
+new approaches, and document
+successes and lessons learned.
+(4) In this spirit, acquisition team
+members may assume that if a specific
+strategy, practice, policy, or procedure
+is in the best interests of the
+Government and is not addressed in the
+FAR, nor prohibited by law (statute or
+case law), Executive order or other
+regulation, then they are allowed to use
+the strategy, practice, policy, or
+procedure.
+(5) Acquisition team members should
+work together as a team and make
+decisions within their area of
+responsibility.
+(6) Acquisition team members can
+propose deviations from FAR
+regulations if the deviation would
+promote economy, efficiency, or
+innovation (see subpart 1.3).
+(c) To achieve efficient operations, the
+System focuses on risk management
+rather than risk avoidance. Attempting
+to eliminate all risk is prohibitive in
+terms of cost to the taxpayer.
+
+Computer generation.
+Recommendations concerning forms.
+Contract clause.
+
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+1.000
+
+Scope of part.
+
+This part describes the framework and
+guiding principles for the Federal
+Acquisition Regulations System (the
+System).
+Subpart 1.1—Framework
+1.101
+
+Framework.
+
+(a) The System is a collection of
+acquisition regulations and guidance,
+and consists of the following:
+(1) The Federal Acquisition
+Regulation (FAR), which is a single
+acquisition regulation applicable to all
+acquisitions, and all executive agencies.
+The FAR is issued as Chapter 1 of title
+48 of the Code of Federal Regulations
+(CFR).
+(2) Agency acquisition regulations
+that implement or supplement the FAR
+(see 48 CFR chapters 2 through 99).
+(3) FAR companion guide, which
+contains nonregulatory guidance and
+best practices (available at https://
+www.acquisition.gov/far-companion).
+(b) The System does not include
+internal guidance supplementing agency
+acquisition regulations described in
+1.201(c).
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+1.102
+
+Guiding principles for the System.
+
+(a) The System will—
+(1) Meet an agency’s mission
+efficiently and effectively first;
+(2) Ensure the most effective use of
+taxpayer dollars in ways that recognize
+the value of time, encourage innovation,
+promote merit, attract domestic sources’
+participation, satisfy the customer, and
+balance these interests and objectives;
+(3) Maximize buying commercial
+products or commercial services rather
+than requiring Government-unique
+solutions;
+(4) Award contracts to contractors
+who demonstrate a superior ability to
+perform;
+(5) Promote competition and fair
+opportunity;
+(6) Promote conducting business with
+integrity, fairness, and openness; and
+(7) Delegate the authority to make
+decisions and accountability for those
+decisions to the lowest level within the
+System, consistent with law. The
+contracting officer must have the
+authority, to the maximum extent
+practicable and consistent with law, to
+determine how and when to apply rules,
+regulations, and policies on a specific
+contract.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+1.103
+
+Authority.
+
+(a) The System has been developed
+according to the requirements of 41
+U.S.C. chapter 13, Acquisition Councils.
+(b) The Federal Acquisition
+Regulatory Council, or FAR Council,
+consists of the Administrator for Federal
+Procurement Policy, the Secretary of
+Defense, the Administrator of General
+Services, and the Administrator of
+National Aeronautics and Space. The
+FAR is prepared and jointly issued by
+the FAR Council under their several
+statutory authorities.
+1.104
+
+Publication and code arrangement.
+
+(a) Changes to the FAR are published
+in the daily issue of the Federal
+Register. A cumulative version of the
+FAR is published—
+(1) In the CFR, in an annually updated
+version at https://www.govinfo.gov/app/
+collection/cfr, and as a daily updated
+version at ecfr.gov; and
+(2) In an enhanced daily updated
+version available at https://
+www.acquisition.gov/browse/index/far.
+
+PO 00000
+
+Frm 00020
+
+Fmt 4701
+
+Sfmt 4702
+
+(b) For further details on the
+arrangement and numbering of the FAR,
+including provisions and clauses and
+supplemental agency regulations, see
+https://www.acquisition.gov.
+(c) Each numbered unit or segment
+(i.e., part, subpart, section, etc.) of an
+agency acquisition regulation that is
+codified in the CFR must begin with the
+chapter number. However, the chapter
+number assigned to the FAR will not be
+included in the numbered units or
+segments of the FAR.
+(d) Using the FAR coverage at 9.106–
+4(d) as a typical illustration, reference to
+the part would be ‘‘FAR part 9’’ outside
+the FAR and ‘‘part 9’’ within the FAR.
+Reference to the section would be ‘‘FAR
+9.106’’ outside the FAR and ‘‘9.106’’
+within the FAR.
+(e) GSA is responsible for establishing
+and operating the FAR Regulatory
+Secretariat to publish and distribute the
+FAR through the CFR system.
+1.105 Office of Management and Budget
+approval under the Paperwork Reduction
+Act.
+
+The list of information collections and
+recordkeeping requirements contained
+in this regulation have been approved
+by the Office of Management and
+Budget (OMB). They can be found at
+https://www.acquisition.gov/FAR-PRA.
+1.106
+
+Certifications.
+
+Unless allowed under 41 U.S.C. 1304,
+the FAR must not require a certification
+from an offeror or contractor.
+1.107
+
+FAR conventions.
+
+(a) Words and terms. (1) Definitions in
+part 2 apply to the entire regulation
+unless specifically defined in another
+part, subpart, section, provision, or
+clause. Words or terms defined in a
+specific part, subpart, section,
+provision, or clause have that meaning
+when used in that part, subpart, section,
+provision, or clause.
+(2) Undefined words retain their
+common dictionary meaning.
+(b) Delegation of authority. Each
+authority is delegable unless specifically
+stated otherwise.
+(c) Dollar thresholds. (1) Unless
+otherwise specified, a specific dollar
+threshold is the final anticipated dollar
+value of the action, including the dollar
+value of all options.
+(2) The final anticipated dollar value
+must be the highest final priced
+alternative to the Government,
+including the dollar value of all options,
+if the action establishes—
+(i) A maximum quantity of supplies or
+services to be acquired;
+(ii) A ceiling price; or
+(iii) The final price to be based on
+future events.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

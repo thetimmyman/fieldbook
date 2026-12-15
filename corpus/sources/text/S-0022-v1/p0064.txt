@@ -1,0 +1,52 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(vi) The offeror must require the subcontractor to certify in substantially
+the form prescribed in paragraph (c)(2) of this provision that, to the best of its
+knowledge and belief, the data submitted under paragraph (e)(1)(ii) of this provision
+were accurate, complete, and current as of the date of agreement on the negotiated
+price of the subcontract.
+(2) For subcontracts to which the authority granted by 10 U.S.C. 3709 has
+not been flowed down and which are above the threshold for submission of certified
+cost or pricing data as defined by FAR part 2 and required by FAR 15.403-3 and
+DFARS 215.403-3(a)—
+(i) Paragraph (d) of this provision applies.
+applies.
+
+(ii) FAR 52.215-12, Subcontractor Certified Cost or Pricing Data,
+
+(3) For subcontracts above the simplified acquisition threshold defined in
+FAR part 2 but below the threshold for submission of certified cost or pricing data
+in DFARS 215.403-3(a), paragraph (d) applies.
+(End of provision)
+252.215-7989 Requirements for Certified Cost or Pricing Data and Data
+Other Than Certified Cost or Pricing Data—Modifications—Under the
+Program to Accelerate Contracting and Pricing Processes (DEVIATION
+2026-O0048)
+As prescribed in 215.110-70(j), use the following clause:
+REQUIREMENTS FOR CERTIFIED COST OR PRICING DATA AND DATA OTHER
+THAN CERTIFIED COST OR PRICING DATA—MODIFICATIONS—UNDER THE
+PROGRAM TO ACCELERATE CONTRACTING AND PRICING PROCESSES
+(JUL 2026) (DEVIATION 2026-O0048)
+(a) Exceptions from certified cost or pricing data.
+(1) In lieu of submitting certified cost or pricing data for modifications under
+this contract, for price adjustments expected to exceed the threshold set forth in DFARS
+215.403-3(a) on the date of the agreement on price or the date of the award, whichever
+is later, the Contractor may submit a written request for exception by submitting the
+information described in paragraphs (a)(1)(i) and (ii) of this clause. If the threshold for
+submission of certified cost or pricing data specified in DFARS 215.403-3(a) is adjusted
+for inflation as set forth in Federal Acquisition Regulation (FAR) Part 1, then the
+changed threshold applies throughout the remaining term of the contract, unless there
+is a subsequent threshold adjustment (FAR 15.403-3(d)). The Contracting Officer may
+require additional supporting information, but only to the extent necessary to
+determine whether an exception should be granted, and whether the price is fair and
+reasonable—
+(i) Identification of the law or regulation establishing the price offered. If the
+price is controlled under law by periodic rulings, reviews, or similar actions of a
+governmental body, attach a copy of the controlling document, unless it was previously
+submitted to the contracting office.
+Page 62 of 67
+

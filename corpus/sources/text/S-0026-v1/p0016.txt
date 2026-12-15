@@ -1,0 +1,41 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(2) Charged or billed to contracts or other cost objectives in a manner consistent
+with the need to fulfill the production plan.
+242.7202 Policy.
+(a) Contractors are required to have an MMAS that conforms to the standards in
+paragraph (d) of the clause at 252.242-7997, Material Management and Accounting
+System, so that the system—
+(1) Reasonably forecasts material requirements;
+(2) Ensures the costs of purchased and fabricated material charged or allocated
+to a contract are based on valid time-phased requirements; and
+(3) Maintains a consistent, equitable, and unbiased logic for costing of material
+transactions.
+(b) If appropriate, in consultation with the auditor and functional specialist—
+(1) Determine the acceptability of the contractor’s MMAS and approve or
+disapprove the system; and
+(2) Pursue correction of any weaknesses or deficiencies.
+(c) In consultation with the auditor and functional specialist, if appropriate,
+determine whether the contractor’s MMAS complies with the system criteria for an
+acceptable MMAS as prescribed in the clause at 252.242-7997, Material Management
+and Accounting System.
+242.7203 Review procedures.
+(a) Criteria for conducting reviews. Conduct an MMAS review when—
+(1) A contractor has $40 million of qualifying sales to the Government during
+the contractor's preceding fiscal year; and
+(2) The administrative contracting officer (ACO), with advice from the auditor,
+determines an MMAS review is needed based on a risk assessment of the contractor’s
+past experience and current vulnerability.
+(b) Qualifying sales. Qualifying sales are sales for which certified cost or pricing
+data were required under 10 U.S.C. 3702, as implemented in FAR 15.403, or that are
+contracts priced on other than a firm-fixed-price or fixed-price with economic price
+adjustment basis. Sales include prime contracts, subcontracts, and modifications to
+such contracts and subcontracts.
+(c) Disposition of findings—
+(1) Reporting of findings. The auditor or functional specialist must document
+findings and recommendations in a report provided to the contracting officer. If the
+auditor or functional specialist identifies any material weakness, the report must
+Page 14 of 32
+

@@ -1,0 +1,39 @@
+6.4
+
+GUIDELINE 27: PROPOSE OVER TARGET BASELINE OR OVER TARGET
+SCHEDULE
+EVMS Category: Revisions and Data Maintenance
+EIA Standard Guideline: 2.5d
+When necessary, propose, document, and establish a total program budget greater than the
+contract budget base (over-target baseline) and/or a total program schedule exceeding the
+contractual period of performance (over-target schedule) to support management of the
+remaining authorized work. Advance notification must be provided to the customer prior
+to implementation.
+DoD Strategic Intent
+Purpose of Guideline: To prevent the incorporation of unauthorized revisions into the
+Contract Budget Base (CBB).
+Management Value: Disciplined baseline change control helps maintain the relationship
+between the Total Allocated Budget (TAB) and contract value. This ensures the program
+manager is managing with performance measurement data that accurately reflects only the
+authorized contractual scope of work. Prior approval is required between the contractor
+and the Government for implementation of an Over Target Baseline (OTB) to prevent
+unauthorized increases to the TAB, causing it to exceed the CBB value and/or an Over
+Target Schedule (OTS), revising the baseline beyond the contractual milestones, delivery
+dates, and/or period of performance. This reinforces the mutual management of the
+program.
+Intent of Guideline: The consistent and systematic use of a baseline change control process
+to implement changes prevents unauthorized revisions to the time-phased Performance
+Measurement Baseline (PMB). Unauthorized revisions could inadvertently result in
+baseline budgets or schedules that exceed the CBB. The CBB is a controlled value and
+cannot be changed by the contractor except as a result of customer contract actions.
+There may be situations when available budgets for the remaining work are insufficient for
+successful execution of the current plan, and results in unrealistic or un-executable
+assessments of program performance. In these situations, the program managers may
+conclude that the PMB no longer provides meaningful cost or schedule performance data.
+It may be necessary for the TAB for the work to exceed the CBB, a condition known as an
+OTB, or for the baseline schedule to exceed contract milestones, a condition known as an
+OTS. The process of establishing either an OTB or OTS is called Formal Reprogramming
+and may be considered where improved insight and management control would result.
+
+Page 79 of 92
+

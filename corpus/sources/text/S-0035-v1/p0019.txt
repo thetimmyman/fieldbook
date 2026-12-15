@@ -1,0 +1,240 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+59424
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+order) that is an obligation subject to
+adjustment once a firm price is
+established; and
+(B) The following statement:
+This is a firm order ONLY if your
+price does not exceed the maximum line
+item or total price in the Schedule.
+Submit invoices to the Contracting
+Officer. If you cannot perform in exact
+accordance with this order, do not begin
+performance, and notify the Contracting
+Officer immediately, giving your
+quotation.
+(iii) Follow up on each order to
+ensure timely pricing. Review the
+invoice price and, if the price is
+reasonable (see 12.204(a)), process the
+invoice for payment.
+(3) Blanket purchase agreement. A
+blanket purchase agreement (BPA) is a
+method of filling anticipated repetitive
+needs for supplies or services. A BPA is
+not a contract; the Government is only
+obligated to the extent that authorized
+orders are placed under a BPA.
+(i) BPAs may be established with—
+(A) More than one supplier for
+supplies or services of the same type to
+provide maximum practicable
+competition; or
+(B) A single firm from which
+numerous individual purchases at or
+below the simplified acquisition
+threshold will likely be made in a given
+period.
+(ii) If, for a particular purchase greater
+than the micro-purchase threshold,
+there is an insufficient number of BPAs
+to ensure maximum practicable
+competition—
+(A) Solicit quotations from other
+sources and make the purchase as
+appropriate; and
+(B) If practical, establish additional
+BPAs to facilitate future purchases if
+recurring requirements for the same or
+similar supplies or services seem likely
+and qualified sources are willing to
+accept BPAs.
+(iii) The existence of a BPA does not
+justify soliciting from only one source or
+avoiding small business set-asides. The
+requirements in 12.102 and 12.103
+apply to each order under the BPA.
+(iv) The BPA must include—
+(A) A statement that the supplier will
+furnish supplies or services, described
+in general terms, if and when requested
+by authorized individuals during a
+specified period and within a stipulated
+aggregate amount, if any.
+(B) A statement that the Government
+is obligated only to the extent of
+authorized orders actually made under
+the BPA.
+(C) The dollar limitation for each
+individual purchase under BPAs
+awarded to—
+(1) A single firm, may not exceed the
+SAT; and
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+(2) More than one supplier, may not
+exceed the threshold for use of
+simplified procedures at 12.201–1(a).
+(D) A list of individuals authorized to
+place orders or make purchases under
+the BPA.
+(E) Information that must be included
+in delivery or shipment documentation.
+(F) Instructions for proper invoicing
+under the BPA (e.g., process for periodic
+billings).
+(G) Any clauses that may be
+applicable to purchases under the BPA
+(see 12.205(b)).
+(v) Review BPAs at least annually to
+ensure that authorized procedures are
+being followed. Maintain awareness of
+changes in market conditions, sources of
+supply, and other pertinent factors that
+may warrant making new agreements
+with different suppliers or modifying
+existing agreements.
+12.201–2
+
+Other procedures.
+
+(a) General. For acquisitions valued at
+greater than $9 million ($15 million for
+acquisitions described at 12.001(c)), use
+the procedures in this subpart in
+conjunction with the procedures in part
+15 for requests for proposals (RFPs) or
+part 14 for invitations for bids (IFBs), as
+appropriate.
+(b) Preference. Use of an RFP is the
+preferred method because it includes
+consideration of past performance when
+evaluating offers (see 12.203(a)(2)).
+12.202
+
+Publicizing.
+
+(a) Forms and formats.
+(1) Agencies should issue the
+solicitation using the Standard Form
+(SF) 1449, Solicitation/Contract/Order
+for Commercial Products and
+Commercial Services, and Optional
+Form (OF) 336, Continuation Sheet. The
+solicitation should be organized as
+follows:
+(i) SF 1449 and, if necessary, the OF
+336.
+(ii) Applicable contract clauses.
+(iii) Any contract documents,
+exhibits, or attachments.
+(iv) Applicable solicitation
+provisions.
+(2) Agencies may use the forms and
+formats prescribed in parts 14, 15, or 36,
+when using those procedures in
+conjunction with this subpart for more
+complex procurements or where that
+format would help industry better
+understand the solicitation.
+(b) General procedures. Except as
+provided in paragraph (c), for
+acquisitions expected to exceed
+$20,000, post a ‘‘Combined Synopsis/
+Solicitation’’ in the Governmentwide
+point of entry (GPE).
+(1) Include the following statements
+in the body of the notice:
+
+PO 00000
+
+Frm 00020
+
+Fmt 4701
+
+Sfmt 4702
+
+This is a combined synopsis/
+solicitation for commercial products or
+commercial services prepared in
+accordance with part 12. This
+announcement constitutes the only
+solicitation. [Insert: Quotations,
+Proposals, or Offers] are being requested
+and a separate written solicitation will
+not be issued.
+Solicitation number [insert:
+solicitation number] is issued as a
+[insert: request for quotation (RFQ),
+request for proposal (RFP), or invitation
+for bid (IFB)] for [insert: a brief
+description of the requirement].
+This acquisition [is/is not] set-aside
+for small business concerns.
+[If applicable, insert a statement
+regarding the Defense Priorities and
+Allocations System (DPAS) and
+assigned rating.]
+(2) Include or provide access to the
+RFQ, RFP, or IFB, as applicable.
+(3) Include approved brand name
+justifications, if applicable.
+(c) Exceptions.
+(1) Simplified acquisition threshold.
+For acquisitions valued at or below the
+SAT, the contracting officer has the
+option to solicit quotations directly from
+suppliers instead of posting a combined
+synopsis/solicitation. When soliciting
+directly—
+(i) Post a presolicitation notice in the
+GPE that contains the minimum content
+at 5.101(c) and, if applicable, any
+approved brand name justification; and
+(ii) To ensure maximum practicable
+competition, solicit quotations from at
+least three sources and, whenever
+practicable, ensure two were not
+included in the previous solicitation.
+(2) Noncompetitive acquisitions. Post
+a presolicitation notice in the GPE
+instead of posting a combined synopsis/
+solicitation for the following types of
+noncompetitive actions:
+(i) Sole-source acquisitions that do
+not exceed the SAT (see 12.101(a));
+(ii) Acquisitions citing the authority at
+6.103–1 (only one responsible source)
+other than brand-name justifications;
+and
+(iii) Acquisitions citing the authority
+at 6.103–6 (national security), unless
+posting the notice would disclose the
+agency’s needs in a way that
+compromises national security.
+(3) Other exceptions. Neither a
+combined synopsis/solicitation, nor a
+presolicitation notice, is required to be
+posted if an acquisition meets an
+exemption to presolicitation notice
+requirements at 5.101(b).
+(d) Timing. Comply with the
+minimum timeframes illustrated in
+Table 12–1.
+(1) A combined synopsis/solicitation
+must remain open in the GPE for the
+minimum timeframe.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

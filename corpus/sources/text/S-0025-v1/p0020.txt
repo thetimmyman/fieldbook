@@ -1,0 +1,42 @@
+Attachment 2
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+
+PGI 234—MAJOR SYSTEM ACQUISITION
+PGI 234.2—EARNED VALUE MANAGEMENT SYSTEM
+PGI 234.201-70 Policy.
+(a)(3) When the program manager decides to implement earned value management on
+contracts and subcontracts valued at less than $50,000,000, a cost-benefit analysis must be
+conducted and the results documented in the contract file. Considerations for determining
+the effectiveness of applying earned value management in these situations and guidance for
+tailoring reporting are available in—
+(i) The Integrated Program Management Data Analysis Report (IPMDAR)
+Implementation & Tailoring Guide; and
+(ii) The DoD Earned Value Management Implementation Guide.
+(4) In extraordinary cases where cost/schedule visibility is required and cannot
+be obtained using other means, the program manager must request a waiver for
+individual contracts from the Milestone Decision Authority. In these cases, the program
+manager will conduct a business case analysis that includes rationale as to why a cost
+or fixed-price incentive contract was not an appropriate contracting vehicle.
+Considerations for determining the effectiveness of applying earned value management
+in these situations and guidance for tailoring reporting can be found in—
+(i) DoD Instruction 5000.85, paragraph 3C.3.c.(3); and
+(ii) The DoD Earned Value Management Implementation Guide.
+(b) The procuring contracting officer must obtain the assistance of the administrative
+contracting officer in determining the adequacy of an earned value management system
+(EVMS) plan that an offeror proposes for compliance with EIA-748, under the provision at
+DFARS 252.234-7998, Notice of Earned Value Management System. The Government will
+review and approve the offeror’s EVMS plan before contract award. Instructions for
+performing EVMS plan reviews can be found at https://www.dcma.mil/HQ/EVMS.
+(d) Additional guidance on earned value management can be found in—
+(1) The Guidebook for Earned Value Management System (EVMS) System-Level
+Surveillance at https://www.dcma.mil/HQ/EVMS/;
+(2) The Guidebook for Earned Value Management System - Program Analysis; and
+(3) The Program Managers’ Guide to the Integrated Baseline Review Process (the
+IBR Guide).
+(g) Disposition of findings.
+(2) Initial determination.
+Page 1 of 3
+

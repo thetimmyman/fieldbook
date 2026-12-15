@@ -1,0 +1,249 @@
+37556
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+iv. Scope Considerations
+When considering the scope of this
+proposed rule and the appropriate
+language that would prompt relevant
+acquisition planners to consult the
+Federal PNT Services Acquisitions
+Guidance, the FAR Council harmonized
+potentially disparate terminology in the
+E.O. and utilized the language in section
+4(a) of the E.O., ‘‘dependent on PNT
+services.’’
+The Federal PNT Services
+Acquisitions Guidance provides robust
+guidance to acquisition planners, and
+the effort entailed to understand and
+apply the guidance to a specific effort is
+complex and requires subject matter
+expertise. To apply this guidance to all
+products and services ‘‘that integrate or
+use’’ PNT services could be interpreted
+broadly. For example, a contracting
+officer acquiring a dozen office chairs
+may recognize the commercial carrier
+delivering the office chairs on behalf of
+the vendor utilizes a mapping service
+that uses GPS to assist in navigation to
+the office building. In this scenario, a
+contracting officer might consider
+whether they should work with the
+requiring activity to conduct a detailed
+PNT dependency and vulnerability
+analysis which requires significant
+cybersecurity expertise, turning what
+
+v. FAR Part 39 Updates
+FAR 39.105, Positioning, navigation,
+and timing (PNT) services, is added to
+direct agencies to use the Federal
+Positioning, Navigation, and Timing
+Services Acquisition Guidance when
+acquiring products or services
+dependent on PNT services. The term
+‘‘positioning, navigation, and timing
+
+(PNT) services’’ is being established
+under FAR 39.002, Definitions.
+G. Summary of Changes to FAR Part 40
+This rule proposes revisions to FAR
+part 40 to merge and consolidate
+regulations found in multiple FAR parts
+and subparts into a single, logically
+organized part. The proposed changes
+streamline requirements; improve
+national security, create a single ‘‘do not
+buy’’ list; reduce and harmonize over a
+dozen different provisions and clauses
+related to security prohibitions and
+exclusions; add requirements for
+handling controlled unclassified
+information; and implement covered
+procurement actions.
+The definition of unmanned aircraft
+system is being proposed to be updated
+to implement the American Security
+Drone Act of 2023; Unmanned Aircraft
+System List of Associated Elements
+interim rule and to include a reference
+to 41 CFR 201–1.101 for the list of
+associated elements to be identified by
+the Federal Acquisition Security
+Council (FASC).
+1. Consolidation of Regulations
+This proposed rule aims to
+consolidate the FAR cases listed in the
+following table:
+
+FAR case
+No.
+
+FAR case title
+
+Rule type
+
+FR citation
+
+2017–016 ....
+2018–017 ....
+
+Controlled Unclassified Information .............................
+Prohibition on Certain Telecommunications and
+Video Surveillance Services or Equipment.
+Prohibition on Contracting with Entities Using Certain
+Telecommunications and Video Surveillance Serv-
+ices or Equipment.
+Federal Acquisition Supply Chain Security Act of
+2018.
+Implementation of FASCSA Orders ............................
+Prohibition on a ByteDance Covered Application .......
+Prohibition on Unmanned Aircraft Systems From
+Covered Foreign Entities.
+
+Proposed ..........................
+1st Interim .........................
+2nd Interim .......................
+1st Interim .........................
+2nd Interim .......................
+
+90 FR 4278 ......................
+84 FR 40216 ....................
+84 FR 68314 ....................
+85 FR 42665 ....................
+85 FR 53126 ....................
+
+1/15/2025
+8/13/2019
+12/13/2019
+7/14/2020
+8/27/2020
+
+Proposed ..........................
+
+Not published ...................
+
+N/A
+
+Interim ...............................
+Interim ...............................
+Interim ...............................
+
+88 FR 69503 ....................
+88 FR 36430 ....................
+89 FR 89464 ....................
+
+10/5/2023
+6/2/2023
+11/12/2024
+
+2019–009 ....
+2019–018 ....
+2020–011 ....
+2023–010 ....
+2024–002 ....
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+should be a simple commercial
+transaction for furniture into an
+unexpectedly burdensome exercise.
+This type of application would be
+disproportionate and at odds with the
+guiding principles of the FAR.
+Conversely, a contracting officer
+acquiring a high-precision weather
+forecasting device or service that
+provides critical information for
+essential safety functions could expect
+the requiring activity to consider PNT
+services implications in the
+requirements documents. Federal
+procurement needs are extremely
+varied, and exercising sound business
+judgment is imperative in meeting
+customer needs while fulfilling policy
+objectives.
+This rule also proposes the use of ‘‘as
+appropriate’’ in the prompting to
+acquisition planners to provide space
+for exercising sound business judgment
+in the best interest of the Government.
+
+Public comments received on these
+rules have been reviewed and
+considered in the drafting of this
+proposed rule.
+This rule proposes to reorganize FAR
+part 40 into three key subparts:
+Processing Supply Chain Risk
+Information; Security Prohibitions and
+Exclusions; and Safeguarding
+Information. The changes proposed
+streamline requirements by merging and
+consolidating existing content from FAR
+parts 4, 25, and 40, removing
+redundancies, and improving clarity.
+Proposed revisions also consolidate five
+separate provisions into one provision.
+Similarly, this proposed rule also
+consolidates seven separate clauses to
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+one clause. Reorganizing the content
+and consolidating information allows
+contractors and the acquisition
+workforce to better understand how
+current prohibitions are related,
+reducing the burden on the Government
+workforce and contractors while
+improving national security.
+2. Updates to Telecommunications and
+Video Surveillance Equipment
+Prohibition
+The FAR Council issued two interim
+rules (see FAR cases 2018–017 and
+2019–009) to implement sections 1(a)(A)
+and 1(a)(B) of Section 889 of the NDAA
+for FY 2018. Respondents submitted
+comments in response to these interim
+
+PO 00000
+
+Frm 00008
+
+Fmt 4701
+
+Sfmt 4702
+
+FR date
+
+rules. Many commenters recommended
+clarifying, updating, or creating defined
+terms to aid with implementation. There
+were also multiple commenters who
+expressed concern with the burden the
+rules imposed on the public and
+Government. To address the public
+comments received and reduce burden
+on both the public and Government, this
+rule proposes to incorporate the
+following updates to the prohibition
+requirements from the interim rules:
+i. Covered Telecommunications
+Equipment or Services Definition
+Update the definition of ‘‘covered
+telecommunications equipment or
+services’’ to clarify what ‘‘produced’’
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

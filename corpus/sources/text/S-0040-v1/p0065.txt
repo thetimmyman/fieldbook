@@ -1,0 +1,52 @@
+5.5
+
+GUIDELINE 21: SUMMARIZE, REVIEW, AND EVALUATE PERFORMANCE AND
+VARIANCES
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4e
+Summarize, review, and evaluate the data elements and associated variances through the
+program work breakdown structure and/or organizational structure to support management
+needs and any customer reporting specified in the contract.
+DoD Strategic Intent
+Purpose of Guideline: To ensure that program performance status can be accurately
+summarized from the control account (at a minimum) through the Work Breakdown
+Structure (WBS) and Organizational Breakdown Structure (OBS) for program
+management insight and control as well as to meet customer reporting requirements.
+Management Value: The availability of summarized Earned Value Management System
+(EVMS) data allows the Government and the Contractor to make management decisions
+based on the same information derived from the EVMS subsystems (see Guideline 4).
+Summarizing performance measurement data and variances by WBS and OBS allows
+program management to focus on effective analysis of performance measurement
+information and forecasting authorized work.
+Intent of Guideline: It is critical that data used for internal management control and
+external customer reporting are derived from the same data resident in the EVMS. This
+data is comprised of Budgeted Cost for Work Scheduled (BCWS), Budgeted Cost for Work
+Performed (BCWP), Actual Cost of Work Performed (ACWP), Budget at Completion
+(BAC), and Estimate at Completion (EAC) that is summarized through the WBS and OBS
+from the control account through the contract level. Control account and/or summary level
+performance data and variance analysis are accurately summarized, reviewed, and
+evaluated to provide program management insight. The composite analysis will focus on
+the summarized data and variances at the level needed to support management actions
+throughout the WBS and OBS elements.
+Attributes
+
+
+
+
+Performance measurement data, comprised of BCWS, BCWP, ACWP, BAC, and
+EAC, is summarized, reviewed, and evaluated from control accounts (at a minimum)
+through WBS and OBS hierarchies to the contract level for program management
+analysis and decision making.
+The performance measurement data elements reconcile between internal and external
+reports.
+
+Typical Work Products
+
+
+
+
+Internal Performance Reports
+Integrated Program Management Data and Analysis Report
+Management reports from cost tool
+Page 65 of 92
+

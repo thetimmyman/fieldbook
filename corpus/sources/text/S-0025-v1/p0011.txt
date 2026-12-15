@@ -1,0 +1,43 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(i) The MDA authorizes the use of a fixed-price type contract at the time of
+Milestone B approval; and
+(ii) The scope of work of the fixed-price type contract includes both the
+development and low-rate initial production of items for such major defense acquisition
+program.
+(2) The service acquisition executive may waive this limitation, delegable to no
+lower than one level above the contracting officer, if—
+(i) The service acquisition executive provides a written notification of the
+waiver, including associated rationale, to the congressional defense committees no later
+than 30 days after issuance of the waiver; and
+(ii) Include a copy of the waiver and such congressional notification in the
+contract file.
+(d) Sustainment criteria for weapons systems. (1) As provided by the program
+manager, include clearly defined measurable criteria for engineering activities and
+design specifications for reliability and maintainability in solicitations and resulting
+contracts for the technical maturation and risk reduction phase, the engineering and
+manufacturing development phase or the production phase of a weapon system,
+including embedded software.
+(2) Notwithstanding paragraph (1), if the program manager has determined
+that such criteria should not be included as described in paragraph (d)(1) of this section,
+include a copy of the justification, executed by the program manager, in the contract
+file.
+(e) Development and demonstration of initial or additional prototype units. (1)
+Subject to the limitations in paragraph (e)(2) of this section, a contract initially awarded
+from the competitive selection of a proposal resulting from a broad agency
+announcement (see
+235.102) may include—
+(i) A line item or contract option using funds not limited to those identified
+in 235.102 for the development and demonstration or initial production of technology
+developed under the contract; or
+(ii) The delivery of initial or additional items if the item or a prototype
+thereof is created as the result of work performed under the contract.
+(2)(i) The line item or contract option must require only the minimal quantity of
+initial or additional items or prototypes that will allow for timely competitive
+solicitation and award of a follow-on development or production contract for those items.
+(ii) The term of the line item or contract option must not exceed 2 years.
+Page 8 of 16
+

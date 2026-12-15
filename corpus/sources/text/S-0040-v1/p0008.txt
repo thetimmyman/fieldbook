@@ -1,0 +1,33 @@
+guideline is shown below. This guide uses terms to create a framework for the Government to
+evaluate EVM systems. However, contractors’ system descriptions may contain language that
+differs from the terms in this guide. Government evaluators should allow industry latitude to apply
+unique language in their system descriptions if it satisfies the intent.
+DoD EVMSIG Guideline Format:
+EVMS Category: Describes the EVMS Category.
+EIA Standard Guideline: Displays the EIA Standard Guideline section number.
+Displays the guideline language as published in Section 2 of the EIA-748.
+DoD Strategic Intent
+Purpose of Guideline: Concise description of why the guideline exists.
+Management Value: Description of how the guideline contributes to program
+management. It describes how program management will benefit from proper
+implementation of the guideline and, conversely, may provide the impact of non-
+compliance.
+Intent of Guideline: Management system characteristics and objectives in the
+design and implementation of an EVMS. Provides information needed to
+understand expectations for implementing an effective EVMS.
+Attributes
+Qualities of an effective EVMS as a result of implementing that particular
+guideline in compliance with the EIA-748.
+Typical Work Products
+Listing of the typical work products used for determining compliance with the
+specific guideline. The contractor’s processes, described in its EVM System
+Description, are the basis for the actual artifacts and documentation from the
+system. The work products referenced in this guide are typical products that may
+vary based upon how the contractor integrates their processes and may differ
+from contractor to contractor both in name and content.
+Section 7.0, the Glossary, contains acronyms and definitions for specific EVM-related terms used
+in this Guide. Section 8.0, References, contains a list of the regulations, guidebooks, and policy
+documents cited in this Guide.
+
+Page 8 of 92
+

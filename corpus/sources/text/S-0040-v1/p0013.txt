@@ -1,0 +1,31 @@
+Figure 2: Example Program Organizational Structure
+
+Note: Figure is notional; there are multiple ways to structure an organization to manage
+a program.
+Attributes
+
+
+
+A single organizational structure exists that contains all of the organizational elements
+as defined by the OBS, including major subcontractors and inter-company work,
+necessary to execute the contract.
+The OBS is defined with uniquely defined nomenclature
+
+Typical Work Products
+
+
+
+
+
+
+Program Organizational Chart / organizational structure (to include functional
+management when applicable)
+Organizational Breakdown Structure
+Documented Roles and Responsibilities (prime, inter-company work, and major
+subcontractor(s))
+List of major subcontractors/inter-company work agreements with Earned Value
+Management System flowdown
+Integrated Program Management Data and Analysis Report
+
+Page 13 of 92
+

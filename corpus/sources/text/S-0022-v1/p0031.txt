@@ -1,0 +1,46 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+215.404-972 Modified weighted guidelines method for nonprofit
+organizations other than FFRDCs.
+See PGI 215.404-972 for profit-analysis factors related to nonprofit organizations
+other than FFRDCs.
+215.404-973 Alternate structured approaches.
+See PGI 215.404-973 for alternate structured approaches.
+215.404-974 Fee requirements for cost-plus-award-fee contracts.
+See PGI 215.404-974 for development of a fee objective for cost-plus-award-fee
+contracts.
+215.404-975 Fee requirements for FFRDCs.
+See PGI 215.404-975 for procedures related to fees for FFRDCs.
+215.405 Special cost or pricing areas.
+215.405-2 Make-or-buy programs.
+See PGI 215.405-2 for factors to consider when evaluating make-or-buy plan
+submissions. Unless waived, nontraditional defense contractors are not required to
+submit a make-or-buy plan. See PGI 215.403-71(b)(5) for waiver and notification
+procedures.
+215.405-3 Forward pricing rate agreements.
+(b)(1) Use forward pricing rate agreement (FPRA) rates when such rates are
+available, unless waived on a case-by-case basis by the head of the contracting
+activity.
+(2) Advise the ACO of each case waived.
+(3) Contact the ACO for questions on FPRAs or recommended rates.
+215.405-70 Should-cost review.
+(a) General. See PGI 215.405-70 for guidance on determining whether to perform a
+program or overhead should-cost review. Unless waived, nontraditional defense
+contractors are not required to conduct should-cost reviews. See PGI 215.403-
+71(b)(5) for waiver and notification procedures.
+(b) Program should-cost review. Major weapon system should-cost program reviews
+must be conducted in a manner that is transparent, objective, and provides for the
+efficiency of the DoD systems acquisition process (section 837 of the NDAA for FY 2018
+(Pub. L. 115-91)).
+(1) Major weapon system should-cost reviews may include the following
+features:
+(i) A thorough review of each contributing element of the program cost and
+the justification for each cost.
+(ii) An analysis of non-value added overhead and unnecessary reporting
+requirements.
+Page 29 of 67
+

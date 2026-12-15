@@ -1,0 +1,57 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(C) The contract is multiyear and there are special funding arrangements.
+(iii) The portion that the contractor finances is generally the portion not covered
+by progress payments, i.e., 100 percent minus the customary progress payment rate (see
+FAR 32.501-1). For example, if a contractor receives progress payments at 80 percent, the
+portion that the contractor finances is 20 percent. On contracts that provide progress
+payments to small businesses, use the customary progress payment rate for large
+businesses.
+(6) Contract length factor.
+(i) This is the period of time that the contractor has a working capital investment
+in the contract. It—
+(A) Is based on the time necessary for the contractor to complete the
+substantive portion of the work;
+(B) Is not necessarily the period of time between contract award and final
+delivery (or final payment), as periods of minimal effort should be excluded;
+provisions; and
+
+(C) Should not include periods of performance contained in option
+
+(D) Should not, for multiyear contracts, include periods of performance
+beyond that required to complete the initial program year's requirements.
+(ii) The contracting officer—
+(A) Should use the following table to select the contract length factor;
+(B) Should develop a weighted average contract length when the contract
+has multiple deliveries; and
+result.
+
+(C) May use sampling techniques provided they produce a representative
+TABLE
+Period to Perform Substantive
+Portion (in months)
+21 or less
+22 to 27
+28 to 33
+34 to 39
+40 to 45
+46 to 51
+52 to 57
+58 to 63
+Page 31 of 47
+
+Contract Length
+Factor
+.40
+.65
+.90
+1.15
+1.40
+1.65
+1.90
+2.15
+

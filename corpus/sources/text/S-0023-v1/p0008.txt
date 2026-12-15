@@ -1,0 +1,45 @@
+Attachment 1
+DARS Tracking Number: 2026-O0032, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 31
+Defense FAR Supplement (DFARS) Part 231
+
+Changes are indicated by a change bar in the right-hand margin.
+
+(2) The counterfeit electronic parts or suspect counterfeit electronic parts are
+Government-furnished property as defined in FAR 45.101 or were obtained by the
+contractor in accordance with the clause at 252.246-7008, Sources of Electronic Parts;
+and
+(3) The contractor—
+(i) Becomes aware of the counterfeit electronic parts or suspect counterfeit
+electronic parts through its own or its subcontractor’s inspection, testing, and
+authentication efforts; through a Government Industry Data Exchange Program
+(GIDEP) alert; or by other means; and
+(ii) Provides timely (i.e., within 60 days after the contractor becomes aware)
+written notice to—
+(A) The contracting officer(s); and
+(B) GIDEP (unless the contractor is a foreign corporation or partnership
+that does not have an office, place of business, or fiscal paying agent in the United
+States; or the counterfeit electronic part or suspect counterfeit electronic part is the
+subject of an on-going criminal investigation).
+SUBPART 231.3—CONTRACTS WITH EDUCATIONAL INSTITUTIONS
+231.303-70 Requirements.
+(a)(1) Section 841 of the National Defense Authorization Act for Fiscal Year 1994
+(Pub. L. 103-160) prohibits placing limitations on the amount that may be reimbursed
+for otherwise allowable indirect costs on contracts with institutions of higher education
+awarded on or after November 30, 1993, unless that same limitation applies uniformly
+to all other organizations performing similar work under DoD contracts.
+(2) DoD contracts awarded on or after November 30, 1993, to institutions of
+higher education are exempt from the 26 percent indirect cost limitation imposed by
+OMB Uniform Guidance at 2 CFR part 200, subpart E and appendix III, because the
+same limitation does not apply uniformly to other organizations performing similar
+work.
+(b) The administrative contracting officer can waive the prohibition in paragraph
+(a)(1) of this section if the institution of higher education requests a waiver to simplify
+its overall management of cost reimbursements under DoD contracts.
+(c) Under 10 U.S.C. 4652, the costs cited in 231.205-22(a) are unallowable.
+SUBPART 231.6—CONTRACTS WITH STATE, LOCAL, AND FEDERALLY
+RECOGNIZED INDIAN TRIBAL GOVERNMENTS
+231.603-70 Requirements.
+Under 10 U.S.C. 4652, the costs cited in 231.205-22(a) are unallowable.
+Page 6 of 7
+

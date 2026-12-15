@@ -1,0 +1,39 @@
+CAM Chapter 9
+under the tailored approach. If the proposal does not include the required data, the audit team
+should notify the CO.
+c. Tailoring the Audit. An audit can still be performed, but the audit team must tailor the
+audit scope and steps to the data the CO requires, as the standard forward pricing proposal audit
+program assumes a full, traditional submission. The team should identify which proposal
+elements are supported by historical actual cost data and which by traditional certified cost or
+pricing data and design the audit steps accordingly. When evaluating historical actuals, the
+auditor should consider the comparability of the prior acquisitions to the current requirement; the
+segregation of recurring/non-recurring and fixed/variable costs; the comparison of prior proposed
+estimating factors, rates, and labor hours to actual outcomes; and the reliability of any estimates
+to complete (ETC) where a referenced prior acquisition is not physically complete. The auditor
+should recognize that the cost presented as an actual is not inherently reasonable.
+d. Non-Recurring, Changed, and New Work. Historical actuals are not a reliable basis for
+pricing non-recurring effort, changed requirements, or new work not represented in the historical
+record. The auditor should evaluate whether these elements are supported by adequate certified
+cost or pricing data and whether non-recurring costs from prior acquisitions have been excluded
+so they are not projected into the current requirement.
+e. Subcontracts. TINA Lite authority may be flowed down to subcontracts subject to
+TINA at the contracting officer discretion. Where flow-down is used, the auditor should tailor
+any subcontract assist audit or advisory service to the data required from the subcontractor,
+consistent with the prime contractor data request.
+f. Post-Award Reviews. A post-award defective pricing review remains available and
+should likewise be scoped to the tailored certified cost or pricing data the contractor was required
+to submit and certify.
+g. For further information when auditing or providing advisory services on TINA Lite,
+refer to the OUSD(A&S) TINA Lite Guide.
+9-1503 Advisory Services **
+Advisory services are professional services provided by DCAA to offer information or data
+to customers. These services support our customers’ decisions such as acquisition and
+administration of contracts. Advisory services provided by DCAA are unlike audit or attestation
+engagements because advisory services do not provide any level of assurance regarding a
+contractor’s assertion or submission, nor does it provide a factual account of results through
+application of agreed-upon procedures. DCAA’s advisory services are not conducted in
+accordance with GAGAS. See Guidebooks on Advisory Services and Customer Requested
+Advisory Services Guidebook for details of the types of advisory services DCAA provides.
+
+Page 28 of 28
+

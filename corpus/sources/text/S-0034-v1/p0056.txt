@@ -1,0 +1,241 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+exception. Partial waiver or exception
+coverage occurs when an applicable
+waiver or exception covers only
+portions of the products or services
+being procured or provided by a source.
+If the requiring activity notifies the
+contracting officer that the acquisition is
+partially covered by an approved
+exception, individual waiver, or class
+waiver, then the contracting officer must
+work with the program office or
+requiring activity to identify the
+products or services that are subject to
+the waiver or exception in the
+solicitation, request for quotation, or
+order.
+(b) The contracting officer, in
+accordance with agency procedures,
+must decide whether to pursue a waiver
+or exception or to make award to an
+offeror that does not require a waiver or
+exception. If a full or partial waiver or
+exception is being pursued, then the
+contracting officer may not make an
+award until written approval is obtained
+that the waiver or exception has been
+granted.
+40.203–4
+
+Reporting requirements.
+
+If a contractor submits a report
+according to 52.240–3, the contracting
+officer must follow agency procedures
+to determine if an exception or
+exemption applies with any prohibition,
+or if a waiver may be applicable in
+accordance with 40.203–3.
+40.204
+
+Specific procedures.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+40.204–1
+
+FASCSA orders.
+
+(a) Identifying applicable FASCSA
+orders. Whether FASCSA orders apply
+to a particular acquisition depends on
+the contracting office’s agency, the
+scope of the FASCSA order, the
+funding, and whether the requirement
+involves certain types of information
+systems (see the definition of ‘‘FASCSA
+order’’ at 40.201).Coordinate with the
+program office or requiring activity to
+identify the FASCSA order(s) that apply
+to the acquisition as follows:
+(1) Unless the program office or
+requiring activity instructs the
+contracting officer otherwise, FASCSA
+orders apply as follows:
+(i) Contracts awarded by civilian
+agencies will be subject to DHS
+FASCSA orders.
+(ii) Contracts awarded by DoD will be
+subject to DoD FASCSA orders. See
+paragraph (e)(1) of 52.240–3, Security
+Prohibitions and Exclusions.
+(2) For acquisitions where the
+program office or the requiring activity
+instructs the contracting officer to select
+specific types of FASCSA orders, select
+‘‘yes’’ or ‘‘no’’ for each applicable type
+of FASCSA order. See paragraph (e)(1)
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+of 52.240–3, Security Prohibitions and
+Exclusions, with its Alternate I.
+(b) Federal Supply Schedules,
+Governmentwide acquisition contracts,
+and multi-agency contracts specific
+procedures.
+(1) Applying FASCSA orders. An
+agency awarding this type of contract
+must apply FASCSA orders to the basic
+contract award. Ordering activity
+contracting officers may use this
+contract vehicle without taking further
+steps to identify applicable FASCSA
+orders in the order. The contracting
+officer awarding the basic contract
+would select ‘‘yes’’ for all FASCSA
+orders (i.e., ‘‘DHS FASCSA Order’’
+‘‘DoD FASCSA Order’’ and ‘‘DNI
+FASCSA Order’’) (see paragraph (e)(1) of
+52.240–3, Security Prohibitions and
+Exclusions, with its Alternate I). If the
+contracting officer becomes aware of a
+newly issued applicable FASCSA order,
+then the agency awarding the basic
+contract must modify the basic contract
+to remove any covered article, or any
+products or services produced or
+provided by a source, prohibited by the
+newly issued FASCSA order.
+(2) Interagency acquisitions. For an
+interagency acquisition (see subpart
+17.5) where the funding agency differs
+from the awarding agency, the funding
+agency must determine the applicable
+FASCSA orders.
+(c) Updating the solicitation or
+contract for new FASCSA orders. The
+contracting officer must update a
+solicitation or contract if the program
+office or requiring activity determines it
+needs to—
+(1) Amend the solicitation to include
+FASCSA orders in effect after the date
+the solicitation was issued but before
+contract award; or
+(2) Modify the contract to include
+FASCSA orders issued after the date of
+contract award.
+(i) Any such modification should take
+place within a reasonable amount of
+time, but no later than 6 months from
+the program office or requiring activity’s
+determination.
+(ii) If the contract is not modified
+within the time specified in paragraph
+(c)(2)(i) of this section, then document
+the contract file with the reason why the
+contract could not be modified within
+this timeframe.
+(d) Agency specific procedures.
+Follow agency procedures for
+implementing FASCSA orders not
+identified in SAM.
+(e) Exceptions.
+(1) An executive agency required to
+comply with a FASCSA order may
+submit a request that the order or some
+of its provisions not apply to—
+(i) The agency;
+
+PO 00000
+
+Frm 00057
+
+Fmt 4701
+
+Sfmt 4702
+
+37605
+
+(ii) Specific actions of the agency or
+a specific class of acquisitions;
+(iii) Actions of the agency for a period
+of time before compliance with the
+order is practicable; or
+(iv) Other activities, as appropriate,
+that the requesting agency identifies.
+(2) The executive agency must submit
+a written exception request to the
+official that issued the order, unless
+other instructions for submission are
+provided by the applicable FASCSA
+order.
+(3) Provide the following information
+in the exception request for the issuing
+official to review and evaluate the
+request:
+(i) Identification of the applicable
+FASCSA order.
+(ii) A description of the exception
+sought, including, if limited to only a
+portion of the order, a description of the
+order provisions from which an
+exception is sought.
+(iii) The name or a description
+sufficient to identify the covered article
+or the product or service provided by a
+source that is subject to the order from
+which an exception is sought.
+(iv) Compelling justification for why
+an exception should be granted, such as
+the impact of the order on the agency’s
+ability to fulfill its mission-critical
+functions, or considerations related to
+the national interest, including national
+security reviews, national security
+investigations, or national security
+agreements.
+(v) Any alternative mitigations to
+reduce the risks addressed by the
+FASCSA order.
+(vi) Any other information requested
+by the issuing official.
+40.204–2
+
+Covered procurement actions.
+
+(a) Agency responsibilities. Agencies
+must establish procedures to ensure
+compliance with the requirements in 41
+U.S.C. 4713. Covered procurement
+actions apply to a single covered
+procurement or a class of covered
+procurements as determined by the
+agency carrying out the action.
+(b) Identifying covered procurement
+actions. The contracting officer must
+identify in the solicitation and contract
+any source or specified product or
+service that is subject to covered
+procurement action identified as
+applicable by the program office or
+requiring activity.
+(c) Updating the solicitation or
+contract for new covered procurement
+actions. The contracting officer must
+update a solicitation or contract if the
+program office or requiring activity
+determines there is a need to—
+(1) Amend the solicitation to include
+a source or specified product or service
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

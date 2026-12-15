@@ -1,0 +1,248 @@
+59456
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+of a contractor’s purchasing of material
+and services, subcontracting, and
+subcontract management from
+developing the requirement through
+completing subcontract performance.
+Subcontract means any contract as
+defined in subpart 2.1 entered into by a
+subcontractor to furnish supplies or
+services for performance of a prime
+contract or a subcontract. It includes but
+is not limited to purchase orders, and
+changes and modifications to purchase
+orders.
+Subcontractor means any supplier,
+distributor, vendor, or firm that
+furnishes supplies or services to or for
+a prime contractor or another
+subcontractor.
+
+(c) The agency technical office
+sponsoring the contract furnishes the
+necessary funds; and
+(d) The requirements for posting a
+presolicitation notice of a proposed
+contract action are met.
+PART 38 [Removed and Reserved]
+■ 2. Remove and reserve part 38,
+
+consisting of section 38.000 and
+subparts 38.1 and 38.2.
+■ 3. Revise part 44 to read as follows:
+PART 44—SUBCONTRACTING
+POLICIES AND PROCEDURES
+Sec.
+44.000
+44.001
+
+Scope of part.
+Definitions.
+
+Subpart 44.1—[Reserved]
+
+Subpart 44.1—[Reserved]
+Subpart 44.2—Evaluation and award.
+44.201 Consent to subcontracts and
+requirements for advance notice.
+44.201–1 Consent requirements.
+44.201–2 Advance notification
+requirements.
+44.201–3 Contracting officer’s
+responsibilities.
+44.201–4 Consent limitations.
+44.201–5 Contract clauses.
+
+Subpart 44.2—Evaluation and award.
+44.201 Consent to subcontracts and
+requirements for advance notice.
+44.201–1
+
+Subpart 44.3—Postaward
+44.301 Contractors’ purchasing systems
+reviews.
+44.301–1 Objective.
+44.301–2 Requirements.
+44.301–3 Responsibilities for granting,
+withholding or withdrawing approval.
+44.301–4 Notice.
+44.301–5 Withholding or withdrawing
+approval.
+Subpart 44.4—Subcontracts for Commercial
+Products and Commercial Services
+44.401 Definition.
+44.402 Requirements.
+44.403 Contract clause.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+44.000
+
+Scope of part.
+
+(a) This part prescribes policies and
+procedures for consent to subcontracts
+or advance notification of subcontracts,
+and for review and approval of
+contractors’ purchasing systems.
+(b) The consent and advance
+notification requirements of subpart
+44.2 do not apply to prime contracts for
+commercial products or commercial
+services.
+44.001
+
+Definitions.
+
+As used in this part—
+Contractor means the total contractor
+organization or a separate entity of it,
+such as an affiliate, division, or plant,
+that performs its own purchasing.
+Contractor purchasing system review
+(CPSR) means the complete assessment
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+Consent requirements.
+
+(a) If the contractor has an approved
+purchasing system, consent is required
+for subcontracts specifically identified
+by the contracting officer in paragraph
+(d) of 52.244–2, Subcontracts. The
+contracting officer may require consent
+to subcontract to protect the
+Government because of the subcontract
+type, complexity, or value, or because
+the subcontract needs special
+surveillance.
+(b) If the contractor does not have an
+approved purchasing system, consent to
+subcontract is required for certain
+subcontracts identified in paragraph (c)
+of 52.244–2, Subcontracts.
+44.201–2 Advance notification
+requirements.
+
+Frm 00052
+
+Fmt 4701
+
+Sfmt 4702
+
+44.201–3 Contracting officer’s
+responsibilities.
+
+(a) The contracting officer responsible
+for consent (see part 42 regarding
+delegation) must review the contractor’s
+notification (i.e., request to subcontract)
+and supporting data to ensure that the
+proposed subcontract is appropriate for
+the risks involved and consistent with
+current policy and sound business
+judgment.
+(b) Careful and thorough review and
+consideration of the request to
+subcontract is necessary when—
+(1) The contractor’s purchasing
+system or performance is inadequate;
+(2) Close working relationships or
+ownership affiliations between the
+contractor and subcontractor may
+preclude free competition or result in
+higher prices;
+(3) Subcontracts are proposed for
+award on a noncompetitive basis, at
+prices that appear to be unreasonable, or
+at higher prices than those offered to the
+Government in comparable
+circumstances; or
+(4) Subcontracts are proposed on a
+cost-reimbursement, time-and-materials,
+or labor-hour basis.
+(c) If the advance notification or
+consent requirements were satisfied for
+certain subcontracts evaluated during
+negotiations, the contracting officer
+must identify those subcontracts in
+paragraph (j) of the clause at 52.244–2.
+Designation of specific subcontractors
+during contract negotiations does not in
+itself satisfy the requirements for
+advance notification or consent
+pursuant to the clause at 52.244–2.
+44.201–4
+
+Under cost-reimbursement contracts,
+the contractor is required by statute to
+notify the contracting officer as follows:
+(a) For the Department of Defense, the
+Coast Guard, and the National
+Aeronautics and Space Administration,
+unless the contractor maintains an
+approved purchasing system, 10 U.S.C.
+3322(c) requires notification before the
+award of any cost-plus-fixed-fee
+subcontract, or any fixed-price
+subcontract that exceeds the greater of
+the simplified acquisition threshold or 5
+percent of the total estimated cost of the
+contract.
+(b) For civilian agencies other than
+the Coast Guard and the National
+Aeronautics and Space Administration,
+even if the contractor has an approved
+purchasing system, 41 U.S.C. 3905
+requires notification before the award of
+any cost-plus-fixed-fee subcontract, or
+any fixed-price subcontract that exceeds
+either the simplified acquisition
+
+PO 00000
+
+threshold or 5 percent of the total
+estimated cost of the contract.
+
+Consent limitations.
+
+(a) The contracting officer’s consent to
+a subcontract or approval of the
+contractor’s purchasing system does not
+constitute a determination of the
+acceptability of the subcontract terms or
+price, or of the allowability of costs,
+unless the consent or approval specifies
+otherwise.
+(b) Contracting officers must not
+consent to—
+(1) Cost-reimbursement subcontracts
+if the fee exceeds the fee limitations in
+part 15;
+(2) Subcontracts providing for
+payment on a cost-plus-a-percentage-of-
+cost basis;
+(3) Subcontracts obligating the
+contracting officer to deal directly with
+the subcontractor; or
+(4) Subcontracts that make the results
+of arbitration, judicial determination, or
+voluntary settlement between the prime
+contractor and subcontractor binding on
+the Government.
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

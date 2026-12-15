@@ -1,0 +1,33 @@
+MR belongs to the contractor program manager, not the Government, and provides the
+contractor with a budget for unplanned activities within the current program scope. MR
+enables program management to respond to future unforeseen events within the work scope
+of the program by distributing budget to mitigate program risks. To establish MR, the
+contractor’s program management sets aside budget based on the program’s risk
+management process and assessment. MR is not associated with a specific scope of work
+and is not included in the PMB. MR is not a source of funding for additional work scope
+or the elimination of performance variances. MR is not a contingency fund and may neither
+be eliminated from contract prices by the customer during subsequent negotiations nor used
+to absorb the cost of contract changes. MR belonging to a major subcontractor is
+incorporated into the prime contractor’s EVMS with traceability to the subcontractor’s
+reported MR. MR is always reported as a positive value and is set aside for program risks
+or unplanned events that are in-scope to the contract. Applications of MR to the PMB may
+be allowed within the contractually authorized work scope (e.g., unforeseen effort that is
+in-scope to the contract but out of scope to the control account, rate changes, risk mitigation
+activities, or recognize realized opportunities, etc.).
+Attributes
+
+
+
+UB has defined scope, is separately identified, is traceable to contractual actions, and
+is part of the PMB.
+MR has no scope defined and is separately identified outside of the PMB.
+
+Typical Work Products
+
+
+
+Program budget control logs
+Integrated Program Management Data and Analysis Report
+
+Page 44 of 92
+

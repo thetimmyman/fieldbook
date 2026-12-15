@@ -1,0 +1,41 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(2) The contracting officer should not request field pricing support for proposed
+contracts or modifications in an amount less than that specified in paragraph (a)(i) of this
+subsection. An exception may be made when a reasonable pricing result cannot be
+established because of—
+(i) A lack of knowledge of the particular offeror; or
+(ii) Sensitive conditions (e.g., a change in, or unusual problems with, an
+offeror’s internal systems).
+(b) Audit assistance for prime contracts or subcontracts.
+for—
+
+(1) The contracting officer should consider requesting audit assistance from DCAA
+(i) Fixed-price proposals exceeding $10 million;
+(ii) Cost-type proposals exceeding $100 million.
+
+(2) The contracting officer should not request DCAA audit assistance for proposed
+contracts or modifications in an amount less than that specified in paragraph (c)(i) of this
+subsection unless there are exceptional circumstances explained in the request for audit.
+(See PGI 215.406(a) for requesting field pricing assistance without a DCAA audit.)
+(3) If, in the opinion of the contracting officer or auditor, the review of a prime
+contractor's proposal requires further review of subcontractors' cost estimates at the
+subcontractors' plants (after due consideration of reviews performed by the prime
+contractor), the contracting officer should inform the administrative contracting officer (ACO)
+having cognizance of the prime contractor before the review is initiated.
+(4) Notify the appropriate contract administration activities when extensive, special,
+or expedited field pricing assistance will be needed to review and evaluate subcontractors’
+proposals under a major weapon system acquisition. If audit reports are received on
+contracting actions that are subsequently cancelled, notify the cognizant auditor in writing.
+(5) Requests for audit assistance for subcontracts should use the same criteria as
+established in paragraphs (b)(1) and (b)(2) of this section.
+PGI 215.408 Documentation.
+PGI 215.408-1 Prenegotiation objectives.
+(a) The contracting officer should consider the following in establishing prenegotiation
+objectives
+Page 41 of 47
+

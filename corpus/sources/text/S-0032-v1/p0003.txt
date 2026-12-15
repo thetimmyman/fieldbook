@@ -1,0 +1,298 @@
+Federal Register / Vol. 90, No. 162 / Monday, August 25, 2025 / Rules and Regulations
+(ii) For award of a contract in excess
+of $150 million, disclosure of the
+agency’s written source selection
+decision document, redacted to protect
+the confidential and proprietary
+information of other offerors for the
+contract award.
+*
+*
+*
+*
+*
+
+PART 209—CONTRACTOR
+QUALIFICATIONS
+209.409
+
+[Amended]
+
+■ 4. Amend section 209.409 by
+
+removing ‘‘$150,000’’ and adding
+‘‘$200,000’’ in its place.
+PART 211—DESCRIBING AGENCY
+NEEDS
+
+215.570
+
+■ 5. Amend section 211.503 by revising
+
+■ 9. Amend section 215.570 by
+
+paragraph (b) to read as follows:
+
+removing ‘‘$10 million’’ and adding
+‘‘$15 million’’ in its place.
+
+211.503
+
+Contract clauses.
+
+(b) Use the clause at FAR 52.211–12,
+Liquidated Damages—Construction, in
+all construction contracts exceeding
+$900,000, except cost-plus-fixed-fee
+contracts or contracts where the
+contractor cannot control the pace of the
+work. Use of the clause in contracts of
+$900,000 or less is optional.
+PART 212—ACQUISITION OF
+COMMERCIAL PRODUCTS AND
+COMMERCIAL SERVICES
+212.271
+
+[Amended]
+
+■ 6. Amend section 212.271 by
+
+removing ‘‘$45,000’’ and adding
+‘‘$55,000’’ in its place.
+PART 215—CONTRACTING BY
+NEGOTIATION
+215.403–1
+
+[Amended]
+
+■ 7. Amend section 215.403–1 in
+
+paragraph (c)(4)(B), by removing ‘‘$20
+million’’ and adding ‘‘$25 million’’ in
+its place.
+■ 8. Amend section 215.506 by revising
+paragraphs (b) and (d) to read as
+follows:
+
+khammond on DSK9W7S144PROD with RULES2
+
+215.506
+
+Postaward debriefing of offerors.
+
+(b) Notwithstanding FAR 15.506(b),
+when requested by a successful or
+unsuccessful offeror, a written or oral
+debriefing is required for contract
+awards valued at $15 million or more
+(section 818 of the National Defense
+Authorization Act for Fiscal Year 2018
+(Pub. L. 115–91)).
+*
+*
+*
+*
+*
+(d) In addition to the requirements of
+FAR 15.506(d), the minimum debriefing
+information shall include the following:
+(i) For award of a contract in excess
+of $15 million and not in excess of $150
+million with a small business or
+nontraditional defense contractor, an
+option for the small business or
+nontraditional defense contractor to
+request disclosure of the agency’s
+written source selection decision
+document, redacted to protect the
+confidential and proprietary
+information of other offerors for the
+contract award.
+
+VerDate Sep<11>2014
+
+18:36 Aug 22, 2025
+
+Jkt 265001
+
+[Amended]
+
+PART 216—TYPES OF CONTRACTS
+■ 10. Amend section 216.505 by
+
+revising and republishing paragraph (b)
+to read as follows:
+216.505
+
+Ordering.
+
+*
+
+*
+*
+*
+*
+(b) Orders under multiple-award
+contracts—(1) Fair opportunity.
+(A) See 215.101–2–70 for the
+limitations and prohibitions on the use
+of the lowest price technically
+acceptable source selection process,
+which are applicable to orders placed
+against multiple award indefinite
+delivery contracts.
+(B) See 217.7801 for the prohibition
+on the use of reverse auctions for
+personal protective equipment and
+aviation critical safety items.
+(2) Exceptions to the fair opportunity
+process. For an order exceeding the
+simplified acquisition threshold, that is
+a follow-on to an order previously
+issued for the same supply or service
+based on a justification for an exception
+to fair opportunity citing the authority
+at FAR 16.505(b)(2)(i)(B) or (C), follow
+the procedures at PGI 216.505(b)(2).
+(6) Postaward notices and debriefing
+of awardees for orders exceeding $7.5
+million. In addition to the notice
+required at FAR 16.505(b)(6), a written
+or oral postaward debriefing of
+successful and unsuccessful awardees is
+required for task orders and delivery
+orders valued at $15 million or more
+(section 818 of the National Defense
+Authorization Act for Fiscal Year 2018
+(Pub. L. 115–91)).
+(ii) Follow the procedures at 215.506
+and 215.506–70 when providing the
+postaward debriefing to successful and
+unsuccessful awardees for task orders or
+delivery orders valued at $15 million or
+more.
+216.506–70
+
+[Amended]
+
+■ 11. Amend section 216.506–70 in
+
+paragraph (b), by removing ‘‘$10
+million’’ and adding ‘‘$15 million’’ in
+its place.
+
+PO 00000
+
+Frm 00007
+
+Fmt 4701
+
+Sfmt 4700
+
+41485
+
+PART 217—SPECIAL CONTRACTING
+METHODS
+■ 12. Amend section 217.170 by
+
+revising paragraphs (d)(1)(iv) and (d)(5)
+introductory text to read as follows:
+217.170
+
+General.
+
+*
+
+*
+*
+*
+*
+(d)(1) * * *
+(iv) Include a cancellation ceiling in
+excess of $200 million (see 10 U.S.C.
+3531(d)(4) and 10 U.S.C. 3501(g)(1)).
+*
+*
+*
+*
+*
+(5) If the budget for a contract that
+contains a cancellation ceiling in excess
+of $200 million does not include
+proposed funding for the costs of
+contract cancellation up to the
+cancellation ceiling established in the
+contract—
+*
+*
+*
+*
+*
+217.171
+
+[Amended]
+
+■ 13. Amend section 217.171 in
+
+paragraph (d), by removing ‘‘$750
+million’’ and adding ‘‘$900 million’’ in
+its place.
+■ 14. Amend section 217.172 by
+
+revising paragraphs (c), (d), (f)(1), and
+(f)(2) to read as follows:
+217.172
+
+Multiyear contracts for supplies.
+
+*
+
+*
+*
+*
+*
+(c) Multiyear contracts in amounts
+exceeding $900 million must be
+specifically authorized by law in an act
+other than an appropriations act (10
+U.S.C. 3501(i)(1)).
+(d) The head of the agency may not
+initiate a multiyear procurement
+contract for any system (or component
+thereof) if the value of the multiyear
+contract would exceed $900 million
+unless authority for the contract is
+specifically provided in an
+appropriations act (10 U.S.C. 3501(l)(3)).
+*
+*
+*
+*
+*
+(f)(1) The head of the agency must not
+enter into or extend a multiyear contract
+that exceeds $900 million (when
+entered into or extended) until the
+Secretary of Defense identifies the
+contract and any extension in a report
+submitted to the congressional defense
+committees (10 U.S.C. 3501(l)(5)).
+(2) In addition, for contracts equal to
+or greater than $900 million, the head of
+the contracting activity must determine
+that the conditions required by
+paragraphs (h)(2)(i) through (vii) of this
+section will be met by such contract, in
+accordance with the Secretary’s
+certification and determination required
+by paragraph (h)(2) of this section.
+*
+*
+*
+*
+*
+
+E:\FR\FM\25AUR2.SGM
+
+25AUR2
+

@@ -1,0 +1,47 @@
+3.8
+
+GUIDELINE 12: IDENTIFY UNDISTRIBUTED BUDGET AND MANAGEMENT
+RESERVE
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2h
+Identify any undistributed budget or management reserve.
+DoD Strategic Intent
+Purpose of Guideline: To ensure the budgets established for Undistributed Budget (UB)
+and Management Reserve (MR) are separately identified and controlled.
+Management Value: UB is budget that applies to specific contractual effort that has not
+yet been distributed to control accounts or Summary Level Planning Packages (SLPPs).
+UB may also contain scope subject to removal from the distributed baseline due to
+contractual changes. Identification of the program’s UB facilitates program management’s
+ability to account for and report on all authorized scope and budget. UB is a transitional
+budget that should be distributed in a timely manner.
+The ability to establish MR allows program management to react to unforeseen in-scope
+situations that arise during the life of a program. MR is budget for handling program risk
+and in-scope unanticipated events.
+Intent of Guideline: UB and MR serve distinctly different purposes. It is important they
+are separately identified and traceable through the Earned Value Management System
+(EVMS).
+UB accommodates contract situations where authorized scope and budget cannot yet be
+distributed within the Performance Measurement Baseline (PMB) to control accounts or
+SLPPs. UB is part of the PMB and is budget associated with contractually authorized work
+scope that has not yet been distributed to an organizational element at or below the Work
+Breakdown Structure (WBS) reporting level. Scope and associated budgets that may reside
+in UB include:
+
+
+
+
+
+Authorized Unpriced Work (AUW)
+Newly Definitized Work Scope
+Work placed under a Stop Work Order
+Work that has been de-scoped but not yet contractually removed from the program
+
+UB is a short-term holding account where the budget is expected to be distributed into the
+PMB or removed from the contract. Delays in contract direction may impact the timely
+distribution of UB into control accounts. Controlling changes to the PMB related to MR
+allocation(s) and UB distribution(s) are addressed under Guidelines 24, 25, and 26 (see
+Guideline 24 for more information on circumstances when UB remains undistributed over
+a sustained period).
+
+Page 43 of 92
+

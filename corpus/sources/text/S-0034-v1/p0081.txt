@@ -1,0 +1,233 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37630
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+Government or used during contract
+performance. The inquiry will look at
+any information in the entity’s
+possession that is accessible but does
+not need to include an internal or third-
+party audit.
+(3) The Contractor must submit a
+report to the contracting office
+identified in paragraph (i)(2) of this
+clause if the Contractor identifies,
+including through any notification by a
+subcontractor at any tier, that a covered
+article or product or service produced or
+provided by a source was provided to
+the Government or used during contract
+performance and is subject to a FASCSA
+order(s) or covered procurement action.
+For indefinite delivery contracts, the
+Contractor must report to both the
+contracting office for the indefinite
+delivery contract and the contracting
+office for any affected order. The
+Contractor must report the following
+information within 72 hours for each
+covered article or each product or
+service produced or provided by a
+source, where the covered article or
+source is subject to a FASCSA order or
+covered procurement action:
+(i) Contract number and order
+number, if applicable;
+(ii) Name of the covered article or
+source subject to a FASCSA order or
+covered procurement action;
+(iii) The specific FASCSA order or
+covered procurement action the product
+or service does not comply with;
+(iv) The elements of (i)(1)(iii) through
+(ix) of this clause.
+(k) Subcontracts. The Contractor must
+include the substance of this clause,
+including this paragraph (k) but
+excluding paragraphs (d)(1) and (j)(1), in
+subcontracts at any tier under this
+contract, including those for commercial
+products and commercial services.
+Alternate I (DATE). As prescribed in
+40.205(b), substitute the following
+paragraph (e)(1) for paragraph (e)(1) of
+the basic clause:
+(e) Governmentwide exclusion and
+removal orders.
+(1) Contractors are prohibited from
+providing or using as part of the
+performance of the contract any covered
+article, or any products or services
+produced or provided by a source, if the
+covered article or the source is
+prohibited by any applicable FASCSA
+orders identified by the checkbox(es) in
+this paragraph (e)(1). [Contracting
+Officer must select either ‘‘yes’’ or ‘‘no’’
+for each of the following types of
+FASCSA orders:]
+Yes b No b DHS FASCSA Order
+Yes b No b DoD FASCSA Order
+Yes b No b DNI FASCSA Order
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+52.240–4
+
+Classified Information.
+
+As prescribed in 40.302–3, insert the
+following clause:
+Classified Information (DATE)
+(a) Definition. As used in this clause—
+Handle or handling means any use of
+information, including but not limited
+to accessing, processing, collecting,
+developing, receiving, transmitting,
+storing, marking, safeguarding,
+transporting, disseminating, reusing,
+and disposing of the information.
+(b) Applicability. This clause applies
+to the extent that the Contractor handles
+information classified Confidential,
+Secret, or Top Secret on this contract.
+(c) Requirement. The Contractor must
+comply with—
+(1) The Security Agreement (DD Form
+441), including the National Industrial
+Security Program Operating Manual (32
+CFR part 117); and
+(2) Any revisions to that manual,
+notice of which has been furnished to
+the Contractor.
+(d) Changes. If, after the date of this
+contract, the security classification or
+security requirements under this
+contract are changed by the Government
+and if the changes cause an increase or
+decrease in security costs or otherwise
+affect any other term or condition of this
+contract, the contract must be subject to
+an equitable adjustment as if the
+changes were directed under the
+Changes clause of this contract.
+(e) Subcontracts. The Contractor must
+include the substance of this clause,
+including this paragraph (e) but
+excluding any reference to the Changes
+clause of this contract, in subcontracts
+at any tier under this contract that
+involves access to classified
+information, including those for
+commercial products or commercial
+services.
+(f) Identification. A subcontractor
+requiring access to classified
+information under a contract must be
+identified with a CAGE code on the DD
+Form 254. The Contractor must require
+a subcontractor that handles classified
+information to provide its CAGE code
+with its name and location address or
+otherwise include it prominently in the
+proposal. Each location of subcontractor
+performance listed on the DD Form 254
+is required to reflect a corresponding
+unique CAGE code for each listed
+location unless the work is being
+performed at a Government facility, in
+which case the agency location code
+must be used. The CAGE code must be
+for that name and location address.
+Insert the word ‘‘CAGE’’ before the
+number. The CAGE code is required
+prior to award. The contractor must
+ensure that subcontractors maintain
+
+PO 00000
+
+Frm 00082
+
+Fmt 4701
+
+Sfmt 4702
+
+their CAGE code(s) throughout the life
+of the contract.
+(End of clause)
+Alternate I (DATE). As prescribed in
+40.302–3(b), add the following
+paragraphs (f), (g), and (h) to the basic
+clause:
+(f) Continue performance. (1) If a
+change in security requirements, as
+provided in paragraphs (b) and (c),
+results in a change in the security
+classification of this contract or any of
+its elements from an unclassified status
+or a lower classification to a higher
+classification, or in more restrictive area
+controls than previously required, then
+the Contractor must exert every
+reasonable effort compatible with the
+Contractor’s established policies to
+continue performing the work under the
+contract to comply with the change in
+security classification or requirements.
+(2) If, despite reasonable efforts, the
+Contractor determines that continuing
+work under this contract is not practical
+because of the change in security
+classification or requirements, the
+Contractor must notify the Contracting
+Officer in writing. Until the Contracting
+Officer resolves this problem, the
+Contractor must continue safeguarding
+all classified material as required by this
+contract.
+(g) Mutually satisfactory method.
+After receiving the written notification,
+the Contracting Officer must explore the
+circumstances surrounding the
+proposed change in security
+classification or requirements and must
+try to work out a mutually satisfactory
+method so the Contractor can continue
+doing the work under this contract.
+(h) Termination. If, 15 days after
+receipt by the Contracting Officer of the
+notification of the Contractor’s stated
+inability to proceed, the application to
+this contract of the change in security
+classification or requirements has not
+been withdrawn or a mutually
+satisfactory method for continuing
+performance of work under this contract
+has not been agreed upon, the
+Contractor may request the Contracting
+Officer to terminate the contract in
+whole or in part. The Contracting
+Officer must terminate the contract in
+whole or in part, as may be appropriate,
+and the termination must be deemed a
+termination under the terms of the
+Termination for the Convenience of the
+Government clause.
+Alternate II (DATE). As prescribed in
+40.302–3(c), add the following
+paragraph (f) to the basic clause:
+(f) Identification. The Contractor is
+responsible for furnishing to each
+employee, and for requiring each
+employee engaged on the work to
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

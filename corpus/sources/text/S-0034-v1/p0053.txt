@@ -1,0 +1,244 @@
+37602
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+Subpart 40.2—Security Prohibitions and
+Exclusions
+40.201 Definitions.
+40.202 Prohibitions.
+40.203 General procedures.
+40.203–1 Assessment of proposals.
+40.203–2 Disclosures.
+40.203–3 Waivers and exceptions.
+40.203–4 Reporting requirements.
+40.204 Specific procedures.
+40.204–1 FASCSA orders.
+40.204–2 Covered procurement actions.
+40.204–3 Sudan prohibition.
+40.204–4 Iran prohibitions.
+40.205 Solicitation provision and contract
+clause.
+Subpart 40.3—Safeguarding Information
+40.300 Scope.
+40.301 Definitions.
+40.302 Classified information.
+40.302–1 National industrial security
+program.
+40.302–2 Responsibilities of contracting
+officers.
+40.302–3 Contract clause.
+40.303 Covered Federal information.
+40.303–1 Applicability.
+40.303–2 Contract clause.
+40.304 Controlled unclassified information
+(CUI).
+40.304–1 Definitions.
+40.304–2 Authorities.
+40.304–3 Applicability.
+40.304–4 Policy.
+40.304–5 Procedures.
+40.304–6 CUI incident reports.
+40.304–7 Solicitation provision and
+contract clause.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+40.000
+
+Scope of part.
+
+(a) This part addresses broad security
+requirements that apply to acquisitions
+of products and services. It outlines
+policies and procedures for managing
+information security and supply chain
+security when acquiring products and
+services that include, but are not limited
+to, information and communications
+technology (ICT).
+(b) See parts 24 and 46 for more
+policies and procedures related to
+managing information security and
+supply chain security.
+(c) Information and supply chain
+policies and procedures that are
+unrelated to security are covered in
+other parts of the FAR (e.g., part 22 for
+labor and human trafficking risks).
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+40.001
+
+Definitions.
+
+As used in this part—
+Information means any
+communication or representation of
+knowledge such as facts, data, or
+opinions in any medium or form,
+including textual, numerical, graphic,
+cartographic, narrative, electronic, or
+audiovisual forms (see OMB Circular A–
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+130, Managing Information as a
+Strategic Resource).
+Supply chain means a linked set of
+resources and processes between
+multiple tiers of developers that begins
+with the sourcing of products and
+services and extends through the design,
+development, manufacturing,
+processing, handling, and delivery of
+products and services to the acquirer
+(see OMB Circular A–130, Managing
+Information as a Strategic Resource).
+Supply chain risk, as defined in 41
+U.S.C. 4713(k), means the risk that any
+person may sabotage, maliciously
+introduce unwanted functionality,
+extract data, or otherwise manipulate
+the design, integrity, manufacturing,
+production, distribution, installation,
+operation, maintenance, disposition, or
+retirement of covered articles so as to
+surveil, deny, disrupt, or otherwise
+manipulate the function, use, or
+operation of the covered articles or
+information stored or transmitted on the
+covered articles.
+Subpart 40.1—Processing Supply
+Chain Risk Information
+40.101
+
+Definition.
+
+As used in this subpart—
+Supply chain risk information
+includes, but is not limited to,
+information that describes or identifies:
+(1) Functionality and features of
+covered articles, including access to
+data and information system privileges;
+(2) The user environment where a
+covered article is used or installed;
+(3) The ability of a source to produce
+and deliver covered articles as expected;
+(4) Foreign control of, or influence
+over, a source or covered article (e.g.,
+foreign ownership, personal and
+professional ties between a source and
+any foreign entity, legal regime of any
+foreign country in which a source is
+headquartered or conducts operations);
+(5) Implications to government
+mission(s) or assets, national security,
+homeland security, or critical functions
+associated with use of a covered source
+or covered article;
+(6) Vulnerability of Federal systems,
+programs, or facilities;
+(7) Market alternatives to the covered
+source;
+(8) Potential impact or harm caused
+by the possible loss, damage, or
+compromise of a product, material, or
+service to an organization’s operations
+or mission;
+(9) Likelihood of a potential impact or
+harm, or the possible exploitation of a
+system;
+(10) Security, authenticity, and
+integrity of covered articles and their
+supply and compilation chains;
+
+PO 00000
+
+Frm 00054
+
+Fmt 4701
+
+Sfmt 4702
+
+(11) Capacity to mitigate risks
+identified;
+(12) Factors that may reflect upon the
+reliability of other supply chain risk
+information; and
+(13) Any other considerations that
+would factor into analyzing the security,
+integrity, resilience, quality,
+trustworthiness, or authenticity of
+covered articles or sources.
+40.102 Sharing supply chain risk
+information.
+
+Executive agencies must share
+relevant supply chain risk information
+with the Federal Acquisition Security
+Council (FASC) if the executive agency
+determines there is a reasonable basis to
+conclude a substantial supply chain risk
+associated with a source or covered
+article exists (see 41 CFR 201–1.201).
+Subpart 40.2—Security Prohibitions
+and Exclusions
+40.201
+
+Definitions.
+
+As used in this subpart—
+American Security Drone Act-covered
+foreign entity means an entity included
+on a list developed and maintained by
+the Federal Acquisition Security
+Council (FASC) and published in the
+System for Award Management (SAM)
+at https://www.sam.gov (section 1822 of
+Pub. L. 118–31, 41 U.S.C. 3901 note
+prec.).
+Backhaul means intermediate links
+between the core network, or backbone
+network, and the subnetworks at the
+edge of the network (e.g., connecting
+cell phones/towers to the core telephone
+network). Backhaul can be wireless (e.g.,
+microwave) or wired (e.g., fiber optic,
+coaxial cable, Ethernet).
+Business operations means engaging
+in commerce in any form, including by
+acquiring, developing, maintaining,
+owning, selling, possessing, leasing, or
+operating equipment, facilities,
+personnel, products, services, personal
+property, real property, or any other
+apparatus of business or commerce.
+Covered application means the social
+networking service TikTok or any
+successor application or service
+developed or provided by ByteDance
+Limited or an entity owned by
+ByteDance Limited.
+Covered article, as defined in 41
+U.S.C. 4713(k), means—
+(1) Information technology, as defined
+in 40 U.S.C. 11101, including cloud
+computing services of all types;
+(2) Telecommunications equipment or
+telecommunications service, as those
+terms are defined in section 3 of the
+Communications Act of 1934 (47 U.S.C.
+153);
+(3) The processing of information on
+a Federal or non-Federal information
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

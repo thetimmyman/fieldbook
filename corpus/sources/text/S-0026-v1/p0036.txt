@@ -1,0 +1,45 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+PGI 242.3—CONTRACT ADMINISTRATION OFFICE FUNCTIONS
+PGI 242.302-70 Contract administration functions.
+(a)(4) For contracts assigned to DCMA for contract administration, designate as the
+payment office—
+(i) The cognizant Defense Finance and Accounting Service (DFAS) payment
+office as specified in the Federal Directory of Contract Administration Services Components,
+available at https://piee.eb.mil/pcm/xhtml/unauth/index.xhtml, for contracts funded with DoD
+funds;
+(ii) The department or agency payment office, if authorized by defense financial
+management regulations or if the contract is funded with non-DoD funds; or
+(iii) Multiple payment offices under paragraphs (a)(13)(B)(1)(i) and (ii) of this
+section, if the contract is funded with both DoD and non-DoD funds.
+(2) For contracts not assigned to DCMA, select a payment office or offices
+under department/agency procedures.
+(3) When the Governmentwide commercial purchase card is the method of
+payment for a contract or order, enter “CRCARD” in the payment office code block.
+(6) Assignment of a Government flight representative (GFR) may require execution
+of a secondary contract administration delegation, which is used to transfer contract
+administration responsibilities (see FAR 42.302(a)) from one contract administration office to
+another office or command. Secondary contract administration delegations are appropriate
+when, for example, contract work is performed at locations geographically separated from
+the contract administration office. In lieu of transferring contract administration responsibility
+through a secondary contract administration delegation, a GFR from one unit may be
+delegated GFR responsibility from an outside contract administration organization that has
+retained contract administration responsibility. This is accomplished through the use of a
+formal letter of agreement functionally assigning the GFR to the outside contract
+administration organization for the limited purpose of performing contract administration
+under FAR 42.302(a)(56).
+(10) Use the following when use of Synchronized Predeployment and Operational
+Tracker (SPOT) is a requirement of the contract;
+(i) For suggested criteria to assess a contractor’s implementation of SPOT, see
+SPOT Compliance Checklist at https://www.acq.osd.mil/asds/log/cso/ocs/spot.html.
+(ii) For visibility into certain discrepant records in SPOT, use the following audit
+compliance reports (ACRs) available via the Total Operational Picture Support System
+(TOPSS):
+(A) Deployment Status Report (ACR–01). Lists all deployment requests
+that were submitted less than 10 days prior to the estimated deployment start date.
+(B) In-Theater Arrival Date (ITAD) Report (ACR–02). Lists all records
+where the ITAD was entered more than one day after the actual ITAD.
+Page 2 of 19
+

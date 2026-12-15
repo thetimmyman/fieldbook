@@ -1,0 +1,38 @@
+Continuous planning processes (e.g., rolling wave, block planning, etc.) may be used to
+convert Summary Level Planning Packages (SLPPs) into control accounts and control
+account planning packages into work packages. These planning processes ensure work is
+detail planned at the earliest practicable time and prior to both the freeze period and the
+baseline or actual start of work. The extent of the detailed planning is determined by the
+nature of the work and should be planned as far into the future as practical. Once work
+packages are defined and budgeted, controls are established to minimize further changes
+to scope, schedule, or budget.
+When continuous planning processes are executed, there is a means to reconcile the new
+planning (scope, schedule, and budget) in the control account to previous values for the
+associated work packages and planning packages. This is especially true if the resulting
+total value of the control account changes as a result of this planning process.
+To ensure PMB stability for accurate performance measurement, the system description
+must describe and establish a freeze period suitable for forward planning discipline and the
+integrity of the PMB. The length of the freeze period is dependent on the baseline planning
+and control methods the company applies to contracts.
+Baseline changes within the freeze period are limited (e.g., customer-directed contract
+actions, rate changes, and economic price adjustments) (see Figure 11: Notional Freeze
+Period).
+Work packages planned as Level of Effort (LOE) are proactively managed to ensure the
+resulting overall progress assessment is accurate and the time-phasing properly reflects
+when the work will be accomplished. If budgets for LOE effort are in the current period
+(baseline start or finish) and the support work is not necessary to be performed in this
+period as well as future periods, then the work may be replanned as long as no actual costs
+for that effort have been previously incurred. If actuals have been incurred, the work may
+be replanned only in the future periods to reflect when the remaining work is expected to
+be performed.
+Future periods are any accounting periods beyond the freeze period. Due to the importance
+of maintaining a valid baseline for performance measurement, internal replanning is
+accomplished in a systematic and timely manner and is carefully controlled. Internal
+replanning should not be used as an alternative to proper initial planning, nor should it be
+used to mask legitimate variances. The contractor should define the process for internal
+replanning, related to setting Budgeted Cost for Work Scheduled (BCWS) equal to
+Budgeted Cost for Work Performed (BCWP) (not the reverse) when eliminating schedule
+variances for in-process work.
+
+Page 75 of 92
+

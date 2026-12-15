@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(2) Use the Certificate of Current Cost or Pricing Data at 252.215-7988 or
+252.215-7989, as applicable, in lieu of the Certificate at FAR 15.403-4; and
+(3) See PGI 215.403-72(b)(3) for notification requirements.
+215.404 Cost and/or price analysis.
+215.404-2 Cost analysis.
+Follow the procedures at PGI 215.404-2 when conducting a cost analysis.
+215.404-4 Technical cost or price analysis.
+Follow the procedures at PGI 215.404-4 for use of technical assistance.
+215.404-7 Review and justification of pass-through contracts.
+Follow the procedures at PGI 215.404-7 when considering alternative approaches or
+making the determination that the contracting approach selected is in the best
+interest of the Government (FAR 15.404-7).
+215.404-8 Subcontract pricing considerations.
+Follow the procedures at PGI 215.404-8 when reviewing a subcontractor’s proposal.
+215.404-70 Cost and/or price analysis.
+(a) Follow the procedures at PGI 215.404-70 for cost and/or price analysis.
+(b) For spare parts or support equipment, perform an analysis of
+(1) Line items where the proposed price exceeds by 25 percent or more the
+lowest price the Government has paid within the most recent 12-month period
+based on reasonably available data (section 1215 of the NDAA for FY 1984 (Pub. L.
+98-94)),
+(2) Line items where a comparison of the item description and the proposed
+price indicates a potential for overpricing,
+(3) Significant high-dollar-value items. If there are no obvious high-dollar-
+value items, include an analysis of a random sample of items, and
+(4) A random sample of the remaining low-dollar value items. Sample size
+may be determined by subjective judgment, e.g., experience with the offeror and the
+reliability of its estimating and accounting systems.
+215.404-71 Price analysis.
+(a) In the absence of adequate price competition in response to the solicitation,
+pricing based on market prices is the preferred method to establish a fair and
+reasonable price (see PGI 215.404-71).
+(b) If the information obtained through market research is insufficient to
+determine price reasonableness, the contracting officer must consider information
+submitted by the offeror of recent purchase prices paid by the Government and
+commercial customers for the same or similar commercial products or commercial
+Page 25 of 67
+

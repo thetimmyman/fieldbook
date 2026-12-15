@@ -1,0 +1,23 @@
+Attachment 1
+DARS Tracking Number: 2026-O0032, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 31
+Defense FAR Supplement (DFARS) Part 231
+
+Changes are indicated by a change bar in the right-hand margin.
+
+SUBPART 231.7—CONTRACTS WITH NONPROFIT ORGANIZATIONS
+231.703-70 Requirements.
+Under 10 U.S.C. 4652, the costs cited in 231.205-22(a) are unallowable.
+PART 252—SOLICITATION PROVISIONS AND CONTRACT CLAUSES
+SUBPART 252.2—TEXT OF PROVISIONS AND CLAUSES
+252.231-7000 Supplemental Cost Principles.
+As prescribed in 231.100-70, use the following clause:
+SUPPLEMENTAL COST PRINCIPLES (DEC 1991)
+When the allowability of costs under this contract is determined in accordance with
+Part 31 of the Federal Acquisition Regulation (FAR), allowability shall also be
+determined in accordance with part 231 of the Defense FAR Supplement, in effect on
+the date of this contract.
+(End of clause)
+
+Page 7 of 7
+
