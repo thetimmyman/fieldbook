@@ -1,0 +1,253 @@
+37598
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+agencies. The clause is not intended to
+affect the rights and obligations of the
+parties as provided by the Disputes
+statute or to constrain the authority of
+the statutory agency BCAs in handling
+and deciding contractor appeals under
+the Disputes statute.
+33.203 The Disputes statute and Public
+Law 85–804.
+
+(a) A contractor’s allegation that it is
+entitled to rescission or reformation of
+its contract in order to correct or
+mitigate the effect of a mistake must be
+treated as a claim under the Dispute
+statute.
+(b) A claim that is first submitted to
+the contracting officer for consideration
+under the Disputes statute and is either
+denied or not approved in its entirety
+under the Disputes statute may be
+presented by the contractor as a request
+for relief under Public Law 85–804 (50
+U.S.C. 1431–1435) as implemented by
+subpart 50.1.
+33.204
+
+Policy.
+
+As a matter of policy, the Government
+tries to resolve all contractual issues in
+controversy by mutual agreement at the
+contracting officer’s level. Reasonable
+efforts should be made to resolve
+controversies before submitting a claim.
+33.205
+
+Contractor claim.
+
+(a) Contractor claims against the
+Government. (1) Contractor
+requirements for submission of claims
+are located at 52.233–1(d).
+(2) The contracting officer must
+document in the contract file the date of
+receipt of a claim submitted by a
+contractor.
+(b) Government claims against a
+contractor. The contracting officer must
+issue a written decision on any
+Government claim against a contractor
+within 6 years after accrual of the claim,
+unless the contracting parties agreed to
+a shorter time period, or the claim is
+based on a contractor claim involving
+fraud.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+33.205–2
+
+Contractor certification.
+
+(a) Contractor requirements for
+certification of claims exceeding
+$100,000 are located at 52.233–1(d).
+(b) Use the aggregate amount of both
+increased and decreased costs to
+determine when the dollar thresholds
+requiring certification are met (see
+example in 15.403–3(b)(3)(i) regarding
+certified cost or pricing data).
+(c) A defective certification does not
+deprive a court or an agency BCA of
+jurisdiction over that claim. Before the
+entry of a final judgment by a court or
+a decision by an agency BCA, the court
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+33.205–3
+
+Jkt 268001
+
+Interest on claims.
+
+(a) The Government must pay interest
+on a contractor’s claim on the amount
+found due and unpaid from the date
+that—
+(1) The contracting officer receives the
+claim (certified if required by 33.205–2);
+or
+(2) Payment otherwise would be due,
+if that date is later, until the date of
+payment.
+(b) Simple interest on claims must be
+paid at the rate, fixed by the Secretary
+of the Treasury as provided in the
+Disputes statute, which applies to the
+period during which the contracting
+officer receives the claim and then at the
+rate that applies for each 6-month
+period as fixed by the Treasury
+Secretary during the pendency of the
+claim. (See the clause at 52.232–17 for
+the right of the Government to collect
+interest on its claims against a
+contractor).
+(c) Interest must be paid on claims
+having defective certifications starting
+on the date that the contracting officer
+initially receives the claim until the date
+the claim was paid, see 52.233–1(h).
+33.205–4
+
+Postaward.
+
+33.205–1
+
+or agency BCA must require a defective
+certification to be corrected.
+
+Suspected fraudulent claims.
+
+If the contractor is unable to support
+any part of the claim and evidence
+reveals that the inability is due to
+misrepresentation of fact or to fraud on
+the part of the contractor, the
+contracting officer must refer the matter
+to the agency official responsible for
+investigating fraud.
+33.205–5
+
+Contracting officer’s authority.
+
+(a) Contracting officers are authorized,
+within any specific limitations defined
+in their warrants, to decide or resolve all
+claims arising under or relating to a
+contract subject to the Disputes statute,
+except this authority does not extend
+to—
+(1) A claim or dispute for penalties or
+forfeitures prescribed by statute or
+regulation that another Federal agency
+is specifically authorized to administer,
+settle, or determine; or
+(2) The settlement, compromise,
+payment or adjustment of any claim
+involving fraud.
+(b) Contracting officers can use ADR
+procedures to resolve claims, according
+to agency policies and 33.205–8.
+33.205–6
+
+Contracting officer’s decision.
+
+(a) When a claim by or against a
+contractor cannot be satisfied or settled
+by mutual agreement and a decision on
+the claim is necessary, the contracting
+officer must—
+
+PO 00000
+
+Frm 00050
+
+Fmt 4701
+
+Sfmt 4702
+
+(1) Review the facts relevant to the
+claim;
+(2) Get help from legal and other
+advisors;
+(3) Coordinate with the contract
+administration officer or contracting
+office, as appropriate; and
+(4) Prepare a written decision that—
+(i) Includes the contracting officer’s
+decision and supporting rationale for
+the decision reached;
+(ii) Substantially conveys the
+following:
+‘‘This is the final decision of the
+Contracting Officer. You may appeal
+this decision to the agency board of
+contract appeals. If you decide to
+appeal, you must, within 90 days from
+the date you receive this decision, mail
+or otherwise furnish written notice to
+the agency board of contract appeals
+and provide a copy to the Contracting
+Officer from whose decision this appeal
+is taken. The notice must indicate that
+an appeal is intended, refer to this
+decision, and identify the contract by
+number.
+With regard to appeals to the agency
+board of contract appeals, you may,
+solely at your election, proceed under
+the board’s—
+(1) Small claim procedure for claims
+of $50,000 or less or, in the case of a
+small business concern (as defined in
+the Small Business Act and regulations
+under that Act), $150,000 or less; or
+(2) Accelerated procedure for claims
+of $100,000 or less.
+Instead of appealing to the agency
+board of contract appeals, you may
+bring an action directly in the United
+States Court of Federal Claims (except
+as provided in 41 U.S.C. 7102(d),
+regarding Maritime Contracts) within 12
+months of the date you receive this
+decision’’; and
+(iii) Makes a demand for payment
+prepared according to 32.604 and
+32.605 in all cases where the decision
+results in a finding that the contractor
+is indebted to the Government.
+(b) The contracting officer must
+furnish a copy of the decision to the
+contractor by certified mail, return
+receipt requested, or by any other
+method that provides evidence of
+receipt. This requirement applies to
+decisions on claims initiated by or
+against the contractor.
+(c) The contracting officer must issue
+the decision within the following
+statutory time limitations:
+(1) For claims of $100,000 or less, 60
+days after receiving a written request
+from the contractor that a decision be
+given within that period, or within a
+reasonable time after receipt of the
+claim if the contractor does not make
+such a request.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

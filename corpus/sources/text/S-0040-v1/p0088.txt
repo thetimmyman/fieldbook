@@ -1,0 +1,75 @@
+TERM
+INTEGRATED MASTER
+SCHEDULE (IMS)
+INTEGRATED
+PRODUCT TEAM (IPT)
+INTEGRATED
+PROGRAM
+MANAGEMENT DATA
+AND ANALYSIS
+REPORT (IPMDAR)
+INTEGRATED
+PROGRAM
+MANAGEMENT
+REPORT (IPMR)
+INTERNAL OPERATING
+BUDGET
+LABOR COST
+VARIANCE FORMULAE
+LEVEL OF EFFORT
+(LOE)
+MANAGEMENT
+RESERVE (MR)
+MANUFACTURING
+RESOURCE PLANNING
+(MRP)
+MANUFACTURING/ENT
+ERPRISE RESOURCE
+PLANNING (M/ERP)
+SYSTEM
+MATERIAL
+CATEGORIES
+MATERIAL CONTROL
+SYSTEM
+MATERIAL COST
+VARIANCE FORMULAE
+MILESTONE
+NEAR-CRITICAL PATH
+NEGOTIATED
+CONTRACT COST (NCC)
+NETWORK SCHEDULE
+NOT TO EXCEED (NTE)
+
+DEFINITION
+See reference (o)
+A multidisciplinary team assigned management responsibility for one or
+more elements of an acquisition program.
+See reference (o)
+
+See reference (o)
+A budget that is less than or more than the total allocated budget. Internal
+operating budgets are intended to provide targets for specific elements of
+work where otherwise the targets would be unrealistic.
+See reference (o)
+See reference (o)
+See reference (o)
+See Manufacturing/Enterprise Resource Planning (M/ERP) System.
+A method for the effective planning of all resources of a manufacturing
+contractor. It integrates planning of all aspects (not just production) of a
+manufacturing firm. It includes functions such as business planning,
+production planning and scheduling, capacity requirement planning, job
+costing, financial management and forecasting, order processing, shop
+floor control, time and attendance, performance measurement, and sales
+and operations planning.
+Classes of material defined in the contractor’s Earned Value Management
+System Description and Manufacturing/Enterprise Resource Planning
+System Description.
+See Manufacturing/Enterprise Resource Planning System
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+Page 88 of 92
+

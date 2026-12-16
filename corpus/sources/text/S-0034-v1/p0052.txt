@@ -1,0 +1,237 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+can be met with supplies or services
+that are available in the commercial
+marketplace and that best address the
+agency’s needs but see 39.104–5(a)(3).
+(c) Legacy ICT. Any component or
+portion of existing ICT (i.e., ICT that was
+procured, maintained, or used on or
+before January 18, 2018) is not required
+to comply with the current ICT
+accessibility standards if it—
+(1) Complies with an earlier standard
+issued according to section 508 of the
+Rehabilitation Act of 1973 (29 U.S.C.
+794d, which is set forth in Appendix D
+to 36 CFR 1194.1); and
+(2) Has not been altered (i.e., a change
+that affects interoperability, the user
+interface, or access to information or
+data) after January 18, 2018.
+(d) Alterations of legacy ICT. When
+altering any component or portion of
+existing ICT, after January 18, 2018,
+modify the component or portion to
+conform to the current ICT accessibility
+standards in 36 CFR 1194.1.
+39.104–4
+
+Exceptions.
+
+(a) The requirements in 39.104–2 do
+not apply to acquisitions for—
+(1) National security systems. ICT
+operated by agencies as part of a
+national security system, as defined by
+40 U.S.C. 11103(a);
+(2) Incidental contract items. ICT
+acquired by a contractor incidental to a
+contract, (i.e., for in-house use by the
+contractor to perform the contract); or
+(3) Maintenance or monitoring spaces.
+The portions of ICT that are operable
+parts (i.e., hardware-based user controls
+for activating, deactivating, or adjusting
+ICT) or status indicators, and that are
+located in spaces frequented only by
+service personnel for maintenance,
+repair, or occasional monitoring of
+equipment.
+(b) When an exception applies, the
+contracting officer must obtain, as a part
+of the requirements documentation,
+written confirmation from the requiring
+activity that an exception, in accordance
+with paragraph (a)(1), (2), or (3) of this
+section, applies to the ICT supply or
+service (see 7.103(b)(6)). The contracting
+officer must include this documentation
+in the contract file.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+39.104–5
+
+Exemptions.
+
+(a) Allowable exemptions. An agency
+may grant an exemption for the
+following:
+(1) Undue burden. When an agency
+determines the acquisition of ICT
+conforming with all the applicable ICT
+accessibility standards would impose an
+undue burden on the agency,
+compliance with the ICT accessibility
+standards is only required to the extent
+that it would not impose an undue
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+burden. In determining whether
+conformance to one or more ICT
+accessibility standards would impose an
+undue burden, an agency must consider
+the extent to which conformance would
+impose significant difficulty or expense
+considering the agency resources
+available to the program or component
+for which the ICT supply or service is
+being procured.
+(2) Fundamental alteration. When an
+agency determines that acquisition of
+ICT that conforms with all applicable
+ICT accessibility standards would result
+in a fundamental alteration in the nature
+of the ICT, such acquisition is required
+to conform only to the extent that
+conformance will not fundamentally
+alter the nature of the ICT.
+(3) Nonavailability of conforming
+commercial products and commercial
+services. Where there are no commercial
+products and commercial services that
+fully conform to the ICT accessibility
+standards, the agency must procure the
+supplies or service available in the
+commercial marketplace that best meets
+the ICT accessibility standards
+consistent with the agency’s needs.
+(b) Alternative means of access. An
+agency must provide individuals with
+disabilities access to and use of
+information and data by an alternative
+means to meet the identified needs
+when an exemption in paragraphs (a)(1),
+(2), or (3) of this section applies.
+(c) Documentation. When an
+exemption applies, the contracting
+officer must obtain, as part of the
+requirements documentation, a written
+determination from the requiring
+activity explaining the basis for the
+exemption in paragraphs (a)(1), (2) or (3)
+of this section. The contracting officer
+must include this documentation in the
+contract file.
+(1) Undue burden. A determination of
+undue burden must address why and to
+what extent compliance with applicable
+ICT accessibility standards constitutes
+an undue burden.
+(2) Fundamental alteration. A
+determination of fundamental alteration
+must address the extent to which
+compliance with the applicable ICT
+accessibility standards would
+fundamentally alter the nature of the
+ICT.
+(3) Nonavailability of conforming
+commercial products and commercial
+services. A determination of commercial
+products and commercial services
+nonavailability must include—
+(i) A description of the market
+research performed;
+(ii) A listing of the requirements that
+cannot be met; and
+(iii) The rationale for determining that
+the ICT to be procured best meets the
+
+PO 00000
+
+Frm 00053
+
+Fmt 4701
+
+Sfmt 4702
+
+37601
+
+ICT accessibility standards in 36 CFR
+1194.1, consistent with the agency’s
+needs.
+39.105 Positioning, navigation, and timing
+services.
+
+When acquiring products, systems, or
+services that depend on PNT services
+(e.g., Global Positioning System), the
+contracting officer must work with the
+requiring activity to ensure the
+requirements documents incorporate
+guidance from the Federal PNT Services
+Acquisitions Guidance (available at
+https://www.cisa.gov/resources-tools/
+resources/federal-positioning-
+navigation-and-timing-services-
+acquisitions-guidance), as appropriate
+(see section 4(e) of Executive Order
+13905, of February 12, 2020,
+Strengthening National Resilience
+Through Responsible Use of
+Positioning, Navigation, and Timing
+Services).
+Subpart 39.2—Evaluation and Award
+39.201 ICT accessibility standards for
+indefinite-quantity contracts.
+
+(a) The contracting officer is not
+required to confirm an exception (see
+39.104–4) or determine an exemption
+(see 39.104–5) before awarding an
+indefinite-quantity contract.
+(b) The contract must identify which
+supplies and services the contractor
+indicates as compliant and show where
+to find full details of compliance (e.g.,
+a contractor may provide a link to a
+vendor’s website identifying supplies or
+services that are fully compliant with
+ICT accessibility standards).
+Subpart 39.3—Postaward
+39.301 ICT accessibility standards for task
+orders or delivery orders.
+
+When issuing a task order or delivery
+order under an indefinite-quantity
+contract, the requiring activity and
+ordering activity must ensure
+compliance with the ICT accessibility
+standards. For a noncompliant ICT item,
+the requiring activity must document an
+exception (see 39.104–4) or exemption
+(see 39.104–5).
+PART 40—INFORMATION SECURITY
+AND SUPPLY CHAIN SECURITY
+Sec.
+40.000
+40.001
+
+Scope of part.
+Definitions.
+
+Subpart 40.1—Processing Supply Chain
+Risk Information
+40.101 Definition.
+40.102 Sharing supply chain risk
+information.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

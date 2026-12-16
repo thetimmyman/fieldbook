@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+PART 232—CONTRACT FINANCING
+232.001 Definitions.
+“Incremental funding” means the partial funding of a contract or an exercised option,
+with additional funds anticipated to be provided at a later time.
+232.006 Reduction or suspension of contract payments upon finding of fraud.
+232.006-5 Reporting.
+Follow the procedures at PGI 232.006-5 for suspected fraud related to advance, partial,
+or progress payments reporting.
+232.007 Contract financing payments.
+(a) DoD policy is to make contract financing payments as quickly as possible.
+Generally, the contracting officer must insert the standard due dates of 7 days for
+progress payments, and 14 days for performance-based payments and interim
+payments on cost-type contracts, in the appropriate paragraphs of the respective
+payment clauses. For interim payments on cost-reimbursement contracts for
+services, see 232.906(a)(i).
+(b) The contracting officer should coordinate contract financing payment terms
+with offices that will be involved in the payment process to ensure that specified
+terms can be met. Where justified, the contracting officer may insert a due date
+greater than, but not less than, the standard. In determining payment terms,
+consider—
+(i) Geographical separation;
+(ii) Workload;
+(iii) Contractor ability to submit a proper request; and
+(iv) Other factors that could affect timing of payment.
+232.009 Providing accelerated payments to small business contractors and
+to prime contractors that subcontract with a small business concern.
+232.009-1 General.
+10 U.S.C. 3801(b) requires DoD to provide accelerated payments to small business
+contractors and subcontractors, to the fullest extent permitted by law, with a goal of
+15 days.
+232.070 Responsibilities.
+(a) The Principal Director, Defense Pricing, Contracting, and Acquisition Policy
+(DPCAP), Office of the Under Secretary of Defense (Acquisition and Sustainment)
+(OUSD(A&S)DPCAP) is responsible for ensuring uniform administration of DoD
+contract financing, including DoD contract financing policies and important related
+procedures. Agency discretion under FAR part 32 is at the DoD level and is not
+delegated to the departments and agencies. Proposals by the departments and
+agencies, to exercise agency discretion, must be submitted to OUSD(A&S)DPCAP.
+Page 1 of 36
+

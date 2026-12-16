@@ -1,0 +1,232 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+collects information for the purpose of
+processing, storing, or transmitting
+Federal information, and those activities
+are not incidental to providing a service
+or product to the Government.
+Unauthorized disclosure means when
+an authorized holder of CUI
+intentionally or unintentionally
+discloses, accesses, or observes CUI
+without a lawful Government purpose,
+in violation of restrictions imposed by
+safeguarding or dissemination controls,
+or contrary to limited dissemination
+controls.
+(c) Identifying and reporting
+information the Contractor has evidence
+indicating the information is potentially
+CUI.
+(1) The Contractor must notify the
+Contracting Officer within 72 hours of
+discovery if—
+(i) The Contractor discovers any
+information that the Contractor has
+knowledge indicating the information is
+CUI that is not identified in the SF XXX
+or is not marked or properly marked as
+required in the SF XXX;
+(ii) There is any inconsistency
+between this clause and an SF XXX
+incorporated into the contract.
+(2) The Contractor must safeguard any
+information the Contractor has
+knowledge indicating the information is
+CUI that is not identified in the SF XXX
+or is not marked or properly marked as
+required in the SF XXX until the
+Contracting Officer makes a
+determination. If such information is
+involved in a CUI incident the
+contractor must also comply with
+paragraph (e) of this clause.
+(3) The Contractor is not entitled to
+use Government-provided information
+for its own purposes, whether or not the
+information is marked as CUI, unless
+the information is in the public domain,
+or unless the information was lawfully
+made available to the Contractor by
+someone other than the Government.
+(4) The Contractor must appropriately
+identify information the Contractor
+owns and provides to the Government
+(e.g., contractor bid or proposal
+information, contractor-attributional
+information, or contractor proprietary
+business information). The Government
+will determine in accordance with
+agency procedures whether the
+information provided by the Contractor
+must be handled by the Government as
+CUI or entitled to other protections by
+the Government (e.g., contractor-
+attributional information associated
+with a CUI incident).
+(d) Handling CUI.
+(1) The Contractor must handle CUI
+that the Government identifies in the SF
+XXX and ensure handling is consistent
+with applicable requirements in 32 CFR
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+2002.14, 32 CFR 2002.16, 32 CFR
+2002.18, 32 CFR 2002.20, and SF XXX.
+(i) This includes CUI that the
+Government provides to the Contractor
+or CUI that the Contractor handles in
+performance of the contract.
+(ii) For CUI located within a
+Federally-controlled facility, the
+Contractor must ensure that any
+Contractor employees handling CUI
+within Federally-controlled facilities
+comply with the requirements identified
+within Part B on the SF XXX.
+(iii) For CUI located within a non-
+Federally-controlled facility, the
+Contractor must ensure that any
+Contractor employees handling CUI
+within the non-Federally-controlled
+facility comply with the requirements
+identified in Part C of the SF XXX.
+(iv) When information is not
+identified as CUI, it may be covered
+Federal information requiring
+information system security controls in
+accordance with Federal Acquisition
+Regulation clause 52.240–5, Covered
+Federal Information.
+(2) The Contractor is not responsible
+for handling unmarked or mismarked
+CUI unless doing so is specifically
+included in the SF XXX, such as when
+the Contractor generates or develops
+CUI that has been designated by the
+Government. For marking required by
+the SF XXX, the contractor must use the
+Banner Format and Marking Notes in
+the CUI Registry to mark the applicable
+CUI categories using the indicators in
+the SF XXX.
+(3) Contractors operating information
+systems that access, use, process, store,
+maintain, or transmit CUI identified in
+the contract, must implement the
+following requirements:
+(i) When the Contractor is operating
+an information system identified in the
+SF XXX as a Federal information
+system—
+(A) The Contractor must comply with
+agency-identified security requirements
+from the latest version of National
+Institute of Standards and Technology
+(NIST) Special Publication (SP) 800–53
+and any CUI Specified requirements
+identified in the SF XXX; and
+(B) If using cloud computing services,
+the Contractor must comply with
+agency-identified security requirements,
+but at no less than the Federal Risk and
+Authorization Management Program
+(FedRAMP) Moderate baseline (https://
+www.fedramp.gov/rev5/documents-
+templates/).
+(ii) When the Contractor is operating
+a non-Federal information system,
+except for out-of-scope assets as
+identified in paragraph (A), the
+Contractor must comply with the
+
+PO 00000
+
+Frm 00085
+
+Fmt 4701
+
+Sfmt 4702
+
+37633
+
+requirements in paragraphs (B) through
+(F)—
+(A) The following assets are out-of-
+scope:
+(1) An endpoint hosting a virtual
+desktop infrastructure client configured
+to prevent any processing, storage, or
+transmission of CUI beyond the
+keyboard/video/mouse sent to the
+virtual desktop infrastructure client).
+(2) Commercial communications
+networks that transmit government and
+non-government information using the
+same equipment, protocols, and
+methodologies, without regard to the
+source or recipient of the information.
+(B) Comply with the security
+requirements of NIST SP 800–171
+Revision 3, ‘‘Protecting Controlled
+Unclassified Information in Non-Federal
+Information Systems and
+Organizations’’ (available via the
+internet at https://dx.doi.org/10.6028/
+NIST.SP.800-171). The organizational
+defined parameters (ODP) provided at
+the web page at https://dowcio.war.gov/
+Portals/0/Documents/CMMC/
+OrgDefinedParmsNISTSP800-171.pdf
+must be applied for applicable NIST SP
+800–171 Revision 3 security
+requirements;
+(C) Comply with all security
+requirements for CUI Specified
+identified by the agency in the SF XXX;
+(D) Comply with any requirements
+from NIST SP 800–172, Enhanced
+Security Requirements for Protecting
+Controlled Unclassified Information,
+identified by the agency for a critical
+program or high-value asset. For any
+requirements in NIST SP 800–172
+identified by the agency, the
+organizational defined parameters
+(ODP) provided elsewhere in this
+solicitation, as described in part D of SF
+XXX, must be applied for applicable
+security requirements;
+(E) Ensure that, if the Contractor uses
+a cloud service provider to store,
+process, or transmit any CUI identified
+in SF XXX—
+(1) The cloud computing service
+provider meets security requirements
+equivalent to those established by the
+Government for FedRAMP Moderate
+baseline (https://www.fedramp.gov/
+rev5/documents-templates/); and
+(2) The additional requirements in
+paragraph (d)(3)(ii)(D) of this clause are
+met; and
+(F) Make the system security plan
+available (plan must identify use of any
+external service provider handling CUI),
+and any associated plans of action
+required by NIST SP 800–171, for any
+planned implementations or mitigations
+to the Government upon request to
+demonstrate the Contractor’s
+implementation or planned
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

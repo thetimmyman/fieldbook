@@ -1,0 +1,41 @@
+Attachment A2
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+PGI 232.70—ELECTRONIC SUBMISSION AND PROCESSING OF PAYMENT
+REQUESTS AND RECEIVING REPORTS
+PGI 232.7003 Procedures.
+(a) DoD officials receiving payment requests in electronic form must process the
+payment requests in electronic form. The WAWF system provides the method to
+electronically process payment requests and receiving reports.
+(1) Documents necessary for payment, such as receiving reports, invoice
+approvals, contracts, contract modifications, and required certifications, must be processed
+in electronic form.
+(2) Scanned documents and other commonly used file formats are only acceptable
+for processing supporting documentation.
+(b) If one of the exceptions to submission in electronic form at 232.7002(a) applies, the
+contracting officer must—
+(1) Consult the payment office and the contract administration office regarding the
+alternative method to be used for submission of payment requests or receiving reports (e.g.,
+facsimile or conventional mail); and
+(2) Provide procedures for invoicing in the contract administration data section of
+the contract or task or delivery order (e.g., section G, an addendum to FAR 52.212-4, or
+applicable clause) for submission of invoices by nonelectronic means. If submission of
+invoices by nonelectronic means is temporary, the procedures should specify the time period
+for which they apply.
+PGI 232.7004 Contract clause instructions.
+(b)(1) The clause 252.232-7006, Wide Area WorkFlow Payment Instructions must be
+located in the contract administration section of the contract (e.g. Section G).
+(2) Complete paragraph (f)(1)(ii)(A) of the clause, if applicable, by inserting one of
+the following document types appropriate to the work being performed:
+(i) Invoice and Receiving Report.
+(ii) Navy Shipbuilding Invoice—Fixed Price.
+(iii) Reparables Receiving Report (for repair services).
+(iv) Energy Invoice and Energy Receiving Report.
+(3) Complete paragraph (f)(1)(ii)(B) of the clause, if applicable, by inserting one of
+the following document types appropriate to the work being performed:
+(i) Invoice and Receiving Report.
+(ii) Invoice 2-in-1 (Services only).
+(iii) Construction and Facilities Management Invoice.
+Page 5 of 8
+

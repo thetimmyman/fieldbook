@@ -1,0 +1,45 @@
+5.6
+
+GUIDELINE 22: IMPLEMENT CORRECTIVE ACTIONS
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4f
+Implement managerial actions taken as the result of earned value information.
+DoD Strategic Intent:
+Purpose of Guideline: To ensure all levels of program management are reviewing
+performance measurement data, implementing corrective action management plans, and
+using the information for decision-making purposes.
+Management Value: A formal approach to preparing root cause analysis, determining
+impacts, establishing corrective action management plans, and tracking their resolution
+ensures management’s visibility into program execution on a continuing basis. Early
+identification of cost, schedule, and technical risks permits program management to
+implement corrective action management plans in a timely fashion. Analysis of timely and
+accurate data facilitates effective assessment and decision-making at all levels of program
+management.
+Intent of Guideline: Corrective action management plans indicate the program manager
+has recognized a cost or schedule variance is significant enough to require management
+actions through a closed-loop (identification through closure) corrective action
+management process. Corrective action management plans provide what, how, who, and
+when relative to management action(s) that are taken to address identified root causes and
+minimize their impact(s). The plans are documented, implemented, and monitored until
+resolution of the problem. An effective program management approach should ensure that
+the individuals responsible for implementing corrective actions have sufficient authority
+and control over the required resources used to resolve or recover from the performance
+deviation.
+The program manager and all levels of management should review performance
+measurement data and take management actions in support of effective program execution.
+Identified cost, schedule, and technical risks should be incorporated into a formal risk
+management process. The program’s internal reports and reports forwarded to the
+customer must indicate the overall cost and schedule impacts of program issues.
+Implementing corrective actions and assessing the effect is critical to ensuring the success
+of the program.
+Attributes
+
+
+
+There is evidence of management decision-making based on the effective use and
+analysis of earned value information (at least on a monthly basis).
+Corrective actions, based on variances, are managed and tracked to resolution and
+closure.
+
+Page 66 of 92
+

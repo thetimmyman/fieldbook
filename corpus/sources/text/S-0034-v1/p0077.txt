@@ -1,0 +1,235 @@
+37626
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+(viii) If the product or service is
+related to item maintenance, include the
+following information on the item being
+maintained:
+(A) Brand.
+(B) Model number, OEM number,
+manufacturer part number, or
+wholesaler number.
+(C) Item description, as applicable.
+(ix) Any readily available information
+about mitigation actions undertaken or
+recommended.
+(2) If the disclosure provided does not
+contain any of the information required
+by paragraph (h)(1), and the offeror later
+discovers new information that is
+required by paragraph (h)(1), then the
+Offeror must submit a subsequent
+disclosure within 72 hours of
+discovering the new information.
+(i) Executive agency review of
+disclosures. The Contracting Officer will
+review disclosures provided in
+paragraph (h) to determine if any
+applicable waiver or exception may be
+sought. The Contracting Officer may
+choose not to pursue a waiver and may
+instead make an award to an Offeror
+that does not require a waiver.
+(End of provision)
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+52.240–3 Security Prohibitions and
+Exclusions.
+
+As prescribed in 40.205(b), insert the
+following clause:
+Security Prohibitions and Exclusions
+(DATE)
+(a) Definitions. As used in this
+clause—
+American Security Drone Act-covered
+foreign entity means an entity included
+on a list that the Federal Acquisition
+Security Council (FASC) develops and
+maintains and publishes in SAM at
+https://www.sam.gov (section 1822 of
+Pub. L. 118–31, 41 U.S.C. 3901 note
+prec.).
+Backhaul means intermediate links
+between the core network, or backbone
+network, and the small subnetworks at
+the edge of the network (e.g., connecting
+cell phones/towers to the core telephone
+network). Backhaul can be wireless (e.g.,
+microwave) or wired (e.g., fiber optic,
+coaxial cable, Ethernet).
+Covered application means the social
+networking service TikTok or any
+successor application or service
+developed or provided by ByteDance
+Limited or an entity owned by
+ByteDance Limited.
+Covered article, as defined in 41
+U.S.C. 4713(k), means—
+(1) Information technology, as defined
+in 40 U.S.C. 11101, including cloud
+computing services of all types;
+(2) Telecommunications equipment or
+telecommunications service, as those
+terms are defined in section 3 of the
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+Communications Act of 1934 (47 U.S.C.
+153);
+(3) The processing of information on
+a Federal or non-Federal information
+system, subject to the requirements of
+the Controlled Unclassified Information
+program (see 32 CFR part 2002); or
+(4) Hardware, systems, devices,
+software, or services that include
+embedded or incidental information
+technology.
+Covered foreign country means The
+People’s Republic of China.
+Covered procurement, as defined at 41
+U.S.C. 4713(k), means—
+(1) A source selection for a covered
+article involving either a performance
+specification, as provided in 41 U.S.C.
+3306(a)(3)(B), or an evaluation factor, as
+provided in 41 U.S.C. 3306(b)(1)(A),
+relating to a supply chain risk, or where
+supply chain risk considerations are
+included in the agency’s determination
+of whether a source is a responsible
+source as defined in 41 U.S.C. 113 (see
+part 9);
+(2) The consideration of proposals for,
+and issuance of a task or delivery order
+for, a covered article, as provided in 41
+U.S.C. 4106(d)(3), where the task or
+delivery order contract includes a
+contract clause establishing a
+requirement relating to a supply chain
+risk;
+(3) Any contract action involving a
+contract for a covered article where the
+contract includes a clause establishing
+requirements relating to a supply chain
+risk; or
+(4) Any other procurement in a
+category of procurements determined
+appropriate by the Federal Acquisition
+Regulatory Council, with the advice of
+the Federal Acquisition Security
+Council.
+Covered procurement action, as
+defined at 41 U.S.C. 4713(k), means any
+of the following actions, if the action
+takes place in the course of conducting
+a covered procurement:
+(1) The exclusion of a source that fails
+to meet qualification requirements
+established under 41 U.S.C. 3311 (see
+part 9) for the purpose of reducing
+supply chain risk in the acquisition or
+use of covered articles.
+(2) The exclusion of a source that fails
+to achieve an acceptable rating with
+regard to an evaluation factor providing
+for the consideration of supply chain
+risk in the evaluation of proposals for
+the award of a contract or the issuance
+of a task or delivery order.
+(3) The determination that a source is
+not a responsible source as defined in
+41 U.S.C. 113 (see part 9) based on
+considerations of supply chain risk.
+(4) The decision to withhold consent
+for a contractor to subcontract with a
+
+PO 00000
+
+Frm 00078
+
+Fmt 4701
+
+Sfmt 4702
+
+particular source or to direct a
+contractor to exclude a particular source
+from consideration for a subcontract
+under the contract.
+Covered telecommunications
+equipment or services means—
+(1) Telecommunications equipment
+produced (i.e. manufactured, designed,
+developed, or licensed intellectual
+property) by Huawei Technologies
+Company or ZTE Corporation (or any
+subsidiary or affiliate of such entities);
+(2) For the purpose of public safety,
+security of Government facilities,
+physical security surveillance of critical
+infrastructure, and other national
+security purposes, video surveillance
+equipment and telecommunications
+equipment produced by Hytera
+Communications Corporation,
+Hangzhou Hikvision Digital Technology
+Company, or Dahua Technology
+Company (or any subsidiary or affiliate
+of such entities);
+(3) Telecommunications services or
+video surveillance services provided by
+such entities or using such equipment;
+or
+(4) Telecommunications equipment,
+telecommunications services, video
+surveillance equipment, or video
+surveillance services produced or
+provided by an entity that the Secretary
+of Defense, in consultation with the
+Director of National Intelligence (DNI)
+or the Director of the Federal Bureau of
+Investigation (FBI), reasonably believes
+to be an entity owned or controlled (see
+31 CFR 800.208) by, or otherwise
+connected to, the government of a
+covered foreign country.
+Critical technology means a
+technology in whose absence a system
+cannot adequately operate or function.
+FASC-prohibited unmanned aircraft
+system means an unmanned aircraft
+system manufactured or assembled by
+an American Security Drone Act—
+covered foreign entity.
+FASCSA order means any of the
+following orders issued under the
+Federal Acquisition Supply Chain
+Security Act (FASCSA) requiring
+removing covered articles from
+executive agency information systems or
+excluding one or more named sources or
+named covered articles from executive
+agency procurement actions, as
+described in 41 CFR 201–1.303(d) and
+(e):
+(1) The Secretary of Homeland
+Security may issue FASCSA orders that
+apply to civilian agencies, to the extent
+not covered by paragraph (2) or (3) of
+this definition. This type of FASCSA
+order may be referred to as a DHS
+FASCSA order.
+(2) The Secretary of Defense may
+issue FASCSA orders that apply to DoD
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

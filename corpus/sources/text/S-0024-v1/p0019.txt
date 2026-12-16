@@ -1,0 +1,40 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+includes the clause at 252.229-7014, Full Exemption from Two-Percent Excise Tax on
+Certain Foreign Procurements, indicating that the contractor is fully exempt from the
+tax.
+232.1110-70 Solicitation provision and contract clauses.
+Insert the clause at 252.232-7009, Mandatory Payment by Governmentwide
+Commercial Purchase Card, in solicitations, contracts, and agreements, including
+solicitations, contracts, and agreements using FAR part 12 procedures for the
+acquisition of commercial products and commercial services, when—
+(1) Placement of orders or calls valued at or below the micro-purchase threshold is
+anticipated; and
+(2) Payment by Governmentwide commercial purchase card is required for orders or
+calls valued at or below the micro-purchase threshold under the contract or agreement.
+232.12 Fast Payment Procedure.
+232.1202 Conditions for use.
+(a) Individual orders may exceed the simplified acquisition threshold for—
+(i) Brand-name commercial product commissary resale subsistence; and
+(ii) Medical supplies for direct shipment overseas.
+SUBPART 232.70—ELECTRONIC SUBMISSION AND PROCESSING OF
+PAYMENT REQUESTS AND RECEIVING REPORTS
+232.7000 Scope of subpart.
+This subpart prescribes policies and procedures for submitting and processing payment
+requests in electronic form to comply with 10 U.S.C. 4601.
+232.7001 Definitions.
+As used in this subpart—
+“Electronic form” means any automated system that transmits information
+electronically from the initiating system to affected systems.
+“Payment request” means any request for contract financing payment or invoice
+payment submitted by the contractor under a contract or task or delivery order.
+“Receiving report” means the data prepared in the manner and to the extent
+required by Appendix F, Material Inspection and Receiving Report, of the DFARS.
+232.7002 Policy.
+(a) Contractors are required to submit payment requests and receiving reports in
+electronic form, except for—
+
+Page 17 of 36
+

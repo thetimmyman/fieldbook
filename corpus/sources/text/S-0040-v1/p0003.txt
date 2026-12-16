@@ -1,0 +1,101 @@
+Table of Contents
+1
+
+2
+
+INTRODUCTION ................................................................................................................... 5
+1.1
+
+PURPOSE OF GUIDE ....................................................................................... 5
+
+1.2
+
+EVM POLICY ..................................................................................................... 5
+
+1.3
+
+EVMS COMPLIANCE ........................................................................................ 6
+
+1.4
+
+CONTENT AND FORMAT OF GUIDE ............................................................... 7
+
+EVMS GUIDELINES: ORGANIZATION CATEGORY (Guidelines 1 through 4).............. 9
+2.1
+
+GUIDELINE 1: DEFINE THE WORK BREAKDOWN STRUCTURE ................ 10
+
+2.2
+
+GUIDELINE 2: DEFINE PROGRAM ORGANIZATIONAL BREAKDOWN
+STRUCTURE ................................................................................................... 12
+
+2.3
+
+GUIDELINE 3: INTEGRATE WBS AND OBS TO CREATE CONTROL
+ACCOUNTS ..................................................................................................... 14
+
+2.4
+
+GUIDELINE 4: INTEGRATE SUBSIDIARY MANAGEMENT PROCESSES .... 16
+
+3 EVMS GUIDELINES: PLANNING, SCHEDULING, AND BUDGETING CATEGORY
+(Guidelines 5 through 13) ............................................................................................................. 18
+3.1
+
+GUIDELINE 5: IDENTIFY INDICATORS TO MEASURE PROGRESS ............ 20
+
+3.2
+
+GUIDELINE 6: SCHEDULE AUTHORIZED WORK ......................................... 21
+
+3.3
+
+GUIDELINE 7: ESTABLISH AND MAINTAIN THE PERFORMANCE
+MEASUREMENT BASELINE .......................................................................... 26
+
+3.4
+
+GUIDELINE 8: AUTHORIZE SCOPE, SCHEDULE, AND BUDGET BY COST
+ELEMENTS ..................................................................................................... 30
+
+3.5
+
+GUIDELINE 9: PLAN WORK PACKAGES AND/OR PLANNING PACKAGES 32
+
+3.6
+
+GUIDELINE 10: ESTABLISH PERFORMANCE MEASUREMENT CRITERIA 37
+
+3.7
+
+GUIDELINE 11: ESTABLISH INDIRECT BUDGETS ....................................... 41
+
+3.8
+
+GUIDELINE 12: IDENTIFY UNDISTRIBUTED BUDGET AND MANAGEMENT
+RESERVE........................................................................................................ 43
+
+3.9
+
+GUIDELINE 13: RECONCILE TO TARGET COSTS ....................................... 45
+
+4 EVMS GUIDELINES: PROGRESS ASSESSMENT AND DATA COLLECTION
+CATEGORY (Guidelines 14 through 16) .................................................................................... 47
+4.1
+
+GUIDELINE 14: ASSESS PROGRESS ........................................................... 48
+
+4.2
+
+GUIDELINE 15: RECORD COSTS BY EOC.................................................... 51
+
+4.3
+
+GUIDELINE 16: ACCOUNT FOR PURCHASED MATERIAL .......................... 54
+
+5 EVMS GUIDELINES: ANALYSIS AND MANAGEMENT REPORTS CATEGORY
+(Guidelines 17 through 23) ........................................................................................................... 55
+
+Page 3 of 92
+

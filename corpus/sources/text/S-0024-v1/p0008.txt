@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(1) The use of customary contract financing (see FAR 32.113), other than loan
+guarantees and advance payments, is in DoD’s best interest; and
+(2) Further justification of its use in individual acquisition is unnecessary.
+SUBPART 232.2—COMMERCIAL PRODUCT AND COMMERCIAL SERVICE
+PURCHASE FINANCING
+232.202-4 Security for Government financing.
+(a)(2) When determining whether an offeror’s financial condition is adequate
+security, see 232.072-2 and 232.072-3 for guidance. An offeror’s financial condition may
+be sufficient to make the contractor responsible for award purposes, but may not be
+adequate security for commercial contract financing.
+232.206 Solicitation provisions and contract clauses.
+(f) Prompt payment for commercial purchase payments. The contracting officer
+must incorporate the following standard prompt payment terms for commercial product
+and commercial service contract financing:
+(i) Commercial advance payments: The contractor entitlement date specified in
+the contract, or 30 days after receipt by the designated billing office of a proper request
+for payment, whichever is later.
+(ii) Commercial interim payments: The contractor entitlement date specified in
+the contract, or 14 days after receipt by the designated billing office of a proper request
+for payment, whichever is later. The prompt payment standards for commercial
+delivery payments must be the same as specified in FAR Subpart 32.9 for invoice
+payments for the item delivered.
+(g) Installment payment financing for commercial products and commercial services.
+Installment payment financing is prohibited unless market research has established
+that this form of contract financing is both appropriate and customary in the
+commercial marketplace. When installment payment financing is used, the contracting
+officer must use the ceiling percentage of contract price that is customary in the
+particular marketplace (not to exceed the maximum rate established in FAR 52.232-30).
+SUBPART 232.4—ADVANCE PAYMENTS FOR OTHER THAN COMMERCIAL
+ACQUISITIONS
+232.404 Exclusions.
+(a)(9) The requirements of FAR Subpart 32.4 do not apply to advertisements in high
+school and college publications for military recruitment efforts under 10 U.S.C. 503
+when the contract cost does not exceed the micro-purchase threshold.
+232.409 Contracting officer action.
+232.409-1 Recommendation for approval.
+Follow the procedures at PGI 232.409-1 for preparation of the documents required by
+FAR 32.409-1(e) and (f).
+Page 6 of 36
+

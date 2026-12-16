@@ -1,0 +1,8 @@
+tool = "pdftotext"
+tool_version = "26.11.0"
+method = "pdftotext-reading"
+page_count = 1
+thin_pages = []
+original_sha256 = "4d52f7e31eb7fdd7ff0f5f55a4d5ac2920b05500eb153b2b610a946684997a6b"
+[pages]
+p0001 = "ac2b829e0126e0f1f029853615144c5b7837b7c6b48701c2fa5162f94e075276"

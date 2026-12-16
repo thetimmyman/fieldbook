@@ -1,0 +1,222 @@
+lotter on DSK8BHNXB4PROD with RULES1
+
+42142
+
+Federal Register / Vol. 91, No. 129 / Wednesday, July 8, 2026 / Rules and Regulations
+
+acquisition costs of material and address
+the use of inventory costing methods.
+The majority of the CAS 411 standard
+has remained static since its initial
+promulgation. The standard was
+corrected in 1992 (57 FR 34167) to make
+clear that it does not cover accounting
+for the acquisition costs of tangible
+capital assets or accountability for
+government-furnished materials.
+As noted in the NPRM, GAAP has
+been revised significantly with
+additional content and changes in
+requirements since the original
+promulgation of CAS 411, resulting in a
+significant overlap and nearly
+completely equivalent requirements
+between GAAP and CAS. For each
+requirement in CAS 411, a comparable
+requirement exists in GAAP, other CAS
+standards, or FAR 31.205–26, Material
+Costs, that would protect the
+Government’s interests. The Board has
+concluded that rescission of CAS 411
+would promote uniformity and
+consistency. Furthermore, as discussed
+in Section II above, CAS 401 and the
+9903.201–4 CAS contract clauses
+adequately protect the Government’s
+interests by protecting the Government
+from payment of increased costs as a
+result of changes to contractor’s
+accounting practices.
+This action is consistent with the
+Board’s statutory duties and guiding
+principles for conforming CAS to GAAP
+because it rescinds CAS content to
+minimize the burden on contractors
+while protecting the interests of the
+Government. Furthermore, rescinding
+CAS 411 aligns with the guiding
+principle to rely on coverage in GAAP
+when doing so would promote
+uniformity and consistency in cost
+accounting without bias or prejudice to
+either the Government or contractors.
+As noted in the NPRM, the Board did
+not identify any instance where the
+recission of CAS 411 would result in a
+change to a contractor’s disclosed cost
+accounting practices for government
+contracts. The current CAS
+requirements are nearly identical to
+GAAP. The Board expects that
+contractors would continue to follow
+their existing practices as they are
+compliant with both CAS and GAAP. As
+such, the Board does not expect that the
+rescission of CAS 411 would justify
+treating an accounting change a
+contractor subsequently makes as a
+‘‘required change’’ within the meaning
+of 9903.201–6(b)(2). Public comments
+did not identify any instances in which
+such treatment would be appropriate.
+
+VerDate Sep<11>2014
+
+15:55 Jul 07, 2026
+
+Jkt 268001
+
+B. Summary of Public Comments for
+CAS 411
+The comments discussed in Section II
+did not identify any additional issues
+specific to CAS 411 beyond those
+already addressed. In addition, as noted,
+comments did not identify any instance
+where the recission of CAS 411 would
+result in a change to a contractor’s
+disclosed cost accounting practices for
+government contracts. The Board
+previously communicated to the public
+that it will evaluate each CAS to GAAP
+conformance action individually. In the
+case of CAS 411, no exemption from the
+price and cost adjustment requirements
+of CAS part 9903 is warranted. As the
+Board has already explained, there is no
+reason to assume that a change in
+contractor accounting practices
+following the effective date of this final
+rule will be a necessary result of the
+rescission of CAS 411.
+VI. Expected Impact of the Rule
+This final rule is deregulatory in
+furtherance of 41 U.S.C. 1501(c), which
+requires the Board to ensure that the
+Cost Accounting Standards used by
+contractors rely, to the maximum extent
+practicable, on commercial standards
+and accounting practices and systems.
+In addition, 41 U.S.C. 1501(c) requires
+the Board to conform CAS requirements,
+where practicable, to GAAP. This rule
+rescinds four of the current 19 CAS in
+whole or in part, retaining and
+relocating only the minimum content
+the Board has identified as needed to
+protect the Government’s interest. This
+results in the elimination of 68 of the 72
+combined individual requirements
+contained in these four standards, and
+the removal of over 10,000 words of
+unnecessary regulatory text. Reliance on
+a contractor’s disclosed GAAP practices
+for CAS purposes significantly reduces
+the regulatory footprint associated with
+CAS and places reliance on commercial
+accounting practices under GAAP
+consistent with 41 U.S.C. 1501(c). These
+changes will reduce burden for
+contractors, external auditors,
+government auditors, and oversight
+functions by reducing duplicative
+compliance requirements.
+These changes individually and in
+conjunction with the Board’s ongoing
+broader CAS-to-GAAP conformance
+efforts and modernization of the CAS
+programmatic requirements are
+expected to simplify CAS
+administration and reduce barriers to
+entry for non-traditional contractors,
+including new mid-size entities who no
+longer qualify as small businesses.
+These actions should increase
+competition in federal contracting, as
+
+PO 00000
+
+Frm 00008
+
+Fmt 4700
+
+Sfmt 4700
+
+envisioned by the Senate Armed
+Services Committee in promoting CAS-
+to-GAAP conformance (S. Rept. 114–25,
+Section 811): ‘‘The committee is
+concerned that the current cost
+accounting standards favor incumbent
+defense contractors and limit
+competition by serving as a barrier to
+participation by non-traditional, small
+business, and commercial contractors.
+To level the competitive playing field to
+access new sources of innovation it is in
+the government’s interest to adopt more
+commercial ways of contracting,
+accounting, and oversight.’’
+VII. Regulatory Flexibility Act
+CAS Board rules do not impact small
+entities within the meaning of the
+Regulatory Flexibility Act, 5 U.S.C. 601–
+612. Contracts and subcontracts with
+small business concerns are exempted
+from all CAS requirements.
+VIII. Executive Orders 12866, 13563,
+and 14192
+Executive Orders (E.O.s) 12866 and
+13563 direct agencies to assess all costs
+and benefits of available regulatory
+alternatives and, if regulation is
+necessary, to select regulatory
+approaches that maximize net benefits.
+E.O. 13563 emphasizes the importance
+of quantifying both costs and benefits, of
+reducing costs, of harmonizing rules,
+and of promoting flexibility. This is not
+significant regulatory action under E.O.
+12866, Regulatory Planning and Review,
+dated September 30, 1993. This rule is
+a deregulatory action under E.O. 14192
+based on the discussion in Section VI
+above.
+IX. Paperwork Reduction Act
+The Paperwork Reduction Act, Public
+Law 96–511, does not apply to this final
+rule because this rule imposes no
+paperwork burden on offerors, affected
+contractors and subcontractors, or
+members of the public that would
+require the approval of OMB under 44
+U.S.C. 3501, et seq.
+List of Subjects in 48 CFR 9903 and
+9904
+Government procurement, Cost
+accounting standards.
+Kevin R. Rhodes,
+Administrator, Office of Federal Procurement
+Policy, and Chair, Cost Accounting Standards
+Board.
+
+For the reasons set forth in the
+preamble, the Office of Federal
+Procurement Policy is amending chapter
+99 of title 48 of the Code of Federal
+Regulations as set forth below:
+
+E:\FR\FM\08JYR1.SGM
+
+08JYR1
+

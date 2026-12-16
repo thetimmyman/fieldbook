@@ -1,0 +1,241 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+15.403–1 Data other than certified cost or
+pricing data.
+15.403–2 Prohibitions on obtaining certified
+cost or pricing data.
+15.403–3 Certified cost or pricing data.
+15.403–4 Certificate of current cost or
+pricing data.
+15.404 Proposal analysis.
+15.404–1 Price analysis.
+15.404–2 Cost analysis.
+15.404–3 Cost realism analysis.
+15.404–4 Technical cost or price analysis.
+15.404–5 Unit prices.
+15.404–6 Unbalanced pricing.
+15.404–7 Review and justification of pass-
+through contracts.
+15.404–8 Subcontract pricing
+considerations.
+15.404–9 Profit.
+15.405 Special cost or pricing areas.
+15.405–1 Inaccurate, incomplete, or
+noncurrent cost or pricing data.
+15.405–2 Make-or-buy programs.
+15.405–3 Forward pricing rate agreements.
+15.405–4 Should-cost review.
+15.406 Data to support proposal analysis.
+15.407 Price negotiation.
+15.408 Documentation.
+15.408–1 Prenegotiation objectives.
+15.408–2 Documenting the negotiation.
+Subpart 15.5—Unsolicited Proposals
+15.500 Scope
+15.501 Definitions.
+15.502 General.
+15.503 Preparing unsolicited proposals.
+15.503–1 Scope of proposals.
+15.503–2 Content of proposals.
+15.503–3 Restricting use and disclosure of
+data.
+15.504 Receipt and initial review of
+unsolicited proposals.
+15.504–1 Initial Review.
+15.504–2 Handling use and disclosure of
+data restrictions.
+15.505 Evaluation of unsolicited proposals.
+15.506 Criteria for acceptance and
+negotiation of an unsolicited proposal.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+15.000
+
+Scope.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+This part addresses policies and
+procedures used in competitive and
+noncompetitive negotiated acquisitions.
+These acquisition procedures provide
+an opportunity for negotiation between
+the Government and an offeror(s) upon
+receipt of a proposal submitted in
+response to a request for proposals
+(RFP).
+15.001
+
+Definitions.
+
+As used in this part—
+Clarification means communication
+between the Government and an offeror
+where the offeror is given the
+opportunity to resolve minor or
+administrative errors or clarify certain
+aspects of their proposal, but does not
+result in an opportunity for offerors to
+submit a proposal revision.
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+Competitive range means the group of
+evaluated proposals that the contracting
+officer determines are best suited for
+negotiation.
+Deficiency is any part of a proposal
+that does not conform to a material term
+of a RFP. A material term is one that
+affects price, quantity, quality, or
+delivery, or any prerequisites that the
+RFP requires to be met at the time of
+proposal submission.
+Negotiation means communication
+between the Government and an offeror
+regarding an offeror’s proposal that
+results in an opportunity for the offeror
+to submit a proposal revision. In
+noncompetitive negotiations, the
+proposal revision may occur verbally
+and be captured in the resultant
+contract.
+Proposal modification is a change
+made to a proposal before the RFP
+closing date and time, or made in
+response to an amendment, or made to
+correct a mistake at any time before
+award.
+Proposal revision is a change to an
+offeror’s proposal made after the RFP
+closing date, at the request of or as
+allowed by a contracting officer, as the
+result of negotiations.
+Weakness means a flaw in the
+proposal that increases the risk of
+unsuccessful contract performance. A
+‘‘significant weakness’’ in the proposal
+is a flaw that appreciably increases the
+risk of unsuccessful contract
+performance.
+15.002
+
+Types of negotiated acquisition.
+
+(a) Noncompetitive acquisitions.
+Noncompetitive, or sole source,
+acquisition is a process whereby an
+award is made to a single vendor
+without soliciting proposals from
+multiple sources. When using this
+acquisition strategy, remove
+unnecessary information and
+requirements from the RFP, including
+voluminous proposal preparation
+instructions and evaluation factors.
+(b) Competitive acquisitions.
+Competitive acquisition is a process
+whereby an award is made after
+soliciting proposals from multiple
+sources. When using this acquisition
+strategy, tailor the complexity of the
+RFP, evaluation, and source selection
+decision to the circumstances of the
+acquisition, while maintaining a process
+that promotes an impartial and
+comprehensive evaluation of proposals,
+leading to selection of the proposal
+representing the best value to the
+Government.
+
+PO 00000
+
+Frm 00025
+
+Fmt 4701
+
+Sfmt 4702
+
+59429
+
+Subpart 15.1—Presolicitation and
+Solicitation
+15.100
+
+Scope.
+
+This subpart addresses policies and
+procedures for preparing RFPs and
+receiving proposals. RFPs are used in
+negotiated acquisitions to communicate
+Government requirements to
+prospective contractors and to request
+proposals.
+15.101 Structuring a request for
+proposals.
+
+(a) Format. Prepare written RFPs and
+resulting contracts using the uniform
+contract format (UCF) at 15.108.
+(1) Streamlined RFPs may be used in
+non-competitive acquisitions and other
+acquisitions in which a standard RFP
+would be unnecessarily lengthy.
+(2) Oral RFPs may be used when
+processing a written RFP would delay
+the acquisition of supplies or services to
+the detriment of the Government and an
+RFP is not required to be posted under
+part 5.
+(b) Exceptions. Agencies do not need
+to use the UCF for:
+(1) Construction and architect-
+engineer contracts.
+(2) Subsistence contracts.
+(3) Supplies or services contracts
+requiring special contract formats
+prescribed elsewhere in this part that
+are inconsistent with the UCF.
+(4) Streamlined RFPs.
+(5) Contracts exempted by the agency
+head or designee.
+(c) Minimum content when not using
+the uniform contract format. When the
+UCF is not used, ensure—
+(1) Competitive RFPs, at a minimum,
+describe the Government’s requirement;
+any anticipated terms and conditions
+that will apply to the contract; the
+information required to be in the
+offeror’s proposal; the factors and
+significant subfactors that will be used
+to evaluate the proposal and their
+relative importance; and one of the
+statements at 15.103(d).
+(2) Streamlined RFPs are simplified to
+remove unnecessary information and
+requirements and, at a minimum,
+contain the following:
+(i) RFP number and date;
+(ii) Name, address, and telephone
+number of the contracting officer;
+(iii) Type of contract contemplated;
+(iv) Quantity, description, and
+required delivery dates for the item;
+(v) Applicable representations and
+certifications;
+(vi) Anticipated contract terms and
+conditions;
+(vii) Proposal due date and time;
+(viii) Other relevant information; e.g.,
+incentives, variations in delivery
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

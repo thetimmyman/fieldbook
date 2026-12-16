@@ -1,0 +1,51 @@
+4.3
+
+GUIDELINE 16: ACCOUNT FOR PURCHASED MATERIAL
+EVMS Category: Progress Assessment and Data Collection
+EIA Standard Guideline: 2.3c
+Account for all purchased material for which earned value has been calculated, including
+material residual to the program.
+DoD Strategic Intent
+Purpose of Guideline: To ensure all material items purchased for the contract are
+accounted for through contract completion and final disposition.
+Management Value: The establishment of accurate cost accumulation, performance
+measurement, and identification of residual inventory is essential since material may
+comprise a large portion of a contract’s costs.
+Intent of Guideline: The material management process provides full accountability for all
+material (including residual inventory) purchased for a program. This process must reflect
+the acquisition, issue to control accounts, return of unused materials from control accounts,
+scrap quantity and disposition, and residual material inventory. Normally, any unused
+material should be returned to stores/warehouse for disposition. The results of material
+disposition are incorporated into the Management Estimate at Completion (EAC).
+Documentation of the systematic approach to how material transfers, rework, and scrap are
+reflected within the EVMS is required to ensure appropriate collection of direct costs and
+performance measurement (see Figure 8: Notional EVMS and Material Process
+Relationships).
+Attributes
+
+
+There is accountability for all purchased material for the program including material
+issues to control accounts, return of unused material, scrap quantity and disposition,
+and residual inventory to inform cost variance reviews and EAC updates.
+
+Typical Work Products
+
+
+
+
+
+
+
+
+
+Bill of Materials/Priced Bill of Materials/indentured parts list for material
+Internal contractor performance reports reflecting material-related performance
+Control account plans
+Material commitment reports, inventory reports, purchase orders, and payment records
+Residual material on hand or projected at completion
+Material control records
+Management reports from cost tool
+Variance Analysis Reports
+
+Page 54 of 92
+

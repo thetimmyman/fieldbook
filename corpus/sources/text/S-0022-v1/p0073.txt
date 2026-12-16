@@ -1,0 +1,39 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+PGI 215.304-70 Voluntary disclosure of defective certified cost or pricing data after
+award.
+(a) Contact the Defense Contract Audit Agency (DCAA) to determine the appropriate
+level of audit assistance required for the circumstances (e.g., nature or dollar amount of the
+defective pricing disclosure): limited-scope audit (e.g., limited to the affected cost elements
+of the defective pricing disclosure), full-scope audit, or technical assistance. Discussion
+topics must include—
+(1) Completeness of the contractor’s voluntary disclosure on the affected contract;
+(2) Accuracy of the contractor’s cost impact calculation for the affected contract; and
+(3) Potential impact on existing contracts, task or delivery orders, or other proposals
+the contractor has submitted to the Government.
+(b) Voluntary disclosure of defective pricing is not a voluntary refund as defined in
+242.7100 and does not waive the Government’s entitlement to the recovery of any
+overpayment plus interest on the overpayments in accordance with FAR 15.304(a)(1).
+(c) Voluntary disclosure of defective pricing does not waive the Government’s rights to
+pursue defective pricing claims on the affected contract or any other Government contract.
+PGI 215.305 Estimating systems.
+PGI 215.305-70 Disclosure, maintenance, and review requirements.
+(d) Disposition of findings.
+(2) Initial determination.
+(ii)(A) Within 30 days of receiving the report, provide an initial determination of
+material weaknesses and a copy of the report to the contractor.
+(C) Evaluation of contractor's response. Within 30 days of receiving the
+contractor’s response to the initial determination, evaluate the contractor’s response and
+make a final determination.
+(3) Final determination.
+(ii)(A) Monitoring contractor's corrective action. Monitor, with the auditor, the
+contractor's progress in correcting material weaknesses. If the contractor fails to make
+adequate progress, the contracting officer shall take whatever action is necessary to ensure
+that the contractor corrects the weaknesses and deficiencies, including withdrawing or
+withholding approval of the system; elevating the issue to the attention of higher level
+Page 4 of 47
+

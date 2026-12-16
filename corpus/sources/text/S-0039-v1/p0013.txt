@@ -1,0 +1,46 @@
+CAM Chapter 9
+experience (direct, task-specific, or ratio-based), and procurement factors such as dollar value
+and specification firmness, though auditors must ensure any ratio-based estimates adjust for
+complexity, production rates, and performance periods while excluding past or present
+inefficient practices. To prepare cost estimates, contractors primarily rely on three approaches:
+the detailed method, which builds verifiable costs from extensive bottom-up data (such as
+drawings, bills of materials, and production workloads); the comparison method, which modifies
+actual costs from similar items by isolating differences and accounting for cost trends; and
+the roundtable method, which relies on the subjective judgment and consensus of departmental
+experts when historical data is absent, a fast and inexpensive approach that produces less
+supportable estimates and frequently requires technical assistance to evaluate.
+9-304 Price Proposal Format and Support **
+FAR Part 15 and DFARS 215 prescribes the proposal format and information that contractors
+and subcontractors are required to submit when certified cost or pricing data is required.
+Furthermore, DFARS 215 provides a proposal adequacy checklist to assist in determining the
+adequacy of the proposal submitted.
+9-305 Use of Specialist Assistance in Price Proposal Technical Evaluations **
+The DCAA auditor retains sole professional responsibility for the audit opinion which
+includes determining the need for any technical evaluation (e.g., DCMA engineering support on
+direct labor hours). Auditors need to determine the need for a technical evaluating during the
+audit planning stage to ensure enough time for incorporation into the audit report. See CAM
+Chapter 4 for further guidance.
+
+9-400 Evaluating Direct Material Cost Estimates **
+9-401 Introduction **
+Direct materials include raw materials, purchased parts, subcontracted items, tooling,
+packaging, and freight, and other material directly identifiable to contract performance. Scrap,
+spoilage, rework, and process loss may be estimated as direct costs only if consistently accounted
+for and estimated in accordance with the contractor’s disclosed accounting practices and with
+applicable CAS.
+9-402 Direct Materials Estimating Methods and Sources **
+a. Contractors estimate direct material costs based on available accounting, historical, or
+standardized data, such as full-product follow-on experience, component-level similarity, or
+production ratios (e.g., cost-per-pound or material-to-labor factors). The basic procedures for
+estimating direct material include: estimating total quantity requirements, determining raw
+material requirements and unit conversions, pricing the items at current estimates, and adjusting
+those prices for projected cost trends and purchase volumes. Auditors should analyze individual
+material estimates from a qualitative perspective to ensure that the proposed material effectively
+satisfies the Government's requirements.
+b. Direct material cost estimates are established by using one or a combination of reliable
+baseline sources, including historical cost records from recent completed contracts or specific
+production lots, improvement curves for identical or similar components, priced bills of material
+for the subject or related items, pilot run actuals for prototypes, and adjusted prior estimates.
+Additionally, estimators may derive and substantiate material projections through period-specific
+Page 13 of 28
+

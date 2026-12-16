@@ -1,0 +1,296 @@
+37560
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+52.240–2, Security Prohibitions and
+Exclusions—Representations and
+Certifications, and the clause at FAR
+52.240–3, Security Prohibitions and
+Exclusions. 41 U.S.C. 1905 governs the
+applicability of laws to contracts valued
+at or below the SAT. Section 1905
+exempts contracts and subcontracts
+valued at or below the SAT from certain
+provisions of law unless the Federal
+Acquisition Regulatory Council (FAR
+Council) makes a written determination
+that doing so would not be in the best
+interest of the Federal Government. The
+FAR Council intends to make a
+determination to apply this statute to
+acquisitions valued at or below the SAT.
+Covered procurement actions, which are
+specific agency decisions with respect
+to supply chain risk executed under the
+authority in 41 U.S.C. 4713, will not be
+taken with respect to micro-purchases,
+since the statute requires a procurement
+to include a supply chain risk
+requirement or evaluation factor before
+a covered procurement action can apply
+and micro-purchases do not have a
+supply chain risk requirement or
+evaluation factor. See section II.G.4. of
+this preamble.
+
+there are specific reasons to retain
+particular requirements.
+In accordance with section 839 of the
+NDAA for FY 2019 and their authorities
+under 41 U.S.C. 1906 and 1907, the FAR
+Council reviewed the applicability of
+the provisions and clauses associated
+with the FAR parts covered by this
+proposed rule.
+The following table reflects the FAR
+Council and Administrator of Federal
+Procurement Policy’s proposed
+determination regarding the
+applicability of the provisions and
+clauses to solicitations and contracts for
+commercial products, COTS items, and/
+or commercial services. In making
+proposed applicability determinations,
+the FAR Council considered factors
+such as whether the provision or clause
+advances national security or economic
+security, contributes to the resilience of
+contractors and subcontractors in the
+federal marketplace, or advances
+uniformity and clarity in the
+performance of basic functions that are
+essential to sound procurement.
+Accordingly, this proposed rule, if
+finalized, would revise provision and
+clause prescriptions to clearly reflect
+applicability to commercial acquisitions
+as outlined in the table. An ‘‘X’’ in the
+following table indicates the provision
+or clause will apply to that category of
+commercial acquisition, as prescribed:
+
+Provision/clause No.
+
+Title
+
+Commercial
+products
+
+Commercial
+services
+
+COTS items
+
+52.201–2 .................................
+52.202–1 .................................
+52.204–5 .................................
+52.204–7 .................................
+52.204–7 Alt I .........................
+52.204–9 .................................
+52.204–10 ...............................
+
+Computer Generated Forms ..................................................
+Definitions ...............................................................................
+Women-Owned Business (Other Than Small Business) .......
+System for Award Management—Registration ......................
+System for Award Management—Registration ......................
+Personal Identity Verification of Contractor Personnel ..........
+Reporting Executive Compensation and First-Tier Sub-
+contract Awards.
+System for Award Management—Maintenance ....................
+Service Contract Reporting Requirements ............................
+Service Contract Reporting Requirements for Indefinite-De-
+livery Contracts.
+Incorporation by Reference of Representations and Certifi-
+cations.
+Offeror Identification ...............................................................
+Contractor Identification .........................................................
+Disputes ..................................................................................
+Service of Protest ...................................................................
+Protest after Award ................................................................
+Protest after Award ................................................................
+Applicable Law for Breach of Contract Claim ........................
+Security Prohibitions and Exclusions—Representations and
+Certifications.
+Security Prohibitions and Exclusions .....................................
+Security Prohibitions and Exclusions .....................................
+Classified information .............................................................
+Classified information .............................................................
+Classified information .............................................................
+Covered Federal Information Systems ..................................
+Notice of Controlled Unclassified Information ........................
+Controlled Unclassified Information .......................................
+
+X
+X
+X
+X
+X
+X
+........................
+
+X
+X
+X
+X
+X
+X
+........................
+
+X
+X
+X
+X
+X
+........................
+........................
+
+X
+........................
+........................
+
+X
+........................
+........................
+
+X
+........................
+........................
+
+X
+
+X
+
+X
+
+X
+X
+X
+X
+X
+........................
+X
+X
+
+X
+X
+X
+X
+X
+........................
+X
+X
+
+X
+X
+X
+X
+X
+........................
+X
+X
+
+X
+X
+X
+........................
+........................
+X
+X
+X
+
+X
+X
+X
+........................
+X
+X
+X
+X
+
+X
+X
+X
+........................
+........................
+........................
+........................
+........................
+
+52.204–13 ...............................
+52.204–14 ...............................
+52.204–15 ...............................
+52.204–19 ...............................
+52.204–XX ..............................
+52.204–YY ..............................
+52.233–1 .................................
+52.233–2 .................................
+52.233–3 .................................
+52.233–3 Alt I .........................
+52.233–4 .................................
+52.240–2 .................................
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+B. Contracts and Subcontracts for
+Commercial Products, Commercially
+Available Off-The-Shelf Items, and
+Commercial Services
+41 U.S.C. 1906 governs the
+applicability of laws to contracts for the
+acquisition of commercial products and
+commercial services and gives the FAR
+Council the authority to determine to
+apply a law to contracts or subcontracts
+for the acquisition of commercial
+products and commercial services. 41
+U.S.C. 1907 exempts contracts for
+commercially available off-the-shelf
+(COTS) items from certain provisions of
+law unless the Administrator for Federal
+Procurement Policy determines that
+doing so would not be in the best
+interest of the Federal Government.
+Section 839 of the John S. McCain
+National Defense Authorization Act
+(NDAA) for Fiscal Year (FY) 2019 (Pub.
+L. 115–232) required the FAR Council
+and the Administrator of Federal
+Procurement Policy to review prior
+determinations under 41 U.S.C. 1906
+and 41 U.S.C. 1907, as well as the
+applicability of provisions and clauses
+to contracts and subcontracts for
+commercial products, COTS items, and
+commercial services that do not
+implement statute or Executive Order,
+and propose amendments to the FAR to
+eliminate or exempt such requirements
+from commercial acquisitions, unless
+
+52.240–3 .................................
+52.240–3 Alt I .........................
+52.240–4 .................................
+52.240–4 Alt I .........................
+52.240–4 Alt II ........................
+52.240–5 .................................
+52.240–6 .................................
+52.240–7 .................................
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+PO 00000
+
+Frm 00012
+
+Fmt 4701
+
+Sfmt 4702
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

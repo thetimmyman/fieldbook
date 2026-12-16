@@ -1,0 +1,78 @@
+ACRONYM
+
+TERM
+
+FAR
+FPRA
+FPRP
+
+Federal Acquisition Regulation
+Forward Pricing Rate Agreement
+Forward Pricing Rate Proposal
+
+G&A
+GAAP
+GPD
+
+General & Administrative
+Generally Accepted Accounting Principles
+Grouping, Pegging, and Distribution
+
+IC
+IMP
+IMS
+IPT
+IPMR
+IPMDAR
+
+Intelligence Community
+Integrated Master Plan
+Integrated Master Schedule
+Integrated Product Team
+Integrated Program Management Report
+Integrated Program Management Data and Analysis Report
+
+LOE
+
+Level of Effort
+
+M/ERP
+MR
+
+Manufacturing/Enterprise Resource Planning
+Management Reserve
+
+NCC
+NAVSEA
+NTE
+
+Negotiated Contract Cost
+Naval Sea Systems Command
+Not To Exceed
+
+OBS
+ODC
+OMB
+OTB
+OTS
+
+Organizational Breakdown Structure
+Other Direct Costs
+Office of Management and Budget
+Over Target Baseline
+Over Target Schedule
+
+PBOM
+PERT
+PMB
+POP
+PP
+
+Priced Bill of Materials
+Program Evaluation and Review Technique
+Performance Measurement Baseline
+Period of Performance
+Planning Package
+
+Page 82 of 92
+

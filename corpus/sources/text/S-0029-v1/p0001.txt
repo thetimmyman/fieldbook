@@ -1,0 +1,225 @@
+Federal Register / Vol. 91, No. 129 / Wednesday, July 8, 2026 / Rules and Regulations
+that the data from the circuit capacity
+reports also serves a vital role by sharing
+this information with other federal
+agencies. The Committee regularly
+requests this data for its work on
+national security and law enforcement
+issues, as has DHS for its national
+security and homeland security
+functions.
+Federal Communications Commission.
+Marlene Dortch,
+Secretary, Office of the Secretary.
+[FR Doc. 2026–13765 Filed 7–7–26; 8:45 am]
+BILLING CODE 6712–01–P
+
+OFFICE OF MANAGEMENT AND
+BUDGET
+Office of Federal Procurement Policy
+48 CFR Parts 9903 and 9904
+RIN 0348–AB90
+
+Conformance of Cost Accounting
+Standards to Generally Accepted
+Accounting Principles for Cost
+Accounting Standards 404, 408, 409,
+and 411
+AGENCY: Cost Accounting Standards
+
+Board, Office of Management and
+Budget.
+ACTION: Final rule.
+SUMMARY: The Office of Management
+
+and Budget (OMB), Cost Accounting
+Standards Board (the Board), is
+publishing a final rule wholly
+rescinding Cost Accounting Standards
+(CAS) 408 and 411 and rescinding most
+provisions of CAS 404 and 409 to
+conform to Generally Accepted
+Accounting Principles (GAAP). The
+remaining content from CAS 404 and
+409 is transferred to a different location
+within the Code of Federal Regulations.
+This final rule follows issuance of a
+Notice of Proposed Rulemaking
+(NPRM).
+DATES: Effective date: August 7, 2026.
+FOR FURTHER INFORMATION CONTACT: John
+
+L. McClung, Manager, Cost Accounting
+Standards Board (telephone: 202–881–
+9758; email: OMBCASB@omb.eop.gov).
+SUPPLEMENTARY INFORMATION:
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+I. Background
+On September 11, 2025, the Board
+published an NPRM (90 FR 43994) to
+solicit views on the Board’s provisional
+conclusions regarding conformance of
+CAS 404, 408, 409, and 411 to GAAP.
+The NPRM noted that the vast majority
+of CAS 404 and CAS 409 could be
+rescinded and that CAS 408 and CAS
+411 could be rescinded in their entirety.
+
+VerDate Sep<11>2014
+
+15:55 Jul 07, 2026
+
+Jkt 268001
+
+The Board has determined that
+despite the difference in general focus
+between CAS and GAAP, there has been
+significant convergence over the years
+as GAAP has evolved to address cost
+measurement and assignment of costs to
+accounting periods. GAAP now contains
+codified content in these areas very
+similar to the requirements contained in
+CAS 404, 408, 409, and 411. In addition,
+the creation of the Financial Accounting
+Standards Board (FASB) and the
+Accounting Standards Codification
+(ASC) as the recognized financial
+accounting and reporting standards for
+GAAP fosters increased uniformity and
+consistency. The FASB is recognized
+today by the U.S. Securities and
+Exchange Commission as the designated
+accounting standard-setter for public
+companies. FASB standards are also
+recognized as authoritative by many
+other organizations, including State
+Boards of Accountancy and the
+American Institute of Certified Public
+Accountants (AICPA). The Board has
+concluded that these developments
+have created opportunities to amend or
+rescind overlapping CAS
+requirements—many of which have
+remained unchanged for over 50 years—
+where GAAP standards under ASC may
+be applied reasonably as a substitute for
+CAS to support contract cost and
+pricing.
+The Board has concluded that the
+content of CAS 408 and 411, as well as
+most of the content of CAS 404 and 409,
+has become unnecessary because the
+Government interests addressed by that
+content are adequately protected
+through reliance on GAAP, existing
+requirements in other CAS standards,
+and the Federal Acquisition Regulation
+(FAR). Due to the minimal amount of
+content from CAS 404 and 409
+identified for retention, the Board has
+concluded that moving the retained
+requirements to another standard rather
+than maintaining two standards with
+little content would best achieve the
+goal of streamlining CAS.
+This final rule reflects input from the
+public, as well as research conducted by
+the Board. This action complies with
+applicable requirements of 41 U.S.C.
+1502 and furthers the Board’s
+performance of its duties under 41
+U.S.C. 1501(c), which requires, among
+other things, that the Board: (1) ensure
+that the cost accounting standards used
+by Federal contractors rely, to the
+maximum extent practicable, on
+commercial standards and accounting
+practices and systems; and (2) conform
+CAS, where practicable, to GAAP.
+
+PO 00000
+
+Frm 00005
+
+Fmt 4700
+
+Sfmt 4700
+
+42139
+
+II. CAS 404—Capitalization of Tangible
+Assets
+A. Overview and Conclusion
+CAS 404 was initially published
+February 27, 1973, at 38 FR 5318. It
+requires contractors, for the purposes of
+cost measurement, to establish and
+adhere to policies with respect to
+capitalization of the acquisition costs of
+tangible assets. CAS 404 also
+established criteria for required policies
+and procedures. CAS 404 was modified
+in 1996 when CAS 404–50(d) was added
+to address the treatment of gains or
+losses attributable to tangible capital
+assets subsequent to mergers or business
+combinations by Federal contractors,
+along with other relatively modest
+changes. With the exception of the 1996
+additions, CAS 404 has remained static
+for over 50 years.
+As noted in the NPRM, comparison of
+CAS 404 requirements with pertinent
+GAAP content revealed significant
+overlap and equivalent requirements
+with the noted exception of CAS 404–
+50(d)(1), which protects the Government
+from paying duplicative costs when
+Federal contractors merge or are
+acquired. Absent the requirements of
+CAS 404–50(d)(1), the Government
+would be at risk if an asset increased in
+value such that the combined
+depreciation recognized by both the
+acquired company and the acquiring
+company for government contracts
+exceeded the original cost of the asset.
+For all other requirements in CAS 404,
+a comparable requirement exists in
+GAAP that would promote uniformity
+and consistency in the measurement
+and assignment of the capitalized cost of
+tangible assets to cost accounting
+periods. In addition, the requirements
+contained in CAS 401 and 402 (CAS
+consistency standards) and CAS 403,
+410, and 418 (CAS allocation standards)
+apply to all contractors subject to CAS
+404 and protect the Government’s
+interests.
+The Board has therefore concluded
+that, in the absence of CAS 404, the
+Government’s interests will be
+adequately protected by relying on other
+CAS standards and on disclosed GAAP
+practices that are consistently followed
+and subject to notice of changes and
+cost recovery. All contractors, whether
+subject to full or modified CAS
+coverage, are subject to CAS 401 and
+CAS 402 and will continue to be
+required to consistently follow their
+disclosed or actual cost accounting
+practices. Contractors will also continue
+to be bound by the 9903.201–4 CAS
+contract clauses, which require
+disclosure and consistency in cost
+accounting practices, regardless of
+
+E:\FR\FM\08JYR1.SGM
+
+08JYR1
+

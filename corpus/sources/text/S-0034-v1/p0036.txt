@@ -1,0 +1,241 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(4) For use in subpart 22.9, see the
+definition at 22.901.
+(5) For use in subpart 22.12, see the
+definition at 22.1201.
+(6) For use in subpart 22.13, see the
+definition at 22.1302.
+(7) For use in subpart 22.14, see the
+definition at 22.1401.
+(8) [Reserved]
+(9) [Reserved]
+(10) For use in part 25, see the
+definition at 25.002.
+(11) For use in part 27, see the
+definition at 27.001.
+(12) For use in subpart 47.4, see the
+definition at 47.401.
+Unsolicited proposal means a written
+proposal for a new or innovative idea
+that is submitted to an agency on the
+initiative of the offeror for the purpose
+of obtaining a contract with the
+Government, and that is not in response
+to a request for proposals, Broad Agency
+Announcement, Small Business
+Innovation Research topic, Small
+Business Technology Transfer topic,
+Program Research and Development
+Announcement, or any other
+Government-initiated solicitation or
+program.
+Veteran-owned small business
+concern means a small business
+concern—
+(1) Not less than 51 percent of which
+is owned and controlled by one or more
+veterans (as defined at 38 U.S.C. 101(2))
+or, in the case of any publicly owned
+business, not less than 51 percent of the
+stock of which is owned by one or more
+veterans; and
+(2) The management and daily
+business operations of which are
+controlled by one or more veterans.
+Voluntary consensus standards means
+common and repeated use of rules,
+conditions, guidelines or characteristics
+for products, or related processes and
+production methods and related
+management systems. Voluntary
+Consensus Standards are developed or
+adopted by domestic and international
+voluntary consensus standard making
+bodies (e.g., International Organization
+for Standardization (ISO) and ASTM-
+International). See OMB Circular A–119.
+Warranty means a promise or
+affirmation given by a contractor to the
+Government regarding the nature,
+usefulness, or condition of the supplies
+or performance of services furnished
+under the contract.
+Women-owned small business
+concern means—
+(1) A small business concern—
+(i) That is at least 51 percent owned
+by one or more women; or, in the case
+of any publicly owned business, at least
+51 percent of the stock of which is
+owned by one or more women; and
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(ii) Whose management and daily
+business operations are controlled by
+one or more women; or
+(2) A small business concern eligible
+under the Women-Owned Small
+Business Program in accordance with 13
+CFR part 127 (see 19.107).
+Women-Owned Small Business
+(WOSB) Program. (1) Women-Owned
+Small Business (WOSB) Program means
+a program that authorizes contracting
+officers to limit competition, including
+award on a sole-source basis, to—
+(i) Economically disadvantaged
+women-owned small business
+(EDWOSB) concerns eligible under the
+WOSB Program for Federal contracts
+assigned a North American Industry
+Classification Systems (NAICS) code in
+an industry in which the Small Business
+Administration (SBA) has determined
+that WOSB concerns are
+underrepresented in Federal
+procurement; and
+(ii) WOSB concerns eligible under the
+WOSB Program for Federal contracts
+assigned a NAICS code in an industry
+in which SBA has determined that
+WOSB concerns are substantially
+underrepresented in Federal
+procurement.
+(2) Economically disadvantaged
+women-owned small business
+(EDWOSB) concern means a small
+business concern that is at least 51
+percent directly and unconditionally
+owned by, and the management and
+daily business operations of which are
+controlled by, one or more women who
+are citizens of the United States and
+who are economically disadvantaged in
+accordance with 13 CFR part 127, and
+the concern is certified by SBA or an
+approved third-party certifier in
+accordance with 13 CFR 127.300. It
+automatically qualifies as a women-
+owned small business (WOSB) concern
+eligible under the WOSB Program.
+(3) Women-owned small business
+(WOSB) concern eligible under the
+WOSB Program means a small business
+concern that is at least 51 percent
+directly and unconditionally owned by,
+and the management and daily business
+operations of which are controlled by,
+one or more women who are citizens of
+the United States, and the concern is
+certified by SBA or an approved third-
+party certifier in accordance with 13
+CFR 127.300.
+Writing or written (see ‘‘in writing’’).
+2.102
+
+Acronyms and abbreviations.
+
+A list of acronyms, and abbreviations
+used in the FAR is available at https://
+www.acquisition.gov/far-acronyms.
+
+PO 00000
+
+Frm 00037
+
+Fmt 4701
+
+Sfmt 4702
+
+2.103
+
+37585
+
+Contract clause.
+
+Insert the clause at 52.202–1,
+Definitions, in solicitations and
+contracts including those for
+commercial products and commercial
+services, if the acquisition value exceeds
+the simplified acquisition threshold.
+PART 4—ADMINISTRATIVE AND
+INFORMATION MATTERS
+Sec.
+4.000
+4.001
+4.002
+
+Scope of part.
+Definitions.
+Electronic commerce in contracting.
+
+Subpart 4.1—Presolicitation
+4.101 Contract files.
+Subpart 4.2—Solicitation, Evaluation, and
+Award
+4.201 Unique procurement instrument
+identifiers.
+4.202 Uniform use of line items.
+4.202–1 Policy.
+4.202–2 Establishing line items.
+4.202–3 Establishing subline items.
+4.202–4 Required data elements for line
+items and subline items.
+4.202–5 Exceptions to required data
+elements.
+4.203 System for Award Management.
+4.203–1 Policy.
+4.203–2 Procedures.
+4.204 Taxpayer identification information.
+4.205 Personal identity verification.
+4.206 Contracting officer’s signature.
+4.207 Contractor’s signature.
+4.208 Solicitation provisions and contract
+clauses.
+Subpart 4.3—Postaward
+4.301 Contract distribution.
+4.302 Contract reporting.
+4.303 Personal identity verification.
+4.304 Service contracts inventory.
+4.305 System for Award Management.
+4.306 Contractor identification.
+4.307 Executive compensation.
+4.308 Payment office.
+4.309 Contract closeout.
+4.309–1 Procedures for closing out contract
+files.
+4.309–2 Contract closeout by the office
+administering the contract.
+4.310 Storage, handling, and contract files.
+Subpart 4.4—Contractor Records Retention
+4.400 Scope of subpart.
+4.401 Purpose.
+4.402 Applicability.
+4.403 Policy.
+4.404 Calculating retention periods.
+4.405 Specific retention periods.
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+4.000
+
+Scope of part.
+
+This part prescribes policies and
+procedures relating to the
+administrative aspects of contract
+execution, contractor-submitted
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

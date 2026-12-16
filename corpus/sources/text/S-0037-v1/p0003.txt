@@ -1,0 +1,49 @@
+CAM Chapter 6
+
+6-000 Incurred Costs Audit Procedures **
+6-001 Scope of Chapter **
+This chapter provides general audit objectives and foundational guidance applicable to
+incurred cost audits. Incurred cost audit objectives and guidance applicable to Institutions of
+Higher Education, Nonprofit organizations, and Federally Funded Research and Development
+Centers (FFRDCs) are addressed in Chapter 13.
+
+6-100 Introduction to Incurred Cost Audit Objectives **
+6-101 Introduction **
+a. This section provides general guidance on the audit objectives and approach for incurred
+costs, including general considerations applicable to all types of contracts and cost categories.
+b. FAR 42.503-1 states that a single agency shall be responsible for establishing final indirect
+cost rates for each business unit. In addition, FAR 42.503-1, 10 U.S.C. 3841(e), and 41 U.S.C.
+4706(e) specify that contracting officers should determine whether a previously conducted audit
+of indirect costs meets the current audit objectives for indirect costs on executed contracts,
+subcontracts, or modifications. If data can be obtained from an existing source, Federal Agencies
+are not to conduct duplicative audits of indirect costs.
+c. FAR 42.505 provides the requirements for establishing final indirect rates based on
+contracting officer determination procedures (FAR 42.505-1) or auditor determination
+procedures (FAR 42.505-2). For purposes of satisfying the FAR 42.505-1(b)(2) and FAR
+42.505-2(b)(2)(i) audit requirements for incurred cost proposals, Defense Pricing, Contracting,
+and Acquisition Policy authorized a Class Deviation – DCAA Policy and Procedures for
+Sampling Low-Risk Incurred Cost Proposals, dated July 24, 2012. This deviation instructs
+contracting officers to rely on either a DCAA audit report (attestation examination engagement)
+or a DCAA memorandum (advisory service) to satisfy the requirements of FAR 42.505.
+6-102 Audit Objectives and Approach for Incurred Costs **
+6-102.1 Audit Objectives **
+The auditor's primary objective is to examine contractor cost representations, in whatever
+form they may be presented (such as progress payments, incurred cost proposals, and termination
+claims), and to express an opinion as to whether such incurred costs are:
+•
+•
+•
+
+Allowable, reasonable, and allocable to the contract under FAR 31;
+Consistent with Generally Accepted Accounting Principles (GAAP) and Cost
+Accounting Standards (CAS) applicable in the circumstances; and
+Not prohibited by the contract, by statute or regulation, or by previous agreement
+with, or decision of, the contracting officer.
+
+The discovery of fraud or other unlawful activity is not the primary audit objective;
+however, audit work should be designed to provide reasonable assurance of detecting abuse or
+illegal acts that could significantly affect the audit objective. If illegal activity is suspected, the
+circumstances should be referred to investigative authorities.
+
+Page 3 of 7
+

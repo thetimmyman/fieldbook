@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(2) The Contractor shall respond within 30 days to a written initial
+determination from the Contracting Officer that identifies material weaknesses in
+the Contractor's estimating system. If the Contractor disagrees with the initial
+determination, the Contractor shall state, in writing, its rationale for disagreeing.
+(3) The Contracting Officer will evaluate the Contractor's response and
+notify the Contractor, in writing, of the Contracting Officer’s final determination
+concerning—
+(i) Remaining material weaknesses;
+(ii) The adequacy of any proposed or completed corrective action; and
+(iii) System disapproval, if the Contracting Officer determines that one
+or more material weaknesses remain.
+(f) If the Contractor receives the Contracting Officer’s final determination of
+material weaknesses, the Contractor shall, within 45 days of receipt of the final
+determination, either correct the material weaknesses or submit an acceptable
+corrective action plan showing milestones and actions to eliminate the material
+weaknesses.
+(g) Withholding payments. If the Contracting Officer makes a final
+determination to disapprove the Contractor’s estimating system, and the contract
+includes the clause at 252.242-7998, Contractor Business Systems, the Contracting
+Officer will withhold payments in accordance with that clause.
+(End of clause)
+252.215-7003 Reserved.
+252.215-7004 Reserved.
+252.215-7005 Reserved.
+252.215-7006 Use of Employees or Individual Subcontractors Who Are
+Members of the Selected Reserve.
+As prescribed in 215.104-71(c), use the following clause:
+USE OF EMPLOYEES OR INDIVIDUAL SUBCONTRACTORS WHO ARE
+MEMBERS OF THE SELECTED RESERVE (MAR 2022)
+(a) Definition. As used in this clause—
+Selected Reserve has the meaning given that term in 10 U.S.C. 10143. Selected
+Reserve members normally attend regular drills throughout the year and are the
+group of Reserves most readily available to the President.
+(b) If the Contractor stated in its offer that it intends to use members of the
+Selected Reserve in the performance of this contract—
+
+Page 35 of 67
+

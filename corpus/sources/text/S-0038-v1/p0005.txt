@@ -1,0 +1,42 @@
+CAM Chapter 8
+specific requirements from CAS 407 and transferred them to CAS 418. The four retained
+requirements from CAS 404 and 409 incorporated into CAS 405 now apply to all CAS-covered
+contracts and subcontracts because CAS 405 applies to modified CAS-covered and fully CAS-
+covered contracts and subcontracts. The CASB expects to issue final rules amending CAS 415
+and 416 soon.
+
+8-200 CAS Applicability **
+Chapter 15 of Title 41 U.S.C. requires executive agencies and their contractors to use the
+CAS for Government contract and subcontract cost accounting. CAS-covered contracts and
+subcontracts include the CAS clause at 48 CFR 9903.201 which makes CAS compliance a
+contract term. Government contracts and subcontracts with a value greater than the CAS
+threshold specified in 41 U.S.C. Part 1502 are subject to CAS unless they are exempt or have
+CAS applicability waived.
+8-201 CAS Exemptions **
+Contracts and subcontracts exempt from CAS (48 CFR 9903.201) include those—
+• awarded by sealed bid,
+• awarded to small businesses,
+• awarded to a foreign government entity,
+• for products or services with prices set by law or regulation,
+• for commercial products and services,
+• for the NATO PHM Ship program performed outside the U.S by a foreign concern, and
+• that have a fixed price awarded based on adequate price competition without certified cost
+or pricing data.
+8-202 CAS Waivers **
+The CAS Board also established procedures to waive CAS requirements for individual
+contracts and subcontracts. The head of an executive agency may waive CAS applicability for
+an individual contract or subcontract under certain conditions and by following specific
+procedures as described in 48 CFR 9903.201.
+8-203 Types of CAS coverage **
+Contractors and subcontractors with FAR- and CAS-covered contracts and subcontracts must
+comply with some or all the Standards—
+• those with contracts and subcontracts subject to full CAS coverage (49 CFR 9903.201)
+must comply with all the Standards in 48 CFR Part 9904;
+• those with contracts and subcontracts subject to modified CAS coverage (49 CFR
+9903.201) must comply with CAS 401, 402, 405, and 406;
+• those with FAR-covered contracts and subcontracts must comply with the requirements of
+CAS 412, 413, 414, 415, 416, 417, and part of CAS 420 (FAR 31.205);
+• foreign contractors and subcontractors are subject to CAS 401 and 402; and
+
+Page 5 of 6
+

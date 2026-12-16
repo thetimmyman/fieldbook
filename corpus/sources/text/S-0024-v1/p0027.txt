@@ -1,0 +1,48 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(B) For services that do not require shipment of a deliverable, submit
+either the Invoice 2in1, which meets the requirements for the invoice and receiving
+report, or the applicable invoice and receiving report, as specified by the Contracting
+Officer.
+___________________________________________________________
+(Contracting Officer: Insert either “Invoice 2in1” or the applicable invoice and
+receiving report document type(s) for fixed price line items for services.)
+(iii) For customary progress payments based on costs incurred, submit a
+progress payment request.
+(iv) For performance based payments, submit a performance based
+payment request.
+(v) For commercial financing, submit a commercial financing request.
+(2) ) Fast Pay requests are only permitted when Federal Acquisition Regulation
+(FAR) 52.213-1 is included in the contract.
+[Note: The Contractor may use a WAWF “combo” document type to create some
+combinations of invoice and receiving report in one step.]
+(3) Document routing. The Contractor shall use the information in the Routing
+Data Table below only to fill in applicable fields in WAWF when creating payment
+requests and receiving reports in the system.
+Routing Data Table*
+Field Name in WAWF
+Data to be entered in WAWF
+Pay Official DoDAAC
+Issue By DoDAAC
+Admin DoDAAC
+Inspect By DoDAAC
+Ship To Code
+Ship From Code
+Mark For Code
+Service Approver (DoDAAC)
+Service Acceptor (DoDAAC)
+Accept at Other DoDAAC
+LPO DoDAAC
+DCAA Auditor DoDAAC
+Other DoDAAC(s)
+(*Contracting Officer: Insert applicable DoDAAC information. If multiple ship
+to/acceptance locations apply, insert “See Schedule” or “Not applicable.”)
+(**Contracting Officer: If the contract provides for progress payments or performance-
+based payments, insert the DoDAAC for the contract administration office assigned the
+functions under FAR 42.302(a)(13).)
+(4) Payment request. The Contractor shall ensure a payment request includes
+documentation appropriate to the type of payment request in accordance with the
+Page 25 of 36
+

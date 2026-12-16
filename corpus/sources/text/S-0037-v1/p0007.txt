@@ -1,0 +1,26 @@
+CAM Chapter 6
+
+costs. If a contractor uses statistical sampling, projected amounts of unallowable costs are also
+subject to penalty.
+6-108 Approaches to Establish Indirect Costs **
+Indirect cost rates are used to reimburse contractors for indirect costs under cost-type
+contracts and to determine billable amounts on progress payments under certain fixed-price
+contracts. The following methods ensure these indirect cost rates are established in a manner
+consistent with contract terms, applicable regulations, and sound accounting practices:
+a. Audit Determination: Final indirect cost rates may be set based on the results of an audit or
+accepted as proposed if a low-risk sampling process is used. The auditor’s determination is
+generally final, but contractors have the right to appeal. Procedures for this method are described
+in FAR 42.505-2 and DFARS 242.505-2.
+b. Contracting Officer Determination: Final rates can be negotiated between the ACO and
+contractor, based on the contractor’s proposal and audit report or advisory memorandum.
+Procedures for this method are described in FAR 42.505-1 and DFARS 242.505-1.
+c. Special Procedures: In some cases, the process for settling a contractor’s indirect cost rates
+may shift from being determined by negotiation with a contracting officer to being determined
+by audit, especially when both parties agree that rates can be settled easily or when special
+circumstances apply.
+d. Educational Institutions, State and Local Governments, and Nonprofit Organizations:
+Procedures for establishing indirect cost rates for contracts at these organizations are discussed in
+FAR 42.505-3 through 42.505-5, respectively.
+
+Page 7 of 7
+

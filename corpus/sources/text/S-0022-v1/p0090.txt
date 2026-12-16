@@ -1,0 +1,101 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+Item
+21.
+22.
+23.
+
+Contractor Risk Factors
+Technical
+Management/
+Cost Control
+Performance Risk
+(Composite)
+
+Assigned
+Weighting
+(1)
+(1)
+
+Assigned
+Value
+(2)
+(2)
+
+Base
+(Item 20)
+N/A
+N/A
+
+Profit
+Objective
+N/A
+N/A
+
+N/A
+
+(3)
+
+(4)
+
+(5)
+
+(i) Assign a weight (percentage) to each element according to its input to the
+total performance risk. The total of the two weights equals 100 percent.
+(ii) Select a value for each element from the list in paragraph (b)(3) of this
+section using the evaluation criteria in paragraphs (b)(4) and (b)(5) of this section.
+(iii) Compute the composite as shown in the following example:
+
+Technical
+Management/
+Cost Control
+
+Assigned
+Weighting
+60%
+40%
+
+Composite Value
+
+Assigned
+Value
+5.0%
+4.0%
+
+100%
+
+Weighted
+Value
+3.0%
+1.6%
+4.6%
+
+(iv) Insert the amount from Block 20 of the DD Form 1547. Block 20 is total
+contract costs, excluding facilities capital cost of money.
+(v) Multiply (b)(2)(iii) by (b)(2)(iv).
+(3) Values: Normal and designated ranges.
+Standard
+Technology
+Incentive
+
+Normal Value
+5%
+9%
+
+Designated Range
+3% to 7%
+7% to 11%
+
+(i) Standard. The standard designated range should apply to most contracts.
+(ii) Technology incentive. For the technical factor only, contracting officers may
+use the technology incentive range for acquisitions that include development, production, or
+application of innovative new technologies. The technology incentive range does not apply
+to efforts restricted to studies, analyses, or demonstrations that have a technical report as
+their primary deliverable.
+(4) Evaluation criteria for technical.
+Page 21 of 47
+

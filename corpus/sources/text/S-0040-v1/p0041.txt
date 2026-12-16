@@ -1,0 +1,38 @@
+3.7
+
+GUIDELINE 11: ESTABLISH INDIRECT BUDGETS
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2g
+Apply indirect rates, developed by the responsible organizations, to the program’s direct
+resource budgets, at the applicable level, to determine the indirect budgets that support the
+establishment of the performance measurement baseline.
+DoD Strategic Intent
+Purpose of Guideline: To ensure indirect budgets (e.g., Overhead, General &
+Administrative, and Cost of Money) are established and included in the Performance
+Measurement Baseline (PMB) at the appropriate level for visibility.
+Management Value: The overall value of establishing indirect budgets lies in the ability
+of the contractor to manage costs that cannot be directly assigned to individual cost
+objectives. By comparing actual indirect expenses to established indirect budgets, the
+contractor can determine if the absorption of indirect expenses based on existing
+documented allocation schemes is on track or if allocation rates require adjustment. It is
+critical to the contractor that, at the end of the accounting year, all indirect expenses are
+allocated. The accurate assignment of indirect budgets, therefore, ensures that each
+program is allocated only its fair share of indirect costs.
+Intent of Guideline: Program indirect costs are for common activities that cannot be
+identified specifically with a particular program or activity and are budgeted and controlled
+separately at the functional or organizational manager level. Indirect budgets play an
+important role in budgetary control and management and can account for a major portion
+of the cost of any program. The overall value of establishing indirect budgets lies with the
+ability of the contractor to manage cost elements that cannot be directly assigned to
+individual programs or program tasks and ensures that indirect costs allocated to programs
+are applied fairly and appropriately. Without this budgeting requirement, the PMB would
+not accurately measure the total cost to the Government based on contractor
+performance/progress.
+Indirect budgets are established at the appropriate organizational level for each pool and
+cost sub-element. Budgets for indirect costs as implemented on the programs are
+developed and planned in conjunction with the direct budgets and are consistent with the
+contractor’s documented procedures for how indirect costs are approved and allocated to
+the program (see Figure 9: Example of Application of Indirect Rates to Direct Costs).
+
+Page 41 of 92
+

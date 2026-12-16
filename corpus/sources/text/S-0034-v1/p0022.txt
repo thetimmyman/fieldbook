@@ -1,0 +1,250 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(b) Types of contracts and orders. The
+contracting officer must assign a COR to
+all contracts and orders other than firm
+fixed-price contracts and orders. For
+firm fixed-price contracts and orders,
+the contracting officer may assign a
+COR.
+(c) COR Qualifications. The COR—
+(1) Must be a Government employee,
+unless otherwise authorized in agency
+regulations;
+(2) Must be certified and must
+maintain certification. The certification
+must align with the current OMB
+memorandum on the Federal
+Acquisition Certification for Contracting
+Officer Representatives (FAC–COR)
+guidance, or for DoD, according to DoD
+policy guidance; and
+(3) Must be qualified by training and
+experience.
+(d) Lack of authority. A COR has no
+authority to make any commitments or
+changes that affect price, quality,
+quantity, delivery, or other terms and
+conditions of the contract. The COR
+must not direct the contractor or its
+subcontractors to operate in conflict
+with the contract terms and conditions.
+(e) Responsibilities.
+(1) A COR assists in the technical
+monitoring or administration of a
+contract.
+(2) The COR must maintain a file for
+each assigned contract. The file must
+include, at a minimum—
+(i) A copy of the contracting officer’s
+letter of designation and other
+documents describing the COR’s duties
+and responsibilities; and
+(ii) Documentation of COR actions
+taken according to the delegation of
+authority.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+1.405 Ratification of unauthorized
+commitments.
+
+(a) Definitions.
+As used in this section—
+Ratification means the act of
+approving an unauthorized commitment
+by an official who has the authority to
+do so.
+Unauthorized commitment means an
+agreement that is not binding solely
+because the Government representative
+who made it lacked the authority to
+enter into that agreement on behalf of
+the Government.
+(b) Policy. (1) Agencies should take
+actions to avoid the need for
+ratifications.
+(2)(i) The head of the contracting
+activity may ratify an unauthorized
+commitment, subject to the criteria in
+paragraph (c).
+(ii) Agencies may delegate the
+authority to ratify an unauthorized
+commitment. Agencies cannot delegate
+this authority below the level of the
+chief of the contracting office.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(3) Unauthorized commitments which
+involve claims subject to resolution
+under 41 U.S.C. chapter 71, Contract
+Disputes, should be processed under
+subpart 33.2, Disputes and Appeals.
+(c) Criteria. Agencies may use the
+authority in paragraph (b)(2) of this
+section only when—
+(1) The Government accepted
+supplies or services from the contractor,
+or the Government received a benefit
+from performance of the unauthorized
+commitment;
+(2) The ratifying official has the
+authority to enter into a contractual
+commitment;
+(3) The resulting contract would
+otherwise have been proper if made by
+an authorized contracting officer;
+(4) The contracting officer reviewing
+the unauthorized commitment
+determines the price to be fair and
+reasonable;
+(5) The contracting officer
+recommends payment, and legal
+counsel concurs with the
+recommendation, unless agency
+procedures expressly do not require
+legal counsel concurrence; and
+(6) Funds are available and were
+available at the time the unauthorized
+commitment was made.
+(d) Nonratifiable commitments.
+Actions that do not meet the criteria in
+paragraph (c) of this section may be
+subject to resolution according to 31
+U.S.C. 3702, or as authorized by subpart
+50.1.
+Subpart 1.5—Determination and
+Findings
+1.500
+
+Scope of subpart.
+
+This subpart prescribes general
+policies and procedures for using a
+determination and findings (D&F).
+1.501
+
+General.
+
+consist of contract actions for the same
+or related supplies, services, or other
+contract actions that require essentially
+identical justification.
+(b)(1) The findings in a class D&F
+must fully support the proposed action
+either for the class as a whole or for
+each action. A class D&F must be for a
+specified period, with the expiration
+date stated in the document.
+(2) When a solicitation has been
+provided to prospective offerors before
+the expiration date, the authority under
+the D&F will continue until award of the
+contract(s) resulting from that
+solicitation.
+(c) The contracting officer must
+ensure that individual actions taken
+under the authority of a class D&F are
+within the scope of the D&F.
+1.503
+
+1.504
+
+1.502
+
+1.602
+
+Class determination and findings.
+
+PO 00000
+
+Frm 00023
+
+Fmt 4701
+
+Sfmt 4702
+
+Content.
+
+At a minimum, each D&F must
+include the following information:
+(a) Identification of the agency and
+the contracting activity and specific
+identification of the document as a
+Determination and Findings.
+(b) Description of the action being
+approved.
+(c) Citation to the appropriate statute
+or regulation upon which the D&F is
+based.
+(d) Findings that detail the particular
+circumstances, facts, or reasoning
+essential to support the determination.
+Necessary supporting documentation
+must come from appropriate
+requirements and technical personnel.
+(e) A determination based on the
+findings that the proposed action is
+justified under the applicable statute or
+regulation.
+(f) For class D&Fs, an expiration date.
+(g) The signature of the official
+authorized to sign the D&F and the date
+signed.
+
+(a)(1) Ordinarily, a D&F applies to an
+individual contract action. Unless
+otherwise prohibited, agencies may
+execute class D&Fs for classes of
+contract actions (see 1.502). The
+approval granted by a D&F is restricted
+to the proposed contract action(s)
+reasonably described in that D&F. D&Fs
+may provide for a reasonable degree of
+flexibility.
+(2) Unless the D&F states otherwise,
+reasonable variations in estimated
+quantities or prices are permitted.
+(b) When an option is anticipated, the
+D&F must state the approximate
+quantity to be awarded at first and the
+extent of the increase the option
+permits.
+(a) A class D&F provides authority for
+a class of contract actions. A class may
+
+37571
+
+Replacement and modification.
+
+(a) If a D&F is replaced by another
+D&F, that action will not invalidate any
+action taken under the original D&F
+before the date of its replacement.
+(b) The contracting officer is not
+required to cancel the solicitation if the
+modified D&F supports the contract
+action.
+Subpart 1.6—Forms
+1.601
+
+Definition.
+
+As used in this subpart—
+Exception means an approved
+departure from the established design,
+content, or conditions for use of any
+standard form.
+Policy.
+
+(a) Requirements. The requirements
+for using the forms are contained in
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

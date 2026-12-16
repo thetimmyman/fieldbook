@@ -8,12 +8,14 @@
 //! **Rules.** Pure: no I/O, clock, environment, or process access. Never panics on arbitrary
 //! Unicode inputs.
 
+use std::collections::BTreeMap;
 use std::ops::RangeInclusive;
 
 use unicode_normalization::UnicodeNormalization;
 
 use crate::check::Code;
 use crate::extraction::ExtractionToml;
+use crate::ids::VersionId;
 use crate::schema::locator::Locator;
 
 /// Single-quote code points folded to ASCII single quote `'`.
@@ -360,41 +362,208 @@ fn walk(
     }
 }
 
-fn match_on_page(norm_quote: &str, page_text: &str, page_num: u32) -> Option<Span> {
+/// Pre-normalised extracted page text ready for repeated quote searches.
+///
+/// Constructing a [`PreparedPage`] once per extracted page avoids repeating Unicode NFKC
+/// normalisation and line-end-hyphen scanning across many claims while producing spans
+/// identical to [`find`].
+#[derive(Debug, Clone)]
+pub struct PreparedPage {
+    norm: String,
+    ranges: Vec<(usize, usize)>,
+    sites: Vec<usize>,
+}
+
+impl PreparedPage {
+    /// Normalises `page_text` and locates its line-end hyphenation sites.
+    #[must_use]
+    pub fn new(page_text: &str) -> Self {
+        let (norm, ranges) = normalise_with_offsets(page_text);
+        let sites = page_sites(page_text, &norm, &ranges);
+        Self {
+            norm,
+            ranges,
+            sites,
+        }
+    }
+
+    /// Searches this prepared page for an already-normalised quote (`norm_quote`) and validates
+    /// the matched byte offsets against the original `page_text`.
+    #[must_use]
+    pub fn find_normalised(
+        &self,
+        page_text: &str,
+        norm_quote: &str,
+        page_num: u32,
+    ) -> Option<Span> {
+        if norm_quote.is_empty() {
+            return None;
+        }
+        let (start_idx, last_idx) = if self.sites.is_empty() {
+            let start = self.norm.find(norm_quote)?;
+            let last = start.checked_add(norm_quote.len())?.checked_sub(1)?;
+            (start, last)
+        } else {
+            let first_byte = norm_quote.as_bytes().first()?;
+            let norm_bytes = self.norm.as_bytes();
+            let quote_bytes = norm_quote.as_bytes();
+            let mut hit = None;
+            for (i, &b) in norm_bytes.iter().enumerate() {
+                if b == *first_byte
+                    && let Some(last) = walk(norm_bytes, &self.sites, quote_bytes, i, 0, None)
+                {
+                    hit = Some((i, last));
+                    break;
+                }
+            }
+            hit?
+        };
+        let &(start, _) = self.ranges.get(start_idx)?;
+        let &(_, end) = self.ranges.get(last_idx)?;
+        if start > end || !page_text.is_char_boundary(start) || !page_text.is_char_boundary(end) {
+            return None;
+        }
+        Some(Span {
+            page: page_num,
+            start,
+            end,
+        })
+    }
+
+    /// Searches this prepared page for `quote`, returning the leftmost matching [`Span`].
+    #[must_use]
+    pub fn find(&self, page_text: &str, quote: &str, page_num: u32) -> Option<Span> {
+        let norm_quote = normalise(quote);
+        self.find_normalised(page_text, &norm_quote, page_num)
+    }
+}
+
+/// Deterministic cache of [`PreparedPage`]s keyed by `(VersionId, 1-based page number)`.
+///
+/// Scoped to a single check pass or render build over an immutable corpus tree.
+#[derive(Debug, Default, Clone)]
+pub struct PageCache {
+    pages: BTreeMap<(VersionId, u32), PreparedPage>,
+}
+
+impl PageCache {
+    /// Creates an empty page cache.
+    #[must_use]
+    pub const fn new() -> Self {
+        Self {
+            pages: BTreeMap::new(),
+        }
+    }
+
+    /// Returns the cached [`PreparedPage`] for `(vid, page_num)`, preparing and storing it on
+    /// first access.
+    pub fn get_or_prepare(
+        &mut self,
+        vid: &VersionId,
+        page_num: u32,
+        page_text: &str,
+    ) -> &PreparedPage {
+        let key = (vid.clone(), page_num);
+        self.pages
+            .entry(key)
+            .or_insert_with(|| PreparedPage::new(page_text))
+    }
+
+    /// Returns the cached [`PreparedPage`] for `(vid, page_num)` if already prepared.
+    #[must_use]
+    pub fn get(&self, vid: &VersionId, page_num: u32) -> Option<&PreparedPage> {
+        self.pages.get(&(vid.clone(), page_num))
+    }
+
+    /// Searches for `quote` across `pages` within `within`, populating the cache on first visit
+    /// to each page. Produces spans identical to [`find`].
+    pub fn find_cached(
+        &mut self,
+        vid: &VersionId,
+        quote: &str,
+        pages: &[&str],
+        within: RangeInclusive<u32>,
+    ) -> Option<Span> {
+        let (page_start, page_end, norm_quote) = prepare_search(quote, pages, within)?;
+        for page_num in page_start..=page_end {
+            let Ok(page_idx) = usize::try_from(page_num.saturating_sub(1)) else {
+                continue;
+            };
+            let Some(&page_text) = pages.get(page_idx) else {
+                continue;
+            };
+            let prepared = self.get_or_prepare(vid, page_num, page_text);
+            if let Some(span) = prepared.find_normalised(page_text, norm_quote.as_str(), page_num) {
+                return Some(span);
+            }
+        }
+        None
+    }
+
+    /// Searches for `quote` across `pages` within `within`, reusing cached [`PreparedPage`]s
+    /// when present and falling back to on-the-fly normalisation otherwise. Produces spans
+    /// identical to [`find`].
+    #[must_use]
+    pub fn find_prepared(
+        &self,
+        vid: &VersionId,
+        quote: &str,
+        pages: &[&str],
+        within: RangeInclusive<u32>,
+    ) -> Option<Span> {
+        let (page_start, page_end, norm_quote) = prepare_search(quote, pages, within)?;
+        for page_num in page_start..=page_end {
+            let Ok(page_idx) = usize::try_from(page_num.saturating_sub(1)) else {
+                continue;
+            };
+            let Some(&page_text) = pages.get(page_idx) else {
+                continue;
+            };
+            let span = match self.get(vid, page_num) {
+                Some(prepared) => {
+                    prepared.find_normalised(page_text, norm_quote.as_str(), page_num)
+                }
+                None => match_on_page(norm_quote.as_str(), page_text, page_num),
+            };
+            if let Some(span) = span {
+                return Some(span);
+            }
+        }
+        None
+    }
+}
+
+fn prepare_search(
+    quote: &str,
+    pages: &[&str],
+    within: RangeInclusive<u32>,
+) -> Option<(u32, u32, String)> {
+    if within.is_empty() {
+        return None;
+    }
+    let start_page = *within.start();
+    let end_page = *within.end();
+    if start_page > end_page || end_page == 0 {
+        return None;
+    }
+    let page_start = start_page.max(1);
+    let num_pages = u32::try_from(pages.len()).unwrap_or(u32::MAX);
+    if num_pages == 0 {
+        return None;
+    }
+    let page_end = end_page.min(num_pages);
+    if page_start > page_end {
+        return None;
+    }
+    let norm_quote = normalise(quote);
     if norm_quote.is_empty() {
         return None;
     }
-    let (norm, ranges) = normalise_with_offsets(page_text);
-    let sites = page_sites(page_text, &norm, &ranges);
-    let (start_idx, last_idx) = if sites.is_empty() {
-        let start = norm.find(norm_quote)?;
-        let last = start.checked_add(norm_quote.len())?.checked_sub(1)?;
-        (start, last)
-    } else {
-        let first_byte = norm_quote.as_bytes().first()?;
-        let norm_bytes = norm.as_bytes();
-        let quote_bytes = norm_quote.as_bytes();
-        let mut hit = None;
-        for (i, &b) in norm_bytes.iter().enumerate() {
-            if b == *first_byte
-                && let Some(last) = walk(norm_bytes, &sites, quote_bytes, i, 0, None)
-            {
-                hit = Some((i, last));
-                break;
-            }
-        }
-        hit?
-    };
-    let &(start, _) = ranges.get(start_idx)?;
-    let &(_, end) = ranges.get(last_idx)?;
-    if start > end || !page_text.is_char_boundary(start) || !page_text.is_char_boundary(end) {
-        return None;
-    }
-    Some(Span {
-        page: page_num,
-        start,
-        end,
-    })
+    Some((page_start, page_end, norm_quote))
+}
+
+fn match_on_page(norm_quote: &str, page_text: &str, page_num: u32) -> Option<Span> {
+    PreparedPage::new(page_text).find_normalised(page_text, norm_quote, page_num)
 }
 
 /// Normalises `text` for quote matching according to the Corpus specification.
@@ -409,29 +578,7 @@ pub fn normalise(text: &str) -> String {
 /// removed and joined, in that order) and the leftmost match on the first page in range is returned.
 #[must_use]
 pub fn find(quote: &str, pages: &[&str], within: RangeInclusive<u32>) -> Option<Span> {
-    if within.is_empty() {
-        return None;
-    }
-    let start_page = *within.start();
-    let end_page = *within.end();
-    if start_page > end_page || end_page == 0 {
-        return None;
-    }
-
-    let page_start = start_page.max(1);
-    let num_pages = u32::try_from(pages.len()).unwrap_or(u32::MAX);
-    if num_pages == 0 {
-        return None;
-    }
-    let page_end = end_page.min(num_pages);
-    if page_start > page_end {
-        return None;
-    }
-
-    let norm_quote = normalise(quote);
-    if norm_quote.is_empty() {
-        return None;
-    }
+    let (page_start, page_end, norm_quote) = prepare_search(quote, pages, within)?;
 
     for page_num in page_start..=page_end {
         let Ok(page_idx) = usize::try_from(page_num.saturating_sub(1)) else {
@@ -501,6 +648,9 @@ pub fn locator_resolves(
                 text.as_str()
             };
             let norm_label: String = label.nfc().collect();
+            if let Some(pages) = extraction.locators.get(&norm_label) {
+                return Ok(Some(pages.first..=pages.last));
+            }
             for (key, pages) in &extraction.locators {
                 let norm_key: String = key.nfc().collect();
                 if norm_key == norm_label {
@@ -535,5 +685,87 @@ mod tests {
         let sample = "The \u{201C}quick\u{201D} brown   fox\u{2014}jumped.";
         let (with_offsets, _) = normalise_with_offsets(sample);
         assert_eq!(normalise(sample), with_offsets);
+    }
+
+    #[test]
+    fn page_cache_matches_find_across_hyphens_and_pages() {
+        let vid = VersionId::parse("S-0001-v1").expect("valid version id");
+        let p1 = "Intro line with co-\noperation and well-\nknown hyphenated terms.";
+        let p2 =
+            "Second page carries \u{201C}exact\u{201D}   phrase\u{2014}and multi-\nline break.";
+        let pages = [p1, p2];
+        let cases = [
+            ("cooperation", 1..=2),
+            ("well-known", 1..=2),
+            ("co- operation", 1..=2),
+            ("\"exact\" phrase-and multiline break", 1..=2),
+            ("missing text", 1..=2),
+            ("", 1..=2),
+            ("cooperation", 0..=0),
+            ("cooperation", RangeInclusive::new(3, 2)),
+            ("cooperation", 5..=6),
+            ("cooperation", 0..=2),
+        ];
+        // Exercise cache-miss fallback on an empty PageCache before populating.
+        let empty_cache = PageCache::new();
+        for (q, range) in &cases {
+            assert_eq!(
+                empty_cache.find_prepared(&vid, q, &pages, range.clone()),
+                find(q, &pages, range.clone()),
+                "empty find_prepared mismatch for {q:?} in {range:?}"
+            );
+        }
+        let mut cache = PageCache::new();
+        for (q, range) in cases {
+            let direct = find(q, &pages, range.clone());
+            let cached = cache.find_cached(&vid, q, &pages, range.clone());
+            let prepared = cache.find_prepared(&vid, q, &pages, range.clone());
+            assert_eq!(
+                cached, direct,
+                "find_cached mismatch for {q:?} in {range:?}"
+            );
+            assert_eq!(
+                prepared, direct,
+                "find_prepared mismatch for {q:?} in {range:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn locator_resolves_handles_nfc_and_nfd_keys() {
+        let mut locators = BTreeMap::new();
+        locators.insert(
+            "42.804".to_owned(),
+            crate::extraction::LocatorPages { first: 1, last: 2 },
+        );
+        // NFD-encoded key ("cafe\u{0301}") must still match an NFC query ("caf\u{00E9}").
+        locators.insert(
+            "cafe\u{0301}".to_owned(),
+            crate::extraction::LocatorPages { first: 3, last: 4 },
+        );
+        let extraction = crate::extraction::Extraction {
+            method: "plain",
+            pages: (1..=4)
+                .map(|number| crate::extraction::PageText {
+                    number,
+                    text: format!("Page {number} synthetic text."),
+                })
+                .collect(),
+            table: None,
+        };
+        let record = crate::extraction::build_record(
+            &extraction,
+            "plain",
+            "1",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            &locators,
+        );
+        let parsed = ExtractionToml::parse(&record.render()).expect("valid extraction.toml");
+        assert_eq!(locator_resolves(&parsed, "§ 42.804"), Ok(Some(1..=2)));
+        assert_eq!(
+            locator_resolves(&parsed, "sec. caf\u{00E9}"),
+            Ok(Some(3..=4))
+        );
+        assert_eq!(locator_resolves(&parsed, "§ 99.999"), Err(Code::Fb0304));
     }
 }

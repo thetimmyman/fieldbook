@@ -1,0 +1,230 @@
+41874
+
+Federal Register / Vol. 90, No. 164 / Wednesday, August 27, 2025 / Rules and Regulations
+
+khammond on DSK9W7S144PROD with RULES2
+
+awards over $25 million increase to $30
+million.
+Response: This rule does not limit the
+requirement for competition in FAR part
+6 to eligible 8(a) participants for
+contracts valued at more than $30
+million. The rule escalates the threshold
+for requiring a separate justification or
+determination and findings when a
+contracting officer intends to award a
+sole-source contract to an eligible 8(a)
+participant.
+Comment: Numerous respondents
+encouraged the Councils to implement
+the Federal Improvement in Technology
+(FIT) Procurement Act (H.R. 9595),
+which would increase the MPT to
+$25,000, and the SAT to $500,000.
+Response: This comment is outside
+the scope of this rule, which
+implements 41 U.S.C. 1908.
+Comment: A respondent expressed
+concerns that the proposed changes risk
+prioritizing scale over equity, further
+marginalizing those not within 13 CFR
+124.506(b) owned businesses and other
+individually owned small,
+disadvantaged businesses in favor of
+entities benefitting from statutory
+exemptions under 13 CFR 124.506(b).
+Response: This comment is outside
+the scope of this rule, which
+implements 41 U.S.C. 1908.
+Comment: A respondent expressed
+concerns that increasing the SAT is
+detrimental to small business
+manufacturers unless the non-
+manufacturing rule is required to be
+applied.
+Response: This comment is outside
+the scope of this rule, which
+implements 41 U.S.C. 1908.
+Comment: A respondent expressed
+concerns that the increased thresholds
+may negatively impact certain small
+businesses. The respondent
+recommended that agencies work with
+the business community to minimize
+unintentional negative consequences on
+smaller contractors and subcontractors
+who may be locked out of programs due
+to climbing thresholds and sole-source
+amounts.
+Response: This comment is outside
+the scope of this rule, which
+implements 41 U.S.C. 1908.
+III. Applicability to Contracts at or
+Below the Simplified Acquisition
+Threshold (SAT) and for Commercial
+Products (Including Commercially
+Available Off-the-Shelf (COTS) Items)
+or for Commercial Services
+This rule does not create any new
+provisions or clauses, nor does it change
+the applicability of any existing
+provisions or clauses included in
+solicitations and contracts valued at or
+below the SAT, or for commercial
+
+VerDate Sep<11>2014
+
+16:21 Aug 26, 2025
+
+Jkt 265001
+
+products, including COTS items, or for
+commercial services.
+IV. Expected Impact of the Rule
+The final rule is not expected to have
+a significant impact on the public or the
+Government because the rule is
+intended to maintain the status quo by
+adjusting acquisition-related thresholds
+for inflation. The escalation of statutory
+acquisition-related thresholds is
+mandated by 41 U.S.C. 1908, including
+how to calculate the escalation.
+The most impactful threshold
+escalations will likely be associated
+with the increases to the MPT and SAT.
+According to data from the Federal
+Procurement Data System (FPDS), the
+average number of Federal awards
+valued at or below the current MPT
+($10,000) during fiscal years (FY) 2022
+through 2024 were approximately
+562,324. Those actions were awarded to
+approximately 18,440 unique entities.
+For the same period, FPDS data
+indicates that between the current MPT
+and the proposed threshold value of
+$15,000, another 49,321 awards were
+made to approximately 13,788 unique
+entities. While it is unclear how much
+duplication there is between the unique
+entities for each data point, the data
+illustrates an approximate 9 percent
+increase in the number of actions that
+would be considered under the MPT.
+For actions above the current MPT but
+valued at or below the current SAT
+($250,000), FPDS data for the same
+period indicates that an average of
+235,020 contract actions were awarded
+to approximately 48,686 unique entities.
+According to FPDS data between the
+current SAT and the proposed threshold
+value of $350,000, another 5,150 (2
+percent) contract actions could be
+awarded to approximately 3,580 entities
+using the flexibilities afforded to
+contracts at or below the SAT.
+While not significant in number or
+percentage, the data appears to illustrate
+slight decreases in the number of
+contract actions that were valued at or
+under the MPT for each of the reported
+fiscal years. However, the number of
+contract actions having a value between
+the MPT and the SAT have increased
+slightly. OFPP, DoD, GSA, and NASA
+assume that these changes, however
+insignificant, illustrate that the value of
+Federal procurements has increased,
+resulting in more regulatory burden on
+offerors and contractors.
+OFPP, DoD, GSA, and NASA expect
+this final rule to provide the
+adjustments necessary to mitigate the
+impact of inflation on both the public
+and the Government as intended under
+41 U.S.C. 1908. The rule does not
+change direction to contracting officers
+
+PO 00000
+
+Frm 00004
+
+Fmt 4701
+
+Sfmt 4700
+
+nor does it change the applicability of
+any requirements for offerors and
+contractors.
+V. Executive Orders 12866 and 13563
+Executive Orders (E.O.s) 12866 and
+13563 direct agencies to assess costs and
+benefits of available regulatory
+alternatives and, if regulation is
+necessary, to select regulatory
+approaches that maximize net benefits
+(including potential economic,
+environmental, public health and safety
+effects, distributive impacts, and
+equity). E.O. 13563 emphasizes the
+importance of quantifying both costs
+and benefits, of reducing costs, of
+harmonizing rules, and of promoting
+flexibility. This is not a significant
+regulatory action and, therefore, was not
+subject to review under section 6(b) of
+E.O. 12866, Regulatory Planning and
+Review, dated September 30, 1993.
+VI. Executive Order 14192
+This rule is not an E.O. 14192
+regulatory action because this rule is not
+significant under E.O. 12866.
+Additionally, this final rule neither
+increases nor decreases the cost of the
+proposed rule and, accordingly, does
+not qualify as an E.O. 14192
+deregulatory action. Thus, this rule is
+considered neither regulatory nor
+deregulatory for purposes of E.O. 14192.
+VII. Congressional Review Act
+Pursuant to the Congressional Review
+Act, the FAR Council will send this rule
+to each House of the Congress and to the
+Comptroller General of the United
+States. The Office of Information and
+Regulatory Affairs (OIRA) in the Office
+of Management and Budget has
+determined that this rule does not meet
+the definition in 5 U.S.C. 804(2).
+VIII. Regulatory Flexibility Act
+The FAR Council has prepared a Final
+Regulatory Flexibility Analysis (FRFA)
+consistent with the Regulatory
+Flexibility Act, 5 U.S.C. 601–612.
+1. Statement of the need for, and the
+objectives of, the rule.
+The Federal Acquisition Regulatory
+Council is amending the Federal Acquisition
+Regulation (FAR) to implement 41 U.S.C.
+1908 and to amend other acquisition-related
+dollar thresholds that are based on policy
+rather than statute in order to adjust for the
+changing value of the dollar. 41 U.S.C. 1908
+requires adjustment every 5 years of statutory
+acquisition-related dollar thresholds, except
+for the Construction Wage Rate Requirements
+statute (Davis-Bacon Act), Service Contract
+Labor Standards statute, performance and
+payment bonds (formerly the Miller Act), and
+trade agreements thresholds. The objective of
+the final rule is to maintain the status quo by
+adjusting acquisition-related thresholds for
+inflation.
+
+E:\FR\FM\27AUR2.SGM
+
+27AUR2
+

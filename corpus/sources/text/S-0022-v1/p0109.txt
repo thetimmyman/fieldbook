@@ -1,0 +1,41 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+https://www.dcma.mil/DCMA-Pricing-Support/ for questions on overhead should-cost
+analysis.
+(2)(i) DCMA or the military department responsible for performing contract
+administration functions (e.g., Navy SUPSHIP) should consider, based on risk assessment,
+performing an overhead should-cost review of a contractor business unit (as defined in FAR
+2.101) when all of the following conditions exist:
+(A) Projected annual sales to DoD exceed $1 billion.
+(B) Projected DoD versus total business exceeds 30 percent.
+(C) Level of sole-source DoD contracts is high.
+(D) Significant volume of proposal activity is anticipated.
+anticipated.
+
+(E) Production or development of a major weapon system or program is
+(F) Contractor cost control/reduction initiatives appear inadequate.
+
+(ii) The head of the contracting activity may request an overhead should-cost
+review for a business unit that does not meet the criteria in paragraph (c)(2)(i) of this
+subsection.
+(iii) Overhead should-cost reviews are labor intensive. These reviews generally
+involve participation by the contracting, contract administration, and contract audit elements.
+The extent of availability of military department, contract administration, and contract audit
+resources to support DCMA-led teams should be considered when determining whether a
+review will be conducted. Overhead should-cost reviews generally should not be conducted
+at a contractor business segment more frequently than every 3 years.
+PGI 215.406 Data to support proposal analysis.
+(a) Field pricing assistance. See PGI 215.406(b) regarding when to request audit
+assistance.
+(1) The contracting officer should consider requesting field pricing assistance for—
+(i) Fixed-price proposals exceeding the certified cost or pricing data threshold;
+(ii) Cost-type proposals exceeding the certified cost or pricing data threshold
+from offerors with material weaknesses; or
+(iii) Cost-type proposals exceeding $10 million from offerors without material
+weaknesses.
+Page 40 of 47
+

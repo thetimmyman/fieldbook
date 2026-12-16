@@ -1,0 +1,249 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(d) Applying FAR changes to
+solicitations and contracts. Unless
+otherwise specified—
+(1) FAR changes apply to solicitations
+issued on or after the effective date of
+the change;
+(2) Contracting officers may, at their
+discretion, include the FAR changes in
+solicitations issued before the effective
+date, provided award of the resulting
+contract(s) occurs on or after the
+effective date; and
+(3) Contracting officers may, at their
+discretion, include the changes in any
+existing contract with appropriate
+consideration.
+(e) Citations. When the FAR cites a
+statute, Executive order, OMB circular,
+Office of Federal Procurement Policy
+policy letter, or relevant portion of the
+CFR, the citation includes all applicable
+amendments, unless otherwise stated.
+(f) Required action. When a sentence
+directs action, the contracting officer is
+responsible for the action, unless
+another party is expressly cited.
+1.108 Statutory acquisition–related dollar
+thresholds-adjustment for inflation.
+
+The FAR adjusts statutory acquisition-
+related dollar thresholds for inflation
+every 5 years. The statute at 41 U.S.C.
+1908 establishes the calculation used to
+escalate the thresholds. The statute also
+identifies certain thresholds that must
+not be escalated. A matrix of the most
+recent calculations is available at
+https://www.regulations.gov (search
+FAR Case 2024–001, open the docket
+folder, and go to the supporting
+documents file).
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+1.109
+
+Regulatory sunset.
+
+(a) Consistent with Executive Order
+14275 of April 15, 2025, Restoring
+Common Sense to Federal Procurement,
+the FAR Council will seek public input
+through rulemaking on sections,
+provisions and clauses of the FAR that
+are not explicitly required by statute or
+Executive order prior to their expiration.
+(b)(1) Sections, provisions, and
+clauses in the FAR do not expire until
+removed from the FAR by rulemaking.
+(2) Clauses in a contract remain in
+effect until removed by contract
+modification, unless—
+(i) The clause by its terms specifies an
+expiration date; or
+(ii)The FAR Council determines that
+it would be advantageous to contractors
+to no longer enforce the clause, and
+publishes a notice in the Federal
+Register providing that the clause is no
+longer enforceable.
+1.110
+
+Positive law codification.
+
+Titles 40 and 41 of the United States
+Code were revised and reorganized, as
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+a result of positive law codifications. A
+table identifying the original ‘‘popular
+name’’ of the public laws in those titles,
+and how they are referred to in the FAR,
+is available at https://
+www.acquisition.gov/
+renamingpubliclaws.
+1.111
+
+Publication for public comment.
+
+Publication of a procurement policy,
+regulation, procedure or form in the
+Federal Register must be consistent
+with 41 U.S.C. 1707.
+Subpart 1.2—Agency Acquisition
+Regulations
+1.201
+
+Policy.
+
+(a)(1) An agency head may issue
+agency acquisition regulations that are
+necessary to implement the FAR, or to
+supplement the FAR to satisfy a specific
+agency need, according to 41 U.S.C.
+1303(a)(2). When creating supplemental
+provisions and clauses, including those
+for suborganizational or specific
+contracting office needs, use the
+sequential numbers starting at 70.
+(2) Agency acquisition regulations
+must not—
+(i) Unnecessarily repeat, paraphrase,
+or otherwise restate material contained
+in the FAR or higher-level agency
+acquisition regulations; or
+(ii) Conflict or be inconsistent with
+the FAR, except as required by law or
+as provided in subpart 1.3.
+(b)(1) If required by 41 U.S.C. 1707,
+agencies must publish their acquisition
+regulations for comment in the Federal
+Register. However, publication is not
+required for issuances that merely
+implement or supplement higher level
+issuances that have previously
+undergone the public comment process,
+unless such implementation or
+supplementation results in an
+additional significant cost or
+administrative impact on contractors or
+offerors or effect beyond the internal
+operating procedures of the issuing
+organization.
+(2) Agencies must comply with other
+applicable statutes, (e.g., the Paperwork
+Reduction Act (44 U.S.C. 3501, et seq.)
+and the Regulatory Flexibility Act (5
+U.S.C. 601, et seq.)).
+(c) An agency head may authorize
+internal agency guidance at any
+organizational level (e.g., designations
+and delegations of authority,
+assignments of responsibilities, work-
+flow procedures, and internal reporting
+requirements). Internal agency guidance
+does not need to be published in the
+Federal Register for comment, unless
+the agency guidance has a significant
+effect beyond the internal operating
+procedures of the agency or creates an
+
+PO 00000
+
+Frm 00021
+
+Fmt 4701
+
+Sfmt 4702
+
+37569
+
+additional significant cost or
+administrative impact on contractors or
+offerors.
+Subpart 1.3—Deviations from the FAR
+1.300
+
+Scope of subpart.
+
+(a) This subpart prescribes the
+policies and procedures for authorizing
+deviations from the FAR.
+(b) Exceptions regarding the use of
+forms prescribed by the FAR are
+covered in 1.602(d).
+1.301
+
+Definition.
+
+Deviation means one or any
+combination of the following:
+(1) Issuing or using a policy,
+procedure, solicitation provision,
+contract clause, method, or practice of
+conducting acquisition actions of any
+kind at any stage of the acquisition
+process that is inconsistent with the
+FAR.
+(2) Leaving out any solicitation
+provision or contract clause when its
+prescription requires including it.
+(3) Using any solicitation provision or
+contract clause with modified or
+alternate language that is not authorized
+by the FAR (see definition of
+‘‘modification’’ in 52.101(a)).
+(4) Using a solicitation provision or
+contract clause prescribed by the FAR
+on a substantially as follows or
+substantially the same as basis, if such
+use is inconsistent with the intent,
+principle, or substance of the
+prescription or related coverage on the
+subject matter in the FAR.
+(5) Authorizing lesser or greater
+limitations on the use of any solicitation
+provision, contract clause, policy, or
+procedure required by the FAR.
+(6) Issuing policies or procedures that
+control contractual relationships that
+are not incorporated into agency
+acquisition regulations according to
+1.201(a).
+1.302
+
+Policy.
+
+(a) Unless not allowed by law,
+Executive order, or regulation, agencies
+may deviate from the FAR as specified
+in this subpart when necessary to meet
+an agency’s specific needs.
+(b) Refer to 31.004 for instructions on
+deviating from part 31, Contract Cost
+Principles and Procedures.
+(c) Agencies are not authorized to
+deviate from 30.201–3 and 30.201–4, or
+the requirements of the Cost Accounting
+Standards Board (CASB) rules and
+regulations (48 CFR chapter 99). Refer to
+30.201–5 for instructions on deviating
+from the Cost Accounting Standards.
+1.303
+
+Individual deviations.
+
+Individual deviations affect only one
+contract action. The agency head may
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

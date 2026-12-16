@@ -1,0 +1,47 @@
+CAM Chapter 5
+
+officer and contractor to determine the best time to perform the audit. If the audit team
+determines that enough transactions are available for audit, the audit team should continue the
+audit and initiate a planning meeting with contractor personnel prior to the formal entrance
+conference.
+g. Material weaknesses and system deficiencies reported by the FAO and included in the
+Administrative Contracting Officer’s (ACO) final determination will be covered under the
+follow-up business system audit.
+The scope of the follow-up business system audit will be limited to determining if the
+contractor corrected the previously reported material weaknesses and/or system deficiencies and
+the system complies with DFARS. The audit report will evaluate the revised business system
+practices and opine on the business system’s compliance with the relevant DFARS business
+system requirements. Less than material noncompliances warranting the attention of those
+charged with governance (the contractor and contracting officer) that were reported in a previous
+business system audit do not need to be included in the scope of audit because these instances of
+noncompliance do not materially affect the Department’s ability to rely upon the information
+produced by the system.
+If the previously reported material weaknesses and system deficiencies were not sustained by
+the contracting officer, but the contractor updated, modified, or changed their system and stated
+the non-compliance(s) has been corrected, the audit team should discuss including the
+deficiencies in the follow-up business system audit with the ACO. Elevate significant
+disagreements with the ACO to DCAA management when necessary. When the contractor has
+not changed its business system practices, a follow-up audit should not be performed.
+The business system audit program should be tailored as needed to reflect the audit
+procedures necessary to determine DFARS compliance with the area(s) related to the previously
+reported material weaknesses and/or system deficiencies.
+h. The audit team should obtain and document an understanding of the revised business
+system practices to plan the audit. To be consistent with the purpose and scope of the follow-up
+business system audit, the material weaknesses and/or system deficiencies previously reported
+should be included in the system demonstration and walk-through.
+i. The FAO should notify the ACO on a real-time basis of any revised business system
+practices that are determined to be noncompliant with the DFARS business system requirements.
+In addition, the FAO should notify the contracting officer on a real time basis of any additional
+deficiencies that were not originally reported but were identified during the follow-up audit.
+Auditors should discuss these findings with the contracting officer and develop the elements of
+the findings to the extent necessary to assist contractor management and oversight officials of the
+audited entity in understanding the need for taking additional corrective action.
+j. If the corrective actions did not successfully correct the reported deficiencies this should be
+discussed with the contracting officer, and the audit report will state that those deficiencies
+continue to exist and are noncompliant with the DFARS business system requirements. If the
+follow-up business system audit determined the deficiencies have been corrected and the
+business system now complies with the applicable DFARS business system requirements, this
+should be discussed with the contracting officer, and the follow-up business system audit report
+should be prepared and issued in a timely manner.
+12 of 13
+

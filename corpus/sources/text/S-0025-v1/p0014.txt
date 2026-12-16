@@ -1,0 +1,44 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+EARNED VALUE MANAGEMENT SYSTEM (AUG 2026) (DEVIATION 2026-
+O0011)
+(a) Definitions. As used in this clause—
+Acceptable earned value management system means an earned value management
+system that generally complies with the system criteria in paragraph (b) of this clause.
+Earned value management system means a system that complies with the earned
+value management system guidelines in Electronic Industries Alliance Standard 748,
+Earned Value Management Systems (EIA-748).
+Material weakness means a deficiency or combination of deficiencies in the internal
+control over information in contractor business systems, such that there is a reasonable
+possibility that a material misstatement of such information will not be prevented, or
+detected and corrected, on a timely basis. A reasonable possibility exists when the
+likelihood of an event occurring is—
+(1) Probable; or
+(2) More than remote but less than likely (section 806 of Pub. L. 116-283).
+(b) System criteria. In the performance of this contract, the Contractor must use—
+(1) An Earned Value Management System (EVMS) that complies with the
+EVMS guidelines in the Electronic Industries Alliance Standard 748, Earned Value
+Management Systems (EIA-748); and
+(2) Management procedures that provide for generation of timely, reliable, and
+verifiable information for the cost and schedule reporting data items required by this
+contract.
+(c) If this contract has a value of $100 million or more, the Contractor must use an
+EVMS that has been determined to be acceptable by the Cognizant Federal Agency
+(CFA). If, at the time of award, the Contractor's EVMS has not been determined by the
+CFA to be in compliance with the EVMS guidelines as stated in paragraph (b)(1) of this
+clause, the Contractor must apply its current system to the contract and must take
+necessary actions to meet the milestones in the Contractor's EVMS plan.
+(d) If this contract has a value of less than $100 million, the Government will not
+make a formal determination that the Contractor's EVMS complies with the EVMS
+guidelines in EIA-748 with respect to the contract. The use of the Contractor's EVMS
+for this contract does not imply a Government determination of the Contractor's
+compliance with the EVMS guidelines in EIA-748 for application to future contracts.
+The Government will allow the use of a Contractor's EVMS that has been formally
+reviewed and determined by the CFA to be in compliance with the EVMS guidelines in
+EIA-748.
+(e) The Contractor must submit notification of any proposed substantive changes to
+Page 11 of 16
+

@@ -1,0 +1,232 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+37620
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+provided within SAM, and for any
+liability resulting from the
+Government’s reliance on inaccurate or
+incomplete information. Updating SAM
+does not alter the terms and conditions
+of this contract and is not a substitute
+for a properly executed contractual
+document.
+(c) Novation and change-of-name
+agreements.
+(1) If the Contractor has legally
+changed its business name or ‘‘doing
+business as’’ name (whichever is shown
+on the contract), or has transferred the
+assets used to perform the contract, but
+has not completed the necessary
+requirements regarding novation and
+change-of-name agreements in part 42 of
+the Federal Acquisition Regulation
+(FAR), the Contractor must provide the
+responsible Contracting Officer a
+minimum of one business day’s written
+notification of its intention to —
+(i) Change the legal business name in
+SAM;
+(ii) Comply with the requirements of
+FAR part 42; and
+(iii) Agree in writing to the timeline
+and procedures specified by the
+responsible Contracting Officer. The
+Contractor must provide with its written
+notification sufficient documentation to
+support the legally changed name.
+(2) If the Contractor fails to comply
+with the requirements of paragraph
+(c)(1) of this clause, or fails to perform
+the agreement at paragraph (c)(1)(iii) of
+this clause, and, in the absence of a
+properly executed novation or change-
+of-name agreement, the SAM
+information that shows the Contractor to
+be other than the Contractor indicated
+in the contract will be considered to be
+incorrect information within the
+meaning of the ‘‘Suspension of
+Payment’’ paragraph of the electronic
+funds transfer (EFT) clause of this
+contract.
+(d) Assignees.
+(1) The Contractor must not change
+the legal business name or address for
+EFT payments or manual payments, as
+appropriate, in the SAM record to
+reflect an assignee for the purpose of
+assignment of claims (see FAR part 32).
+Assignees must be separately registered
+in SAM.
+(2) Information provided to the
+Contractor’s SAM record that indicates
+payments, including those made by
+EFT, to an ultimate recipient other than
+that Contractor will be incorrect
+information within the meaning of the
+‘‘Suspension of Payment’’ paragraph of
+the EFT clause of this contract.
+(e) Unique entity identifier (UEI). The
+Contractor must ensure that its UEI is
+maintained throughout the life of the
+contract.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(f) Commercial and Government
+Entity (CAGE) code. The Contractor
+must ensure that the CAGE code is
+maintained throughout the life of the
+contract. To update a CAGE code, the
+Contractor must initiate the change by
+updating its SAM registration.
+(g) Communicating changes. The
+Contractor must communicate any
+change to its UEI or CAGE code to the
+Contracting Officer within 30 days after
+the change, so a modification can be
+issued to update the UEI or CAGE code
+on this contract. A change in the UEI
+does not necessarily require a novation.
+(End of clause)
+Alternate I (DATE). As prescribed in
+4.208(b)(2), replace paragraph (b) of the
+basic clause with the following
+paragraph (b):
+(b) Active registration.
+(1) If the Contractor was unable to
+register for Federal Government
+contracts in the System for Award
+Management (SAM) at https://
+www.sam.gov before award, the
+Contractor must register in SAM within
+30 days after contract award or at least
+three days before submitting the first
+invoice, whichever occurs first.
+(2) The Contractor must maintain an
+active Federal Government contracts
+registration in SAM during contract
+performance and through final payment
+under this contract. To maintain an
+active registration in SAM, the
+Contractor must review at least annually
+its registration in SAM and validate that
+the information is current, accurate, and
+complete.
+(3) The Contractor is responsible for
+the currency, accuracy, and
+completeness of the information
+provided within SAM, and for any
+liability resulting from the
+Government’s reliance on inaccurate or
+incomplete information. Updating SAM
+does not alter the terms and conditions
+of this contract and is not a substitute
+for a properly executed contractual
+document.
+52.204–14 Service Contract Reporting
+Requirements.
+
+As prescribed in 4.208(f)(2), insert the
+following clause:
+Service Contract Reporting
+Requirements (DATE)
+(a) Definition. As used in this clause—
+First-tier subcontract means a
+subcontract awarded directly by the
+Contractor to acquire supplies or
+services (including construction), other
+than those for commercial products or
+commercial services, for performing a
+prime contract. It does not include the
+Contractor’s supplier agreements with
+vendors, such as long-term
+
+PO 00000
+
+Frm 00072
+
+Fmt 4701
+
+Sfmt 4702
+
+arrangements for materials or supplies
+that benefit multiple contracts and/or
+the costs of which are normally applied
+to a contractor’s general and
+administrative expenses or indirect
+costs.
+(b) Requirement. The Contractor must
+report, according to paragraphs (c) and
+(d) of this clause, annually by October
+31, for services performed under this
+contract during the preceding
+Government fiscal year (October 1–
+September 30).
+(c) Report elements. The Contractor
+must report the following information:
+(1) Contract number and, as
+applicable, order number.
+(2) The total dollar amount invoiced
+for services performed during the
+previous Government fiscal year under
+the contract.
+(3) The number of Contractor direct
+labor hours expended on the services
+performed during the previous
+Government fiscal year.
+(4) Data reported by subcontractors
+under paragraph (f) of this clause.
+(d) Remedies. The Contractor must
+submit the information required in
+paragraph (c) of this clause in the
+System for Award Management (SAM)
+at https://www.sam.gov (see SAM User
+Guide). If the Contractor fails to submit
+the report in a timely manner, the
+Contracting Officer will exercise
+appropriate contractual remedies. In
+addition, the Contracting Officer will
+make the Contractor’s failure to comply
+with the reporting requirements a part
+of the Contractor’s performance
+information under the Federal
+Acquisition Regulation (FAR) part 42.
+(e) Review. Agencies will review
+Contractor-reported information for
+reasonableness and consistency with
+available contract information. If the
+agency believes that revisions to the
+Contractor’s reported information are
+warranted, the agency will notify the
+Contractor. The Contractor must revise
+the report, or put its reason in writing
+for the agency.
+(f) Subcontracts.
+(1) The Contractor must require each
+first-tier subcontractor with first-tier
+subcontract(s) each valued at or more
+than the thresholds at FAR 4.304(b), to
+provide the following detailed
+information to the Contractor in
+sufficient time to submit the report:
+(i) Subcontract number (including
+subcontractor name and unique entity
+identifier); and
+(ii) The number of first-tier
+subcontractor direct-labor hours
+expended on the services performed
+during the previous Government fiscal
+year.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

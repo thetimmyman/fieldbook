@@ -1,9 +1,9 @@
 //! Deterministic fuzz and contract verification for text extraction.
 //!
 //! **Responsibility.** Verifies that `ExtractionToml::parse`, `HtmlStrip::extract`,
-//! and `supplied_text` never panic on seeded random and byte-mutated inputs,
-//! validates extraction round-tripping, and asserts adapter conformance to the
-//! shared extractor contract.
+//! `HtmlEntities::extract`, and `supplied_text` never panic on seeded random and
+//! byte-mutated inputs, validates extraction round-tripping, and asserts adapter
+//! conformance to the shared extractor contract.
 //!
 //! **Rules.** Pure tests: no filesystem, clock, or environment access.
 
@@ -16,9 +16,10 @@ mod extractor_suite;
 #[path = "../../../tests/support/rng.rs"]
 mod rng;
 
-use fieldbook_core::extraction::methods::{HTML_STRIP, PLAIN};
+use fieldbook_core::extraction::methods::{HTML_ENTITIES, HTML_STRIP, PLAIN};
 use fieldbook_core::extraction::{
-    ExtractError, Extraction, ExtractionToml, Extractor, HtmlStrip, Plain, supplied_text,
+    ExtractError, Extraction, ExtractionToml, Extractor, HtmlEntities, HtmlStrip, Plain,
+    supplied_text,
 };
 use rng::Rng;
 
@@ -159,6 +160,69 @@ fn html_strip_never_panics_on_seeded_inputs() {
     check_html_strip_outcome(extractor.extract(&repeated_p, "html"));
 }
 
+fn check_html_entities_outcome(res: Result<Extraction, ExtractError>) {
+    match res {
+        Ok(extraction) => {
+            assert_eq!(extraction.method, HTML_ENTITIES);
+            for (idx, page) in extraction.pages.iter().enumerate() {
+                let expected_num = u32::try_from(idx + 1).unwrap_or(0);
+                assert_eq!(page.number, expected_num, "page numbers must start at 1");
+            }
+        }
+        Err(err) => {
+            let _ = format!("{err}");
+        }
+    }
+}
+
+#[test]
+fn html_entities_never_panics_on_seeded_inputs() {
+    let extractor = HtmlEntities;
+    let mut rng = Rng::new(4);
+
+    for i in 0..200usize {
+        let len = i % 129;
+        let bytes = rng.bytes(len);
+        check_html_entities_outcome(extractor.extract(&bytes, "html"));
+    }
+
+    const VALID_HTML: &str = "<html><body><p class=\"a>b\" title='x'>caf\u{e9} &rsquo; &mdash; &amp; &#x41; &unknown;</p><script>var s=\"<p>\";</script><!-- note --><div>end</div></body></html>";
+    let valid_bytes = VALID_HTML.as_bytes();
+
+    for idx in 0..valid_bytes.len() {
+        let mut flipped = valid_bytes.to_vec();
+        flipped[idx] ^= 0xff;
+        check_html_entities_outcome(extractor.extract(&flipped, "html"));
+
+        let mut deleted = Vec::with_capacity(valid_bytes.len().saturating_sub(1));
+        deleted.extend_from_slice(&valid_bytes[..idx]);
+        deleted.extend_from_slice(&valid_bytes[idx + 1..]);
+        check_html_entities_outcome(extractor.extract(&deleted, "html"));
+    }
+
+    let hostile_inputs: [&[u8]; 10] = [
+        b"<",
+        b"<a",
+        b"<a href=\"",
+        b"<!--",
+        b"<script>",
+        b"&#",
+        b"&#x",
+        b"&#99999999999;",
+        b"&",
+        b"&;",
+    ];
+    for hostile in hostile_inputs {
+        check_html_entities_outcome(extractor.extract(hostile, "html"));
+    }
+
+    let run_of_amp = vec![b'&'; 100_000];
+    check_html_entities_outcome(extractor.extract(&run_of_amp, "html"));
+
+    let repeated_entity = "&mdash;".repeat(10_000).into_bytes();
+    check_html_entities_outcome(extractor.extract(&repeated_entity, "html"));
+}
+
 fn check_supplied_outcome(res: Result<Extraction, ExtractError>) {
     match res {
         Ok(extraction) => {
@@ -227,6 +291,18 @@ fn extractor_refusals_match_adapter_contract() {
         } else {
             Err(format!(
                 "expected method {HTML_STRIP}, got {}",
+                extraction.method
+            ))
+        }
+    });
+
+    let html_entities = HtmlEntities;
+    extractor_suite::extractor_contract(&html_entities, "html", &vectors, &|extraction| {
+        if extraction.method == HTML_ENTITIES {
+            Ok(())
+        } else {
+            Err(format!(
+                "expected method {HTML_ENTITIES}, got {}",
                 extraction.method
             ))
         }

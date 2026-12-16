@@ -1,0 +1,44 @@
+3.3
+
+GUIDELINE 7: ESTABLISH AND MAINTAIN THE PERFORMANCE MEASUREMENT
+BASELINE
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2c
+Establish and maintain a time-phased budget baseline comprised of scope, schedule, and
+budget at the control account level. Budget for far-term efforts may be held in higher-level
+accounts until an appropriate time for allocation at the control account level. Initial budgets
+established for performance measurement are based on either internal management goals
+or the external customer-negotiated target cost, including estimates for authorized but
+undefinitized work.
+DoD Strategic Intent
+Purpose of Guideline: To create a time-phased, resourced plan against which the
+accomplishment of authorized work is measured. This plan must ensure resources for
+accomplishing the work are time-phased consistent with the planned work scope for all
+authorized work. This time-phased relationship between authorized work, time, and
+resources is referred to as the Performance Measurement Baseline (PMB).
+Management Value: The Government and the Contractor have a common reference point,
+the PMB, for discussing program progress and success. The accurate reporting of progress
+against a mutually recognized plan facilitates the implementation of actions by
+management to maintain or bring the program back on plan. The establishment of realistic
+budgets, directly tied to the authorized scope of work, is essential for each organization
+responsible for performing program effort. Additionally, the establishment and use of the
+PMB is indispensable to effective performance measurement and should be in place as
+early as possible after contract award or Authorization to Proceed (ATP).
+Intent of Guideline: The PMB is the time-phased budget plan against which actual
+performance is assessed. The Contract Budget Base (CBB) value used to establish the
+PMB is tied to the current value of the contract, including any Authorized Unpriced Work
+(AUW). Budgeting is the process of distributing or allocating cost targets to control
+accounts and (if appropriate) Summary Level Planning Packages (SLPPs) (see Figure 6:
+Budget Hierarchy).
+The PMB should be planned into Control Accounts (CAs) to the maximum extent, as
+practical. Since CA budgets and schedules also establish the constraints required for
+baseline control, care is exercised in the establishment of CA budgets to ensure a
+correlation between the scope involved and the amount of effort necessary to execute that
+scope given the resources authorized. Doing this should prevent inadvertent front-loading
+of the baseline.
+For future effort that cannot practically be identified to a control account, it is permissible
+to establish an SLPP above the control account level. Each SLPP has a responsible
+manager and identifies the associated scope, schedule, and budget (see Figure 7: Time-
+Phasing the PMB). Through a coding structure, SLPPs have unique identifiers (UIDs)
+Page 26 of 92
+

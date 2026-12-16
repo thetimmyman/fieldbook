@@ -1,0 +1,40 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(c) Overhead should-cost review. See PGI 215.405-70(c) for information on overhead
+should-cost reviews.
+215.406 Data to support proposal analysis.
+See PGI 215.406 for guidance on obtaining field pricing or audit assistance.
+215.408 Documentation.
+215.408-1 Prenegotiation objectives.
+Follow the procedures at PGI 215.408-1 for establishing prenegotiation objectives.
+215.408-2 Documenting the negotiation.
+Follow the procedures at PGI 215.408-2 for documenting the negotiation.
+215.470 Estimated data prices.
+(a) DoD requires estimated prices for data to evaluate the cost to the
+Government of data items in terms of their management, product, or engineering
+value.
+(b) When data are required to be delivered under a contract, include DD Form
+1423, Contract Data Requirements List, in the solicitation. See PGI 215.470(b) for
+guidance on the use of DD Form 1423.
+(c) Do not include a requirement for data in a contract that the contractor has
+delivered or is obligated to deliver to the Government under another contract or
+subcontract, and that the successful offeror identifies any such data required by the
+solicitation. However, where duplicate data are desired, the contract price shall
+include the costs of duplication, but not of preparation, of such data.
+SUBPART 215.5—UNSOLICITED PROPOSALS
+215.502 General.
+(d)(3) The guidance at FAR 15.502(d)(3) applies to commercial solutions
+openings.
+215.503-1 Scope of proposals.
+(a) The policy at FAR 15.503-1(a) applies to commercial solutions openings.
+PART 252—SOLICITATION PROVISIONS AND CONTRACT CLAUSES
+SUBPART 252.2—TEXT OF PROVISIONS AND CLAUSES
+252.215-7000 Reserved.
+252.215-7001 Reserved.
+
+Page 31 of 67
+

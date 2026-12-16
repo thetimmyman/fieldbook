@@ -1,0 +1,45 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(iii) To maintain an audit trail and permit verification of calculations, do not
+make the loss ratio adjustments by altering or replacing data on the contractor's
+original request for progress payment (SF 1443, Contractor's Request for Progress
+Payment, or computer generated equivalent).
+232.503-15 Application of Government title terms.
+(d) An administrative contracting officer (ACO) determination that the contractor's
+material management and accounting system conforms to the system criteria at
+252.242-7004(d)(7) constitutes the contracting officer approval requirement of FAR
+32.503-15(d). Prior to granting blanket approval of cost transfers between contracts, the
+ACO should determine that—
+(i) The contractor retains records of the transfer activity that took place in the
+prior month;
+(ii) The contractor prepares, at least monthly, a summary of the transfer
+activity that took place in the prior month; and
+(iii) The summary report includes as a minimum, the total number and dollar
+value of transfers.
+SUBPART 232.6—CONTRACT DEBTS
+232.602 Responsibilities.
+(b) Disbursing officers are those officials designated to make payments under a
+contract or to receive payments of amounts due under a contract. The disbursing officer
+is responsible for determining the amount and collecting contract debts whenever
+overpayments or erroneous payments have been made. The disbursing officer also has
+primary responsibility when the amounts due and dates for payment are contained in
+the contract, and a copy of the contract has been furnished to the disbursing officer with
+notice to collect as amounts become due.
+232.603 Debt determination.
+When transferring a case to the contract financing office, follow the procedures at PGI
+232.603.
+232.604 Demand for payment.
+When issuing a demand for payment of a contract debt, follow the procedures at PGI
+232.604.
+232.610 Compromising debts.
+Only the department/agency contract financing offices (see PGI 232.070(c)) are
+authorized to compromise debts covered by this subpart.
+232.611 Contract clause.
+(a) The Principal Director, Defense Pricing, Contracting, and Acquisition Policy,
+Office of the Under Secretary of Defense (Acquisition and Sustainment), may exempt
+the contracts in FAR 32.611(a)(2) through (5) and other contracts, in exceptional
+circumstances, from the administrative interest charges required by this subpart.
+Page 9 of 36
+

@@ -1,0 +1,45 @@
+3.5
+
+GUIDELINE 9: PLAN WORK PACKAGES AND/OR PLANNING PACKAGES
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2e
+Plan the authorized scope, schedule, and budget into work packages and/or planning
+packages. Determine budgets in terms of dollars, hours, or other measurable units such that
+the sum of all work package and planning package budgets equal the control account
+budget.
+DoD Strategic Intent
+Purpose of Guideline: To ensure control account work scope is decomposed into
+executable and measurable segments of work that are accomplished within the authorized
+control account period of performance (POP). To maintain the integrity of the Performance
+Measurement Baseline (PMB) the budgets of work packages and planning packages sum
+to the associated control account’s authorized Budget at Completion (BAC).
+Management Value: Work packages and planning packages contain authorized scope and
+budgets that include specific time-phased resource requirements in dollars, hours, or other
+measurable units. This provides program management insight into near-term and long-
+term resource requirements to ensure availability for proper execution. Material planning
+is accomplished in a manner which provides identification and classification to ensure
+effective management visibility.
+The work package and planning package budgets accurately summarize to the control
+account (scope, schedule, and budgets) and are the same value that is time-phased into
+work packages and planning packages. The benefit of proper summarization results in a
+program plan that correlates with the contract requirements and, therefore, provides a
+common reference point for Government-contractor discussions and accurate progress
+assessments. It avoids the over or under allocation of program budgets.
+Intent of Guideline: The control account is the management control point where program
+cost, schedule, and work scope requirements are integrated and managed. Control accounts
+are decomposed into work packages and planning packages, segregated by elements of
+cost. For the program manager to effectively manage execution of the program within
+budget and schedule constraints, discrete work packages are established and objectively
+measured. Work packages reflect the expected way the work is to be done and are a
+distinguishable subdivision of a control account, assignable to a single program
+organizational element. This is where the work is planned and technical progress is
+measured towards control account and program milestone completion. Work package and
+planning package quantities, sizes, and durations within a control account will vary subject
+to scope, internal management needs, and the size and complexity of the contract. Planning
+the work in manageable segments provides for more accurate performance status as task
+execution is measured at the working level. Through coding structures, work package(s)
+and planning package(s) have unique identifiers (UIDs) enabling inter-relationships
+between the budgeting, scheduling and cost accumulation processes which ensure correct
+assignment within a control account, charge number structure(s) (as applicable to work
+Page 32 of 92
+

@@ -1,0 +1,44 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+PART 215—CONTRACTING BY NEGOTIATION
+SUBPART 215.1—PRESOLICITATION AND SOLICITATION
+215.100 Scope.
+215.102 Structuring a request for proposals.
+See PGI 205.101-70 for use of the Solicitation Module within the Procurement
+Integrated Enterprise Environment.
+215.103 Developing a competitive source selection approach.
+215.103-70 Source selection approach when acquiring tents or other
+temporary structures.
+(a) When acquiring tents or other temporary structures for use by the Armed
+Forces, award contracts that provide the best value to the Government (section 368
+of the National Defense Authorization Act (NDAA) for Fiscal Year (FY) 2012 (Pub.
+L. 112-81)).
+(1) Temporary structures are nonpermanent buildings, including tactical
+shelters, nonpermanent modular or pre-fabricated buildings, or portable or
+relocatable buildings, such as trailers or equipment configured for occupancy (see
+also 246.270-2).
+(2) Determination of best value includes consideration of the total life-cycle
+costs of such tents or structures, including the costs associated with any equipment,
+fuel, or electricity needed to heat, cool, or light such tents or structures (see FAR
+7.103(a)(6) and PGI 207.104-70 (b)(1)(ii)).
+(b) The requirements of this section apply to any agency or department that
+acquires tents or other temporary structures on behalf of DoD (see FAR
+17.503(d)(2)).
+215.103-71 Tradeoff approach when acquiring fuel for overseas
+contingency operations.
+(a) Consider using a tradeoff approach as described at FAR 15.103-1 when
+conducting a source selection for the acquisition of fuel for an overseas contingency
+operation that is expected to exceed the simplified acquisition threshold (section 843
+of the NDAA for FY 2022 (Pub. L. 117-81)). Consider using the following evaluation
+factors for the acquisition:
+(1) Past performance.
+(2) Cost.
+(3) Anticorruption training.
+(4) Anticorruption compliance.
+
+Page 1 of 67
+

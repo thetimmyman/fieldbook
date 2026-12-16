@@ -1,0 +1,39 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+PGI 253.215 – Contracting by negotiation.
+PGI 253.215-70 – DD Form 1547, Record of Weighted Guidelines Application.
+(a) Use the DD Form 1547 as prescribed in DFARS 215.404-970 and PGI 215.404-970.
+(b) General instructions.
+(1) Report amounts as they relate to the price of the contract action without regard
+to funding status (e.g., amounts obligated).
+(2) Express all dollar values to the nearest whole value (e.g., $200,008.55 =
+$200,009).
+(3) Do not express percentages beyond the nearest thousandth (e.g., interest rate--
+8.257%).
+(4) Reserved.
+(5) Report an option amount for additional quantities as a separate contract action
+when exercised.
+(6) Even though fixed-price type contract actions are negotiated on the basis of total
+price, prepare the negotiation summary portion of the DD Form 1547 showing the
+contracting officer's best estimates of cost and profit.
+(7) For indefinite-delivery type contracts, prepare a consolidated DD Form 1547 for
+annual requirements expected to exceed the certified cost or pricing data threshold.
+(8) Prepare a consolidated DD Form 1547, if possible, when multiple profit rates
+apply to a single negotiation.
+(c) Specific instructions for completion of DD Form 1547.
+(1) BLOCK 1--REPORT NO. Enter the four-digit local control number followed by a
+dash and the last two digits of the fiscal year (e.g., 0004-06 for 4th action in fiscal year
+2006). Each field contracting office participating in profit reporting shall establish a control
+system for consecutively numbering completed DD Forms 1547. Always start with 0001 at
+the beginning of each fiscal year and always use four digits. This number will identify the
+specific DD Form 1547 in DoD's management information system and will be used for
+follow-up actions.
+(2) BLOCK 2--BASIC PROCUREMENT INSTRUMENT IDENTIFICATION NO.
+Enter the identifying contract number, or Procurement Instrument Identifier (PIID), assigned
+per PGI 204.201.
+Page 45 of 47
+

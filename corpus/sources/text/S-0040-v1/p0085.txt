@@ -1,0 +1,73 @@
+TERM
+CONTRACT
+PERFORMANCE
+REPORT (CPR)
+
+DEFINITION
+See reference (o)
+
+CONTRACT TARGET
+COST
+
+The program cost objective based on the negotiated contract cost, or the
+management goal value of the authorized work, plus the estimated cost of
+authorized unpriced work.
+
+CONTRACT WORK
+BREAKDOWN
+STRUCTURE (CWBS)
+
+See reference (o)
+
+CONTRACTOR
+
+An entity in private industry which enters into contracts with the
+government. In this guide, the word also applies to government-owned,
+government-operated activities which perform work on major defense
+programs.
+
+CONTROL ACCOUNT
+(CA)
+CONTROL ACCOUNT
+MANAGER (CAM)
+CONTROL ACCOUNT
+PLAN (CAP)
+COST ACCOUNTING
+STANDARDS (CAS)
+COST ACCOUNTING
+STANDARDS BOARD
+(CASB)
+COST ACCOUNTING
+STANDARDS BOARD
+(CASB) DISCLOSURE
+STATEMENT
+COST VARIANCE (CV)
+CRITICAL ACTIVITY
+CRITICAL PATH
+CRITICAL PATH
+ANALYSIS
+CURRENT PERIOD
+
+See reference (o)
+See reference (o)
+See reference (o)
+Requirements established by the CAS Board to ensure consistent and
+proper accounting for direct and indirect costs applied to government
+contracts.
+An independently established statutory Board. The Board has the
+exclusive authority to make, promulgate, and amend cost accounting
+standards and interpretations designed to achieve uniformity and
+consistency in the cost accounting practices governing the measurement,
+assignment, and allocation of costs to contracts with the United States (41
+U.S.C. 1501 et seq., formerly, 41 U.S.C. 422).
+A written description of a contractor's cost accounting practices and
+procedures.
+See reference (o)
+A discrete work package or planning package (or lower-level
+tasks/activities) that resides on the critical path.
+See reference (o)
+See reference (o)
+See reference (o)
+
+Page 85 of 92
+

@@ -1,0 +1,48 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(i) Insert the basic provision when submission of certified cost or pricing
+data is required to be in the FAR Table 15-1 format, or if it is anticipated, at the
+time of solicitation, that the submission of certified cost or pricing data may not be
+required.
+(ii) Insert the alternate I provision to specify a format for certified cost
+or pricing data other than the format required by FAR Table 15-1.
+(2) Insert the provision at 252.215-7011, Requirements for Submission of
+Proposals to the Administrative Contracting Officer and Contract Auditor, when
+using the basic or alternate of the provision at 252.215-7994 and copies of the
+proposal are to be sent to the ACO and contract auditor; and
+(3) Insert the provision at 252.215-7012, Requirements for Submission of
+Proposals via Electronic Media, when using the basic or alternate of the provision at
+252.215-7994 and submission via electronic media is required.
+(f) Insert the provision at 252.215-7013, Supplies and Services Provided by
+Nontraditional Defense Contractors, in all solicitations.
+(g) Insert the clause at 252.215-7014, Exception from Certified Cost or Pricing
+Data Requirements for Foreign Military Sales Indirect Offsets, in solicitations and
+contracts that contain the provision at 252.215-7994, Requirements for Certified
+Cost or Pricing Data and Data Other Than Certified Cost or Pricing Data, when it is
+reasonably certain that—
+(1) The contract is expected to include costs associated with an indirect
+offset; and
+(2) The submission of certified cost or pricing data or data other than
+certified cost or pricing data will be required.
+(h) Insert the clause at 252.215-7995, Program Should-Cost Review, in all
+solicitations and contracts for the development or production of a major weapon
+system (see PGI 215.405-70).
+(i) In lieu of the basic or Alternate I of the provision at 252.215-7994
+(DEVIATION 2026-O0048), insert the provision at 252.215-7988, Requirements for
+Certified Cost or Pricing Data and Data Other Than Certified Cost or Pricing Data
+Under the Program to Accelerate Contracting and Pricing Processes, in solicitations for
+contracts that have been approved in accordance with 215.403-72 to participate in
+the Program to Accelerate Contracting and Pricing Processes under 10 U.S.C. 3709.
+(j) In lieu of the basic, Alternate I, or Alternate IV of the clause at FAR 52.215-
+21, insert the clause at 252.215-7989, Requirements for Certified Cost or Pricing
+Data and Data Other Than Certified Cost or Pricing Data—Modifications—Under
+the Program to Accelerate Contracting and Pricing Processes, in solicitations and
+contracts that have been approved in accordance with 215.403-72 to participate in
+the Program to Accelerate Contracting and Pricing Processes under 10 U.S.C. 3709.
+
+Page 13 of 67
+

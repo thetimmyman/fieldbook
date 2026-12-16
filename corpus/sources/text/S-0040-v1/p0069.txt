@@ -1,0 +1,55 @@
+Management of risks/opportunities over the life cycle of a contract is an integral part of
+Earned Value Management (EVM). It allows for the execution of the contract within
+expectation of key stakeholders and program management. Risk/opportunity management
+considers the Integrated Master Schedule (IMS) which models the contract objectives,
+reflects a logical sequence of events, and considers identified cost and schedule
+risk/opportunities.
+The critical path, near critical paths, and driving paths are evaluated by program
+management to inform decisions regarding risk, schedule, and resource management (see
+Guidelines 5, 14, 18, and 20).
+At least annually, or more frequently if performance indicates that the current estimate is
+invalid, an assessment of the contract level EAC, also known as a comprehensive or
+bottom-up EAC, is accomplished. The CEAC provides program management assurance
+that all factors impacting the total cost to complete program objectives have been
+considered. The CEAC should have a degree of formality that is differentiated from the
+monthly EAC process. This should include, but not be limited to, ground rules and
+assumptions for the CEAC approach, an overall schedule for completing the CEAC,
+identification of documentation that will be used to update the EAC, and the final approval
+process. This is done by considering many of the same factors included in the monthly
+evaluation of the control account as well as:
+
+
+
+
+
+
+
+
+
+
+Evaluation of both direct and indirect performance to date efficiency achieved by
+performing organizations for completed work and comparing it to remaining budgets
+and scope of work.
+Assessment of commitment values for material to complete the remaining work.
+Evaluation of subcontractor assessments of cost to complete their efforts. For the major
+subcontracts, the prime contractor control account manager is responsible for ensuring
+timely and reliable EACs for situations when the subcontractor has not provided their
+most current information available.
+Assessment of rate and volume variance analysis when determining labor estimates to
+complete.
+Assessment of price and usage variance analysis when determining material estimates
+to complete.
+Incorporation of program risks/opportunities that have not yet been incorporated into
+the cost and schedule baseline.
+Facility improvements or other capital investments that may improve cost and schedule
+performance in the future.
+Estimation of future conditions to derive the most accurate estimates at completion
+(e.g., projected rate changes, process improvements that may result in reduced costs,
+or other economic factors that may impact future costs).
+
+Program managers and program finance evaluate the Variance at Completion (VAC) at the
+program level and identify drivers, impacts, corrective actions, and mitigation strategies to
+minimize future cost and schedule impacts (see Guideline 18).
+
+Page 69 of 92
+

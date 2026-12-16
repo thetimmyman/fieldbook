@@ -1,0 +1,292 @@
+59453
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+identification and explanation of them.
+When any of the costs in this column
+have already been incurred, describe
+them on an attached supporting
+schedule.
+(6) Enter the net cost of change, which
+is the cost of work added, less the net
+cost to be deleted. Column (5) minus
+
+deleted work less the cost of deleted
+work already performed. Column (2)
+minus Column (3) equals Column (4).
+(5) Enter your estimate for cost of
+work added by the change. When
+nonrecurring costs are significant, or
+when specifically requested to do so by
+the Contracting Officer, provide a full
+
+C. Price Revision/Redetermination
+
+Cutoff date
+
+Number of
+units
+completed
+
+Number of
+units to be
+completed
+
+Contract
+amount
+
+Redeter-
+mination
+proposal
+amount
+
+Difference
+
+Cost ele-
+ments
+
+Incurred
+cost—
+preproduction
+
+Incurred
+cost—com-
+pleted
+units
+
+Incurred
+cost—work
+in
+process
+
+Total in-
+curred cost
+
+Estimated
+cost to
+complete
+
+Estimated
+total cost
+
+Reference
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+(5)
+
+(6)
+
+(7)
+
+(8)
+
+(9)
+
+(10)
+
+(11)
+
+(12)
+
+(13)
+
+(14)
+
+(Use as applicable)
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Column (4) equals Column (6). When
+this result is negative, place the amount
+in parentheses.
+(7) Identify the attachment in which
+the information supporting the specific
+cost element may be found. (Attach
+separate pages as necessary.)
+
+Column and Instruction
+(1) Enter the cutoff date required by
+the contract, if applicable.
+(2) Enter the number of units
+completed during the period for which
+experienced costs of production are
+being submitted.
+(3) Enter the number of units
+remaining to be completed under the
+contract.
+(4) Enter the cumulative contract
+amount.
+(5) Enter your redetermination
+proposal amount.
+(6) Enter the difference between the
+contract amount and the
+redetermination proposal amount.
+When this result is negative, place the
+amount in parentheses. Column (4)
+minus Column (5) equals Column (6).
+(7) Enter appropriate cost elements.
+When residual inventory exists, the
+final costs established under fixed-
+price-incentive and fixed-price-
+redeterminable arrangements should be
+net of the fair market value of such
+inventory. In support of subcontract
+costs, submit a listing of all subcontracts
+subject to repricing action, annotated as
+to their status.
+(8) Enter all costs incurred under the
+contract before starting production and
+other nonrecurring costs (usually
+referred to as startup costs) from your
+books and records as of the cutoff date.
+These include such costs as
+preproduction engineering, special
+plant rearrangement, training program,
+and any identifiable nonrecurring costs
+such as initial rework, spoilage, pilot
+runs, etc. In the event the amounts are
+not segregated in or otherwise available
+from your records, enter in this column
+your best estimates. Explain the basis
+for each estimate and how the costs are
+charged on your accounting records
+(e.g., included in production costs as
+direct engineering labor, charged to
+manufacturing overhead). Also show
+how the costs would be allocated to the
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+units at their various stages of contract
+completion.
+(9) Enter in Column (9) the
+production costs from your books and
+records (exclusive of preproduction
+costs reported in Column (8)) of the
+units completed as of the cutoff date.
+(10) Enter in Column (10) the costs of
+work in process as determined from
+your records or inventories at the cutoff
+date. When the amounts for work in
+process are not available in your records
+but reliable estimates for them can be
+made, enter the estimated amounts in
+Column (10) and enter in Column (9)
+the differences between the total
+incurred costs (exclusive of
+preproduction costs) as of the cutoff
+date and these estimates. Explain the
+basis for the estimates, including
+identification of any provision for
+experienced or anticipated allowances,
+such as shrinkage, rework, design
+changes, etc. Furnish experienced unit
+or lot costs (or labor hours) from
+inception of contract to the cutoff date,
+improvement curves, and any other
+available production cost history
+pertaining to the item(s) to which your
+proposal relates.
+(11) Enter total incurred costs (Total
+of Columns (8), (9), and (10)).
+(12) Enter those necessary and
+reasonable costs that in your judgment
+will properly be incurred in completing
+the remaining work to be performed
+under the contract with respect to the
+item(s) to which your proposal relates.
+(13) Enter total estimated cost (Total
+of Columns (11) and (12)).
+(14) Identify the attachment in which
+the information supporting the specific
+cost element may be found. (Attach
+separate pages as necessary.)
+Subpart 15.5—Unsolicited Proposals
+15.500
+
+Scope.
+
+This subpart contains policies and
+procedures for the submission, receipt,
+evaluation, and acceptance or rejection
+of unsolicited proposals.
+
+PO 00000
+
+Frm 00049
+
+Fmt 4701
+
+Sfmt 4702
+
+15.501
+
+Definitions.
+
+As used in this subpart—
+Advertising material means material
+designed to acquaint the Government
+with a prospective contractor’s present
+products, services, or potential
+capabilities, or designed to stimulate the
+Government’s interest in buying such
+products or services.
+Commercial product or commercial
+service offer means an offer of a
+commercial product or commercial
+service that the vendor wishes to see
+introduced in the Government’s supply
+system as an alternate or a replacement
+for an existing supply item. This term
+does not include innovative or unique
+configurations or uses of commercial
+products or commercial services that are
+being offered for further development
+and that may be submitted as an
+unsolicited proposal.
+Contribution means a concept,
+suggestion, or idea presented to the
+Government for its use with no
+indication that the source intends to
+devote any further effort to it on the
+Government’s behalf.
+15.502
+
+General.
+
+(a) Purpose. Unsolicited proposals
+allow unique and innovative ideas or
+approaches developed outside the
+Government to be made available to
+Government agencies for use in
+accomplishing their missions.
+(b) Intent. Unsolicited proposals are
+offered with the intent that the
+Government will award a contract to the
+offeror for research and development
+(R&D) or other efforts supporting the
+Government mission. Only the
+cognizant contracting officer has the
+authority to bind the Government
+regarding unsolicited proposals.
+(c) Early communication. Preliminary
+contact with technical and other
+appropriate agency personnel before
+preparing a detailed unsolicited
+proposal or submitting proprietary
+information to the Government may
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

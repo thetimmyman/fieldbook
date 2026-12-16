@@ -1,0 +1,40 @@
+and 23). The prime contractor is responsible for planning and integrating material and
+subcontracted effort into the prime’s IMS. For information regarding how work packages
+and planning packages relate to IMS activities (see Guideline 9). Work packages and
+planning packages in the IMS have unique coding structures relatable and consistent with
+the data of each of the other sub-systems (see Guideline 4).
+Programs are often planned using inputs from a Manufacturing/Enterprise Resource
+Planning (M/ERP) System that include the detailed efforts (work orders, production orders,
+work bills, etc.) used to manage the procurement and assembly of material with the
+associated labor. These systems are inputs, not substitutes, of planning and scheduling the
+network schedule, IMS, with activities at the level commensurate with the size, risk and
+complexity of other predecessors and successors planned to manage the program. An
+analysis of material items is required to identify categories and material aggregation points
+to be tracked independently in the IMS (see Guideline 9). To support critical path analysis,
+the M/ERP integrates with the IMS, minimally at the work package level, through effective
+vertical and horizontal integration of network logic. An IMS contains end-to-end planning
+and scheduling of material with associated production labor for critical and driving path
+calculations (see Figure 5: Relationship between Integrated Master Schedule & M/ERP
+System).
+Schedule Visibility Tasks (SVTs) have no resources and provide management visibility
+into a timespan that may otherwise be modelled in the IMS with a lag or constrained
+milestone. An SVT is not part of the budgeted program scope in the PMB nor used to
+assess earned value performance. Examples of SVTs include wait time and Government
+review period. SVTs are clearly and consistently identified within the schedule. SVTs are
+controlled, assigned a responsible owner, and statused in accordance with Guideline 14.
+Schedule margin is an optional management method for accommodating schedule
+contingencies. Schedule margin tasks should be clearly identifiable. The schedule margin
+task duration can be substantiated with a risk management approach (i.e., risk register,
+Schedule Risk Assessment (SRA) results, or other risk assessment information). Schedule
+margin, if used, may only be represented in the schedule as the last task before key
+contractual events, significant logical integration/test milestones, end item deliverables,
+and/or contract completion, may not represent any specific scope or resources, and may
+not be used to assess earned value performance. Schedule margin tasks are intended to
+improve program management’s ability to accurately plan, forecast, and manage scheduled
+work.
+Risks and opportunity impacts are quantified in terms of probability, cost consequence(s),
+and/or schedule impacts as applicable (see Guidelines 20 and 23). Risk and/or opportunities
+that directly impact tasks/activities or milestones are identified in the IMS.
+
+Page 22 of 92
+

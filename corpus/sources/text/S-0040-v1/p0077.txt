@@ -1,0 +1,43 @@
+6.3
+
+GUIDELINE 26: CONTROL RETROACTIVE CHANGES
+EVMS Category: Revisions and Data Maintenance
+EIA Standard Guideline: 2.5c
+Control retroactive changes to records pertaining to work performed that would change
+previously reported amounts for actual costs, earned value, or budgets. Adjustments are
+made only for correction of errors, routine accounting adjustments, or effects of customer
+or management directed changes, including implementation of a single point adjustment.
+DoD Strategic Intent
+Purpose of Guideline: To ensure retroactive changes to previously reported data are
+limited to maintain the credibility of using data to project future cost and schedule
+performance. The changes should be limited to correction of errors, routine accounting
+adjustments, customer‐directed changes, definitization of contract actions, rate changes,
+economic price adjustments, or implementation of a single point adjustment (SPA).
+Management Value: Controlling retroactive changes to budgets or costs for completed
+work maintains the validity of historical Earned Value Management System (EVMS) cost
+and schedule variance trends and reflects true program performance. A stable baseline and
+performance information against that baseline are essential to both internal and external
+management if informed decisions are going to be made based on the analysis of the
+system-generated information. Establishment of internal controls over retroactive budget
+and performance adjustments will help maintain visibility of overall project variance from
+plan. Uncontrolled changes to the Performance Measurement Baseline (PMB) limit the
+ability to conduct predictive analysis.
+Intent of Guideline: Retroactive changes involve adjustments to previously reported
+values for Budgeted Cost for Work Scheduled (BCWS), Budgeted Cost for Work
+Performed (BCWP), or Actual Cost of Work Performed (ACWP) related to completed
+work (see Guideline 25). Retroactively changing data may be necessary under certain
+conditions (e.g., correction of errors, routine accounting adjustments, customer‐directed
+changes, definitization of contract actions, rate changes, economic price adjustments, or
+implementation of a SPA) and is controlled by the contractor’s formal change control
+procedures. These procedures must ensure existing cost and schedule variances are not
+arbitrarily eliminated. Adjustments resulting from definitization of contract actions should
+be limited to affected scope, schedule, and budgets. Retroactive adjustments to BCWS and
+BCWP due to rate changes are made at the discretion of the contractor. Adjustments to
+ACWP are made either retroactively or in the current period based on the contractor’s
+system description. Internal replanning of remaining portions of the PMB to account for
+significant changes in the anticipated rates is desirable, but not mandatory. This enables
+credible trend analysis for projecting future cost and schedule performance and accurate
+Estimates at Completion (EACs).
+
+Page 77 of 92
+

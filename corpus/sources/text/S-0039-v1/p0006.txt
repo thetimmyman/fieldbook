@@ -1,0 +1,83 @@
+CAM Chapter 9
+
+9-100 Administrative Procedures for Field Pricing Support **
+9-101 Introduction **
+This section establishes administrative procedures for managing field pricing support
+requests received from Procuring Contracting Officers (PCOs) and Administrative Contracting
+Officers (ACOs).
+9-102 Field Pricing Support Approach and Service Types **
+9-102.1 Approach and Independence **
+a. Field pricing support provides contracting officers with independent financial analysis
+to negotiate fair and reasonable contract prices. The contracting officer defines the requested
+scope of services, while DCAA determines the audit procedures necessary to satisfy professional
+standards. If the contracting officer requests an audit on parts of a proposal, the auditor should
+notify the contracting officer if risks in other parts of the proposal are identified that may warrant
+a full audit.
+b. Auditor Independence: Auditors must maintain professional independence at all times.
+While auditors collaborate with and advise procurement teams, auditors are prohibited from
+acting as formal members of Integrated Product Teams (IPTs) or participating in procurement
+decision-making.
+c. The following table provides a summary of the different types of services DCAA
+provides based on the required data to be submitted by the contractor.
+Contractor Data
+
+Service Type
+
+Scope of Work
+
+DCAA Output
+
+Audit of Complete
+Proposal
+
+Examination of full
+proposal based on
+acquisition
+regulations, cost
+principles, and CAS
+(if applicable).
+
+Audit report
+expressing an opinion
+(unqualified,
+qualified, adverse) or
+a disclaimer of
+opinion.
+
+Audit of Parts of
+Proposal
+
+Examination of
+specified cost
+elements based on
+acquisition
+regulations, cost
+principles, and CAS
+(if applicable).
+
+Audit report
+expressing an opinion
+(unqualified,
+qualified, adverse) or
+a disclaimer of
+opinion on parts
+audited.
+
+Agreed Upon
+Procedures
+
+Perform specific,
+predefined testing
+procedures agreed
+upon in advance with
+the requestor.
+
+Attestation report
+detailing factual
+findings (no opinion).
+
+Certified Cost or
+Pricing Data
+
+Page 6 of 28
+

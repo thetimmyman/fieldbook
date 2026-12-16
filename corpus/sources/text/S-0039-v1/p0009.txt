@@ -1,0 +1,59 @@
+CAM Chapter 9
+request to audit only direct material costs, but the auditor identifies risk areas in other
+cost elements such as direct labor or other direct costs.
+•
+
+Managing Time Constraints: If customer timelines prevent a complete proposal audit,
+coordinate alternative support options (e.g., parts of an audit based on risk factors,
+advisory services, or Agreed-Upon Procedures). If an acceptable solution cannot be
+reached, elevate the issue to DCAA management.
+
+•
+
+Missing Technical Input: Assess the impact of any missing or delayed technical
+specialist evaluations (e.g., DCMA engineering reports). If the absence of technical
+findings prevents obtaining sufficient evidence on costs considered material, include
+a scope limitation in the audit report.
+
+•
+
+IDIQ and Variation in Quantity (VIQ) Scope: For proposals involving multiple
+quantity ranges, coordinate with the PCO to ensure the audit scope covers
+representative quantity bands. Advise the contracting officer that evaluating only a
+single quantity tier or range creates risk by leaving potential pricing anomalies not
+examined.
+
+9-104 Subcontract Pricing in Prime Proposals **
+9-104.1 Prime Contractor Responsibility **
+a. Prime contractors and upper-tier subcontractors bear primary responsibility for
+evaluating lower-tier subcontractor proposals and flowing down certified cost or pricing data
+requirements:
+•
+
+Competitive Subcontracts: The contractor’s supporting data must demonstrate the
+degree and validity of competition achieved during source selection.
+
+•
+
+Noncompetitive Subcontracts: The contractor must obtain complete certified cost or
+pricing data from the subcontractor (when above the threshold and not meeting
+exceptions under FAR Part 15) and submit its own documented cost or price analysis
+with the prime proposal.
+
+b. If the auditor identifies a need for an assist audit of subcontract proposals based on risk
+factors or if the prime has not completed the required cost or price analysis, CAM Chapter 4
+provides guidance for the process for requesting audit assistance.
+9-104.2 Foreign Subcontracts and Reciprocal Agreements **
+When proposals include costs from a foreign entity, the auditor will coordinate early with
+the contracting officer to arrange for any required audit assistance of foreign subcontracts. The
+U.S. Government has entered into agreements for financial audit services with Canada, France,
+Germany, The Netherlands, and The United Kingdom. Pursuant to these agreements, pricing and
+audit services are performed by the respective Host Nation's audit agencies. If a proposal
+includes foreign subcontract costs subject to a reciprocal agreement and the need for an audit is
+identified due to risk factors, the auditor will exclude these costs from the scope of the audit and
+notify the contracting officer to request the audit through DCMA International.
+9-104.3 Interorganizational Transfers **
+Intercompany transfers between divisions, subsidiaries, or affiliates under common
+
+Page 9 of 28
+

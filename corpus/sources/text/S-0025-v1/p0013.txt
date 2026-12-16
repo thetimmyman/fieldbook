@@ -1,0 +1,42 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(C) Describe the management system and its application in terms of the
+EVMS guidelines;
+(D) Describe the proposed procedure for administration of the EVMS
+guidelines as applied to subcontractors; and
+(E) Describe the process the offeror will use to determine subcontractor
+compliance with EIA-748.
+(ii) The offeror must provide information and assistance as required by the
+Contracting Officer to support review of the plan.
+(iii) The offeror's EVMS plan must provide milestones that indicate when
+the offeror anticipates that the EVMS will be compliant with the guidelines in EIA-748.
+(b) If the offeror submits a proposal in an amount less than $100 million—
+(1) The offeror must submit a written description of the management procedures
+it will use and maintain in the performance of any resultant contract to comply with the
+requirements of the Earned Value Management System clause of the contract. The
+description must include—
+(i) A matrix that correlates each guideline in EIA-748 (current version at
+time of solicitation) to the corresponding process in the offeror's written management
+procedures; and
+(ii) The process the offeror will use to determine subcontractor compliance
+with EIA-748.
+(2) If the offeror proposes to use an EVMS that has been determined by the CFA
+to be in compliance with the EVMS guidelines in EIA-748, the offeror may submit a
+copy of the documentation of such determination instead of the written description
+required by paragraph (b)(1) of this provision.
+(c) The offeror must identify the subcontractors (or the subcontracted effort if
+subcontractors have not been selected) to whom the EVMS requirements will apply.
+The offeror and the Government will agree to the subcontractors or the subcontracted
+effort selected for application of the EVMS requirements. The offeror will be responsible
+for ensuring that the selected subcontractors comply with the requirements of the
+Earned Value Management System clause of the contract.
+(d) This provision does not apply to nontraditional defense contractors, as defined in
+DFARS 202.101.
+(End of provision)
+252.234-7999 Earned Value Management System. (DEVIATION 2026-O0011)
+As prescribed in 234.203-70(b), use the following clause:
+Page 10 of 16
+

@@ -1,0 +1,43 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(2) Annual reporting requirement. By November 30th of each year, departments
+and agencies must provide a report to the Office of the Principal Director, Defense Pricing,
+Contracting, and Acquisition Policy (Price, Cost and Finance), of all waivers granted during
+the previous fiscal year under FAR 15.403-2(b)(4) and DFARS 215.403-71(b)(1) for any
+contract, subcontract, or modification expected to have a value of $25 million or more. The
+annual report of waiver of TINA requirements shall include the following:
+(i) Title: Waiver of TINA Requirements.
+name.
+
+(ii) Contract number, including modification number, if applicable, and program
+(iii) Contractor name.
+(iv) Contracting activity.
+(v) Total dollar amount waived.
+(vi) Brief description of why the item(s) could not be obtained without a waiver.
+(vii) Brief description of the specific steps taken to ensure price reasonableness.
+(viii) Brief description of the demonstrated benefits of granting the waiver.
+
+(3) Waivers applicable to the Canadian Commercial Corporation. All contracts with
+the Canadian Commercial Corporation (CCC) are placed in accordance with the practices,
+policies and procedures of the Government of Canada covering procurement for defense
+purposes (see PGI 225.870). Contracting Officers may rely on the confirmation and
+endorsement of the offer from the Canadian Commercial Corporation at 225.870-3(a) as an
+endorsement of the cost/price as no more than would be charged to the Canadian
+government.
+(i) When 252.215-7990 or 252.215-7991 are included in a solicitation with the
+Canadian Commercial Corporation, the data required by paragraph (b)(i) and (ii), in concert
+with the confirmation and endorsement of the offer, is intended to meet the requirements of
+FAR 15.408-2 for documentation of fair and reasonable pricing.
+(ii) Support the Use of 252.215-7990 or 252.215-7991 in sole source
+acquisitions not meeting the threshold at 215.110-70(b)(1)(i)(A) or (b)(2)(i)(A) or competitive
+acquisitions at any dollar value with a determination and finding justifying the anticipated
+need for data other than certified cost or pricing data to determine a fair and reasonable
+price.
+(iii) When the need for additional data to establish a fair and reasonable price,
+specific data is anticipated, request the data in the solicitation using 252.215-7990.
+Page 11 of 47
+

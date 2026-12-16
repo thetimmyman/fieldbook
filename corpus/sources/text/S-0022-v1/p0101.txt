@@ -1,0 +1,45 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+64 to 69
+70 to 75
+76 or more
+
+2.40
+2.65
+2.90
+
+(iii) Example: A prospective contract has a performance period of 40 months
+with end items being delivered in the 34th, 36th, 38th, and 40th months of the contract. The
+average period is 37 months and the contract length factor is 1.15.
+(d) Facilities capital employed.
+(1) Description. This factor focuses on encouraging and rewarding capital
+investment in facilities that benefit DoD. It recognizes both the facilities capital that the
+contractor will employ in contract performance and the contractor's commitment to improving
+productivity.
+(2) Contract facilities capital estimates. Estimate the facilities capital cost of money
+and capital employed using—
+(i) An analysis of the appropriate Forms CASB-CMF and cost of money factors
+(48 CFR 9904.414 and FAR 31.205-10); and
+(ii) DD Form 1861, Contract Facilities Capital Cost of Money.
+(3) Use of DD Form 1861.
+(i) Purpose. The DD Form 1861 provides a means of linking the Form CASB-
+CMF and DD Form 1547, Record of Weighted Guidelines Application. It—
+(A) Enables the contracting officer to differentiate profit objectives for
+various types of assets (land, buildings, equipment). The procedure is similar to applying
+overhead rates to appropriate overhead allocation bases to determine contract overhead
+costs; and
+(B) Is designed to record and compute the contract facilities capital cost of
+money and capital employed which is carried forward to DD Form 1547.
+(ii) Completion instructions. Complete a DD Form 1861 only after evaluating
+the contractor's cost proposal, establishing cost of money factors, and establishing a
+prenegotiation objective on cost. Complete the form as follows:
+(A) List overhead pools and direct-charging service centers (if used) in the
+same structure as they appear on the contractor's cost proposal and Form CASB-CMF. The
+structure and allocation base units-of-measure must be compatible on all three displays.
+
+Page 32 of 47
+

@@ -1,0 +1,245 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+44.201–5
+
+Contract clauses.
+
+44.301–2
+
+(a)(1) Insert the clause at 52.244–2,
+Subcontracts, in solicitations and
+contracts, other than those for
+commercial products or commercial
+services, when contemplating—
+(i) A cost-reimbursement contract;
+(ii) A labor-hour, time-and-materials,
+or letter contract that exceeds the
+simplified acquisition threshold; or
+(iii) A fixed-price contract that
+exceeds the simplified acquisition
+threshold under which unpriced
+contract actions (including unpriced
+modifications or unpriced delivery
+orders) are anticipated.
+(2) If a cost-reimbursement contract is
+planned, for civilian agencies other than
+the Coast Guard and the National
+Aeronautics and Space Administration,
+use the clause with its Alternate I.
+(3) Use of this clause is not required
+in—
+(i) Fixed-price architect-engineer
+contracts; or
+(ii) Contracts for mortuary services,
+refuse services, or shipment and storage
+of personal property, when an agency-
+prescribed clause on approval of
+subcontractors’ facilities is required.
+(b) The contracting officer may insert
+the clause at 52.244–4, Subcontractors
+and Outside Associates and Consultants
+(Architect-Engineer Services), in
+architect-engineer contracts.
+(c) When contracting by negotiation,
+insert the clause at 52.244–5,
+Competition in Subcontracting, in
+solicitations and contracts, other than
+those for commercial products and
+commercial services, when the contract
+amount is expected to exceed the
+simplified acquisition threshold,
+unless—
+(1) A firm-fixed-price contract,
+awarded on the basis of adequate price
+competition or whose prices are set by
+law or regulation, is planned; or
+(2) A time-and-materials, labor-hour,
+or architect-engineer contract is
+planned.
+Subpart 44.3—Postaward
+44.301 Contractors’ purchasing systems
+reviews.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+44.301–1
+
+Objective.
+
+The objective of a contractor
+purchasing system review (CPSR) is to
+assess the efficiency and effectiveness
+with which the contractor spends
+Government funds and complies with
+Government policy when
+subcontracting. The review provides the
+basis for granting, withholding, or
+withdrawing approval of the
+contractor’s purchasing system.
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+Requirements.
+
+(a) The responsible contracting officer
+(see part 42 regarding delegation) must
+determine if a CPSR is needed based on
+factors such as the past performance of
+the contractor, and the volume,
+complexity and dollar value of
+subcontracts.
+(b) If a determination is made under
+paragraph (a) to conduct a CPSR, at least
+every three years the contracting officer
+must determine whether a CPSR is
+needed.
+(c) The contracting officer must
+monitor a contract to ensure that the
+contractor is effectively managing its
+purchasing program.
+(d) Surveillance must be
+accomplished in accordance with a plan
+developed by the contracting officer
+with the assistance of subcontracting,
+audit, pricing, technical, or other
+specialists as necessary. The plan
+should cover pertinent phases of a
+contractor’s purchasing system and
+pertinent operations that affect the
+contractor’s purchasing and
+subcontracting.
+44.301–3 Responsibilities for granting,
+withholding or withdrawing approval.
+
+The contracting officer is responsible
+for granting, withholding, or
+withdrawing approval of a contractor’s
+purchasing system, and must—
+(a) Approve a purchasing system only
+after determining that the contractor’s
+purchasing policies and practices are
+efficient and adequately protect the
+Government’s interests; and
+(b) Promptly notify the contractor in
+writing after granting, withholding, or
+withdrawing approval.
+44.301–4
+
+Notice.
+
+(a) The notice granting purchasing
+system approval must include—
+(1) Identification of the plant or plants
+covered by the approval;
+(2) The effective date of approval; and
+(3) A statement that system
+approval—
+(i) Applies to all Federal Government
+contracts at that plant to the extent that
+cross-servicing arrangements exist;
+(ii) Waives the contractual
+requirement for advance notification in
+fixed-price contracts, but not for cost-
+reimbursement contracts;
+(iii) Waives the contractual
+requirement for consent to subcontracts
+in fixed-price contracts and for specified
+subcontracts in cost-reimbursement
+contracts but not for those subcontracts,
+if any, selected for special surveillance
+and identified in the contract Schedule;
+and
+(iv) May be withdrawn at any time at
+the contracting officer’s discretion.
+
+PO 00000
+
+Frm 00053
+
+Fmt 4701
+
+Sfmt 4702
+
+59457
+
+(b) In certain circumstances, the
+contracting officer may require consent
+for certain subcontracts or classes of
+subcontracts even though the
+contractor’s purchasing system is
+approved. The system approval
+notification must identify the class or
+classes of subcontracts requiring
+consent. When sufficient weaknesses in
+a particular area of subcontracting are
+identified, requiring consent to
+subcontract provides the contracting
+officer additional visibility. See 52.244–
+2(d).
+44.301–5 Withholding or withdrawing
+approval.
+
+(a) The contracting officer must
+withhold or withdraw approval of a
+contractor’s purchasing system when
+major weaknesses exist or when the
+contractor is unable to provide enough
+information upon which to make an
+affirmative determination. The
+contracting officer may withdraw
+approval at any time based on a
+determination that the contractor’s
+purchasing system has deteriorated or to
+protect the Government’s interest.
+(b) When approval is withheld or
+withdrawn, the contracting officer must
+notify the contractor in writing within
+10 days after completing the review.
+The notice must specify the deficiencies
+that must be corrected to qualify the
+system for approval and request the
+contractor to furnish within 15 days a
+plan to correct the deficiencies. If the
+plan is accepted, the contracting officer
+must make a follow-up review as soon
+as the contractor notifies the contracting
+officer that the deficiencies have been
+corrected.
+(c) The contracting officer must
+withhold or withdraw approval when
+the contractor consistently does not
+comply with requirements.
+Subpart 44.4—Subcontracts for
+Commercial Products and Commercial
+Services
+44.401
+
+Definition.
+
+Subcontract, as used in this subpart,
+includes a transfer of commercial
+products or commercial services
+between divisions, subsidiaries, or
+affiliates of a contractor or
+subcontractor.
+44.402
+
+Requirements.
+
+(a) Preference. Require contractors
+and subcontractors to incorporate, to the
+maximum extent practicable,
+commercial products, commercial
+services, or nondevelopmental items as
+components of items supplied to the
+agency.
+(b) Flowdown. The clauses listed in
+the clause at 52.244–6, Subcontracts for
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

@@ -1,0 +1,53 @@
+CAM Chapter 9
+solely by sales or pricing data due to the lack of objective, measurable attestation criteria under
+current FAR standards; however, auditors can provide agreed-upon procedures to assist the CO,
+since this effort will vary from procurement, the auditors need to communicate with requestor to
+ensure an understanding of the agreed-upon procedures prior to starting the engagement.
+c. Auditors may perform examinations on proposals supported by cost data, with the volume
+and quality of data determining the resulting opinion type (unqualified, qualified, adverse, or
+disclaimer) using FAR Part 15 as a general guideline. Because an examination resulting in a
+disclaimer of opinion provides little value when insufficient cost data has been required, auditors
+must coordinate with the contracting officer prior to starting fieldwork to assess risk, evaluate the
+required data level, and help the contracting officer decide whether an examination, agreed-upon
+procedures, or advisory services best serve the procurement needs.
+d. The auditor will evaluate whether submitted other than certified cost or pricing data is
+adequate to perform an examination, recognizing that deficiencies may stem either from the
+contractor failing to meet solicitation requirements or from the contracting officer requesting
+insufficient data to perform an audit. Because regulations like FAR 15.4 provide general
+guidelines, the auditor must apply professional judgment to evaluate compliance, advising the
+contracting officer if the contractor failed to provide required information or recommending that
+the contracting officer solicit additional data to protect the Government’s interest.
+9-207 Reporting Results of Pricing Proposal Evaluations **
+Audit teams need to coordinate with the requestor prior to preparing the audit report to
+ensure the report addresses customer needs and maximize value of the audit results in the
+contracting officer’s negotiation objectives. Audit reports are to be prepared using the Agency
+report format and guidance provided in CAM Chapter 10 and related guidebooks.
+
+9-300 Cost Estimating and Proposal Compliance **
+9-301 Introduction **
+Auditors evaluate cost estimates to verify they provide a reliable, verifiable basis for contract
+pricing. The evaluation encompasses both the historical baseline data and the validity of forward-
+pricing projection models.
+9-302 Adequacy of Cost Accounting System for Preparation of Price Proposals **
+The contractor’s cost accounting system provides the primary baseline for price proposals.
+Accounting data used in developing estimated costs must be valid and reliable. For example, in
+an accounting system which provides for lot costing, inadequate controls over job lot cutoffs
+may result in inaccurate lot cost data. This type of error could produce inequitable results when
+lot cost trends are used in developing or evaluating costs for follow-on procurement. In
+evaluating a proposal, the auditor will consider that the system:
+•
+
+Accurately segregates direct costs from indirect expenses.
+
+•
+
+Accumulates actual costs using methods consistent with estimating practices.
+
+•
+
+Maintains internal controls that prevent systemic estimating errors.
+
+9-303 Contractor Estimating Methods and Procedures **
+Contractors use estimating methods designed by their accounting systems, historical
+Page 12 of 28
+

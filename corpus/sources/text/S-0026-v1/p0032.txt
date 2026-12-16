@@ -1,0 +1,46 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+interim cost vouchers directly related to the material weaknesses identified in the
+Contractor notification by a specified percentage that is at least 50 percent, but not
+authorize the Contractor to bill for any monies previously withheld until the
+Contracting Officer makes a determination in accordance with paragraph (f)(2)(i), (ii), or
+(iii) of this clause.
+(v) At any time after the Contracting Officer reduces or discontinues the
+withholding of progress payments and performance-based payments, or directs the
+Contractor to reduce or discontinue the payment withholding from billings on interim
+cost vouchers under this contract, if the Contracting Officer determines that the
+Contractor has failed to correct the material weaknesses identified in the Contractor's
+notification, the Contracting Officer will reinstate or increase withholding from progress
+payments and performance-based payments, and direct the Contractor, in writing, to
+reinstate or increase the percentage withheld on interim cost vouchers to the
+percentage initially withheld, until the Contracting Officer determines that the
+Contractor has corrected all material weaknesses as directed by the Contracting
+Officer’s final determination.
+(End of clause)
+252.242-7999 Accounting System Administration. (DEVIATION 2026-O0050)
+As prescribed in 242.7503, use the following clause:
+ACCOUNTING SYSTEM ADMINISTRATION
+(DEVIATION 2026-O0050) (MAR 2026)
+(a) Definitions. As used in this clause—
+“Acceptable accounting system” means a system that complies with the system criteria
+in paragraph (c) of this clause to provide reasonable assurance that—
+(1) Applicable laws and regulations are complied with;
+(2) The accounting system and cost data are reliable;
+(3) Risk of misallocations and mischarges are minimized; and
+(4) Contract allocations and charges are consistent with billing procedures.
+“Accounting system” means the Contractor’s system or systems for accounting methods,
+procedures, and controls established to gather, record, classify, analyze, summarize,
+interpret, and present accurate and timely financial data for reporting in compliance
+with applicable laws, regulations, and management decisions, and may include
+subsystems for specific areas such as indirect and other direct costs, compensation,
+billing, labor, and general information technology.
+“Material weakness” means a deficiency or combination of deficiencies in the internal
+control over information in contractor business systems, such that there is a reasonable
+possibility that a material misstatement of such information will not be prevented, or
+detected and corrected, on a timely basis. A reasonable possibility exists when the
+likelihood of an event occurring is—
+(1) Probable; or
+Page 30 of 32
+

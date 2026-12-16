@@ -1,0 +1,45 @@
+6.1
+
+GUIDELINE 24: INCORPORATE CUSTOMER DIRECTED CHANGES IN A TIMELY
+MANNER
+EVMS Category: Revisions and Data Maintenance
+EIA Standard Guideline: 2.5a
+Incorporate customer directed changes in a timely manner, documenting and reconciling
+the effects of such changes in scope, schedule, and budget. When incorporating a customer
+directed change prior to negotiation, plan the work based on the estimated value of the
+scope.
+DoD Strategic Intent
+Purpose of Guideline: To ensure authorized changes are accurately incorporated into the
+Contract Budget Base (CBB) and program schedule in a timely and systematic manner.
+Implementing a disciplined change control process assures that the CBB (Performance
+Measurement Baseline (PMB) plus Management Reserve (MR)) is up to date and that
+performance measurement data reflects all authorized work scope.
+Management Value: A properly maintained CBB is crucial to effective program
+management. The timely and accurate incorporation of contractual changes ensures that
+the information generated from the execution of the baseline plan provides an accurate
+picture of progress and facilitates appropriate management actions and decisions.
+Intent of Guideline: The timely and accurate incorporation of contractual changes into
+budgets and schedules in the PMB maintains the integrity of the baseline plan. Contractual
+changes should contain the most current rates as proposed to or approved by the cognizant
+Contracting Officer for planning purposes. Undistributed Budget (UB) is distributed to
+Summary Level Planning Packages (SLPPs) and control accounts in a timely manner
+following Authorization to Proceed (ATP) for a change order, letter contract, or
+negotiations and definitization of a contract action. Authorized changes are incorporated
+into schedules, budgets, work authorization documents, and other program documentation
+as needed to reflect the new work scope properly. This provides performance measurement
+data that accurately reflects the status of all currently authorized work. Any modification
+to the CBB or PMB includes the authorized work scope, period of performance, and
+associated budget. Incorporating customer-directed changes does not arbitrarily justify a
+decision to also implement a single point adjustment that eliminates existing cost and
+schedule variances (see Guideline 26). External changes resulting in a descope from the
+CBB are removed using the baseline rates of the affected scope.
+The changes to the CBB in the form of Authorized Unpriced Work (AUW) must accurately
+identify all authorized changes to the scope on contract. AUW scope and associated
+budgets should align to the proposed values without constraint of funding or Not-to-Exceed
+(NTE) limitations. Contractors develop a best estimate for the total cost of the new work
+scope for planning, scheduling, and budgeting purposes. Just as incrementally funded
+contracts should establish a CBB for the entire scope of work, the budget established for
+AUW must represent all the new scope of work identified in the AUW.
+
+Page 72 of 92
+

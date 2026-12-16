@@ -1,0 +1,46 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(iii) Data other than certified cost or pricing data necessary to permit a
+determination by the U.S. Contracting Officer that the proposed price is fair and
+reasonable [U.S. Contracting Officer to insert description of the data required in
+accordance with FAR 15.403-1].
+(c) As specified in 15.403-1(d), an offeror who does not comply with a
+requirement to submit data that the U.S. Contracting Officer has deemed necessary
+to determine price reasonableness or cost realism is ineligible for award unless the
+head of the contracting activity determines that it is in the best interest of the
+Government to make the award to that offeror.
+(End of provision)
+252.215-7991 Requirement for Submission of Data Other Than Certified
+Cost or Pricing Data—Modifications—Canadian Commercial Corporation.
+(DEVIATION 2026-O0048)
+As prescribed at 215.110-70(b)(2)(i), use the following clause:
+REQUIREMENT FOR SUBMISSION OF DATA OTHER THAN CERTIFIED COST
+OR PRICING DATA—MODIFICATIONS—CANADIAN COMMERCIAL
+(MAR 2026) CORPORATION (DEVIATION 2026-O0048)
+This clause, in lieu of FAR 52.215-21, applies only if award is to the Canadian
+Commercial Corporation.
+(a) Submission of certified cost or pricing data is not required.
+(b) Canadian Commercial Corporation shall obtain and provide the following for
+modifications that exceed the $150,000 [or higher dollar value specified by the U.S.
+Contracting Officer in the solicitation].
+(i) Profit rate or fee (as applicable).
+(ii) Analysis provided by Public Works and Government Services Canada to
+the Canadian Commercial Corporation to determine a fair and reasonable price
+(comparable to the analysis required at FAR 15.404).
+(iii) Data other than certified cost or pricing data necessary to permit a
+determination by the U.S. Contracting Officer that the proposed price is fair and
+reasonable [U.S. Contracting Officer to insert description of the data required in
+accordance with FAR 15.403-1].
+(End of clause)
+252.215-7992 Only One Offer. (DEVIATION 2026-O0048)
+As prescribed at 215.110-70(c), use the following provision:
+ONLY ONE OFFER (MAR 2026) (DEVIATION 2026-O0048)
+(a) Cost or pricing data requirements. After initial submission of offers, if the
+Contracting Officer notifies the Offeror that only one offer was received, the Offeror
+agrees to—
+Page 39 of 67
+

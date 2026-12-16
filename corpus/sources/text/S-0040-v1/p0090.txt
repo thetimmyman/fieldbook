@@ -1,0 +1,74 @@
+TERM
+RESPONSIBILITY
+ASSIGNMENT MATRIX
+(RAM)
+RESPONSIBLE
+ORGANIZATION
+RISK/OPPORTUNITY
+REGISTER
+ROLLING WAVE
+SCHEDULE
+SCHEDULE MARGIN
+SCHEDULE MARGIN
+TASK
+SCHEDULE RISK
+ASSESSMENT (SRA)
+SCHEDULE VARIANCE
+(SV)
+SCHEDULE VISIBILITY
+TASK (SVT)
+SINGLE POINT
+ADJUSTMENT (SPA)
+STATEMENT OF WORK
+(SOW)
+SUBCONTRACTOR
+SUMMARY LEVEL
+PLANNING PACKAGE
+(SLPP)
+SYSTEM DESCRIPTION
+(SD)
+TARGET COST
+TASK/ACTIVITY
+TIME-NOW
+TOTAL ALLOCATED
+BUDGET (TAB)
+UNDEFINITIZED WORK
+UNDISTRIBUTED
+BUDGET (UB)
+USAGE VARIANCE
+
+DEFINITION
+See reference (o)
+The organizational unit responsible for accomplishment of assigned work
+scope.
+A risk/opportunity management tool used by the program manager and
+program personnel that provides a means of recording and quantifying the
+identified risks/opportunities.
+See reference (o)
+A plan that defines when specified work is done to accomplish program
+objectives on time.
+See Schedule Margin Task
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+See reference (o)
+Contractual document that defines the work scope requirements for a
+program.
+An entity in private industry which enters into a contract with a prime
+contractor that has entered into a contract with the government.
+Subcontractor handling and the description of what constitutes a
+subcontractor (i.e., all suppliers may not be subcontractors) to the Prime
+should be documented in the EVM System Description.
+See reference (o)
+See reference (o)
+See Contract Target Cost.
+See reference (o)
+See reference (o)
+See reference (o)
+Authorized work for which a firm contract value has not been negotiated
+or otherwise determined.
+See reference (o)
+See reference (o)
+Page 90 of 92
+

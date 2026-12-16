@@ -1,0 +1,45 @@
+CAM Chapter 6
+
+(1) Labor Costs are supported by proper timekeeping, payroll, and personnel records, and
+internal controls over labor charging and allocation are adequate.
+(2) Materials were received, used, and accounted for in accordance with contract terms
+and internal controls over purchasing, receiving, inventory, and material issuance are adequate.
+(3) Indirect cost methods and bases used to allocate indirect costs are acceptable, indirect
+cost rate calculations and the application of those rates are accurate and consistent, and internal
+controls over indirect cost charging and allocation are adequate.
+(4) Other Direct Costs are supported by adequate documentation and internal controls
+over purchasing and cost charging are adequate.
+(5) Subcontract Costs are supported by appropriate documentation and comply with
+subcontract terms, internal controls over subcontract award, administration, and monitoring are
+adequate, and the Government is not paying excessive pass-through costs if the contracting
+officer determines the contractor does not provide “added value” to subcontracted work pursuant
+to FAR 52.215-22, 52.215-23, and 31.203(i).
+Additional information on the considerations and potential approaches to auditing each
+cost element is contained within the Incurred Cost Audits Guidebook, Incurred Subcontract &
+Inter-Organizational Guidebook, and Selected Areas of Cost Guidebook.
+6-107 Penalties on Expressly Unallowable Costs **
+Federal statutes and regulations impose penalties on contractors who include expressly
+unallowable costs in their final indirect cost rate proposals or claims for reimbursement under
+Government contracts. Expressly unallowable costs are those specifically identified as
+unallowable by law, regulation, or contract. These provisions ensure that only allowable costs are
+reimbursed under Government contracts and that contractors are held accountable for
+compliance with cost principles and regulations.
+a. Penalty provisions are established under 10 U.S.C. 3743 and 41 U.S.C. 4303, and
+implemented in FAR 42.508.
+b. By definition, a cost is expressly unallowable if the applicable cost principle states in
+direct terms that the cost is unallowable, leaving little room for interpretation.
+c. Contractors are responsible for affirmatively identifying and excluding expressly
+unallowable costs from their proposals and claims. Failure to do so may result in penalties.
+d. The Administrative Contracting Officer (ACO) determines whether a penalty should be
+assessed and issues a demand letter for the amount. The auditor is responsible for
+communicating all unallowable costs potentially subject to penalties to the ACO, regardless of
+materiality. The auditor has no authority to recommend or impose the penalty, recover it against
+subsequent public vouchers, or waive the penalty. This authority rests with the ACO.
+e. Penalties may include both a base penalty and an additional penalty if the contractor knew
+or should have known the costs were unallowable.
+f. Penalty provisions apply to costs included in final indirect cost rate proposals and do not
+flow down to subcontracts.
+g. Contractors are required to certify their proposals do not include expressly unallowable
+
+Page 6 of 7
+

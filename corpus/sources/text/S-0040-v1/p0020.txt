@@ -1,0 +1,51 @@
+3.1
+
+GUIDELINE 5: IDENTIFY INDICATORS TO MEASURE PROGRESS
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2a
+Identify, in the schedule, the physical products, milestones, technical performance goals,
+or other objective indicators that will be used to measure progress.
+DoD Strategic Intent
+Purpose of Guideline: To ensure program schedule(s) establish and maintain a relationship
+between technical achievement and progress statusing and provide objective performance
+data that accurately reflects the progress of the work.
+Management Value: A key feature of the vertically and horizontally integrated network
+schedule is that it establishes and maintains the relationship between technical achievement
+and progress statusing through time. Interim measures are defined as the detailed schedule
+is established to ensure performance is measured as objectively as possible. Timely and
+accurate progress assessments lead to better management visibility into program progress
+and may be early indicators of program problems and opportunities. Identifying objective
+criteria, linked to technical progress indicators, ensures performance assessments reflect
+the true technical performance of the program. Early visibility results in management
+ability to effect timely actions to adjust program directions.
+Intent of Guideline: Establishing contractually defined and internal milestones, as
+required, ensures that objective technical acceptance criteria remain consistent with the
+authorized work scope across the entire schedule hierarchy. Objective performance data,
+tied to technical milestones, provides management with accurate progress visibility and
+early indicators of program risks requiring corrective action. Identifying and selecting
+appropriate objective completion criteria, that will align with how technical performance
+will be accomplished, for each of the program’s key events, decision points, and milestones
+is essential for ensuring accurate schedule status and providing program management
+actionable information (see Guidelines 6 and 10).
+Attributes
+
+
+Objective program milestones aligned with the accomplishment of the program’s
+technical requirements and goals are determined in advance, documented, and used to
+plan and measure progress.
+
+Typical Work Products
+
+
+
+
+
+
+Internal schedules and/or Integrated Master Schedule
+Integrated Master Plan
+Contract and modifications
+Control account plan
+Documented technical performance goals
+
+Page 20 of 92
+

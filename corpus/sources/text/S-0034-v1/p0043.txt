@@ -1,0 +1,181 @@
+37592
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+been fully and satisfactorily
+accomplished.
+(11) Name and signature of the
+contracting officer.
+(12) Date.
+(c) When the statement is completed,
+the contracting officer must place—
+(1) The signed original in the
+contracting office contract file (or
+forwarded to the contracting office for
+placement in the files if the contract
+administration office is different from
+the contracting office); and
+(2) A signed copy in the appropriate
+contract administration file if
+administration is performed by a
+contract administration office.
+
+4.309–2 Contract closeout by the office
+administering the contract.
+
+(a)(1) The contract administration
+office must initiate administrative
+closeout of the contract after receiving
+evidence of its physical completion,
+except for contracts under paragraph
+(b)(1) of this section.
+(2) Except as provided in paragraph
+(a)(3) of this section, contract physical
+completion occurs when—
+(i)(A) The contractor has completed
+the required deliveries and the
+Government has inspected and accepted
+the supplies;
+(B) The contractor has performed all
+services and the Government has
+accepted these services; and
+(C) All option provisions, if any, have
+expired; or
+
+(ii) The Government has given the
+contractor a notice of complete contract
+termination.
+(3) Rental, use, and storage
+agreements physical completion occurs
+when—
+(i) The Government has given the
+contractor a notice of complete contract
+termination; or
+(ii) The contract period has expired.
+(4) At the start of this process, the
+contract administration office must
+review the contract funds status and
+notify the contracting office of any
+excess funds the contract administration
+office might deobligate.
+(b) Except as provided in paragraph
+(d) of this section, contract files should
+be closed according to Table 4–2.
+
+TABLE 4–2—TIME STANDARDS FOR CLOSING OUT CONTRACT FILES
+Files for:
+
+Should be:
+
+(1) Contracts using simplified acquisition procedures, except when
+using the fast payment procedures in part 32.
+(2)(i) Contracts using simplified acquisition procedures, and the fast
+payment procedures in part 32; or
+(ii) Firm-fixed-price contracts, other than those using simplified acquisi-
+tion procedures.
+(3) Contracts requiring settlement of indirect cost rates ..........................
+
+Considered closed when the invoice for the last deliverable has been
+paid.
+Closed within 6 months after the date on which the contracting officer
+receives evidence of physical completion.
+
+(4) All other contracts ...............................................................................
+
+(c) The closeout actions in paragraph
+(b) of this section may be modified to
+reflect the extent of administration that
+has been performed. Use quick closeout
+procedures (see part 42), when
+appropriate, to reduce administrative
+costs and to enable deobligation of
+excess funds.
+
+Closed within 36 months of the month in which the contracting officer
+receives evidence of physical completion.
+Closed within 20 months of the month in which the contracting officer
+receives evidence of physical completion.
+
+(d) Do not close a contract file if—
+(1) The contract is in litigation or
+under appeal; or
+(2) In the case of a termination, all
+termination actions have not been
+completed.
+
+4.310
+files.
+
+Storage, handling, and contract
+
+(a) Agencies must keep acquisition
+records according to Table 4–3. This
+requirement also applies to record
+copies stored on alternate media when
+original documents have been converted
+to alternate media for storage.
+
+TABLE 4–3—RETENTION PERIODS
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Record
+
+Retention period
+
+(1) Contracts (and related records or documents, including successful
+and unsuccessful proposals, except see paragraph (a)(2) of this sec-
+tion regarding contractor payrolls submitted under construction con-
+tracts.).
+(2) Contractor’s payrolls submitted under construction contracts accord-
+ing to Department of Labor regulations (29 CFR 5.5(a)(3)), with re-
+lated certifications, anti-kickback affidavits, and other related records.
+(3) Unsolicited proposals not accepted by a department or agency .......
+(4) Files for canceled solicitations ............................................................
+(5) Other copies of procurement file records used for administrative
+purposes.
+(6) Data submitted to SAM Contract Awards Management. Electronic
+data file maintained by fiscal year, containing unclassified records of
+all procurements exceeding the micro-purchase threshold, and infor-
+mation required under 4.302.
+(7) Investigations, cases pending or in litigation (including protests), or
+similar matters (including enforcement actions).
+(8) Contracts involving Small Business Innovation Research/Small
+Business Technology Transfer data rights which include the clause
+at 52.227–30.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+PO 00000
+
+Frm 00044
+
+Fmt 4701
+
+6 years after final payment.
+
+3 years after contract completion unless contract performance is the
+subject of an enforcement action on that date (see paragraph (a)(7)
+of this section).
+Retain according to agency procedures.
+6 years after cancellation.
+When business use ceases.
+6 years after submittal to SAM Contract Awards Management.
+
+Until final clearance or settlement, or, if related to a document identi-
+fied in paragraphs (a)(1) through (6) of this section, for the retention
+period specified for the related document, whichever is later.
+20 years after contract award, or at the end of the protection period as
+specified in 52.227–30 as it appears in the contract, whichever is
+later.
+
+Sfmt 4702
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

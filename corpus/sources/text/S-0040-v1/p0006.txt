@@ -1,0 +1,45 @@
+DFARS 234.2 (Reference (h)) requires contractors to use an EVMS that is compliant with the 27
+Guidelines. When DoD is the Cognizant Federal Agency, the Defense Contract Management
+Agency (DCMA) is responsible for determining EVMS compliance. The procuring contracting
+officer does not retain this function. (DFARS Subpart 242.302 (a)(S-71), (Reference (k)). As
+structured within the DoD, the Navy Supervisor of Shipbuilding (SUPSHIP) has the responsibility
+and authority to conduct EVMS ongoing compliance activities, and the requirement to coordinate
+with DCMA, Naval Sea Systems Command (NAVSEA) headquarters, and other stakeholders, for
+the contracts under the SUPSHIP’s cognizance. For contracts issued by an Intelligence
+Community (IC) Agency, the compliance responsibility resides with the IC Agency applying its
+acquisition authority. In accordance with Under Secretary of Defense Memorandums (References
+(l) and (m)), DoD Components in the IC are exempt from delegating EVMS review authorities to
+DCMA.
+1.3
+
+EVMS COMPLIANCE
+A properly implemented EVMS will provide internal controls with documented, formal program
+management processes for managing acquisition within the DoD as required. These controls and
+processes will ensure both contractor and government program managers, as well as other
+government stakeholders, receive contract performance data that:
+ Relates time-phased budgets to corresponding scope of work.
+ Objectively measures work progress.
+ Reflects achievement of program objectives within budget, on schedule, and within
+technical performance parameters.
+ Allows for informed decisions and corrective action.
+ Is timely, accurate, reliable, and auditable.
+ Supplies managers at all levels with appropriate program status information.
+ Is derived from the same EVMS the contractor uses to manage the contract.
+ Enable timely and reliable Estimates at Completion (EAC).
+The contractor’s business processes should include the routine use of generally accepted
+management best practices and typical business management systems. Adding the EVM
+requirement to established program management business disciplines should not necessitate a
+major reorganization or refitting of current processes. Contractors are expected to implement an
+EVMS by leveraging existing management processes and tools already used to conduct business.
+The DoD requires formal documentation of the management system and processes (i.e., tools,
+techniques, and procedures) used by the contractor’s program management staff. To address this
+requirement, the contractor maintains a stand-alone EVM System Description (SD) or a set or
+series of integrated process descriptions/procedures that describe their approach to a compliant
+EVMS. This documentation will describe how the contractor’s business processes, and associated
+data/work products, meet the intent of the 27 Guidelines. The typical work products identified in
+this guide summarize the type of documentation or system inputs/outputs needed for, or resulting
+from, the integration of subsystems and processes that a contractor may use to manage their
+programs effectively.
+
+Page 6 of 92
+

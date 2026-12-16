@@ -1,0 +1,46 @@
+CAM Chapter 9
+Auditors, collaborating with Government technical specialists, should examine blueprints,
+operation sheets, and specifications to adjust historical data for technological modernization,
+manufacturing process improvements, or design modifications. In evaluating discrepancies, the
+auditor must identify the root causes of historical variances between estimated and actual costs,
+such as careless data collection, design changes, overtime premiums, estimator bias, cost
+"padding," or the misapplication of learning curve models, to ensure only realistic, well-
+supported labor hours are accepted.
+9-504 Direct Labor Hours Based on Technical Data **
+a. In a proposal basis of estimates, technical data consists of non-accounting engineering,
+manufacturing, and operational documentation used to support and quantify the number of direct
+labor hours required to perform a task, especially when historical cost accounting data is
+unavailable or insufficient. The primary regulatory requirements for evaluating direct labor hour
+estimates based on technical data are in CAS 401 (Consistency in Estimating, Accumulating, and
+Reporting Costs) and CAS 402 (Consistency in Allocating Costs Incurred for the Same Purpose).
+These standards require that a contractor's methods for estimating labor hours must be consistent
+with how they actually accumulate and record those costs.
+b. The auditor's primary responsibility is to evaluate the reasonableness of a contractor's
+direct labor hours estimate, which often requires looking beyond accounting data to technical and
+engineering information. In such cases, auditors should coordinate with Government technical
+personnel or other specialists whenever the evaluation involves non-accounting subjects like
+production plans or engineering complexity. The auditor is responsible for identifying the need
+for a specialist, requesting assistance, and incorporating the results into the audit.
+9-505 Direct Labor Rates **
+a. Direct labor cost estimates may be proposed using expected individual rates or average
+labor rates, developed either per proposal or pre-established across multiple proposals. Because
+contractors vary widely in how they group labor grades, production departments, and
+commercial versus government operations, the evaluation of these rates must account for actual
+working conditions. In particular, when salaried employees consistently work in excess of the
+standard 8-hour day or 40-hour week, estimated hourly labor rates should reflect the total
+expected annual hours.
+b. Under FAR uncompensated overtime, defined as hours worked without extra pay beyond a
+40-hour week by FLSA-exempt direct charge employees, must be explicitly identified on labor-
+hour service proposals exceeding the simplified acquisition threshold. Contractors proposing
+uncompensated overtime are required to calculate adjusted hourly rates, maintain consistency
+between estimating and accounting accumulation practices, provide their uncompensated
+overtime policy, and support the Contracting Officer's risk assessment regarding realistic rates
+and performance risk.
+c. Auditors verify compliance with these regulatory mandates. If a contractor proposes
+uncompensated overtime without disclosing the specific hours and calculated adjusted rates, or
+fails to submit its uncompensated overtime policy with the proposal, the auditor should
+immediately notify the Contracting Officer of the noncompliance.
+9-505.1 Individual Employee Labor Rates **
+Use of individual rates is appropriate when specific, known employees with unique skills
+Page 18 of 28
+

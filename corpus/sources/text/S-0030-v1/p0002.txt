@@ -1,0 +1,225 @@
+56062
+
+Federal Register / Vol. 91, No. 168 / Tuesday, September 1, 2026 / Rules and Regulations
+
+lotter on DSK8BHNXB4PROD with RULES1
+
+B. Summary of Public Comments
+The Board received three sets of
+public comments to the NPRM; two
+from industry associations and one from
+a consulting firm. All commentors
+agreed with the provisional decision to
+rescind CAS 407 and were supportive of
+the Board’s progress with CAS to GAAP
+conformance. Specific comments and
+discussion are detailed below.
+Comment: One commentor believes
+the Board has not gone far in enough in
+conformance because it proposes to
+retain certain limited requirements
+around the concept of the production
+unit. However, the other two
+commentors concur with the Board’s
+conclusion that GAAP does not address
+the concept of the production unit and
+agree with the Board’s decision to retain
+these requirements in CAS 418.
+Response: The Board considered all
+current GAAP requirements and
+concluded that full adoption of GAAP
+does not provide adequate protection of
+the Government’s interest. Retaining the
+requirements for accounting at the
+production unit level is necessary to
+ensure homogeneity while still
+providing contractors flexibility in
+setting and revising direct material and/
+or direct labor standards based on
+individual needs and circumstances.
+The Board, therefore, has not adopted
+the suggestion to rescind 407 in its
+entirety.
+Comment: One commentor expressed
+concern that the Board appears to be
+expanding the ‘‘disclosure and
+consistency in cost accounting
+practices’’ to all GAAP accounting
+practices. The example given by the
+commentor was a contractor changing
+its inventory practices from first-in-first-
+out (FIFO) to last-in-first-out (LIFO).
+Response: As noted in the NPRM, the
+Board is streamlining CAS 407 where
+reliance on existing standards and
+GAAP provides adequate protection of
+the Government’s interests. A change
+from FIFO to LIFO would need to be
+disclosed by the contractor as this is a
+requirement for the Disclosure
+Statement (CASB DS–1) section 2.2.2.
+Furthermore, 41 U.S.C. 1502(f)(1) covers
+the disclosure in writing of all cost
+accounting practices, including methods
+of distinguishing direct costs from
+indirect costs and the basis used for
+allocating indirect costs. The Board is
+not expanding the disclosure
+requirement, but simply highlighting
+that these disclosures are already
+required under 41 U.S.C. 1502(f)(1).
+Comment: One commentor suggested
+that the elimination of CAS 407 could
+result in a change to a contractor’s
+disclosed cost accounting practice since
+
+VerDate Sep<11>2014
+
+15:53 Aug 31, 2026
+
+Jkt 268001
+
+GAAP allows for additional
+methodologies not prescribed under
+CAS 407 and believes that these changes
+should be deemed ‘‘required’’ or
+‘‘desirable’’ under CAS 9903.201–6.
+Response: While GAAP may allow for
+additional methodologies, all currently
+compliant CAS 407 practices are also
+currently compliant with GAAP and
+therefore, any current or future changes
+related to standard costing of direct
+material or labor and the treatment of
+variances would be considered
+unilateral as defined in 9903.201–
+6(b)(2). The Board, therefore, rejects the
+suggestion that any change should be
+deemed required or desirable.
+III. Expected Impact of the Rule
+This final rule is deregulatory in
+furtherance of 41 U.S.C. 1501(c), which
+requires the Board ensure that the Cost
+Accounting Standards used by
+contractors rely, to the maximum extent
+practicable, on commercial standards
+and accounting practices and systems.
+In addition, 41 U.S.C. 1501(c) requires
+the Board to eliminate or conform CAS
+requirements, where practicable, to
+GAAP. This final rule eliminates 12 of
+the 16 individual requirements
+contained in CAS 407, retaining only
+the minimal content the Board
+identified as needed to protect the
+Government’s interest by moving it to
+another standard. This eliminates the
+need for a separate CAS standard
+addressing standard costs for direct
+material and direct labor. This final rule
+will result in the removal of almost
+2,000 words of unnecessary regulatory
+text currently in place in this standard.
+Reliance on a contractor’s disclosed
+GAAP practices for CAS purposes
+significantly reduces the regulatory
+footprint associated with CAS and
+places reliance on commercial
+accounting practices under GAAP
+consistent with 41 U.S.C. 1501(c).
+These changes, as finalized, are
+expected to reduce burden for
+contractors, external auditors,
+government auditors, and oversight
+functions by reducing duplicative
+compliance requirements. These
+changes individually and in conjunction
+with the Board’s ongoing broader CAS
+to GAAP conformance efforts and
+modernization of the CAS programmatic
+requirements are expected to simplify
+CAS administration and reduce barriers
+to entry for non-traditional contractors
+including new mid-size entities who no
+longer qualify as small businesses.
+These actions should increase
+competition in federal contracting.
+
+PO 00000
+
+Frm 00062
+
+Fmt 4700
+
+Sfmt 4700
+
+IV. Regulatory Flexibility Act
+CAS Board rules do not impact small
+entities within the meaning of the
+Regulatory Flexibility Act 5 U.S.C. 601–
+612. Contracts and subcontracts with
+small business concerns are exempted
+from all CAS requirements.
+V. Executive Orders 12866, 13563, and
+14192
+Executive Orders (E.O.s) 12866 and
+13563 direct agencies to assess all costs
+and benefits of available regulatory
+alternatives and, if regulation is
+necessary, to select regulatory
+approaches that maximize net benefits
+E.O. 13563 emphasizes the importance
+of quantifying both costs and benefits, of
+reducing costs, of harmonizing rules,
+and of promoting flexibility. OMB’s
+Office of Information and Regulatory
+Affairs (OIRA) has determined that this
+is a significant regulatory action under
+section 3(f) of E.O. 12866, Regulatory
+Planning and Review, dated September
+30, 1993, and OIRA has reviewed this
+rule under E.O. 12866. This rule is
+deregulatory action under E.O. 14192
+based on the discussion in the
+‘‘Expected Impact of the Rule’’ section.
+VI. Paperwork Reduction Act
+The Paperwork Reduction Act, Public
+Law 96–511, does not apply to this final
+rule because this rule imposes no
+paperwork burden on offerors, affected
+contractors and subcontractors, or
+members of the public that requires the
+approval of OMB under 44 U.S.C. 3501,
+et seq.
+List of Subjects in 48 CFR 9903 and
+9904
+Cost accounting standards,
+Government procurement.
+Kevin R. Rhodes,
+Administrator, Office of Federal Procurement
+Policy, and Chair, Cost Accounting Standards
+Board.
+
+For the reasons set forth in the
+preamble, the Office of Management and
+Budget is amending chapter 99 of title
+48 of the Code of Federal Regulations as
+set forth below:
+PART 9903—CONTRACT COVERAGE
+■ 1. The authority citation for part 9903
+
+continues to read as follows:
+Authority: Public Law 111–350, 124 Stat.
+3677, 41 U.S.C. 1502.
+
+Subpart 9903.3—CAS Rules and
+Regulations
+■ 2. In § 9903.301(a):
+■ a. Revise the definition for ‘‘Actual
+
+cost’’;
+
+E:\FR\FM\01SER1.SGM
+
+01SER1
+

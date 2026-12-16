@@ -1,0 +1,42 @@
+5.4
+
+GUIDELINE 20: UPDATE ESTIMATES AT COMPLETION FOR CONTROL
+ACCOUNTS AND SUMMARY LEVEL PLANNING PACKAGES
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4d
+Using the results of control account variance analysis and indirect performance
+evaluations, update the control account estimates at completion to reflect future resource
+requirements to complete the remaining authorized work and, by comparing to budgets,
+calculate the variance at completion.
+DoD Strategic Intent
+Purpose of Guideline: To ensure estimates of the cost to complete the remaining
+requirements for Control Accounts (CAs) and Summary Level Planning Packages (SLPPs)
+are reassessed monthly. Estimates to Complete (ETCs) are time-phased in accordance with
+the expected completion dates and remaining authorized work.
+Management Value: Timely, accurate, reliable, and auditable estimates support the
+Government’s ability to sufficiently execute the program and enhance internal
+management’s visibility into critical resource requirements (e.g., funding, labor resources,
+facilities, etc.). A properly established and maintained Estimate at Completion (EAC)
+ensures continuing visibility into the resource requirements needed to mitigate cost and
+schedule issues, risks, or opportunities which contribute to program success for both the
+Government and the Contractor.
+Intent of Guideline: Developing the SLPP or Control Account level EAC is a critical part
+of program management as it provides insight into future resource requirements when a
+program is experiencing deviations from the baseline plan. The EAC is based on the Actual
+Cost of Work Performed (ACWP) to date plus the ETC for the remaining authorized work.
+At a minimum, direct costs are collected at the control account (see Guideline 15). EACs
+are not constrained by funding, negotiated contract costs, or factored budgets (see
+Guideline 25).
+Control Account Managers and SLPP managers review CA and SLPP EACs monthly. The
+CAMs update the monthly EAC based upon the monthly cycle of variance analysis, trends,
+schedule status, progress assessments, and resources. This includes assessing work
+package progress to date (see Guideline 14), reviewing the monthly ACWP (see Guideline
+15), and evaluating the type and quantity of resources required to complete the authorized
+remaining work in the control account. It is important to note that even though a control
+account or SLPP manager may not see a need to modify future resources projections,
+maintaining an EAC is considered an update. Effectively maintaining the CA and SLPP
+EACs provides program management with timely, accurate, reliable, and auditable inputs
+into the Management EAC (see Guideline 23).
+
+Page 63 of 92
+

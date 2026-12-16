@@ -1,0 +1,230 @@
+lotter on DSK8BHNXB4PROD with RULES1
+
+42140
+
+Federal Register / Vol. 91, No. 129 / Wednesday, July 8, 2026 / Rules and Regulations
+
+whether a specific standard exists.
+These contract clauses implement the
+disclosure requirements of 41 U.S.C.
+1502(f)(1) and provide for the
+contractor, not the Government, to bear
+cost increases that result from changes
+to the contractor’s cost accounting
+practices, as required by 41 U.S.C.
+1502(f)(2). Furthermore, contractors
+currently subject to CAS 404 are those
+subject to full coverage and will
+continue to be subject to the CAS
+allocation standards. CAS allocation
+standards address areas required to
+adequately protect the Government’s
+interest that are not covered by GAAP,
+such as allocation of indirect costs to
+contracts.
+In summary, the Board has concluded
+that CAS 404, with the exception of
+CAS 404–50(d)(1), has become
+unnecessary to protect the
+Government’s interests, which may be
+achieved through reliance on GAAP, the
+CAS consistency standards, and the
+CAS allocation standards. Therefore, the
+Board is rescinding CAS 404 while
+retaining the requirements from CAS
+404–50(d)(1) by relocating them to a
+new paragraph 9904.405–40(g). The new
+paragraph will also include the retained
+requirements from CAS 409 discussed
+in Section IV below.
+This action is consistent with the
+Board’s statutory duties and guiding
+principles for conforming CAS to GAAP
+because it rescinds CAS content to
+minimize the burden on contractors,
+while protecting the interests of the
+Government. Furthermore, rescinding
+CAS 404 aligns with the guiding
+principle to rely on coverage in GAAP
+when it would promote uniformity and
+consistency in cost accounting without
+bias or prejudice to the Government or
+contractors.
+As noted in the NPRM, the Board did
+not identify any instance where the
+recission of CAS 404 would result in a
+change to a contractor’s disclosed cost
+accounting practices for government
+contracts. With the noted exception of
+CAS 404–50(d)(1), which is being
+retained, the current CAS 404
+requirements are nearly identical to
+GAAP. The Board expects that
+contractors would continue to follow
+their existing practices as they would
+continue to be compliant with both CAS
+and GAAP. Because the rescission of
+most of CAS 404 should not require a
+change in contractor cost accounting
+practices, the Board does not expect that
+the promulgation of this rule would
+justify treating a change a contractor
+makes related to capitalization of the
+acquisition costs of tangible assets as a
+‘‘required change’’ within the meaning
+of CAS 9903.201–6(a). As discussed
+
+VerDate Sep<11>2014
+
+15:55 Jul 07, 2026
+
+Jkt 268001
+
+further in the discussions of public
+comments, respondents did not identify
+any instances in which such treatment
+would be appropriate.
+B. Summary of Public Comments CAS
+404
+The Board received four sets of public
+comments regarding the NPRM: two
+from industry associations and two from
+individuals. Comments generally agreed
+with the Board’s provisional
+conclusions in the NPRM. Specific
+comments and discussion are detailed
+below.
+Comment: One commenter believes
+the Board has not gone far enough to
+conform to GAAP because it proposed
+to retain CAS 404–50(d)(1). In contrast,
+another commenter viewed the Board’s
+proposed rescission of any CAS
+standard as going too far. The
+commenter does not believe rescission
+of any standard is necessary for
+conformance to GAAP. Response: In
+carrying out the duties required by 41
+U.S.C. 1501(c), the Board has
+considered the factors in 41 U.S.C.
+1502(c)(2) and concluded that
+rescinding CAS 404 and retaining only
+the content from 404–50(d)(1) will
+result in improvements in the pricing
+and administration of contracts subject
+to CAS. This final rule is consistent
+with the Board’s statutory duties and
+guiding principles for conforming CAS
+to GAAP because it rescinds CAS
+content to minimize the burden on
+contractors while protecting the
+interests of the Government.
+Comment: One commenter suggested
+the Board duplicate language from the
+retained requirements of CAS 404–
+50(d)(1) in CAS 405 to avoid
+unintentionally penalizing contractors
+by disallowing part of their legitimate
+indirect costs. The commenter
+expressed concern that, if the content of
+CAS 404 were rescinded or relocated as
+proposed, a contractor might be
+required to include increased
+depreciation costs resulting from a step-
+up in the value of a tangible asset due
+to a merger or acquisition in the base for
+allocating indirect costs, even though
+CAS 404–50(d)(1) calls for a no step-up,
+no step-down approach. That would
+decrease the percentage of otherwise
+allowable indirect costs that could be
+recovered through the contract.
+Response: The Board has reconsidered
+the proposed location of CAS 406 for
+the retained content, and the final rule
+locates the retained content in CAS 405.
+The Board has concluded that CAS 404
+more closely aligns with CAS 405 and
+will also avoid confusion and the
+unintended consequence and concern
+raised by this comment.
+
+PO 00000
+
+Frm 00006
+
+Fmt 4700
+
+Sfmt 4700
+
+Comment: One commenter believes
+the Board should exempt all accounting
+changes related to ‘‘CAS–GAAP
+harmonization’’ from the cost and price
+adjustment requirements of CAS part
+9903.
+Response: The Board has previously
+communicated to the public that it will
+evaluate each CAS-to-GAAP
+conformance action individually. In the
+case of CAS 404, no exemption from the
+adjustment requirements is warranted.
+As the Board has already explained,
+there is no reason to assume that a
+change in contractor accounting
+practices following the effective date of
+this final rule will be a necessary result
+of the changes to CAS 404.
+III. CAS 408—Accounting for Costs of
+Compensated Personal Absence
+A. Overview and Conclusion
+CAS 408 was initially published
+September 19, 1974, at 39 FR 33681.
+The stated purpose of the standard was
+to improve, and provide uniformity in,
+the measurement of costs of vacation,
+sick leave, holiday, and other
+compensated personal absence for a cost
+accounting period, and thereby increase
+the probability that the measured costs
+are allocated to the proper cost
+objectives. CAS 408 has remained static
+for over 50 years.
+As noted in the NPRM, comparison of
+CAS 408 with pertinent GAAP content
+revealed significant overlap and nearly
+completely equivalent requirements. For
+each requirement in CAS 408, a
+comparable requirement exists in GAAP
+that promotes uniformity and
+consistency in the measurement and
+assignment of costs of compensated
+personal absences to cost accounting
+periods. The Board identified only one
+significant difference between CAS and
+GAAP in this area. GAAP requires
+accruing both accumulated and vested
+rights, but CAS only requires accruing
+vested rights. The Board concluded that
+this difference is immaterial and that
+using GAAP still provides sufficient
+uniformity and consistency.
+Furthermore, as discussed in Section II
+above, the CAS consistency and
+allocation standards, in conjunction
+with 9903.201–4 CAS contract clauses,
+adequately protect the Government’s
+interests by protecting the Government
+from payment of increased costs as a
+result of changes to a contractor’s
+accounting practices.
+In summary, the Board has concluded
+that CAS 408 has become unnecessary
+to protect the Government’s interests,
+which may be achieved through reliance
+on GAAP, and the CAS consistency and
+
+E:\FR\FM\08JYR1.SGM
+
+08JYR1
+

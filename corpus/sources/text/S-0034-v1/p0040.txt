@@ -1,0 +1,239 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(2) Information reporting to the IRS.
+The TIN is required for Government
+reporting of certain contract information
+and payment information to the IRS. 26
+U.S.C. 6109 requires a contractor to
+provide its TIN if a Form 1099 is
+required. The payment office is
+responsible for submitting reports to the
+IRS.
+(b) Contracting officers will obtain the
+TIN from—
+(1) SAM if offerors are required to be
+registered in SAM, see 4.203–2(a)(1) and
+52.204–7; or
+(2) Offers if offerors are not required
+to be registered in SAM, see 4.203–
+2(a)(2) and 52.204–XX.
+4.205
+
+Personal identity verification.
+
+(a) Agencies must include their
+implementation of Homeland Security
+Presidential Directive-12 and the
+Federal Information Processing
+Standards Publication (FIPS PUB)
+Number 201 in solicitations and
+contracts that require the contractor to
+have routine physical access to a
+Federally-controlled facility and/or
+routine access to a Federal information
+system. For information on personal
+identity verification (PIV) products and
+services see http://
+www.idmanagement.gov.
+(b) When acquiring PIV products and
+services not using the GSA Federal
+Supply Schedule for HSPD–12 Product
+and Service Components, agencies must
+ensure that the applicable products and
+services are approved as compliant with
+FIPS PUB 201 including—
+(1) Certifying the products and
+services procured meet all applicable
+Federal standards and requirements;
+(2) Ensuring interoperability and
+conformance to applicable Federal
+standards for the lifecycle of the
+components; and
+(3) Maintaining a written plan for
+ensuring ongoing conformance to
+applicable Federal standards for the
+lifecycle of the components.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+4.206
+
+Contracting officer’s signature.
+
+Only contracting officers can sign
+contracts on behalf of the United States.
+The contracting officer’s name and
+official title must be typed, stamped, or
+printed on the contract. The contracting
+officer normally signs the contract after
+the contractor has signed it. A digital
+signature using a certificate from the
+PIV or Common Access Card (CAC)
+assigned to the contracting officer is
+considered acceptable as a written
+signature.
+4.207
+
+Contractor’s signature.
+
+(a) Individuals. A contract with an
+individual must be signed by that
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+individual. A contract with an
+individual doing business as a firm
+must be signed by that individual, and
+the signature must be followed by the
+individual’s typed, stamped, or printed
+name and the words ‘‘, an individual
+doing business as llll’’ [insert
+name of firm].
+(b) Partnerships. A contract with a
+partnership must be signed in the
+partnership name. Before signing for the
+Government, the contracting officer
+must obtain a list of all partners and
+ensure that the individual(s) signing for
+the partnership have authority to bind
+the partnership.
+(c) Corporations. A contract with a
+corporation must be signed in the
+corporate name, followed by the word
+‘‘by’’ and the signature and title of the
+person authorized to sign. The
+contracting officer must ensure that the
+person signing for the corporation has
+authority to bind the corporation.
+(d) Joint venturers. A contract with
+joint venturers may involve any
+combination of individuals,
+partnerships, or corporations. The
+contract must be signed by each
+participant in the joint venture in the
+manner prescribed in paragraphs (a)
+through (c) of this section for each type
+of participant. When a corporation is
+participating, the contracting officer
+must verify that the corporation is
+authorized to participate in the joint
+venture.
+(e) Agents. When an agent is to sign
+the contract, other than as stated in
+paragraphs (a) through (d) of this
+section, the agent’s authorization to
+bind the principal must be established
+by evidence that satisfies the contracting
+officer.
+(f) Digital signatures. Contractor’s
+digital signatures are acceptable as a
+written signature when using
+authentication and/or signature
+certificates from a PIV or CAC obtained
+from a credentialed organization.
+4.208 Solicitation provisions and contract
+clauses.
+
+(a) Insert the provision at 52.204–5,
+Women-Owned Business (Other Than
+Small Business), in solicitations,
+including those for commercial
+products and commercial services,
+that—
+(1) Are not set aside for small
+business concerns;
+(2) Exceed the simplified acquisition
+threshold (SAT); and
+(3) Are for contracts that will be
+performed in the United States or its
+outlying areas.
+(b) When offerors are required to be
+registered in SAM, insert—
+
+PO 00000
+
+Frm 00041
+
+Fmt 4701
+
+Sfmt 4702
+
+37589
+
+(1) The provision at 52.204–7, System
+for Award Management—Registration,
+in solicitations, including those for
+commercial products and commercial
+services.
+(i) Do not separately include the
+provisions listed in paragraph (c)(1) of
+the provision at 52.204–7.
+(ii) Use the provision with its
+Alternate I for acquisitions described at
+4.203–1(b)(4); and
+(2) The clause at 52.204–13, System
+for Award Management—Maintenance,
+in solicitations and contracts, including
+those for commercial products and
+commercial services. Use the clause
+with its Alternate I for acquisitions
+described at 4.203–1(b)(4).
+(c) When offerors are not required to
+be registered in SAM, insert—
+(1) In solicitations, including those for
+commercial products and commercial
+services—
+(i) The provision at 52.204–XX,
+Offeror Identification; and
+(ii) Each provision listed in paragraph
+(c)(1) of the provision at 52.204–7, if
+applicable based on each provision
+prescription; and
+(2) In solicitations and contracts,
+including those for commercial
+products and commercial services, the
+clause at 52.204–YY, Contractor
+Identification.
+(d) Insert the clause at 52.204–9,
+Personal Identity Verification of
+Contractor Personnel, in solicitations
+and contracts, including those for
+commercial products (other than
+commercially available off-the-shelf
+items) or commercial services, when
+contract performance requires
+contractors to have routine physical
+access to a Federally-controlled facility
+and/or routine access to a Federal
+information system.
+(e) Insert the clause at 52.204–10,
+Reporting Executive Compensation and
+First-Tier Subcontract Awards, in
+solicitations and contracts, other than
+those for commercial products or
+commercial services, if the acquisition
+value exceeds $40,000 and the award is
+required to be reported in SAM Contract
+Awards Management.
+(f)(1) The clauses in paragraphs (f)(2)
+and (3) of this section provide
+requirements for obtaining information
+from agency service contractors. The
+clauses are not required for—
+(i) Actions entirely funded by DoD;
+(ii) Contracts for commercial services;
+or
+(iii) Classified solicitations, contracts,
+or orders.
+(2) Insert the clause at 52.204–14,
+Service Contract Reporting
+Requirements, in solicitations and
+contracts for services other than
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

@@ -1,0 +1,67 @@
+CAM Chapter 9
+
+9-000 Cost Estimates and Price Proposals **
+9-001 Scope of Chapter **
+This chapter provides guidance for DCAA auditors when conducting field pricing support
+and proposal evaluations. Price proposal evaluations assist contracting officers in determining
+whether proposed prices are fair, reasonable, and compliant with applicable acquisition
+regulations and cost accounting standards (CAS).
+Audit teams need to familiarize themselves with FAR Part 15, Contracting by Negotiation,
+when providing field pricing assistance to contracting officers. FAR Part 15 serves as the core
+regulatory foundation for evaluating contractor proposals, determining price reasonableness, and
+ensuring statutory compliance. Furthermore, DFARS Part 215 provides DoD-specific mandates
+and standards governing submission, adequacy, and cost analysis of defense contractor
+proposals.
+The table below outlines the primary proposal categories subject to DCAA field pricing
+support:
+Proposal Category
+
+Typical Application
+
+Fixed-Price Proposals (> $10
+Million)
+
+Firm-fixed-price contracts, fixed-price redeterminable
+contracts, and target costs for fixed-price incentive
+contracts.
+
+Cost-Reimbursement Proposals
+(> $100 Million)
+
+Cost-plus-fixed-fee, cost-plus-incentive-fee, and other
+cost-reimbursement contract pricing actions.
+
+Indefinite Delivery / Indefinite
+Quantity (IDIQ)
+
+Estimated costs, unit rates, and pricing tier structures for
+IDIQ and Variation in Quantity (VIQ) requirements.
+
+Modifications and Adjustments
+
+Equitable price adjustments, change orders, claims, and
+economic price adjustment revisions.
+
+Forward Pricing Rates and
+Factors
+
+Forward pricing rate proposals (direct labor rates,
+indirect rates, material burden rates, etc.), time-and-
+materials labor rates, cost estimating relationships
+(CERs).
+
+Other Pricing Actions
+
+Foreign Military Financing, Other Transaction
+Authorities (OTAs), and tailored certified pricing
+actions (TINA Lite)
+
+Contracting officers may request audit support below these standard thresholds under
+exceptional circumstances based on documented risk. Furthermore, a contracting officer may
+request an audit of a lower-dollar subcontract or cost element if the total prime proposal exceeds
+the threshold.
+Contracting officers may also request DCAA provide advisory services on any of the
+proposal categories and DCAA will support as necessary to meet their needs.
+
+Page 5 of 28
+

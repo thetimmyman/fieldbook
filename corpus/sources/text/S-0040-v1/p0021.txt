@@ -1,0 +1,45 @@
+3.2
+
+GUIDELINE 6: SCHEDULE AUTHORIZED WORK
+EVMS Category: Planning, Scheduling, and Budgeting
+EIA Standard Guideline: 2.2b
+Schedule the authorized work in a manner that describes the sequence of work and
+identifies task interdependencies required to meet the requirements of the program.
+DoD Strategic Intent
+Purpose of Guideline: To provide program management with a fully integrated,
+networked, and time-phased baseline plan that provides visibility into the detailed progress
+and accomplishment of the milestones and tasks required for execution of the authorized
+scope of work.
+Management Value: A fully-integrated schedule facilitates the establishment of a valid
+Performance Measurement Baseline (PMB). Scheduling authorized discrete work
+facilitates effective planning, statusing, and forecasting, which are critical to the success of
+a program. The fully-integrated network schedule provides program management a
+comprehensive status of authorized work along with the basis for time phasing for all
+discrete budget. The fully-integrated network schedule also provides timely tracking and
+communication of program performance. This is accomplished through a fully networked
+Integrated Master Schedule (IMS) and is a foundational component in the establishment of
+a valid PMB. This provides the ability to produce the critical and driving paths and allows
+program management to evaluate and implement actions designed to ultimately complete
+the program effort within contractual parameters. Adequately integrating schedule data
+enables program management to use the schedule for time-based analyses and Schedule
+Risk Assessments (SRA), both of which are critical to the success of meeting program
+commitments.
+Intent of Guideline: A properly functioning networked schedule provides program
+management insight into the program’s progress and its planned and forecasted duration.
+The IMS includes a baseline and forecast schedule. The forecast durations are based on
+the most likely time required to complete the remaining scope. The forecast schedule is
+the basis for the time-phased Estimate to Complete. The IMS is the networked schedule
+that establishes a logical sequence of work that leads through key milestones, events, and
+decision points to completion of program objectives. It contains all authorized discrete
+work assigned to program organizational elements, including subcontractors, responsible
+for performing the work consistent with the Work Breakdown Structure (WBS). When an
+Integrated Master Plan (IMP) is contractually required, the schedule structure integrates
+with the information in the IMP. In the event Level of Effort (LOE) is included in the IMS,
+it will not impact discrete work or the calculation of the critical and driving paths.
+The logical sequence of the schedule is horizontally and vertically integrated. It reflects
+interdependencies between tasks/activities as appropriate for the determination of the
+critical path (see Figure 4: Horizontal and Vertical Schedule Integration in the IMS). The
+generation of the critical path, near critical paths, and driving paths identifies the sequence
+of tasks/activities that impact the program’s overall duration (see Guidelines 14, 18, 20,
+Page 21 of 92
+

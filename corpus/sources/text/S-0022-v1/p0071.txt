@@ -1,0 +1,38 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+intelligence information. The requiring activity is responsible for obtaining any necessary all-
+source intelligence information and must inform the contracting officer and source selection
+authority of the results of the review for use in evaluating offers.
+PGI 215.104-71 Evaluation factor for employing or subcontracting with members of
+the Selected Reserve.
+(b) Evaluation factor.
+(1) This evaluation factor may be used as an incentive to encourage contractors to
+use employees or individual subcontractors who are members of the Selected Reserve.
+(2) As with all evaluation factors and subfactors, the contracting officer should
+consider the impact the inclusion of this factor will have on the resulting contract and weight
+it accordingly.
+PGI 215.105 Other considerations.
+PGI 215.105-5 Make-or-buy decision.
+(c)(2) RFP requirements. Consider the following factors when deciding whether to
+request a make-or-buy plan:
+(i) The prime contractor’s assumption of risk.
+(ii) The prime contractor’s plant capacity.
+(iii) The prime contractor’s degree of vertical integration.
+(iv) The prime contractor’s internal resources.
+(v) The anticipated contract type.
+(vi) The complexity, uniqueness, or configuration maturity associated with the end
+item or its subsystems.
+(vii) Critical path items.
+house.
+
+(viii) The impact on contract overhead rates with respect to maintaining work in-
+
+(ix) The industrial base that could potentially satisfy some system requirements,
+based on market survey.
+(x) Proprietary data and/or trade secrets.
+Page 2 of 47
+

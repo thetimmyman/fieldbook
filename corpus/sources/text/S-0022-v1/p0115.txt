@@ -1,0 +1,59 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(3) BLOCK 3--SPIIN. Enter the supplementary PIIDs for supplemental agreements
+or other modifications, assigned per PGI 204.201.
+(4) BLOCK 4--DATE OF ACTION.
+for 2006).
+
+(i) Year. Enter the last two digits of the year the action was negotiated (e.g., 06
+
+(ii) Month. Enter the two-digit number for the month the action was negotiated
+(e.g., 09 for September).
+(5) BLOCK 5--CONTRACTING OFFICE CODE. Enter the code assigned the
+contracting office per DoD Procurement Coding Manual, Volume III.
+(6) BLOCK 6--NAME OF CONTRACTOR. Enter the contractor's name (including
+division name).
+(7) BLOCK 7--UNIQUE ENTITY IDENTIFIER. Enter the contractor UEI.
+(8) BLOCK 8--FEDERAL SUPPLY CODE.
+(9) BLOCK 9--DOD CLAIMANT PROGRAM.
+(10) BLOCK 10--CONTRACT TYPE CODE. Enter the appropriate code—
+Description
+
+Code
+
+FPR (all types)
+FPI (all types)
+FFP
+FP(E)
+CPFF
+CPIF (all types)
+
+A
+L
+J
+K
+U
+V
+
+(11) BLOCK 11--TYPE EFFORT. Enter the appropriate code—
+Description
+
+Code
+
+Manufacturing
+Research and
+Development
+Services
+
+1
+2
+3
+
+(12) BLOCK 12--USE CODE. Enter the appropriate code for use of the weighted
+guidelines method—
+Page 46 of 47
+

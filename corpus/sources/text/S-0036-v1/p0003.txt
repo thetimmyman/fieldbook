@@ -1,0 +1,43 @@
+CAM Chapter 5
+
+5-000 Audit of Compliance with Defense Federal Acquisition Regulation for
+Contractor Business Systems **
+5-001 Scope of Chapter **
+a. This chapter provides a general overview of the three primary contractor business systems
+audited by the Defense Contract Audit Agency (DCAA): the Accounting System, the Material
+Management and Accounting System (MMAS), and the Cost Estimating System.
+b. For detailed procedures on how to perform an audit of these systems, auditors should refer
+to the specific business system guidebooks located on the DCAA VIPER site.
+c. The specific audit programs and related planning and audit performance documents for
+conducting the audit are available on the DCAA HQ-Q SharePoint site.
+
+5-100 General Guidance for Audits of Contractor Business Systems **
+5-101 Introduction **
+a. This section outlines the auditor's fundamental requirements for performing contractor
+business system audits. The auditor should use this guidance when planning contractor business
+system audits of compliance with the applicable DFARS business systems criteria.
+b. These fundamental requirements apply to audits of each of the contractor's business
+systems that are used to propose, charge, or bill significant costs to Government contracts.
+5-102 Background Information **
+a. DFARS 252.242-7998 (relocated from DFARS 252.242-7005, effective March 16, 2026,
+via DFARS deviation 2026-O0050), Contractor Business Systems requires the contractor to
+establish and maintain acceptable business systems that comply with the terms and conditions of
+applicable business system clauses identified below. After audit or review of a business system,
+the contracting officer is responsible for determining if the system is acceptable.
+b. The three business systems audited by DCAA are listed below:
+Audit of Compliance with DFARS 252.242-7999, Accounting System Administration
+Audit of Compliance with DFARS 252.242-7997, Material Management and Accounting
+System
+Audit of Compliance with DFARS 252.215-7002, Cost Estimating System Requirements
+5-103 Business System Audit Policy and Approach **
+a. The auditor should meet annually with top contractor representatives, such as senior
+management, internal auditors, audit committee members, or others during the annual planning
+coordination process to obtain information regarding any significant changes in policies and
+procedures affecting internal controls for its business systems. The auditor should request and
+review any audit leads, as well as a copy of the management representation letter provided by the
+contractor’s external auditors, in conjunction with the audit of the company’s financial
+statements. At large, multi-segment contractor locations, the management representation letter
+should be requested by the corporate auditor. Corporate auditors should provide any relevant
+information from the management letter to auditors at the affected segments.
+3 of 13
+

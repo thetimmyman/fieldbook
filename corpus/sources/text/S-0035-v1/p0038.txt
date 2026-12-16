@@ -1,0 +1,233 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+contracts greater than $25 million, is
+exempt from the requirements for
+certified cost or pricing data (41 U.S.C.
+1903).
+(4) Waivers.
+(i) In exceptional cases, the HCA may,
+without power of delegation, waive the
+requirement for submission of certified
+cost or pricing data if the price can be
+determined to be fair and reasonable
+without submission of certified cost or
+pricing data. The authorization for the
+waiver and the supporting rationale
+must be in writing.
+(ii) If the HCA has waived the
+requirement for submission of certified
+cost or pricing data, the contractor or
+higher-tier subcontractor to whom the
+waiver relates must be considered as
+having been required to provide
+certified cost or pricing data.
+Consequently, award of any lower-tier
+subcontract expected to exceed the
+certified cost or pricing data threshold
+requires the submission of certified cost
+or pricing data unless—
+(A) An exception otherwise applies to
+the subcontract; or
+(B) The waiver specifically includes
+the subcontract and the rationale
+supporting the waiver for that
+subcontract.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.403–3
+
+Certified cost or pricing data.
+
+(a) Threshold. Unless an exception at
+15.403–2 applies, obtain certified cost or
+pricing data when an action meets or
+exceeds the threshold of $2.5 million
+(for prime contracts awarded on or after
+July 1, 2018). The threshold is $950,000
+for prime contracts awarded prior to
+July 1, 2018, unless otherwise stated in
+the contract. Consider requesting a
+waiver when the standards at 15.403–
+2(c)(4) can be met.
+(b) Actions requiring certified cost or
+pricing data. Certified cost or pricing
+data are required before completing any
+of the following actions expected to
+exceed the current threshold or, in the
+case of existing contracts, the threshold
+specified in the existing contract:
+(1) The award of any negotiated
+contract (except for undefinitized
+actions such as letter contracts).
+(2) The award of a subcontract at any
+tier, if the contractor and each higher-
+tier subcontractor were required to
+furnish certified cost or pricing data.
+(3) The modification of any sealed bid
+or negotiated contract (whether or not
+certified cost or pricing data were
+initially required) or any subcontract
+covered by paragraph (b)(2) of this
+subsection.
+(i) Price adjustment amounts must
+consider both increases and decreases
+(e.g., a $500,000 modification resulting
+from a reduction of $2,000,000 and an
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+increase of $1,500,000 is a $3,500,000
+pricing adjustment exceeding the
+$2,500,000 threshold). This requirement
+does not apply when unrelated and
+separately priced changes for which
+certified cost or pricing data would not
+otherwise be required are included for
+administrative convenience in the same
+modification.
+(ii) Negotiated final pricing actions
+(e.g., termination settlements and total
+final price agreements for fixed-price
+incentive and redeterminable contracts)
+are contract modifications requiring
+certified cost or pricing data if—
+(A) The total final price agreement for
+such settlements or agreements exceeds
+the pertinent threshold set forth at
+paragraph (a) of this subsection; or
+(B) The partial termination settlement
+plus the estimate to complete the
+continued portion of the contract
+exceeds the pertinent threshold set forth
+at paragraph (a) of this subsection.
+(iii) Certified cost or pricing data are
+not required for modifications—
+(A) Solely for overrun funding or
+interim billing price adjustments; or
+(B) To exercise an option at the price
+established at contract award or initial
+negotiation.
+(c) Required documentation from
+offerors. When certified cost or pricing
+data are required, require the contractor
+or prospective contractor to submit to
+the contracting officer (and to have any
+subcontractor or prospective
+subcontractor submit to the prime
+contractor or appropriate subcontractor
+tier) the following in support of any
+proposal:
+(1) The certified cost or pricing data
+and data other than certified cost or
+pricing data required by the contracting
+officer to determine that the price is fair
+and reasonable.
+(2) A Certificate of Current Cost or
+Pricing Data, in the format specified in
+15.403–4, certifying that to the best of
+its knowledge and belief, the cost or
+pricing data were accurate, complete,
+and current as of the date of agreement
+on price or, if applicable, an earlier date
+agreed upon between the parties that is
+as close as practicable to the date of
+agreement on price.
+(d) Inflation adjustments. When a
+clause refers to the certified cost or
+pricing threshold and the threshold is
+adjusted for inflation pursuant to part 1,
+the changed threshold applies
+throughout the remaining term of the
+contract, unless there is another
+threshold adjustment.
+(e) Requests for certified data below
+the threshold. Unless prohibited
+because an exception at 15.403–2
+applies, the HCA without power of
+delegation, may authorize the
+
+PO 00000
+
+Frm 00039
+
+Fmt 4701
+
+Sfmt 4702
+
+59443
+
+contracting officer to obtain certified
+cost or pricing data for pricing actions
+below the pertinent threshold in
+paragraph (a) of this subsection,
+provided the action exceeds the SAT.
+The HCA must justify the requirement
+for certified cost or pricing data and
+provide a written finding that certified
+cost or pricing data are necessary to
+determine whether the price is fair and
+reasonable and the facts supporting that
+finding.
+(f) Delayed exception. If certified cost
+or pricing data are requested and
+submitted by an offeror, but an
+exception is later found to apply, the
+data must not be considered certified
+cost or pricing data and must not be
+certified in accordance with 15.403–4.
+(g) Foreign governments. The
+requirements of this subsection also
+apply to contracts entered into by an
+agency on behalf of a foreign
+government.
+15.403–4 Certificate of current cost or
+pricing data.
+
+(a) When certified cost or pricing data
+are required, require the contractor to
+execute a Certificate of Current Cost or
+Pricing Data, using the format in this
+paragraph, and must include the
+executed certificate in the contract file.
+Certificate of Current Cost or Pricing
+Data
+This is to certify that, to the best of
+my knowledge and belief, the cost or
+pricing data (as defined in part 2 of the
+Federal Acquisition Regulation (FAR)
+and required under FAR subsection
+15.403–3) submitted, either actually or
+by specific identification in writing, to
+the Contracting Officer or to the
+Contracting Officer’s representative in
+support of lll* are accurate,
+complete, and current as of lll**.
+This certification includes the cost or
+pricing data supporting any advance
+agreements and forward pricing rate
+agreements between the offeror and the
+Government that are part of the
+proposal.
+Firm llllllllllllllll
+Signature llllllllllllll
+Name lllllllllllllll
+Title llllllllllllllll
+Date of execution * * * lllllll
+* Identify the proposal, request for
+price adjustment, or other submission
+involved, giving the appropriate
+identifying number (e.g., RFP No.).
+** Insert the day, month, and year
+when price negotiations were concluded
+and price agreement was reached or, if
+applicable, an earlier date agreed upon
+between the parties that is as close as
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

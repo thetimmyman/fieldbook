@@ -1,0 +1,41 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(i) Review the contract requirements and focus on the critical performance
+elements in the statement of work or specifications. Factors to consider include—
+(A) Technology being applied or developed by the contractor;
+(B) Technical complexity;
+(C) Program maturity;
+(D) Performance specifications and tolerances;
+(E) Delivery schedule; and
+(F) Extent of a warranty or guarantee.
+(ii) Above normal conditions.
+(A) The contracting officer may assign a higher than normal value in those
+cases where there is a substantial technical risk. Indicators are—
+tolerance limits;
+
+(1) Items are being manufactured using specifications with stringent
+
+(2) The efforts require highly skilled personnel or require the use of
+state-of-the-art machinery;
+(3) The services and analytical efforts are extremely important to the
+Government and must be performed to exacting standards;
+(4) The contractor's independent development and investment has
+reduced the Government's risk or cost;
+(5) The contractor has accepted an accelerated delivery schedule to
+meet DoD requirements; or
+provisions.
+
+(6) The contractor has assumed additional risk through warranty
+
+(B) Extremely complex, vital efforts to overcome difficult technical obstacles
+that require personnel with exceptional abilities, experience, and professional credentials
+may justify a value significantly above normal.
+(C) The following may justify a maximum value—
+(1) Development or initial production of a new item, particularly if
+performance or quality specifications are tight; or
+Page 22 of 47
+

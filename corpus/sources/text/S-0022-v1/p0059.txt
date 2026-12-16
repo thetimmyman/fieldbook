@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(c) Contract performance. The Government may suspend performance of or
+terminate the awarded contract upon notice from the Government Accountability
+Office of a protest filed within the time periods listed in paragraphs (c)(1) through
+(3) of this provision, whichever is later:
+(1) Within 10 days after the date of contract award.
+(2) Within 5 days after a debriefing date offered to the protestor under a
+timely debriefing request in accordance with Federal Acquisition Regulation (FAR)
+15.301 unless an earlier debriefing date is negotiated as a result.
+(3) Within 5 days after a postaward debriefing under FAR 15.301 is
+concluded in accordance with Defense Federal Acquisition Regulation Supplement
+215.301-70.
+(End of provision)
+252.215-7988 Requirements for Certified Cost or Pricing Data and Data
+Other Than Certified Cost or Pricing Data Under the Program to Accelerate
+Contracting and Pricing Processes. (DEVIATION 2026-O0048)
+As prescribed in 215.110-70(i), use the following provision:
+REQUIREMENTS FOR CERTIFIED COST OR PRICING DATA AND DATA OTHER
+THAN CERTIFIED COST OR PRICING DATA UNDER THE PROGRAM TO
+ACCELERATE CONTRACTING AND PRICING PROCESSES
+(JUL 2026) (DEVIATION 2026-O0048)
+(a) Definitions. As used in this provision—
+Market prices means current prices that are established in the course of ordinary
+trade between buyers and sellers free to bargain and that can be substantiated
+through competition or from sources independent of the offerors.
+Non-Government sales means sales of the supplies or services to non-
+Governmental entities for purposes other than governmental purposes.
+Relevant sales data means information provided by an offeror on sales of the
+same or similar items that can be used to establish price reasonableness taking into
+consideration the age, volume, and nature of the transactions (including any related
+discounts, refunds, rebates, offsets, or other adjustments).
+Sufficient non-Government sales means relevant sales data that reflects market
+pricing and contains enough information to make adjustments covered by Federal
+Acquisition Regulation (FAR) 15.404-1(b)(2)(ii).
+Uncertified cost data means the subset of “data other than certified cost or
+pricing data” (see FAR 2.101) that relates to cost.
+(b) Exceptions from certified cost or pricing data.
+(1) In lieu of submitting certified cost or pricing data, the Offeror may
+submit a written request for exception by submitting the information described in
+paragraphs (b)(1)(i) and (ii) of this provision. The Contracting Officer may require
+Page 57 of 67
+

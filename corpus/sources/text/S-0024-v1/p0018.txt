@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(A) When considering performance-based payments, obtain from the
+offeror/contractor a proposed performance-based payments schedule that includes all
+performance-based payments events, completion criteria and event values along with
+the projected monthly expenditure profile in order to negotiate the value of the
+performance events such that the performance-based payments are not expected to
+result in an unreasonably low or negative level of contractor investment in the contract.
+If performance-based payments are deemed practical, the Government will evaluate
+and negotiate the details of the performance-based payments schedule.
+(B) For modifications to contracts that already use performance-based
+payments financing, the basis for negotiation must include performance-based
+payments. The PBP analysis tool will be used in the same manner to help determine
+the price for the modification;
+(iii) The contracting officer must document in the contract file that the
+performance-based payment schedule provides a mutually beneficial settlement
+position that reflects adequate consideration to the Government for the improved
+contractor cash flow.
+(c) Instructions for multiple appropriations. If the contract contains foreign military
+sales requirements, the contracting officer must provide instructions for distribution of
+the contract financing payments to each country’s account.
+232.1005-70 Solicitation provisions and contract clauses.
+(a) The contracting officer must insert the following clauses with appropriate fill-ins
+in solicitations and contracts that include performance-based payments:
+(1) For performance-based payments made on a whole-contract basis, insert the
+clause at 252.232-7012, Performance-Based Payments–Whole-Contract Basis.
+(2) For performance-based payments made on a deliverable-item basis, insert
+the clause at 252.232-7013, Performance-Based Payments–Deliverable-Item Basis.
+(b) Insert the provision at 252.232-7015, Performance-Based Payments–
+Representation, in solicitations where the resulting contract may include performance-
+based payments.
+(c) Insert the provision at 252.232-7016, Notice of Progress Payments or
+Performance-Based Payments, in lieu of FAR 52.232-13, Notice of Progress Payments,
+when the solicitation contains clauses for progress payments and performance-based
+payments (only one type of financing will be included in the resultant contract, except
+as may be authorized on separate orders subject to FAR 32.1003(c)).
+SUBPART 232.11—ELECTRONIC FUNDS TRANSFER
+232.1108 Payment by Governmentwide commercial purchase card.
+232.1108-70 Prohibition of Governmentwide commercial purchase card as a
+method of payment when the tax on certain foreign procurements applies.
+Do not authorize the Governmentwide commercial purchase card as a method of
+payment during any contract period of performance if the contract includes the clause
+at FAR 52.229-12, Tax on Certain Foreign Procurements, unless the contract also
+Page 16 of 36
+

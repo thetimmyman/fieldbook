@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+consistency across all contract and customer types, and from accounting period to
+accounting period for initial charging and transfer charging.
+(iii) The system should transfer parts and associated costs within the same
+billing period. In the few instances where this may not be appropriate, the Contractor
+may accomplish the material transaction using a loan/pay-back technique. The
+“loan/pay-back technique” means that the physical part is moved temporarily from the
+contract, but the cost of the part remains on the contract. The procedures for the
+loan/pay-back technique must be approved by the ACO. When the technique is used,
+the Contractor shall have controls to ensure—
+(A) Parts are paid back expeditiously;
+might occur;
+
+(B) Procedures and controls are in place to correct any overbilling that
+
+(C) Monthly, at a minimum, identification of the borrowing contract
+and the date the part was borrowed; and
+contract;
+
+(D) The cost of the replacement part is charged to the borrowing
+
+(8) Where allocations from common inventory accounts are used, have controls
+(in addition to those in paragraphs (d)(2) and (7) of this clause) to ensure that—
+(i) Reallocations and any credit due are processed no less frequently than
+the routine billing cycle;
+(ii) Inventories retained for requirements that are not under contract are
+not allocated to contracts; and
+(iii) Algorithms are maintained based on valid and current data;
+(9) Have adequate controls to ensure that physically commingled inventories
+that may include material for which costs are charged or allocated to fixed-price, cost-
+reimbursement, and commercial contracts do not compromise requirements of any of
+the standards in paragraphs (d)(1) through (8) of this clause. Government-furnished
+material shall not be—
+(i) Physically commingled with other material; or
+(ii) Used on commercial work; and
+(10) Be subjected to periodic internal reviews to ensure compliance with
+established policies and procedures.
+(e) Material weaknesses.
+(1) The Contracting Officer will provide an initial determination to the
+Contractor, in writing, of any material weaknesses. The initial determination will
+describe the underlying deficiency in sufficient detail to allow the Contractor to
+understand the weaknesses or deficiencies.
+Page 25 of 32
+

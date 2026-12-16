@@ -1,0 +1,60 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(iv) Examples of clause use:
+Scenario
+Sole source to CCC, fixed price, with
+estimated value of $600 million.
+
+Requirement
+Include provision and clause in
+accordance with 215.110-70(b)(1)(i)(A)(2)
+and (b)(2)(i)(A)(2), respectively, because
+estimated value exceeds $500 million.
+Sole source to CCC, cost reimbursement, Include provision and clause in
+with estimated value of $800,000.
+accordance with215.110-70(b)(1)(i)(A)(1)
+and (b)(2)(i)(A)(1), respectively, because
+estimated value exceeds $700,000.
+Sole source to CCC ,cost-reimbursement, Do not include provision and clause,
+with estimated value of $500,000.
+unless D&F is approved in accordance
+with215.110-70(b)(1)(i)(B) and
+(b)(2)(i)(B), respectively, because
+estimated value does not exceed
+$700,000.
+Sole source to CCC ,fixed price, with
+Do not include provision and clause,
+estimated value of $800,000
+unless D&F is approved in accordance
+with215.110-70(b)(1)(i)(B) and
+(b)(2)(i)(B), respectively, because
+estimated value does not exceed $500
+million.
+Modifications to contracts that include the If 252.215-7991 is included in the
+clause 252.215-7991.
+contract, then data are required for
+modifications valued above the simplified
+acquisition threshold, or a higher
+threshold specified in the solicitation by
+the contracting officer, in accordance with
+252.215-7991(b).
+(5) Waivers applicable to nontraditional defense contractors.
+(i) The contracting officer may not require a nontraditional defense contractor to
+submit certified cost or pricing data or comply with other special cost or pricing requirements
+unless waived by the HCA in a written determination justifying why the waiver is in the best
+interest of the Government. The HCA may delegate this authority no lower than the senior
+contracting official for the cognizant contracting activity.
+(ii) A notice of the waiver, including a discussion of efforts made to adapt the
+acquisition approach for the product or service so that a waiver is not required, must be
+submitted to the congressional defense committees no later than 60 days after the date a
+waiver is issued, with a copy sent to osd.pentagon.ousd-a-s.mbx.dpc-pcf@mail.mil.
+PGI 215.403-72 Certified current cost or pricing data under the Program to Accelerate
+Contracting and Pricing Processes.
+(b) Program to accelerate contracting and pricing processes.
+
+Page 12 of 47
+

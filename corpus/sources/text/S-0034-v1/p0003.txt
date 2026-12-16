@@ -1,0 +1,229 @@
+37552
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+to enforce a clause after a stated date.
+(see FAR 1.109(b)).
+
+survey has been relocated to the FAR
+companion guide.
+
+5. Class Deviations From the FAR
+
+8. Relocation of Statutory Text
+
+This proposed rule revises the
+definition of individual deviation to
+correct an ambiguity and to make it
+clear that a solicitation with multiple
+awards needs a class deviation and not
+an individual deviation. Additional
+updates are being proposed to
+streamline the internal Government
+process where agencies request and
+receive approval for deviations from the
+FAR.
+
+This rule proposes to relocate FAR
+1.102–2(a)(4) to paragraph (c) of FAR
+7.201, Market research requirements,
+because the requirements address
+communications with industry. The text
+being relocated is based on
+requirements from Section 887 of the
+National Defense Authorization Act
+(NDAA) for Fiscal Year (FY) 2016 (Pub.
+L. 114–92).
+
+6. Specific Streamlining Changes
+This rule proposes to make several
+streamlining changes to FAR part 1.
+While the requirements for OMB
+approval of information collections and
+recordkeeping requirements remain, to
+enhance efficiency and accessibility, the
+table listing OMB approved information
+collections by applicable FAR part is
+now available at https://
+www.acquisition.gov/FAR-PRA (see
+FAR 1.105).
+Similarly streamlined is the relocation
+of the table listing the renaming of
+public laws as a result of the positive
+law codification of Titles 40 and 41 of
+the United States Code at FAR 1.110,
+which is now available at https://
+www.acquisition.gov/
+renamingpubliclaws.
+This rule proposes to remove internal
+operating procedures related to the
+Civilian Agency Acquisition Council
+and the Defense Acquisition Regulations
+Council and relocate it on
+www.acquisition.gov, where similar
+information is already shared.
+This rule proposes to consolidate
+disparate policies related to the
+contracting officer’s representative
+(COR) into FAR 1.404, Contracting
+officer’s representative. This
+consolidation helps to more clearly
+identify requirements for the
+designation of the COR, when a COR
+must be designated, the qualifications
+required to be a COR, and COR
+responsibilities.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+7. The Removal of Acquisition 360
+Voluntary Survey Provision
+This rule proposes to reduce a
+substantial amount of nonstatutory text
+in FAR part 1 including the removal of
+FAR provision 52.201–1, Acquisition
+360: Voluntary Survey. The requirement
+to implement this survey is based on
+OFPP Memorandum Acquisition 360—
+Improving the Acquisition Process
+through Timely Feedback from External
+and Internal Stakeholders, dated March
+18, 2015. The voluntary use of the
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+9. Retention of Policy and Procedures
+for Sound Procurement
+This rule proposes to maintain some
+policy that is nonstatutory because the
+policy is necessary for maintaining,
+publishing, or providing direction for
+the operation of the FAR system. This
+includes policy for the publication and
+code arrangement proposed to be moved
+from FAR 1.105–1 to FAR 1.104, which
+provides instructions on where the FAR
+is published in the CFR, how the FAR
+is numbered and who is responsible for
+publishing the FAR.
+Additionally, FAR conventions are
+proposed to be moved from FAR 1.108
+to FAR 1.107. This section consolidates
+policies from FAR part 1 that address
+the usage of definitions, the ability to
+delegate authority within the FAR,
+specific dollar thresholds, applying FAR
+changes to solicitations and contracts,
+how statutes, executive orders, and
+other policies are cited in the FAR, and
+clarifies who the FAR is directing to
+take action.
+This rule also proposes to consolidate
+and maintain other policies and
+procedures for—
+(1) Authorizing deviations from the
+FAR as proposed at FAR subpart 1.3,
+(2) Authority and responsibilities of
+the contracting officer as proposed at
+FAR 1.402;
+(3) Designating and responsibilities of
+the COR as proposed at FAR 1.404;
+(4) Ratification of unauthorized
+commitments as proposed at FAR 1.405;
+and
+(5) Determination and findings
+proposed at FAR subpart 1.5.
+C. Summary of Changes to FAR Part 2
+1. Deletions, Revisions, Additions and
+Relocation of Terms and Definitions
+i. Deletion of Terms and Definitions
+This rule proposes removing several
+words and terms from FAR 2.101 that
+are either no longer expected to be
+referenced in the FAR or are now
+defined elsewhere. The words or terms
+being proposed for deletion include:
+
+PO 00000
+
+Frm 00004
+
+Fmt 4701
+
+Sfmt 4702
+
+• Energy efficient standby power
+devices
+• Environmentally preferable
+• Federally controlled information
+system
+• F.o.b. . ..(for other types of F.o.b., see
+47.303)
+• Projected average loss
+• Registered in the System for Award
+Management (SAM)
+• Shall
+• Single, Governmentwide point of
+entry
+• Sustainable acquisition
+• Sustainable products and services
+• Virgin material
+• Waste reduction
+ii. Revisions to Existing Definitions
+This rule proposes to revise the
+meaning of words and terms used in
+FAR 2.101. These revisions are a result
+of changes being made to the FAR in
+this revolutionary FAR overhaul (RFO)
+rule, FAR case 2026–001, or in another
+RFO rule FAR case. Discussion related
+to the changes to these terms can be
+found in the applicable RFO rule FAR
+case. The proposed rule revises the
+following words or terms.
+• Commercial computer software
+• Commercial product
+• Commercial service
+• Commercially available off-the-shelf
+(COTS) item
+• Computer software
+• Governmentwide point of entry (GPE)
+• Major system
+• Micro-purchase
+• Must
+• Offer
+• Offeror
+• Reverse auction
+• Service-disabled veteran-owned small
+business (SDVOSB) concern eligible
+under the SDVOSB Program
+• Simplified acquisition procedures
+• System for Award Management (SAM)
+• Technical data
+iii. Incorporation of New Terms and
+Definitions
+This rule proposes certain new words
+or terms along with their meaning to be
+added to FAR 2.101. These changes are
+a result of changes being made to the
+FAR in this RFO rule FAR case 2026–
+001, or in another RFO rule FAR case.
+The words or terms and their meanings
+are being added to FAR 2.101 because
+they will be used in more than one FAR
+part. The following words or terms are
+being added in FAR part 2.101:
+• Controlled unclassified information
+(CUI)
+• Federal information system (FIS)
+• Information system
+• SAM Contract Awards Management
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

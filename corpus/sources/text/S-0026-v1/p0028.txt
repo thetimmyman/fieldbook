@@ -1,0 +1,43 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(2) The Contractor shall respond within 30 days to a written initial
+determination from the Contracting Officer that identifies material weaknesses in the
+Contractor's MMAS. If the Contractor disagrees with the initial determination, the
+Contractor shall state, in writing, its rationale for disagreeing.
+(3) The Contracting Officer will evaluate the Contractor's response and notify
+the Contractor, in writing, of the Contracting Officer’s final determination concerning—
+(i) Remaining material weaknesses;
+(ii) The adequacy of any proposed or completed corrective action; and
+(iii) System disapproval if the Contracting Officer determines that one or
+more material weaknesses remain.
+(f) If the Contractor receives the Contracting Officer’s final determination of
+material weaknesses, the Contractor shall, within 45 days of receipt of the final
+determination, either correct the material weaknesses or submit an acceptable
+corrective action plan showing milestones and actions to eliminate the material
+weaknesses.
+(g) Withholding payments. If the Contracting Officer makes a final determination
+to disapprove the Contractor’s MMAS, and the contract includes the clause at 252.242-
+7998, Contractor Business Systems, the Contracting Officer will withhold payments in
+accordance with that clause.
+(End of clause)
+252.242-7998 Contractor Business Systems. (DEVIATION 2026-O0050)
+As prescribed in 242.7001, use the following clause:
+CONTRACTOR BUSINESS SYSTEMS (DEVIATION 2026-O0050) (MAR 2026)
+(a) This clause only applies to covered contracts that are subject to the Cost
+Accounting Standards under 41 U.S.C. chapter 15, as implemented in regulations found
+at 48 CFR 9903.201-1 (see the FAR Appendix).
+(b) Definitions. As used in this clause—
+“Acceptable contractor business systems” means contractor business systems that
+comply with the terms and conditions of the applicable business system clauses listed in
+the definition of "contractor business systems" in this clause.
+“Contractor business systems” means—
+(1) Accounting system, if this contract includes the clause at 252.242-7999,
+Accounting System Administration;
+(2) Earned value management system, if this contract includes the clause at
+252.234-7999, Earned Value Management System);
+(3) Estimating system, if this contract includes the clause at 252.215-7002, Cost
+Estimating System Requirements;
+Page 26 of 32
+

@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+232.908 Contract clauses.
+Insert the clause at 252.232-7011, Payments in Support of Emergencies and
+Contingency Operations, in solicitations and contracts, including solicitations and
+contracts using FAR part 12 procedures for the acquisition of commercial products and
+commercial services, in acquisitions that meet the applicability criteria at 232.901(1).
+Use of this clause is in addition to use of either the approved Payment clause prescribed
+in FAR 32.908 or the clause at FAR 52.212-4, Contract Terms and Conditions—
+Commercial Products and Commercial Services.
+SUBPART 232.10—PERFORMANCE-BASED PAYMENTS
+232.1001 Policy.
+(a) As with all contract financing, the purpose of performance-based payments is to
+assist the contractor in the payment of costs incurred during the performance of the
+contract. See PGI 232.1001(a) for additional information on use of performance-based
+payments. However, in accordance with 10 U.S.C. 3802(a)(2), performance-based
+payments must not be conditioned upon costs incurred in contract performance, but on
+the achievement of performance outcomes. Subject to the criteria in 232.1003-70, all
+companies, including nontraditional defense contractors, are eligible for performance-
+based payments, consistent with best commercial practices.
+(d) The contracting officer must use the following standard payment terms for
+performance-based payments: The contractor entitlement date, if any, specified in the
+contract, or 14 days after receipt by the designated billing office of a proper request for
+payment, whichever is later.
+232.1003-70 Criteria for use.
+In accordance with 10 U.S.C. 3802(c)(1), a contractor’s financial statements must
+comply with Generally Accepted Accounting Principles, in order to receive performance-
+based payments. 10 U.S.C. 3802(c)(2) does not grant the Defense Contract Audit
+Agency the authority to audit compliance with Generally Accepted Accounting
+Principles.
+232.1004 Procedures.
+(b) Establishing performance-based finance payment amounts.
+(i) The contracting officer should include in a solicitation both the progress
+payments and performance-based payments provisions and clauses prescribed in this
+part, when considering both types of payment methods. Only one type of financing will
+be included in the resultant contract, except as may be authorized on separate orders
+subject to FAR 32.1003(c)).
+(ii) The contracting officer must analyze the performance-based payment
+schedule using the performance-based payments (PBP) analysis tool. The PBP analysis
+tool is on the Defense Pricing, Contracting, and Acquisition Policy website in the Price,
+Cost and Finance section. The PBP analysis tool and Performance Based Payment
+Guidebook are available at https://www.acq.osd.mil/asda/dpc/pcf/pricing-
+topics.html#pdp.
+Page 15 of 36
+

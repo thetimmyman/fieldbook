@@ -1,0 +1,22 @@
+CAM Chapter 5
+
+Table of Contents
+5-000 Audit of Compliance with Defense Federal Acquisition Regulation for
+Contractor Business Systems
+5-001 Scope of Chapter
+
+5-100 General Guidance for Audits of Contractor Business Systems
+5-101 Introduction
+5-102 Background Information
+5-103 Business System Audit Policy and Approach
+5-104 Audit Objectives
+5-105 Scope of Audit
+5-106 Determining if Relevant Control Objectives and Related Control Activities Exist
+5-107 Tests of Controls
+5-108 Assessing Control Risk
+5-109 Business Systems Reporting
+5-110 Follow-Up Business System Audits
+5-111 DCMA Cognizance of Business Systems
+
+2 of 13
+

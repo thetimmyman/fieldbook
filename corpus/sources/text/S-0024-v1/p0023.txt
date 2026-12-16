@@ -1,0 +1,39 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+(1) Contract financing payments include—
+(i) Advance payments;
+(ii) Performance-based payments;
+(iii) Commercial advance and interim payments;
+(iv) Progress payments based on cost under the clause at Federal
+Acquisition Regulation (FAR) 52.232-16, Progress Payments;
+(v) Progress payments based on a percentage or stage of completion (see
+FAR 32.102(e)), except those made under the clause at FAR 52.232-5, Payments Under
+Fixed-Price Construction Contracts, or the clause at FAR 52.232-10, Payments Under
+Fixed-Price Architect-Engineer Contracts; and
+(vi) Interim payments under a cost reimbursement contract, except for a
+cost reimbursement contract for services when Alternate I of the clause at FAR 52.232-
+25, Prompt Payment, is used.
+(2) Contract financing payments do not include—
+(i) Invoice payments;
+(ii) Payments for partial deliveries; or
+(iii) Lease and rental payments.
+“Electronic form” means any automated system that transmits information
+electronically from the initiating system to affected systems.
+“Invoice payment” means a Government disbursement of monies to a contractor
+under a contract or other authorization for supplies or services accepted by the
+Government.
+(1) Invoice payments include—
+(i) Payments for partial deliveries that have been accepted by the
+Government;
+(ii) Final cost or fee payments where amounts owed have been settled
+between the Government and the contractor;
+(iii) For purposes of subpart 32.9 only, all payments made under the clause
+at 52.232-5, Payments Under Fixed-Price Construction Contracts, and the clause at
+52.232-10, Payments Under Fixed-Price Architect-Engineer Contracts; and
+(iv) Interim payments under a cost-reimbursement contract for services
+when Alternate I of the clause at 52.232-25, Prompt Payment, is used.
+(2) Invoice payments do not include contract financing payments.
+Page 21 of 36
+

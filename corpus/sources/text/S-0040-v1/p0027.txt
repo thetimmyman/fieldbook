@@ -1,0 +1,25 @@
+enabling inter-relationships between the budgeting and scheduling processes which ensure
+correct assignment to a Contract Work Breakdown Structure (CWBS) element and
+Organizational Breakdown Structure (OBS) element (see Guidelines 4 and 5). These
+summary efforts should be subdivided into control accounts at the earliest opportunity.
+Planning horizons may be used to determine the appropriate period in which to convert
+SLPPs into control accounts (see Guideline 25). The budget for this effort is identified
+specifically to the work for which it is intended, time-phased, periodically reviewed for
+validity, and not used to perform other scopes of work. Eventually, all the work is planned
+by specific organizational elements to the control account.
+Budget tied to authorized scope but not readily identifiable to a specific control account or
+SLPP can be temporarily placed in Undistributed Budget (UB) (see Guideline 12). The
+budget set aside for known and unforeseen program risks and contingencies is referred to
+as Management Reserve (MR) and is not included in the PMB (see Guideline 12). The
+contractor ensures that the resource plan is executable within budget and schedule
+constraints and is realistic to achieve the contract scope. When applicable, contractors
+should be able to demonstrate the initial budget distribution at the control account level is
+consistent with need-by dates and the resources loaded in the Manufacturing/Enterprise
+Resource Planning (M/ERP) System.
+There may be situations when the existing baseline does not represent the actual plan
+forward. When the Total Allocated Budget (TAB) exceeds the CBB, an Over Target
+Baseline (OTB) occurs. When the baseline schedule exceeds contract milestones, an Over
+Target Schedule (OTS) occurs (see Guideline 27).
+
+Page 27 of 92
+

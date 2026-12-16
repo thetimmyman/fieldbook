@@ -1,0 +1,240 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+(2) The Contractor must tell the
+subcontractor that the information will
+be made available to the public as
+required by section 743 of Division C of
+the Consolidated Appropriations Act,
+2010.
+(End of clause)
+52.204–15 Service Contract Reporting
+Requirements for Indefinite-Delivery
+Contracts.
+
+As prescribed in 4.208(f)(3), insert the
+following clause:
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Service Contract Reporting
+Requirements for Indefinite-Delivery
+Contracts (DATE)
+(a) Definition. As used in this clause—
+First-tier subcontract means a
+subcontract awarded directly by the
+Contractor to acquire supplies or
+services (including construction), other
+than those for commercial products or
+commercial services, for performing a
+prime contract. It does not include the
+Contractor’s supplier agreements with
+vendors, such as long-term
+arrangements for materials or supplies
+that benefit multiple contracts and/or
+the costs of which are normally applied
+to a contractor’s general and
+administrative expenses or indirect
+costs.
+(b) Requirement. The Contractor must
+report, according to paragraphs (c) and
+(d) of this clause, annually by October
+31, for services performed during the
+preceding Government fiscal year
+(October 1–September 30) under this
+contract for orders that exceed the
+thresholds established in FAR 4.304(b).
+(c) Report elements. The Contractor
+must report the following information:
+(1) Contract number and order
+number.
+(2) The total dollar amount invoiced
+for services performed during the
+previous Government fiscal year under
+the order.
+(3) The number of Contractor direct
+labor hours expended on the services
+performed during the previous
+Government fiscal year.
+(4) Data reported by subcontractors
+under paragraph (f) of this clause.
+(d) Remedies. The Contractor must
+submit the information required in
+paragraph (c) of this clause in the
+System for Award Management (SAM)
+at https://www.sam.gov (see SAM User
+Guide). If the Contractor fails to submit
+the report in a timely manner, the
+Contracting Officer will exercise
+appropriate contractual remedies. In
+addition, the Contracting Officer will
+make the Contractor’s failure to comply
+with the reporting requirements a part
+of the Contractor’s performance
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+information under the Federal
+Acquisition Regulation (FAR) part 42.
+(e) Review. Agencies will review
+Contractor-reported information for
+reasonableness and consistency with
+available contract information. If the
+agency believes that revisions to the
+Contractor’s reported information are
+warranted, the agency will notify the
+Contractor. The Contractor must revise
+the report, or put its reason in writing
+for the agency.
+(f) Subcontracts.
+(1) The Contractor must require each
+first-tier subcontractor with first-tier
+subcontract(s) each valued at or more
+than the thresholds at FAR 4.304(b), to
+provide the following detailed
+information to the Contractor in
+sufficient time to submit the report:
+(i) Subcontract number (including
+subcontractor name and unique entity
+identifier); and
+(ii) The number of first-tier
+subcontractor direct-labor hours
+expended on the services performed
+during the previous Government fiscal
+year.
+(2) The Contractor must tell the
+subcontractor that the information will
+be made available to the public as
+required by section 743 of Division C of
+the Consolidated Appropriations Act,
+2010.
+(End of clause)
+52.204–16 through 52.204–18
+and Reserved]
+
+[Removed
+
+■ 17. Remove and reserve sections
+
+52.204–16 through 52.204–18.
+■ 18. Revise section 52.204–19 to read
+
+as follows:
+52.204–19 Incorporation by Reference of
+Representations and Certifications.
+
+As prescribed in 4.208(g), insert the
+following clause:
+Incorporation by Reference of
+Representations and Certifications
+(DATE)
+The Contractor’s representations and
+certifications, including those
+completed electronically via the System
+for Award Management (SAM), are
+incorporated by reference into the
+contract.
+(End of clause)
+52.204–20 through 52.204–30
+and Reserved]
+
+[Removed
+
+■ 19. Remove and reserve sections
+
+52.204–20 through 52.204–30.
+■ 20. Add sections 52.204–XX and
+
+52.204–YY to read as follows:
+52.204–XX
+
+Offeror Identification.
+
+As prescribed in 4.208(c)(1), insert the
+following provision:
+
+PO 00000
+
+Frm 00073
+
+Fmt 4701
+
+Sfmt 4702
+
+37621
+
+Offeror Identification (DATE)
+If the Offeror will not have an active
+Federal Government contracts
+registration in the System for Award
+Management (https://www.sam.gov)
+when submitting its offer, it must
+complete paragraphs (c) and (d) of this
+provision and include its responses
+with its offer.
+(a) Definitions. As used in this
+provision—
+Commercial and Government Entity
+(CAGE) code has the meaning provided
+in the clause at the Federal Acquisition
+Regulation (FAR) 52.204–YY, Contractor
+Identification, of this solicitation.
+Common parent means that corporate
+entity that owns or controls an affiliated
+group of corporations that files its
+Federal income tax returns on a
+consolidated basis, and of which the
+offeror is a member.
+Electronic Funds Transfer (EFT)
+indicator means a bank account
+identifier to establish additional System
+for Award Management records for
+identifying alternative EFT accounts
+(see FAR part 32) for the same entity.
+Highest-level owner means the entity
+that owns or controls an immediate
+owner of the offeror, or that owns or
+controls one or more entities that
+control an immediate owner of the
+offeror. No entity owns or exercises
+control of the highest-level owner.
+Immediate owner means an entity,
+other than the offeror, that has direct
+control of the offeror. Indicators of
+control include, but are not limited to,
+one or more of the following: ownership
+or interlocking management, identity of
+interests among family members, shared
+facilities and equipment, and the
+common use of employees. There may
+be more than one immediate owner
+(e.g., joint ventures).
+Predecessor means an entity whose
+assets were acquired by the offeror or
+another entity (most often through
+merger or acquisition) and whose affairs
+are now carried out by the offeror or the
+other entity under a new name.
+Taxpayer Identification Number
+means the number required by the
+Internal Revenue Service (IRS) to be
+used by the offeror to report income tax
+and other returns. It may be either a
+Social Security Number or an Employer
+Identification Number.
+Unique entity identifier (UEI) has the
+meaning provided in the clause at FAR
+52.204–YY, Contractor Identification, of
+this solicitation.
+(b) Unique entity identifier (UEI).
+(1) The Offeror must enter, in the
+block with its name and address on the
+cover page of its offer, the annotation
+‘‘Unique Entity Identifier’’ followed by
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

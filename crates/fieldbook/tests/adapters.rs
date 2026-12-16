@@ -177,6 +177,55 @@ fn contract_extractor_html_strip_1() {
 }
 
 #[test]
+fn contract_extractor_html_entities_1() {
+    let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let fix_dir = repo_root.join("tests/fixtures/ports/extractor/html-entities@1");
+    let input = std::fs::read(fix_dir.join("input.html")).expect("read input.html");
+    let expect_toml =
+        std::fs::read_to_string(fix_dir.join("expect.toml")).expect("read expect.toml");
+    let expect: toml::Table = toml::from_str(&expect_toml).expect("parse expect.toml");
+
+    let expected_method = expect
+        .get("method")
+        .and_then(toml::Value::as_str)
+        .expect("method");
+    let expected_pages = usize::try_from(
+        expect
+            .get("pages")
+            .and_then(toml::Value::as_integer)
+            .expect("pages"),
+    )
+    .expect("positive pages");
+
+    let extractor = fieldbook_core::extraction::HtmlEntities;
+    let extraction = extractor
+        .extract(&input, "html")
+        .expect("extract html-entities");
+    assert_eq!(extraction.method, expected_method);
+    assert_eq!(extraction.pages.len(), expected_pages);
+    assert_eq!(thin_page_numbers(&extraction.pages), Vec::<u32>::new());
+    assert!(
+        extraction.pages[0].text.contains('\u{2019}')
+            && extraction.pages[0].text.contains('\u{2014}'),
+        "html-entities@1 must decode named entities: {:?}",
+        extraction.pages[0].text
+    );
+
+    let vectors = extractor_suite::text_vectors();
+    extractor_suite::extractor_contract(&extractor, "html", &vectors, &|ext| {
+        if ext.method == fieldbook_core::extraction::methods::HTML_ENTITIES {
+            Ok(())
+        } else {
+            Err(format!(
+                "expected method {}, got {}",
+                fieldbook_core::extraction::methods::HTML_ENTITIES,
+                ext.method
+            ))
+        }
+    });
+}
+
+#[test]
 fn contract_extractor_csv_rows_1() {
     let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let fix_dir = repo_root.join("tests/fixtures/ports/extractor/csv-rows@1");
@@ -595,6 +644,40 @@ fn staged_replays_known_and_preserves_unsupported_metadata_as_unavailable() {
             reason: "unsupported extraction method",
         }
     );
+
+    // 3. Newly added known methods (`html-entities`, `pdftotext-reading`) survive
+    //    `extraction_from_verified` staged replay without collapsing to `plain`.
+    for (method, tool, tool_ver) in [
+        (
+            fieldbook_core::extraction::methods::HTML_ENTITIES,
+            "fieldbook-core",
+            "0.1.0",
+        ),
+        (
+            fieldbook_core::extraction::methods::PDFTOTEXT_READING,
+            "pdftotext",
+            "24.02.0",
+        ),
+    ] {
+        let ext = Extraction {
+            method,
+            pages: vec![PageText {
+                number: 1,
+                text: long_page.clone(),
+            }],
+            table: None,
+        };
+        let rec = build_record(&ext, tool, tool_ver, &orig_sha, &BTreeMap::new());
+        std::fs::write(staging_dir.join("extraction.toml"), rec.render())
+            .expect("write method toml");
+        let verified_m = staged.verify(orig_bytes).expect("verify staged method");
+        let replayed = fieldbook::io::queue::extraction_from_verified(&verified_m, &state_dir)
+            .expect("replay staged extraction");
+        assert_eq!(
+            replayed.method, method,
+            "extraction_from_verified must preserve `{method}`"
+        );
+    }
 }
 
 #[cfg(unix)]
@@ -1403,8 +1486,12 @@ fn scan_impls_in_file(
                 "plain@1".to_string()
             } else if fn_body.contains("HTML_STRIP_ID") {
                 "html-strip@1".to_string()
+            } else if fn_body.contains("HTML_ENTITIES_ID") {
+                "html-entities@1".to_string()
             } else if fn_body.contains("PDFTOTEXT_LAYOUT_ID") {
                 "pdftotext-layout@1".to_string()
+            } else if fn_body.contains("PDFTOTEXT_READING_ID") {
+                "pdftotext-reading@1".to_string()
             } else if let Some(lit) = find_const_id(content) {
                 lit.to_string()
             } else {

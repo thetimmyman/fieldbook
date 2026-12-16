@@ -1,0 +1,35 @@
+6
+
+EVMS GUIDELINES: REVISIONS AND DATA MAINTENANCE CATEGORY
+(Guidelines 24 through 27)
+The Revisions and Data Maintenance category focuses on maintaining an accurate and reliable
+Contract Budget Base (CBB) and Performance Measurement (PMB) throughout its period of
+performance. The objective of the four guidelines (24 through 27) is to establish the requirements
+for implementing a formal change control process that will preserve the integrity of the PMB and
+corresponding Earned Value Management System (EVMS) data. These guidelines ensure that the
+PMB reflects the most current plan for accomplishing the effort thus providing credible
+performance measurement data that management can rely on to make program-related decisions.
+As the PMB is the agreed-upon plan between the contractor and government for how contractually
+authorized work is accomplished and measured, any changes to the plan are formally controlled
+and properly documented using a systematic approach. The PMB must reflect all authorized work
+scope through ensuring authorized contractual changes are incorporated into budgets, schedules,
+work authorizations, and other program documents in a timely manner prior to the commencement
+of that work (Guideline 24). Implementation of the Revisions and Data Maintenance guidelines
+requires the contractor to use a disciplined change control process that maintains the integrity of
+cost and schedule data when incorporating authorized revisions to the program’s scope, schedule,
+and/or budgets (Guideline 25). To maintain the accuracy/validity of performance measurement
+data, and its use for making reliable cost/schedule projections, retroactive changes to the data are
+controlled and limited to only certain circumstances (Guideline 26).
+The source of revisions to the PMB can be either internally or externally driven and may affect all
+categories of an EVMS. Consistent and systematic use of a baseline change control process
+prevents unauthorized revisions to the CBB and PMB (Guideline 27) (see Reference (n) for more
+detailed information regarding implementation of an Over Target Baseline/Over Target Schedule
+as discussed in Guideline 27). It is important that authorized baseline revisions are documented,
+managed, tracked, and reported to the program manager and the government in a timely manner
+(Guidelines 26 and 27).
+Subsections 6.1 through 6.4 describe Department of Defense’s interpretation of the intent of each
+of the four Revisions and Data Maintenance guidelines and expectations for implementing each
+guideline.
+
+Page 71 of 92
+

@@ -1,0 +1,227 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+means within the context of this
+definition. See FAR 40.201 and FAR
+52.240–3, Security Prohibitions and
+Exclusions.
+ii. Critical Technology Definition
+Update the definition of ‘‘critical
+technology’’ to a technology in whose
+absence a system cannot adequately
+operate or function. See FAR 52.240–
+3(a).
+iii. New Definitions
+Add new definitions for ‘‘system,’’
+‘‘telecommunications equipment,’’
+‘‘telecommunications services,’’ ‘‘video
+surveillance equipment,’’ and ‘‘video
+surveillance services.’’ See FAR 40.201
+and FAR 52.240–3. These definitions
+align with the definition of
+telecommunications at Defense Federal
+Acquisition Regulation Supplement
+(DFARS) 239.7401.
+iv. Prohibition Exceptions
+Add clarity regarding the scope of the
+prohibition exceptions. See FAR
+52.240–3(b)(3).
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+v. Scope of ‘‘Use of Covered
+Telecommunications Equipment or
+Services’’ Within Prohibition
+To address questions regarding what
+activities are covered by the prohibition,
+this rule clarifies that the following
+activities are not individually
+considered use of covered
+telecommunications equipment or
+services: commercial sales,
+maintenance, testing services, warranty
+services, and employee’s use of personal
+equipment. See FAR 52.240–3(d)(1).
+3. Harmonization of Requirements
+This proposed rule harmonizes
+requirements for security prohibitions
+and exclusions. Changes are proposed to
+align standards for reasonable inquiry,
+reporting time frame and report
+requirements.
+Previously, some of the prohibitions
+did not include a reasonable inquiry
+standard that clarified what level of
+effort is required to determine if there
+are any prohibited products or services.
+Also, the prohibitions that had
+reasonable inquiry standards used
+slightly different language between the
+prohibitions. This created more
+uncertainty for offerors and contractors
+while adding liability risk for industry.
+Under this proposed rule, there would
+be just one reasonable inquiry standard
+across the prohibitions that clarifies that
+an offeror or contractor does not need to
+conduct an internal or third-party audit.
+Consistent application of the standard
+reduces liability risk for offerors and
+contractors by clarifying that third party
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+audits are not required and due
+diligence does not require gathering
+information outside their possession.
+See FAR 52.240–2(c) through (g) and
+FAR 52.240–3(g) and (j)(2).
+Another inconsistency across various
+security prohibitions and exclusions is
+the various disclosure and reporting
+requirements. This rule proposes to
+standardize the report and disclosure
+timeframe to 72 hours from discovery
+with just one required report. This
+change aligns with the 72 hours for
+incident reporting which is the
+reporting standard in the Cyber Incident
+Reporting for Critical Infrastructure Act
+of 2022 and the DoD CUI incident
+reporting requirements in DFARS
+252.204–7012. Providing one standard
+timeframe for prohibitions and incident
+reporting simplifies reporting for
+offerors and contractors.
+This proposed rule also harmonizes
+the disclosure and reporting elements
+required in each report. This reduces
+burden and simplifies compliance for
+offerors and contractors who will have
+to spend less time deciphering unique
+reporting requirements for each
+prohibition.
+4. Covered Procurement Actions
+This rule proposes to implement
+section 203 of the Federal Acquisition
+Supply Chain Security Act of 2018
+(Title II of the SECURE Technology Act,
+Pub. L. 115–390, Dec. 21, 2018 (see 41
+U.S.C. 4713)). This statute authorizes
+agencies to take agency specific
+exclusion actions called ‘‘covered
+procurement actions.’’ The specific
+exclusion actions allowed by the statute
+are defined in this rule as part of the
+definition of covered procurement
+action. The rule clarifies that agencies
+must establish procedures to ensure
+compliance with the requirements in 41
+U.S.C. 4713, and that the use of this
+authority applies to a single covered
+procurement action or a class of covered
+procurement actions.
+This rule proposes to add
+requirements within the consolidated
+provision at FAR 52.240–2 at
+paragraphs (b)(3) and (e) that would
+require an offeror to represent that they
+have conducted a reasonable inquiry,
+and that the offeror does not propose to
+provide or use in response to a
+solicitation any products or services that
+are prohibited by an applicable covered
+procurement action in effect on the date
+the solicitation was issued, except as
+waived by the solicitation, or as
+disclosed by the offeror.
+This rule also proposes to add
+requirements to the consolidated clause
+at paragraph (f) in FAR 52.240–3. FAR
+52.240–3(f) prohibits contractors from
+
+PO 00000
+
+Frm 00009
+
+Fmt 4701
+
+Sfmt 4702
+
+37557
+
+providing or using any products or
+services in performance of the contract
+that are prohibited by an applicable
+covered procurement action that has
+been identified in the solicitation or
+posted in SAM at www.sam.gov, unless
+the Government has issued an
+applicable waiver. Under the authority
+of 41 U.S.C. 4713, covered-procurement
+actions are specific agency decisions
+with respect to supply chain risk, and
+do not apply to micro-purchases. The
+statute requires a procurement to
+include a supply chain risk requirement
+or evaluation factor before a covered
+procurement action can apply and
+micro-purchases do not have a supply
+chain risk requirement or evaluation
+factor.
+5. Controlled Unclassified Information
+(CUI) Requirements
+Changes are proposed to amend the
+FAR to implement the National
+Archives and Records Administration’s
+(NARA) Controlled Unclassified
+Information Program enacted under an
+Executive Order entitled Controlled
+Unclassified Information. These FAR
+changes are proposed to implement
+NARA’s final rule on the Federal CUI
+Program as it relates to performance
+under Federal contracts.
+This rule proposes to create a
+common mechanism, the Standard
+Form XXX, Controlled Unclassified
+Information (CUI) Requirements, to
+enable a uniform process for
+communicating the information
+contractors must manage and safeguard
+as well as identify where a CUI incident
+must be reported and when there are
+CUI incident reporting requirements
+that differ from or are in addition to
+those in the clause at FAR 52.240–7(e).
+Currently laws, Federal regulations, and
+Government-wide policies already
+mandate these protections, but there is
+not a standard way these requirements
+are identified and shared with
+contractors.
+On January 15, 2025, the FAR Council
+issued FAR Case 2017–016, Controlled
+Unclassified Information, as a proposed
+rule at 90 FR 4278. Respondents
+submitted comments in response to this
+proposed rule. Multiple respondents
+submitted comments regarding the CUI
+incident reporting timeline. Based on
+these comments, the timeline for
+reporting CUI incidents has been
+updated in this proposed rule to 72
+hours from discovery which aligns with
+related incident reporting requirements
+(e.g., DFARS 252.204–7012, Cyber
+Incident Reporting for Critical
+Infrastructure Act of 2022) and ensures
+contractors have sufficient time to
+provide accurate information and
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

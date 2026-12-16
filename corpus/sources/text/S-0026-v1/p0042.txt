@@ -1,0 +1,43 @@
+Attachment A2
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(E) Prepare an annual cost monitoring report which is a culmination of
+the Government activities performed during the fiscal year in an effort to conduct and
+maintain a formal monitoring program of contractor policies, procedures, and practices
+for controlling costs charged to Government contracts. The report should—
+(1) Provide a brief introduction of the contractor and the products it
+provides to the Government;
+(2) Summarize each review and audit completed during the
+reporting period along with any deviations from the cost monitoring plan;
+(3) Highlight open deficiencies, corrected deficiencies, and any
+newly reported deficiencies; and
+(4) Include the current status of all final, billing, and forward pricing
+
+rates.
+reference.
+
+(5) Incorporate the final DCAA audit reports by summary and
+
+(F) (1) The head of the local CAO, or designee, will approve the annual
+cost monitoring report within 60 days of the end of the Government fiscal year.
+(2) Provide a copy of the approved report to the head of the local
+DCAA office within 15 days of approval.
+PGI 242.5—INDIRECT COST RATES
+PGI 242.505 Final indirect cost rates.
+PGI 242.505-1 Contracting officer determination procedure.
+(a) Applicability and responsibility.
+(1) When negotiations are conducted on a coordinated basis, individual
+administrative contracting officers are responsible for coordinating with the corporate
+administrative contracting officer to ensure consistency of cost determinations.
+PGI 242.8—PRODUCTION SURVEILLANCE AND REPORTING
+PGI 242.804 Assignment of criticality designator.
+PGI 242.804-70 Procedures
+(a) Contracting officers must—
+(1) Assign criticality designator A to items with a priority 01, 02, 03, or 06 (if
+emergency supply of clothing) under DoD Manual 4140.01, Volume 5, DoD Supply Chain
+Materiel Management Procedures: Delivery of Materiel; and
+(2) Ordinarily assign criticality designator C to unilateral purchase orders.
+(b) Only the contracting officer may change the assigned designator.
+Page 8 of 19
+

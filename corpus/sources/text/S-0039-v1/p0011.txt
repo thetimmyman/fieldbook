@@ -1,0 +1,45 @@
+CAM Chapter 9
+
+9-200 Adequacy of Cost or Pricing Data in Price Proposals **
+9-201 Introduction **
+This section establishes criteria for determining whether a contractor has submitted adequate
+certified cost or pricing data or data other than certified cost or pricing data to support forward
+pricing proposal evaluation and negotiations of a fair and reasonable contract price.
+9-202 Pricing Data **
+a. Certified Cost or Pricing Data: All factual, verifiable details that prudent buyers and sellers
+reasonably expect to affect price negotiations significantly as of the date of price agreement. It
+includes objective historical costs, vendor quotes, production trends, and make-or-buy plans. It
+does not dictate judgment regarding future events but must include the factual foundation
+supporting those judgments. Contractors certify this data as accurate, complete, and current.
+b. Data Other Than Certified Cost or Pricing Data: Pricing data, cost estimates, sales records,
+and judgmental explanations necessary to determine price reasonableness or cost realism when
+certified data is not required. This data may look identical to certified data (e.g., labor rates, bill
+of material, overhead cost models) with the primary difference being it is not certified.
+9-203 Certified Cost or Pricing Data Requirements **
+The threshold for submitting certified cost or pricing data is in FAR 15. Upon receipt of a
+proposal, the auditor will assess its adequacy using the standard Proposal Adequacy Checklist in
+DFARS. If significant inadequacies are identified, notify the contracting officer in writing
+immediately.
+9-204 Determining Proposal Adequacy and Impact on the Audit Opinion **
+A proposal is inadequate when the contractor fails to submit required supporting data or
+when cost data is insufficient to perform the planned audit procedures. When data is inadequate,
+the auditor cannot issue an unqualified opinion. Depending on the severity of the deficiency, the
+auditor will issue a qualified opinion, an adverse opinion, or a disclaimer of opinion as required
+under GAGAS.
+9-205 Deficient Data or Denial of Access **
+If a contractor refuses to provide required certified cost data or denies access to its books and
+records, the auditor will notify the contracting officer immediately to obtain their support and
+follow the Agency’s process for denial of access to records if necessary. Furthermore, the audit
+team should discuss any potential deficiencies and/or noncompliances with the contractor to
+correct those and consider them in the planning of audit procedures.
+9-206 Other Than Certified Cost or Pricing Data **
+a. FAR Part 15 contains a hierarchical preference for contracting officers to use in obtaining
+data to determine price reasonableness. Contracting officers prioritize existing government data
+and independent market sources before requesting data from offerors. Certified data is not
+required for acquisitions below the simplified acquisition threshold or qualifying for statutory
+exceptions (adequate price competition, prices set by law or regulation, commercial products or
+commercial services, or authorized waivers).
+b. Auditors cannot perform examinations or render formal opinions on proposals supported
+
+Page 11 of 28
+

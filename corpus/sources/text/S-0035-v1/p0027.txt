@@ -1,0 +1,242 @@
+59432
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+require company management review of
+the make-or-buy decision because they
+are complex, costly, needed in large
+quantities, or require additional
+equipment or real property to produce;
+(ii) Not include raw materials,
+products, commercial services, and off-
+the-shelf items, unless their potential
+impact on contract cost or schedule is
+critical; and,
+(iii) Not include items or work efforts
+estimated to cost less than 1 percent of
+the total estimated contract price or any
+minimum dollar amount set by the
+agency.
+(2) To support a make-or-buy
+program, the following information
+must be provided by an offeror in its
+proposal:
+(i) A description of each major item or
+work effort.
+(ii) Categorization of each major item
+or work effort as ‘‘must make,’’ ‘‘must
+buy,’’ or ‘‘can either make or buy.’’
+(iii) For each item or work effort
+categorized as ‘‘can either make or buy,’’
+a proposal either to ‘‘make’’ or to ‘‘buy.’’
+(iv) Reasons for categorizing items
+and work efforts as ‘‘must make’’ or
+‘‘must buy,’’ and proposing to ‘‘make’’
+or to ‘‘buy’’ those categorized as ‘‘can
+either make or buy.’’ The reasons must
+include the consideration given to the
+evaluation factors described in the RFP
+and must be in sufficient detail to
+permit the contracting officer to
+evaluate the categorization or proposal.
+(v) Designation of the plant or
+division proposed to make each item or
+perform each work effort, and a
+statement as to whether the existing or
+proposed new facility is in or near a
+labor surplus area.
+(vi) Identification of proposed
+subcontractors, if known, and their
+location and size status.
+(vii) Any recommendations to defer
+make-or-buy decisions when
+categorization of some items or work
+efforts is impracticable at the time of
+submission.
+(viii) Any other information the
+contracting officer requires in order to
+evaluate the program.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.104–6
+
+Should-cost review.
+
+When a program should-cost review is
+planned in accordance with 15.405–4,
+state this fact in the acquisition plan
+and in the RFP.
+15.104–7
+
+Unit prices.
+
+To facilitate the analysis at 15.404–5,
+require offerors to identify in their
+proposals those items of supply that
+they will not manufacture or to which
+they will not contribute significant
+value when adequate price competition
+is not anticipated. This requirement
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+does not apply to acquisitions for
+commercial products or commercial
+services.
+15.104–8
+
+Advisory multistep process.
+
+(a) Prior to releasing an RFP, agencies
+may publish a notice that provides a
+general description of the scope or
+purpose of the acquisition and invites
+potential offerors to submit information
+that allows the Government to advise
+offerors about their potential to be
+viable competitors in the upcoming
+RFP.
+(b) When using this process, agencies
+must—
+(1) Evaluate all responses in
+accordance with the criteria stated in
+the notice;
+(2) Advise each respondent in writing
+either that it is likely to be a viable
+competitor or, based on the information
+submitted, that it is unlikely to be a
+viable competitor for the upcoming RFP;
+(3) Advise respondents considered
+not to be viable competitors of the
+general basis for that opinion; and
+(4) Inform all respondents that,
+notwithstanding the advice provided by
+the Government in response to their
+submissions, they may participate in the
+upcoming RFP.
+15.105
+
+Amending a request for proposal.
+
+(a) General. When the Government
+changes its requirements or terms and
+conditions, amend the RFP.
+(1) Amendments issued before the
+established time and date for receipt of
+proposals must be issued to all parties
+receiving the RFP.
+(2) Amendments issued after the
+established time and date for receipt of
+proposals must be issued to all offerors
+that have not been eliminated from the
+competition.
+(b) Content. At a minimum, each
+amendment must include—
+(1) The name and address of issuing
+activity;
+(2) The RFP number and date;
+(3) The amendment number and date;
+(4) The number of pages in the
+amendment;
+(5) A description of the change being
+made;
+(6) The contracting officer’s name and
+contact information; and
+(7) The revised RFP closing date, if
+applicable.
+(c) Forms. Prescribed forms are not
+required to amend RFPs described in
+this part. Agencies may use Standard
+Form (SF) 30, Amendment of
+Solicitation/Modification of Contract,
+and Optional Form (OF) 309,
+Amendment of Solicitation.
+(d) Oral notices. Oral notices may be
+used when time is of the essence.
+
+PO 00000
+
+Frm 00028
+
+Fmt 4701
+
+Sfmt 4702
+
+Document the contract file and
+formalize the notice with a written
+amendment.
+(e) Requirement changes.
+(1) Amend the RFP if the Government
+is interested in a proposal that involves
+a departure from the stated
+requirements. The amendment must not
+reveal the alternate solution proposed or
+any other information that is entitled to
+protection.
+(2) Cancel the RFP and issue a new
+one, regardless of the stage of the
+acquisition if an amendment—
+(i) Is proposed after proposals have
+been received, and
+(ii) In the judgment of the contracting
+officer, based on market research or
+otherwise, has a requirement change
+that is so substantial it exceeds what
+prospective offerors reasonably could
+have anticipated as a change to the RFP,
+and additional sources likely would
+have submitted proposals had the
+change been in the RFP.
+15.106 Submission, modification, revision,
+and withdrawal of proposals.
+
+(a) Submission. Offerors are
+responsible for submitting proposals,
+and any revisions or modifications, so
+as to reach the Government office
+designated in the RFP by the time
+specified in the RFP.
+(1) Method. Offerors may use any
+transmission method authorized in the
+RFP.
+(2) Time. If no time is specified in the
+RFP, the time for receipt is 4:30 p.m.,
+local time, for the designated
+Government office on the date that
+proposals are due.
+(b) Late submission. (1) General. Any
+proposal, modification, or revision, that
+is received at the designated
+Government office after the exact time
+specified for receipt of proposals is
+‘‘late’’ and will not be considered,
+unless it is received before award is
+made and the contracting officer
+determines that accepting the late
+proposal is in the Government’s best
+interest and would not unduly delay the
+acquisition.
+(2) Proof of receipt. Acceptable
+evidence to establish the time of receipt
+at the Government installation includes
+electronic timestamps, the time/date
+stamp of that installation on the
+proposal wrapper, other documentary
+evidence of receipt maintained by the
+installation, or oral testimony or
+statements of Government personnel.
+(3) Notification. Promptly notify any
+offeror if its proposal, modification, or
+revision was received late, and inform
+the offeror whether its proposal will be
+considered, unless contract award is
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

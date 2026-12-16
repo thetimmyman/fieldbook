@@ -1,0 +1,40 @@
+3
+
+EVMS GUIDELINES: PLANNING, SCHEDULING, AND BUDGETING CATEGORY
+(Guidelines 5 through 13)
+The focus of the Planning, Scheduling, and Budgeting category is to develop plans and strategies
+to achieve the desired program cost, schedule, and technical objectives. This includes the
+identification of short- and long-term resource needs. The nine guidelines (5 through 13) that
+comprise this category set the foundation for integrating scope, schedule, and budgets into a
+baseline against which accomplishments will be measured. This baseline, called the Performance
+Measurement Baseline (PMB), is a dollarized time-phased plan established primarily at the control
+account level that reflects how the contractor intends to use its resources to accomplish all the
+authorized work (Guidelines 7 and 8). The PMB provides the Government and the Contractor a
+common reference point for discussing program progress and status. The sum of Management
+Reserve (MR) and PMB is the Contract Budget Base (CBB) and/or Total Allocated Budget (TAB).
+The CBB/TAB is reconcilable with the contract target cost (Guideline 13).
+Integral to establishing the PMB is the use of an integrated network schedule (Guidelines 5 and 6).
+The guidelines in this category require development of an integrated network schedule that
+establishes and maintains a relationship between technical achievement and progress status. The
+schedule provides visibility into the accomplishment of the tasks required for execution of the
+contractual scope of work and is the basis for creating the PMB.
+The guidelines further establish the planning parameters associated with the PMB including:
+ Establishing the Contract Budget Base (CBB), including authorized unpriced work
+(Guideline 7).
+ Using Summary Level Planning Packages (SLPP) for effort that cannot yet be detail
+planned at the control account level (Guideline 7).
+ Authorizing work and identifying significant elements of cost (labor, material, subcontract,
+and other direct cost) (Guideline 8).
+ Decomposing control account work scope into work packages for near-term effort and
+planning packages for effort outside the current planning window (Guideline 9).
+ Ensuring the budgets of work packages and planning packages sum to the total budget
+authorized for that control account (Guideline 9).
+ Applying the most appropriate earned value measurement technique to ensure progress
+reported against the PMB provides reliable performance data (Guideline 10).
+ Ensuring the PMB includes indirect budgets (Guideline 11).
+ Using Undistributed Budget (UB) for contractually authorized work scope not yet assigned
+to an organizational element at or below the Work Breakdown Structure (WBS) reporting
+level (Guideline 12).
+
+Page 18 of 92
+

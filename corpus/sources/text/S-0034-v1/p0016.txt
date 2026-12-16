@@ -1,0 +1,223 @@
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+imposes no more than de minimis costs.
+See discussion in the ‘‘Expected Impact
+of the Rule’’ section of this preamble.
+VII. Regulatory Flexibility Act
+This proposed rule, if finalized, may
+have a significant economic impact on
+a substantial number of small entities
+within the meaning of the Regulatory
+Flexibility Act, 5 U.S.C. 601–612.
+However, an Initial Regulatory
+Flexibility Analysis (IRFA) has been
+performed and is as follows:
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+1. Reasons for the Action
+Executive Order (E.O.) 14275,
+Restoring Common Sense to Federal
+Procurement, directs the elimination of
+excessive acquisition regulations to stop
+the inefficient use of American taxpayer
+dollars. The E.O. directs the first
+comprehensive end-to-end overhaul of
+the FAR in its 40-year history. The E.O.
+establishes the policy that the FAR
+should ‘‘contain only provisions that are
+required by statute or that are otherwise
+necessary to support simplicity and
+usability, strengthen the efficacy of the
+procurement system, or protect
+economic or national security interests.’’
+In response to E.O. 14275, the Office of
+Management and Budget issued
+memorandum M–25–26, Overhauling
+the Federal Acquisition Regulation. The
+Memo directed the FAR Council to
+complete a ‘‘revolutionary overhaul’’ of
+the FAR. Therefore, the FAR Council is
+issuing twelve proposed rules that will
+collectively streamline the entire FAR.
+2. Objectives of, and Legal Basis for, the
+Rule
+The revolutionary FAR overhaul
+(RFO) rewrite represents a paradigm
+shift in federal acquisition. It
+emphasizes streamlining, clarity, and
+accessibility, while ensuring that the
+regulation focuses only on statutory
+mandates and foundational
+procurement principles. The RFO is
+designed to streamline compliance for
+contracting professionals, improve
+acquisition speed and agility, and
+reinforce mission outcomes over process
+formalities.
+The basis for the RFO is E.O. 14275,
+Restoring Common Sense to Federal
+Procurement. The authority for
+promulgation of the FAR is 41 U.S.C.
+1121(b); 40 U.S.C. 121(c); 10 U.S.C.
+chapter 4 and 10 U.S.C. chapter 137
+legacy provisions (see 10 U.S.C. 3016);
+and 51 U.S.C. 20113.
+3. Description of and an Estimate of the
+Number of Small Entities to Which the
+Rule Will Apply
+All small entities who want to
+contract with the Federal Government
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+will have to familiarize themselves with
+the reorganized, streamlined, and
+revised FAR, including the content of
+this rulemaking. As of January 2026,
+there are 401,196 entities registered in
+the System for Award Management
+(SAM) that were small for at least one
+NAICS code they had selected.
+a. FAR Part 1
+FAR part 1 focuses on the
+Government’s internal processes. The
+proposed revisions remove redundant or
+unnecessary content which results in
+making the regulations easier to
+navigate and understand for small
+entities. Additionally, the changes
+proposed in FAR part 1 do not place any
+new direct requirements on contractors.
+b. FAR Part 4
+The changes proposed by this rule to
+FAR part 4 impact all entities that do
+business with the Federal Government.
+These changes are expected to have a
+positive economic impact on a
+substantial number of small entities.
+Particularly the streamlining of the SAM
+registration will impact the 401,196
+entities registered in SAM that were
+small for at least one NAICS code they
+had selected, which accounts for 70
+percent of the total active entities
+registered in SAM.
+c. FAR Part 33
+The changes proposed by this rule to
+FAR part 33 help to more clearly
+describe the purpose of protests for both
+Government and contractors, encourage
+more disclosure of information for
+agency protests, and overall streamline
+the regulatory text related to GAO
+protest procedures. The impact on small
+entities is expected to be positive,
+specifically the enhancements to the
+agency-level protest process that allows
+for more information sharing and
+resolution in a swifter and less costly
+protest forum.
+d. FAR Part 39
+i. PNT Services. The changes
+proposed by this rule provide guidance
+to Government acquisition personnel on
+PNT services. The proposed rule does
+not represent any novel requirements
+but consolidates disparate standards
+into easier to follow guides for the
+acquisition community.
+Clearer Federal customer PNT needs
+will help providers proactively adjust
+their products and services, contributing
+to the policy’s goal of increased national
+resilience. Because PNT services are
+used in virtually all product or service
+classes, it is not feasible to isolate them
+to specific North American Industry
+Classification System or Product Service
+
+PO 00000
+
+Frm 00017
+
+Fmt 4701
+
+Sfmt 4702
+
+37565
+
+Codes. Therefore, based on data
+obtained from SAM Contract Awards
+Management for fiscal years 2022
+through 2024, it is estimated on average
+approximately 114,159 unique entities
+were awarded contracts each year, of
+which approximately 75,013 were
+unique small entities.
+ii. NICE Framework. This rule
+proposes to enhance cybersecurity by
+incorporating the NICE Framework
+lexicon and taxonomy into contracts for
+information technology and
+cybersecurity services This rule will
+enable agencies to evaluate whether
+personnel have the necessary
+knowledge and skills to perform the
+tasks specified in the contract,
+consistent with the NICE Framework.
+This rule requires contractors to
+understand the NICE Framework,
+change internal operating procedures to
+reflect the new taxonomy, and ensure
+contract deliverables submitted to the
+Government are consistent with the
+NICE Framework.
+Based on data obtained from SAM
+Contract Awards Management for fiscal
+years 2021 through 2023, it is estimated
+on average approximately 16,658 unique
+entities were awarded contracts each
+year, for cybersecurity and information
+technology services (based on Product
+and Service Code beginning with ‘‘D’’),
+of which approximately 64% (10,691)
+are unique small entities.
+e. FAR Part 40
+The changes proposed by this rule to
+FAR part 40 impact all entities that do
+business with the Federal Government.
+The proposed revisions to FAR part 40
+merge and consolidate regulations
+found in multiple subparts throughout
+the FAR into a single, logically
+organized part. The requirements of
+various security prohibitions and
+exclusions have been relocated from
+FAR parts 4 and 25 into FAR part 40.
+The proposed changes simplify
+requirements making them easier to
+navigate and understand for small
+entities. This rule authorizes agencies to
+take agency specific exclusion actions
+called covered procurement actions.
+The specific exclusion actions allowed
+by the statute are defined in this rule as
+part of the definition of covered
+procurement action. The rule also
+incorporates requirements for protecting
+controlled unclassified information.
+f. FAR Part 53
+The changes proposed by this rule, to
+relocate the content from the existing
+FAR part 53 to a new FAR subpart 1.6,
+impact all entities that do business with
+the Federal Government. For more
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

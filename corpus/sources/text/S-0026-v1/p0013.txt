@@ -1,0 +1,49 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+materials contracts billed under each of the identified covered contracts. Similarly, the
+contracting officer must ensure that the total amount of payment withholding under the
+clause at 252.242-7998 for each business system does not exceed 5 percent of progress
+payments, performance-based payments, and interim payments under cost-
+reimbursement, labor-hour, and time-and-materials contracts billed under each of the
+identified covered contracts. The contracting officer has the sole discretion to identify
+the covered contracts from which to withhold payments.
+(2) Promptly notify the contractor, in writing, of the contracting officer’s
+determination to implement payment withholding in accordance with the clause at
+252.242-7998. Include the notice of payment withholding in the written final
+determination for the contractor business system and inform the contractor that—
+(i) Payments must be withheld from the contract or contracts identified in
+the written determination in accordance with the clause at 252.242-7998 until the
+contracting officer determines that there are no remaining material weaknesses; and
+(ii) The contracting officer reserves the right to take other actions within the
+terms and conditions of the contract.
+(3) Provide a copy of the determination to all contracting officers administering
+the selected contracts from which payments will be withheld. The contracting officer
+must also provide a copy of the determination to the auditor; payment office; affected
+contracting officers at the buying activities; and cognizant contracting officers in
+contract administration activities.
+(c) Monitoring contractor’s corrective action. In consultation with the auditor or
+functional specialist, monitor the contractor's progress in correcting the weaknesses.
+Notify the contractor of any decision to decrease or increase the amount of payment
+withholding in accordance with the clause at 252.242-7998.
+(d) Correction of material weaknesses.
+(1) If the contractor notifies the contracting officer that the contractor has
+corrected the material weaknesses, the contracting officer must request the auditor or
+functional specialist to review the correction to verify that the weaknesses have been
+corrected. If, after receipt of verification, the contracting officer determines that the
+contractor has corrected all material weaknesses as directed by the contracting officer’s
+final determination, the contracting officer must discontinue the withholding of
+payments, release any payments previously withheld, and approve the system, unless
+other material weaknesses remain.
+(2) Prior to the receipt of verification, the contracting officer may discontinue
+withholding payments pending receipt of verification, and release any payments
+previously withheld, if the contractor submits evidence that the material weaknesses
+have been corrected, and the contracting officer, in consultation with the auditor or
+functional specialist, determines that there is a reasonable expectation that the
+corrective actions have been implemented by the contractor and are expected to correct
+the material weaknesses.
+(3) Within 90 days of receipt of the contractor notification that the contractor
+has corrected the material weaknesses, the contracting officer must—
+Page 11 of 32
+

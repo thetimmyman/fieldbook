@@ -1,0 +1,277 @@
+37586
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+documents, reporting, retention, and
+files.
+
+Subpart 4.2—Solicitation, Evaluation,
+and Award
+
+4.001
+
+4.201 Unique procurement instrument
+identifiers.
+
+Definitions.
+
+As used in this part—
+Activity Address Code means a
+distinct six-position code consisting of a
+combination of alpha and/or numeric
+characters assigned to identify specific
+agency offices, units, activities, or
+organizations by GSA for civilian
+agencies and by DoD for defense
+agencies.
+Executive means officers, managing
+partners, or any other employees in
+management positions.
+First-tier subcontract means a
+subcontract awarded directly by the
+contractor to acquire supplies or
+services (including construction), other
+than for commercial products or
+commercial services, for performing a
+prime contract. It does not include the
+contractor’s supplier agreements with
+vendors, such as long-term
+arrangements for materials or supplies
+that benefit multiple contracts and/or
+the costs of which are normally applied
+to a contractor’s general and
+administrative expenses or indirect
+costs.
+Generic entity identifier means an
+identifier assigned to a category of
+vendors, not specific to any individual
+or entity.
+4.002
+
+Subpart 4.1—Presolicitation
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+TABLE 4–1—PIID INSTRUMENT
+DESIGNATION
+
+Electronic commerce in contracting.
+
+Agencies must use electronic
+commerce to the maximum extent that
+is practicable and cost-effective, see 41
+U.S.C. 2301.
+
+4.101
+
+(a) Agencies must use a procurement
+instrument identifier (PIID) unique
+Governmentwide to identify each
+solicitation, contract, agreement, or
+order. The PIID must be used in all
+related procurement actions including
+forms and electronic generated formats.
+(b) The PIID consists of a combination
+of thirteen to seventeen alpha and/or
+numeric characters sequenced to convey
+certain information. Do not use special
+characters (such as hyphens, dashes, or
+spaces).
+(1) Positions 1 through 6. Use the
+issuing office Activity Address Code to
+identify the department/agency and
+office issuing the instrument.
+(2) Positions 7 through 8. Use the last
+two digits of the fiscal year in which the
+procurement instrument is issued or
+awarded (i.e., signed).
+(3) Position 9. Use one of the upper-
+case letters according to Table 4–1.
+Departments and independent agencies
+may assign those letters identified for
+department use in Table 4–1 according
+to agency policy; however, any use must
+be applied to the entire department or
+agency.
+
+Contract files.
+
+(a) Each office performing contracting,
+contract administration, or paying
+functions must establish a file
+containing the records of each
+solicitation and contractual action.
+(b) The file documentation must
+comprehensively record the transaction
+history to ensure—
+(1) A complete background is
+available for making informed decisions
+at each step in the acquisition process;
+(2) There is clear support for all
+actions taken;
+(3) Necessary information is
+accessible for reviews and
+investigations; and
+(4) Essential facts are available in case
+litigation or congressional inquiries
+arise.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+Letter
+designation
+
+Instrument
+(i) Blanket purchase agree-
+ments.
+(ii) Invitations for bids ...........
+(iii) Contracts of all types ex-
+cept indefinite-delivery
+contracts.
+(iv) Indefinite-delivery con-
+tracts (including Federal
+Supply Schedules, Gov-
+ernmentwide acquisition
+contracts (GWACs), and
+multi-agency contracts).
+(v) Reserved for future Fed-
+eral Governmentwide use.
+(vi) Task orders, delivery or-
+ders or calls under—
+• Indefinite-delivery
+contracts (including
+Federal Supply
+Schedules, GWACs,
+and multi-agency con-
+tracts);
+• Blanket purchase
+agreements; or
+• Basic ordering agree-
+ments.
+(vii) Basic ordering agree-
+ments.
+
+PO 00000
+
+Frm 00038
+
+Fmt 4701
+
+A
+B
+C
+
+TABLE 4–1—PIID INSTRUMENT
+DESIGNATION—Continued
+Letter
+designation
+
+Instrument
+(viii) Agreements, including
+basic agreements and
+loan agreements, but ex-
+cluding blanket purchase
+agreements, basic order-
+ing agreements, and
+leases. Do not use this
+code for contracts or
+agreements with provi-
+sions for orders or calls.
+(ix) Do not use this letter .....
+(x) Reserved for future Fed-
+eral Governmentwide use.
+(xi) Reserved for depart-
+mental or agency use.
+(xii) Lease agreements ........
+(xiii) Reserved for depart-
+mental or agency use.
+(xiv) Reserved for depart-
+mental or agency use.
+(xv) Do not use this letter ....
+(xvi) Purchase orders (as-
+sign V if numbering capac-
+ity of P is exhausted dur-
+ing a fiscal year).
+(xvii) Requests for quotations
+(assign U if numbering ca-
+pacity of Q is exhausted
+during a fiscal year).
+(xviii) Requests for proposals
+(xix) Reserved for depart-
+mental or agency use.
+(xx) Reserved for depart-
+mental or agency use.
+(xxi) See Q, requests for
+quotations.
+(xxii) See P, purchase orders
+(xxiii) Reserved for future
+Federal Governmentwide
+use.
+(xxiv) Reserved for future
+Federal Governmentwide
+use.
+(xxv) Imprest fund ................
+(xxvi) Reserved for future
+Federal Governmentwide
+use.
+
+H
+
+I
+J
+K
+L
+M
+N
+O
+P
+
+Q
+
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+
+D
+
+E
+F
+
+G
+
+Sfmt 4702
+
+(4) Positions 10 through 17. Use the
+number assigned by the issuing agency
+in these positions. Agencies may choose
+between four and eight characters to be
+used, but the same number of characters
+must be used agencywide. Do not use
+leading or trailing zeroes to equal the
+maximum in any system or data
+transmission. A separate series of
+numbers may be used for any type of
+instrument listed in paragraph (b)(3) of
+this section. An agency may reserve
+blocks of numbers or alpha-numeric
+numbers for its various components to
+use.
+(c) Agencies must use a non-unique
+identifier for a procurement action (i.e.,
+supplementary PIID) that is used with
+the PIID. The supplementary PIID is
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

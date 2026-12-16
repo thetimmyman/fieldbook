@@ -1,0 +1,45 @@
+CAM Chapter 6
+
+6-104 Scope – Risk-Based Sampling of Incurred Cost Proposals **
+DoW Class Deviation 2012-O0013 dated July 24, 2012 provides for sampling of low-risk
+incurred cost proposals. DCAA’s policy on risk-based sampling governs the selection of
+incurred cost proposals (ICPs) for audit, with eligible proposals assessed based on their Sampling
+Auditable Dollar Volume (ADV) and various risk factors. For ICPs not randomly selected for
+audit, DCAA will issue a risk-based sampling memorandum and a rate agreement letter, signed
+by both DCAA and the contractor, to finalize the indirect rates proposed in the ICP.
+6-104.1 – Determining Sampling Eligibility **
+Unless an exception applies, ICPs with the following Sampling ADV are eligible for
+sampling:
+a. Less than $100 million are eligible for sampling.
+b. $100 million to $250 million must be audited every 5th year, or whenever the last four
+incurred costs years were closed with a risk-based sampling memo.
+c. Greater than $250 million to $500 million must be audited every 4th year, or whenever
+the last three incurred costs years were closed with a risk-based sampling memo.
+d. Greater than $500 million to less than $1 billion must be audited every other year, or
+whenever the last incurred cost year was closed with a risk-based sampling memo.
+e. $1 billion or greater are not eligible for sampling and will be audited each year.
+6-105 Materiality in Incurred Cost Audits **
+a. Materiality refers to misstatements or omissions, whether individually or combined, that
+could reasonably influence the decisions of intended users. It involves both qualitative and
+quantitative factors, and their significance in each engagement is determined by the auditor’s
+professional judgment.
+b. Auditors must design and perform procedures on all material balances to support their
+audit opinion, regardless of the assessed risk. However, risk assessment influences the nature,
+timing, and extent of these procedures. Additionally, qualitative risks may justify auditing
+amounts below the quantitative materiality threshold.
+c. The audit team should identify material cost elements and accounts based on both
+qualitative and quantitative factors to support the audit opinion. Qualitative or other risk factors
+used to identify significant items must be supported by objective evidence, such as a history of
+questioned costs or documented concerns from the contracting officer. If no objective factors
+exist, the auditor should document quantitative materiality thresholds and any justification for
+deviating from these thresholds. The process for establishing qualitative and quantitative
+materiality in Incurred Cost Audits is contained within the Materiality Guidebook.
+6-106 Audit Objectives for Major Cost Elements **
+Incurred cost audits encompass several major cost areas and cost elements, and include
+assessing and evaluating whether costs charged to Government contracts are necessary, comply
+with contract terms, and are allowable, allocable and reasonable and consistent with FAR 31
+Contract Cost Principles and Procedures, GAAP, and CAS. Additional audit objectives, for
+example, may include verification that:
+
+Page 5 of 7
+

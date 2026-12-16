@@ -1,0 +1,235 @@
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+Government Funding Transparency Act
+of 2008 (Pub. L. 110–252), requires the
+Contractor to report information on
+subcontract awards. The law requires all
+reported information be made public;
+therefore, the Contractor is responsible
+for notifying its subcontractors that the
+required information will be made
+public. Nothing in this clause requires
+disclosing classified information.
+(c) Reporting. Unless otherwise
+directed by the Contracting Officer, or as
+provided in paragraph (f) of this clause,
+the Contractor must report the following
+in the System for Award Management at
+https://www.sam.gov as follows:
+(1) Executive compensation of the
+prime contractor. The Contractor must
+report the names and total
+compensation of each of the five most
+highly compensated executives for its
+preceding completed fiscal year, if—
+(i) In the Contractor’s preceding fiscal
+year, the Contractor received—
+(A) 80 percent or more of its annual
+gross revenues from Federal contracts
+(and subcontracts); loans, grants (and
+subgrants); cooperative agreements; and
+other forms of Federal financial
+assistance; and
+(B) $25,000,000 or more in annual
+gross revenues from Federal contracts
+(and subcontracts); loans, grants (and
+subgrants); cooperative agreements; and
+other forms of Federal financial
+assistance; and
+(ii) The public does not have access
+to information about the compensation
+of the executives through periodic
+reports filed under section 13(a) or 15(d)
+of the Securities Exchange Act of 1934
+(15 U.S.C. 78m(a), 78o(d)) or section
+6104 of the Internal Revenue Code of
+1986. (To determine if the public has
+access to the compensation information,
+see the U.S. Security and Exchange
+Commission total compensation filings
+at http://www.sec.gov/answers/
+execomp.htm.).
+(2) First-tier subcontract information.
+The Contractor must report the
+following information by the end of the
+month following the month of award of
+each first-tier subcontract award:
+(i) Unique entity identifier for the
+subcontractor receiving the award and
+for the subcontractor’s ultimate parent
+company, if the subcontractor has a
+parent company.
+(ii) Name of the subcontractor.
+(iii) Amount of the subcontract award.
+(iv) Date of the subcontract award.
+(v) A description of the products or
+services (including construction) being
+provided under the subcontract,
+including the overall purpose and
+expected outcomes or results of the
+subcontract.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(vi) The subcontract number assigned
+by the Prime Contractor.
+(vii) Subcontractor’s physical address.
+(viii) Subcontractor’s primary
+performance location.
+(ix) The prime contract number, and
+order number if applicable.
+(x) Awarding agency name and code.
+(xi) Funding agency name and code.
+(xii) Government contracting office
+code.
+(xiii) The applicable North American
+Industry Classification System code.
+(3) Executive compensation of the
+first-tier subcontractor. The Contractor
+must report by the end of the month
+following the month of award of a first-
+tier subcontract award and annually
+thereafter (calculated from the prime
+contract award date) the names and total
+compensation of each of the five most
+highly compensated executives for that
+subcontractor in the subcontractor’s
+preceding completed fiscal year, if—
+(i) In the subcontractor’s preceding
+fiscal year, the subcontractor received—
+(A) 80 percent or more of its annual
+gross revenues from Federal contracts
+(and subcontracts); loans, grants (and
+subgrants); cooperative agreements; and
+other forms of Federal financial
+assistance; and
+(B) $25,000,000 or more in annual
+gross revenues from Federal contracts
+(and subcontracts); loans, grants (and
+subgrants); cooperative agreements; and
+other forms of Federal financial
+assistance; and
+(ii) The public does not have access
+to information about the compensation
+of the executives through periodic
+reports filed under section 13(a) or 15(d)
+of the Securities Exchange Act of 1934
+(15 U.S.C. 78m(a), 78o(d)) or section
+6104 of the Internal Revenue Code of
+1986 (see http://www.sec.gov/answers/
+execomp.htm).
+(d) Restriction. The Contractor must
+not split or break down subcontracts to
+a value below the threshold at the
+Federal Acquisition Regulation 4.208(e),
+on the date of subcontract award, to
+avoid the reporting requirements in
+paragraph (c) of this clause.
+(e) Duration. Continued reporting on
+first-tier subcontracts is not required
+unless one of the reported data elements
+changes during the performance of the
+subcontract. The Contractor is not
+required to make further reports after a
+first-tier subcontract expires.
+(f) Exceptions.
+(1) If the Contractor in the previous
+tax year had gross income from all
+sources under $300,000, the Contractor
+is exempt from the requirement to
+report subcontractor awards.
+(2) If a subcontractor in the previous
+tax year had gross income from all
+
+PO 00000
+
+Frm 00071
+
+Fmt 4701
+
+Sfmt 4702
+
+37619
+
+sources under $300,000, the Contractor
+does not need to report awards for that
+subcontractor.
+(g) Prepopulated data. The SAM
+Subaward Reporting will prepopulate
+with some information from the SAM
+Contract Awards Management. If the
+SAM Contract Awards Management
+information is incorrect, the Contractor
+should notify the Contracting Officer. If
+the SAM information is incorrect, the
+Contractor is responsible for correcting
+this information.
+(End of clause)
+52.204–12
+
+[Removed and Reserved]
+
+■ 15. Remove and reserve section
+
+52.204–12.
+■ 16. Revise sections 52.204–13 through
+
+52.204–15 to read as follows:
+52.204–13 System for Award
+Management—Maintenance.
+
+As prescribed in 4.208(b)(2), use the
+following clause:
+System for Award Management
+Maintenance (DATE)
+(a) Definitions. As used in this
+clause—
+Commercial and Government Entity
+code means—
+(1) An identifier assigned to entities
+located in the United States or its
+outlying areas by the Defense Logistics
+Agency (DLA) Commercial and
+Government Entity (CAGE) Branch to
+identify a commercial or government
+entity by unique location (referred to as
+‘‘CAGE code’’); or
+(2) An identifier assigned by a
+member of the North Atlantic Treaty
+Organization (NATO) or by the NATO
+Support and Procurement Agency to
+entities located outside the United
+States and its outlying areas that the
+DLA CAGE Branch records and
+maintains in the CAGE master file
+(referred to as ‘‘NCAGE code’’).
+Unique Entity Identifier (UEI) means
+an identifier used to identify a specific
+commercial, nonprofit, or Government
+entity.
+(b) Active registration.
+(1) The Contractor must maintain an
+active Federal Government contracts
+registration in the System for Award
+Management (SAM) at https://
+www.sam.gov during contract
+performance and through final payment
+under this contract. To maintain an
+active registration in SAM, the
+Contractor must review at least annually
+its registration in SAM and validate that
+the information is current, accurate, and
+complete.
+(2) The Contractor is responsible for
+the currency, accuracy, and
+completeness of the information
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

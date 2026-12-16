@@ -1,0 +1,39 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+232.501-2 Unusual progress payments.
+Follow the procedures at PGI 232.501-2 for approval of unusual progress payments.
+232.501-3 Contract price.
+(b) The contracting officer may approve progress payments when the contract price
+exceeds the funds obligated under the contract, provided the contract limits the
+Government’s liability to the lesser of—
+(i) The applicable rate (i.e., the lower of the progress payment rate, the
+liquidation rate, or the loss-ratio adjusted rate); or
+(ii) 100 percent of the funds obligated.
+232.502 Preaward matters.
+232.502-4 Contract clauses.
+232.502-4-70 Additional clauses.
+(a) Insert the clause at 252.232-7002, Progress Payments for Foreign Military Sales
+Acquisitions, in solicitations and contracts that—
+(i) Contain FMS requirements; and
+(ii) Provide for progress payments.
+(b) Insert the clause at 252.232-7004, DoD Progress Payment Rates, instead of
+Alternate I of the clause at FAR 52.232-16, if the contractor is a small business concern.
+(c) Insert the clause at 252.232-7018, Progress Payments—Multiple Lots, to
+authorize separate progress payment requests for multiple lots.
+232.503 Postaward matters.
+232.503-6 Suspension or reduction of payments.
+(b) Contractor noncompliance. See also 242.7503.
+(g) Loss contracts. Use the following loss ratio adjustment procedures for making
+adjustments required by FAR 32.503-6(f) and (g)—
+(i) Except as provided in paragraph (g)(ii) of this subsection, the contracting
+officer must prepare a supplementary analysis of the contractor's request for progress
+payments and calculate the loss ratio adjustment using the procedures in FAR 32.503-
+6(g).
+(ii) The contracting officer may request the contractor to prepare the
+supplementary analysis as an attachment to the progress payment request when the
+contracting officer determines that the contractor's methods of estimating the “Costs to
+Complete” are reliable, accurate, and not susceptible to improper influences.
+Page 8 of 36
+

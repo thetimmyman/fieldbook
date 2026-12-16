@@ -1,0 +1,45 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+SUBPART 215.4—CONTRACT PRICING
+215.401 Definitions.
+As used in this subpart—
+Market prices means current prices that are established in the course of ordinary
+trade between buyers and sellers free to bargain and that can be substantiated
+through competition or from sources independent of the offerors.
+Relevant sales data means information on sales of the same or similar items that
+can be used to establish price reasonableness taking into consideration the age,
+volume, and nature of the transactions (including any related discounts, refunds,
+rebates, offsets or other adjustments).
+215.402 General.
+215.402-70 Requirement for cost or pricing data.
+(a) Pursuant to section 831 of the National Defense Authorization Act
+(NDAA) for Fiscal Year (FY) 2013 (Pub. L. 112-239)—
+(1) The contracting officer is responsible for determining if the
+information provided by the offeror is sufficient to support a price reasonableness
+determination. This responsibility includes determining whether information on
+the prices at which the same or similar items have previously been sold is adequate
+for evaluating price reasonableness, and determining the extent of uncertified cost
+data that should be required in cases in which price information is not adequate,
+(2) Do not limit the Government’s ability to obtain information that may
+be necessary to support a determination of fair and reasonable pricing by agreeing
+to contract terms that preclude obtaining necessary supporting information, and
+(3) When obtaining uncertified cost data, require the offeror to provide
+the information in the form in which it is regularly maintained in the offeror’s
+business operations.
+(b) Follow the procedures at PGI 215.402-70(b) when conducting cost or
+price analysis, particularly for sole source acquisitions of commercial products or
+commercial services.
+215.403 Obtaining cost or pricing data.
+215.403-1 Data other than certified cost or pricing data.
+(b)(1) Follow the procedures at PGI 215.403-1(b)(1) for clarification of terms used in
+this subpart.
+215.403-3 Certified cost or pricing data.
+(a) Threshold. In lieu of the requirements of FAR 15.403-3(a), obtain certified
+cost or pricing data when a prime contract is expected to exceed $10 million and is
+awarded after June 30, 2026, unless an exception at FAR 15.403-2 or
+Page 21 of 67
+

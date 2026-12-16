@@ -1,0 +1,42 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+(2) More than remote but less than likely (section 806 of Pub. L. 116-283).
+(b) General. The Contractor shall establish and maintain an acceptable accounting
+system. Failure to maintain an acceptable accounting system, as defined in this clause,
+shall result in the withholding of payments if the contract includes the clause at
+252.242-7998, Contractor Business Systems, and also may result in disapproval of the
+system.
+(c) System criteria. The Contractor’s accounting system shall provide for—
+(1) A sound internal control environment, accounting framework, and
+organizational structure;
+(2) Proper segregation of direct costs from indirect costs;
+(3) Identification and accumulation of direct costs by contract;
+(4) A logical and consistent method for the accumulation and allocation of
+indirect costs to intermediate and final cost objectives;
+(5) Accumulation of costs under general ledger control;
+ledger;
+
+(6) Reconciliation of subsidiary cost ledgers and cost objectives to general
+(7) Approval and documentation of adjusting entries;
+
+(8) Management reviews or internal audits of the system to ensure compliance
+with the Contractor’s established policies, procedures, and accounting practices;
+(9) A timekeeping system that identifies employees’ labor by intermediate or
+final cost objectives;
+(10) A labor distribution system that charges direct and indirect labor to the
+appropriate cost objectives;
+(11) Interim (at least monthly) determination of costs charged to a contract
+through routine posting of books of account;
+(12) Exclusion from costs charged to Government contracts of amounts which
+are not allowable in terms of Federal Acquisition Regulation (FAR) part 31, Contract
+Cost Principles and Procedures, and other contract provisions;
+(13) Identification of costs by contract line item and by units (as if each unit or
+line item were a separate contract), if required by the contract;
+(14) Segregation of preproduction costs from production costs, as applicable;
+(15) Cost accounting information, as required—
+(i) By contract clauses concerning limitation of cost (FAR 52.232-20),
+limitation of funds (FAR 52.232-22), or allowable cost and payment (FAR 52.216-7); and
+Page 31 of 32
+

@@ -1,0 +1,43 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(ii) If certified cost or pricing data on the subcontracts are too indefinite to
+determine whether the amounts are reasonable and realistic, but—
+(A) Circumstances require prompt negotiation; and
+(B) A statement substantially as follows is included in the repricing
+modification of the prime contract:
+As soon as the Contractor establishes firm prices for each
+subcontract listed below, the Contractor shall submit (in the
+format and with the level of detail specified by the Contracting
+Officer) to the Contracting Officer the subcontractor's cost
+incurred in performing the subcontract and the final
+subcontract price. The Contractor and the Contracting Officer
+shall negotiate an equitable adjustment in the total amount
+paid or to be paid under this contract to reflect the final
+subcontract price.
+(5) If the selection of the subcontractor is based on a trade-off among cost or price
+and other non-cost factors rather than lowest price, the analysis supporting subcontractor
+selection should include a discussion of the factors considered in the selection (also see
+FAR 15.103 and 15.104 and DFARS 215.104-70). If the contractor’s analysis is not
+adequate, return it for correction of deficiencies.
+(6) Do not permit fees negotiated by contractors for cost-plus-fixed-fee subcontracts
+to exceed the statutory fee limitations in FAR 15.404-9(c)(4).
+PGI 215.404-70 Cost and/or price analysis.
+(a)(1) General.
+(i) The objective of proposal analysis is to ensure that the final agreed-to price is
+fair and reasonable.
+(ii) In some cases, supplies or services that are not subject to TINA may require
+a cost analysis (see PGI 215.404-2). This will occur when a price analysis is not sufficient
+for determining prices to be fair and reasonable. In such cases, the contracting officer
+should consider the need for a Defense Contract Audit Agency audit of the cost data.
+(iii) Particular attention should be paid to sole source commercial products or
+commercial services. While the order of preference at FAR 15.403-1(a) must be followed, if
+the contracting officer cannot determine price reasonableness without obtaining data other
+than cost or pricing data from the offeror, at a minimum, the contracting officer must obtain
+appropriate data on the prices at which the same or similar items have been sold previously
+(often previous sales data was the basis of the commercial product or commercial service
+Page 18 of 47
+

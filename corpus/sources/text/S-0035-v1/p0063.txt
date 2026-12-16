@@ -1,0 +1,249 @@
+59468
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+52.215–11 Price Reduction for Defective
+Certified Cost or Pricing Data—
+Modifications.
+
+As prescribed in 15.109(k), insert the
+following clause:
+Price Reduction for Defective Certified
+Cost or Pricing Data—
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+Modifications (DATE)
+(a) This clause must become operative only
+for any modification to this contract
+involving a pricing adjustment expected to
+exceed the threshold for submission of
+certified cost or pricing data in Federal
+Acquisition Regulation (FAR) 15.403–3(a) on
+the date of execution of the modification,
+except that this clause does not apply to any
+modification if an exception under FAR
+15.403–2 applies.
+(b) If any price, including profit or fee,
+negotiated in connection with any
+modification under this clause, or any cost
+reimbursable under this contract, was
+increased by any significant amount because
+the Contractor or a subcontractor furnished
+certified cost or pricing data that were not
+complete, accurate, and current as certified
+in its Certificate of Current Cost or Pricing
+Data; a subcontractor or prospective
+subcontractor furnished the Contractor
+certified cost or pricing data that were not
+complete, accurate, and current as certified
+in the Contractor’s Certificate of Current Cost
+or Pricing Data; or any of these parties
+furnished data of any description that were
+not accurate, the price or cost must be
+reduced accordingly and the contract must be
+modified to reflect the reduction. This right
+to a price reduction is limited to that
+resulting from defects in data relating to
+modifications for which this clause becomes
+operative under paragraph (a) of this clause.
+(c) Any reduction in the contract price
+under paragraph (b) of this clause due to
+defective data from a prospective
+subcontractor that was not subsequently
+awarded the subcontract must be limited to
+the amount, plus applicable overhead and
+profit markup, by which the actual
+subcontract, or the actual cost to the
+Contractor if there was no subcontract, was
+less than the prospective subcontract cost
+estimate submitted by the Contractor;
+provided, that the actual subcontract price
+was not itself affected by defective certified
+cost or pricing data.
+(d)(1) If the Contracting Officer determines
+under paragraph (b) of this clause that a price
+or cost reduction should be made, the
+Contractor agrees not to raise the following
+matters as a defense:
+(i) The Contractor or subcontractor was a
+sole source supplier or otherwise was in a
+superior bargaining position and thus the
+price of the contract would not have been
+modified even if accurate, complete, and
+current certified cost or pricing data had been
+submitted.
+(ii) The Contracting Officer should have
+known that the certified cost or pricing data
+in issue were defective even though the
+Contractor or subcontractor took no
+affirmative action to bring the character of
+the data to the attention of the Contracting
+Officer.
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+(iii) The contract was based on an
+agreement about the total cost of the contract
+and there was no agreement about the cost
+of each item procured under the contract.
+(iv) The Contractor or subcontractor did
+not submit a Certificate of Current Cost or
+Pricing Data.
+(2)(i) Except as prohibited by paragraph
+(d)(2)(ii) of this clause, an offset in an amount
+determined appropriate by the Contracting
+Officer based upon the facts must be allowed
+against the amount of a contract price
+reduction if—
+(A) The Contractor certifies to the
+Contracting Officer that, to the best of the
+Contractor’s knowledge and belief, the
+Contractor is entitled to the offset in the
+amount requested; and
+(B) The Contractor proves that the certified
+cost or pricing data were available before the
+‘‘as of’’ date specified on its Certificate of
+Current Cost or Pricing Data, and that the
+data were not submitted before such date.
+(ii) An offset must not be allowed if—
+(A) The understated data were known by
+the Contractor to be understated before the
+‘‘as of’’ date specified on its Certificate of
+Current Cost or Pricing Data; or
+(B) The Government proves that the facts
+demonstrate that the contract price would
+not have increased in the amount to be offset
+even if the available data had been submitted
+before the ‘‘as of’’ date specified on its
+Certificate of Current Cost or Pricing Data.
+(e) If any reduction in the contract price
+under this clause reduces the price of items
+for which payment was made prior to the
+date of the modification reflecting the price
+reduction, the Contractor must be liable to
+and must pay the United States at the time
+such overpayment is repaid—
+(1) Interest compounded daily, as required
+by 26 U.S.C. 6622, on the amount of such
+overpayment to be computed from the date(s)
+of overpayment to the Contractor to the date
+the Government is repaid by the Contractor
+at the applicable underpayment rate effective
+for each quarter prescribed by the Secretary
+of the Treasury under 26 U.S.C. 6621(a)(2);
+and
+(2) A penalty equal to the amount of the
+overpayment, if the Contractor or
+subcontractor knowingly submitted certified
+cost or pricing data that were incomplete,
+inaccurate, or noncurrent.
+
+(End of clause)
+52.215–12 Subcontractor Certified Cost or
+Pricing Data.
+
+As prescribed in 15.109(l)(1), insert
+the following clause:
+Subcontractor Certified Cost or Pricing
+Data (DATE)
+(a) Submission of data. Before awarding
+any subcontract expected to exceed the
+threshold for submission of certified cost or
+pricing data in Federal Acquisition
+Regulation (FAR) 15.403–3(a), on the date of
+agreement on price or the date of award,
+whichever is later; or before pricing any
+subcontract modification involving a pricing
+adjustment expected to exceed the threshold
+for submission of certified cost or pricing
+data in FAR 15.403–3(a), the Contractor must
+
+PO 00000
+
+Frm 00064
+
+Fmt 4701
+
+Sfmt 4702
+
+require the subcontractor to submit certified
+cost or pricing data (actually or by specific
+identification in writing), in accordance with
+FAR 15.408–2, Table 15–1 (to include any
+information reasonably required to explain
+the subcontractor’s estimating process such
+as the judgmental factors applied and the
+mathematical or other methods used in the
+estimate, including those used in projecting
+from known data, and the nature and amount
+of any contingencies included in the price),
+unless an exception under FAR 15.403–2
+applies. If the threshold for submission of
+certified cost or pricing data specified in FAR
+15.403–3(a) is adjusted for inflation as set
+forth in FAR part 1, then the changed
+threshold applies throughout the remaining
+term of the contract, unless there is a
+subsequent threshold adjustment.
+(b) Certification. The Contractor must
+require the subcontractor to certify in
+substantially the form prescribed in FAR
+15.403–4 that, to the best of its knowledge
+and belief, the data submitted under
+paragraph (a) of this clause were accurate,
+complete, and current as of the date of
+agreement on the negotiated price of the
+subcontract or subcontract modification.
+(c) Subcontracts. In all subcontracts, other
+than those for commercial products or
+commercial services, that, when entered into,
+exceed the threshold for submission of
+certified cost or pricing data at FAR 15.403–
+3(a), the Contractor must insert either—
+(1) The substance of this clause, including
+this paragraph (c), if paragraph (a) of this
+clause requires submission of certified cost or
+pricing data for the subcontract; or
+(2) The substance of the clause at FAR
+52.215–13, Subcontractor Certified Cost or
+Pricing Data—Modifications.
+
+(End of clause)
+Alternate I (DATE). As prescribed in
+15.109(l)(2), replace paragraph (a) of the
+basic clause with the following
+paragraph (a):
+(a) Submission of data. Unless an
+exception under FAR 15.403–2 applies,
+the Contractor must require the
+subcontractor to submit certified cost or
+pricing data (actually or by specific
+identification in writing), in accordance
+with FAR 15.408–2, Table 15–1 (to
+include any information reasonably
+required to explain the subcontractor’s
+estimating process such as the
+judgmental factors applied and the
+mathematical or other methods used in
+the estimate, including those used in
+projecting from known data, and the
+nature and amount of any contingencies
+included in the price) before awarding
+any subcontract expected to exceed $2.5
+million under any prime contract
+awarded before July 1, 2018.
+52.215–13 Subcontractor Certified Cost or
+Pricing Data—Modifications.
+
+As prescribed in 15.109(m)(1), insert
+the following clause:
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

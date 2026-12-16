@@ -1,0 +1,49 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(1) A direct offset involves benefits or obligations, including supplies or services
+that are directly related to the item being purchased and are integral to the deliverable
+of the FMS contract. For example, as a condition of a foreign military sale, the
+contractor may require or agree to permit the customer to produce in its country certain
+components or subsystems of the item being sold. Generally, direct offsets must be
+performed within a specified period, because they are integral to the deliverable of the
+FMS contract.
+(2) An indirect offset involves benefits or obligations, including supplies or
+services that are not directly related to the specific item(s) being purchased and are not
+integral to the deliverable of the FMS contract. For example, as a condition of a foreign
+military sale, the contractor may agree to purchase certain manufactured products,
+agricultural commodities, raw materials, or services, or make an equity investment or
+grant of equipment required by the FMS customer, or may agree to build a school, road
+or other facility. Indirect offsets would also include projects that are related to the FMS
+contract but not purchased under said contract (e.g., a project to develop or advance a
+capability, technology transfer, or know-how in a foreign company). Indirect offsets
+may be accomplished without a clearly defined period of performance.
+(b) Exceptions from certified cost or pricing data requirements. Notwithstanding the
+requirements of Defense Federal Acquisition Regulation Supplement (DFARS) 252.215-
+7994, Requirements for Certified Cost or Pricing Data and Data Other Than Certified
+Cost or Pricing Data, in the case of this contract or a subcontract, and FAR 52.215-21,
+Requirements for Certified Cost or Pricing Data and Data Other Than Certified Cost or
+Pricing Data—Modifications, in the case of modification of this contract or a
+subcontract, submission of certified cost or pricing data shall not be required to the
+extent such data relates to an indirect offset (10 U.S.C. 3703(a)(4)).
+(End of clause)
+252.215-7015 Reserved.
+252.215-7016 Reserved.
+252.215-7990 Requirement for Submission of Data Other Than Certified
+Cost or Pricing Data—Canadian Commercial Corporation. (DEVIATION
+2026-O0048)
+As prescribed at 215.110-70(b)(1)(i), use the following provision:
+REQUIREMENT FOR SUBMISSION OF DATA OTHER THAN CERTIFIED COST
+OR PRICING DATA—CANADIAN COMMERCIAL CORPORATION (MAR 2026)
+(DEVIATION 2026-O0048)
+(a) Submission of certified cost or pricing data is not required.
+(b) Canadian Commercial Corporation shall obtain and provide the following:
+(i) Profit rate or fee (as applicable).
+(ii) Analysis provided by Public Works and Government Services Canada to
+the Canadian Commercial Corporation to determine a fair and reasonable price
+(comparable to the analysis required at FAR 15.404).
+Page 38 of 67
+

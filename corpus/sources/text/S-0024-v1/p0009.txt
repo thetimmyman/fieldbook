@@ -1,0 +1,41 @@
+Attachment A1
+DARS Tracking Number: 2026-O0022
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 32
+Defense FAR Supplement (DFARS) Part 232
+232.410 Findings, determination, and authorization.
+If an advance payment procedure is used without a special bank account, follow the
+procedures at PGI 232.410.
+232.412 Contract clause.
+232.412-70 Additional clauses.
+(a) Insert the clause at 252.232-7000, Advance Payment Pool, in any contract that
+will be subject to the terms of an advance payment pool agreement with a nonprofit
+organization or educational institution. Normally, use the clause in all cost
+reimbursement type contracts with the organization or institution.
+(b) Insert the clause at 252.232-7005, Reimbursement of Subcontractor Advance
+Payments—DoD Mentor-Protege Program, when advance payments will be provided by
+the contractor to a subcontractor pursuant to an approved mentor-protege agreement
+(see subpart 219.71).
+232.470 Advance payment pool.
+(a) An advance payment pool agreement—
+(1) Is a means of financing the performance of more than one contract held by a
+single contractor;
+(2) Is especially convenient for the financing of cost-type contracts with
+nonprofit educational or research institutions for experimental or research and
+development work when several contracts require financing by advance payments.
+When appropriate, pooled advance payments may also be used to finance other types of
+contracts held by a single contractor; and
+(3) May be established—
+(i) Without regard to the number of appropriations involved;
+(ii) To finance contracts for one or more department(s) or contracting
+activity(ies); or
+(iii) In addition to any other advance payment pool agreement at a single
+contractor location when it is more convenient or otherwise preferable to have more
+than one agreement.
+SUBPART 232.5—PROGRESS PAYMENTS BASED ON COSTS
+232.501 General.
+232.501-1 Customary progress payment rates.
+(a) The customary progress payment rates for DoD contracts, including contracts
+that contain foreign military sales (FMS) requirements, are 80 percent for large
+business concerns and 90 percent for small business concerns.
+Page 7 of 36
+

@@ -1,0 +1,38 @@
+Attributes
+
+
+
+
+
+
+
+Schedule and cost variances are identified and analyzed at control account and
+summary level.
+The variance analysis identifies the factors causing the variance (e.g., efficiency, rate,
+and timing) and potential impacts.
+o Labor cost variance analysis is substantiated from source records evaluating rate
+and volume variances.
+o Material cost variance analysis is substantiated from source records evaluating
+price and usage variances.
+Schedule variance analysis is supplemented with Integrated Master Schedule analysis
+and assesses the impact to future activities on the critical path, near-critical paths, and
+driving paths.
+Corrective actions/mitigation plans are identified.
+Work packages planned as level of effort are separately evaluated from discrete within
+the control account.
+
+Typical Work Products
+
+
+
+
+
+
+Internal monthly cost and schedule performance/variance reports
+Integrated Program Management Data and Analysis Report
+Management reports from cost tool
+Integrated Master Schedule
+Control account plans
+
+Page 60 of 92
+

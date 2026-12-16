@@ -1,0 +1,235 @@
+59434
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.109 Solicitation provisions and
+contract clauses.
+
+(a)(1) Insert the provision at 52.215–
+1, Instructions to Offerors—Competitive
+Acquisition, in competitive
+solicitations, other than those for
+commercial products or commercial
+services, where the Government intends
+to award a contract without negotiation
+with offerors.
+(2) Use the provision with its
+Alternate I when the Government
+intends to award a contract after
+negotiation with offerors.
+(3) Use the provision with its
+Alternate II when the Government will
+accept alternate proposals.
+(b)(1) Insert the clause at 52.215–2,
+Audit and Records-Negotiation in
+solicitations and contracts except those
+for—
+(i) Acquisitions valued at or below the
+SAT;
+(ii) The acquisition of utility services
+at rates not exceeding those established
+to apply uniformly to the general public,
+plus any applicable reasonable
+connection charge; or
+(iii) The acquisition of commercial
+products or commercial services
+exempted under 15.403–2.
+(2) Reserved.
+(3) Use the clause with its Alternate
+II when contemplating the award of a
+cost-reimbursement contract with State
+and local Governments, educational
+institutions, and other nonprofit
+organizations.
+(4) Use the clause with its Alternate
+III when the head of the agency waives
+the examination of records by the
+Comptroller General in accordance with
+part 25.
+(c) [Reserved]
+(d) [Reserved]
+(e) [Reserved]
+(f) Insert the provision at 52.215–6,
+Place of Performance, in solicitations,
+other than those for commercial
+products or commercial services, when
+the place of performance is not specified
+by the Government.
+(g) [Reserved]
+(h) Insert the clause at 52.215–8,
+Order of Precedence—Uniform Contract
+Format, in solicitations and contracts,
+other than those for commercial
+products or commercial services, that
+use the UCF.
+(i)(1) Insert the clause at 52.215–9,
+Changes or Additions to Make-or-Buy
+Program, in solicitations and contracts,
+other than those for commercial
+products or commercial services, when
+a make-or-buy program may be
+incorporated in the contract.
+(2) When a less economical ‘‘make’’ or
+‘‘buy’’ categorization is selected for one
+or more items of significant value, use
+the clause with—
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+(i) Its Alternate I, if a fixed-price
+incentive contract is contemplated; or
+(ii) Its Alternate II, if a cost-plus-
+incentive-fee contract is contemplated.
+(j) Insert the clause at 52.215–10, Price
+Reduction for Defective Certified Cost or
+Pricing Data, in solicitations and
+contracts when certified cost or pricing
+data will be required from the contractor
+or any subcontractor. Only include the
+clause in solicitations and contracts for
+commercial products (other than
+commercially available off-the-shelf
+(COTS) items) and/or commercial
+services—
+(1) In noncompetitive acquisitions
+valued greater than $25 million for
+supplies and services treated as
+commercial products and commercial
+services in accordance with 12.001(b);
+or
+(2) For DoD, NASA, and the Coast
+Guard, when acquiring a commercial
+product as defined in paragraph (3)(ii)
+of the definition of commercial product
+in part 2, and the total price of all such
+modifications under a particular
+contract action exceeds the greater of—
+(i) The threshold for obtaining
+certified cost or pricing data in 15.403–
+3(a); or
+(ii) 5 percent of the total price of the
+contract at the time of contract award.
+(k) Insert the clause at 52.215–11,
+Price Reduction for Defective Certified
+Cost or Pricing Data—Modifications, in
+solicitations and contracts when
+certified cost or pricing data will be
+required from the contractor or any
+subcontractor for the pricing of contract
+modifications, and the clause at 52.215–
+10 has not been included. Only include
+the clause in solicitations and contracts
+for commercial products (other than
+COTS items) and/or commercial
+services—
+(1) In noncompetitive acquisitions
+valued greater than $25 million for
+supplies and services treated as
+commercial products and commercial
+services in accordance with 12.001(b);
+or
+(2) For DoD, NASA, and the Coast
+Guard, when acquiring a commercial
+product as defined in paragraph (3)(ii)
+of the definition of commercial product
+in part 2, and the total price of all such
+modifications under a particular
+contract action exceeds the greater of—
+(i)The threshold for obtaining
+certified cost or pricing data in 15.403–
+3(a); or
+(ii) 5 percent of the total price of the
+contract at the time of contract award.
+(l)(1) Insert the clause at 52.215–12,
+Subcontractor Certified Cost or Pricing
+Data, in solicitations and contracts that
+include the clause at 52.215–10. Only
+
+PO 00000
+
+Frm 00030
+
+Fmt 4701
+
+Sfmt 4702
+
+include the clause in solicitations and
+contracts for commercial products
+(other than COTS items) and/or
+commercial services—
+(i) In noncompetitive acquisitions
+valued greater than $25 million for
+supplies and services treated as
+commercial products and commercial
+services in accordance with 12.001(b);
+or
+(ii) For DoD, NASA, and the Coast
+Guard, when acquiring a commercial
+product as defined in paragraph (3)(ii)
+of the definition of commercial product
+in part 2, and the total price of all such
+modifications under a particular
+contract action exceeds the greater of—
+(A)The threshold for obtaining
+certified cost or pricing data in 15.403–
+3(a); or
+(B) 5 percent of the total price of the
+contract at the time of contract award.
+(2) Replace the clause with its
+Alternate I, without requiring
+consideration, upon the request of a
+contractor that was required to submit
+certified cost or pricing data in
+connection with a prime contract
+entered into before July 1, 2018.
+(m)(1) Insert the clause at 52.215–13,
+Subcontractor Certified Cost or Pricing
+Data—Modifications, in solicitations
+and contracts that include the clause at
+52.215–12. Only include the clause in
+solicitations and contracts for
+commercial products (other than COTS
+items) and commercial services—
+(i) In noncompetitive acquisitions
+valued greater than $25 million for
+supplies and services treated as
+commercial products and/or
+commercial services in accordance with
+12.001(b); or
+(ii) For DoD, NASA, and the Coast
+Guard, when acquiring a commercial
+product as defined in paragraph (3)(ii)
+of the definition of commercial product
+in part 2, and the total price of all such
+modifications under a particular
+contract action exceeds the greater of—
+(A)The threshold for obtaining
+certified cost or pricing data in 15.403–
+3(a); or
+(B) 5 percent of the total price of the
+contract at the time of contract award.
+(2) Replace the clause with its
+Alternate I, without requiring
+consideration, upon the request of a
+contractor that was required to submit
+certified cost or pricing data in
+connection with a prime contract
+entered into before July 1, 2018.
+(n)(1) Insert the clause at 52.215–14,
+Integrity of Unit Prices, in solicitations
+and contracts except for—
+(i) Acquisitions valued at or below the
+SAT;
+(ii) Construction or architect-engineer
+services under part 36;
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

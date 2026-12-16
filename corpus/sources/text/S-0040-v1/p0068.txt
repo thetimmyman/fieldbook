@@ -1,0 +1,43 @@
+5.7
+
+GUIDELINE 23: DEVELOP PROGRAM MANAGER ESTIMATE(S) AT COMPLETION
+EVMS Category: Analysis and Management Reports
+EIA Standard Guideline: 2.4g
+Develop a revised estimate of cost at completion for all authorized work based on
+performance to date, estimates of future resource requirements, and an evaluation of
+program risks and opportunities. Compare this estimate with the contract budget base to
+identify variances at completion to support internal management needs, applicable
+customer reporting, and funding requirements.
+DoD Strategic Intent
+Purpose of Guideline: To ensure estimates of the cost to complete the remaining
+requirements on a program are periodically reassessed. A most likely estimate of the total
+cost for completing all authorized program work is maintained and reflects future impacts
+and risks/opportunities not yet captured in performance.
+Management Value: Timely, accurate, reliable, and auditable estimates support the
+Government’s ability to sufficiently fund the program and enhance internal management’s
+visibility into critical resource requirements (e.g., funding, labor resources, facilities, etc.).
+A properly established and maintained Estimate at Completion (EAC) ensures continuing
+visibility into the resource requirements needed to mitigate cost and schedule issues, risks,
+and opportunities and contributes to program success for both the Government and the
+Contractor. A Schedule Risk Assessment (SRA) can help identify, mitigate, and eliminate
+project schedule risks and their associated cost impacts.
+Intent of Guideline: EACs developed at the Summary Level Planning Package (SLPP)
+and Control Account (CA) level (see Guideline 20) are summarized through the Work
+Breakdown Structure (WBS) and Organizational Breakdown Structure (OBS) to the
+program level. At least monthly, the program manager's assessment of contract-level
+forecast builds upon the Performance Measurement Baseline (PMB) level EAC updated
+monthly or from the Comprehensive EAC (CEAC) and results in the Management EAC.
+The program manager's EAC includes a range of estimates: Best Case, Worst Case, and
+Most Likely, from which the Most Likely EAC is considered the official Management
+EAC. The Management EAC accounts for dollarized risks and opportunities that are
+related to the risk management process and are tracked at the program level but have not
+yet been realized or incorporated into control accounts. The Management EAC addresses
+identified risks/opportunities and estimates rather than merely projecting the expenditure
+of the remaining Management Reserve (MR). The substantiation of risks/opportunities
+cannot be confused with the intent to expend MR. The Management EAC used for internal
+and external reporting is based on the same risks/opportunities and can include other factors
+based on program manager insight. The program manager or designated manager should
+review, and update as needed, the EAC for Undistributed Budget (UB).
+
+Page 68 of 92
+

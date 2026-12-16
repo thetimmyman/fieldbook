@@ -1,0 +1,44 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+accordance with DFARS 215.403-70(b).
+(D) Document the contract file to describe—
+(1) The data requested and the need for that data;
+(2) Why there is currently no other alternative but to procure the item
+from this particular source; and
+(3) A written plan for avoiding this situation in the future (e.g., develop a
+second source by...; bring the procurement in house to the Government by...).
+(E) Consistent with the requirements at FAR 15.104 and 42.1102 and the
+Contractor Performance Assessment Reporting System (CPARS), unless exempted by the
+head of the contracting activity (HCA), provide input into the past performance system,
+noting the offeror’s refusal to provide requested information.
+(ii) Delegation. The HCA may delegate, no lower than one level above the
+contracting officer, the authority to determine whether it is in the best interest of the
+Government to issue an award in accordance with DFARS 215.403-70(b). This individual
+may be the individual responsible for approval of the prenegotiation objective (see DFARS
+215.408-1), unless that individual is the contacting officer.
+(iii) Reporting requirements.
+(A) Document, collect, and provide a report in the standard digital format (see
+paragraph (b)(iii)(B) of this subsection) to the HCA of all denials of contracting officer
+requests to offerors or contractors for data other than certified cost or pricing data that are
+not resolved through the elevation process at (b)(i) of this section and, therefore, require a
+determination by the HCA in accordance with DFARS 215.403-70(b). Place the HCA
+determination in the contract file.
+(B) The HCA shall consolidate and validate this information for all impacted
+contracts and modifications regardless of dollar value and submit the information in the
+standard digital format available at
+https://www.acq.osd.mil/dpap/dars/pgi/docs/Data_Denials_Template_9-26-23.xlsx. A
+completed report or note of no findings is required to fulfill the reporting requirement to the
+Principal Director, Defense Pricing, Contracting, and Acquisition Policy (DPCAP). Reports
+are due to DPCAP 30 days after the end of each quarterly reporting period. HCAs must
+transmit reports electronically to DPCAP at osd.pentagon.ousd-a-s.mbx.dpc-pcf@mail.mil
+for incorporation into the “Annual Report to Congress on Denials of Contracting Officer
+Uncertified Cost or Pricing Data Requests” submitted by the Under Secretary of Defense for
+Acquisition and Sustainment in accordance with 10 U.S.C. 3705(b)(2)(B).
+(C) HCAs must provide only the data denial section of the report that is
+applicable to the contractor or offeror reported within than 30 calendar days after receiving
+Page 9 of 47
+

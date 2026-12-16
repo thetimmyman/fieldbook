@@ -1,0 +1,253 @@
+37570
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+authorize individual deviations. The
+contracting officer must document the
+justification and agency approval in the
+contract file.
+1.304
+
+Class deviations.
+
+(a) Class deviations affect more than
+one contract action. A deviation for any
+solicitation that will result in multiple
+contract awards will need to be done as
+a class deviation. When an agency
+knows that it will require a class
+deviation on a permanent basis, it may
+develop and propose a FAR revision.
+(b) Agency heads may authorize class
+deviations from the FAR. Before they do
+so, class deviations must be approved
+by the FAR Council, except where
+required to implement agency-specific
+executive or statutory direction.
+Agencies requesting approval must send
+the proposed class deviation to the FAR
+Secretariat at GSARegSec@gsa.gov.
+(c) The FAR Council will review and
+provide a decision to the requesting
+agency within 5 business days, unless
+the request is urgent. The FAR Council
+will decide urgent requests within 24
+hours of receipt of the request. Agencies
+may proceed if they do not receive
+responses within these time frames.
+(d) Agencies must email a copy of
+each agency-approved class deviation to
+the FAR Secretariat at GSARegSec@
+gsa.gov.
+(e) The Administrator for Federal
+Procurement Policy may require the
+FAR Council to issue deviation
+guidance to promote uniformity.
+1.305 Deviations pertaining to treaties and
+executive agreements.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+(a) Deviations from the FAR that are
+necessary to comply with a treaty to
+which the United States is a party are
+authorized, unless the deviation would
+be inconsistent with FAR coverage
+based on a law enacted after the treaty’s
+execution.
+(b) Deviations from the FAR that are
+necessary to comply with an executive
+agreement (i.e., a Government-to-
+Government agreement, including
+agreements with international
+organizations, to which the United
+States is a party) are authorized unless
+the deviation would be inconsistent
+with FAR coverage based on law.
+Subpart 1.4—Career Development,
+Contracting Authority, and
+Responsibilities
+1.401
+
+Contracting functions.
+
+The agency head may establish
+contracting activities and delegate
+contracting functions to the contracting
+activities. Per 41 U.S.C. 3102(b), agency
+heads may mutually agree to—
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+(a) Delegate contracting functions and
+responsibilities from one agency to
+another; and
+(b) Create joint or combined offices to
+exercise acquisition functions and
+responsibilities.
+1.402
+
+Contracting officers.
+
+1.402–1
+
+Authority.
+
+(a) Only contracting officers may sign,
+administer, or terminate contracts on
+behalf of the Government. Contracting
+officers may bind the Government based
+on the authority delegated to them. The
+appointing authority must provide the
+contracting officer with clear
+instructions in writing about what they
+can and cannot do.
+(b) Contracting officers have wide
+latitude to exercise business judgment.
+1.402–2
+
+Responsibilities.
+
+Contracting officers are responsible
+for—
+(a) Before signing a contract—
+(1) Ensuring it meets all requirements
+of law, Executive orders, regulations,
+and all other applicable procedures,
+including clearances and approvals; and
+(2) Ensuring funds are available for
+obligation;
+(b) Ensuring compliance with the
+contract terms;
+(c) Ensuring offerors and contractors
+receive impartial, fair, and equitable
+treatment; and
+(d) Requesting and considering the
+advice of specialists in audit, law,
+engineering, information security,
+transportation, and other fields, as
+appropriate.
+1.403 Selecting, appointing, and
+terminating the appointment for contracting
+officers.
+1.403–1
+
+General.
+
+(a) 41 U.S.C. 1702(b)(3)(G) requires
+agency heads to establish and maintain
+an acquisition career management
+program, which includes a system to
+select, appoint, and terminate
+contracting officers’ appointments.
+(b) Agency heads or their designees
+may select and appoint contracting
+officers and terminate their
+appointments.
+(c) These selections and appointments
+must be consistent with OFPP standards
+for skill-based training in performing
+contracting and purchasing duties as
+published in OFPP Policy Letter No. 05–
+01, Developing and Managing the
+Acquisition Workforce, April 15, 2005,
+and OFPP Memo dated January 19,
+2023, Federal Acquisition Certification
+in Contracting (FAC–C) Modernization
+(see https://www.fai.gov/certification/
+fac-c/contracting-fac-c/fac-c-policy-
+documents).
+
+PO 00000
+
+Frm 00022
+
+Fmt 4701
+
+Sfmt 4702
+
+1.403–2
+
+Appointment.
+
+(a)(1) Contracting officers must be
+appointed in writing, using a Standard
+Form (SF) 1402, Certificate of
+Appointment. The certificate must state
+any limitations placed on the
+contracting officer’s scope of authority,
+other than limitations contained in
+applicable law or regulation.
+(2) Appointing officials must keep
+copies of all current appointments.
+(b)(1) Agency heads are encouraged to
+delegate micro-purchase authority to
+individuals who are employees of an
+executive agency or members of the
+Armed Forces of the United States who
+will use the supplies or services being
+purchased.
+(2) Agency heads must appoint these
+individuals in writing but are not
+required to use an SF 1402.
+1.403–3
+
+Termination.
+
+(a) Agency heads must terminate a
+contracting officer appointment by
+letter, unless the Certificate of
+Appointment contains other provisions
+for automatic termination.
+(b) Terminations may occur for
+reasons such as reassignment,
+termination of employment, or
+unsatisfactory performance. Agency
+heads cannot terminate a contracting
+officer appointment retroactively.
+1.404
+
+Contracting officer’s representative.
+
+(a) Designation. (1) The contracting
+officer’s representative (COR) must be
+nominated either by the requiring
+activity or according to agency
+procedures. The contracting officer
+designates and authorizes a COR in
+writing and according to agency
+procedures. See 7.104(b)(6) which
+directs the COR designation as early as
+possible.
+(2) The COR designation must—
+(i) Specify the extent of the COR’s
+authority to act on behalf of the
+contracting officer;
+(ii) Specify the period covered by the
+designation;
+(iii) State the authority cannot be
+delegated further; and
+(iv) State that the COR may be
+personally liable for unauthorized acts.
+(3)(i) Contracting officers may not
+delegate responsibilities to a COR that
+are delegated to a contract
+administration office under 42.202.
+Contracting officers may assign the COR
+other duties described at 42.302.
+(ii) The contracting officer must
+communicate the COR’s duties clearly
+and in writing.
+(4) The contracting officer must send
+copies of the COR’s designation to the
+contractor and the contract
+administration office.
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

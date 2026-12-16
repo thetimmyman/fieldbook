@@ -1,0 +1,48 @@
+Attachment 1
+DARS Tracking Number: 2026-O0011 Rev. 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 34
+Defense FAR Supplement (DFARS) Part 234
+Changes are indicated by a change bar in the right-hand margin.
+(2) Waiver relating to nontraditional defense contractors. The head of the
+contracting activity may waive the exemption relating to nontraditional defense
+contractors by written determination that applying the requirement for an earned value
+management system to a nontraditional defense contractor is in the best interest of
+DoD. The HCA may delegate this authority to no lower than the chief of the contracting
+office.
+234.203-70 Solicitation provision and contract clause.
+Except for contracts subject to the exemptions at 234.201-70 paragraph (j), for cost or
+incentive contracts valued at $50 million or more, and for other contracts for which
+EVMS will be applied in accordance with 234.201-70(a)(3) and (4)—
+(a) Insert the provision at 252.234-7998, Notice of Earned Value Management
+System, in the solicitation; and
+(b) Insert the clause at 252.234-7999, Earned Value Management System, instead of
+the clause at FAR 52.234-4, Earned Value Management System, in the solicitation and
+contract.
+SUBPART 234.70—[RESERVED]
+SUBPART 234.71—COST AND SOFTWARE DATA REPORTING
+234.7100 Scope of subpart.
+This subpart implements 10 U.S.C. 3227(b) and (c).
+234.7101 Applicability.
+(a) This subpart applies to contracts supporting any acquisition and/or sustainment
+program, if that program is expected to exceed $100 million in one or more of the
+following acquisition pathways and to meet the following program criteria, when the
+contract is expected to exceed either of the following amounts:
+(1) $50 million.
+Table 1 to Paragraph (a)(1)
+Acquisition Pathway
+Major Capability Acquisition
+Software Pathway
+Defense Business Systems
+Services
+
+Program Criteria
+Acquisition Category (ACAT) I-II
+Programs expected to exceed $100 million
+in acquisition expenditures over any 5-
+year period
+Business Category (BCAT) I-II expected
+to exceed $100 million in acquisition
+expenditures over any 5-year period
+Services Category (SCAT) I
+Page 4 of 16
+

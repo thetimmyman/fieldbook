@@ -1,0 +1,244 @@
+59448
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+directly or indirectly from Government
+sources.
+(2) Additional factors. In order to
+foster achievement of program
+objectives, each agency may include
+additional factors in its structured
+approach or take them into account in
+the profit analysis of individual contract
+actions.
+15.405
+
+Special cost or pricing areas.
+
+15.405–1 Inaccurate, incomplete, or
+noncurrent cost or pricing data.
+
+(a) If, before agreement on price, the
+contracting officer learns that any
+certified cost or pricing data submitted
+are inaccurate, incomplete, or
+noncurrent, immediately bring the
+matter to the attention of the
+prospective contractor, whether the
+defective data increase or decrease the
+contract price.
+(b) Consider any new data submitted
+to correct the deficiency, or consider the
+inaccuracy, incompleteness, or
+noncurrency of the data when
+negotiating the contract price. The price
+negotiation memorandum must reflect
+the adjustments made to the data or the
+corrected data used to negotiate the
+contract price.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.405–2
+
+Make-or-buy programs.
+
+(a) Evaluation, negotiation, and
+agreement. Evaluate and negotiate
+proposed make-or-buy programs as soon
+as practicable after their receipt and
+before contract award.
+(1) When the program is to be
+incorporated in the contract and the
+design status of the product being
+acquired does not permit accurate
+precontract identification of major items
+or work efforts, contracting officers must
+notify the prospective contractor in
+writing that these items or efforts, when
+identifiable, must be added under the
+clause at 52.215–9, Changes or
+Additions to Make-or-Buy Program.
+(2) Contracting officers normally must
+not agree to proposed ‘‘make items’’
+when the products or services are not
+regularly manufactured or provided by
+the contractor and are available—
+quality, quantity, delivery, and other
+essential factors considered—from
+another firm at equal or lower prices, or
+when they are regularly manufactured
+or provided by the contractor, but are
+available—quality, quantity, delivery,
+and other essential factors considered—
+from another firm at lower prices.
+Contracting officers may agree to these
+as ‘‘make items’’ if an overall lower
+Governmentwide cost would result or it
+is otherwise in the best interest of the
+Government. If this situation occurs in
+any fixed-price incentive or cost-plus-
+incentive-fee contract, specify these
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+items in the contract and state that they
+are subject to paragraph (d) of the clause
+at 52.215–9, Changes or Additions to
+Make-or-Buy Program. If the contractor
+proposes to reverse the categorization of
+such items during contract performance,
+the contract price must be subject to
+equitable reduction.
+(b) Incorporating make-or-buy
+programs in certain existing contracts.
+The make-or-buy program may be
+incorporated in negotiated contracts
+for—
+(1) Major systems or their subsystems
+or components, regardless of contract
+type; or
+(2) Other supplies and services if—
+(i) The contract is a cost-reimbursable
+contract, or a cost-sharing contract in
+which the contractor’s share of the cost
+is less than 25 percent; and
+(ii) The contracting officer determines
+that technical or cost risks justify
+Government review and approval of
+changes or additions to the make-or-buy
+program.
+15.405–3
+
+Forward pricing rate agreements.
+
+(a) All data submitted in connection
+with the FPRA, updated as necessary,
+form a part of the total data that the
+offeror certifies to be accurate, complete,
+and current at the time of agreement on
+price for an initial contract or for a
+contract modification.
+(b) Use FPRA rates as bases for pricing
+all contracts, modifications, and other
+contractual actions to be performed
+during the period covered by the
+agreement. Conditions that may affect
+the agreement’s validity must be
+reported promptly to the ACO. If the
+ACO determines that a changed
+condition invalidates the agreement, the
+ACO must notify all interested parties of
+the extent of its effect and status of
+efforts to establish a revised FPRA.
+(c) Do not require certification at the
+time of agreement for data supplied in
+support of FPRA’s or other advance
+agreements. When a FPRA or other
+advance agreement is used to price a
+contract action that requires a
+certificate, the certificate supporting
+that contract action must cover the data
+supplied to support the FPRA or other
+advance agreement, and all other data
+supporting the action.
+15.405–4
+
+Should-cost review.
+
+(a) General. (1) Should-cost reviews
+are a specialized form of cost analysis.
+Should-cost reviews differ from
+traditional evaluation methods because
+they do not assume that a contractor’s
+historical costs reflect efficient and
+economical operation. Instead, these
+reviews evaluate the economy and
+efficiency of the contractor’s existing
+
+PO 00000
+
+Frm 00044
+
+Fmt 4701
+
+Sfmt 4702
+
+work force, methods, materials,
+equipment, real property, operating
+systems, and management. These
+reviews are accomplished by a multi-
+functional team of Government
+contracting, contract administration,
+pricing, audit, and engineering
+representatives. The objective of should-
+cost reviews is to promote both short
+and long-range improvements in the
+contractor’s economy and efficiency in
+order to reduce the cost of performance
+of Government contracts. In addition, by
+providing rationale for any
+recommendations and quantifying their
+impact on cost, the Government will be
+better able to develop realistic objectives
+for negotiation.
+(2) There are two types of should-cost
+reviews: program should-cost review
+and overhead should-cost review. These
+should-cost reviews may be performed
+together or independently. The scope of
+a should-cost review can range from a
+large-scale review examining the
+contractor’s entire operation (including
+plant-wide overhead and selected major
+subcontractors) to a small-scale tailored
+review examining specific portions of a
+contractor’s operation.
+(b) Program should-cost review.
+(1) A program should-cost review is
+used to evaluate significant elements of
+direct costs, such as material and labor,
+and associated indirect costs, usually
+associated with the production of major
+systems. When a program should-cost
+review is conducted relative to a
+contractor proposal, a separate audit
+report on the proposal is required.
+(2) A program should-cost review
+should be considered, particularly in
+the case of a major system acquisition,
+when—
+(i) Some initial production has
+already taken place;
+(ii) The contract will be awarded on
+a sole source basis;
+(iii) There are future year production
+requirements for substantial quantities
+of like items;
+(iv) The items being acquired have a
+history of increasing costs;
+(v) The work is sufficiently defined to
+permit an effective analysis and major
+changes are unlikely;
+(vi) Sufficient time is available to plan
+and adequately conduct the should-cost
+review; and
+(vii) Personnel with the required
+skills are available or can be assigned
+for the duration of the should-cost
+review.
+(3) Decide which elements of the
+contractor’s operation have the greatest
+potential for cost savings and assign the
+available personnel resources
+accordingly. The expertise of on-site
+Government personnel should be used,
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

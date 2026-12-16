@@ -7,3 +7,4 @@
 //! **Rules.** Pure: no I/O.
 
 pub mod pdftotext_layout_v1;
+pub mod pdftotext_reading_v1;

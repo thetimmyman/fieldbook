@@ -1,0 +1,235 @@
+41484
+
+Federal Register / Vol. 90, No. 162 / Monday, August 25, 2025 / Rules and Regulations
+
+IV. Expected Impact of the Rule
+DoD does not expect this final rule to
+have a significant impact on the public
+or the Government because the rule is
+intended to maintain the status quo by
+adjusting acquisition-related thresholds
+for inflation. The escalation of statutory
+acquisition-related thresholds is
+mandated by 41 U.S.C. 1908, including
+how to calculate the escalation. DoD
+expects this rule to provide the
+adjustments necessary to mitigate the
+impact of inflation on both the public
+and the Government as intended under
+41 U.S.C. 1908. The rule does not
+change direction to contracting officers,
+nor does it change the applicability of
+any requirements for offerors and
+contractors.
+V. Executive Orders 12866 and 13563
+Executive Orders (E.O.s) 12866 and
+13563 direct agencies to assess all costs
+and benefits of available regulatory
+alternatives and, if regulation is
+necessary, to select regulatory
+approaches that maximize net benefits
+(including potential economic,
+environmental, public health and safety
+effects, distributive impacts, and
+equity). E.O. 13563 emphasizes the
+importance of quantifying both costs
+and benefits, of reducing costs, of
+harmonizing rules, and of promoting
+flexibility. This is not a significant
+regulatory action and, therefore, was not
+subject to review under section 6(b) of
+E.O. 12866, Regulatory Planning and
+Review, as amended.
+
+khammond on DSK9W7S144PROD with RULES2
+
+VI. Executive Order 14192
+This final rule is not subject to E.O.
+14192, because the final rule is not a
+significant regulatory action under E.O.
+12866.
+VII. Congressional Review Act
+As required by the Congressional
+Review Act (5 U.S.C. 801–808) before an
+interim or final rule takes effect, DoD
+will submit a copy of the interim or
+final rule with the form, Submission of
+Federal Rules Under the Congressional
+Review Act, to the U.S. Senate, the U.S.
+House of Representatives, and the
+Comptroller General of the United
+States. A major rule under the
+Congressional Review Act cannot take
+effect until 60 days after it is published
+in the Federal Register. The Office of
+Information and Regulatory Affairs has
+determined that this rule is not a major
+rule as defined by 5 U.S.C. 804.
+VIII. Regulatory Flexibility Act
+A final regulatory flexibility analysis
+has been prepared consistent with the
+Regulatory Flexibility Act, 5 U.S.C. 601,
+et seq. and is summarized as follows:
+
+VerDate Sep<11>2014
+
+18:36 Aug 22, 2025
+
+Jkt 265001
+
+This final rule amends the Defense
+Federal Acquisition Regulation
+Supplement (DFARS) to implement 41
+U.S.C. 1908 and to amend other
+acquisition-related dollar thresholds
+that are based on policy rather than
+statute in order to adjust for the
+changing value of the dollar. The statute
+at 41 U.S.C. 1908 requires adjustment
+every 5 years of statutory acquisition-
+related dollar thresholds, except for the
+Construction Wage Rate Requirements
+statute (Davis-Bacon Act), Service
+Contract Labor Standards statute,
+performance and payment bonds
+(formerly the Miller Act), and trade
+agreements thresholds. The objective of
+the rule is to maintain the status quo by
+adjusting acquisition-related thresholds
+for inflation.
+There were no significant issues
+raised by the public in response to the
+initial regulatory flexibility analysis
+provided in the proposed rule.
+This final rule will have a minimal
+impact on small entities that submit
+offers or are awarded contracts by DoD.
+However, most of the threshold changes
+in this rule are not expected to have any
+significant economic impact on small
+entities because the threshold changes
+are intended to maintain the status quo
+by adjusting for changes in the value of
+the dollar. Often any impact will be
+beneficial, by preventing burdensome
+requirements from applying to more and
+more acquisitions, as the dollar loses
+value.
+According to the System for Award
+Management (SAM), as of December
+2023, there were 361,685 entities
+registered as small businesses under any
+North American Industry Classification
+System code. This final rule assumes
+that any of the 361,685 small entities
+registered in SAM may experience some
+benefit from a reduction in burden as a
+result of the changes.
+The final rule does not impose any
+new reporting, recordkeeping, or
+compliance requirements.
+There are no practical alternatives
+that will accomplish the objectives of
+the statute.
+IX. Paperwork Reduction Act
+The Paperwork Reduction Act (44
+U.S.C. chapter 35) applies to this final
+rule. However, these changes to the
+DFARS do not impose additional
+information collection requirements to
+the paperwork burden previously
+approved by the Office of Management
+and Budget (OMB) under OMB Control
+Number 9000–0189, entitled Certain
+Federal Acquisition Regulation Part 4
+Requirements: FAR Sections Affected
+52.204–3, 52.204–6, 52.204–7, 52.204–
+12 thru 52.204–15, 52.204–20, 52.204–
+
+PO 00000
+
+Frm 00006
+
+Fmt 4701
+
+Sfmt 4700
+
+23, 52.212–1(j), 52.212–3(b), and
+52.212–3(l); and OMB Control Number
+0704–0229, entitled Defense Federal
+Acquisition Regulation Supplement Part
+225, Foreign Acquisition, and related
+clauses.
+List of Subjects in 48 CFR Parts 203,
+205, 209, 211, 212, 215, 216, 217, 219,
+225, 236, 246, 250, and 252
+Government Procurement.
+Jennifer D. Johnson,
+Editor/Publisher, Defense Acquisition
+Regulations System.
+
+Therefore, the Defense Acquisition
+Regulations System amends 48 CFR
+parts 203, 205, 209, 211, 212, 215, 216,
+217, 219, 225, 236, 246, 250, and 252 as
+follows:
+■ 1. The authority citation for 48 CFR
+parts 203, 205, 209, 211, 212, 215, 216,
+217, 219, 225, 236, 246, 250, and 252
+continues to read as follows:
+Authority: 41 U.S.C. 1303 and 48 CFR
+chapter 1.
+
+PART 203—IMPROPER BUSINESS
+PRACTICES AND PERSONAL
+CONFLICTS OF INTEREST
+203.1004
+
+[Amended]
+
+■ 2. Amend section 203.1004 in
+
+paragraph (b)(2)(ii) by removing ‘‘$6
+million’’ and adding ‘‘$7.5 million’’ in
+its place.
+PART 205—PUBLICIZING CONTRACT
+ACTIONS
+■ 3. Amend section 205.303 by revising
+
+paragraphs (a)(i) introductory text,
+(a)(i)(A), and (a)(i)(B) to read as follows:
+205.303 Announcement of contract
+awards.
+
+(a) * * *
+(i) The threshold for DoD awards is $9
+million. Report all contractual actions,
+including modifications, that have a
+face value, excluding unexercised
+options, of more than $9 million.
+(A) For undefinitized contractual
+actions, report the not-to-exceed (NTE)
+amount. Later, if the definitized amount
+exceeds the NTE amount by more than
+$9 million, report only the amount
+exceeding the NTE.
+(B) For indefinite delivery, time and
+material, labor hour, and similar
+contracts, report the initial award if the
+estimated face value, excluding
+unexercised options, is more than $9
+million. Do not report orders up to the
+estimated value, but after the estimated
+value is reached, report subsequent
+modifications and orders that have a
+face value of more than $9 million.
+*
+*
+*
+*
+*
+
+E:\FR\FM\25AUR2.SGM
+
+25AUR2
+

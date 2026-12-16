@@ -1,0 +1,47 @@
+Attachment A1
+DARS Tracking Number: 2026-O0050
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 42
+Defense FAR Supplement (DFARS) Part 242
+Operations” (Air Force Instruction 10-220, Army Regulation 95-20, Naval Air Systems
+Command (NAVAIR) Instruction 3710.1 (Series), Coast Guard Instruction M13020.3
+(Series), and Defense Contract Management Agency Instruction 8210-1 (Series)). See
+PGI 242.302-70(a)(6).
+(7) Support program offices and buying activities in preaward efforts leading to
+a solicitation or award.
+(8) Serve as the single point of contact for all Single Process Initiative (SPI)
+Management Council activities. The ACO must negotiate and execute facility-wide
+class modifications and agreements for SPI processes, when authorized by the affected
+components.
+(9) DCMA is responsible for reviewing earned value management system
+(EVMS) plans and for verifying initial and continuing contractor compliance with DoD
+EVMS criteria. Do not retain this function.
+(10) Require contractor implementation of the Synchronized Predeployment
+and Operational Tracker (SPOT) and maintain surveillance over contractor compliance
+with SPOT business rules available at the website:
+https://www.acq.osd.mil/asds/log/cso/ocs/spot.html for contracts incorporating the clause
+at 252.225-7040, Contractor Personnel Supporting U.S. Armed Forces Deployed
+Outside the United States. See PGI 242.302-70(a)(10) for guidance on assessing
+contractor’s implementation of SPOT.
+(11) Maintain surveillance over contractor compliance with trafficking in
+persons requirements for all DoD contracts for services incorporating the clause at FAR
+52.222-50, Combating Trafficking in Persons, and, when necessary, its Alternate I, as
+identified in the clause prescription at FAR 22.1703-2. (See PGI 222.1703.)
+(12) Approve or disapprove contractor business systems, as identified in the
+clause at 252.242-7998, Contractor Business Systems.
+(13) See PGI 242.302-70(a)(13) for guidelines on monitoring contractor costs.
+(14) Review and audit contractor identification of contractor-approved suppliers
+for the acquisition of electronic parts, as identified in the clause at 252.246-7008,
+Sources of Electronic Parts.
+(b)(1) Issue, negotiate, and execute orders under basic ordering agreements for
+overhaul, maintenance, and repair of ships, only upon prior coordination and agreement
+with the ACO.
+(2) Work with the contract administration office (CAO) to resolve questioned
+direct costs.
+(i) Negotiate or settle questioned direct costs in an incurred cost audit,
+except for classified contracts. The procuring contracting officer may delegate this
+authority to the CAO only upon prior coordination and agreement with the CAO. Upon
+such delegation, the procuring contracting officer must provide the CAO access within
+30 days to all supporting documentation in their possession related to the questioned
+direct costs in an incurred cost audit.
+Page 4 of 32
+

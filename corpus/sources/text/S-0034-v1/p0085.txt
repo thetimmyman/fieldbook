@@ -1,0 +1,209 @@
+37634
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+implementation of the security
+requirements.
+(e) CUI incidents.
+(1) For CUI in a Federally-controlled
+facility, the Contractor must report CUI
+incidents in accordance with agency
+policy as specified in the SF XXX.
+(2) For CUI in a non-Federally-
+controlled facility, the Contractor must
+report any CUI incident (except for any
+CUI incident involving a FedRAMP
+authorized cloud computing service
+provider that is reported in accordance
+with FedRAMP Incident
+Communication Procedures) within 72
+hours of discovery to https://
+dibnet.dod.mil for DoD contracts and to
+CISA for non-DoD contracts at https://
+www.cisa.gov/reporting-cyber-incident
+and provide a notification to the
+contracting officer and next higher tier
+contractor (if applicable) that a CUI
+incident report has been submitted.
+(i) The contractor must submit in the
+first report as many of the applicable
+data elements as identified in the
+applicable website that are available at
+the time.
+(ii) If the first report does not contain
+all of the applicable data elements or
+some of the information changes after
+the investigation is substantially
+complete, the contractor must submit a
+subsequent report containing the
+updated or new information.
+(3) When the Contractor discovers a
+CUI incident, the Contractor must—
+(i) Determine and inventory what CUI
+was or could have been improperly
+accessed, created, collected, used,
+processed, stored, maintained,
+disseminated, disclosed, or disposed of;
+(ii) Construct a timeline of user
+activity;
+(iii) Determine methods and
+techniques used to access CUI; and
+(iv) Cooperate and exchange
+information with agency officials, as
+determined necessary by the agency, in
+order to effectively report and manage a
+CUI incident.
+(4) If the CUI incident has occurred on
+an information system, preserve and
+protect available images of all known
+affected information systems and all
+relevant monitoring and packet capture
+data until the Government declines
+interest or 90 days from the date of the
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+submission of the report passes without
+the Government requesting the media
+and data, whichever is sooner.
+(5) The reporting requirements of this
+clause do not relieve the Contractor
+from the requirement to follow any
+applicable laws, regulations, or policies
+outside of this clause.
+(f) Resolving Conflicts with Other
+Laws or Regulations. Contractors must
+notify the contracting officer within 72
+hours of determining that they are not
+able to comply with any of the
+requirements in this clause due to
+conflict with another law or regulation.
+(g) Subcontracts. The Contractor must
+include in each subcontract at any tier
+under this contract that will require
+access to or the ability to access CUI
+identified in the SF XXX, Controlled
+Unclassified Information (CUI)
+Requirements, including those for
+commercial products (other than those
+for commercially available off-the-shelf
+items) or commercial services—
+(1) The substance of this clause,
+including this paragraph (g), without
+alteration except to identify the parties;
+and
+(2) Any applicable information within
+the SF XXX to indicate to the
+subcontractor what CUI applies to the
+subcontract.
+(End of clause)
+52.252–1 and 52.252–2
+Reserved]
+
+[Removed and
+
+24. Remove and reserve sections
+52.252–1 and 52.252–2.
+25. Revise sections 52.252–3 through
+52.252–6 to read as follows:
+52.252–3
+
+Alterations in Solicitation.
+
+As prescribed in 52.107(a), insert the
+following provision:
+Alterations in Solicitation (DATE)
+Portions of this solicitation are altered
+as follows: lll
+(End of provision)
+52.252–4
+
+Alterations in Contract.
+
+As prescribed in 52.107(b), insert the
+following clause:
+Alterations in Contract (DATE)
+Portions of this contract are altered as
+follows: lll
+(End of clause)
+
+PO 00000
+
+Frm 00086
+
+Fmt 4701
+
+Sfmt 9990
+
+52.252–5 Authorized Deviations in
+Provisions.
+
+As prescribed in 52.107(c), insert the
+following provision:
+Authorized Deviations in Provisions
+(DATE)
+(a) The use in this solicitation of any
+Federal Acquisition Regulation (48 CFR
+chapter 1) provision with an authorized
+deviation is indicated by the addition of
+(DEVIATION) after the date of the
+provision.
+(b) The use in this solicitation of any
+ll [insert regulation name] (48 CFR
+chapter ll) provision with an
+authorized deviation is indicated by the
+addition of (DEVIATION) after the name
+of the regulation.
+(End of provision)
+52.252–6
+Clauses.
+
+Authorized Deviations in
+
+As prescribed in 52.107(d), insert the
+following clause:
+Authorized Deviations in Clauses
+(DATE)
+(a) The use in this solicitation or
+contract of any Federal Acquisition
+Regulation (48 CFR Chapter 1) clause
+with an authorized deviation is
+indicated by the addition of
+(DEVIATION) after the date of the
+clause.
+(b) The use in this solicitation or
+contract of any ll [insert regulation
+name] (48 CFR ll) clause with an
+authorized deviation is indicated by the
+addition of (DEVIATION) after the name
+of the regulation.
+(End of clause)
+52.253–1
+
+[Removed and Reserved]
+
+■ 26. Remove and reserve section
+
+52.253–1.
+Subpart 52.3 [Removed and Reserved]
+■ 27. Remove and reserve subpart 52.3,
+
+consisting of section 52.300 and 52.301.
+PART 53 [Removed and Reserved]
+■ 28. Remove and reserve part 53,
+
+consisting of sections 53.000, 53.001,
+subparts 53.1, 53.2, and 53.3.
+[FR Doc. 2026–12559 Filed 6–22–26; 8:45 am]
+BILLING CODE 6820–EP–P
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

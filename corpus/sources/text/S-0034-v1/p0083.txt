@@ -1,0 +1,234 @@
+37632
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+
+(End of provision)
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+52.240–7 Controlled Unclassified
+Information.
+
+As prescribed in 40.304–7(b), insert
+the following clause:
+Controlled Unclassified Information
+(DATE)
+(a) Identifying controlled unclassified
+information. The SF XXX, Controlled
+Unclassified Information (CUI)
+Requirements, that is incorporated into
+this contract identifies what controlled
+unclassified information (CUI) is
+involved in the contract. The Contractor
+is required to safeguard only the CUI
+that is identified in the SF XXX.
+However, see paragraph (c) of this
+clause.
+(b) Definitions. As used in this
+clause–
+Authorized holder is an individual,
+agency, organization (e.g., contractor), or
+group of users that is permitted to
+handle CUI, in accordance with this
+part.
+Adequate security means security
+protections commensurate with the risk
+of harm resulting from unauthorized
+access, use, disclosure, disruption,
+modification, or destruction of
+information.
+Cloud computing means a model for
+enabling ubiquitous, convenient, on-
+demand network access to a shared pool
+of configurable computing resources
+(e.g., networks, servers, storage,
+applications, and services) that can be
+rapidly provisioned and released with
+minimal management effort or service
+provider interaction. Cloud computing
+is characterized by on-demand self-
+service, broad network access, resource
+pooling, rapid elasticity, and measured
+service; and includes service models
+such as software-as-a-service,
+infrastructure-as-a-service, and
+platform-as-a-service (NIST SP 800–
+145).
+Contractor-attributional information
+means information that identifies the
+Contractor or its employees directly or
+identifies them indirectly by grouping
+information that can be traced back to
+the Contractor (e.g., program description
+or facility locations).
+Contractor bid or proposal
+information means any of the following
+information submitted to a Federal
+agency as part of or in connection with
+a bid or proposal to enter into a Federal
+agency procurement contract, if that
+information has not been previously
+made available to the public or
+disclosed publicly:
+(1) Cost or pricing data as defined by
+10 U.S.C. 3701(1), with respect to
+procurements subject to that section,
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Jkt 268001
+
+and 41 U.S.C. 3501(a)(2), with respect to
+procurements subject to that section.
+(2) Indirect costs and direct labor
+rates.
+(3) Proprietary information about
+manufacturing processes, operations, or
+techniques marked by the Contractor in
+accordance with applicable law or
+regulation.
+(4) Information marked by the
+Contractor as ‘‘Contractor bid or
+proposal information’’ in accordance
+with applicable law or regulation.
+(5) Information marked in accordance
+with 52.215–1(e).
+Controlled unclassified information
+(CUI) means information that the
+Government creates or possesses, or that
+an entity creates or possesses for or on
+behalf of the Government, that a law,
+regulation, or Governmentwide policy
+requires or permits an agency to handle
+using safeguarding or dissemination
+controls. CUI does not include—
+(1) Information a Contractor possesses
+and maintains in its own systems that
+did not come from, or was not created
+by or specifically for, an executive
+branch agency or an entity acting for an
+agency (see 32 CFR 2002.4); or
+(2) Federally-funded basic and
+applied research at colleges,
+universities, and laboratories in
+accordance with National Security
+Decision Directive 189; or
+(3) Information a Contractor creates or
+possesses that a law, regulation, or
+Governmentwide policy does not
+specifically require the Contractor to
+handle using safeguarding or
+dissemination controls.
+CUI Basic means the subset of CUI for
+which the authorizing law, regulation,
+or Governmentwide policy does not set
+out specific handling or dissemination
+controls. CUI Basic must be handled
+according to the uniform set of controls
+set forth in 32 CFR part 2002 and the
+CUI Registry.
+CUI categories means those types of
+information for which laws, regulations,
+or Governmentwide policies require or
+permit agencies to exercise safeguarding
+or dissemination controls, and which
+has been listed in the CUI Registry.
+CUI incident means unauthorized
+disclosure, improper modification,
+improper destruction of CUI, in any
+form or medium, or unauthorized access
+to the information system on which the
+CUI resides. Improper handling of CUI
+(e.g., unmarked or mismarked CUI) is
+not a CUI incident unless the improper
+handling has resulted in an
+unauthorized disclosure, improper
+modification, or improper destruction of
+CUI.
+CUI Registry means the online
+repository for all information, guidance,
+
+PO 00000
+
+Frm 00084
+
+Fmt 4701
+
+Sfmt 4702
+
+policy, and requirements on handling
+CUI. Among other information, the CUI
+Registry identifies all approved CUI
+categories and subcategories, provides
+general descriptions for each, identifies
+the basis for controls, establishes
+markings, and includes guidance on
+handling procedures (see https://
+archives.gov/cui).
+CUI Specified means the subset of CUI
+for which the authorizing law,
+regulation, or Governmentwide policy
+contains specific handling controls that
+it requires or permits agencies to use
+and that differ from those for CUI Basic.
+The CUI Registry indicates which laws,
+regulations, and Governmentwide
+policies include such specific
+requirements.
+External service provider means
+external people, technology, or facilities
+that an organization utilizes for
+provision and management of IT and/or
+cybersecurity services on behalf of the
+organization.
+Federal information system means an
+information system used or operated by
+an executive agency, by a contractor of
+an executive agency, or by another
+organization on behalf of an executive
+agency (40 U.S.C. 11331).
+Handle or handling means any use of
+CUI, including but not limited to
+accessing, processing, collecting,
+developing, receiving, transmitting,
+storing, marking, safeguarding,
+transporting, disseminating, re-using,
+and disposing of the information.
+Information means any
+communication or representation of
+knowledge such as facts, data, or
+opinions in any medium or form,
+including textual, numerical, graphic,
+cartographic, narrative, electronic, or
+audiovisual forms (see Office of
+Management and Budget (OMB)
+Circular No. A–130, Managing
+Information as a Strategic Resource).
+Information system means a discrete
+set of information resources organized
+for the collection, processing,
+maintenance, use, sharing,
+dissemination, or disposition of
+information (44 U.S.C. 3502(8)).
+Lawful Government purpose means
+any activity, mission, function,
+operation, or endeavor that the
+Government authorizes or recognizes as
+within the scope of its legal authorities
+or the legal authorities of non-executive
+branch entities such as state and local
+law enforcement.
+Limited dissemination control means
+any control identified on the CUI
+Registry that agencies may use to limit
+or specify CUI dissemination.
+On behalf of an agency means a
+Contractor uses or operates an
+information system or maintains or
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

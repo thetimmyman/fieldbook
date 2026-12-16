@@ -1,0 +1,33 @@
+Figure 5: Relationship between Integrated Master Schedule & M/ERP System
+
+To support critical path analysis, the M/ERP should support and underpin the IMS,
+minimally at the work package level, through effective vertical and horizontal integration
+of network logic.
+Attributes
+
+
+
+
+
+
+
+
+
+The IMS reflects all authorized, time-phased discrete work to be accomplished.
+The network schedule/IMS depicts the sequence of work (horizontal integration) and
+clearly identifies the significant interdependencies that are indicative of the actual way
+the work is planned and accomplished.
+There is vertical schedule integration, and all levels of schedules support the
+contract/program schedule requirements (e.g., Statement of Work, design build
+specification, Integrated Master Plan, etc.).
+Program’s key events, decision points, milestones and external dependencies are
+logically linked within the network schedule/IMS to support critical path, near critical
+path, and driving path analysis.
+The schedule provides baseline, forecast, and actual dates.
+Forecast durations are based on the most likely time required to complete the remaining
+scope.
+Planning and scheduling of material and subcontracted work is integrated into the IMS.
+Based on classification, the discrete material is planned end-to-end with receiving or
+production labor in the IMS.
+Page 24 of 92
+

@@ -136,6 +136,7 @@ pub struct Review<'v> {
     pub entries: Vec<Entry<'v>>,
     found: BTreeMap<ClaimId, Option<QuoteFound>>,
     extractions: BTreeMap<VersionId, Option<ExtractionToml>>,
+    pages: quote::PageCache,
 }
 
 fn claim_version(claim: &ClaimRow) -> Option<VersionId> {
@@ -170,6 +171,7 @@ impl<'v> Review<'v> {
             .unwrap_or_default();
         let mut found: BTreeMap<ClaimId, Option<QuoteFound>> = BTreeMap::new();
         let mut extractions: BTreeMap<VersionId, Option<ExtractionToml>> = BTreeMap::new();
+        let mut pages = quote::PageCache::new();
         let mut entries: Vec<Entry<'v>> = Vec::new();
         for page in view.pages() {
             let claims = cited_claims(view, page);
@@ -186,7 +188,7 @@ impl<'v> Review<'v> {
                             .or_insert_with(|| read_extraction(view.tree(), &vid))
                             .as_ref()
                     });
-                    quote_found::of_with(view.tree(), claim, record)
+                    quote_found::of_with_cache(view.tree(), claim, record, &mut pages)
                 });
                 if fact == Some(QuoteFound::Found) {
                     found_count += 1;
@@ -235,6 +237,7 @@ impl<'v> Review<'v> {
             entries,
             found,
             extractions,
+            pages,
         }
     }
 
@@ -332,6 +335,7 @@ fn passage_text_html(
     view: &LabelledView,
     passage: &Passage<'_>,
     extractions: &BTreeMap<VersionId, Option<ExtractionToml>>,
+    page_cache: &quote::PageCache,
 ) -> Option<String> {
     let vid = VersionId::parse(passage.version.as_deref()?).ok()?;
     let locator = passage.locator?;
@@ -348,7 +352,7 @@ fn passage_text_html(
     let mut marks: BTreeMap<u32, Vec<Range<usize>>> = BTreeMap::new();
     for claim in &passage.claims {
         if let Some(quote_str) = claim.quote.as_deref().filter(|q| !q.is_empty())
-            && let Some(span) = quote::find(quote_str, &pages, range.clone())
+            && let Some(span) = page_cache.find_prepared(&vid, quote_str, &pages, range.clone())
         {
             marks
                 .entry(span.page)
@@ -549,7 +553,7 @@ pub fn render_page(
              {citation}</h2>",
             n + 1
         ));
-        match passage_text_html(view, passage, &review.extractions) {
+        match passage_text_html(view, passage, &review.extractions, &review.pages) {
             Some(text_html) => main.push_str(&format!("<blockquote>{text_html}</blockquote>")),
             None => main.push_str(
                 "<p class=\"muted\">The text of this place is not held. Open the original and \

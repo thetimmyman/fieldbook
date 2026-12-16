@@ -1,0 +1,53 @@
+CAM Chapter 9
+guidance.
+
+9-1100 Limitation on Excessive Pass-Through Charges **
+When auditing non-commercial, non-competitive proposals exceeding the certified cost or
+pricing data thresholds where subcontract costs exceed 70% of total proposed cost, auditors will
+verify that the contractor complies with the FAR requirements by identifying all subcontract
+related indirect costs and profit and providing substantiating documentation of demonstrable
+"added value" (e.g., inventory management, lead-time reduction, quality assurance) the
+contractor will provide related to the work performed by the subcontractor. If it is determined the
+contractor adds no or negligible value, the associated indirect costs and profit will be considered
+unallowable excessive pass-through charges under FAR Part 31 and 52. See DCAA Guidebook
+“Pricing Proposal” for further details and guidance.
+
+9-1200 Forward Pricing Rate Proposal, Recommendation, and Agreement **
+9-1201 Introduction **
+The Department relies on three sequential rate mechanisms governed by FAR to streamline
+and standardize the negotiation of future defense contracts. The process begins with a Forward
+Pricing Rate Proposal. If the contractor and the government reach a bilateral agreement on the
+FPRP, they execute a contractually binding Forward Pricing Rate Agreement to be used across
+all subsequent proposals. In the absence of a signed agreement or while negotiations are ongoing,
+the Administrative Contracting Officer unilaterally issues a Forward Pricing Rate
+Recommendation for procurement offices.
+•
+•
+•
+
+Forward Pricing Rate Proposal (FPRP): The contractor's formal submission detailing its
+forecast of direct labor rates, indirect cost pools (e.g., Fringe, Overhead, G&A), and
+allocation bases over a specified multi-year projection period.
+Forward Pricing Rate Recommendation (FPRR): A formal rate schedule issued
+unilaterally by the ACO to procuring contracting officers (PCOs) recommending specific
+rates to use when an FPRA cannot be reached, is being updated, or is being audited.
+Forward Pricing Rate Agreement (FPRA): A formal written agreement negotiated
+between the contractor and the government establishing specific rates to be used in
+pricing proposals during a specified period.
+
+9-1202 FPRA Process **
+a. The establishment and use of FPRAs are governed primarily FAR Part 42. An FPRA is a
+formal written agreement between a contractor and the government that establishes rates (e.g.,
+for labor and indirect costs) for a specified period, simplifying the pricing of future contracts and
+modifications. The process can be initiated by the contractor, the Procuring Contracting Officer,
+or the Administrative Contracting Officer. A key regulatory requirement is that the contractor's
+FPRA proposal must include certified cost or pricing data that is accurate, complete, and current.
+b. The agreement itself must contain specific terms, including its expiration, application, data
+requirements for monitoring, and provisions for cancellation by either party. A critical point
+regarding certification is that while the initial FPRA proposal requires certified data, the formal
+Certificate of Current Cost or Pricing Data is not executed upon agreement of the FPRA itself.
+Instead, the certification occurs when an individual contract that uses the FPRA rates is priced.
+This later certification covers the original data supporting the FPRA as well as any subsequent
+
+Page 22 of 28
+

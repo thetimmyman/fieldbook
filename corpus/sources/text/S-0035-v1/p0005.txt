@@ -1,0 +1,233 @@
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+59410
+
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+
+not prescribed for commercial products
+or commercial services into a
+solicitation or contract for commercial
+products or commercial services. These
+proposed changes are expected to
+substantially reduce the number of
+provisions and clauses included in
+commercial acquisitions. These changes
+would also shift the burden of
+determining which provisions and
+clauses listed in 52.212–3 and 52.212–
+5 are applicable to a particular
+commercial acquisition from the offeror
+or contractor to the Government.
+However, while FAR 52.212–5 is
+proposed for removal, the statutory
+requirement at FAR 52.212–5(d),
+Comptroller General Examination of
+Record, would be transferred to 52.212–
+4(t). Block 27 of the SF 1449 (discussed
+in section II.C.6. of this preamble)
+would also be modified to remove
+references to FAR 52.212–3 and 52.212–
+5.
+This proposed rule would also grant
+agencies the authority to issue a waiver
+or tailor provisions and clauses
+normally prescribed for commercial
+acquisitions as long as the provision or
+clause does not implement statutory or
+Executive order and is determined to be
+inconsistent with customary
+commercial practice. In addition,
+tailoring would not be required to be by
+addendum; however, agencies will be
+required to ensure that solicitations and
+contracts clearly indicate when a
+provision or clause has been tailored
+(see proposed FAR 12.205(c)(1)(ii)). All
+class waivers must be provided to the
+Chair of the Civilian Agency
+Acquisition Council (for civilian
+agencies) or the Director of the Defense
+Acquisition Regulations System (for
+defense departments and agencies) to
+determine whether regulatory changes
+are in order.
+9. Construction as a commercial
+service.
+The proposed rule published under
+FAR Case 2026–001 would amend
+paragraph (2) of the definition of
+‘‘commercial services’’ in FAR part 2.
+This change would allow for
+construction to be considered a
+commercial service, thus allowing
+Federal buyers to leverage the
+procedures in FAR part 12 when buying
+construction. First, a contracting officer
+would need to determine that the
+construction services being procured are
+services ‘‘of a type offered and sold
+competitively in substantial quantities
+in the commercial marketplace based on
+established catalog or market prices for
+specific tasks performed or specific
+outcomes to be achieved and under
+standard commercial terms and
+conditions.’’ If the contracting officer
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+determines that the construction
+services meet this definition, then they
+would follow the procedures in Part 12
+to structure the contract, solicit offers,
+and award the contract.
+This proposed rule includes changes
+that, if finalized, would provide
+guidance to contracting officers that
+procure construction. The new
+applicability section proposed at FAR
+12.200 makes clear that when a
+contracting officer is procuring
+construction as a commercial service,
+they must still comply with
+requirements in part 36 for construction.
+As noted in section II.C.8. of this
+preamble, RFO rulemakings will also
+clarify in each provision and clause
+prescription whether the provision or
+clause applies to acquisitions of
+commercial products and commercial
+services. To this end, other RFO
+proposed rules for FAR parts that
+prescribe provisions and clauses for use
+in solicitations and contracts for
+construction will include proposed
+revisions to indicate whether those
+provisions and clauses apply to
+construction that is a commercial
+service.
+10. Subcontracts.
+This proposed rule would continue to
+include the statutory requirement for
+the contracting officer to require the
+prime contractor and subcontractor at
+all tiers to incorporate, to the maximum
+extent practicable, commercial
+products, commercial services, or
+nondevelopmental items as components
+of items supplied to the agency (see
+proposed FAR 12.101(b)). However,
+proposed FAR subpart 12.3, Postaward,
+will include a cross-reference to FAR
+subpart 44.4 where instructions for
+subcontracts for commercial products
+and commercial services will be
+consolidated. See the section II.F. of this
+preamble for the discussion of changes
+to Part 44.
+11. Plain language.
+Finally, the content of FAR part 12
+and the solicitation provisions and
+contract clause in part 52 are rewritten
+in plain language to make the content
+clearer and easier to follow. For
+example, the phrase ‘‘the contracting
+officer shall’’ would be replaced with
+clear directives to the contracting officer
+in simplified language wherever
+possible. The revised part would also
+uses various drafting tools that better
+illustrate minimum compliance
+requirements, such as tables to present
+complex information in a clearer
+manner. The FAR part and associated
+provisions and clauses would no longer
+use the more formal term ‘‘shall,’’ but
+instead use ‘‘must’’ or ‘‘will.’’ These
+changes would ensure contracting
+
+PO 00000
+
+Frm 00006
+
+Fmt 4701
+
+Sfmt 4702
+
+officers, offerors, and contractors have a
+clear understanding of the expectations
+for commercial buying.
+D. Summary of Changes to FAR Part 13
+The FAR Council is proposing to
+revise FAR part 13 to provide
+procedures for only noncommercial
+acquisitions valued at or below the SAT.
+To do so, this proposed rule will amend
+FAR part 13 in the following ways:
+1. Alignment with proposed changes
+in FAR part 12.
+The current FAR requires contracting
+officers to decipher which procedures in
+FAR part 13 apply to commercial
+acquisitions, including when the higher
+threshold authorized by statute applies
+(see II.C.5. of this preamble). This
+proposed rule seeks to establish the
+same process-oriented structure in FAR
+part 13 as is proposed in FAR part 12
+(see section II.C.2. of this preamble) and
+to use cross-references to part 12, where
+appropriate, to avoid a significant
+amount of repetitive regulatory text in
+FAR part 13. For example:
+• FAR 13.201(a) would direct the
+contracting officer to use the simplified
+procedures at FAR 12.201–1 to issue
+RFQs for noncommercial acquisitions
+valued at or below SAT;
+• FAR 13.202 would direct the
+contracting officer to follow the
+procedures in 12.203 when establishing
+evaluation factors;
+• FAR 13.302(a) would include a
+cross-reference to FAR 12.201–1(b) on
+the legal effect of quotations and
+acceptance; and
+• FAR subpart 13.4 would direct the
+contracting officer to FAR subpart 12.4
+on micropurchases.
+In other cases, specific requirements
+would be spelled out in FAR part 13,
+such as requirements related to
+competition, small business, forms and
+formats, and price reasonableness (see
+proposed FAR 13.101, 13.102, 13.202(b),
+and FAR 13.203(a), respectively).
+Because noncommercial acquisitions
+valued at or below SAT do not benefit
+from the same streamlining
+opportunities as commercial
+acquisitions (i.e., the option to post a
+combined synopsis/solicitation for a
+reasonable amount of time, subject to
+the Contracting Officer’s discretion),
+FAR 13.201(c) would provide the
+procedures necessary to comply with
+publicizing requirements in FAR Part 5.
+2. Focus on statutory requirements
+and sound procurement.
+Again, in accordance with E.O. 14275,
+the remaining retained content in the
+proposed FAR part 13 would be those
+requirements that either implement
+statute or are necessary for sound
+procurement. This proposed rule would
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

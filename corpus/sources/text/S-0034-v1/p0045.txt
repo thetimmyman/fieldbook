@@ -1,0 +1,184 @@
+37594
+
+Federal Register / Vol. 91, No. 119 / Tuesday, June 23, 2026 / Proposed Rules
+TABLE 4–4—CONTRACTOR RECORDS RETENTION PERIODS
+Category
+
+Record type
+
+Financial and cost accounting
+records.
+
+Pay administration records .............
+
+Acquisition and supply records .......
+
+Accounts receivable invoices, adjustments to the accounts, invoice
+registers, carrier freight bills, shipping orders, and other documents
+that detail the material or services billed on the related invoices.
+Material, work order, or service order files, consisting of purchase
+requisitions or purchase orders for material or services, or orders
+for transferring material or supplies.
+Cash advance recapitulations, prepared as posting entries to ac-
+counts receivable ledgers for amounts of expense vouchers pre-
+pared for employees’ travel and related expenses.
+Paid, canceled, and voided checks, other than those issued for pay-
+ing salary and wages.
+Accounts payable records to support disbursements of funds for ma-
+terials, equipment, supplies, and services, containing originals or
+copies of the following and related documents: remittance advices
+and statements, vendors’ invoices, invoice audits and distribution
+slips, receiving and inspection reports or comparable certifications
+of receipt and inspection of material or services, and debit and
+credit memoranda.
+Labor cost distribution cards or equivalent documents .........................
+Petty cash records describing expenditures, to whom paid, name of
+person authorizing payment, and date, including copies of vouch-
+ers and other supporting documents.
+Payroll sheets, registers, or their equivalent, of salaries and wages
+paid to individual employees for each payroll period; change slips;
+and tax withholding statements.
+Clock cards or other time and attendance cards ..................................
+Paid checks, receipts for wages paid in cash, or other evidence of
+payments for services rendered by employees.
+Store requisitions for materials, supplies, equipment, and services .....
+Work orders for maintenance and other services .................................
+Equipment records, consisting of equipment usage and status reports
+and equipment repair orders.
+Expendable property records, reflecting accountability for receiving
+and using material to perform a contract.
+Receiving and inspection report records, consisting of reports reflect-
+ing receipt and inspection of supplies, equipment, and materials.
+Purchase order files for supplies, equipment, material, or services
+used to perform a contract; supporting documentation and backup
+files including, but not limited to, invoices, and memoranda, e.g.,
+memoranda of negotiations showing the principal elements of sub-
+contract price negotiations.
+Production records of quality control, reliability, and inspection ...........
+Property records (see part 45) ..............................................................
+
+PART 33—PROTESTS, DISPUTES,
+AND APPEALS
+Sec.
+33.000
+
+Scope of part.
+
+lotter on DSK8BHNXB4PROD with PROPOSALS3
+
+Subpart 33.1—Protests
+33.100 Purpose of the bid protest system.
+33.101 Applicability.
+33.102 Definitions.
+33.103 General.
+33.104 Protests to the agency.
+33.104–1 Scope.
+33.104–2 Preaward.
+33.104–3 Postaward.
+33.104–4 Other procedures.
+33.105 Protests to GAO.
+33.105–1 GAO Bid Protest Regulations.
+33.105–2 Preaward.
+33.105–3 Postaward.
+33.105–4 Other procedures.
+33.106 Protests at the U.S. Court of Federal
+Claims.
+33.107 Solicitation provision and contract
+clause.
+
+VerDate Sep<11>2014
+
+18:18 Jun 22, 2026
+
+Retention period
+
+Jkt 268001
+
+4 years.
+4 years.
+4 years.
+4 years.
+4 years.
+
+2 years.
+2 years.
+4 years.
+2 years.
+2 years.
+2 years.
+4 years.
+4 years.
+4 years.
+4 years.
+4 years.
+
+4 years.
+4 years.
+
+Subpart 33.2—Disputes and Appeals
+
+33.000
+
+33.200 Scope.
+33.201 Definitions.
+33.202 Applicability.
+33.203 The Disputes statute and Public Law
+85–804.
+33.204 Policy.
+33.205 Postaward.
+33.205–1 Contractor claim.
+33.205–2 Contractor certification.
+33.205–3 Interest on claims.
+33.205–4 Suspected fraudulent claims.
+33.205–5 Contracting officer’s authority.
+33.205–6 Contracting officer’s decision.
+33.205–7 Obligation to continue
+performance.
+33.205–8 Alternative dispute resolution
+(ADR).
+33.206 Contract clauses.
+
+This part outlines policies and
+procedures for filing protests and for
+processing contract disputes and
+appeals.
+
+Authority: 41 U.S.C. 1121(b); 40 U.S.C.
+121(c); 10 U.S.C. chapter 4 and 10 U.S.C.
+chapter 137 legacy provisions (see 10 U.S.C.
+3016); and 51 U.S.C. 20113.
+
+PO 00000
+
+Frm 00046
+
+Fmt 4701
+
+Sfmt 4702
+
+Scope of part.
+
+Subpart 33.1—Protests
+33.100
+
+Purpose of the bid protest system.
+
+(a) The bid protest system provides a
+prompt, fair, and transparent way to
+resolve disputes concerning federal
+procurement actions.
+(b) The objectives of the protest
+system are to:
+(1) Ensure protests are decided
+efficiently and without undue delay, to
+minimize disruption to contract award
+and performance;
+(2) Support the effective and
+economical operation of the
+Government by correcting procurement
+errors, as quickly as possible;
+
+E:\FR\FM\23JNP3.SGM
+
+23JNP3
+

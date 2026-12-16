@@ -1,0 +1,244 @@
+Federal Register / Vol. 91, No. 180 / Friday, September 18, 2026 / Proposed Rules
+subcontract price is based are not
+themselves defective.
+(2) Under cost-reimbursement
+contracts and under all fixed-price
+contracts except firm-fixed-price
+contracts and fixed-price contracts with
+economic price adjustment, payments to
+subcontractors that are higher than they
+would be had there been no defective
+subcontractor certified cost or pricing
+data must be the basis for disallowance
+or nonrecognition of costs under the
+clauses prescribed in 15.109(j) and (k).
+The Government has a continuing and
+direct financial interest in such
+payments that is unaffected by the
+initial agreement on prime contract
+price.
+15.305
+
+Estimating systems.
+
+(a) Cognizant audit activities, when
+appropriate, must establish and manage
+regular programs for reviewing selected
+contractors’ estimating systems or
+methods, in order to reduce the scope of
+reviews to be performed on individual
+proposals, expedite the negotiation
+process, and increase the reliability of
+proposals. The results of estimating
+system reviews must be documented in
+survey reports.
+(b) Auditors must send a copy of the
+estimating system survey report and a
+copy of the official notice of corrective
+action required to each contracting
+office and contract administration office
+having substantial business with that
+contractor. Significant deficiencies not
+corrected by the contractor must be
+considered in subsequent proposal
+analyses and negotiations.
+Subpart 15.4—Contract Pricing
+15.400
+
+Scope.
+
+This subpart contains cost and price
+negotiation policies and procedures for
+pricing negotiated prime contracts
+(including subcontracts) and contract
+modifications, including modifications
+to contracts awarded by sealed bidding.
+
+khammond on DSK9W7S144PROD with PROPOSALS2
+
+15.401
+
+Definitions.
+
+As used in this subpart—
+Price means cost plus any fee or profit
+applicable to the contract type.
+Subcontract (except as used in
+15.405–2) also includes a transfer of
+commercial products or commercial
+services between divisions, subsidiaries,
+or affiliates of a contractor or a
+subcontractor (10 U.S.C. 3701(2) and 41
+U.S.C. 3501(a)(2)).
+15.402
+
+General.
+
+(a) Requirement for cost or pricing
+data. In establishing the reasonableness
+of the offered prices—
+(1) Obtain certified cost or pricing
+data when required by 15.403–3, along
+
+VerDate Sep<11>2014
+
+21:27 Sep 17, 2026
+
+Jkt 268001
+
+with data other than certified cost or
+pricing data as necessary to establish a
+fair and reasonable price; or
+(2) When certified cost or pricing data
+are not required by 15.403–3, obtain
+data other than certified cost or pricing
+data as necessary to establish a fair and
+reasonable price (10 U.S.C. 3705(a) and
+41 U.S.C. 3505(a)).
+(b) Obtaining data. Obtain the type
+and quantity of data necessary to
+establish a fair and reasonable price, but
+not more data than is needed. The
+submission of additional data sufficient
+to support the determination of the fair
+and reasonable price is required if a fair
+and reasonable price cannot be
+established from an analysis of the data
+obtained or submitted to date.
+(c) Independent Price. Price each
+contract separately and independently
+and do not—
+(1) Consider proposed price
+reductions under other contracts;
+(2) Consider losses or profits realized
+or anticipated under other contracts; or
+(3) Include in a contract price any
+amount for a specified contingency, to
+the extent that the contract provides for
+a price adjustment based upon the
+occurrence of that contingency.
+15.403
+
+Obtaining cost or pricing data.
+
+15.403–1 Data other than certified cost or
+pricing data.
+
+(a) Order of preference. For
+acquisitions that do not require certified
+cost or pricing data, generally use the
+following order of preference to
+determine the type of data to require:
+(1) No additional data from the
+offeror, when adequate price
+competition exists (see 15.403–2);
+(2) Data related to prices (e.g.,
+established catalog or market prices,
+sales to non-governmental and
+governmental entities), relying first on—
+(i) Data available within the
+Government; then
+(ii) Data obtained from sources other
+than the offeror; and then, if necessary,
+(iii) Data obtained from the offeror;
+then,
+(3) Cost data to the extent necessary
+for the contracting officer to determine
+a fair and reasonable price.
+(b) Requirement.
+(1) Require submission of data other
+than certified cost or pricing data to the
+extent necessary to determine a fair and
+reasonable price (10 U.S.C. 3705(a) and
+41 U.S.C. 3505(a)). At a minimum, the
+data must include appropriate data on
+the prices at which the same item or
+similar items have previously been sold,
+adequate for determining the
+reasonableness of the price. This data is
+not required when price reasonableness
+
+PO 00000
+
+Frm 00037
+
+Fmt 4701
+
+Sfmt 4702
+
+59441
+
+is established through adequate price
+competition or prices set by law or
+regulation, unless paragraph (e) of this
+subsection applies.
+(2) Data other than certified cost or
+pricing data may be required to
+determine the cost realism of competing
+proposals or to evaluate competing
+approaches.
+(c) Data Requests. When requesting
+data—
+(1) Use the contractor’s format for data
+submission, but see 15.104–4(b)(2);
+(2) Ensure that data used to support
+price negotiations are sufficiently
+current to permit negotiation of a fair
+and reasonable price; and
+(3) Limit requests for updated data to
+the data that affect the adequacy of the
+proposal for negotiations (e.g., changes
+in price lists).
+(d) Refusals to submit data. As
+specified in section 808 of the Strom
+Thurmond NDAA for FY 1999 (Pub. L.
+105–261), an offeror who does not
+comply with a requirement to submit
+data for a contract or subcontract in
+accordance with paragraph (a)(1) of this
+subsection is ineligible for award unless
+the head of the contracting activity
+(HCA) determines that it is in the best
+interest of the Government to make the
+award to that offeror, based on
+consideration of the following:
+(1) The effort made to obtain the data.
+(2) The need for the item or service.
+(3) Increased cost or significant harm
+to the Government if award is not made.
+(e) Data when adequate price
+competition exists. If adequate price
+competition exists, but there are
+unusual circumstances in which
+additional data are necessary to
+determine the reasonableness of price,
+obtain the additional data from sources
+other than the offeror, to the maximum
+extent practicable. In addition, request
+data to determine the cost realism of
+competing proposals or to evaluate
+competing approaches.
+(f) Data for commercial products and
+commercial services. When acquiring a
+commercial product or commercial
+service—
+(1) Use price analysis to determine
+whether the price is fair and reasonable;
+(2) Require the offeror to submit data
+other than certified cost or pricing data
+when the contracting officer is unable to
+determine a price fair and reasonable
+after obtaining data from sources other
+than the offeror. This data may include
+history of sales to non-governmental
+and governmental entities, cost data, or
+any other information the contracting
+officer requires;
+(3) Limit requests for sales data to
+data for the same or similar items during
+a relevant time period;
+
+E:\FR\FM\18SEP2.SGM
+
+18SEP2
+

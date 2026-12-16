@@ -1,0 +1,43 @@
+Attachment A1
+DARS Tracking Number: 2026-O0048, Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+(5) Rationale or justification made by the offeror for not providing the
+requested data.
+(6) Risk to the Government if award is not made.
+215.403-71 Prohibition on obtaining certified cost or pricing data.
+(a) Exceptions to certified cost or pricing data requirements.
+(1) Follow the procedures at PGI 215.403-71(a)(1).
+(2) Submission of certified cost or pricing data is not required in the case of
+a contract, subcontract, or modification of a contract or subcontract to the extent
+such data relates to an indirect offset (10 U.S.C. 3703).
+(3) Adequate price competition.
+(i) For acquisitions under dual or multiple source programs—
+(A) Make the determination of adequate price competition on a case-
+by-case basis. Even when adequate price competition exists, in certain cases it may
+be appropriate to obtain additional data to assist in price analysis, and
+(B) Adequate price competition normally exists when
+(1) Prices are solicited across a full range of step quantities,
+normally including a 0-100 percent split, from at least two offerors that are
+individually capable of producing the full quantity, and
+(2) The reasonableness of all prices awarded is clearly
+established on the basis of price analysis (see FAR 15.404-1).
+(ii) If only one offer is received in response to a competitive solicitation,
+see 215.202-71(c).
+(4) Commercial products or commercial services. When applying the
+commercial product or commercial service exception under FAR 15.403-2(b)(3), see
+212.001-70(b)(2)(ii) regarding prior commercial product or commercial service
+determinations.
+(5) Unless waived, nontraditional defense contractors are not required to
+submit certified cost and pricing data. See PGI 215.403-71(b)(5) for waiver and
+notification procedures.
+(b) Waivers.
+(1) Pursuant to section 817 of the NDAA for FY 2003, the head of the
+contracting activity may, without power of delegation, apply the exceptional
+circumstances authority when a determination is made that—
+(i) The property or services cannot reasonably be obtained under the
+contract, subcontract, or modification, without granting a waiver,
+Page 23 of 67
+

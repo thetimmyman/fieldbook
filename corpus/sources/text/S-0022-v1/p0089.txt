@@ -1,0 +1,38 @@
+Attachment A2
+DARS Tracking Number: 2026-O0048 Revision 1
+Revolutionary Federal Acquisition Regulation (FAR) Overhaul Part 15
+Defense FAR Supplement (DFARS) Part 215
+Changes are indicated by a change bar in the right-hand margin
+
+215.404-973 for guidance on using the structured approaches). Administrative instructions
+for completing the form are in PGI 253.215-70.
+(2) Ensure that the DD Form 1547 is accurately completed. The contracting officer
+is responsible for the correction of any errors detected by the management system auditing
+process.
+PGI 215.404-971 Weighted guidelines method.
+(a) General.
+(1) The weighted guidelines method focuses on four profit factors:
+(i) Performance risk.
+(ii) Contract type risk.
+(iii) Facilities capital employed.
+(iv) Cost efficiency.
+(2) Assign values to each profit factor; the value multiplied by the base results in the
+profit objective for that factor. Except for the cost efficiency special factor, each profit factor
+has a normal value and a designated range of values. The normal value is representative of
+average conditions on the prospective contract when compared to all goods and services
+acquired by DoD. The designated range provides values based on above normal or below
+normal conditions. In the price negotiation documentation, address conditions that justify
+assignment of other than the normal value. The cost efficiency special factor has no normal
+value. Exercise sound business judgment in selecting a value when this special factor is
+used (see 215.404-971(e)).
+(b) Performance risk.
+(1) Description. This profit factor addresses the contractor's degree of risk in
+fulfilling the contract requirements. The factor consists of two parts:
+(i) Technical--the technical uncertainties of performance.
+(ii) Management/cost control--the degree of management effort necessary—
+(A) To ensure that contract requirements are met; and
+(B) To reduce and control costs.
+(2) Determination. The following extract from the DD Form 1547 is annotated to
+describe the process.
+Page 20 of 47
+

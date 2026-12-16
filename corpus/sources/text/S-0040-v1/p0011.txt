@@ -1,0 +1,31 @@
+Figure 1: Example Contract Work Breakdown Structure (CWBS)
+
+Note: The notional graphic is not intended to indicate limits on the extension on the CWBS
+for contractor execution
+Attributes
+
+
+
+A single product-oriented WBS is used for a given contract and extends to the level
+necessary for management action.
+The WBS comprises all contract work scope, including subcontracted and inter-
+company scope, to levels needed for effective internal management control.
+
+Typical Work Products
+
+
+
+
+
+
+
+Statement of Work (SOW)
+Work Breakdown Structure
+Traceability matrix from government requirements (e.g., SOW, Build Specifications)
+to WBS
+WBS index/dictionary
+Integrated Program Management Data and Analysis Report
+Base contract and modifications
+
+Page 11 of 92
+

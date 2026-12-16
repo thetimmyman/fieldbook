@@ -1,0 +1,44 @@
+CAM Chapter 9
+Government recognizes the reasonable and allocable costs of doing business with a foreign
+government or international organization. Under DFARS Part 225, these FMS-specific costs are
+allowable even if they are not recognized in the same amounts (or at all) in standard domestic
+defense contracts.
+Examples of such costs include, but are not limited to, the following:
+(1) Selling Expenses,
+(2) Product Support and Post-Delivery Service Expenses,
+(3) Offsets,
+(4) Costs that are subject to advance agreement, and
+(5) Contingent Fees
+9-1404 General Oversight Requirements **
+a. The DSCA Guidelines for Foreign Military Financing of Direct Commercial Contracts
+require a pricing review for sole-source procurements that exceed $2,500,000. DCMA, with
+DCAA’s assistance as required, will provide field pricing support. Requests for field pricing
+support on Direct Commercial Contracts from foreign governments are processed through
+DCMA Headquarters, International and Federal Business Division. DCMA requests for
+field pricing support and interim oversight effort should be treated as reimbursable assignments.
+b. Per the DSCA Guidelines for Foreign Military Financing of Direct Commercial Contracts,
+for awards (sole source, Defined Basic Ordering Agreements (DBOAs) or competitive awards)
+valued at $1,000,000 or more, the foreign government is required to contract with DCMA for
+contract audit services. DCMA will arrange with DCAA to perform audits on the prime
+contractor’s compliance with its Certification and Agreement throughout the life of the DCC. In
+addition to receiving foreign government requests via the DCMA Headquarters, DSCA may
+directly request DCAA to evaluate and report on contractor compliance with its Certification and
+Agreement.
+
+9-1500 Other Pricing Actions **
+9-1501 Other Transaction Authority **
+9-1501.1 Background **
+a. Other Transaction Authorities (OTAs) are legally binding instruments other than
+Federal Acquisition Regulation (FAR) based procurement contracts, grants, and cooperative
+agreements. They are used to stimulate, support, or acquire research or prototype projects. OTAs
+encourage commercial firms, particularly nontraditional defense contractors, to partner with
+DoW, advance dual-use technology, and broaden the industrial base available to the military.
+b. The statutory OTAs have been recodified over time. Research OTAs are authorized
+under 10 U.S.C. 4021, and prototype and follow-on production OTAs are authorized under 10
+U.S.C. 4022 (formerly 10 U.S.C. 2371 and 2371b, respectively). The three primary types of
+OTAs are Research, Prototype, and Production.
+c. Unless otherwise explicitly provided for in the agreement, OTAs are not required to
+comply with the FAR, its supplements (e.g., DFARS), or statutes limited in applicability to
+procurement contracts, such as TINA and CAS. Any cost principles or accounting requirements
+Page 25 of 28
+

@@ -1,0 +1,22 @@
+For scope that cannot practically be identified to a control account, it is permissible to
+establish a Summary Level Planning Package (SLPP) above the control account level with
+the assignment of an SLPP manager (see Guidelines 8 and 20).
+Figure 3: Example Integration of the WBS and OBS
+
+Note: Not all control accounts are at same WBS level as depicted in this notional example.
+Attributes
+
+
+Each control account is assigned to a single organizational element directly responsible
+for the work identifiable to a single element of the WBS. One or more control accounts
+are visible at the intersection of the WBS and OBS.
+
+Typical Work Products
+
+
+
+Responsibility assignment matrix
+Management reports from cost tool
+
+Page 15 of 92
+
