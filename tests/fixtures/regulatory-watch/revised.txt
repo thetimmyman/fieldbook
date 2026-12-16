@@ -1,0 +1,1 @@
+Synthetic training example: the clause requires a review memo for new awards only. Task orders under existing contracts are excluded.

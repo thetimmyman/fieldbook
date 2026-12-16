@@ -11,6 +11,7 @@ pub mod candidate;
 pub mod correlate;
 pub mod proposal;
 pub mod queue;
+pub mod regulatory_watch;
 pub mod rules;
 pub mod suggest;
 pub mod targets;
