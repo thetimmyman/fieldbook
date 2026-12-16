@@ -164,3 +164,8 @@ expect = ["cmp-far-31-205-cost-principles"]
 id = "rg-033"
 query = "fixed price incentive"
 expect = ["ctf-type-fixed-price-incentive-firm-target"]
+
+[[case]]
+id = "rg-038"
+query = "CAS Disclosure Statement forms and filing checklist DS-1 DS-2"
+expect = ["cmp-cas-disclosure-form-filing-index"]
