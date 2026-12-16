@@ -4,6 +4,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Added: `verify <claim-id> --contradicted --on YYYY-MM-DD` prompts interactively for the conflicting primary-source text and confirmation, then atomically records the claim as `contradicted` with a new unresolved conflict row and paired open question row in one recoverable audited write.
 - Added: ask, over copy and paste, with a citation check.
 - Added: add --propose and the review queue (queue list, show, review, accept, reject).
 - Changed: the quote match on a consequential claim and the number-unit lint are errors.
