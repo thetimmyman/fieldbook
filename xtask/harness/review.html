@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>claim-review-script harness</title>
+<!-- The page harness.rs generates from this template for the card claim-review-script. It copies
+     the site's app.css, strings.js and app.js under assets/. review.js verifies scripts-blocked
+     hidden rules before app.js runs, then rebuilds review page and index fixtures with an
+     injected Date clock and runs app.js afresh for each case. -->
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/strings.js" defer></script>
+<script src="review.js" defer></script>
+</head>
+<body>
+<div id="stage"></div>
+<div class="toast" id="fb:toast" role="status" aria-live="polite" hidden></div>
+<div class="sr-only" id="fb:sr" aria-live="polite"></div>
+<ol id="harness-results"></ol>
+<p id="harness-summary" data-done="false"></p>
+</body>
+</html>
