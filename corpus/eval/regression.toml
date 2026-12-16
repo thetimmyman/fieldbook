@@ -164,3 +164,13 @@ expect = ["cmp-far-31-205-cost-principles"]
 id = "rg-033"
 query = "fixed price incentive"
 expect = ["ctf-type-fixed-price-incentive-firm-target"]
+
+[[case]]
+id = "rg-040"
+query = "task order BOE EAC time-phased labor escalation"
+expect = ["prg-task-order-boe-to-eac"]
+
+[[case]]
+id = "rg-041"
+query = "asset acquisition refurbishment commissioning"
+expect = ["mna-asset-acquisition-refurbishment-checklist"]
