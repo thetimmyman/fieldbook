@@ -212,10 +212,28 @@ struct TestHooks {
     write_pause: Vec<(ThreadId, InitPauseHook)>,
     atomic_stage: Vec<(ThreadId, AtomicStageHook)>,
     lock_timeout: Vec<(ThreadId, Duration)>,
-    fail_before_begin_append: Option<ThreadId>,
-    fail_after_end_append: Option<ThreadId>,
-    fail_on_backup_end_append: Option<ThreadId>,
-    fail_on_settings_change_append: Option<ThreadId>,
+    fail_before_begin_append: Vec<ThreadId>,
+    fail_after_end_append: Vec<ThreadId>,
+    fail_on_backup_end_append: Vec<ThreadId>,
+    fail_on_settings_change_append: Vec<ThreadId>,
+}
+
+fn set_thread_fault(slot: &mut Vec<ThreadId>, enabled: bool) {
+    let tid = std::thread::current().id();
+    slot.retain(|&id| id != tid);
+    if enabled {
+        slot.push(tid);
+    }
+}
+
+fn take_thread_fault(select: impl FnOnce(&mut TestHooks) -> &mut Vec<ThreadId>) -> bool {
+    let tid = std::thread::current().id();
+    test_hooks().lock().ok().is_some_and(|mut g| {
+        let slot = select(&mut g);
+        let before = slot.len();
+        slot.retain(|&id| id != tid);
+        slot.len() != before
+    })
 }
 
 fn test_hooks() -> &'static Mutex<TestHooks> {
@@ -302,36 +320,32 @@ pub fn set_lock_timeout_for_test(timeout: Option<Duration>) {
 /// Arm or disarm a one-shot fault on the current thread right after `state/pending.toml` is written
 /// and before `write.begin` is appended (`intent_faults_before_begin_and_after_end_recover`).
 pub fn set_fail_before_begin_append(enabled: bool) {
-    let tid = std::thread::current().id();
     if let Ok(mut guard) = test_hooks().lock() {
-        guard.fail_before_begin_append = enabled.then_some(tid);
+        set_thread_fault(&mut guard.fail_before_begin_append, enabled);
     }
 }
 
 /// Arm or disarm a one-shot fault on the current thread right after `write.end` is appended and before
 /// `state/generation` and `state/pending.toml` are updated (`intent_faults_before_begin_and_after_end_recover`).
 pub fn set_fail_after_end_append(enabled: bool) {
-    let tid = std::thread::current().id();
     if let Ok(mut guard) = test_hooks().lock() {
-        guard.fail_after_end_append = enabled.then_some(tid);
+        set_thread_fault(&mut guard.fail_after_end_append, enabled);
     }
 }
 
 /// Arm or disarm a one-shot fault on the current thread when appending `backup.end`
 /// (`end_append_failure_names_the_removed_snapshots`).
 pub fn set_fail_on_backup_end_append(enabled: bool) {
-    let tid = std::thread::current().id();
     if let Ok(mut guard) = test_hooks().lock() {
-        guard.fail_on_backup_end_append = enabled.then_some(tid);
+        set_thread_fault(&mut guard.fail_on_backup_end_append, enabled);
     }
 }
 
 /// Arm or disarm a one-shot fault on the current thread when appending `settings.change`
 /// (`settings_baseline_append_failure_keeps_previous`).
 pub fn set_fail_on_settings_change_append(enabled: bool) {
-    let tid = std::thread::current().id();
     if let Ok(mut guard) = test_hooks().lock() {
-        guard.fail_on_settings_change_append = enabled.then_some(tid);
+        set_thread_fault(&mut guard.fail_on_settings_change_append, enabled);
     }
 }
 
@@ -1207,19 +1221,7 @@ impl<'a> Journal<'a> {
 
         let prev_baseline = last_recorded_settings_baseline(state_dir)?;
         if let Some(changed_groups) = current_baseline.diff(prev_baseline.as_ref()) {
-            let tid = std::thread::current().id();
-            let should_fail = test_hooks()
-                .lock()
-                .ok()
-                .map(|mut g| {
-                    if g.fail_on_settings_change_append == Some(tid) {
-                        g.fail_on_settings_change_append = None;
-                        true
-                    } else {
-                        false
-                    }
-                })
-                .unwrap_or(false);
+            let should_fail = take_thread_fault(|g| &mut g.fail_on_settings_change_append);
             if should_fail {
                 return Err(JournalError::io(
                     &tail.active_segment,
@@ -1616,19 +1618,7 @@ impl<'a> Journal<'a> {
 
         write_sync_file(&pending_path, pending_write.to_toml().as_bytes())?;
 
-        let tid = std::thread::current().id();
-        let fail_before = test_hooks()
-            .lock()
-            .ok()
-            .map(|mut g| {
-                if g.fail_before_begin_append == Some(tid) {
-                    g.fail_before_begin_append = None;
-                    true
-                } else {
-                    false
-                }
-            })
-            .unwrap_or(false);
+        let fail_before = take_thread_fault(|g| &mut g.fail_before_begin_append);
         if fail_before {
             return Err(JournalError::io(
                 &pending_path,
@@ -1916,19 +1906,7 @@ impl<'a> Journal<'a> {
         )?;
 
         if outcome.as_str() == "ok" && !is_export {
-            let tid = std::thread::current().id();
-            let fail_after = test_hooks()
-                .lock()
-                .ok()
-                .map(|mut g| {
-                    if g.fail_after_end_append == Some(tid) {
-                        g.fail_after_end_append = None;
-                        true
-                    } else {
-                        false
-                    }
-                })
-                .unwrap_or(false);
+            let fail_after = take_thread_fault(|g| &mut g.fail_after_end_append);
             if fail_after {
                 token.ended = true;
                 if let Ok(mut guard) = self.active_tx.lock() {
@@ -2196,19 +2174,7 @@ impl<'a> Journal<'a> {
         }
 
         let tail = inspect_tail_strict(&self.state_dir)?;
-        let tid = std::thread::current().id();
-        let should_fail = test_hooks()
-            .lock()
-            .ok()
-            .map(|mut g| {
-                if g.fail_on_backup_end_append == Some(tid) {
-                    g.fail_on_backup_end_append = None;
-                    true
-                } else {
-                    false
-                }
-            })
-            .unwrap_or(false);
+        let should_fail = take_thread_fault(|g| &mut g.fail_on_backup_end_append);
         if should_fail {
             return Err(JournalError::io(
                 &tail.active_segment,
@@ -4250,5 +4216,114 @@ mod tests {
                 .any(|e| matches!(e.kind(), Kind::RestoreBegin | Kind::RestoreEnd)),
             "no restore events should have been appended"
         );
+    }
+
+    #[test]
+    fn fail_after_end_append_isolates_concurrent_threads() {
+        use std::sync::Barrier;
+
+        use fieldbook_core::audit::{
+            Id, OperationIntent, OperationKey, RecordRef, StoreId, Verb, WriteFile, WriteSet,
+            request_sha256,
+        };
+
+        let run_end = |label: &str| -> Result<(), JournalError> {
+            let tmp = tempfile::tempdir().expect("tempdir");
+            let state_dir = tmp.path().join(".fieldbook");
+            let corpus_dir = tmp.path().join("corpus");
+            std::fs::create_dir_all(&state_dir).expect("create state");
+            std::fs::create_dir_all(&corpus_dir).expect("create corpus");
+
+            let disk = crate::io::Disk::with_state(tmp.path(), &state_dir);
+            let mut journal = Journal::open(&disk, &state_dir, Via::Cli).expect("open journal");
+            let lease = disk.write_lease().expect("write lease");
+
+            let rel = "corpus/note.md";
+            let payload = format!("payload-{label}");
+            let verb = Verb::parse("verify").expect("verb");
+            let req = request_sha256(&[("label", label.as_bytes())]).expect("req hash");
+            let key = OperationKey::new(verb, req.clone());
+            let intent = OperationIntent {
+                schema: 1,
+                key,
+                request_sha256: req,
+                allocated: Vec::new(),
+                allocated_store_uid: None,
+                planned_on: CivilDate::from_ymd(2026, 3, 1).expect("date"),
+            };
+            let writes = WriteSet {
+                labels: LabelSet::public(),
+                files: vec![WriteFile::new(
+                    rel.to_owned(),
+                    Sha256::digest(payload.as_bytes()).as_str(),
+                )],
+                affected: vec![RecordRef::new(
+                    StoreId::Corpus,
+                    Id::parse("CL-CMP-0001").expect("id"),
+                )],
+            };
+            let audited = journal
+                .begin_expecting(&lease, &intent, &writes, &[(rel, None)])
+                .expect("begin_expecting");
+            disk.write_file(&audited, &tmp.path().join(rel), payload.as_bytes())
+                .expect("write file");
+            journal.end(audited, Word::new_static("ok"))
+        };
+
+        let barrier_armed = Barrier::new(2);
+        let barrier_disarmed = Barrier::new(2);
+        let barrier_rearmed = Barrier::new(2);
+
+        let (t1_results, t2_results) = std::thread::scope(|s| {
+            let t1 = s.spawn(|| {
+                // Phase 1: both threads arm simultaneously; neither may clobber the other.
+                set_fail_after_end_append(true);
+                barrier_armed.wait();
+                let res1 = run_end("t1-phase1");
+                let res_oneshot = run_end("t1-oneshot");
+
+                // Phase 2: thread 2 disarming must not disarm thread 1.
+                set_fail_after_end_append(true);
+                barrier_rearmed.wait();
+                barrier_disarmed.wait();
+                let res2 = run_end("t1-phase2");
+                set_fail_after_end_append(false);
+                (res1, res_oneshot, res2)
+            });
+
+            let t2 = s.spawn(|| {
+                // Phase 1: both threads arm simultaneously; neither may clobber the other.
+                set_fail_after_end_append(true);
+                barrier_armed.wait();
+                let res1 = run_end("t2-phase1");
+
+                // Phase 2: arm then disarm thread 2 while thread 1 remains armed.
+                set_fail_after_end_append(true);
+                barrier_rearmed.wait();
+                set_fail_after_end_append(false);
+                barrier_disarmed.wait();
+                let res2 = run_end("t2-phase2");
+                (res1, res2)
+            });
+
+            (t1.join().expect("join t1"), t2.join().expect("join t2"))
+        });
+
+        let (t1_p1, t1_oneshot, t1_p2) = t1_results;
+        let (t2_p1, t2_p2) = t2_results;
+        assert!(
+            t1_p1.is_err(),
+            "thread 1 must observe its own armed fail_after_end_append fault"
+        );
+        assert!(
+            t2_p1.is_err(),
+            "thread 2 must observe its own armed fail_after_end_append fault"
+        );
+        assert!(t1_oneshot.is_ok(), "fault must be one-shot on thread 1");
+        assert!(
+            t1_p2.is_err(),
+            "disarming thread 2 must not clear thread 1's armed fault"
+        );
+        assert!(t2_p2.is_ok(), "disarmed thread 2 must succeed");
     }
 }
