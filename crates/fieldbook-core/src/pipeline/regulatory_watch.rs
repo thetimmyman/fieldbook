@@ -2,6 +2,11 @@
 //!
 //! A changed snapshot is evidence for review, not a finding or permission to
 //! publish. There is deliberately no fetching, persistence, or acceptance here.
+//! The queue integration is test-only: no production caller is wired. A future
+//! `Pull` adapter must preserve reviewed authoritative originals and verify
+//! their locators and date/scope metadata before treating inputs as trusted.
+//! A generated review packet is not an authoritative original, and neither a
+//! normalized match nor a textual difference establishes legal equivalence.
 
 use crate::{audit::Sha256, date::CivilDate};
 

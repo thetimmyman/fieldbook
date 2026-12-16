@@ -102,6 +102,17 @@ fn revision_is_proposed_once_and_never_certifies_a_corpus_claim() {
             .is_some()
     );
 
+    let date_only = Snapshot {
+        effective: revised.effective,
+        ..base
+    };
+    let date_evidence = compare(Some(base), Observation::Retrieved(date_only))
+        .expect("compare")
+        .expect("effective date alone is a change")
+        .review_packet();
+    assert!(date_evidence.contains("Effective: 2027-01-01"));
+    assert!(date_evidence.contains("Effective: 2027-03-01"));
+
     let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let root = temp_copy(&repo.join("tests/fixtures/corpus-mini"));
     let state = root.path().join("state");
