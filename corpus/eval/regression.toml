@@ -164,3 +164,23 @@ expect = ["cmp-far-31-205-cost-principles"]
 id = "rg-033"
 query = "fixed price incentive"
 expect = ["ctf-type-fixed-price-incentive-firm-target"]
+
+[[case]]
+id = "rg-034"
+query = "revenue recognition review short-period amortization"
+expect = ["ctf-revenue-recognition-checklist"]
+
+[[case]]
+id = "rg-035"
+query = "sales and use tax review Florida starter"
+expect = ["ctf-sales-use-tax-checklist"]
+
+[[case]]
+id = "rg-036"
+query = "contract rights and modifications evidence review"
+expect = ["ctf-contract-rights-checklist"]
+
+[[case]]
+id = "rg-037"
+query = "state income and franchise tax scenario review apportionment nexus"
+expect = ["ctf-state-income-tax-review"]
