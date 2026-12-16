@@ -11,7 +11,7 @@ as_of = 2026-01-20
 handling = ["public"]
 terms = ["cost_accounting_standards", "disclosure_statement", "cost_accounting_practice", "certified_cost_or_pricing_data"]
 questions = ["Q-003"]
-links = ["cmp-disclosure-consistency-modified-cas", "cmp-cas-applicability"]
+links = ["cmp-disclosure-consistency-modified-cas", "cmp-cas-applicability", "cmp-cas-disclosure-form-filing-index"]
 +++
 
 ## Purpose
