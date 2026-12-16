@@ -7,7 +7,7 @@ type = "checklist"
 stage = 3
 readiness = "CONTRACT-SPECIFIC"
 status = "draft"
-as_of = 2026-12-16
+as_of = 2026-12-15
 handling = ["public"]
 links = ["ctf-revenue-recognition-checklist", "ctf-sales-use-tax-checklist", "ctf-limitation-of-funds", "ctf-commercial-terms-termination-for-convenience-and-cause"]
 +++
@@ -51,4 +51,4 @@ Confirm the controlling jurisdiction and actual clause set, designated counsel a
 
 ## Change note
 
-- NEW_KNOWLEDGE, 2026-12-16: Added a draft review checklist and public authority locators.
+- NEW_KNOWLEDGE, 2026-12-15: Added a draft review checklist and public authority locators.
