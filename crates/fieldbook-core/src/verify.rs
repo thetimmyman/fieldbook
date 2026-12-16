@@ -10,6 +10,8 @@
 
 use std::fmt;
 
+use unicode_normalization::UnicodeNormalization;
+
 use crate::audit::{Role, Sha256, request_sha256};
 use crate::check::Model;
 use crate::check::promotion::{PromotionProblem, consequential_role_problem, promotion_problems};
@@ -19,7 +21,7 @@ use crate::schema::locator::LocatorKind;
 use crate::schema::rows::MAX_TEXT_CHARS;
 use crate::schema::table::{Row, is_normal, normalize as normalize_register, write as write_csv};
 use crate::schema::vocab::{
-    ConflictStatus, Lifecycle, QuestionStatus, SourceRole, Verification, VerifiedByRole,
+    ClaimKind, ConflictStatus, Lifecycle, QuestionStatus, SourceRole, Verification, VerifiedByRole,
 };
 use crate::schema::{ClaimRow, ConflictRow, QuestionRow, Register, SourceRow};
 
@@ -91,6 +93,8 @@ pub enum Refusal {
         /// The verification date.
         on: CivilDate,
     },
+    /// An assumption claim must remain `unchecked` (`FB0206`).
+    Assumption(String),
     /// The claim is already recorded as contradicted.
     AlreadyContradicted {
         /// Identifier of the claim.
@@ -139,6 +143,12 @@ impl fmt::Display for Refusal {
                 write!(
                     f,
                     "claim `{claim}` has `as_of = {as_of}` after the verification date {on}"
+                )
+            }
+            Self::Assumption(claim) => {
+                write!(
+                    f,
+                    "FB0206: claim `{claim}` has `kind = assumption`; `verification` must be `unchecked`"
                 )
             }
             Self::AlreadyContradicted { claim, conflict } => match conflict {
@@ -556,33 +566,39 @@ pub fn eligible(
     Ok((shown, claim.consequential))
 }
 
-/// Validate and trim the conflicting text entered at the terminal.
+/// Validate, trim, and Unicode-NFC normalize the conflicting text entered at the terminal.
+///
+/// Normalization matches register normalization ([`crate::schema::table::normalize`]) so
+/// prompts, request hashes, and length checks use the exact NFC string persisted in
+/// `conflicts.csv`.
 ///
 /// # Errors
 ///
 /// Returns [`Refusal::EmptyConflictingText`] when blank, or [`Refusal::InvalidConflictingText`]
-/// when the text contains control characters, contains `|`, or exceeds [`MAX_TEXT_CHARS`].
+/// when the normalized text contains control characters, contains `|`, or exceeds
+/// [`MAX_TEXT_CHARS`].
 pub fn validate_conflicting_text(raw: &str) -> Result<String, Refusal> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return Err(Refusal::EmptyConflictingText);
     }
-    if trimmed.chars().any(char::is_control) {
+    let normalized: String = trimmed.nfc().collect();
+    if normalized.chars().any(char::is_control) {
         return Err(Refusal::InvalidConflictingText(
             "conflicting text must not contain control characters".to_owned(),
         ));
     }
-    if trimmed.contains('|') {
+    if normalized.contains('|') {
         return Err(Refusal::InvalidConflictingText(
             "conflicting text must not contain `|`".to_owned(),
         ));
     }
-    if trimmed.chars().count() > MAX_TEXT_CHARS {
+    if normalized.chars().count() > MAX_TEXT_CHARS {
         return Err(Refusal::InvalidConflictingText(format!(
             "conflicting text exceeds {MAX_TEXT_CHARS} characters"
         )));
     }
-    Ok(trimmed.to_owned())
+    Ok(normalized)
 }
 
 /// Decide whether one claim may be recorded as contradicted, without allocating ids or bytes.
@@ -590,8 +606,9 @@ pub fn validate_conflicting_text(raw: &str) -> Result<String, Refusal> {
 /// # Errors
 ///
 /// Returns [`Refusal`] if the role is unauthorized, required registers did not load, the claim
-/// is unknown or already contradicted, a consequential claim is not verified by `owner`,
-/// `as_of` is empty (`FB0206` requires `stale`), or `as_of` is after `on`.
+/// is unknown or already contradicted, a consequential claim is not verified by `owner`, `kind`
+/// is `assumption` (`FB0206` requires `unchecked`), `as_of` is empty (`FB0206` requires
+/// `stale`), or `as_of` is after `on`.
 pub fn eligible_contradicted(
     model: &Model,
     claim_id: &str,
@@ -626,6 +643,10 @@ pub fn eligible_contradicted(
 
     if claim.consequential && role != Role::Owner {
         return Err(Refusal::NeedsOwner(claim_id.to_owned()));
+    }
+
+    if claim.kind == ClaimKind::Assumption {
+        return Err(Refusal::Assumption(claim_id.to_owned()));
     }
 
     let statement = claim.statement.trim();
@@ -1521,6 +1542,75 @@ mod tests {
                 as_of: "2026-02-01".to_owned(),
                 on: CivilDate::from_ymd(2026, 1, 20).expect("valid date"),
             })
+        );
+    }
+
+    #[test]
+    fn eligible_contradicted_refuses_assumption_claim() {
+        let model = mini_model(CLAIMS);
+        let today = CivilDate::from_ymd(2026, 3, 1).expect("valid date");
+
+        let err = eligible_contradicted(&model, "CL-EST-0001", today, Role::Owner)
+            .expect_err("assumption claim must be refused");
+        assert_eq!(err, Refusal::Assumption("CL-EST-0001".to_owned()));
+        let msg = err.to_string();
+        assert!(msg.contains("FB0206"), "expected FB0206 in refusal: {msg}");
+        assert!(
+            msg.contains("assumption"),
+            "expected assumption in refusal: {msg}"
+        );
+
+        let plan_err = plan_contradicted(&model, "CL-EST-0001", today, Role::Owner, "Contrary.")
+            .expect_err("plan_contradicted must refuse assumption claim");
+        assert_eq!(plan_err, err);
+    }
+
+    #[test]
+    fn validate_conflicting_text_normalizes_nfd_before_length_check() {
+        let nfd = "  The source says mentor-prote\u{0301}ge\u{0301} differs.  ";
+        let expected_nfc = "The source says mentor-prot\u{00e9}g\u{00e9} differs.";
+        assert_ne!(nfd.trim(), expected_nfc);
+
+        let normalized = validate_conflicting_text(nfd).expect("valid NFD conflicting text");
+        assert_eq!(normalized, expected_nfc);
+
+        // NFD string with 2 * MAX_TEXT_CHARS scalar values that composes to exactly MAX_TEXT_CHARS in NFC.
+        let nfd_at_limit = "e\u{0301}".repeat(MAX_TEXT_CHARS);
+        let nfc_at_limit = "\u{00e9}".repeat(MAX_TEXT_CHARS);
+        assert_eq!(nfd_at_limit.chars().count(), MAX_TEXT_CHARS * 2);
+        assert_eq!(nfc_at_limit.chars().count(), MAX_TEXT_CHARS);
+        let validated_at_limit =
+            validate_conflicting_text(&nfd_at_limit).expect("NFC length at limit must succeed");
+        assert_eq!(validated_at_limit, nfc_at_limit);
+
+        let nfd_over_limit = "e\u{0301}".repeat(MAX_TEXT_CHARS + 1);
+        assert!(matches!(
+            validate_conflicting_text(&nfd_over_limit),
+            Err(Refusal::InvalidConflictingText(_))
+        ));
+
+        let model = mini_model(CLAIMS);
+        let today = CivilDate::from_ymd(2026, 3, 1).expect("valid date");
+        let plan = plan_contradicted(&model, "CL-CMP-0002", today, Role::Owner, &nfd_at_limit)
+            .expect("NFD text composing to MAX_TEXT_CHARS plans cleanly");
+        assert_eq!(plan.conflicting_text, nfc_at_limit);
+
+        let mut tree = Tree::new();
+        tree.insert_dir("corpus");
+        tree.insert_dir("corpus/registers");
+        tree.insert_bytes("corpus/corpus.toml", CORPUS_TOML.as_bytes());
+        tree.insert_bytes("corpus/ASSISTANT.md", ASSISTANT_MD.as_bytes());
+        tree.insert_bytes("corpus/changes.md", CHANGES_MD.as_bytes());
+        tree.insert_bytes("corpus/registers/sources.csv", SOURCES.as_bytes());
+        tree.insert_bytes("corpus/registers/claims.csv", plan.claims_bytes);
+        tree.insert_bytes("corpus/registers/conflicts.csv", plan.conflicts_bytes);
+        tree.insert_bytes("corpus/registers/questions.csv", plan.questions_bytes);
+        tree.insert_bytes("corpus/registers/glossary.csv", GLOSSARY.as_bytes());
+        let report = crate::check::run(&Host::new(tree, today), &Options::new(true));
+        assert!(
+            report.diagnostics.is_empty(),
+            "NFD-at-limit strict check must be clean: {:?}",
+            report.diagnostics
         );
     }
 }

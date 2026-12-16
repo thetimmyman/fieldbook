@@ -1976,3 +1976,255 @@ fn contradicted_recovers_from_before_partial_and_after_write_crashes() {
         assert_eq!(run(&w, &["check", "--strict", "--today", TODAY]).code, 0);
     }
 }
+
+#[test]
+fn contradicted_refuses_assumption_claim_fb0206() {
+    for role in ["owner", "lead"] {
+        let tmp = temp_copy(&fixture_root());
+        let root = tmp.path();
+        let before = corpus_files(root);
+        let world = world_with_role(root, Some(role));
+        answer(&world, CONTRARY_TEXT);
+        answer(&world, "yes");
+
+        let out = run(&world, &verify_contradicted_args("CL-EST-0001", TODAY));
+        assert_eq!(
+            out.code, 1,
+            "role={role} must refuse assumption claim with exit 1; stdout={:?} stderr={:?}",
+            out.stdout, out.stderr
+        );
+        assert!(
+            out.stderr.contains("FB0206"),
+            "role={role} stderr must mention FB0206: {}",
+            out.stderr
+        );
+        assert!(
+            out.stderr.contains("assumption"),
+            "role={role} stderr must mention assumption: {}",
+            out.stderr
+        );
+        assert!(
+            world.prompts().is_empty(),
+            "role={role} must refuse before prompting"
+        );
+        assert_eq!(
+            corpus_files(root),
+            before,
+            "role={role} must leave all registers untouched"
+        );
+        assert_eq!(count(&world, "write.begin"), 0);
+
+        let check_out = run(&world, &["check", "--strict", "--today", TODAY]);
+        assert_eq!(
+            check_out.code, 0,
+            "role={role} strict check must remain clean: {}",
+            check_out.stderr
+        );
+    }
+}
+
+const NFD_CONTRARY_TEXT: &str = "The source says mentor-prote\u{0301}ge\u{0301} differs.";
+const NFC_CONTRARY_TEXT: &str = "The source says mentor-prot\u{00e9}g\u{00e9} differs.";
+
+#[test]
+fn contradicted_normalizes_nfd_conflicting_text_on_normal_write() {
+    assert_ne!(NFD_CONTRARY_TEXT, NFC_CONTRARY_TEXT);
+
+    let tmp = temp_copy(&fixture_root());
+    let root = tmp.path();
+    let w = world_with_role(root, Some("owner"));
+    answer(&w, NFD_CONTRARY_TEXT);
+    answer(&w, "yes");
+
+    let out = run(&w, &verify_contradicted_args("CL-CMP-0002", TODAY));
+    assert_eq!(out.code, 0, "normal NFD write stderr: {}", out.stderr);
+    let prompts = w.prompts();
+    assert_eq!(prompts.len(), 2);
+    assert!(
+        prompts[1].contains(NFC_CONTRARY_TEXT) && !prompts[1].contains('\u{0301}'),
+        "confirmation prompt must display NFC text: {:?}",
+        prompts[1]
+    );
+
+    let xc = row(root, "corpus/registers/conflicts.csv", "XC-02");
+    assert!(
+        xc["positions"].contains(NFC_CONTRARY_TEXT) && !xc["positions"].contains('\u{0301}'),
+        "conflicts.csv must persist NFC text: {:?}",
+        xc["positions"]
+    );
+
+    let check_out = run(&w, &["check", "--strict", "--today", TODAY]);
+    assert_eq!(
+        check_out.code, 0,
+        "strict check stderr: {}",
+        check_out.stderr
+    );
+    assert_eq!(run(&w, &["audit", "verify"]).code, 0);
+}
+
+#[test]
+fn contradicted_recovers_after_write_with_nfd_conflicting_text() {
+    assert_ne!(NFD_CONTRARY_TEXT, NFC_CONTRARY_TEXT);
+
+    // (b1) Simulated post-write crash after write.end (`pending.toml` left behind with all 3 files written).
+    let tmp_after_end = temp_copy(&fixture_root());
+    let root_after_end = tmp_after_end.path();
+    {
+        let w = world_with_role(root_after_end, Some("owner"));
+        answer(&w, NFD_CONTRARY_TEXT);
+        answer(&w, "yes");
+        set_fail_after_end_append(true);
+        let out = run(&w, &verify_contradicted_args("CL-CMP-0002", TODAY));
+        set_fail_after_end_append(false);
+        assert_eq!(out.code, 3, "crash injection stderr: {}", out.stderr);
+        assert!(root_after_end.join(".fieldbook/pending.toml").exists());
+    }
+    let planned_claims =
+        read_bytes(root_after_end, "corpus/registers/claims.csv").expect("planned claims");
+    let planned_conflicts =
+        read_bytes(root_after_end, "corpus/registers/conflicts.csv").expect("planned conflicts");
+    let planned_questions =
+        read_bytes(root_after_end, "corpus/registers/questions.csv").expect("planned questions");
+    {
+        let w = world_with_role(root_after_end, Some("owner"));
+        answer(&w, NFD_CONTRARY_TEXT);
+        answer(&w, "yes");
+        let out = run(&w, &verify_contradicted_args("CL-CMP-0002", TODAY));
+        assert_eq!(
+            out.code, 0,
+            "post-write recovery with NFD input must exit 0, stderr: {}",
+            out.stderr
+        );
+        assert!(w.prompts().is_empty(), "post-write recovery asks nothing");
+        assert!(out.stdout.contains("XC-02") && out.stdout.contains("Q-003"));
+        assert!(!root_after_end.join(".fieldbook/pending.toml").exists());
+        assert_eq!(
+            table_at(root_after_end, "corpus/registers/conflicts.csv")
+                .rows
+                .iter()
+                .filter(|r| r.cells.first().is_some_and(|c| c == "XC-02"))
+                .count(),
+            1
+        );
+        assert_eq!(
+            table_at(root_after_end, "corpus/registers/questions.csv")
+                .rows
+                .iter()
+                .filter(|r| r.cells.first().is_some_and(|c| c == "Q-003"))
+                .count(),
+            1
+        );
+        let xc = row(root_after_end, "corpus/registers/conflicts.csv", "XC-02");
+        assert!(
+            xc["positions"].contains(NFC_CONTRARY_TEXT) && !xc["positions"].contains('\u{0301}'),
+            "recovered conflicts.csv must hold NFC text: {:?}",
+            xc["positions"]
+        );
+        assert_eq!(count(&w, "write.begin"), 1);
+        assert_eq!(count(&w, "write.end"), 1);
+        assert_eq!(run(&w, &["audit", "verify"]).code, 0);
+        assert_eq!(run(&w, &["check", "--strict", "--today", TODAY]).code, 0);
+    }
+
+    // (b2) Simulated post-write crash BEFORE write.end (all 3 planned files on disk + pending.toml).
+    let tmp_pre_end = temp_copy(&fixture_root());
+    let root_pre_end = tmp_pre_end.path();
+    {
+        let w = world_with_role(root_pre_end, Some("owner"));
+        answer(&w, NFD_CONTRARY_TEXT);
+        answer(&w, "yes");
+        let faulty = FaultyWorld::new(
+            w,
+            Fault::FailOnName {
+                name: "questions.csv",
+                kind: FaultKind::Io,
+            },
+        );
+        let out = run(&faulty, &verify_contradicted_args("CL-CMP-0002", TODAY));
+        assert_eq!(out.code, 3, "pre-write fault stderr: {}", out.stderr);
+        assert!(root_pre_end.join(".fieldbook/pending.toml").exists());
+    }
+    std::fs::write(
+        root_pre_end.join("corpus/registers/claims.csv"),
+        &planned_claims,
+    )
+    .expect("write planned claims");
+    std::fs::write(
+        root_pre_end.join("corpus/registers/conflicts.csv"),
+        &planned_conflicts,
+    )
+    .expect("write planned conflicts");
+    std::fs::write(
+        root_pre_end.join("corpus/registers/questions.csv"),
+        &planned_questions,
+    )
+    .expect("write planned questions");
+    {
+        let w = world_with_role(root_pre_end, Some("owner"));
+        answer(&w, NFD_CONTRARY_TEXT);
+        answer(&w, "yes");
+        let out = run(&w, &verify_contradicted_args("CL-CMP-0002", TODAY));
+        assert_eq!(
+            out.code, 0,
+            "post-write pre-end recovery with NFD input must exit 0, stderr: {}",
+            out.stderr
+        );
+        assert!(w.prompts().is_empty(), "post-write recovery asks nothing");
+        assert!(!root_pre_end.join(".fieldbook/pending.toml").exists());
+        assert_eq!(count(&w, "write.begin"), 1);
+        assert_eq!(count(&w, "write.end"), 1);
+        assert_eq!(run(&w, &["audit", "verify"]).code, 0);
+        assert_eq!(run(&w, &["check", "--strict", "--today", TODAY]).code, 0);
+    }
+
+    // (b3) Partial-write crash (`claims.csv` fails) retrying with the same NFD input.
+    let tmp_partial = temp_copy(&fixture_root());
+    let root_partial = tmp_partial.path();
+    {
+        let w = world_with_role(root_partial, Some("owner"));
+        answer(&w, NFD_CONTRARY_TEXT);
+        answer(&w, "yes");
+        let faulty = FaultyWorld::new(
+            w,
+            Fault::FailOnName {
+                name: "claims.csv",
+                kind: FaultKind::Io,
+            },
+        );
+        let out = run(&faulty, &verify_contradicted_args("CL-CMP-0002", TODAY));
+        assert_eq!(out.code, 3, "partial fault stderr: {}", out.stderr);
+        assert!(root_partial.join(".fieldbook/pending.toml").exists());
+    }
+    {
+        let w = world_with_role(root_partial, Some("owner"));
+        answer(&w, NFD_CONTRARY_TEXT);
+        answer(&w, "yes");
+        let out = run(&w, &verify_contradicted_args("CL-CMP-0002", TODAY));
+        assert_eq!(
+            out.code, 0,
+            "partial recovery with NFD input must exit 0, stderr: {}",
+            out.stderr
+        );
+        assert!(!root_partial.join(".fieldbook/pending.toml").exists());
+        assert_eq!(
+            table_at(root_partial, "corpus/registers/conflicts.csv")
+                .rows
+                .iter()
+                .filter(|r| r.cells.first().is_some_and(|c| c == "XC-02"))
+                .count(),
+            1
+        );
+        assert_eq!(
+            table_at(root_partial, "corpus/registers/questions.csv")
+                .rows
+                .iter()
+                .filter(|r| r.cells.first().is_some_and(|c| c == "Q-003"))
+                .count(),
+            1
+        );
+        assert_eq!(count(&w, "write.begin"), 1);
+        assert_eq!(count(&w, "write.end"), 1);
+        assert_eq!(run(&w, &["audit", "verify"]).code, 0);
+        assert_eq!(run(&w, &["check", "--strict", "--today", TODAY]).code, 0);
+    }
+}
