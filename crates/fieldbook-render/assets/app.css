@@ -4226,6 +4226,22 @@ dialog.dlg .note:empty {
   margin-top: var(--space-2);
 }
 
+.rv-call {
+  margin-top: var(--space-2);
+}
+
+.rv-none {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.rv-pick {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
 @media (max-width: 1023px) {
   .rv-passage {
     grid-template-columns: minmax(0, 1fr);
@@ -4280,9 +4296,16 @@ dialog.dlg .note:empty {
   dialog,
   .topbar > nav,
   .page-actions,
+  .rv-call,
+  .rv-pick-col,
   .btn,
   button {
     display: none !important;
+  }
+
+  .rv-bar {
+    position: static;
+    box-shadow: none;
   }
 
   main {

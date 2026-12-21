@@ -230,6 +230,10 @@ pub struct VerifyArgs {
     #[arg(long, value_name = "CLAIM-ID", num_args = 1..)]
     pub except: Vec<String>,
 
+    /// Record the named claim as contradicted and append its conflict row.
+    #[arg(long)]
+    pub contradicted: bool,
+
     /// The calendar date (YYYY-MM-DD) the original was read at the locator.
     #[arg(long, value_name = "YYYY-MM-DD")]
     pub on: CivilDate,
