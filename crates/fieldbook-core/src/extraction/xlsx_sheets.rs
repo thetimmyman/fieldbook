@@ -86,7 +86,12 @@ impl XlsxSheets {
 
         on_calamine_open();
 
-        let reader = facts::ObservedZipReader::new(bytes, pkg.spans.clone(), Rc::clone(observer));
+        let reader = facts::ObservedZipReader::new(
+            bytes,
+            pkg.spans.clone(),
+            pkg.dir_start,
+            Rc::clone(observer),
+        );
         let mut wb = Xlsx::new(reader).map_err(|e| map_xlsx_error(&e))?;
         let is_1904 = wb.has_1904_epoch();
 
