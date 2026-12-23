@@ -4,6 +4,7 @@ Notes on tool releases (`vX.Y.Z`), newest first. Editions are noted in [corpus/c
 
 ## Unreleased
 
+- Added: the hosted deploy applies the D1 migrations in `deploy/migrations/` before it uploads the Worker, and stops when one fails or is still pending.
 - Changed: refreshed `Cargo.lock` under the 14-day cooldown and bumped `calamine` to `0.40.0`, `serde` to `1.0.230`, and `serde_json` to `1.0.157` (clearing RUSTSEC-2026-0628, RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659, and yanked `serde` `1.0.229`), raised the silent transitive crate cap from 100 to 120 by delegated owner acceptance, and updated `ObservedZipReader` to enforce the semantic ZIP allowlist on `Read` rather than `Seek` for `calamine`'s header-consistency validation.
 - Added: the review page script (three-way Supported / Leave unchecked / Contradicted calls per open claim, dynamic `--page` / `--except` / id-list / `--contradicted` verify commands stamped with the viewer's local date, and Review index multi-page selection, keeping the static no-script fallback and writing no storage).
 - Added: `verify <claim-id> --contradicted --on YYYY-MM-DD` prompts interactively for the conflicting primary-source text and confirmation, then atomically records the claim as `contradicted` with a new unresolved conflict row and paired open question row in one recoverable audited write.

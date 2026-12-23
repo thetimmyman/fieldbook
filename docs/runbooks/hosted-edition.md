@@ -20,9 +20,10 @@ The hosted edition serves the public edition (the same static pages `just site` 
 | Access reader application (the custom domain alone, Allow for the reader group), the blocking application (the `workers.dev` and preview hostnames, Block for everyone) and the reader group | Cloudflare account only |
 | Edge-rewriting rule (a hostname-scoped Configuration Rule that turns off Email Obfuscation, Automatic HTTPS Rewrites, Rocket Loader, the Web Analytics (RUM) beacon, Zaraz and Apps for the site's host) | Cloudflare account only |
 
-The three deploy values are secrets of the GitHub environment `hosted`. There are no repository-level secrets or variables.
-- `CLOUDFLARE_API_TOKEN`: account-owned token with permission to write Worker scripts and nothing else.
+The deploy values are secrets of the GitHub environment `hosted`. There are no repository-level secrets or variables.
+- `CLOUDFLARE_API_TOKEN`: account-owned token with permission to write Worker scripts and D1 databases and nothing else.
 - `CLOUDFLARE_ACCOUNT_ID`: account identifier.
+- `CLOUDFLARE_EDIT_DB_ID`: the id of the D1 database `fieldbook-edit` ([ADR 0009](../decisions/0009-hosted-edit.md)). Without it the Worker is deployed with no database and no migration runs.
 - `FIELDBOOK_HOST`: the custom host. It is a secret, not a variable, so that GitHub masks it in logs.
 - The environment's deployment-branch policy allows `main` alone, so a branch or pull-request run never receives the secrets. The owner reads the environment's secrets and branch policy whenever either changes.
 - The deploy job runs on the owner's self-hosted runner, with the labels of `ci.yml` (the owner's decision while CI-01 in [controls.md](../controls.md) stands). That runner persists between jobs and also runs branch CI, so the job takes its mitigations from the workflow: secrets only through the environment, a clean checkout with no stored credentials, a fresh `out/`, `cargo --locked`, `npm ci --ignore-scripts` from the committed lock, and no data root, store, overlay, policy file or state folder flag.
@@ -43,8 +44,9 @@ Workflow execution order:
 7. Check the build is unreleased: [`deploy/check-unreleased.sh`](../../deploy/check-unreleased.sh) fails if `FIELDBOOK_GIT_SHA` is set (even empty), if `out/hosted/index.html` is missing, or if it does not say "unreleased build". The hosted edition is never a released build.
 8. Install the pinned deploy tool: `npm ci --ignore-scripts`.
 9. Probe the login before the upload: run [`deploy/check-login-gate.sh`](../../deploy/check-login-gate.sh) against `FIELDBOOK_HOST`.
-10. Deploy static assets: `wrangler deploy --env-file=/dev/null` using the commit SHA as the message. The flag stops wrangler loading a `.env` file from the persistent runner's checkout; the same flag is on `wrangler rollback`.
-11. Probe again after: run [`deploy/check-login-gate.sh`](../../deploy/check-login-gate.sh) against `FIELDBOOK_HOST`.
+10. Migrate the database: `wrangler d1 migrations apply fieldbook-edit --remote` runs each file of [`deploy/migrations/`](../../deploy/migrations/) that the database has not recorded, then `wrangler d1 migrations list` must report none pending (section 10). A failure stops the job before the upload.
+11. Deploy the Worker and its static assets: `wrangler deploy --env-file=/dev/null` using the commit SHA as the message. The flag stops wrangler loading a `.env` file from the persistent runner's checkout; the same flag is on `wrangler rollback`.
+12. Probe again after: run [`deploy/check-login-gate.sh`](../../deploy/check-login-gate.sh) against `FIELDBOOK_HOST`.
 
 Runner notes:
 - The job runs on the self-hosted runner (section 1). Moving it to an ephemeral GitHub-hosted runner is the remedy for the residual risk that a persistent runner shared with branch CI could have its tool caches tampered with; do that when CI-01 ends ([ADR 0007](../decisions/0007-hosted-edition.md), risk table).
@@ -93,7 +95,7 @@ The site has two Access applications. The reader application names the custom do
 
 ## 6. Rotate the deploy token
 
-1. In Cloudflare, create a new account-owned token with only the permission to write Worker scripts.
+1. In Cloudflare, create a new account-owned token with two permissions only: Workers Scripts write and D1 write.
 2. The new token replaces the secret in the `hosted` environment, not the repository (`CLOUDFLARE_API_TOKEN`); put the new token in the owner's vault.
 3. Run the workflow once (a dry deploy is not enough; run a `rollback_to` the current version or a normal deploy) to prove the token works.
 4. Delete the old token in Cloudflare.
@@ -156,7 +158,18 @@ Check locally without credentials (a stub stands in for the answer service):
 
 What the local check showed about headers: a response read back through `env.ASSETS.fetch()` carries the `_headers` rules, but a response the script builds itself does not. The script therefore sets the nine headers on every response it makes and leaves the assets' responses alone, except the page policy of an HTML page it rewrites.
 
-## 10. What never to do
+## 10. Change the database schema
+
+The hosted edit layer keeps its private answers and pending edits in the D1 database `fieldbook-edit` ([ADR 0009](../decisions/0009-hosted-edit.md)). The deploy job is the only thing that changes its schema.
+
+1. Add the next numbered file, for example `deploy/migrations/0002_<what>.sql`, in the pull request whose Worker needs it. Only add: a table, an index, or a column that is nullable or has a default. A drop or a rename takes two merges (ADR 0009).
+2. Never edit a file that has been merged: D1 records it by name and does not run it again.
+3. Try it on a local database first. In a scratch folder with a copy of `migrations/` and a config that names the database as `hosted.yml` does, run `wrangler d1 migrations apply fieldbook-edit --local --config <file> --env-file=/dev/null` twice; the second run must say there is nothing to apply.
+4. Merge. The deploy job applies the file before it uploads the Worker.
+
+When a migration fails, D1 rolls that file back, the job stops and the previous Worker keeps serving. Merge a corrected file; the failed one was never recorded, so it may be edited. When a migration was applied but is wrong, add a new one that corrects it. To recover data, the owner restores the database to a moment before the deploy with D1 Time Travel (`wrangler d1 time-travel restore`); this also undoes every answer saved since, so export them first (`GET /api/questions/export`).
+
+## 11. What never to do
 
 - Never enable `workers_dev` or `preview_urls` in [`deploy/wrangler.jsonc`](../../deploy/wrangler.jsonc).
 - Never add `routes` or a custom domain, an account id or a host name to any file in the repository (the custom domain lives in the Cloudflare dashboard and a deploy without routes keeps it).
@@ -169,6 +182,7 @@ What the local check showed about headers: a response read back through `env.ASS
 - Never run a bare `npx wrangler` (it can fetch a different version from the network); use `npm ci --ignore-scripts` first, then `WRANGLER_SEND_METRICS=false npx --no-install wrangler`.
 - Never run the setup token in CI.
 - Never cancel a running deploy.
+- Never change the D1 schema by hand, and never edit or renumber a merged migration (section 10).
 - Never use `wrangler` with a newer version than the one pinned without the update steps above.
 - Never edit headers so that the Content-Security-Policy differs from the pages' (a test enforces equality plus frame-ancestors). The one exception is the Ask layer's page policy, which differs in `connect-src 'self'` alone and only while its secrets are set.
 - Never add a second script, another `main`, an absolute URL, a host name or an address to `deploy/worker/` or `deploy/ask/`; the upstream address is the secret `ASK_UPSTREAM` alone.

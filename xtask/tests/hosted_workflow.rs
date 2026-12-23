@@ -507,6 +507,58 @@ fn check_job_hardening(yml: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// The D1 schema is migrated, and seen to be complete, before the Worker that needs it is uploaded.
+fn check_migrations(yml: &str) -> Result<(), String> {
+    let code: Vec<&str> = yml
+        .lines()
+        .map(str::trim)
+        .filter(|t| !t.starts_with('#'))
+        .collect();
+    let only = |needle: &str| -> Result<usize, String> {
+        let found: Vec<usize> = code
+            .iter()
+            .enumerate()
+            .filter(|(_, t)| t.contains(needle))
+            .map(|(i, _)| i)
+            .collect();
+        match found[..] {
+            [line] => Ok(line),
+            _ => Err(format!(
+                "expected `{needle}` exactly once, found {}",
+                found.len()
+            )),
+        }
+    };
+    let apply = only("wrangler d1 migrations apply fieldbook-edit")?;
+    let list = only("wrangler d1 migrations list fieldbook-edit")?;
+    let pending = only("if [[ \"$PENDING\" != *\"No migrations to apply\"* ]]; then")?;
+    let deploy = only("wrangler deploy")?;
+    for line in [apply, list] {
+        for needed in ["--remote", "--env-file=/dev/null", "--config \"$CONFIG\""] {
+            if !code[line].contains(needed) {
+                return Err(format!(
+                    "the migration command lacks `{needed}`: `{}`",
+                    code[line]
+                ));
+            }
+        }
+        if code[line].contains("||") {
+            return Err(format!(
+                "a failed migration must stop the deploy: `{}`",
+                code[line]
+            ));
+        }
+    }
+    if !code[pending + 1..deploy.max(pending + 1)].contains(&"exit 1") {
+        return Err("a pending migration must stop the deploy".to_string());
+    }
+    if apply < list && list < pending && pending < deploy {
+        Ok(())
+    } else {
+        Err("the order must be migrations apply, migrations list, wrangler deploy".to_string())
+    }
+}
+
 fn check_metrics(yml: &str) -> Result<(), String> {
     let mut exact_count = 0;
     let mut contain_count = 0;
@@ -1004,6 +1056,65 @@ fn the_deploy_job_preserves_checkout_build_and_deploy_hardening() {
         .unwrap_or_else(|e| panic!("read hosted.yml: {e}"));
     let res = check_job_hardening(&yml);
     assert!(res.is_ok(), "check_job_hardening failed: {res:?}");
+}
+
+#[test]
+fn the_deploy_migrates_the_database_before_the_upload() {
+    let yml = std::fs::read_to_string(repo_root().join(".github/workflows/hosted.yml"))
+        .unwrap_or_else(|e| panic!("read hosted.yml: {e}"));
+    let res = check_migrations(&yml);
+    assert!(res.is_ok(), "check_migrations failed: {res:?}");
+}
+
+// control: HO-18
+#[test]
+fn a_missing_late_or_unchecked_migration_step_is_refused() {
+    let real_yml = std::fs::read_to_string(repo_root().join(".github/workflows/hosted.yml"))
+        .unwrap_or_else(|e| panic!("read hosted.yml: {e}"))
+        .replace("\r\n", "\n");
+    let line_with = |needle: &str| {
+        real_yml
+            .lines()
+            .find(|l| l.contains(needle))
+            .unwrap_or_else(|| panic!("hosted.yml holds `{needle}`"))
+            .to_string()
+    };
+    let refused = |text: String, what: &str| {
+        assert_ne!(text, real_yml, "{what}: the plant must change the workflow");
+        let err = check_migrations(&text).expect_err(what);
+        assert!(!err.is_empty(), "{what}: the error must say what failed");
+    };
+    let apply = line_with("wrangler d1 migrations apply");
+    let list = line_with("wrangler d1 migrations list");
+    let deploy = line_with("wrangler deploy --env-file");
+
+    refused(real_yml.replace(&apply, ""), "no apply");
+    refused(real_yml.replace(&list, ""), "no check after the apply");
+    refused(
+        real_yml
+            .replace(&apply, "")
+            .replace(&deploy, &format!("{deploy}\n{apply}")),
+        "an apply after the upload",
+    );
+    refused(
+        real_yml.replace(&apply, &format!("{apply} || true")),
+        "a failure that is ignored",
+    );
+    refused(
+        real_yml.replace(&apply, &apply.replace(" --remote", " --local")),
+        "a local apply",
+    );
+    refused(
+        real_yml.replace(&apply, &apply.replace(" --env-file=/dev/null", "")),
+        "an apply that loads a .env file",
+    );
+    refused(
+        real_yml.replace(
+            "echo \"a D1 migration is still pending; the Worker was not deployed\" >&2\n              exit 1",
+            "echo \"a D1 migration is still pending\" >&2",
+        ),
+        "a pending migration that does not stop the deploy",
+    );
 }
 
 // control: HO-05
