@@ -189,3 +189,13 @@ expect = ["ctf-contract-rights-checklist"]
 id = "rg-037"
 query = "state income and franchise tax scenario review apportionment nexus"
 expect = ["ctf-state-income-tax-review"]
+
+[[case]]
+id = "rg-040"
+query = "task order BOE EAC time-phased labor escalation"
+expect = ["prg-task-order-boe-to-eac"]
+
+[[case]]
+id = "rg-041"
+query = "asset acquisition refurbishment commissioning"
+expect = ["mna-asset-acquisition-refurbishment-checklist"]
