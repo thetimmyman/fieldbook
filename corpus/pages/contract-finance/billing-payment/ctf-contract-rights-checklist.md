@@ -9,7 +9,7 @@ readiness = "CONTRACT-SPECIFIC"
 status = "draft"
 as_of = 2026-12-15
 handling = ["public"]
-links = ["ctf-revenue-recognition-checklist", "ctf-sales-use-tax-checklist", "ctf-limitation-of-funds", "ctf-commercial-terms-termination-for-convenience-and-cause"]
+links = ["ctf-revenue-recognition-checklist", "ctf-sales-use-tax-checklist", "ctf-limitation-of-funds", "ctf-commercial-terms-termination-for-convenience-and-cause", "fpa-limitation-of-government-obligation", "ctf-dod-definitization-and-requests-for-equitable-adjustment", "cls-disputes-clause", "cls-change-order-accounting"]
 +++
 
 ## Purpose
@@ -29,8 +29,8 @@ Determine the governing legal framework and exact instrument before drawing a co
 
 ### Changes and rights to payment
 
-- [ ] Distinguish authorized bilateral changes, permitted unilateral changes, unpriced direction, a request for equitable adjustment, a formal claim and a signed settlement. Preserve the evidence; do not label all of them approved price.
-- [ ] Record scope, authorized price, estimated variable consideration, funds allotted, invoices and cash separately. Do not treat an option, indefinite delivery ceiling or funding increment as an automatic revenue change. Check the contract-type-specific funding clause; the DFARS fixed-price funding clause is a separate lookup [@S-0090-v1].
+- [ ] Distinguish authorized bilateral changes, permitted unilateral changes, unpriced direction, a request for equitable adjustment, a formal claim and a signed settlement. Preserve the evidence; do not label all of them approved price. The clause detail is on the [request for equitable adjustment](../financing/ctf-dod-definitization-and-requests-for-equitable-adjustment.md), [disputes and claims](../../close-revrec/revenue/cls-disputes-clause.md) and [change order accounting](../../close-revrec/revenue/cls-change-order-accounting.md) cards.
+- [ ] Record scope, authorized price, estimated variable consideration, funds allotted, invoices and cash separately. Do not treat an option, indefinite delivery ceiling or funding increment as an automatic revenue change. Check the funding clause for the contract type: [Limitation of Funds](../funding/ctf-limitation-of-funds.md) for incrementally funded cost-reimbursement work, and the DFARS [Limitation of Government's Obligation](../../fpa/backlog/fpa-limitation-of-government-obligation.md) clause for incrementally funded fixed-price line items [@S-0012-v1].
 - [ ] Obtain legal review of the actual termination terms and recovery for performance to date. Test substantive acceptance, alternative use and conditional versus unconditional payment rights separately.
 
 ## Worked example
@@ -51,4 +51,5 @@ Confirm the controlling jurisdiction and actual clause set, designated counsel a
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-23: Linked the existing funding, equitable adjustment, disputes and change order cards in place of a second copy of the DFARS funding clause.
 - NEW_KNOWLEDGE, 2026-12-15: Added a draft review checklist and public authority locators.

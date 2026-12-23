@@ -26,7 +26,7 @@ Keep the dated statute, administrative rule, agency guidance and actual certific
 
 - [ ] Record legal buyer, seller, payer, transaction and delivery dates, destination and first use, classified lines, consideration and freight or installation, and separately stated tax. Identify relevant selling and use jurisdictions, including local overlays.
 - [ ] Verify nexus, sourcing, collection responsibility, rate and surtax treatment, exemptions and documentation for each jurisdiction and effective period. Review whether use-tax accrual is needed if the seller omitted tax.
-- [ ] Validate the scope, entity, transaction and dates on exemption evidence. Distinguish resale from own use and verify the Florida resale certificate separately [@S-0089-v1]. Compare direct federal purchaser and payer evidence with a contractor purchase reimbursed by the government, and check exemption documentation for the actual purchaser [@S-0082-v1; @S-0077-v1].
+- [ ] Validate the scope, entity, transaction and dates on exemption evidence. Distinguish resale from own use and verify the Florida resale certificate separately [@S-0089-v1]. Compare direct federal purchaser and payer evidence with a contractor purchase reimbursed by the government, and check exemption documentation for the actual purchaser. When a prime contractor or subcontractor makes the purchase, the exemption may not rest on the Government's own immunity from State and local tax; look for a provision of the State or local law that exempts the transaction [@S-0082-v1; @S-0077-v1].
 
 ### Close or escalate
 
@@ -38,7 +38,7 @@ Keep the dated statute, administrative rule, agency guidance and actual certific
 
 Synthetic example. The numbers are made up.
 
-Two otherwise similar orders are shipped to the same county; one is placed and paid directly by a federal agency and the other is placed by a contractor who expects reimbursement. Keep separate evidence records and test each applicable exemption rather than copying the first order's result. A third order arrives with no tax and incomplete destination data; flag REVIEW and obtain the destination and use before deciding what to accrue.
+Two otherwise similar orders are shipped to the same county; one is placed and paid directly by a federal agency and the other is placed by a contractor who expects reimbursement. Keep separate evidence records and test each applicable exemption rather than copying the first order's result: expected reimbursement does not make the contractor's order a Government purchase. A third order arrives with no tax and incomplete destination data; flag REVIEW and obtain the destination and use before deciding what to accrue.
 
 ## Never confuse
 
@@ -52,4 +52,5 @@ Confirm actual registration and filing jurisdictions, tax determination owner, c
 
 ## Change note
 
+- COMPATIBLE_EXTENSION, 2026-12-23: Stated the FAR limit on a contractor relying on the Government's tax immunity.
 - NEW_KNOWLEDGE, 2026-12-15: Added a draft review checklist and public authority locators.
