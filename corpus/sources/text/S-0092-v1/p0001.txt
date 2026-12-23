@@ -1,0 +1,78 @@
+                                                                        SUBCHAPTER B—PROCUREMENT PRACTICES AND COST
+                                                                                    ACCOUNTING STANDARDS
+
+                                                                              PART 9903—CONTRACT                              9903.303 Effect of filing Disclosure State-
+                                                                                                                                  ment.
+                                                                                   COVERAGE                                   9903.304 Concurrent full and modified cov-
+                                                                                                                                  erage.
+                                                                                Subpart 9903.1—General                        9903.305 Materiality.
+                                                                                                                              9903.306 Interpretations.
+                                                                   Sec.                                                       9903.307 Cost Accounting Standards Pre-
+                                                                   9903.101 Cost Accounting Standards.                            ambles.
+                                                                   9903.102 OMB approval under the Paperwork
+                                                                       Reduction Act.                                           AUTHORITY: Public Law 111–350, 124 Stat.
+                                                                                                                              3677, 41 U.S.C. 1502.
+                                                                              Subpart 9903.2—CAS Program                        SOURCE: 57 FR 14153, Apr. 17, 1992, unless
+                                                                                      Requirements                            otherwise noted.
+                                                                   9903.201 Contract requirements.
+                                                                   9903.201–1 CAS applicability.                                     Subpart 9903.1—General
+                                                                   9903.201–2 Types of CAS coverage.
+                                                                   9903.201–3 Solicitation provisions.                        9903.101 Cost Accounting Standards.
+                                                                   9903.201–4 Contract clauses.
+                                                                   9903.201–5 Waiver.
+                                                                                                                                Public Law 100–679 (41 U.S.C. 422) re-
+                                                                   9903.201–6 Findings.                                       quires certain contractors and sub-
+                                                                   9903.201–7 Cognizant Federal agency respon-                contractors to comply with Cost Ac-
+                                                                       sibilities.                                            counting Standards (CAS) and to dis-
+                                                                   9903.201–8 Compliant accounting changes                    close in writing and follow consistently
+                                                                       due to external restructuring activities.              their cost accounting practices.
+                                                                   9903.201–9 Treatment of certain compliant
+                                                                       cost accounting practice changes related               9903.102 OMB approval under the Pa-
+                                                                       to conformance of CAS to GAAP.                             perwork Reduction Act.
+                                                                   9903.202 Disclosure requirements.
+                                                                   9903.202–1 General requirements.                             The Paperwork Reduction Act of 1980
+                                                                   9903.202–2 Impracticality of submission.                   (Pub. L. 96–511) imposes a requirement
+                                                                   9903.202–3 Amendments and revisions.                       on Federal agencies to obtain approval
+                                                                   9903.202–4 Privileged and confidential infor-              from the Office of Management and
+                                                                       mation.                                                Budget (OMB) before collecting infor-
+                                                                   9903.202–5 Filing Disclosure Statements.                   mation from ten or more members of
+                                                                   9903.202–6 Adequacy of Disclosure State-
+                                                                                                                              the public. The information collection
+                                                                       ment.
+                                                                   9903.202–7 [Reserved]                                      and recordkeeping requirements con-
+                                                                   9903.202–8 Subcontractor Disclosure State-                 tained in this regulation have been ap-
+                                                                       ments.                                                 proved by OMB. OMB has assigned Con-
+                                                                   9903.202–9 Illustration of Disclosure State-               trol Numbers 0348–0051 and 0348–0055 to
+                                                                       ment Form, CASB-DS-1                                   the paperwork, recordkeeping and
+                                                                   9903.202–10 Illustration of Disclosure State-              forms associated with this regulation.
+                                                                       ment Form, CASB-DS-2.
+                                                                                                                              [57 FR 14153, Apr. 17, 1992, as amended at 59
+                                                                          Subpart 9903.3—CAS Rules and                        FR 55753, Nov. 8, 1994]
+                                                                                    Regulations
+                                                                   9903.301 Definitions.
+                                                                                                                                 Subpart 9903.2—CAS Program
+                                                                   9903.302 Definitions, explanations, and illus-                        Requirements
+                                                                       trations of the terms, ‘‘cost accounting
+                                                                       practice’’ and ‘‘change to a cost account-             9903.201      Contract requirements.
+                                                                       ing practice.’’
+                                                                   9903.302–1 Cost accounting practice.                       9903.201–1 CAS applicability.
+                                                                   9903.302–2 Change to a cost accounting prac-                 (a) This subsection describes the
+                                                                       tice.                                                  rules for determining whether a pro-
+                                                                   9903.302–3 Illustrations of changes which
+                                                                                                                              posed contract or subcontract is ex-
+                                                                       meet the definition of ‘‘change to a cost
+                                                                       accounting practice.’’                                 empt from CAS. (See 9904 or 9905, as ap-
+                                                                   9903.302–4 Illustrations of changes which do               plicable.) Negotiated contracts not ex-
+
+
+
+
+ehill on DSK6VXHR33PROD with CFR
+                                                                       not meet the definition of ‘‘Change to a               empt in accordance with 9903.201–1(b)
+                                                                       cost accounting practice.’’                            shall be subject to CAS. A CAS-covered
+
+                                                                                                                         209
+
+
+
+                                   VerDate Sep<11>2014   13:42 Apr 06, 2026    Jkt 265228   PO 00000   Frm 00219   Fmt 8010   Sfmt 8010   Y:\SGML\265228.XXX   265228

@@ -1,0 +1,83 @@
+                                                                   CASB, OFPP, OMB                                                                                                       9903.302–4
+
+                                                                                              Description                                                     Accounting treatment
+
+                                                                   (3) Contractor changes his general method of determining             (3)(i) Before change: The contractor identified the cost ac-
+                                                                     asset lives for classes of assets acquired prior to the effec-         counting periods to which the cost of tangible capital assets
+                                                                     tive date of CAS 409.                                                  would be assigned using guideline class lives provided in
+                                                                                                                                            IRS Rev. Pro. 72–10.
+                                                                                                                                        (ii) After change: The contractor changes the method by which
+                                                                                                                                            he identifies the cost accounting periods to which the costs
+                                                                                                                                            of tangible capital assets will be assigned. He now uses the
+                                                                                                                                            expected actual lives based on past usage.
+
+
+                                                                     (c) The method or technique used for allocating costs has been changed.
+                                                                                              Description                                                     Accounting treatment
+
+                                                                   (1) Contractor changes his method of allocating G&A expenses         (1)(i) Before change: The contractor operating under Cost Ac-
+                                                                     under the requirements of Cost Accounting Standard 410.                counting Standard 410 has been allocating his general and
+                                                                                                                                            administrative expense pool to final cost objectives on a total
+                                                                                                                                            cost input base in compliance with the Standard. The con-
+                                                                                                                                            tractor’s business changes substantially such that there are
+                                                                                                                                            significant new projects which have only insignificant quan-
+                                                                                                                                            tities of material.
+                                                                                                                                        (ii) After change: After the addition of the new work, an evalua-
+                                                                                                                                            tion of the changed circumstances reveals that the continued
+                                                                                                                                            use of a total cost input base would result in a significant
+                                                                                                                                            distortion in the allocation of the G&A expense pool in rela-
+                                                                                                                                            tion to the benefits received. To remain in compliance with
+                                                                                                                                            Standard 410, the contractor alters his G&A allocation base
+                                                                                                                                            from a total cost input base to a value added base.
+                                                                   (2) The contractor changes the accounting for hardware com-          (2)(i) Before change: The contractor allocated the cost of pur-
+                                                                     mon to all projects.                                                   chased or requisitioned hardware directly to projects.
+                                                                                                                                        (ii) After change: The contractor charges the cost of purchased
+                                                                                                                                            or requisitioned hardware to an indirect expense pool which
+                                                                                                                                            is allocated to projects using an appropriate allocation base.
+                                                                   (3) The contractor merges operating segment A and B which            (3)(i) Before change: In segment, A, the costs of the manufac-
+                                                                     use different cost accounting practices in accounting for              turing overhead pool have been allocated to final cost objec-
+                                                                     manufacturing overhead costs.                                          tives using a direct labor hours base; in segment B, the
+                                                                                                                                            costs of the manufacturing overhead pool have been allo-
+                                                                                                                                            cated to final cost objectives using a direct labor dollars
+                                                                                                                                            base.
+                                                                                                                                        (ii) After change: As a result of the merger of operations, the
+                                                                                                                                            combined segment decides to allocate the cost of the manu-
+                                                                                                                                            facturing overhead pool to all final cost objectives, using a
+                                                                                                                                            direct labor dollars base. Thus, for those final cost objectives
+                                                                                                                                            referred to in segment A, the cost of the manufacturing over-
+                                                                                                                                            head pool will be allocated to the final cost objectives of seg-
+                                                                                                                                            ment A using a direct labor dollars base instead of a direct
+                                                                                                                                            labor hours base.
+
+
+                                                                   9903.302–4 Illustrations of changes which do not meet the definition of ‘‘Change
+                                                                      to a cost accounting practice.’’
+                                                                                              Description                                                     Accounting treatment
+
+                                                                   (a) Changes in the interest rate levels in the national economy      (a) Adopting the increase (decrease) in the interest rate actu-
+                                                                      have invalidated the prior actuarial assumption with respect        arial assumption is not a change in cost accounting practice.
+                                                                      to anticipated investment earnings. The pension plan admin-
+                                                                      istrators adopted an increased (decreased) interest rate ac-
+                                                                      tuarial assumption. The company allocated the resulting pen-
+                                                                      sion costs to all final cost objectives.
+                                                                   (b) The basic benefit amount for a company’s pension plan is         (b) The increase in the amount of the benefits is not a change
+                                                                      increased from $8 to $10 per year of credited service. The          in cost accounting practice.
+                                                                      change increases the dollar amount of pension cost allo-
+                                                                      cated to all final cost objectives.
+                                                                   (c) A contractor who has never paid pensions establishes for         (c) The initial adoption of an accounting practice for the first
+                                                                      the first time a pension plan. Pension costs for the first year      time incurrence of a cost is not a change in cost accounting
+                                                                      amounted to $3.5 million.                                            practice.
+                                                                   (d) A contractor maintained a Deferred Incentive Compensation        (d) There was a termination of the Deferred Incentive Com-
+                                                                      Plan. After several years’ experience, the plan was deter-           pensation Plan. Elimination of a cost is not a change in cost
+                                                                      mined not to be attaining its objective, so it was terminated,       accounting practice.
+                                                                      and no future entitlements were paid.
+
+
+
+
+ehill on DSK6VXHR33PROD with CFR
+                                                                                                                                   293
+
+
+
+                                   VerDate Sep<11>2014   13:42 Apr 06, 2026   Jkt 265228     PO 00000       Frm 00303     Fmt 8010      Sfmt 8010      Y:\SGML\265228.XXX          265228

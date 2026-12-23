@@ -1,0 +1,80 @@
+                                                                   9903.303                                                                           48 CFR Ch. 99 (10–1–25 Edition)
+
+                                                                                              Description                                                     Accounting treatment
+
+                                                                   (e) A contractor eliminates a segment that was operated for           (e) The projects and expenses related to nuclear energy
+                                                                     the purpose of doing research for development of products              projects have been terminated. No transfer of these projects
+                                                                     related to nuclear energy.                                             and no further work in this area is planned. This is an elimi-
+                                                                                                                                            nation of cost and not a change in cost accounting practice.
+                                                                   (f) For a particular class of assets for which technological          (f) The change in estimate (not in method) is not a change in
+                                                                      changes have rarely affected asset lives, a contractor starts         cost accounting practice. The contractor has not changed
+                                                                      with a 5-year average of historical lives to estimate future          the method or technique used to determine the estimate.
+                                                                      lives. He then considers technological changes and likely             The methodology applied has indicated a change in the esti-
+                                                                      use. For the past several years the process resulted in an            mated life, and this is not a change in cost accounting prac-
+                                                                      estimated future life of 10 years for this class of assets. This      tice.
+                                                                      year a technological change leads to a prediction of a useful
+                                                                      life of 7 years for the assets acquired this year for the class
+                                                                      of assets.
+                                                                   (g) The marketing department of a segment has reported di-            (g) After the organization change in the company’s reporting
+                                                                      rectly to the general manager of the segment. The costs of           structure, the parties agree that the appropriate recognition
+                                                                      the marketing department have been combined as part of               of the beneficial or causal relationship between the costs of
+                                                                      the segment’s G&A expense pool. The company reorganizes              the marketing department and the segment is to continue to
+                                                                      and requires the marketing department to report directly to a        combine these costs as part of the segment’s G&A expense
+                                                                      vice president at corporate headquarters.                            pool. Thus, the organizational change has not resulted in a
+                                                                                                                                           change in cost accounting practice.
+
+
+
+
+                                                                   9903.303 Effect of filing Disclosure                                  erage may compel the use of cost ac-
+                                                                       Statement.                                                        counting practices that are not re-
+                                                                     (a) A disclosure of a cost accounting                               quired under modified coverage. Under
+                                                                   practice by a contractor does not de-                                 these circumstances the cost account-
+                                                                   termine the allowability of particular                                ing practices applicable to contracts
+                                                                   items of cost. Irrespective of the prac-                              subject to modified coverage need not
+                                                                   tices disclosed by a contractor, the                                  be changed. Any resulting differences
+                                                                   question of whether or not, or the ex-                                in practices between contracts subject
+                                                                   tent to which, a specific element of                                  to full coverage and those subject to
+                                                                   cost is allowed under a contract re-                                  modified coverage shall not constitute
+                                                                   mains for consideration in each spe-                                  a violation of 9904.401 and 9904.402. This
+                                                                   cific instance. Contractors are cau-                                  principle also applies to contracts sub-
+                                                                   tioned that the determination of the                                  ject to modified coverage being per-
+                                                                   allowability of cost items will remain a                              formed during a period in which a pre-
+                                                                   responsibility of the contracting offi-                               viously awarded contract subject to
+                                                                   cers pursuant to the provisions of the                                full coverage is being performed.
+                                                                   applicable procurement regulations.
+                                                                     (b) The individual Disclosure State-                                9903.305         Materiality.
+                                                                   ment may be used in audits of con-                                      In determining whether amounts of
+                                                                   tracts or in negotiation of prices lead-                              cost are material or immaterial, the
+                                                                   ing to contracts. The authority of the                                following criteria shall be considered
+                                                                   audit agencies and the contracting offi-                              where appropriate; no one criterion is
+                                                                   cers is in no way abrogated by the ma-
+                                                                                                                                         necessarily determinative:
+                                                                   terial presented by the contractor in
+                                                                                                                                           (a) The absolute dollar amount in-
+                                                                   his Disclosure Statement. Contractors
+                                                                   are cautioned that their disclosures                                  volved. The larger the dollar amount,
+                                                                   must be complete and accurate; the                                    the more likely that it will be mate-
+                                                                   practices disclosed may have a signifi-                               rial.
+                                                                   cant impact on ways in which contrac-                                   (b) The amount of contract cost com-
+                                                                   tors will be required to comply with                                  pared with the amount under consider-
+                                                                   Cost Accounting Standards.                                            ation. The larger the proportion of the
+                                                                                                                                         amount under consideration to con-
+                                                                   9903.304 Concurrent full and modified                                 tract cost, the more likely it is to be
+                                                                       coverage.                                                         material.
+                                                                     Contracts subject to full coverage                                    (c) The relationship between a cost
+                                                                   may be performed during a period in                                   item and a cost objective. Direct cost
+                                                                   which a previously awarded contract                                   items, especially if the amounts are
+
+
+
+
+ehill on DSK6VXHR33PROD with CFR
+                                                                   subject to modified coverage is being                                 themselves part of a base for allocation
+                                                                   performed. Compliance with full cov-                                  of indirect costs, will normally have
+
+                                                                                                                                    294
+
+
+
+                                   VerDate Sep<11>2014   13:42 Apr 06, 2026   Jkt 265228      PO 00000      Frm 00304      Fmt 8010      Sfmt 8010     Y:\SGML\265228.XXX         265228
