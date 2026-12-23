@@ -11,7 +11,7 @@ as_of = 2026-01-20
 handling = ["public"]
 terms = ["applicability_record", "billing"]
 questions = ["Q-004"]
-links = ["ctf-federal-state-local-taxes"]
+links = ["ctf-federal-state-local-taxes", "ctf-sales-use-tax-checklist"]
 +++
 
 ## Purpose
