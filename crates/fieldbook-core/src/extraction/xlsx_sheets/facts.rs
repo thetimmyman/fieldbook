@@ -133,7 +133,7 @@ pub struct Facts {
 pub(crate) struct EntrySpan {
     pub name: String,
     pub header_start: u64,
-    pub data_start: u64,
+    pub data_end: u64,
 }
 
 /// Recorded semantic ZIP reads observed across first-party and dependency reads.
@@ -186,19 +186,31 @@ pub fn is_semantically_allowed(entry_name: &str) -> bool {
 }
 
 /// A `Read + Seek` wrapper over in-memory ZIP bytes that observes and allowlists
-/// every semantic ZIP entry opened or read through the boundary.
+/// every semantic ZIP entry read through the boundary.
+///
+/// Pure `Seek` operations (including `stream_position()` and `zip`'s header-consistency
+/// cursor restores) expose zero bytes and are never rejected; enforcement happens strictly
+/// in `Read::read` before returning any bytes.
 pub(crate) struct ObservedZipReader<'a> {
     cursor: Cursor<&'a [u8]>,
     spans: Vec<EntrySpan>,
+    dir_start: u64,
     observer: SemanticObserver,
 }
 
 impl<'a> ObservedZipReader<'a> {
-    /// Builds an observed semantic reader from indexed ZIP entry spans.
-    pub(crate) fn new(bytes: &'a [u8], spans: Vec<EntrySpan>, observer: SemanticObserver) -> Self {
+    /// Builds an observed semantic reader from indexed ZIP entry spans and the
+    /// archive's central-directory start offset.
+    pub(crate) fn new(
+        bytes: &'a [u8],
+        spans: Vec<EntrySpan>,
+        dir_start: u64,
+        observer: SemanticObserver,
+    ) -> Self {
         Self {
             cursor: Cursor::new(bytes),
             spans,
+            dir_start,
             observer,
         }
     }
@@ -221,24 +233,23 @@ impl<'a> ObservedZipReader<'a> {
         Ok(())
     }
 
-    fn check_seek_pos(&mut self, pos: u64) -> io::Result<()> {
-        // Offset 0 is probed by calamine's magic-header check before reading any entry;
-        // entry 0 is still observed when its payload (`data_start`) is read.
-        if pos == 0 {
+    /// Checks whether a non-empty read over `[start, end)` touches any indexed ZIP entry.
+    ///
+    /// - The 8-byte CFBF magic probe at `[0, 8)` is exempt so an archive whose entry 0 is
+    ///   disallowed can still be identified as a ZIP container; reading past byte 8 into
+    ///   entry 0's local header or into its payload `[data_start, data_end)` is checked.
+    /// - For every entry, overlapping `[header_start, data_end)` (both local header and
+    ///   compressed payload) records the entry and refuses disallowed parts before any
+    ///   bytes are copied out.
+    fn check_read_range(&mut self, start: u64, end: u64) -> io::Result<()> {
+        // `calamine::Xlsx::new` probes `[0, 8)` for CFBF magic before opening the ZIP.
+        if start == 0 && end <= 8 {
             return Ok(());
         }
-        for (idx, span) in self.spans.iter().enumerate() {
-            if pos == span.header_start || pos == span.data_start {
-                return self.record_span(idx);
-            }
-        }
-        Ok(())
-    }
-
-    fn check_read_pos(&mut self, pos: u64) -> io::Result<()> {
-        for (idx, span) in self.spans.iter().enumerate() {
-            if pos == span.data_start {
-                return self.record_span(idx);
+        for idx in 0..self.spans.len() {
+            let span = &self.spans[idx];
+            if start < span.data_end && end > span.header_start {
+                self.record_span(idx)?;
             }
         }
         Ok(())
@@ -247,17 +258,39 @@ impl<'a> ObservedZipReader<'a> {
 
 impl Read for ObservedZipReader<'_> {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if buf.is_empty() {
+            return Ok(0);
+        }
         let start = self.cursor.position();
-        self.check_read_pos(start)?;
+        let file_len = self.cursor.get_ref().len() as u64;
+        let end = start.saturating_add(buf.len() as u64);
+
+        // `ZipArchive::new` locates the EOCD by reading a tail window `[file_len - 1024, file_len)`
+        // (up to 1024 bytes). When the central directory + EOCD is shorter than 1024 bytes, that
+        // window starts before `dir_start` solely to scan for the EOCD signature at `>= dir_start`.
+        // Mask bytes below `dir_start` to zeroes so zero entry bytes are ever returned.
+        const EOCD_SCAN_WINDOW: u64 = 1024;
+        if start < self.dir_start
+            && end > self.dir_start
+            && end == file_len
+            && start == file_len.saturating_sub(EOCD_SCAN_WINDOW)
+        {
+            let masked_len = usize::try_from(self.dir_start - start).unwrap_or(buf.len());
+            let masked = masked_len.min(buf.len());
+            let read_len = self.cursor.read(buf)?;
+            let zero_len = masked.min(read_len);
+            buf[..zero_len].fill(0);
+            return Ok(read_len);
+        }
+
+        self.check_read_range(start, end)?;
         self.cursor.read(buf)
     }
 }
 
 impl Seek for ObservedZipReader<'_> {
     fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> {
-        let new_pos = self.cursor.seek(pos)?;
-        self.check_seek_pos(new_pos)?;
-        Ok(new_pos)
+        self.cursor.seek(pos)
     }
 }
 
@@ -265,6 +298,7 @@ impl Seek for ObservedZipReader<'_> {
 pub(crate) struct ScannedPackage {
     pub facts: Facts,
     pub spans: Vec<EntrySpan>,
+    pub dir_start: u64,
     pub shared_strings_entry: Option<String>,
 }
 
@@ -305,6 +339,7 @@ pub(crate) fn scan_with_observer(
     //    and inflate every entry once into a discard buffer (never trusting declared sizes).
     let mut accounting_zip = ZipArchive::new(Cursor::new(bytes))
         .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
+    let dir_start = accounting_zip.central_directory_start();
 
     let mut rels_entry: Option<String> = None;
     let mut spans: Vec<EntrySpan> = Vec::with_capacity(accounting_zip.len());
@@ -326,11 +361,13 @@ pub(crate) fn scan_with_observer(
                 rels_entry = Some(name.clone());
             }
             let header_start = raw.header_start();
+            let compressed_size = raw.compressed_size();
             if let Some(data_start) = raw.data_start() {
+                let data_end = data_start.saturating_add(compressed_size);
                 spans.push(EntrySpan {
                     name,
                     header_start,
-                    data_start,
+                    data_end,
                 });
             }
         }
@@ -367,7 +404,7 @@ pub(crate) fn scan_with_observer(
 
     // Resolve the exact workbook path and `xl_path` directory via `_rels/.rels` (matching
     // `calamine::Xlsx::read_package_relationships`), falling back to `xl/workbook.xml`.
-    let reader = ObservedZipReader::new(bytes, spans.clone(), Rc::clone(observer));
+    let reader = ObservedZipReader::new(bytes, spans.clone(), dir_start, Rc::clone(observer));
     let mut sem_zip = ZipArchive::new(reader)
         .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
 
@@ -429,6 +466,7 @@ pub(crate) fn scan_with_observer(
             external_links,
         },
         spans,
+        dir_start,
         shared_strings_entry,
     })
 }
@@ -473,7 +511,8 @@ pub(crate) fn preflight_shared_strings(
         return Ok(());
     };
 
-    let reader = ObservedZipReader::new(bytes, pkg.spans.clone(), Rc::clone(observer));
+    let reader =
+        ObservedZipReader::new(bytes, pkg.spans.clone(), pkg.dir_start, Rc::clone(observer));
     let mut sem_zip = ZipArchive::new(reader)
         .map_err(|_| ExtractError::NotWorkbook(WorkbookRefusal::Unreadable))?;
     let mut file = sem_zip
@@ -1310,6 +1349,167 @@ mod tests {
     fn a_gt_inside_an_attribute_value_does_not_end_the_tag() {
         let xml = r#"<workbook><calcPr note="a > b" calcMode="manual"/></workbook>"#;
         assert!(calc_mode(xml));
+    }
+
+    #[test]
+    fn observed_zip_reader_allows_seeks_at_disallowed_boundary_and_blocks_direct_reads() {
+        let bytes = make_zip(&[
+            (
+                "xl/vbaProject.bin",
+                b"VBA-AT-ZERO-PAYLOAD",
+                CompressionMethod::Stored,
+            ),
+            ("xl/styles.xml", b"<styleSheet/>", CompressionMethod::Stored),
+            (
+                "xl/chartsheets/sheet1.xml",
+                b"<chartsheet/>",
+                CompressionMethod::Stored,
+            ),
+            ("xl/workbook.xml", MINIMAL_WB, CompressionMethod::Stored),
+        ]);
+        let mut archive = ZipArchive::new(Cursor::new(&bytes)).expect("valid zip");
+        let dir_start = archive.central_directory_start();
+        let mut spans = Vec::with_capacity(archive.len());
+        let mut data_starts = Vec::with_capacity(archive.len());
+        for i in 0..archive.len() {
+            let raw = archive.by_index_raw(i).expect("raw entry");
+            let name = raw.name().expect("utf8 name").into_owned();
+            let header_start = raw.header_start();
+            let data_start = raw.data_start().expect("data_start");
+            let data_end = data_start + raw.compressed_size();
+            data_starts.push(data_start);
+            spans.push(EntrySpan {
+                name,
+                header_start,
+                data_end,
+            });
+        }
+
+        let vba0 = spans[0].clone();
+        let vba0_data_start = data_starts[0];
+        let styles = spans[1].clone();
+        let styles_data_start = data_starts[1];
+        let chart = spans[2].clone();
+        let chart_data_start = data_starts[2];
+        assert_eq!(vba0.header_start, 0);
+        assert_eq!(
+            styles.data_end, chart.header_start,
+            "chartsheet header must sit contiguously at styles EOF"
+        );
+
+        let observer = Rc::new(RefCell::new(SemanticReadLog::default()));
+        let mut reader = ObservedZipReader::new(&bytes, spans, dir_start, Rc::clone(&observer));
+
+        // 0. EOCD tail scan masks bytes below `dir_start` to zeroes and records no disallowed read.
+        let file_len = bytes.len() as u64;
+        let tail_start = file_len.saturating_sub(1024);
+        assert!(tail_start < dir_start);
+        reader.seek(SeekFrom::Start(tail_start)).expect("seek tail");
+        let mut tail = vec![0xFFu8; usize::try_from(file_len - tail_start).unwrap()];
+        reader.read_exact(&mut tail).expect("eocd tail scan");
+        let masked_len = usize::try_from(dir_start - tail_start).unwrap();
+        assert!(tail[..masked_len].iter().all(|&b| b == 0));
+        assert_eq!(
+            &tail[masked_len..],
+            &bytes[usize::try_from(dir_start).unwrap()..]
+        );
+        assert!(observer.borrow().entries_read.is_empty());
+        assert!(observer.borrow().disallowed_reads.is_empty());
+
+        // 1. Offset-0 8-byte CFBF magic probe succeeds without recording entry 0.
+        reader.seek(SeekFrom::Start(0)).expect("seek 0 for magic");
+        let mut magic = [0u8; 8];
+        reader.read_exact(&mut magic).expect("magic probe");
+        assert!(observer.borrow().entries_read.is_empty());
+        assert!(observer.borrow().disallowed_reads.is_empty());
+
+        // 2. Reading allowed `xl/styles.xml` to EOF leaves cursor at `chart.header_start`.
+        //    `stream_position()` and restore seeks at `chart.header_start` must succeed with
+        //    zero disallowed reads.
+        reader
+            .seek(SeekFrom::Start(styles_data_start))
+            .expect("seek styles");
+        let mut styles_buf =
+            vec![0u8; usize::try_from(styles.data_end - styles_data_start).unwrap()];
+        reader.read_exact(&mut styles_buf).expect("read styles");
+        assert_eq!(
+            reader
+                .stream_position()
+                .expect("stream_position at chart header"),
+            chart.header_start
+        );
+        assert_eq!(
+            reader
+                .seek(SeekFrom::Start(chart.header_start))
+                .expect("restore seek to chart header"),
+            chart.header_start
+        );
+        assert!(observer.borrow().disallowed_reads.is_empty());
+        assert!(
+            !observer
+                .borrow()
+                .entries_read
+                .iter()
+                .any(|e| e == "xl/chartsheets/sheet1.xml")
+        );
+
+        // 3. Direct read of disallowed non-zero local header (`chart.header_start`) is refused
+        //    with PermissionDenied, returns 0 bytes (buffer untouched), and records disallowed read.
+        let mut sentinel = [0xAAu8; 30];
+        let err = reader
+            .read(&mut sentinel)
+            .expect_err("disallowed non-zero header read must fail");
+        assert_eq!(err.kind(), io::ErrorKind::PermissionDenied);
+        assert_eq!(sentinel, [0xAAu8; 30]);
+        assert_eq!(
+            reader.stream_position().expect("cursor unchanged"),
+            chart.header_start
+        );
+
+        // 4. Direct read of disallowed non-zero payload (`chart_data_start` and mid-payload) fails.
+        for pos in [chart_data_start, chart_data_start + 3] {
+            reader.seek(SeekFrom::Start(pos)).expect("seek chart data");
+            let mut buf = [0xBBu8; 4];
+            let err = reader
+                .read(&mut buf)
+                .expect_err("disallowed non-zero payload read must fail");
+            assert_eq!(err.kind(), io::ErrorKind::PermissionDenied);
+            assert_eq!(buf, [0xBBu8; 4]);
+            assert_eq!(reader.stream_position().expect("cursor unchanged"), pos);
+        }
+
+        // 5. Direct read of entry-0 disallowed local header (>8 bytes) and payload (`header_start == 0`)
+        //    are refused with PermissionDenied and return 0 bytes.
+        reader.seek(SeekFrom::Start(0)).expect("seek 0");
+        let mut hdr0 = [0xCCu8; 30];
+        let err = reader
+            .read(&mut hdr0)
+            .expect_err("entry-0 disallowed local header read >8 bytes must fail");
+        assert_eq!(err.kind(), io::ErrorKind::PermissionDenied);
+        assert_eq!(hdr0, [0xCCu8; 30]);
+
+        for pos in [vba0_data_start, vba0_data_start + 4] {
+            reader.seek(SeekFrom::Start(pos)).expect("seek vba0 data");
+            let mut buf = [0xDDu8; 4];
+            let err = reader
+                .read(&mut buf)
+                .expect_err("entry-0 disallowed payload read must fail");
+            assert_eq!(err.kind(), io::ErrorKind::PermissionDenied);
+            assert_eq!(buf, [0xDDu8; 4]);
+            assert_eq!(reader.stream_position().expect("cursor unchanged"), pos);
+        }
+
+        let log = observer.borrow();
+        assert!(
+            log.disallowed_reads
+                .iter()
+                .any(|e| e == "xl/chartsheets/sheet1.xml")
+        );
+        assert!(
+            log.disallowed_reads
+                .iter()
+                .any(|e| e == "xl/vbaProject.bin")
+        );
     }
 
     #[test]

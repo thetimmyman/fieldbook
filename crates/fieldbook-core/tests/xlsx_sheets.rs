@@ -1016,6 +1016,52 @@ fn disallowed_part_at_entry_zero_does_not_break_valid_workbook() {
 }
 
 #[test]
+fn contiguous_disallowed_entry_after_allowed_eof_succeeds_with_zero_disallowed_reads() {
+    // Placing `xl/vbaProject.bin` immediately after `xl/styles.xml` makes the EOF cursor
+    // of `xl/styles.xml` equal `xl/vbaProject.bin`'s `header_start`. `calamine`'s
+    // header-consistency validation calls `stream_position()` and restores that cursor
+    // when opening subsequent allowed parts, which must neither fail nor log a disallowed read.
+    let bytes = zip_raw(&[
+        (
+            "[Content_Types].xml",
+            br#"<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>"#,
+        ),
+        (
+            "_rels/.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/styles.xml",
+            br#"<?xml version="1.0"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cellXfs count="1"><xf numFmtId="0"/></cellXfs></styleSheet>"#,
+        ),
+        ("xl/vbaProject.bin", b"FAKE-VBA-PAYLOAD-AFTER-STYLES"),
+        (
+            "xl/_rels/workbook.xml.rels",
+            br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#,
+        ),
+        (
+            "xl/workbook.xml",
+            br#"<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>"#,
+        ),
+        (
+            "xl/worksheets/sheet1.xml",
+            br#"<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Col</t></is></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>Val</t></is></c></row></sheetData></worksheet>"#,
+        ),
+    ]);
+
+    let (res, log) = XlsxSheets::default().extract_observed(&bytes, "xlsm", &mut || {});
+    let ext = res.expect("contiguous disallowed part after styles.xml must not fail extraction");
+    assert_eq!(ext.pages.len(), 1);
+    assert_eq!(ext.pages[0].text, "Col\nVal\n");
+    assert!(
+        log.disallowed_reads.is_empty(),
+        "unexpected disallowed reads: {:?}",
+        log.disallowed_reads
+    );
+    assert!(!log.entries_read.iter().any(|e| e == "xl/vbaProject.bin"));
+}
+
+#[test]
 fn sst_preflight_multibyte_utf8_in_cdata_and_comment_never_panics() {
     // 3-byte UTF-8 CJK characters inside comments and CDATA in `sharedStrings.xml`
     // must never trigger a UTF-8 char-boundary panic during streaming drain.

@@ -31,7 +31,7 @@ Unquoted separator whitespace is ASCII space/TAB; line endings are LF or CRLF. C
 | Rule | Value | Checked by |
 |---|---|---|
 | Budget for direct shipped crates | Silent build: 12 at Day 1 (`windows-sys` is one, in `fieldbook-win`), 14 once `extract-xlsx-sheets` has merged (`calamine` and `zip`) and still 14 at R2 (`embed-resource` is build-only). AI build (feature `net`): 17, which adds `ureq`, `rustls` and `rustls-graviola`; the feature `bridge` adds no crate. A direct shipped crate of the AI build past the 15th requires an `owner` review card (`extract-xlsx-sheets` is one) | Actual Cargo target/profile outputs and MAX/JEV review; the count is recorded under [Measurements](#measurements) |
-| Cap on transitive crates | Per profile, counted as described below on the two graph targets: silent 100, AI 100. ADR 0001 first set the silent cap at 80 for counts made with `cargo tree -e normal`, when a probe measured 63. The closure counted here is about 17 crates larger on the same lock (Measurements rows 2 and 3: 82 and 83, against 64 and 66 with `cargo tree`), so row 1 met 80 and rows 2 and 3 passed it. Delegated owner acceptance raised the silent cap to 100, which restores the headroom of 17 that 80 left over 63 (100 against row 3's 83). The AI build has no row yet because `net` is absent, and its 100 was set when a probe measured 87 with `cargo tree`; `net-stack-spike` measures it on this count, and a count above 100 stops that card until the owner decides. The all-target count is reported and not capped (93 at row 3). A cap is a judgment, not a measurement; revisit it when a count comes within 10 of it. `extract-xlsx-sheets` adds about nine crates to each count; the pull request of each card reports the measured counts | Actual Cargo outputs reviewed once per applicable profile: `cargo metadata` with default features for the silent build, with `--features net` for the AI build |
+| Cap on transitive crates | Per profile, counted as described below on the two graph targets: silent 120, AI 100. ADR 0001 first set the silent cap at 80 for counts made with `cargo tree -e normal`, when a probe measured 63. The closure counted here is about 17 crates larger on the same lock (Measurements rows 2 and 3: 82 and 83, against 64 and 66 with `cargo tree`), so row 1 met 80 and rows 2 and 3 passed it. Delegated owner acceptance raised the silent cap to 100 (restoring headroom of 17 over row 3's 83), and later to 120 when `zip` 9.9.0 (`constant_time_eq`, `zeroize`, `zeroize_derive`, `syn` 2.x) and `calamine` 0.40.0 (`cfb`, `fnv`, `uuid`, `web-time`, clearing RUSTSEC-2026-0628) brought row 8 to 106, restoring 14 crates of headroom. The AI build has no row yet because `net` is absent, and its 100 was set when a probe measured 87 with `cargo tree`; `net-stack-spike` measures it on this count, and a count above 100 stops that card until the owner decides. The all-target count is reported and not capped (123 at row 8). A cap is a judgment, not a measurement; revisit it when a count comes within 10 of it | Actual Cargo outputs reviewed once per applicable profile: `cargo metadata` with default features for the silent build, with `--features net` for the AI build |
 | Registry | crates.io only. No git dependencies, no path dependencies outside the workspace, wildcard requirements denied | `cargo deny check sources` on every pull request |
 | Licences | MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0, Unlicense. Workspace crates use `LicenseRef-Proprietary` with `publish = false`, and `deny.toml` sets `[licenses.private] ignore = true` | `cargo deny check licenses` on every pull request |
 | No C code in the build graph | The named bans below | `cargo deny check bans`; the metadata test also fails if a banned crate is in the normal graph |
@@ -176,7 +176,7 @@ All come from crates.io. The two tables below are one table split for width: the
 
 | Crate | Version (released) | Features | Used by | Licence | MSRV |
 |---|---|---|---|---|---|
-| `serde` | 1.0.229 (2026-07-18) | `derive` | calc, core, render, fieldbook | MIT OR Apache-2.0 | 1.56 |
+| `serde` | 1.0.230 (2026-12-08) | `derive` | calc, core, render, fieldbook | MIT OR Apache-2.0 | 1.71 |
 | `toml` | 1.1.8+spec-1.1.0 (2026-10-09) | default | core, fieldbook, xtask | MIT OR Apache-2.0 | 1.85 |
 | `csv` | 1.4.0 (2025-10-17) | default | core, render | Unlicense OR MIT | 1.73 |
 | `pulldown-cmark` | 0.13.6 (2026-10-30) | `default-features = false`, `html` | core, render, xtask | MIT | 1.71.1 |
@@ -184,10 +184,10 @@ All come from crates.io. The two tables below are one table split for width: the
 | `sha2` | 0.11.0 (2026-03-25) | `default-features = false` | core, xtask | MIT OR Apache-2.0 | 1.85 |
 | `rust_decimal` | 1.43.0 (2026-09-02) | `default-features = false`, `std` | calc | MIT | 1.67.1 |
 | `askama` | 0.16.1 (2026-09-04) | `default-features = false`, `derive`, `std` | render | MIT OR Apache-2.0 | 1.88 |
-| `serde_json` | 1.0.151 (2026-07-20) | default | render, fieldbook, xtask | MIT OR Apache-2.0 | 1.71 |
+| `serde_json` | 1.0.157 (2026-12-07) | default | render, fieldbook, xtask | MIT OR Apache-2.0 | 1.71 |
 | `clap` | 4.6.7 (2026-09-14) | `default-features = false`, `std`, `derive`, `help`, `usage`, `error-context`, `suggestions` | fieldbook, xtask | MIT OR Apache-2.0 | 1.85 |
 | `rust_xlsxwriter` | 0.101.0 (2026-10-20) | none (the default set is empty); never `zlib` | render | MIT OR Apache-2.0 | 1.88 |
-| `calamine` (`extract-xlsx-sheets`) | 0.38.0 (2026-11-02) | `default-features = false`; never `chrono`, `dates` or `picture` | core | MIT | 1.88 |
+| `calamine` (`extract-xlsx-sheets`) | 0.40.0 (2026-12-07) | `default-features = false`; never `chrono`, `dates` or `picture` | core | MIT | 1.89 |
 | `zip` (`extract-xlsx-sheets`) | 9.0.5 (2026-10-17) | `default-features = false`, `deflate` | core, xtask; render and fieldbook (tests) | MIT | 1.88 |
 | `embed-resource` (R2) | 3.0.12 (2026-10-06) | default | `fieldbook` `build.rs`, Windows only | MIT | 1.76 |
 | `windows-sys` (`windows-facts`) | 0.61.2 (2025-10-06) | `default-features = false`, `Win32_Foundation`, `Win32_Security`, `Win32_Security_Authorization`, `Win32_Storage_FileSystem`, `Win32_Storage_CloudFilters`, `Win32_System_Com`, `Win32_System_RemoteDesktop`, `Win32_System_Threading`, `Win32_UI_Shell` | `fieldbook-win`, in `src/sys.rs`; Windows only | MIT OR Apache-2.0 | 1.71 |
@@ -197,7 +197,7 @@ All come from crates.io. The two tables below are one table split for width: the
 | `rustls` (AI build) | 0.23.45 (proposed; lands with `net-stack-spike`) | `std`, `tls12`, `custom-provider`; optional | `fieldbook`, in `io/net`; AI build only | Confirmed by the spike | Confirmed by the spike |
 | `rustls-graviola` (AI build) | 0.4.0 with `graviola` 0.4.1 (proposed; lands with `net-stack-spike`) | optional | `fieldbook`, in `io/net`; AI build only | Confirmed by the spike | Confirmed by the spike |
 
-`sha2` 0.11 output has no `{:x}` formatting: use `fieldbook_core::hex::lower`. `askama` 0.16 custom filters use `#[askama::filter_fn]`. `rust_xlsxwriter` 0.101.0 brings `zip ^9.0` with only `deflate`, so the graph holds one `zip`, and the lock takes 9.1.3, the newest release that cleared the cooldown when it was resolved. `zip-advisories` moved `zip` to 9 and `rust_xlsxwriter` to 0.101.x, which closes the five advisories that named `zip` 8.6.0; `calamine` 0.37.0 was the first release on `zip` 9, and `extract-xlsx-sheets` pins `calamine` 0.38.0. `object` is the one row here that no shipped crate uses: only `xtask` (`binscan`, from `core-policy`) depends on it, so it is not among the 12, 14 and 17 below and review does not count it as a direct shipped crate.
+`sha2` 0.11 output has no `{:x}` formatting: use `fieldbook_core::hex::lower`. `askama` 0.16 custom filters use `#[askama::filter_fn]`. `rust_xlsxwriter` 0.101.0 brings `zip ^9.0` with only `deflate`, so the graph holds one `zip`, and the lock now takes 9.9.0, the newest release that cleared the cooldown when it was resolved. `zip-advisories` moved `zip` to 9 and `rust_xlsxwriter` to 0.101.x, which closes the five advisories that named `zip` 8.6.0; `calamine` 0.37.0 was the first release on `zip` 9, `extract-xlsx-sheets` pinned `calamine` 0.38.0, and the advisory lock refresh bumped `calamine` to 0.40.0 (clearing RUSTSEC-2026-0628) along with `serde` 1.0.230 (replacing yanked 1.0.229) and `serde_json` 1.0.157 (clearing RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659). `object` is the one row here that no shipped crate uses: only `xtask` (`binscan`, from `core-policy`) depends on it, so it is not among the 12, 14 and 17 below and review does not count it as a direct shipped crate.
 
 That is 12 direct shipped crates at Day 1 in the silent build, 14 with the two rows marked `extract-xlsx-sheets` and still 14 at R2; one of the 12 is `windows-sys`, which only `fieldbook-win` uses. The AI build adds the three proposed rows: 17, past the review trigger of 15 (a direct crate of the AI build past the 15th needs a card whose Review is `owner`, which `extract-xlsx-sheets` is). The three rows are proposals until `net-stack-spike` has run: the card proves the stack on Linux and Windows, repeats the transitive counts, edits `deny.toml` and moves the rows out of "proposed". Proposed pins: `ureq` 3.4.2, `rustls` 0.23.45, `rustls-graviola` 0.4.0 (`graviola` 0.4.1) in Cargo.toml, plus transitive `rustls-platform-verifier` 0.7.1 via `ureq`, all to be confirmed at the spike; `just lock` decides the real pins.
 
@@ -240,7 +240,8 @@ Maintainer health was read from the crates.io owner lists and release histories 
 | `crc32fast`, `memchr` | `zip` (`memchr` also `pulldown-cmark`, and `object` in `xtask`) | Pure Rust |
 | `indexmap` | `zip` | Arrives through `zip`; not a direct dependency (see Rejected) |
 | `typed-path` | `zip` | Its licence for the version the lock takes was not verified when the pins were set. `cargo deny check licenses` decides at the first lock card |
-| `quick-xml`, `encoding_rs`, `codepage`, `atoi_simd`, `fast-float2`, `byteorder`, `log` | `calamine` | The cell reader's parsers (about nine crates in all, some of them perhaps in the graph already). Pure Rust. `cargo deny check licenses` decides their licences at the lock of `extract-xlsx-sheets` |
+| `constant_time_eq`, `zeroize`, `zeroize_derive` | `zip` 9.9.0 | Added as required normal dependencies of `zip` from 9.5.0 onward; `zeroize_derive` also pulls `syn` 2.0.119 into the normal closure. Pure Rust; licences on the allowlist |
+| `quick-xml`, `encoding_rs`, `codepage`, `atoi_simd`, `fast-float2`, `byteorder`, `log`, `cfb`, `fnv`, `uuid`, `web-time` | `calamine` | The cell reader's parsers; `calamine` 0.39.0/0.40.0 replaced its internal CFB reader with `cfb` (`0.17.0`), which brings `fnv`, `uuid` and `web-time`. Pure Rust; all licences on the allowlist |
 | `rustls-platform-verifier` 0.7.1 | `ureq`, through its `platform-verifier` feature; AI build only | Checks server certificates against the operating system's store, so a TLS-inspecting gateway that IT trusts works. Not named in `Cargo.toml`. One of the crates that `deny.toml` lets depend on `rustls` |
 | `windows-link` | `windows-sys`; Windows target only | Raw link declarations; pure Rust, no build script |
 
@@ -393,6 +394,7 @@ Card `day1-dependencies-3` records actual pre-adoption baseline row 0 without ch
 | 5 | silent | default | 12 | 85 | Card `day30-proptest`; adds `proptest` `1.12.0` as a dev-dependency of `fieldbook-calc` and `fieldbook-core` (8 new registry packages, see [Day 30 proptest evidence](#day-30-proptest-evidence)). The metadata closure is 83 Linux, 84 Windows, union 85: the one crate above row 4 is `rand_core` `0.10.1`, an optional dependency of `getrandom` `0.4.3` that `cargo metadata` shows once `proptest` enables a `getrandom` feature, and no normal build compiles it (`cargo tree --workspace -e normal --target all` is 76, the figure of row 4, and `cargo tree -e normal -i rand_core@0.10.1` finds nothing). Within the silent cap of 100. All-target count 98 (uncapped; 97 in row 4), the one new pair again `rand_core` `0.10.1`. AI is inapplicable while `net` is absent. |
 | 6 | silent | default | 12 | 85 | Card-less maintenance pull request `pulldown-cmark-advisory`; `pulldown-cmark` `0.13.5` to `0.13.6`, with `js-sys` `0.3.106` to `0.3.107` and `wasm-bindgen`, `wasm-bindgen-macro`, `wasm-bindgen-macro-support`, `wasm-bindgen-shared` `0.2.129` to `0.2.130` (see [pulldown-cmark 0.13.6 evidence](#pulldown-cmark-0136-evidence)). No crate is added to or removed from the lock; only these six change version. The metadata closure counts are unchanged from row 5 (inside it only `pulldown-cmark` changes version): 83 Linux, 84 Windows, union 85, within the silent cap of 100. All-target count 98 (uncapped), unchanged. `cargo tree --workspace -e normal --target all` is 75, one fewer than row 5's 76: `once_cell` `1.21.4` leaves that tree because `wasm-bindgen` 0.2.130 no longer depends on it (a wasm32 edge, outside both graph targets; `once_cell` stays in the lock for other crates). AI is inapplicable while `net` is absent. |
 | 7 | silent | default | 14 | 98 | Card `extract-xlsx-sheets`; adds `calamine` `0.38.0` (`default-features = false`, on `zip` 9.1.3 so the graph keeps one `zip`) and direct `zip` `9.0.5` (`default-features = false`, `deflate`) in `fieldbook-core`, bringing 11 newly locked crates (`atoi_simd` `0.18.1`, `byteorder` `1.5.0`, `calamine` `0.38.0`, `codepage` `0.1.3`, `debug_unsafe` `0.1.4`, `encoding_rs` `0.8.44`, `fast-float2` `0.2.4`, `multiversion_no_op` `1.0.0`, `quick-xml` `0.42.0`, `scopeguard` `1.2.0`, `simdutf8` `0.1.5`), all clearing the 14-day cooldown (`<= 2026-11-25`). Metadata normal-edge closure is 96 Linux, 97 Windows, union 98 (within the silent cap of 100; within 10 of the cap, flagged for owner review in the PR). All-target count 111 (uncapped); `cargo tree --workspace -e normal --target all` is 88. AI is inapplicable while `net` is absent. |
+| 8 | silent | default | 14 | 106 | Maintenance advisory lock refresh (`calamine` `0.38.0` to `0.40.0`, `serde` `1.0.229` to `1.0.230`, `serde_json` `1.0.154` to `1.0.157`, `zip` `9.1.3` to `9.9.0`, one `zip`; see [calamine 0.40.0 and lock refresh evidence](#calamine-0400-and-lock-refresh-evidence)). Adds 12 newly locked registry packages (7 in the Linux/Windows normal closure: `cfb` `0.17.0`, `fnv` `1.0.7`, `uuid` `1.29.3`, `web-time` `1.1.0` via `calamine` 0.40.0, and `constant_time_eq` `0.6.2`, `zeroize` `1.9.2`, `zeroize_derive` `1.5.0` via `zip` 9.9.0, which also pulls `syn` `2.0.119` into the normal closure; plus 5 wasm-target packages `futures-core` `0.3.34`, `futures-task` `0.3.34`, `futures-util` `0.3.34`, `pin-project-lite` `0.2.19`, `slab` `0.4.12` via `web-time` -> `js-sys`, outside both graph targets). Metadata normal-edge closure is 104 Linux, 105 Windows, union 106, within the silent cap of 120 raised from 100 by delegated owner acceptance. All-target count 123 (uncapped); `cargo tree --workspace -e normal --target all` is 101. AI is inapplicable while `net` is absent. |
 
 ### Initial resolution evidence
 
@@ -540,6 +542,72 @@ Resolved with `just lock` (`cargo +nightly-2026-10-08 generate-lockfile -Zunstab
 `pulldown-cmark` 0.13.6 fixes RUSTSEC-2026-0433 (quadratic parsing of nested image wikilinks). Its source differs from 0.13.5 by one statement in `src/parse.rs` (`self.wikilink_stack.clear()` after a wikilink is built) and one wikilink test; the code runs only when `ENABLE_WIKILINKS` is set, which no crate in the workspace sets, so no render output can change. The `js-sys` and `wasm-bindgen` family are reached only through wasm-target edges (`getrandom` `0.4.3`; the lock and `cargo metadata` also list an optional `rust_decimal` `1.43.0` edge to `wasm-bindgen`), so neither graph-target closure contains them.
 
 `cargo build --workspace --locked`, `cargo build --workspace --frozen`, `cargo deny --locked check bans licenses sources` and the same with `--all-features` exit 0, and `cargo deny --locked check advisories` no longer reports RUSTSEC-2026-0433.
+
+### calamine 0.40.0 and lock refresh evidence
+
+Resolved with `just lock` (`cargo +nightly-2026-10-08 generate-lockfile -Zunstable-options --publish-time`, Cargo `1.101.0-nightly (f3865b2a4 2026-09-29)`, run `2026-12-22T22:36:24Z`, so the UTC cutoff is `2026-12-08T22:36:24Z`; stable Rust/Cargo `1.99.1` for all builds and tests). The lock holds 138 registry packages (12 added, 43 version bumps, 0 removed). Release dates below are `created_at` from the crates.io API; `serde` `1.0.230` (`2026-12-08T22:29:31Z`) is the newest package in the lock and was published 6 minutes and 53 seconds before the cutoff, so every package cleared the 14-day cooldown and the Young lockfile table stays empty. Direct floors in `Cargo.toml` move to `calamine` `0.40.0`, `serde` `1.0.230`, and `serde_json` `1.0.157`, matching the Pins table.
+
+| Crate | Change | Old | New | New released (UTC) |
+|---|---|---|---|---|
+| `cfb` | added | - | `0.17.0` | 2026-12-05T22:28:46Z |
+| `constant_time_eq` | added | - | `0.6.2` | 2026-11-25T00:48:55Z |
+| `fnv` | added | - | `1.0.7` | 2020-05-14T16:06:29Z |
+| `futures-core` | added (wasm) | - | `0.3.34` | 2026-08-11T12:13:01Z |
+| `futures-task` | added (wasm) | - | `0.3.34` | 2026-08-11T12:13:07Z |
+| `futures-util` | added (wasm) | - | `0.3.34` | 2026-08-11T12:13:19Z |
+| `pin-project-lite` | added (wasm) | - | `0.2.19` | 2026-12-02T16:29:14Z |
+| `slab` | added (wasm) | - | `0.4.12` | 2026-01-31T12:59:22Z |
+| `uuid` | added | - | `1.29.3` | 2026-11-17T01:19:44Z |
+| `web-time` | added | - | `1.1.0` | 2024-03-01T10:51:46Z |
+| `zeroize` | added | - | `1.9.2` | 2026-11-17T14:47:39Z |
+| `zeroize_derive` | added | - | `1.5.0` | 2026-06-12T18:21:55Z |
+| `anstyle` | bumped | `1.0.14` | `1.0.15` | 2026-12-02T19:20:24Z |
+| `arrayvec` | bumped | `0.7.8` | `0.7.9` | 2026-11-28T12:52:29Z |
+| `block-buffer` | bumped | `0.12.1` | `0.12.2` | 2026-12-07T11:21:22Z |
+| `borsh` | bumped | `1.8.1` | `1.9.0` | 2026-12-07T16:41:19Z |
+| `borsh-derive` | bumped | `1.8.1` | `1.9.0` | 2026-12-07T16:41:14Z |
+| `bumpalo` | bumped | `3.20.3` | `3.20.4` | 2026-11-13T19:44:09Z |
+| `byteorder` | bumped | `1.5.0` | `1.5.1` | 2026-12-01T13:36:10Z |
+| `bytes` | bumped | `1.12.1` | `1.12.2` | 2026-11-17T20:58:59Z |
+| `calamine` | bumped | `0.38.0` | `0.40.0` | 2026-12-07T00:15:37Z |
+| `clap` | bumped | `4.6.7` | `4.6.10` | 2026-11-24T21:41:19Z |
+| `clap_builder` | bumped | `4.6.7` | `4.6.10` | 2026-11-24T21:41:17Z |
+| `clap_derive` | bumped | `4.6.7` | `4.6.9` | 2026-11-20T01:40:57Z |
+| `clap_lex` | bumped | `1.1.1` | `1.1.2` | 2026-11-16T23:54:38Z |
+| `crc32fast` | bumped | `1.5.3` | `1.5.6` | 2026-11-24T11:18:29Z |
+| `errno` | bumped | `0.3.14` | `0.3.15` | 2026-11-12T09:54:35Z |
+| `flate2` | bumped | `1.1.10` | `1.1.11` | 2026-11-06T09:20:41Z |
+| `getrandom` | bumped | `0.4.3` | `0.4.4` | 2026-12-07T06:38:24Z |
+| `hashbrown` | bumped | `0.17.1` | `0.17.2` | 2026-11-22T01:08:02Z |
+| `itoa` | bumped | `1.0.18` | `1.0.19` | 2026-11-09T01:42:29Z |
+| `log` | bumped | `0.4.34` | `0.4.35` | 2026-10-30T21:36:19Z |
+| `memchr` | bumped | `2.8.3` | `2.8.4` | 2026-12-06T02:05:54Z |
+| `nix` | bumped | `0.31.3` | `0.32.0` | 2026-11-14T19:28:01Z |
+| `r-efi` | bumped | `6.0.0` | `7.2.0` | 2026-11-13T12:15:09Z |
+| `rand` | bumped | `0.10.3` | `0.10.4` | 2026-11-15T13:54:26Z |
+| `regex-syntax` | bumped | `0.8.11` | `0.8.12` | 2026-11-18T02:52:58Z |
+| `rustc-hash` | bumped | `2.1.3` | `2.1.4` | 2026-12-04T22:49:57Z |
+| `serde` | bumped | `1.0.229` | `1.0.230` | 2026-12-08T22:29:31Z |
+| `serde_core` | bumped | `1.0.229` | `1.0.230` | 2026-12-08T22:29:27Z |
+| `serde_derive` | bumped | `1.0.229` | `1.0.230` | 2026-12-08T22:29:05Z |
+| `serde_json` | bumped | `1.0.154` | `1.0.157` | 2026-12-07T03:08:15Z |
+| `serde_spanned` | bumped | `1.1.2` | `1.1.3` | 2026-11-06T13:51:59Z |
+| `sha2` | bumped | `0.11.1` | `0.11.3` | 2026-11-30T15:13:54Z |
+| `syn` | bumped | `3.0.9` | `3.0.10` | 2026-11-09T05:53:12Z |
+| `toml` | bumped | `1.1.8+spec-1.1.0` | `1.2.3+spec-1.1.0` | 2026-11-25T01:44:12Z |
+| `toml_datetime` | bumped | `1.1.2+spec-1.1.0` | `1.1.3+spec-1.1.0` | 2026-11-06T13:52:00Z |
+| `toml_edit` | bumped | `0.25.17+spec-1.1.0` | `0.25.21+spec-1.1.0` | 2026-11-25T01:44:12Z |
+| `toml_parser` | bumped | `1.1.5+spec-1.1.0` | `1.1.7+spec-1.1.0` | 2026-11-25T01:44:10Z |
+| `toml_writer` | bumped | `1.1.3+spec-1.1.0` | `1.2.0+spec-1.1.0` | 2026-11-04T01:31:04Z |
+| `winnow` | bumped | `1.0.4` | `1.0.5` | 2026-11-05T01:18:41Z |
+| `zerocopy` | bumped | `0.8.63` | `0.8.66` | 2026-11-25T21:46:47Z |
+| `zerocopy-derive` | bumped | `0.8.63` | `0.8.66` | 2026-11-25T21:45:40Z |
+| `zip` | bumped | `9.1.3` | `9.9.0` | 2026-11-28T00:29:36Z |
+| `zlib-rs` | bumped | `0.6.8` | `0.6.9` | 2026-11-24T10:21:02Z |
+
+`calamine` `0.40.0` clears RUSTSEC-2026-0628 (legacy binary parser bounds checks); `serde_json` `1.0.157` clears RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659; and `serde` / `serde_core` / `serde_derive` `1.0.230` replace the yanked `1.0.229` releases. Because `calamine` 0.39.0+ enables `zip`'s `enforce_header_consistency(true)` (which calls `stream_position()` and restores cursor positions around local-header validation), `ObservedZipReader` in `crates/fieldbook-core/src/extraction/xlsx_sheets/facts.rs` was updated to enforce the semantic ZIP allowlist strictly on `Read::read` (across `[header_start, data_end)`, keeping the 8-byte offset-0 CFBF magic probe exempt and masking bytes below `dir_start` during `ZipArchive::new`'s EOCD tail scan) rather than on pure `Seek::seek`.
+
+`cargo build --workspace --locked`, `cargo build --workspace --frozen`, `cargo deny --locked check advisories`, `cargo deny --locked check bans licenses sources` and the same with `--all-features`, `just check`, `just scan`, `just binscan` (debug and release, after allowlisting POSIX `open` in `xtask/binscan/{silent,ai}.txt` for `getrandom` 0.4.4's Linux `/dev/urandom` fallback reached via `zip` 9.9.0), and the `scheduled_controls` advisory fixtures all exit 0.
 
 ## Young lockfile entries
 
