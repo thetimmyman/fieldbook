@@ -1,0 +1,70 @@
+                                                                   9903.302–2                                                                     48 CFR Ch. 99 (10–1–25 Edition)
+
+                                                                     (b) Assignment of cost to cost account-                          9903.302–2 Change to a cost account-
+                                                                   ing periods, as used in this part, refers                              ing practice.
+                                                                   to a method or technique used in deter-                              Change to a cost accounting practice,
+                                                                   mining the amount of cost to be as-                                as used in this part, means any alter-
+                                                                   signed to individual cost accounting                               ation in a cost accounting practice, as
+                                                                   periods. Examples of cost accounting                               defined in 9903.302–1, whether or not
+                                                                   practices which involve the assignment                             such practices are covered by a Disclo-
+                                                                   of cost to cost accounting periods are                             sure Statement, except for the fol-
+                                                                   requirements for the use of specified                              lowing:
+                                                                   accrual basis accounting or cash basis                               (a) The initial adoption of a cost ac-
+                                                                   accounting for a cost element.                                     counting practice for the first time a
+                                                                     (c) Allocation of cost to cost objectives,                       cost is incurred, or a function is cre-
+                                                                   as used in this part, includes both di-                            ated, is not a change in cost account-
+                                                                   rect and indirect allocation of cost. Ex-                          ing practice. The partial or total elimi-
+                                                                   amples of cost accounting practices in-                            nation of a cost or the cost of a func-
+                                                                   volving allocation of cost to cost objec-                          tion is not a change in cost accounting
+                                                                   tives are the accounting methods or                                practice. As used here, function is an
+                                                                   techniques used to accumulate cost, to                             activity or group of activities that is
+                                                                   determine whether a cost is to be di-                              identifiable in scope and has a purpose
+                                                                   rectly or indirectly allocated to deter-                           or end to be accomplished.
+                                                                   mine the composition of cost pools, and                              (b) The revision of a cost accounting
+                                                                   to determine the selection and com-                                practice for a cost which previously
+                                                                   position of the appropriate allocation                             had been immaterial is not a change in
+                                                                   base.                                                              cost accounting practice.
+
+
+                                                                   9903.302–3 Illustrations of changes which meet the definition of ‘‘change to a cost
+                                                                      accounting practice.’’
+                                                                     (a) The method or technique used for measuring costs has been changed.
+                                                                                             Description                                                  Accounting treatment
+
+                                                                   (1) Contractor changes its actuarial cost method for computing     (1)(i) Before change: The contractor computed pension costs
+                                                                     pension costs..                                                      using the aggregate cost method.
+                                                                                                                                      (ii) After change: The contractor computes pension cost using
+                                                                                                                                          the unit credit method.
+                                                                   (2) Contractor uses standard costs to account for its direct       (2)(i) Before change: Contractor’s direct labor cost was meas-
+                                                                     labor. Labor cost at standard was computed by multiplying            ured with only one component set at standard.
+                                                                     labor-time standard by actual labor rates. The contractor        (ii) After change: Contractor’s direct labor cost is measured
+                                                                     changes the computation by multiplying labor-time standard           with both the time and rate components set at standard.
+                                                                     by labor-rate standard.
+
+
+                                                                     (b) The method or technique used for assignment of cost to cost accounting pe-
+                                                                   riods has been changed.
+                                                                                             Description                                                  Accounting treatment
+
+                                                                   (1) Contractor changes his established criteria for capitalizing   (1)(i) Before change: Items having acquisition costs of between
+                                                                     certain classes of tangible capital assets whose acquisition         $200 and $400 per unit were capitalized and depreciated
+                                                                     costs totaled $1 million per cost accounting period.                 over a number of cost accounting periods.
+                                                                                                                                      (ii) After change: The contractor charges the value of assets
+                                                                                                                                          costing between $200 and $400 per unit to an indirect ex-
+                                                                                                                                          pense pool which is allocated to the cost objectives of the
+                                                                                                                                          cost accounting period in which the cost was incurred.
+                                                                   (2) Contractor changes his methods for computing depreciation      (2)(i) Before change: The contractor assigned depreciation
+                                                                     for a class of assets.                                               costs to cost accounting periods using an accelerated meth-
+                                                                                                                                          od.
+                                                                                                                                      (ii) After change: The contractor assigns depreciation costs to
+                                                                                                                                          cost accounting periods using the straight line method.
+
+
+
+
+ehill on DSK6VXHR33PROD with CFR
+                                                                                                                                 292
+
+
+
+                                   VerDate Sep<11>2014   13:42 Apr 06, 2026   Jkt 265228    PO 00000       Frm 00302    Fmt 8010      Sfmt 8010    Y:\SGML\265228.XXX         265228
