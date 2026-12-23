@@ -31,7 +31,8 @@ The hosted site gains a **hosted edit layer** under `deploy/`: one Worker script
   - `GET /api/page/:id` and `POST /api/page/:id` read the live Markdown source from `main` using a build-time page path map (`/_edit/page-map.json`) and open a GitHub pull request (`hosted-edit/page-*`) on save.
   - `GET /api/register/:name` and `POST /api/register/:name` read and update a single row of a public register CSV on a new branch (`hosted-edit/register-*`) and open a GitHub pull request.
   - Every write uses a fine-grained GitHub token (`GITHUB_TOKEN`) scoped only to `contents: write` and `pull_requests: write` on the repository named in the Worker secret `GITHUB_REPO`. No repository identifier, account ID, or D1 database ID is committed to the repository.
-- **D1 binding without committed identifiers.** `deploy/wrangler.jsonc` keeps `"workers_dev": false`, `"preview_urls": false`, and contains no `account_id`, `routes`, or `database_id`. At deploy time, `hosted.yml` injects the D1 binding from the `hosted` environment secret `CLOUDFLARE_EDIT_DB_ID` into an ephemeral config file before running migrations and `wrangler deploy`.
+- **D1 binding without committed identifiers.** `deploy/wrangler.jsonc` keeps `"workers_dev": false`, `"preview_urls": false`, and contains no `account_id`, `routes`, or `database_id`. At deploy time, `hosted.yml` injects the D1 binding from the `hosted` environment secret `CLOUDFLARE_EDIT_DB_ID` into an ephemeral config file, applies every migration in `deploy/migrations/` that the database has not recorded, checks that none is left, and only then runs `wrangler deploy`. A failed migration is rolled back and stops the deploy, so the Worker that needs it does not go live. The deploy token therefore holds two permissions, Workers Scripts write and D1 write.
+- **Migrations only add.** The Worker already live runs on the new schema until the upload ends, and `rollback_to` restores a Worker, never a schema. So a migration may add a table, an index, or a column that is nullable or has a default. Dropping or renaming one takes two merges: first the Worker stops using it, then a later migration removes it.
 - **Coexistence with ADR 0008.** `deploy/worker/index.js` is the single Worker entry point (`"main": "worker/index.js"`) and cleanly supports both the hosted edit endpoints and ADR 0008's Ask forwarding when those secrets are set.
 
 ## What it narrows in ADR 0007
@@ -51,8 +52,9 @@ The hosted site gains a **hosted edit layer** under `deploy/`: one Worker script
 | Off is static | With no edit/ask bindings set, the Worker forwards static assets unchanged and answers `/api/*` with 404 | `node --test deploy/worker/worker.test.mjs` | Removing the guard fails the unit test |
 | Access JWT & CSRF | Mutating `/api/*` requests without matching `Origin`, `X-Fieldbook-Edit: 1`, or valid Access JWT (when configured) are rejected | `node --test deploy/worker/worker.test.mjs` | Missing/invalid JWT or mismatched `Origin` fails |
 | Gate on API | Unauthenticated requests to `/api/state` on the custom host get a 302 to Access, 401, or 403 | `deploy/check-login-gate.sh` in `hosted.yml` | Synthetic 200 fails the probe |
+| Schema first | `hosted.yml` applies the D1 migrations and finds none pending before `wrangler deploy` | `xtask/tests/hosted_workflow.rs` | A missing, late, local or ignored apply, or no check after it, fails the test |
 | Private boundary | `PUT /api/questions/:id` writes only to D1 and never invokes the GitHub API | `node --test deploy/worker/worker.test.mjs` | Calling GitHub during question answer fails the test |
 
 ## Rollback
 
-Remove the Worker secrets (`GITHUB_TOKEN`, `GITHUB_REPO`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`) and D1 binding, or roll back the Worker version via `hosted.yml` (`rollback_to`). The static site continues serving unaffected.
+Remove the Worker secrets (`GITHUB_TOKEN`, `GITHUB_REPO`, `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`) and D1 binding, or roll back the Worker version via `hosted.yml` (`rollback_to`). The static site continues serving unaffected. A Worker rollback leaves the D1 schema as it is.
