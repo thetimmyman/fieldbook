@@ -207,6 +207,8 @@ mkdir
 mmap64
 mprotect
 munmap
+# getrandom 0.4.4 Linux /dev/urandom fallback via zip 9.9.0
+open
 open64
 openat64
 opendir

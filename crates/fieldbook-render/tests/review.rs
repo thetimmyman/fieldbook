@@ -177,4 +177,73 @@ mod review_tests {
         );
         assert!(review::open_page_count(&view) > 0);
     }
+
+    #[test]
+    fn open_claims_emit_hidden_three_way_calls_defaulting_from_quote_found() {
+        let site = built();
+        // cmp-withhold-case has 1 checked claim and 1 open claim with Quote found.
+        let found_page = main_of(&site, "r/cmp-withhold-case.html");
+        assert_eq!(
+            found_page.matches("class=\"seg rv-call\"").count(),
+            1,
+            "only the unchecked claim carries a call control: {found_page}"
+        );
+        assert!(
+            found_page.contains("data-rv-default=\"supported\" hidden"),
+            "quote-found open claim starts at Supported and stays hidden without scripts: {found_page}"
+        );
+        assert!(found_page.contains(">Supported</button>"), "{found_page}");
+        assert!(
+            found_page.contains(">Leave unchecked</button>"),
+            "{found_page}"
+        );
+        assert!(
+            found_page.contains(">Contradicted</button>"),
+            "{found_page}"
+        );
+        assert!(
+            found_page.contains("data-rv-bar=\"cmp-withhold-case\""),
+            "{found_page}"
+        );
+        assert!(found_page.contains("data-rv-status"), "{found_page}");
+        assert!(found_page.contains("data-rv-cmds"), "{found_page}");
+
+        // est-rate-window-brief cites a source whose text is not held (Quote not checked).
+        let unheld_page = main_of(&site, "r/est-rate-window-brief.html");
+        assert!(
+            unheld_page.contains("data-rv-default=\"leave\" hidden"),
+            "open claim without a found quote starts at Leave unchecked: {unheld_page}"
+        );
+        assert!(
+            unheld_page.contains("data-rv-choice=\"leave\" aria-pressed=\"true\""),
+            "{unheld_page}"
+        );
+
+        // Fully checked page emits no call control and no interactive bar hook.
+        let done_page = main_of(&site, "r/cmp-review-steps.html");
+        assert!(!done_page.contains("rv-call"), "{done_page}");
+        assert!(!done_page.contains("data-rv-bar="), "{done_page}");
+    }
+
+    #[test]
+    fn review_index_emits_hidden_selection_controls_and_index_bar() {
+        let site = built();
+        let index = main_of(&site, review::OUTPUT_PATH);
+        assert!(
+            index.contains("<th scope=\"col\" class=\"rv-pick-col\" hidden><span class=\"sr-only\">Select</span></th>"),
+            "{index}"
+        );
+        assert!(
+            index.contains("data-rv-pick=\"cmp-withhold-case\""),
+            "open page carries a selection checkbox: {index}"
+        );
+        assert!(
+            !index.contains("data-rv-pick=\"cmp-review-steps\""),
+            "fully checked page carries no selection checkbox: {index}"
+        );
+        assert!(
+            index.contains("data-rv-index-bar"),
+            "index carries the ReviewBar under the table: {index}"
+        );
+    }
 }

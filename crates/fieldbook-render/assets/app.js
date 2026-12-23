@@ -130,6 +130,7 @@ function initFrame() {
   initPageReader();
   initRegister();
   initPalette();
+  initReview();
 }
 
 function applyWording(mode) {
@@ -834,6 +835,143 @@ function initPalette() {
       (ev.key === '/' ? openPalette : openKeys)();
     }
   });
+}
+
+function rvToday() {
+  const d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
+function rvCmdChip(text, label, copyIcon) {
+  const tag = str('tag_at_home');
+  const btnKids = copyIcon ? [copyIcon.cloneNode(true), 'Copy'] : ['Copy'];
+  const btn = make('button', 'btn ghost sm', btnKids, {
+    type: 'button',
+    'data-copy-chip': 'command',
+    'aria-label': 'Copy command: ' + text
+  });
+  const kids = tag ? [make('span', 'cmd-tag', tag)] : [];
+  kids.push(make('code', '', text), btn);
+  return make('span', 'cmd', kids, {
+    role: 'group',
+    'aria-label': tag ? label + ' · ' + tag : label
+  });
+}
+
+// Revision 28 claim review controls: page-local calls and index selection, writing nothing.
+function initReview() {
+  const pageBar = document.querySelector('[data-rv-bar]');
+  if (pageBar) {
+    const pageId = pageBar.getAttribute('data-rv-bar') || '';
+    const statusEl = pageBar.querySelector('[data-rv-status]');
+    const cmdsEl = pageBar.querySelector('[data-rv-cmds]');
+    const copyIcon = pageBar.querySelector('[data-copy-chip] svg');
+    const calls = Object.create(null);
+    const openIds = [];
+
+    const paintBar = function () {
+      const sup = [];
+      const con = [];
+      const nonSup = [];
+      openIds.forEach(function (id) {
+        if (calls[id] === 'supported') {
+          sup.push(id);
+        } else {
+          nonSup.push(id);
+          if (calls[id] === 'contradicted') {
+            con.push(id);
+          }
+        }
+      });
+      const left = openIds.length - sup.length - con.length;
+      const on = rvToday();
+      const out = [];
+      if (sup.length && sup.length === openIds.length) {
+        out.push('fieldbook verify --page ' + pageId + ' --on ' + on);
+      } else if (sup.length && nonSup.length <= sup.length) {
+        out.push('fieldbook verify --page ' + pageId + ' --except ' + nonSup.join(' ') + ' --on ' + on);
+      } else if (sup.length) {
+        out.push('fieldbook verify ' + sup.join(' ') + ' --on ' + on);
+      }
+      con.forEach(function (id) {
+        out.push('fieldbook verify ' + id + ' --contradicted --on ' + on);
+      });
+      if (statusEl) {
+        statusEl.textContent = sup.length + ' supported · ' + con.length + ' contradicted · ' +
+          left + ' left unchecked. The terminal lists the claims and asks once; this page writes nothing.';
+      }
+      if (cmdsEl) {
+        const nodes = out.length
+          ? out.map(function (cmd) { return rvCmdChip(cmd, 'Record the review', copyIcon); })
+          : [make('p', 'muted rv-none', 'Nothing to record: every open claim is left unchecked.')];
+        cmdsEl.replaceChildren.apply(cmdsEl, nodes);
+      }
+    };
+
+    document.querySelectorAll('[data-rv-claim]').forEach(function (group) {
+      const id = group.getAttribute('data-rv-claim');
+      if (!id) {
+        return;
+      }
+      openIds.push(id);
+      calls[id] = group.getAttribute('data-rv-default') === 'supported' ? 'supported' : 'leave';
+      group.hidden = false;
+      group.addEventListener('click', function (ev) {
+        const btn = closest(ev, '[data-rv-choice]');
+        const choice = btn && btn.getAttribute('data-rv-choice');
+        if (!btn || !group.contains(btn) || !/^(supported|leave|contradicted)$/.test(choice)) {
+          return;
+        }
+        calls[id] = choice;
+        group.querySelectorAll('[data-rv-choice]').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === btn));
+        });
+        paintBar();
+      });
+    });
+
+    paintBar();
+  }
+
+  const indexBar = document.querySelector('[data-rv-index-bar]');
+  if (indexBar) {
+    const picks = Array.from(document.querySelectorAll('[data-rv-pick]'));
+    if (picks.length) {
+      const headEl = indexBar.querySelector('[data-rv-head]');
+      const cmdsEl = indexBar.querySelector('[data-rv-cmds]');
+      const copyIcon = indexBar.querySelector('[data-rv-copy-icon] svg');
+      document.querySelectorAll('.rv-pick-col').forEach(function (el) { el.hidden = false; });
+      document.querySelectorAll('.rv-done-inline').forEach(function (el) { el.hidden = true; });
+      indexBar.hidden = false;
+
+      const paintIndex = function () {
+        const ids = picks.filter(function (cb) { return cb.checked; })
+          .map(function (cb) { return cb.getAttribute('data-rv-pick'); })
+          .filter(Boolean);
+        if (headEl) {
+          headEl.textContent = ids.length
+            ? ids.length + (ids.length === 1 ? ' page' : ' pages') + ' selected.'
+            : 'Record whole pages.';
+        }
+        if (cmdsEl) {
+          const node = ids.length
+            ? rvCmdChip(
+                'fieldbook verify ' + ids.map(function (id) { return '--page ' + id; }).join(' ') + ' --on ' + rvToday(),
+                'Record the selected pages',
+                copyIcon
+              )
+            : make('p', 'muted rv-none',
+                'Tick pages to record several at once, or open one to review it passage by passage.');
+          cmdsEl.replaceChildren(node);
+        }
+      };
+
+      picks.forEach(function (cb) { cb.addEventListener('change', paintIndex); });
+      paintIndex();
+    }
+  }
 }
 
 if (document.readyState === 'loading') {

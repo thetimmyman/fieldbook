@@ -11,7 +11,7 @@ license = "LicenseRef-Proprietary"
 publish = false
 
 [workspace.dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 toml = "1.1.8+spec-1.1.0"
 csv = "1.4.0"
 pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
@@ -19,10 +19,10 @@ unicode-normalization = "0.1.25"
 sha2 = { version = "0.11.0", default-features = false }
 rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
 askama = { version = "0.16.1", default-features = false, features = ["derive", "std"] }
-serde_json = "1.0.151"
+serde_json = "1.0.157"
 clap = { version = "4.6.7", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
 rust_xlsxwriter = "0.101.0"
-calamine = { version = "0.38.0", default-features = false }
+calamine = { version = "0.40.0", default-features = false }
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 insta = { version = "1.49.0", default-features = false }
 tempfile = "3.27.0"
